@@ -7,9 +7,34 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 
 using Application.Storage;
 
+/// <summary>Verifies document key construction, query builders, and continuation binding.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~DocumentQueryTests</code></example>
 [UnitTest("Application")]
 public class DocumentQueryTests
 {
+    /// <summary>Verifies that construction, initializers, and copies use the same document key identity.</summary>
+    /// <example><code>new DocumentQueryTests().DocumentKey_WithEquivalentSpellings_UsesCanonicalIdentity();</code></example>
+    [Fact]
+    public void DocumentKey_WithEquivalentSpellings_UsesCanonicalIdentity()
+    {
+        var sut = new DocumentKey(" Invoices\t", " INV  42 ");
+        var expected = new DocumentKey("invoices", "inv  42");
+        var initialized = new DocumentKey { PartitionKey = " INVOICES ", RowKey = " INV  42 " };
+        var copied = new DocumentKey("other", "other") with { PartitionKey = " Invoices ", RowKey = "INV  42\t" };
+
+        var (partitionKey, rowKey) = sut;
+        partitionKey.ShouldBe("invoices");
+        rowKey.ShouldBe("inv  42");
+        initialized.ShouldBe(expected);
+        copied.ShouldBe(expected);
+        sut.ShouldBe(expected);
+        sut.GetHashCode().ShouldBe(expected.GetHashCode());
+        new HashSet<DocumentKey> { sut, expected }.ShouldHaveSingleItem();
+        var empty = new DocumentKey(null, " \t");
+        empty.PartitionKey.ShouldBeNull();
+        empty.RowKey.ShouldBeEmpty();
+    }
+
     [Fact]
     public void DocumentQueryBuilder_WithPrefixAndTake_BuildsQuery()
     {
@@ -113,17 +138,19 @@ public class DocumentQueryTests
         result.IsFailure.ShouldBeTrue();
     }
 
+    /// <summary>Verifies that query hashing uses trimmed, lowercase document key operands.</summary>
+    /// <example><code>new DocumentQueryTests().DocumentQueryHash_WithEquivalentQueries_ShouldReturnSameHash();</code></example>
     [Fact]
     public void DocumentQueryHash_WithEquivalentQueries_ShouldReturnSameHash()
     {
         // Arrange
         var first = DocumentQueries.Query()
-            .ForKey("people", "DE-")
+            .ForKey(" PEOPLE ", " DE- ")
             .WithRowKeyPrefix()
             .Take(10)
             .Build();
         var second = DocumentQueries.Query()
-            .ForKey("people", "DE-")
+            .ForKey("people", "de-")
             .WithRowKeyPrefix()
             .Take(10)
             .Build();

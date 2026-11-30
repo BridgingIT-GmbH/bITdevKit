@@ -8,10 +8,13 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework;
 using System.Text;
 using Application.Storage;
 using Application.UnitTests.Storage;
+using Infrastructure.EntityFramework;
 using Infrastructure.EntityFramework.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Runs the blob contract and verifies relational storage invariants.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~EntityFrameworkSqliteBlobStoreProviderContractTests</code></example>
 public abstract class EntityFrameworkBlobStoreProviderContractTestsBase(ITestOutputHelper output, TestEnvironmentFixture fixture)
     : BlobStoreProviderContractTests
 {
@@ -24,6 +27,51 @@ public abstract class EntityFrameworkBlobStoreProviderContractTestsBase(ITestOut
     protected TestEnvironmentFixture Fixture { get; } = fixture.WithOutput(output);
 
     protected abstract StubDbContext CreateDbContext(bool forceNew = false);
+
+    /// <summary>Verifies that equivalent keys use one owner row and one Dimension dictionary scope.</summary>
+    /// <example><code>await tests.UploadAsync_WithEquivalentKeys_PersistsOneOwnerAndDimensionScope();</code></example>
+    [Fact]
+    public async Task UploadAsync_WithEquivalentKeys_PersistsOneOwnerAndDimensionScope()
+    {
+        var sut = this.CreateClient();
+        var key = new BlobKey("reports", "q1.pdf");
+        var dimensions = BlobDimensions.Create(new Dictionary<string, object> { ["Region"] = "EU" }).Value;
+        using var first = new MemoryStream([1]);
+        using var second = new MemoryStream([2]);
+        (await sut.UploadAsync(new() { Key = new(" REPORTS ", " Q1.PDF "), Content = first, Dimensions = dimensions }))
+            .IsSuccess.ShouldBeTrue();
+        (await sut.UploadAsync(new() { Key = key, Content = second, Dimensions = dimensions })).IsSuccess.ShouldBeTrue();
+
+        await using var database = this.CreateDbContext(forceNew: true);
+        var owner = (await database.StorageBlobs.AsNoTracking().ToListAsync()).ShouldHaveSingleItem();
+        owner.Container.ShouldBe("reports");
+        owner.Name.ShouldBe("q1.pdf");
+        owner.ContainerHash.ShouldBe(HashHelper.ComputeSha256("reports"));
+        owner.NameHash.ShouldBe(HashHelper.ComputeSha256("q1.pdf"));
+        var dictionary = (await database.Set<StorageBlobDimensionName>().AsNoTracking()
+            .Where(name => name.Scope == "reports").ToListAsync()).ShouldHaveSingleItem();
+        dictionary.Scope.ShouldBe("reports");
+
+        var predicate = BlobDimensionPredicate.Create("rEGION", BlobDimensionOperator.Equal, "EU").Value;
+        var page = await sut.ListPageAsync(new BlobQuery
+        {
+            Container = " REPORTS ",
+            Prefix = " Q1. ",
+            DimensionFilter = BlobDimensionFilter.Where(predicate)
+        });
+        page.IsSuccess.ShouldBeTrue();
+        var item = page.Value.Items.ShouldHaveSingleItem();
+        item.Key.ShouldBe(key);
+        item.Dimensions.ContainsKey("REGION").ShouldBeTrue();
+
+        var filter = new FilterModel
+        {
+            Filters = [new("Name", FilterOperator.Equal, " Q1.PDF "), new("Dimensions.REGION", FilterOperator.Equal, "EU")]
+        };
+        var filtered = await sut.ListPageAsync(new BlobFilterScope(" RePorTs ", " Q1. "), filter, null);
+        filtered.IsSuccess.ShouldBeTrue();
+        filtered.Value.Items.ShouldHaveSingleItem().Key.ShouldBe(key);
+    }
 
     [Theory]
     [InlineData("", 1024)]

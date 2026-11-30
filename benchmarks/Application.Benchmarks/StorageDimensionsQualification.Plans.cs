@@ -11,11 +11,18 @@ using Microsoft.Extensions.DependencyInjection;
 
 public static partial class StorageDimensionsQualification
 {
-    private static async Task CapturePlansAsync(IServiceScopeFactory scopes, string engine, string output, IEnumerable<QualificationQuery> queries)
+    private static async Task CapturePlansAsync(IServiceScopeFactory scopes, string engine, string output,
+        IEnumerable<QualificationQuery> queries, bool captureSqlServerIo = false)
     {
         await using var scope = scopes.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<DimensionsQualificationContext>();
         await context.Database.OpenConnectionAsync();
+        var io = new StringBuilder();
+        if (captureSqlServerIo && context.Database.GetDbConnection() is Microsoft.Data.SqlClient.SqlConnection sqlConnection)
+        {
+            sqlConnection.InfoMessage += (_, args) => io.AppendLine(args.Message);
+        }
+
         var directory = Path.Combine(output, "plans");
         Directory.CreateDirectory(directory);
         var index = 0;
@@ -27,6 +34,7 @@ public static partial class StorageDimensionsQualification
             {
                 "postgres" => "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + query.Sql,
                 "sqlite" => "EXPLAIN QUERY PLAN " + query.Sql,
+                _ when captureSqlServerIo => "SET STATISTICS IO ON; SET STATISTICS XML ON; " + query.Sql + "; SET STATISTICS XML OFF; SET STATISTICS IO OFF;",
                 _ => "SET STATISTICS XML ON; " + query.Sql + "; SET STATISTICS XML OFF;"
             };
             foreach (var saved in query.Parameters)
@@ -58,6 +66,12 @@ public static partial class StorageDimensionsQualification
             if (text.Length == 0) throw new InvalidOperationException($"No execution plan was returned for {query.CaseName}.");
             var name = $"{index++:D3}-{query.CaseName?.Replace('/', '-') ?? "query"}.txt";
             await File.WriteAllTextAsync(Path.Combine(directory, name), text.ToString());
+            if (io.Length > 0)
+            {
+                await File.WriteAllTextAsync(Path.Combine(directory, Path.ChangeExtension(name, ".io.txt")), io.ToString());
+                io.Clear();
+            }
+
             if (engine == "sqlite")
                 await WriteAsync(directory, Path.ChangeExtension(name, ".counters.json"), ProfileSqliteQuery((Microsoft.Data.Sqlite.SqliteConnection)context.Database.GetDbConnection(), query));
         }

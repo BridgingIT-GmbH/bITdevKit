@@ -42,6 +42,7 @@ public sealed class BlobFilterQuery
     public const string Purpose = "blob-filter-search";
 
     /// <summary>Validates a request and binds any continuation to its normalized filter, scope, and ordering.</summary>
+    /// <example><code>var prepared = BlobFilterQuery.Prepare(new(" Reports "), filter, null, provider, client, options, capabilities, protector);</code></example>
     public static Result<(BlobFilterQuery Query, int PageSize, string Hash)> Prepare(
         BlobFilterScope scope, FilterModel filter, string token, string providerName, string clientName,
         BlobStoreOptions options, BlobStoreProviderCapabilities capabilities, IContinuationTokenProtector protector)
@@ -55,10 +56,13 @@ public sealed class BlobFilterQuery
 
         try
         {
-            if (scope is null || !StorageFilterQuery.IsKey(scope.Container, 256) ||
-                scope.Prefix is not null && !StorageFilterQuery.IsKey(scope.Prefix, 2048))
+            var container = BlobKey.Normalize(scope?.Container);
+            var prefix = BlobKey.Normalize(scope?.Prefix);
+            if (!StorageFilterQuery.IsKey(container, 256) ||
+                prefix is not null && !StorageFilterQuery.IsKey(prefix, 2048))
                 throw new ArgumentException("Invalid blob container or prefix.");
 
+            scope = new(container, prefix, scope.AllowFullScan);
             var size = StorageFilterQuery.PageSize(filter, options.DefaultTake, options.MaxTake);
             var order = StorageFilterQuery.Order(filter, ["Name"], "NameHash");
             var criteria = StorageFilterQuery.Parse<BlobDimensionFilter>(filter, ParseLeaf);
@@ -109,7 +113,7 @@ public sealed class BlobFilterQuery
             if (criterion.Field is not ("Container" or "Name"))
                 throw new ArgumentException("Unknown storage filter field.");
 
-            var key = StorageFilterQuery.ReadKey(criterion, criterion.Field == "Name" ? 2048 : 256, criterion.Field == "Name");
+            var key = StorageFilterQuery.ReadKey(criterion, criterion.Field == "Name" ? 2048 : 256, criterion.Field == "Name", BlobKey.Normalize);
             var anchored = criterion.Field == "Name" && criterion.Operator is FilterOperator.Equal or FilterOperator.StartsWith;
             return new(criterion.Field, criterion.Operator, key, null, anchored);
         }

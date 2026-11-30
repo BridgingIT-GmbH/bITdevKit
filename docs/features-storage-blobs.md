@@ -126,6 +126,8 @@ app.Run();
 
 ## Rules and limits
 
+Container names, blob names, and listing prefixes are case-insensitive across providers. Blob Storage trims surrounding whitespace, lowercases each part using the invariant culture, and preserves internal whitespace. For example, `new BlobKey(" Reports ", " Q1.PDF ")` reads back as `reports/q1.pdf`.
+
 - `BlobKey` contains `Container` and `Name`.
 - Upload and download are stream-first.
 - Caller-provided upload streams are not disposed by Blob Storage.
@@ -288,7 +290,7 @@ The Entity Framework provider checks the exception chain for timeouts and transi
 
 If SQL Server ends a transaction before rollback, the EF provider reports and classifies the original failure even when rollback also fails.
 
-If the EF provider cannot confirm an upload commit, it returns `BlobStoreIndeterminateOperationError`. Automatic retry stops. Read the key and confirm the stored version before deciding whether to replay the upload.
+If the EF provider cannot confirm a commit for an upload, overwrite, expired-row replacement, property update, or dimension update, it returns `BlobStoreIndeterminateOperationError` and automatic retry stops. Each upload batch item reports its own outcome. Read the key and confirm the stored version before deciding whether to replay a mutation. An explicit delete against an absent key succeeds. A conditional retry against a replacement version still checks its ETag.
 
 ## Metrics
 
@@ -861,7 +863,7 @@ Provider behavior:
 
 Multiple application nodes can run the background service at the same time. Provider sweeps must be idempotent and lease- or condition-protected; a blob already deleted by another node is treated as a successful cleanup outcome.
 
-If a transient SQL Server error such as a deadlock aborts a blob deletion, the EF sweep counts that blob as skipped and continues with the remaining candidates. The rolled-back blob stays eligible for a later batch or sweep. Permanent provider errors still fail the sweep.
+On SQL Server, EF reads due candidates in a short `READ UNCOMMITTED` transaction when the caller does not own a transaction. The lease update checks committed expiry and the candidate version before deletion. PostgreSQL reads due candidates with its ordinary snapshot-based query and checks expiry and version at lease acquisition. The sweep detaches blocked candidates, counts each skip once, and retries those candidates in a later sweep. Permanent provider errors still fail the sweep.
 
 ## Expected hash
 
@@ -912,6 +914,8 @@ The caller owns and disposes the returned `BlobDownload`, which disposes the ret
 The EF provider reads blobs up to `ChunkSize` (4 MB by default) with a single query that loads the metadata and the first chunk together. It releases its internal lease before returning, so the content stream is an in-memory stream that does not hold a database connection. Larger blobs return a forward-only stream that reads one chunk per query and keeps the lease until it is disposed. A missing chunk fails the read with `InvalidDataException` instead of returning truncated content.
 
 SQL Server downloads honor a caller-owned transaction. A locking read protects the metadata and chunk rows until the caller completes the transaction. Consume streamed content inside the transaction scope when the download must use that transaction throughout.
+
+For a point download without a caller-owned transaction, SQL Server uses a short Repeatable Read transaction around the owner and chunk read. A locking Read Committed join by itself can release an owner lock before reading the chunk. The controlled point-read test on SQL Server 2022 ran one writer and 16 readers against a 1 KiB blob for 60 seconds per setting. It found zero hash mismatches in 110,230 reads with `READ_COMMITTED_SNAPSHOT` off and 113,946 reads with it on. The test covers that workload and the single-blob path. Run it with `BDK_BLOB_INLINE_STRESS=1` and the `DownloadAsync_ConcurrentInlineOverwrite` test filter.
 
 `DownloadBytesAsync` returns the buffer of a small blob without an extra copy, and pre-sizes its buffer from the blob length for other streams. Blobs of at most 100 KB are the best case, because the read is dominated by the round trip, not the transfer.
 
@@ -1310,7 +1314,7 @@ To change Properties and Dimensions in one write, check `blobs.DimensionCapabili
 
 Upload helpers forward Dimensions from their options. Copy and move inherit source dimensions when the override is omitted, clear them for an explicit empty override, and replace them for nonempty input. A destination must support Dimensions if the operation supplies or copies any.
 
-EF discovers the two annotated dimension tables from `StorageBlob`; the context interface needs no new sets. Existing Properties require no backfill. Generate the application's normal provider-specific migrations for the added snapshot and tables. Unused dictionary names remain retained without a quota. The per-provider positive cache holds at most 4,096 names. After external database recreation, quiesce operations and recreate the provider or call its `ClearDimensionNameCache()`.
+EF uses the canonical blob container as the dimension dictionary scope. Dimension names retain their case-insensitive identity and the snapshot preserves their supplied spelling. EF discovers the two annotated dimension tables from `StorageBlob`; the context interface needs no new sets. Existing Properties require no backfill. Generate the application's normal provider-specific migrations for the added snapshot and tables. Unused dictionary names remain retained without a quota. The per-provider positive cache holds at most 4,096 names. After external database recreation, quiesce operations and recreate the provider or call its `ClearDimensionNameCache()`.
 
 Enabled read endpoints add POST `/{storeName}/blobs/search` under their configured route group. Maintenance adds PATCH `/{storeName}/blobs/dimensions`. Raw uploads accept typed `X-Storage-Dimensions` JSON, subject to the host's header limit. An envelope is `{"FiscalYear":{"type":"integer","value":2026},"Amount":{"type":"decimal","value":"125.5"}}`. Filter leaves use `{"name":"FiscalYear","operator":"Equal","operand":{"type":"integer","value":2026}}`; groups use `{"all":[...]}` or `{"any":[...]}`. CLI listing accepts filter JSON through `--dimension-filter`.
 
@@ -1478,9 +1482,13 @@ if (existsResult.IsSuccess && existsResult.Value)
 
 Use prefix listing for bounded reads. Continuation tokens are opaque and query-bound.
 
-EF blob listing and prefix cleanup match the exact container name, including its case. Native pages follow the database collation and use the name hash to order distinct names that compare equal. Restart a traversal begun before this fix when you need a complete inventory.
+EF blob listing and prefix cleanup use the canonical container and prefix. Equivalent spellings can resume the same query. `ListPageAsync` returns metadata and uses a continuation token to resume after the last key on the previous page. Native pages follow the database collation and use the name hash to order distinct names that compare equal.
 
-The EF provider returns names from `ListContainersAsync` in ordinal order. The database applies the column collation when selecting distinct names, so a case-insensitive collation can return one entry for both `Reports` and `reports`.
+In the paging benchmark, the first request started at the beginning of a prefix with 6,000 matches, and the deep request resumed after the first 5,400 matching keys. Both requested 50 items in a table of one million blobs. SQL Server 2019 took 31.3 ms p50 for the first page and 27.5 ms for the deep page. For either page, its plan made 6,000 clustered index lookups, recorded 24,709 logical reads, and sorted before applying the page limit. These timings cover listing metadata. The [Read by key](#read-by-key) benchmark measures fetching the content of one known key.
+
+A neighbor check for non-ASCII names and case variants missed an ASCII tie under the SQL Server collation. Checking ties in the database increased the million-row SQL Server first-page p50 from 30.9 ms to 366.1 ms in a separate comparison and also missed the performance gate on PostgreSQL and SQLite. The provider keeps the name and hash order.
+
+The EF provider returns canonical names from `ListContainersAsync` in ordinal order. Uploading under `Reports` and `reports` produces one catalog entry, `reports`.
 
 ```csharp
 var pageResult = await blobs.ListPageAsync(
@@ -1741,11 +1749,9 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 
 ### Read by key
 
-The following figures measure a complete random 1-MiB item retrieved by key, with no writers or Dimensions. Each collection mixes 1-KiB, 16-KiB, 256-KiB and 1-MiB items.
+Each timed EF provider operation downloads a blob by exact key and consumes its entire stream. Readers cycle through the four payload sizes with no writers or Dimensions. Each collection contains 70% 1-KiB, 20% 16-KiB, 9% 256-KiB, and 1% 1-MiB items. The charts show the 1-MiB reads.
 
 #### Single reader
-
-With one reader, latency grew more slowly than the number of stored records. Larger working sets increased the cost of large-content reads, especially on SQL Server.
 
 <div class="storage-performance-comparison" markdown="1">
 
@@ -1756,9 +1762,9 @@ With one reader, latency grew more slowly than the number of stored records. Lar
 xychart-beta
     title "1-MiB key read: single reader"
     x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --> 25
-    line "SQL Server" [6.7, 7.1, 20.5]
-    line "PostgreSQL" [7.0, 7.4, 9.2]
+    y-axis "p95 latency (ms)" 0 --> 30
+    line "SQL Server" [8.6, 8.6, 22.6]
+    line "PostgreSQL" [7.4, 7.7, 9.3]
 ```
 
 </figure>
@@ -1767,17 +1773,15 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 6.7 ms | 7.0 ms |
-| 100,000 | 7.1 ms | 7.4 ms |
-| 1,000,000 | 20.5 ms | 9.2 ms |
+| 10,000 | 8.6 ms | 7.4 ms |
+| 100,000 | 8.6 ms | 7.7 ms |
+| 1,000,000 | 22.6 ms | 9.3 ms |
 
 </div>
 
 </div>
 
 #### 16 concurrent readers
-
-With 16 readers, full-content latency increased moderately across the 100-fold larger collection. Throughput and per-request latency differ from the single-reader profile.
 
 <div class="storage-performance-comparison" markdown="1">
 
@@ -1789,8 +1793,8 @@ xychart-beta
     title "1-MiB key read: 16 readers"
     x-axis "Stored records" ["10k", "100k", "1m"]
     y-axis "p95 latency (ms)" 0 --> 80
-    line "SQL Server" [64.4, 67.7, 69.0]
-    line "PostgreSQL" [60.1, 62.2, 63.5]
+    line "SQL Server" [51.5, 50.5, 66.8]
+    line "PostgreSQL" [61.3, 61.8, 64.2]
 ```
 
 </figure>
@@ -1799,19 +1803,19 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 64.4 ms | 60.1 ms |
-| 100,000 | 67.7 ms | 62.2 ms |
-| 1,000,000 | 69.0 ms | 63.5 ms |
+| 10,000 | 51.5 ms | 61.3 ms |
+| 100,000 | 50.5 ms | 61.8 ms |
+| 1,000,000 | 66.8 ms | 64.2 ms |
 
 </div>
 
 </div>
 
-At one million records, 1-KiB content reads stayed below 2.1 ms p95 with one reader and below 10 ms with 16 readers on both engines. Cache residency and content size affect latency; these results do not imply constant latency beyond the tested working sets.
+At one million records, 1-KiB reads took 3.4 ms p95 on SQL Server and 1.7 ms on PostgreSQL with one reader. With 16 readers, they took 17.2 ms on SQL Server and 8.3 ms on PostgreSQL.
 
-Read figures are medians of three 30-second run-level p95 values, including complete content consumption and checksum verification. Caches remain active, all payloads fit one blob chunk, and HTTP and typed document deserialization are excluded. The million-record collection contains 10,000 of the 1-MiB items.
+The 2026-11-30 figures are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification and exclude HTTP. Every payload fit in one blob chunk. The million-record collection contains 10,000 1-MiB items.
 
-At one million blobs, a warm-cache batch of 100 random 1-KiB blobs took **5.8 ms** with `DownloadBytesManyAsync`, versus 116.2 ms when read one key at a time. The batch took 31.4 ms with cold database buffers and a warm operating-system cache.
+In a separate benchmark at one million blobs, a warm-cache batch of 100 random 1-KiB blobs took **5.8 ms** with `DownloadBytesManyAsync`, versus 116.2 ms when read one key at a time. The batch took 31.4 ms with cold database buffers and a warm operating-system cache.
 
 ### Read by Dimensions
 

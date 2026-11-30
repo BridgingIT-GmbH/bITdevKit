@@ -6,6 +6,8 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 using System.Text.Json;
 using Application.Storage;
 
+/// <summary>Verifies Blob Storage FilterModel validation and continuation binding.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobFilterQueryTests</code></example>
 public sealed class BlobFilterQueryTests
 {
     private static readonly BlobStoreProviderCapabilities Capabilities = new()
@@ -15,16 +17,18 @@ public sealed class BlobFilterQueryTests
         Dimensions = new() { SupportsQueries = true, SupportsDecimalComparisons = true }
     };
 
+    /// <summary>Resumes a nested query using equivalent key and dimension spellings.</summary>
+    /// <example><code>new BlobFilterQueryTests().Prepare_MixedNestedCriteria_BindsNormalizedTypedQueryToContinuation();</code></example>
     [Fact]
     public void Prepare_MixedNestedCriteria_BindsNormalizedTypedQueryToContinuation()
     {
         using var json = JsonDocument.Parse("""{"type":"integer","value":2026}""");
-        var scope = new BlobFilterScope("reports");
+        var scope = new BlobFilterScope(" REPORTS ", " ISSUED/ ");
         var filter = new FilterModel
         {
             Filters =
             [
-                new("Name", FilterOperator.StartsWith, "issued/") { Logic = FilterLogicOperator.Or },
+                new("Name", FilterOperator.StartsWith, JsonSerializer.SerializeToElement(" ISSUED/ ")) { Logic = FilterLogicOperator.Or },
                 new() { Filters = [new("Dimensions.Year", FilterOperator.Equal, json.RootElement)] }
             ]
         };
@@ -39,9 +43,12 @@ public sealed class BlobFilterQueryTests
             BlobFilterQuery.Purpose, "ef", "reports", null, first.Value.Hash, protector, BlobFilterQuery.IsValidPosition).Value;
         filter.Filters[1].Filters[0].Field = "Dimensions.year";
         filter.Filters[1].Filters[0].Value = 2026;
+        filter.Filters[0].Value = "issued/";
+        scope = new("reports", "issued/");
 
         var second = BlobFilterQuery.Prepare(scope, filter, token, "ef", "reports", options, Capabilities, protector);
         second.IsSuccess.ShouldBeTrue();
+        first.Value.Query.Scope.ShouldBe(scope);
         second.Value.Query.Position.First().ShouldBe("issued/1");
         BlobFilterQuery.Prepare(scope, filter, token, "ef", "other", options, Capabilities, protector)
             .HasError<BlobStoreInvalidContinuationTokenError>().ShouldBeTrue();

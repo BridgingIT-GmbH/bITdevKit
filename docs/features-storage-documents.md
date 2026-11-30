@@ -121,6 +121,8 @@ Use Blob Storage for stream-first binary objects and Key/Value Storage for low-l
 
 ## Contract
 
+Partition and row keys are case-insensitive across providers. Document Storage trims surrounding whitespace, lowercases both parts using the invariant culture, and preserves internal whitespace. Query prefixes and suffixes follow the same rule. For example, `new DocumentKey(" Customers ", " INV-42 ")` reads back as `("customers", "inv-42")`.
+
 ```csharp
 var properties = new PropertyBag();
 properties.Set("region", "eu");
@@ -739,11 +741,9 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 
 ### Read by key
 
-The following figures measure a complete random 1-MiB item retrieved by key, with no writers or Dimensions. Each collection mixes 1-KiB, 16-KiB, 256-KiB and 1-MiB items.
+Each timed EF provider operation fetches a document by exact key and materializes its complete content. Readers cycle through the four payload sizes with no writers or Dimensions. Each collection contains 70% 1-KiB, 20% 16-KiB, 9% 256-KiB, and 1% 1-MiB items. The charts show the 1-MiB reads.
 
 #### Single reader
-
-With one reader, latency grew more slowly than the number of stored records. Larger working sets increased the cost of large-content reads, especially on SQL Server.
 
 <div class="storage-performance-comparison" markdown="1">
 
@@ -754,9 +754,9 @@ With one reader, latency grew more slowly than the number of stored records. Lar
 xychart-beta
     title "1-MiB key read: single reader"
     x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --> 25
-    line "SQL Server" [6.7, 6.9, 21.1]
-    line "PostgreSQL" [6.9, 7.0, 9.8]
+    y-axis "p95 latency (ms)" 0 --> 30
+    line "SQL Server" [7.2, 7.9, 20.6]
+    line "PostgreSQL" [7.2, 7.4, 9.1]
 ```
 
 </figure>
@@ -765,17 +765,15 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 6.7 ms | 6.9 ms |
-| 100,000 | 6.9 ms | 7.0 ms |
-| 1,000,000 | 21.1 ms | 9.8 ms |
+| 10,000 | 7.2 ms | 7.2 ms |
+| 100,000 | 7.9 ms | 7.4 ms |
+| 1,000,000 | 20.6 ms | 9.1 ms |
 
 </div>
 
 </div>
 
 #### 16 concurrent readers
-
-With 16 readers, full-content latency increased moderately across the 100-fold larger collection. Throughput and per-request latency differ from the single-reader profile.
 
 <div class="storage-performance-comparison" markdown="1">
 
@@ -787,8 +785,8 @@ xychart-beta
     title "1-MiB key read: 16 readers"
     x-axis "Stored records" ["10k", "100k", "1m"]
     y-axis "p95 latency (ms)" 0 --> 80
-    line "SQL Server" [64.4, 67.1, 73.2]
-    line "PostgreSQL" [59.6, 59.7, 72.2]
+    line "SQL Server" [66.2, 68.0, 70.7]
+    line "PostgreSQL" [60.4, 62.4, 63.8]
 ```
 
 </figure>
@@ -797,19 +795,19 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 64.4 ms | 59.6 ms |
-| 100,000 | 67.1 ms | 59.7 ms |
-| 1,000,000 | 73.2 ms | 72.2 ms |
+| 10,000 | 66.2 ms | 60.4 ms |
+| 100,000 | 68.0 ms | 62.4 ms |
+| 1,000,000 | 70.7 ms | 63.8 ms |
 
 </div>
 
 </div>
 
-At one million records, 1-KiB content reads stayed below 2.1 ms p95 with one reader and below 10 ms with 16 readers on both engines. Cache residency and content size affect latency; these results do not imply constant latency beyond the tested working sets.
+At one million records, 1-KiB reads took 1.8 ms p95 on SQL Server and 1.4 ms on PostgreSQL with one reader. With 16 readers, they took 9.1 ms on SQL Server and 8.1 ms on PostgreSQL.
 
-Read figures are medians of three 30-second run-level p95 values, including complete content consumption and checksum verification. Caches remain active, all payloads fit one blob chunk, and HTTP and typed document deserialization are excluded. The million-record collection contains 10,000 of the 1-MiB items.
+The 2026-11-30 figures are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification. They exclude HTTP and typed document deserialization. The million-record collection contains 10,000 1-MiB items.
 
-At one million documents, a warm-cache batch of 100 random 1-KiB documents took **9.1–9.5 ms** with `GetManyAsync`, versus 121–131 ms when read sequentially. The batch took 40–52 ms with cold database buffers and a warm operating-system cache.
+In a separate benchmark at one million documents, a warm-cache batch of 100 random 1-KiB documents took **9.1–9.5 ms** with `GetManyAsync`, versus 121–131 ms when read sequentially. The batch took 40–52 ms with cold database buffers and a warm operating-system cache.
 
 ### Read by Dimensions
 

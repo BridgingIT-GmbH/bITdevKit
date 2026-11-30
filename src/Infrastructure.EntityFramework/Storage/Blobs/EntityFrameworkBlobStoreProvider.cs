@@ -172,6 +172,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
     public BlobStoreProviderCapabilities Capabilities { get; }
 
     /// <inheritdoc />
+    /// <example><code>var containers = await provider.ListContainersAsync(cancellationToken);</code></example>
     public async Task<Result<IReadOnlyList<string>>> ListContainersAsync(CancellationToken cancellationToken = default)
     {
         try
@@ -179,8 +180,9 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
             await using var scope = this.scopeFactory.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<TContext>();
             var containers = await QueryLiveBlobs(dbContext, this.timeProvider.GetUtcNow()).AsNoTracking()
-                .Select(blob => blob.Container)
+                .Select(blob => new { blob.Container, blob.ContainerHash })
                 .Distinct()
+                .Select(blob => blob.Container)
                 .ToArrayAsync(cancellationToken).ConfigureAwait(false);
             // The catalog requires ordinal ordering regardless of the database collation.
             Array.Sort(containers, StringComparer.Ordinal);
@@ -672,7 +674,8 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
 
             if (transaction is not null)
             {
-                await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
+                var committed = await CommitBlobMutationAsync(transaction, "update-properties", cancellationToken).ConfigureAwait(false);
+                if (committed.IsFailure) return Result<StoredBlobInfo>.Failure(committed);
             }
 
             return Result<StoredBlobInfo>.Success(ToInfo(blob));
@@ -873,6 +876,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
 
             if (blob is null)
             {
+                // An acknowledgement retry succeeds without deleting again while the key remains absent.
                 if (transaction is not null)
                 {
                     await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
@@ -949,6 +953,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         var dbContext = lease.Context;
         var deleted = 0;
         var deletedKeys = new List<BlobKey>();
+        var attempted = new HashSet<Guid>();
         var skipped = 0;
         var batches = 0;
         (DateTimeOffset ExpiresAt, Guid Id)? cursor = null;
@@ -971,9 +976,20 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
                 batches++;
                 foreach (var blob in candidates)
                 {
+                    if (!attempted.Add(blob.Id))
+                    {
+                        dbContext.Entry(blob).State = EntityState.Detached;
+                        continue;
+                    }
+
                     var key = new BlobKey(blob.Container, blob.Name);
                     using var mutationGate = await AcquireMutationGateAsync(dbContext, key, cancellationToken).ConfigureAwait(false);
                     await using var transaction = await this.BeginTransactionIfSupportedAsync(dbContext, cancellationToken).ConfigureAwait(false);
+                    if (dbContext.Entry(blob).State == EntityState.Detached)
+                    {
+                        dbContext.Attach(blob);
+                    }
+
                     List<StorageBlobChunk> chunks = null;
 
                     try
@@ -989,7 +1005,8 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
                             }
                         }
 
-                        if (!await this.TryAcquireLeaseAsync(dbContext, blob, cancellationToken, throwOnConcurrency: true).ConfigureAwait(false))
+                        if (!await this.TryAcquireLeaseAsync(dbContext, blob, cancellationToken, throwOnConcurrency: true,
+                                expiresOnOrBefore: request.ExpiresOnOrBefore).ConfigureAwait(false))
                         {
                             dbContext.Entry(blob).State = EntityState.Detached;
                             skipped++;
@@ -1439,7 +1456,8 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         }
     }
 
-    private async Task<bool> TryAcquireLeaseAsync(TContext dbContext, StorageBlob blob, CancellationToken cancellationToken, bool reload = true, bool throwOnConcurrency = false)
+    private async Task<bool> TryAcquireLeaseAsync(TContext dbContext, StorageBlob blob, CancellationToken cancellationToken,
+        bool reload = true, bool throwOnConcurrency = false, DateTimeOffset? expiresOnOrBefore = null)
     {
         var now = this.timeProvider.GetUtcNow();
         var owner = this.GetLeaseOwner();
@@ -1450,10 +1468,16 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
             var currentVersion = blob.ConcurrencyVersion;
             var leaseId = Guid.NewGuid().ToString("N");
             var nextVersion = Guid.NewGuid();
-            var affected = await dbContext.StorageBlobs
+            var candidates = dbContext.StorageBlobs
                 .Where(e => e.Id == blob.Id &&
                     e.ConcurrencyVersion == currentVersion &&
-                    (e.LeaseAcquiredUntil == null || e.LeaseAcquiredUntil < now))
+                    (e.LeaseAcquiredUntil == null || e.LeaseAcquiredUntil < now));
+            if (expiresOnOrBefore is { } cutoff)
+            {
+                candidates = candidates.Where(e => e.ExpiresAt != null && e.ExpiresAt <= cutoff);
+            }
+
+            var affected = await candidates
                 .ExecuteUpdateAsync(setters => setters
                         .SetProperty(e => e.LeaseId, _ => leaseId)
                         .SetProperty(e => e.LeaseAcquiredBy, _ => owner)

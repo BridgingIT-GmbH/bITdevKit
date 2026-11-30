@@ -17,8 +17,10 @@ using Npgsql;
 /// <summary>Verifies EF Blob Storage reliability on disposable relational databases.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~EntityFrameworkBlobReliabilityTests</code></example>
 [IntegrationTest("Infrastructure")]
-public sealed class EntityFrameworkBlobReliabilityTests
+public sealed partial class EntityFrameworkBlobReliabilityTests(ITestOutputHelper output)
 {
+    private readonly ITestOutputHelper output = output;
+
     /// <summary>Verifies that inline and streamed SQL Server downloads honor the caller's transaction.</summary>
     /// <example><code>await tests.DownloadAsync_WithAmbientTransaction_ReadsInlineAndChunkedContent(IsolationLevel.ReadCommitted);</code></example>
     [Theory]
@@ -62,29 +64,29 @@ public sealed class EntityFrameworkBlobReliabilityTests
     }
 
     /// <summary>Verifies that enumeration and deletion stay in the exact requested container.</summary>
-    /// <example><code>await tests.DeleteByPrefixAsync_CaseDistinctContainers_DeletesOnlyRequestedContainer("sqlserver", true, false);</code></example>
+    /// <example><code>await tests.DeleteByPrefixAsync_DistinctContainers_DeletesOnlyRequestedContainer("sqlserver", true, false);</code></example>
     [Theory]
     [InlineData("sqlserver", false, false)]
     [InlineData("sqlserver", true, false)]
     [InlineData("sqlserver", false, true)]
     [InlineData("postgres", false, false)]
     [InlineData("sqlite", false, false)]
-    public Task DeleteByPrefixAsync_CaseDistinctContainers_DeletesOnlyRequestedContainer(string engine, bool pooled, bool binary) =>
+    public Task DeleteByPrefixAsync_DistinctContainers_DeletesOnlyRequestedContainer(string engine, bool pooled, bool binary) =>
         StorageReliabilityDatabase.RunAsync(engine, async (services, _) =>
         {
             await using var scope = services.CreateAsyncScope();
             var sut = CreateClient(scope.ServiceProvider);
-            var intended = new BlobKey("cleanup", "tmp/one");
-            var adjacent = new BlobKey("Cleanup", "tmp/two");
+            var intended = new BlobKey("cléanup", "tmp/one");
+            var adjacent = new BlobKey("cle\u0301anup", "tmp/two");
             await UploadAsync(sut, intended, [1]);
             await UploadAsync(sut, adjacent, [2]);
 
-            var page = Value(await sut.ListPageAsync(new BlobQuery { Container = intended.Container, Prefix = "tmp/" }));
+            var page = Value(await sut.ListPageAsync(new BlobQuery { Container = " CLÉANUP ", Prefix = " TMP/ " }));
             page.Items.Select(item => item.Key).ShouldBe([intended]);
-            var filtered = Value(await sut.ListPageAsync(new BlobFilterScope(intended.Container, "tmp/"), new FilterModel(), null));
+            var filtered = Value(await sut.ListPageAsync(new BlobFilterScope(" CLÉANUP ", " TMP/ "), new FilterModel(), null));
             filtered.Items.Select(item => item.Key).ShouldBe([intended]);
-            Value(await sut.DeleteByPrefixAsync(intended.Container, "tmp/", new() { DryRun = true })).CandidateCount.ShouldBe(1);
-            Value(await sut.DeleteByPrefixAsync(intended.Container, "tmp/", new())).DeletedCount.ShouldBe(1);
+            Value(await sut.DeleteByPrefixAsync(" CLÉANUP ", " TMP/ ", new() { DryRun = true })).CandidateCount.ShouldBe(1);
+            Value(await sut.DeleteByPrefixAsync(" CLÉANUP ", " TMP/ ", new())).DeletedCount.ShouldBe(1);
             Value(await sut.ExistsAsync(intended)).ShouldBeFalse();
             Value(await sut.ExistsAsync(adjacent)).ShouldBeTrue();
         }, pooled, binary);
@@ -103,10 +105,13 @@ public sealed class EntityFrameworkBlobReliabilityTests
             await using var scope = services.CreateAsyncScope();
             var sut = CreateClient(scope.ServiceProvider);
             var dimensions = Value(BlobDimensions.Create(new Dictionary<string, object> { ["year"] = 2026 }));
-            string[] expected = ["key/A", "key/B", "key/a"];
+            string[] expected = ["key/b", "key/e\u0301", "key/é"];
             foreach (var name in expected)
                 await UploadAsync(sut, new("scope", name), [1], dimensions);
-            await UploadAsync(sut, new("Scope", "key/other"), [1], dimensions);
+            await UploadAsync(sut, new("scope-other", "key/other"), [1], dimensions);
+            var context = scope.ServiceProvider.GetRequiredService<StorageReliabilityDatabase.Context>();
+            var equalNames = await context.StorageBlobs.CountAsync(blob => blob.Name == "key/é");
+            equalNames.ShouldBe(engine == "sqlserver" && !binary ? 2 : 1);
 
             var predicate = Value(BlobDimensionPredicate.Create("year", BlobDimensionOperator.Equal, 2026));
             foreach (var (prefix, filter) in new (string, BlobDimensionFilter)[]
@@ -145,6 +150,37 @@ public sealed class EntityFrameworkBlobReliabilityTests
                 cursor.ShouldBeNull();
             }
         }, pooled, binary);
+
+    /// <summary>Preserves the hash tie-breaker for distinct ASCII names that the SQL Server collation equates.</summary>
+    /// <example><code>await tests.ListPageAsync_AsciiCollationTies_UsesHashOrder();</code></example>
+    [Fact]
+    public Task ListPageAsync_AsciiCollationTies_UsesHashOrder() =>
+        StorageReliabilityDatabase.RunAsync("sqlserver", async (services, _) =>
+        {
+            await using var scope = services.CreateAsyncScope();
+            var sut = CreateClient(scope.ServiceProvider);
+            var plain = new BlobKey("scope", "key/ab");
+            var withNull = new BlobKey("scope", "key/a\0b");
+            await UploadAsync(sut, plain, [1]);
+            await UploadAsync(sut, withNull, [2]);
+
+            withNull.Name.All(char.IsAscii).ShouldBeTrue();
+            string.Equals(plain.Name, withNull.Name, StringComparison.OrdinalIgnoreCase).ShouldBeFalse();
+            var context = scope.ServiceProvider.GetRequiredService<StorageReliabilityDatabase.Context>();
+            var expected = await context.StorageBlobs.Where(blob => blob.Name == plain.Name)
+                .OrderBy(blob => blob.NameHash).Select(blob => blob.Name).ToArrayAsync();
+            expected.Length.ShouldBe(2);
+
+            var first = Value(await sut.ListPageAsync(new BlobQuery { Container = "scope", Prefix = "key/", Take = 1 }));
+            first.Items.ShouldHaveSingleItem().Key.Name.ShouldBe(expected[0]);
+            first.ContinuationToken.ShouldNotBeNull();
+            var second = Value(await sut.ListPageAsync(new BlobQuery
+            {
+                Container = "scope", Prefix = "key/", Take = 1, ContinuationToken = first.ContinuationToken
+            }));
+            second.Items.ShouldHaveSingleItem().Key.Name.ShouldBe(expected[1]);
+            second.ContinuationToken.ShouldBeNull();
+        });
 
     /// <summary>Prevents an open stream from returning chunks of a replacement blob.</summary>
     /// <example><code>await tests.DownloadAsync_OverwriteDuringRead_RejectsReplacementChunks("sqlite", false);</code></example>
@@ -211,7 +247,7 @@ public sealed class EntityFrameworkBlobReliabilityTests
         {
             await using var scope = services.CreateAsyncScope();
             var client = CreateClient(scope.ServiceProvider);
-            var sut = new RetryBlobStoreClientBehavior(client, new() { Attempts = 2, Backoff = TimeSpan.Zero });
+            var sut = new RetryBlobStoreClientBehavior(client, new() { Attempts = 3, Backoff = TimeSpan.Zero });
             var key = new BlobKey("uploads", "committed");
             using var content = new MemoryStream([7, 8]);
             var started = fault.Started;
@@ -241,12 +277,14 @@ public sealed class EntityFrameworkBlobReliabilityTests
     }
 
     /// <summary>Verifies that an isolated failure leaves the remaining sweep budget available.</summary>
-    /// <example><code>await tests.SweepExpiredAsync_BlockedOldestCandidate_AdvancesAndDefers("sqlite");</code></example>
+    /// <example><code>await tests.SweepExpiredAsync_BlockedOldestCandidate_AdvancesAndDefers("sqlite", 1);</code></example>
     [Theory]
-    [InlineData("sqlserver")]
-    [InlineData("postgres")]
-    [InlineData("sqlite")]
-    public Task SweepExpiredAsync_BlockedOldestCandidate_AdvancesAndDefers(string engine)
+    [InlineData("sqlserver", 1)]
+    [InlineData("sqlserver", 3)]
+    [InlineData("postgres", 1)]
+    [InlineData("postgres", 3)]
+    [InlineData("sqlite", 1)]
+    public Task SweepExpiredAsync_BlockedOldestCandidate_AdvancesAndDefers(string engine, int batchSize)
     {
         var fault = new BlobSaveFault();
         return StorageReliabilityDatabase.RunAsync(engine, async (services, _) =>
@@ -261,12 +299,14 @@ public sealed class EntityFrameworkBlobReliabilityTests
             await UploadAsync(client, blocked, [1], expiresAt: cutoff.AddMinutes(-2));
             await UploadAsync(client, first, [2], expiresAt: cutoff.AddMinutes(-1));
             await UploadAsync(client, second, [3], expiresAt: cutoff.AddMinutes(-1));
-            var request = new BlobRetentionSweepRequest { ExpiresOnOrBefore = cutoff, BatchSize = 1, MaxBatches = 3 };
+            var request = new BlobRetentionSweepRequest { ExpiresOnOrBefore = cutoff, BatchSize = batchSize, MaxBatches = 3 };
             fault.BlockedDelete = blocked;
 
             var sweep = Value(await sut.SweepExpiredAsync(request));
 
             sweep.SkippedCount.ShouldBe(1);
+            fault.BlockedDeleteAttempts.ShouldBe(1);
+            fault.LaterSaveTrackedBlockedOwner.ShouldBeFalse();
             sweep.DeletedKeys.OrderBy(key => key.Name).ShouldBe([first, second]);
             Value(await client.ExistsAsync(blocked)).ShouldBeTrue();
             Value(await client.ExistsAsync(first)).ShouldBeFalse();
@@ -331,6 +371,18 @@ public sealed class EntityFrameworkBlobReliabilityTests
 
     private sealed class BlobSaveFault : SaveChangesInterceptor
     {
+        /// <summary>Gets the number of owner deletes sent to the change tracker.</summary>
+        /// <example><code>fault.DeleteAttempts.ShouldBe(1);</code></example>
+        public int DeleteAttempts { get; private set; }
+
+        /// <summary>Gets the number of failed delete attempts on the selected owner.</summary>
+        /// <example><code>fault.BlockedDeleteAttempts.ShouldBe(1);</code></example>
+        public int BlockedDeleteAttempts { get; private set; }
+
+        /// <summary>Gets whether any subsequent save still tracked the selected owner.</summary>
+        /// <example><code>fault.LaterSaveTrackedBlockedOwner.ShouldBeFalse();</code></example>
+        public bool LaterSaveTrackedBlockedOwner { get; private set; }
+
         public bool RejectNextSave { get; set; }
 
         public BlobKey BlockedDelete { get; set; }
@@ -344,10 +396,17 @@ public sealed class EntityFrameworkBlobReliabilityTests
                 throw new TimeoutException("The test failed before commit.");
             }
 
-            if (this.BlockedDelete is { } key && eventData.Context.ChangeTracker.Entries<StorageBlob>().Any(entry =>
-                entry.State == EntityState.Deleted && entry.Entity.Container == key.Container && entry.Entity.Name == key.Name))
+            var owners = eventData.Context.ChangeTracker.Entries<StorageBlob>().ToArray();
+            this.DeleteAttempts += owners.Count(entry => entry.State == EntityState.Deleted);
+            if (this.BlockedDelete is { } key && owners.FirstOrDefault(entry =>
+                entry.Entity.Container == key.Container && entry.Entity.Name == key.Name) is { } blocked)
             {
-                throw new TimeoutException("The selected blob is temporarily blocked.");
+                this.LaterSaveTrackedBlockedOwner |= this.BlockedDeleteAttempts > 0;
+                if (blocked.State == EntityState.Deleted)
+                {
+                    this.BlockedDeleteAttempts++;
+                    throw new TimeoutException("The selected blob is temporarily blocked.");
+                }
             }
 
             return ValueTask.FromResult(result);

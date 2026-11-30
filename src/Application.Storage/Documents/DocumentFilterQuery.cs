@@ -42,6 +42,7 @@ public sealed class DocumentFilterQuery
     public const string Purpose = "document-filter-search";
 
     /// <summary>Validates a request and binds any continuation to its normalized filter, scope, and ordering.</summary>
+    /// <example><code>var result = DocumentFilterQuery.Prepare(new(" Customers "), filter, null, "ef", "billing", documentType, options, capabilities, protector);</code></example>
     public static Result<(DocumentFilterQuery Query, int PageSize, string Hash)> Prepare(
         DocumentFilterScope scope, FilterModel filter, string token, string providerName, string clientName,
         string documentType, DocumentStoreOptions options, DocumentStoreProviderCapabilities capabilities, IContinuationTokenProtector protector)
@@ -55,10 +56,13 @@ public sealed class DocumentFilterQuery
 
         try
         {
-            if (scope is null || scope.PartitionKey is not null && !StorageFilterQuery.IsKey(scope.PartitionKey, 256) ||
-                scope.RowKeyPrefix is not null && (scope.PartitionKey is null || !StorageFilterQuery.IsKey(scope.RowKeyPrefix, 256)))
+            var partition = DocumentKey.Normalize(scope?.PartitionKey);
+            var rowKeyPrefix = DocumentKey.Normalize(scope?.RowKeyPrefix);
+            if (scope is null || partition is not null && !StorageFilterQuery.IsKey(partition, 256) ||
+                rowKeyPrefix is not null && (partition is null || !StorageFilterQuery.IsKey(rowKeyPrefix, 256)))
                 throw new ArgumentException("Invalid document partition or row-key prefix.");
 
+            scope = new(partition, rowKeyPrefix, scope.AllowFullScan);
             var size = StorageFilterQuery.PageSize(filter, options.DefaultTake, options.MaxTake);
             var order = StorageFilterQuery.Order(filter, ["PartitionKey", "RowKey"], "PartitionKeyHash", "RowKeyHash");
             var criteria = StorageFilterQuery.Parse<DocumentDimensionFilter>(filter, ParseLeaf);
@@ -110,7 +114,7 @@ public sealed class DocumentFilterQuery
             if (criterion.Field is not ("PartitionKey" or "RowKey"))
                 throw new ArgumentException("Unknown storage filter field.");
 
-            var key = StorageFilterQuery.ReadKey(criterion, 256, true);
+            var key = StorageFilterQuery.ReadKey(criterion, 256, true, DocumentKey.Normalize);
             var anchored = criterion.Field == "PartitionKey" && criterion.Operator == FilterOperator.Equal;
             return new(criterion.Field, criterion.Operator, key, null, anchored);
         }

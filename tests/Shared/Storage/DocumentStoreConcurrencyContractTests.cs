@@ -10,12 +10,39 @@ using Shouldly;
 using Xunit;
 
 /// <summary>Defines whole-document optimistic concurrency requirements for raw storage providers.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~DocumentStoreConcurrencyContractTests</code></example>
 public abstract class DocumentStoreConcurrencyContractTests
 {
     private static readonly DocumentTypeIdentity DocumentType = DocumentTypeIdentity.For<ContractDocument>();
 
     /// <summary>Creates an isolated provider using the implementing test project's normal fixture.</summary>
     protected abstract IDocumentStoreProvider CreateProvider();
+
+    /// <summary>Verifies that key variants address the same document and version across provider operations.</summary>
+    /// <example><code>await tests.UpsertAsync_WithEquivalentKeySpellings_UsesOneDocument();</code></example>
+    [Fact]
+    public async Task UpsertAsync_WithEquivalentKeySpellings_UsesOneDocument()
+    {
+        var sut = this.CreateProvider();
+        var key = CreateKey();
+        var alias = new DocumentKey(" CONCURRENCY ", $" {key.RowKey.ToUpperInvariant()} ");
+        var original = await sut.UpsertAsync(DocumentType, Write(alias, "original"));
+        original.IsSuccess.ShouldBeTrue();
+
+        var stored = await ReadAsync(sut, key);
+        var duplicate = Write(key, "duplicate") with { Options = new() { CreateOnly = true } };
+        var conflict = await sut.UpsertAsync(DocumentType, duplicate);
+        var replacement = await sut.UpsertAsync(DocumentType, Write(key, "replacement", original.Value.ETag));
+
+        stored.Key.PartitionKey.ShouldBe("concurrency");
+        stored.Key.RowKey.ShouldBe(key.RowKey);
+        stored.Content.ShouldBe(Encoding.UTF8.GetBytes("original"));
+        conflict.HasError<DocumentStoreConflictError>().ShouldBeTrue();
+        replacement.IsSuccess.ShouldBeTrue();
+        (await ReadAsync(sut, alias)).Content.ShouldBe(Encoding.UTF8.GetBytes("replacement"));
+        (await sut.DeleteAsync(DocumentType, alias, new() { IfMatchETag = replacement.Value.ETag })).IsSuccess.ShouldBeTrue();
+        (await sut.ExistsAsync(DocumentType, key, DateTimeOffset.UtcNow)).Value.ShouldBeFalse();
+    }
 
     [Fact]
     public async Task UpsertAsync_MatchingThenStaleVersion_PreservesCommittedDocument()

@@ -2,6 +2,14 @@
 
 This changelog includes unreleased changes on `main` and the full tagged release history from the `main` branch.
 
+## [Unreleased]
+
+- Blob Storage and Document Storage trim and lowercase logical keys with invariant casing. Exact lookups, queries, and continuation tokens accept equivalent spellings and return canonical keys.
+- EF Blob Storage returns an indeterminate result when a property update commit cannot be confirmed, preventing a retry with a stale ETag.
+- EF Blob Storage uses a separate SQL Server discovery read for retention and rechecks the candidate version and expiry before deleting.
+- Added an opt-in SQL Server stress test for inline blob read consistency under concurrent replacement, with and without read-committed snapshot isolation.
+- Qualified EF blob paging on SQL Server, PostgreSQL, and SQLite. The provider retains name and hash ordering to preserve collation ties without the cost of a database tie check.
+
 ## [10.0.135] - 2026-11-26
 
 - Fixed EF Blob Storage downloads to honor caller-owned SQL Server transactions.

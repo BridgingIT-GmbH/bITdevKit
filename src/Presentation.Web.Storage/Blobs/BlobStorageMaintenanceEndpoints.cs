@@ -201,14 +201,14 @@ public sealed partial class BlobStorageMaintenanceEndpoints(
         {
             return Results.Ok(new BlobStorageExistsResponseModel
             {
-                Container = container,
-                Name = name,
+                Container = key.Container,
+                Name = key.Name,
                 Exists = result.Value
             });
         }
 
         return IsNotFound(result)
-            ? Results.Ok(new BlobStorageExistsResponseModel { Container = container, Name = name, Exists = false })
+            ? Results.Ok(new BlobStorageExistsResponseModel { Container = key.Container, Name = key.Name, Exists = false })
             : MapFailure(result, $"{container}/{name}");
     }
 

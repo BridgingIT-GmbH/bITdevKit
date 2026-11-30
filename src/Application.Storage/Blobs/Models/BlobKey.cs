@@ -6,7 +6,7 @@
 namespace BridgingIT.DevKit.Application.Storage;
 
 /// <summary>
-/// Identifies a blob by logical container and name.
+/// Identifies a blob by its case-insensitive, trimmed container and name.
 /// </summary>
 /// <example>
 /// <code>
@@ -15,6 +15,9 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed record BlobKey
 {
+    private readonly string container;
+    private readonly string name;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="BlobKey" /> class.
     /// </summary>
@@ -32,22 +35,36 @@ public sealed record BlobKey
     }
 
     /// <summary>
-    /// Gets the logical top-level blob container.
+    /// Gets the trimmed, lowercase logical container.
     /// </summary>
     /// <example>
     /// <code>
     /// var container = key.Container;
     /// </code>
     /// </example>
-    public string Container { get; init; }
+    public string Container
+    {
+        get => this.container;
+        init => this.container = Normalize(value);
+    }
 
     /// <summary>
-    /// Gets the path-like blob name inside the container.
+    /// Gets the trimmed, lowercase blob name inside the container.
     /// </summary>
     /// <example>
     /// <code>
     /// var name = key.Name;
     /// </code>
     /// </example>
-    public string Name { get; init; }
+    public string Name
+    {
+        get => this.name;
+        init => this.name = Normalize(value);
+    }
+
+    /// <summary>Trims surrounding whitespace and lowercases a blob identifier using the invariant culture.</summary>
+    /// <param name="value">The container, name, or prefix to normalize.</param>
+    /// <returns>The canonical identifier, or null when the input is null.</returns>
+    /// <example><code>var container = BlobKey.Normalize(" Reports "); // reports</code></example>
+    public static string Normalize(string value) => value?.Trim().ToLowerInvariant();
 }

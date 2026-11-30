@@ -21,6 +21,9 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed class BlobContinuationToken
 {
+    private readonly string container;
+    private readonly string name;
+
     /// <summary>
     /// Gets the provider discriminator.
     /// </summary>
@@ -52,24 +55,32 @@ public sealed class BlobContinuationToken
     public string QueryHash { get; init; }
 
     /// <summary>
-    /// Gets the token container context.
+    /// Gets the canonical token container context.
     /// </summary>
     /// <example>
     /// <code>
     /// var container = token.Container;
     /// </code>
     /// </example>
-    public string Container { get; init; }
+    public string Container
+    {
+        get => this.container;
+        init => this.container = BlobKey.Normalize(value);
+    }
 
     /// <summary>
-    /// Gets the last returned blob name for keyset-based paging.
+    /// Gets the canonical name of the last blob returned by keyset-based paging.
     /// </summary>
     /// <example>
     /// <code>
     /// var name = token.Name;
     /// </code>
     /// </example>
-    public string Name { get; init; }
+    public string Name
+    {
+        get => this.name;
+        init => this.name = BlobKey.Normalize(value);
+    }
 
     /// <summary>
     /// Gets provider-native continuation state.

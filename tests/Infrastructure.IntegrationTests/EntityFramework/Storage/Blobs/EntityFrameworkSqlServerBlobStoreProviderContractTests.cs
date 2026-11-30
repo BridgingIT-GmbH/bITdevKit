@@ -25,7 +25,7 @@ public sealed class EntityFrameworkSqlServerBlobStoreProviderContractTests(
     public async Task ListContainersAsync_WithMixedCaseAndPunctuation_ReturnsOrdinalOrder()
     {
         var sut = this.CreateClient();
-        foreach (var container in new[] { "a", "B", "_x" })
+        foreach (var container in new[] { "a", "B", " b ", "_x", "café", "cafe\u0301" })
         {
             var uploaded = await sut.UploadAsync(CreateUpload(new BlobKey(container, "report.txt"), "report"));
             uploaded.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, uploaded.Errors.Select(error => error.Message)));
@@ -35,7 +35,7 @@ public sealed class EntityFrameworkSqlServerBlobStoreProviderContractTests(
         var result = await catalog.ListContainersAsync();
 
         result.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, result.Errors.Select(error => error.Message)));
-        result.Value.ShouldBe(["B", "_x", "a"]);
+        result.Value.ShouldBe(["_x", "a", "b", "cafe\u0301", "café"]);
     }
 }
 

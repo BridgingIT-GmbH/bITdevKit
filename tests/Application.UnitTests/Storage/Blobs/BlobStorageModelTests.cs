@@ -5,12 +5,93 @@
 
 namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 
+using System.Globalization;
 using System.Reflection;
 using Application.Storage;
 
+/// <summary>Verifies the public Blob Storage models and their validation rules.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStorageModelTests</code></example>
 [UnitTest("Application")]
 public class BlobStorageModelTests
 {
+    /// <summary>Verifies that each construction path produces the same logical key.</summary>
+    /// <example><code>new BlobStorageModelTests().BlobKey_WithDifferentSpellings_UsesOneIdentity();</code></example>
+    [Fact]
+    public void BlobKey_WithDifferentSpellings_UsesOneIdentity()
+    {
+        var culture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
+            var sut = new BlobKey("\u00a0REPORTS\t", " Q1/INVOICE  42.PDF ");
+            var initialized = new BlobKey(null, null) { Container = "reports", Name = "q1/invoice  42.pdf" };
+            var copied = new BlobKey("other", "other") with { Container = " Reports ", Name = "Q1/Invoice  42.PDF\t" };
+
+            sut.Container.ShouldBe("reports");
+            sut.Name.ShouldBe("q1/invoice  42.pdf");
+            sut.ShouldBe(initialized);
+            sut.ShouldBe(copied);
+            sut.GetHashCode().ShouldBe(copied.GetHashCode());
+            new HashSet<BlobKey> { sut, initialized, copied }.ShouldHaveSingleItem();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+
+        var invalid = new BlobKey(null, " \t");
+        invalid.Container.ShouldBeNull();
+        invalid.Name.ShouldBeEmpty();
+        BlobKeyValidator.Validate(invalid).HasError<BlobStoreValidationError>().ShouldBeTrue();
+    }
+
+    /// <summary>Verifies canonical query values and validation after trimming.</summary>
+    /// <example><code>new BlobStorageModelTests().BlobQuery_WithDifferentSpellings_UsesCanonicalQuery();</code></example>
+    [Fact]
+    public void BlobQuery_WithDifferentSpellings_UsesCanonicalQuery()
+    {
+        var sut = new BlobQuery { Container = " REPORTS ", Prefix = "\u00a0 Q1/PDF  FILE " };
+        var built = BlobQueries.Query().InContainer("reports").WithPrefix(" q1/pdf  file ").Build();
+        sut.Container.ShouldBe("reports");
+        sut.Prefix.ShouldBe("q1/pdf  file");
+        BlobQueryHash.Compute(sut).ShouldBe(BlobQueryHash.Compute(built));
+
+        var invalid = new BlobQuery { Container = "\t ", Prefix = null };
+        invalid.Container.ShouldBeEmpty();
+        invalid.Prefix.ShouldBeNull();
+        new BlobQuery().Container.ShouldBeNull();
+        var capabilities = new BlobStoreProviderCapabilities { SupportsContinuationPaging = true, SupportsFullContainerScan = true };
+        BlobQueryValidator.NormalizeAndValidate("test", invalid, new(), capabilities)
+            .HasError<BlobStoreValidationError>().ShouldBeTrue();
+
+        var blank = new BlobQuery { Container = "reports", Prefix = " \t" };
+        blank.Prefix.ShouldBeEmpty();
+        BlobQueryValidator.NormalizeAndValidate("test", blank, new() { AllowFullScans = true }, capabilities)
+            .HasError<BlobStoreQueryTooBroadError>().ShouldBeTrue();
+    }
+
+    /// <summary>Verifies canonical logical positions and unchanged native provider state.</summary>
+    /// <example><code>new BlobStorageModelTests().BlobContinuationToken_WithLogicalPosition_UsesCanonicalKey();</code></example>
+    [Fact]
+    public void BlobContinuationToken_WithLogicalPosition_UsesCanonicalKey()
+    {
+        var token = BlobContinuationTokenSerializer.Serialize(new BlobContinuationToken
+        {
+            Provider = "provider",
+            QueryHash = "query-hash",
+            Container = " REPORTS ",
+            Name = " Q1.PDF ",
+            NativeToken = " Provider State "
+        });
+
+        token.IsSuccess.ShouldBeTrue();
+        var sut = BlobContinuationTokenSerializer.Deserialize(token.Value);
+        sut.IsSuccess.ShouldBeTrue();
+        sut.Value.Container.ShouldBe("reports");
+        sut.Value.Name.ShouldBe("q1.pdf");
+        sut.Value.NativeToken.ShouldBe(" Provider State ");
+    }
+
     [Fact]
     public void BlobKey_WithContainerAndName_StoresValues()
     {

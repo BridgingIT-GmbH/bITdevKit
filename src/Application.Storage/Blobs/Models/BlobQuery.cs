@@ -20,28 +20,39 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed class BlobQuery
 {
+    private readonly string container;
+    private readonly string prefix;
+
     /// <summary>Gets optional predicates over explicitly indexed Dimensions.</summary>
     public BlobDimensionFilter DimensionFilter { get; init; }
 
     /// <summary>
-    /// Gets the container to list.
+    /// Gets the trimmed, lowercase container to list.
     /// </summary>
     /// <example>
     /// <code>
     /// var container = query.Container;
     /// </code>
     /// </example>
-    public string Container { get; init; }
+    public string Container
+    {
+        get => this.container;
+        init => this.container = BlobKey.Normalize(value);
+    }
 
     /// <summary>
-    /// Gets the optional name prefix used to constrain listing.
+    /// Gets the optional trimmed, lowercase name prefix used to constrain listing.
     /// </summary>
     /// <example>
     /// <code>
     /// var prefix = query.Prefix;
     /// </code>
     /// </example>
-    public string Prefix { get; init; }
+    public string Prefix
+    {
+        get => this.prefix;
+        init => this.prefix = BlobKey.Normalize(value);
+    }
 
     /// <summary>
     /// Gets the requested page size when supplied.

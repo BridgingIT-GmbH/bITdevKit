@@ -269,13 +269,20 @@ public static class BlobTransferStorageExtensions
             return Result<BlobDeletePrefixResult>.Failure(new ArgumentError("Blob client cannot be null."));
         }
 
-        if (string.IsNullOrWhiteSpace(container))
+        options ??= new BlobDeletePrefixOptions();
+        var query = new BlobQuery
+        {
+            Container = container,
+            Prefix = prefix,
+            Take = options.Take,
+            AllowFullScan = options.AllowFullScan
+        };
+        if (string.IsNullOrEmpty(query.Container))
         {
             return Result<BlobDeletePrefixResult>.Failure(new BlobStoreValidationError("Container is required."));
         }
 
-        options ??= new BlobDeletePrefixOptions();
-        if (string.IsNullOrEmpty(prefix) && !options.AllowFullScan)
+        if (string.IsNullOrEmpty(query.Prefix) && !query.AllowFullScan)
         {
             return Result<BlobDeletePrefixResult>.Failure(new BlobStoreQueryTooBroadError("DeleteByPrefixAsync requires a prefix unless full scan is explicitly approved."));
         }
@@ -285,13 +292,6 @@ public static class BlobTransferStorageExtensions
             return Result<BlobDeletePrefixResult>.Failure(new BlobStoreValidationError("MaxItems must be greater than zero when supplied."));
         }
 
-        var query = new BlobQuery
-        {
-            Container = container,
-            Prefix = prefix,
-            Take = options.Take,
-            AllowFullScan = options.AllowFullScan
-        };
         var candidateNames = new List<string>();
         var failures = new List<string>();
         var candidateCount = 0;
@@ -342,8 +342,8 @@ public static class BlobTransferStorageExtensions
 
         var result = new BlobDeletePrefixResult
         {
-            Container = container,
-            Prefix = prefix,
+            Container = query.Container,
+            Prefix = query.Prefix,
             DryRun = options.DryRun,
             CandidateCount = candidateCount,
             DeletedCount = deleted,

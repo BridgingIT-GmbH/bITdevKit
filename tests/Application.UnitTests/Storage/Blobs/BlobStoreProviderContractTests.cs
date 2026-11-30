@@ -9,11 +9,58 @@ using System.Reflection;
 using System.Text;
 using Application.Storage;
 
+/// <summary>Defines provider-independent Blob Storage behavior.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStoreProviderContractTests</code></example>
 public abstract class BlobStoreProviderContractTests
 {
     protected abstract string ProviderName { get; }
 
     protected abstract IBlobStoreProvider CreateProvider(BlobStoreOptions options = null);
+
+    /// <summary>Verifies that equivalent key spellings address a single versioned blob.</summary>
+    /// <example><code>await tests.UploadAsync_WithEquivalentKeySpellings_UsesOneBlob();</code></example>
+    [Fact]
+    public async Task UploadAsync_WithEquivalentKeySpellings_UsesOneBlob()
+    {
+        var sut = this.CreateClient();
+        var key = new BlobKey("reports", "q1.pdf");
+        var alias = new BlobKey(" REPORTS ", " Q1.PDF ");
+        var first = await sut.UploadAsync(CreateUpload(new("Reports", "Q1.PDF"), "original"));
+        first.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, first.Errors.Select(error => error.Message)));
+        var exists = await sut.ExistsAsync(key);
+        exists.IsSuccess.ShouldBeTrue();
+        exists.Value.ShouldBeTrue();
+
+        var batch = await sut.DownloadBytesManyAsync([key, alias]);
+        batch.IsSuccess.ShouldBeTrue();
+        batch.Value.Count.ShouldBe(2);
+        foreach (var download in batch.Value)
+        {
+            download.Result.IsSuccess.ShouldBeTrue();
+            download.Result.Value.Info.Key.Container.ShouldBe("reports");
+            download.Result.Value.Info.Key.Name.ShouldBe("q1.pdf");
+            Encoding.UTF8.GetString(download.Result.Value.Bytes).ShouldBe("original");
+        }
+
+        using var duplicateContent = new MemoryStream([1]);
+        (await sut.UploadAsync(new() { Key = alias, Content = duplicateContent, OverwriteMode = BlobOverwriteMode.FailIfExists }))
+            .HasError<BlobStoreConflictError>().ShouldBeTrue();
+        var replaced = await sut.UploadAsync(CreateUpload(alias, "replacement"));
+        replaced.IsSuccess.ShouldBeTrue();
+        var stale = CreateUpload(key, "stale", ifMatchETag: first.Value.ETag);
+        (await sut.UploadAsync(stale)).HasError<BlobStoreConflictError>().ShouldBeTrue();
+
+        var listed = await sut.ListPageAsync(new BlobQuery { Container = " Reports ", Prefix = " Q1. " });
+        listed.IsSuccess.ShouldBeTrue();
+        listed.Value.Items.ShouldHaveSingleItem().Key.ShouldBe(key);
+        var replacement = await sut.DownloadBytesAsync(key);
+        replacement.IsSuccess.ShouldBeTrue();
+        Encoding.UTF8.GetString(replacement.Value.Bytes).ShouldBe("replacement");
+        (await sut.DeleteAsync(alias)).IsSuccess.ShouldBeTrue();
+        var deleted = await sut.ExistsAsync(key);
+        deleted.IsSuccess.ShouldBeTrue();
+        deleted.Value.ShouldBeFalse();
+    }
 
     [Fact]
     public async Task ExpiredBlob_ReadsTreatItAsMissingAndCreateOnlyReplacesIt()
@@ -290,6 +337,8 @@ public abstract class BlobStoreProviderContractTests
         AssertSameExpiration(page.Value.Items.Single().ExpiresAt, expiresAt);
     }
 
+    /// <summary>Verifies canonical container identity and ordinal catalog order.</summary>
+    /// <example><code>await tests.ListContainersAsync_AfterUploads_ReturnsDistinctOrdinalContainerNames();</code></example>
     [Fact]
     public async Task ListContainersAsync_AfterUploads_ReturnsDistinctOrdinalContainerNames()
     {
@@ -298,6 +347,7 @@ public abstract class BlobStoreProviderContractTests
         var catalog = client.ShouldBeAssignableTo<IBlobStoreContainerCatalog>();
         var first = await client.UploadAsync(CreateUpload(new BlobKey("contracts-secondary", "catalog-a.txt"), "a"));
         var second = await client.UploadAsync(CreateUpload(new BlobKey("contracts", "catalog-b.txt"), "b"));
+        (await client.UploadAsync(CreateUpload(new BlobKey(" CONTRACTS ", "catalog-c.txt"), "c"))).IsSuccess.ShouldBeTrue();
 
         // Act
         var result = await catalog.ListContainersAsync();
@@ -306,7 +356,8 @@ public abstract class BlobStoreProviderContractTests
         first.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, first.Errors.Select(error => error.Message)));
         second.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, second.Errors.Select(error => error.Message)));
         result.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, result.Errors.Select(error => error.Message)));
-        result.Value.ShouldContain("contracts");
+        result.Value.Where(container => string.Equals(container.Trim(), "contracts", StringComparison.OrdinalIgnoreCase))
+            .ShouldBe(["contracts"]);
         result.Value.ShouldContain("contracts-secondary");
         result.Value.ShouldBe(result.Value.Order(StringComparer.Ordinal).ToArray());
     }
@@ -769,6 +820,8 @@ public abstract class BlobStoreProviderContractTests
         result.Value.Items.ShouldContain(item => item.Key.Name == "full-scan-approved.txt");
     }
 
+    /// <summary>Resumes a provider token using a different spelling of the same query.</summary>
+    /// <example><code>await tests.ListPageAsync_WithContinuationToken_PagesAndBindsTokenToQuery();</code></example>
     [Fact]
     public async Task ListPageAsync_WithContinuationToken_PagesAndBindsTokenToQuery()
     {
@@ -787,8 +840,8 @@ public abstract class BlobStoreProviderContractTests
         });
         var second = await sut.ListPageAsync(new BlobQuery
         {
-            Container = "contracts",
-            Prefix = "paging/",
+            Container = " CONTRACTS ",
+            Prefix = " PAGING/ ",
             Take = 2,
             ContinuationToken = first.Value.ContinuationToken
         });

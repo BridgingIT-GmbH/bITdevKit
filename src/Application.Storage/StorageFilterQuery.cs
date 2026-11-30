@@ -140,7 +140,11 @@ public static class StorageFilterQuery
     }
 
     /// <summary>Validates a key comparison and reads its string operand.</summary>
-    public static string ReadKey(FilterCriteria filter, int maximumLength, bool supportsPrefix)
+    /// <example><code>var key = StorageFilterQuery.ReadKey(new FilterCriteria("Name", FilterOperator.Equal, "receipt.pdf"), 2048, true);</code></example>
+    public static string ReadKey(FilterCriteria filter, int maximumLength, bool supportsPrefix) =>
+        ReadKey(filter, maximumLength, supportsPrefix, null);
+
+    internal static string ReadKey(FilterCriteria filter, int maximumLength, bool supportsPrefix, Func<string, string> normalize)
     {
         if (filter.Operator is not (FilterOperator.Equal or FilterOperator.NotEqual) &&
             !(supportsPrefix && filter.Operator == FilterOperator.StartsWith))
@@ -149,6 +153,11 @@ public static class StorageFilterQuery
         }
 
         var key = filter.Value is JsonElement { ValueKind: JsonValueKind.String } json ? json.GetString() : filter.Value as string;
+        if (normalize is not null)
+        {
+            key = normalize(key);
+        }
+
         return IsKey(key, maximumLength) ? key : throw new ArgumentException("Invalid storage key operand.");
     }
 

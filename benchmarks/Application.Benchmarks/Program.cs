@@ -20,6 +20,12 @@ public static class Program
     /// <example><code>$env:BDK_CACHE_BENCH_TIMEOUT_SECONDS = '900'; dotnet run -c Release --project benchmarks/Application.Benchmarks -- --filter '*CacheProviderBenchmarks.GetHitAsync*'</code></example>
     public static void Main(string[] args)
     {
+        if (args.Contains("--blob-paging-qualification"))
+        {
+            StorageDimensionsQualification.RunBlobPagingAsync(args).GetAwaiter().GetResult();
+            return;
+        }
+
         if (args.Contains("--storage-random-reads") || args.Contains("--storage-item-writes"))
         {
             Environment.ExitCode = StorageDimensionsQualification.RunAsync(args).GetAwaiter().GetResult();

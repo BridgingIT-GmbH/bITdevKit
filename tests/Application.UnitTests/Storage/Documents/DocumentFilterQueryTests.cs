@@ -5,6 +5,8 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 
 using Application.Storage;
 
+/// <summary>Verifies how Document Storage prepares and binds FilterModel queries.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~DocumentFilterQueryTests</code></example>
 public sealed class DocumentFilterQueryTests
 {
     private static readonly DocumentStoreProviderCapabilities Capabilities = new()
@@ -13,6 +15,31 @@ public sealed class DocumentFilterQueryTests
         RowKeyPrefixMatch = DocumentQuerySupport.SupportedServerSide,
         Dimensions = new() { SupportsQueries = true }
     };
+
+    /// <summary>Verifies that FilterModel prepares and hashes canonical scope and key operands.</summary>
+    /// <example><code>new DocumentFilterQueryTests().Prepare_WithEquivalentKeySpellings_UsesCanonicalQuery();</code></example>
+    [Fact]
+    public void Prepare_WithEquivalentKeySpellings_UsesCanonicalQuery()
+    {
+        var expectedRow = new string('r', 256);
+        var paddedRow = $" {expectedRow.ToUpperInvariant()} ";
+        var filter = new FilterModel
+        {
+            Filters = [new("RowKey", FilterOperator.Equal, System.Text.Json.JsonSerializer.SerializeToElement(paddedRow))]
+        };
+        var canonical = new FilterModel { Filters = [new("RowKey", FilterOperator.Equal, expectedRow)] };
+
+        var sut = DocumentFilterQuery.Prepare(new(" INVOICES ", " R "), filter, null, "ef", "billing", "type",
+            new(), Capabilities, null);
+        var equivalent = DocumentFilterQuery.Prepare(new("invoices", "r"), canonical, null, "ef", "billing", "type",
+            new(), Capabilities, null);
+
+        sut.IsSuccess.ShouldBeTrue();
+        equivalent.IsSuccess.ShouldBeTrue();
+        sut.Value.Query.Scope.ShouldBe(new DocumentFilterScope("invoices", "r"));
+        sut.Value.Query.Criteria.Value.ShouldBe(expectedRow);
+        sut.Value.Hash.ShouldBe(equivalent.Value.Hash);
+    }
 
     [Fact]
     public void Prepare_ConfiguredPageSizeAndExplicitOrdering_UsesBoundedDefaultAndCompleteSeekOrder()

@@ -12,6 +12,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 
 [UnitTest("Application")]
+/// <summary>Verifies Blob Storage helpers that compose provider operations.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStorageConvenienceExtensionsTests</code></example>
 public sealed class BlobStorageConvenienceExtensionsTests
 {
     [Fact]
@@ -498,6 +500,8 @@ public sealed class BlobStorageConvenienceExtensionsTests
         overridden.Value.Target.ExpiresAt.ShouldBe(overriddenExpiration);
     }
 
+    /// <summary>Verifies that an equivalent destination key does not delete the source.</summary>
+    /// <example><code>await tests.MoveToAsync_WithSameClientAndKey_IsSuccessfulNoOp();</code></example>
     [Fact]
     public async Task MoveToAsync_WithSameClientAndKey_IsSuccessfulNoOp()
     {
@@ -511,7 +515,7 @@ public sealed class BlobStorageConvenienceExtensionsTests
         });
 
         // Act
-        var result = await client.MoveToAsync(key, client, key);
+        var result = await client.MoveToAsync(key, client, new BlobKey(" REPORTS ", " SAME.TXT "));
 
         // Assert
         result.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, result.Errors.Select(e => e.Message)));
@@ -557,6 +561,8 @@ public sealed class BlobStorageConvenienceExtensionsTests
         result.Value.Properties.Get<bool>("reviewed").ShouldBeTrue();
     }
 
+    /// <summary>Verifies dry run and deletion through an equivalent container and prefix.</summary>
+    /// <example><code>await tests.DeleteByPrefixAsync_DryRunAndDeleteRespectPrefix();</code></example>
     [Fact]
     public async Task DeleteByPrefixAsync_DryRunAndDeleteRespectPrefix()
     {
@@ -567,9 +573,9 @@ public sealed class BlobStorageConvenienceExtensionsTests
         await blobs.UploadTextAsync(new BlobKey("reports", "keep/c.txt"), "c");
 
         // Act
-        var dryRun = await blobs.DeleteByPrefixAsync("reports", "tmp/", new BlobDeletePrefixOptions { DryRun = true });
+        var dryRun = await blobs.DeleteByPrefixAsync(" REPORTS ", " TMP/ ", new BlobDeletePrefixOptions { DryRun = true });
         var afterDryRun = await blobs.ListAllAsync(new BlobQuery { Container = "reports", Prefix = "tmp/" });
-        var delete = await blobs.DeleteByPrefixAsync("reports", "tmp/");
+        var delete = await blobs.DeleteByPrefixAsync(" REPORTS ", " TMP/ ");
         var afterDelete = await blobs.ListAllAsync(new BlobQuery { Container = "reports", Prefix = "keep/" });
 
         // Assert
@@ -579,18 +585,24 @@ public sealed class BlobStorageConvenienceExtensionsTests
         afterDryRun.Value.Count.ShouldBe(2);
 
         delete.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, delete.Errors.Select(e => e.Message)));
+        delete.Value.Container.ShouldBe("reports");
+        delete.Value.Prefix.ShouldBe("tmp/");
         delete.Value.DeletedCount.ShouldBe(2);
         afterDelete.Value.Select(item => item.Key.Name).ShouldBe(["keep/c.txt"]);
     }
 
-    [Fact]
-    public async Task DeleteByPrefixAsync_WithoutPrefixAndApproval_ReturnsQueryTooBroad()
+    /// <summary>Verifies that an empty normalized prefix still needs full scan approval.</summary>
+    /// <example><code>await tests.DeleteByPrefixAsync_WithoutPrefixAndApproval_ReturnsQueryTooBroad(" ");</code></example>
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \t")]
+    public async Task DeleteByPrefixAsync_WithoutPrefixAndApproval_ReturnsQueryTooBroad(string prefix)
     {
         // Arrange
         var blobs = CreateClient();
 
         // Act
-        var result = await blobs.DeleteByPrefixAsync("reports", string.Empty);
+        var result = await blobs.DeleteByPrefixAsync("reports", prefix);
 
         // Assert
         result.IsFailure.ShouldBeTrue();

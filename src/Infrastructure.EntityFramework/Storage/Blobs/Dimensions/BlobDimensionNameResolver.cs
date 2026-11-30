@@ -75,7 +75,7 @@ public sealed class BlobDimensionNameResolver<TContext>(IServiceScopeFactory sco
     public async Task<Result<IReadOnlyDictionary<string, long>>> ResolveForReadAsync(TContext root, string scope, IEnumerable<string> names, CancellationToken token)
     {
         await using var session = this.BeginSession();
-        var result = await this.LookupAsync(root, scope, names, session, token).ConfigureAwait(false);
+        var result = await this.LookupAsync(root, BlobKey.Normalize(scope), names, session, token).ConfigureAwait(false);
         if (result.IsSuccess && root.Database.CurrentTransaction is null) this.PublishCommitted(session);
         return result;
     }
@@ -91,6 +91,7 @@ public sealed class BlobDimensionNameResolver<TContext>(IServiceScopeFactory sco
     public async Task<Result<IReadOnlyDictionary<string, long>>> ResolveForWriteAsync(TContext root, string scope, IEnumerable<string> names,
         BlobDimensionMutationSession session, CancellationToken token)
     {
+        scope = BlobKey.Normalize(scope);
         var supplied = names.GroupBy(BlobDimensionValues.CanonicalizeName, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
         var requested = supplied.Keys.ToArray();
@@ -152,7 +153,7 @@ public sealed class BlobDimensionNameResolver<TContext>(IServiceScopeFactory sco
     /// <returns>The IDs found, keyed by canonical name, or a failure for an invalid scope or a hash collision.</returns>
     /// <example><code>var resolved = await resolver.ResolveExistingAsync(context, "reports", ["year"], session, cancellationToken);</code></example>
     public Task<Result<IReadOnlyDictionary<string, long>>> ResolveExistingAsync(TContext root, string scope, IEnumerable<string> names,
-        BlobDimensionMutationSession session, CancellationToken token) => this.LookupAsync(root, scope, names, session, token);
+        BlobDimensionMutationSession session, CancellationToken token) => this.LookupAsync(root, BlobKey.Normalize(scope), names, session, token);
 
     private async Task<Result<IReadOnlyDictionary<string, long>>> LookupAsync(TContext root, string scope, IEnumerable<string> names,
         BlobDimensionMutationSession session, CancellationToken token)

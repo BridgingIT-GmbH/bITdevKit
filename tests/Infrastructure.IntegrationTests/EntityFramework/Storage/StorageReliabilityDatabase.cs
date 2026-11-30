@@ -29,7 +29,18 @@ public static class StorageReliabilityDatabase
         await using var postgres = engine == "postgres" ? new PostgreSqlBuilder("postgres:16-alpine")
             .WithDatabase("storage_reliability").Build() : null;
         var sqlite = Path.Combine(Path.GetTempPath(), $"bdk-storage-reliability-{Guid.NewGuid():N}.db");
-        if (sql is not null) await sql.StartAsync();
+        if (sql is not null)
+        {
+            await sql.StartAsync();
+            await using var master = new SqlConnection(sql.GetConnectionString());
+            await master.OpenAsync();
+            await using var create = master.CreateCommand();
+            create.CommandText = binary
+                ? "CREATE DATABASE [storage_reliability] COLLATE Latin1_General_100_BIN2"
+                : "CREATE DATABASE [storage_reliability] COLLATE SQL_Latin1_General_CP1_CI_AS";
+            await create.ExecuteNonQueryAsync();
+        }
+
         if (postgres is not null) await postgres.StartAsync();
 
         var connection = engine switch

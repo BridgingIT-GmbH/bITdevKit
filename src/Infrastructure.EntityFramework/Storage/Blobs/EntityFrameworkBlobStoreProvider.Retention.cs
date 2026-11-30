@@ -3,7 +3,9 @@
 
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Storage;
 
+using System.Transactions;
 using Application.Storage;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -36,9 +38,31 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> where TCo
     private static Task<List<StorageBlob>> ReadExpiredCandidatesAsync(TContext context, BlobRetentionSweepRequest request,
         (DateTimeOffset ExpiresAt, Guid Id)? cursor, CancellationToken cancellationToken)
     {
+        if (context.Database.ProviderName != "Microsoft.EntityFrameworkCore.SqlServer" ||
+            context.Database.CurrentTransaction is not null ||
+            context.Database.GetEnlistedTransaction() is not null || Transaction.Current is not null)
+        {
+            return QueryExpiredCandidatesAsync(context, request, cursor, cancellationToken);
+        }
+
+        // Discovery can read tentative rows. The lease update rechecks the committed version and expiry.
+        return context.Database.CreateExecutionStrategy().ExecuteAsync(async token =>
+        {
+            await using var transaction = await context.Database
+                .BeginTransactionAsync(System.Data.IsolationLevel.ReadUncommitted, token).ConfigureAwait(false);
+            var candidates = await QueryExpiredCandidatesAsync(context, request, cursor, token, track: false).ConfigureAwait(false);
+            await transaction.CommitAsync(token).ConfigureAwait(false);
+            return candidates;
+        }, cancellationToken);
+    }
+
+    private static Task<List<StorageBlob>> QueryExpiredCandidatesAsync(TContext context, BlobRetentionSweepRequest request,
+        (DateTimeOffset ExpiresAt, Guid Id)? cursor, CancellationToken cancellationToken, bool track = true)
+    {
         if (!IsSqlite(context))
         {
-            var due = context.StorageBlobs.Where(row => row.ExpiresAt != null && row.ExpiresAt <= request.ExpiresOnOrBefore);
+            var rows = track ? context.StorageBlobs.AsTracking() : context.StorageBlobs.AsNoTracking();
+            var due = rows.Where(row => row.ExpiresAt != null && row.ExpiresAt <= request.ExpiresOnOrBefore);
             if (cursor is { } anchor)
             {
                 due = due.Where(row => row.ExpiresAt > anchor.ExpiresAt ||
@@ -74,7 +98,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> where TCo
         }
 
         query += $" ORDER BY {expiration}, {id}";
-        return context.StorageBlobs.FromSqlRaw(query, parameters).Take(Math.Max(1, request.BatchSize))
+        return context.StorageBlobs.FromSqlRaw(query, parameters).AsTracking().Take(Math.Max(1, request.BatchSize))
             .ToListAsync(cancellationToken);
     }
 }

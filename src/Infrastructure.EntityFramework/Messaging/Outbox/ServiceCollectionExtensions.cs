@@ -84,9 +84,7 @@ public static partial class ServiceCollectionExtensions
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) // avoid hosted service during build-time openapi generation
         {
             services.AddHostedService<OutboxMessageService>();
-            services.TryAddBackgroundServiceHealthCheck<OutboxMessageService>(
-                $"{nameof(OutboxMessageService)}-{typeof(TContext).Name}",
-                tags: ["background", "messaging", "outbox"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         return services;
@@ -133,9 +131,7 @@ public static partial class ServiceCollectionExtensions
                 sp.GetRequiredService<TWorker>(),
                 sp.GetRequiredService<IHostApplicationLifetime>(),
                 sp.GetService<OutboxMessageOptions>()));
-            services.TryAddBackgroundServiceHealthCheck<OutboxMessageService>(
-                $"{nameof(OutboxMessageService)}-{typeof(TContext).Name}",
-                tags: ["background", "messaging", "outbox"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         return services;

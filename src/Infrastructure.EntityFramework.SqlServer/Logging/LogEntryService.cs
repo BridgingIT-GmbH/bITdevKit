@@ -410,6 +410,7 @@ public class LogEntryService<TContext>(
         TimeSpan? delayInterval = null,
         CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         this.logger.LogTrace("{LogKey}: queuing maintenance for logs older than {OlderThan} with archive={Archive}, batchSize={BatchSize}, delayInterval={DelayInterval}", "LOG", olderThan, archive, batchSize, delayInterval);
 
         batchSize = Math.Max(1, batchSize);
@@ -417,6 +418,15 @@ public class LogEntryService<TContext>(
 
         this.purgeQueue.Enqueue(olderThan, archive, batchSize, effectiveDelay);
 
+        return Task.CompletedTask;
+    }
+
+    /// <inheritdoc />
+    /// <example><code>await service.PurgeAsync(cutoff, 1000, cancellationToken);</code></example>
+    public Task PurgeAsync(DateTimeOffset olderThan, int batchSize, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        this.purgeQueue.EnqueuePurge(olderThan, batchSize, TimeSpan.Zero);
         return Task.CompletedTask;
     }
 

@@ -390,6 +390,47 @@ public sealed class OperationProfilingWriterTests
         }
     }
 
+    /// <summary>Records provider failures and runs the next scheduled pass in a fresh correlation scope.</summary>
+    /// <example><code>dotnet test --filter Maintenance_FailedPass_RecordsFailureAndContinuesOnNextTick</code></example>
+    [Fact]
+    public async Task Maintenance_FailedPass_RecordsFailureAndContinuesOnNextTick()
+    {
+        var h = Create();
+        var provider = Substitute.For<IProfilingStorageProvider>();
+        provider.Capabilities.Returns(h.Real.Capabilities);
+        var observedCorrelations = new List<string>();
+        provider.ResumeMaintenanceAsync(Arg.Any<ProfilingMaintenanceRequest>(), Arg.Any<CancellationToken>()).Returns(_ =>
+        {
+            observedCorrelations.Add(CorrelationId.Current);
+            return observedCorrelations.Count == 1
+                ? Result<ProfilingMaintenanceResult>.Failure(new Error("maintenance failed"))
+                : Result<ProfilingMaintenanceResult>.Success(new());
+        });
+        using var sut = new ProfilingMaintenanceService(provider, h.Options, h.Health, h.Profiler, h.Clock);
+
+        await sut.StartAsync(CancellationToken.None);
+        try
+        {
+            await WaitUntil(() => sut.GetWorkSnapshot().Recent.Count == 1);
+            h.Clock.Advance(h.Options.Storage.MaintenanceInterval);
+            await WaitUntil(() => sut.GetWorkSnapshot().Recent.Count == 2);
+
+            var history = sut.GetWorkSnapshot().Recent;
+            history.ShouldAllBe(work => work.Trigger == BackgroundWorkTrigger.Periodic);
+            var failure = history.Single(work => work.Outcome == BackgroundWorkOutcome.Failed);
+            var success = history.Single(work => work.Outcome == BackgroundWorkOutcome.Succeeded);
+            CorrelationId.IsValid(failure.CorrelationId).ShouldBeTrue();
+            CorrelationId.IsValid(success.CorrelationId).ShouldBeTrue();
+            success.CorrelationId.ShouldNotBe(failure.CorrelationId);
+            observedCorrelations.ShouldBe([failure.CorrelationId, success.CorrelationId]);
+            h.Health.GetSnapshot().PersistenceFaults.ShouldBe(1);
+        }
+        finally
+        {
+            await sut.StopAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5));
+        }
+    }
+
     private static Harness Create(Action<OperationProfilingOptions> configure = null)
     {
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };

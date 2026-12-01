@@ -11,11 +11,11 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 /// <summary>
-/// Runs trigger materialization and due-occurrence execution in the background over the in-memory provider.
+/// Runs trigger materialization and due-occurrence execution in the background.
 /// </summary>
-public partial class JobSchedulerBackgroundService : BackgroundService
+/// <example><code>services.AddJobScheduler();</code></example>
+public partial class JobSchedulerBackgroundService : BackgroundWorkerService
 {
-    private readonly TimeProvider timeProvider;
     private readonly IOperationProfiler profiling;
     private readonly JobSchedulerService scheduler;
     private readonly IHostApplicationLifetime applicationLifetime;
@@ -24,9 +24,8 @@ public partial class JobSchedulerBackgroundService : BackgroundService
     private readonly JobSchedulerMetrics metrics;
     private readonly ILogger<JobSchedulerBackgroundService> logger;
     private readonly SemaphoreSlim concurrencyGate;
-    private IDisposable startupRegistration;
-    private CancellationTokenSource linkedCts;
-    private Task startupTask;
+    private readonly TaskCompletionSource<DateTimeOffset> activation = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private CancellationTokenRegistration activationRegistration;
     private DateTimeOffset schedulerStartedUtc;
 
     /// <summary>Initializes the scheduler worker, optionally isolating profiling ownership at independent job entries.</summary>
@@ -40,13 +39,18 @@ public partial class JobSchedulerBackgroundService : BackgroundService
         ILoggerFactory loggerFactory = null,
         IMetricsService metricsService = null,
         IOperationProfiler profiling = null)
+        : base(new()
+        {
+            StartupDelay = TimeSpan.FromTicks(Math.Max(0, (options ??= new()).StartupDelay.Ticks)),
+            Interval = options.SweepInterval,
+        }, applicationLifetime, null, loggerFactory?.CreateLogger<JobSchedulerBackgroundService>(),
+            timeProvider ?? throw new ArgumentNullException(nameof(timeProvider)))
     {
         this.profiling = profiling;
-        this.timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
         this.scheduler = scheduler ?? throw new ArgumentNullException(nameof(scheduler));
-        this.applicationLifetime = applicationLifetime ?? throw new ArgumentNullException(nameof(applicationLifetime));
+        this.applicationLifetime = applicationLifetime;
         this.exceptionHandlers = exceptionHandlers?.ToArray() ?? [];
-        this.options = options ?? new JobSchedulerHostedOptions();
+        this.options = options;
         this.logger = (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<JobSchedulerBackgroundService>();
         this.metrics = new JobSchedulerMetrics(metricsService);
         this.concurrencyGate = new SemaphoreSlim(Math.Max(1, this.options.MaxConcurrency), Math.Max(1, this.options.MaxConcurrency));
@@ -57,7 +61,7 @@ public partial class JobSchedulerBackgroundService : BackgroundService
     /// </summary>
     public async Task SweepOnceAsync(CancellationToken cancellationToken = default)
     {
-        this.schedulerStartedUtc = this.schedulerStartedUtc == default ? this.timeProvider.GetUtcNow() : this.schedulerStartedUtc;
+        this.schedulerStartedUtc = this.schedulerStartedUtc == default ? this.TimeProvider.GetUtcNow() : this.schedulerStartedUtc;
 
         using var activity = JobSchedulerInstrumentation.StartSweepActivity(this.scheduler.SchedulerInstanceId);
         var recovered = await this.scheduler.RecoverExpiredLeasesAsync(cancellationToken).ConfigureAwait(false);
@@ -116,90 +120,45 @@ public partial class JobSchedulerBackgroundService : BackgroundService
     }
 
     /// <inheritdoc />
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Materializes scheduled job occurrences and dispatches due jobs.";
+
+    /// <summary>Captures the scheduler activation time at the application-start signal.</summary>
+    /// <example><code>await worker.StartAsync(cancellationToken);</code></example>
+    public override Task StartAsync(CancellationToken cancellationToken)
     {
-        if (!this.options.EnableBackgroundExecution)
+        if (this.IsEnabled)
         {
-            return Task.CompletedTask;
+            this.activationRegistration = this.applicationLifetime.ApplicationStarted.UnsafeRegister(
+                static worker => ((JobSchedulerBackgroundService)worker).CaptureSchedulerActivation(), this);
         }
 
-        this.linkedCts = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
-        this.startupRegistration = this.applicationLifetime.ApplicationStarted.Register(() =>
-        {
-            this.schedulerStartedUtc = this.timeProvider.GetUtcNow();
-            this.startupTask = Task.Run(() => this.StartInternalAsync(this.linkedCts.Token), this.linkedCts.Token);
-        });
-
-        stoppingToken.Register(this.OnStopping);
-        return Task.CompletedTask;
+        return base.StartAsync(cancellationToken);
     }
 
     /// <inheritdoc />
-    public override async Task StopAsync(CancellationToken cancellationToken)
+    protected override bool IsEnabled => this.options.EnableBackgroundExecution;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "scheduler-sweep";
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
     {
-        TypedLogger.LogBackgroundServiceStopping(this.logger, Constants.LogKey, this.scheduler.SchedulerInstanceId);
-
-        this.linkedCts?.Cancel();
-        if (this.startupTask != null)
-        {
-            try
-            {
-                await Task.WhenAny(this.startupTask, Task.Delay(TimeSpan.FromSeconds(10), cancellationToken)).ConfigureAwait(false);
-            }
-            catch
-            {
-                // Ignore shutdown-time failures
-            }
-        }
-
-        TypedLogger.LogBackgroundServiceStopped(this.logger, Constants.LogKey, this.scheduler.SchedulerInstanceId);
-        await base.StopAsync(cancellationToken).ConfigureAwait(false);
+        this.schedulerStartedUtc = await this.activation.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+        await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
+    /// <example><code>worker.Dispose();</code></example>
     public override void Dispose()
     {
-        this.startupRegistration?.Dispose();
-        this.linkedCts?.Dispose();
-        this.concurrencyGate.Dispose();
         base.Dispose();
-    }
-
-    private async Task StartInternalAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            if (this.options.StartupDelay > TimeSpan.Zero)
-            {
-                TypedLogger.LogStartupDelayed(this.logger, Constants.LogKey, this.options.StartupDelay.TotalMilliseconds, this.scheduler.SchedulerInstanceId);
-                await Task.Delay(this.options.StartupDelay, this.timeProvider, cancellationToken).ConfigureAwait(false);
-            }
-
-            TypedLogger.LogBackgroundServiceStarting(
-                this.logger,
-                Constants.LogKey,
-                this.scheduler.SchedulerInstanceId,
-                this.options.SweepInterval.TotalMilliseconds,
-                this.options.BatchSize,
-                this.options.MaxConcurrency);
-
-            await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
-
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                await Task.Delay(this.options.SweepInterval, this.timeProvider, cancellationToken).ConfigureAwait(false);
-                await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
-            }
-        }
-        catch (OperationCanceledException)
-        {
-            // Expected during shutdown.
-        }
-        catch (Exception exception)
-        {
-            TypedLogger.LogBackgroundServiceFailedUnexpectedly(this.logger, exception, Constants.LogKey, exception.Message);
-            throw;
-        }
+        this.activationRegistration.Dispose();
+        this.concurrencyGate.Dispose();
     }
 
     private async Task RunSweepSafelyAsync(CancellationToken cancellationToken)
@@ -216,6 +175,7 @@ public partial class JobSchedulerBackgroundService : BackgroundService
         {
             await this.HandleUnhandledExceptionAsync(exception, cancellationToken).ConfigureAwait(false);
             TypedLogger.LogBackgroundSweepFailed(this.logger, exception, Constants.LogKey, exception.Message);
+            this.ReportIterationOutcome(Result.Failure(new Error("The scheduler sweep failed.")));
         }
     }
 
@@ -241,16 +201,15 @@ public partial class JobSchedulerBackgroundService : BackgroundService
         }
     }
 
-    private void OnStopping()
+    private void CaptureSchedulerActivation()
     {
         try
         {
-            this.startupRegistration?.Dispose();
-            this.linkedCts?.Cancel();
+            this.activation.TrySetResult(this.TimeProvider.GetUtcNow());
         }
-        catch
+        catch (Exception exception)
         {
-            // Ignore shutdown-time exceptions.
+            this.activation.TrySetException(exception);
         }
     }
 
@@ -293,21 +252,6 @@ public partial class JobSchedulerBackgroundService : BackgroundService
 
         [LoggerMessage(4, LogLevel.Debug, "[{LogKey}] job scheduler sweep dispatching ready occurrences (instanceId={SchedulerInstanceId}, ready={ReadyCount}, selected={SelectedCount}, availableSlots={AvailableSlots}, batchSize={BatchSize})")]
         public static partial void LogSweepDispatchingReadyOccurrences(ILogger logger, string logKey, string schedulerInstanceId, int readyCount, int selectedCount, int availableSlots, int batchSize);
-
-        [LoggerMessage(5, LogLevel.Information, "[{LogKey}] job scheduler background service stopping (instanceId={SchedulerInstanceId})")]
-        public static partial void LogBackgroundServiceStopping(ILogger logger, string logKey, string schedulerInstanceId);
-
-        [LoggerMessage(6, LogLevel.Information, "[{LogKey}] job scheduler background service stopped (instanceId={SchedulerInstanceId})")]
-        public static partial void LogBackgroundServiceStopped(ILogger logger, string logKey, string schedulerInstanceId);
-
-        [LoggerMessage(7, LogLevel.Debug, "[{LogKey}] job scheduler startup delayed by {Delay}ms (instanceId={SchedulerInstanceId})")]
-        public static partial void LogStartupDelayed(ILogger logger, string logKey, double delay, string schedulerInstanceId);
-
-        [LoggerMessage(8, LogLevel.Information, "[{LogKey}] job scheduler background service starting (instanceId={SchedulerInstanceId}, sweepInterval={SweepInterval}ms, batchSize={BatchSize}, maxConcurrency={MaxConcurrency})")]
-        public static partial void LogBackgroundServiceStarting(ILogger logger, string logKey, string schedulerInstanceId, double sweepInterval, int batchSize, int maxConcurrency);
-
-        [LoggerMessage(9, LogLevel.Error, "[{LogKey}] job scheduler background service failed unexpectedly: {ErrorMessage}")]
-        public static partial void LogBackgroundServiceFailedUnexpectedly(ILogger logger, Exception exception, string logKey, string errorMessage);
 
         [LoggerMessage(10, LogLevel.Warning, "[{LogKey}] job scheduler background sweep failed; the service will retry on the next interval: {ErrorMessage}")]
         public static partial void LogBackgroundSweepFailed(ILogger logger, Exception exception, string logKey, string errorMessage);

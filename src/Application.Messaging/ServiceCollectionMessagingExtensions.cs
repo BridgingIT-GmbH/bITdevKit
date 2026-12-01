@@ -146,9 +146,10 @@ public static class ServiceCollectionMessagingExtensions
     /// </summary>
     /// <param name="services">The service collection to configure.</param>
     /// <param name="configuration">The configuration to apply.</param>
-    /// <param name="options">The options controlling the operation.</param>
-    /// <param name="optionsAction">The options action used by the operation.</param>
-    /// <returns>The result of the operation.</returns>
+    /// <param name="options">The broker hosting settings.</param>
+    /// <param name="optionsAction">An optional action that configures the messaging builder.</param>
+    /// <returns>The messaging builder context.</returns>
+    /// <example><code>services.AddMessaging(configuration, new MessagingOptions { Enabled = true });</code></example>
     public static MessagingBuilderContext AddMessaging(
         this IServiceCollection services,
         IConfiguration configuration,
@@ -172,9 +173,7 @@ public static class ServiceCollectionMessagingExtensions
                 sp.GetRequiredService<IHostApplicationLifetime>(),
                 sp,
                 contextOptions));
-            services.TryAddBackgroundServiceHealthCheck<MessagingService>(
-                nameof(MessagingService),
-                tags: ["background", "messaging"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         services.TryAddSingleton<ISubscriptionMap, SubscriptionMap>();

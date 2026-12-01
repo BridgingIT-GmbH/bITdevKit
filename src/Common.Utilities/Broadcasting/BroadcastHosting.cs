@@ -58,7 +58,7 @@ public sealed class BroadcastNodeLifecycleService(
     IMetricsService metrics = null,
     ILogger<BroadcastNodeLifecycleService> logger = null,
     IDatabaseReadyService databaseReadyService = null
-) : BackgroundService
+) : BackgroundWorkerService(BackgroundWorkerServiceOptions.StartupOnly(), applicationLifetime, null, logger, timeProvider)
 {
     private static readonly DateTimeOffset ProcessStartedUtc = DateTimeOffset.UtcNow;
     private readonly object shutdownSync = new();
@@ -66,18 +66,20 @@ public sealed class BroadcastNodeLifecycleService(
     private Task shutdown;
 
     /// <inheritdoc />
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-    {
-        if (!options.Enabled)
-        {
-            return;
-        }
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Registers this node and its broadcasting scopes at startup.";
 
+    /// <inheritdoc />
+    protected override bool IsEnabled => options.Enabled;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "register-broadcast-node";
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken stoppingToken)
+    {
         try
         {
-            await WaitForApplicationStartedAsync(applicationLifetime, stoppingToken)
-                .ConfigureAwait(false);
-
             options.Validate();
             if (options.StartupDelay > TimeSpan.Zero)
             {
@@ -89,8 +91,7 @@ public sealed class BroadcastNodeLifecycleService(
                         options.StartupDelay.TotalMilliseconds);
                 }
 
-                await Task.Delay(options.StartupDelay, timeProvider, stoppingToken)
-                    .ConfigureAwait(false);
+                await this.DelayAutomaticWorkAsync(options.StartupDelay, stoppingToken).ConfigureAwait(false);
             }
 
             if (options.WaitForDatabaseReady && databaseReadyService is not null)
@@ -138,7 +139,7 @@ public sealed class BroadcastNodeLifecycleService(
                 );
             }
 
-            var now = timeProvider.GetUtcNow();
+            var now = this.TimeProvider.GetUtcNow();
             await registry
                 .UpsertAsync(
                     new BroadcastNodeRegistrationRequest(
@@ -165,11 +166,7 @@ public sealed class BroadcastNodeLifecycleService(
                     options.Scopes.Count);
             }
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
-        {
-            // Host shutdown during delayed startup or database-readiness waiting is normal.
-        }
-        catch (Exception exception)
+        catch (Exception exception) when (exception is not OperationCanceledException || !stoppingToken.IsCancellationRequested)
         {
             BroadcastingMetrics.RecordRegistration(metrics, "failed");
             if (logger is not null)
@@ -183,6 +180,7 @@ public sealed class BroadcastNodeLifecycleService(
 
     /// <inheritdoc />
     /// <remarks>Concurrent and repeated host shutdown requests share one unregistration task.</remarks>
+    /// <example><code>await worker.StopAsync(cancellationToken);</code></example>
     public override Task StopAsync(CancellationToken cancellationToken)
     {
         lock (this.shutdownSync)
@@ -194,6 +192,11 @@ public sealed class BroadcastNodeLifecycleService(
     private async Task StopCoreAsync(CancellationToken cancellationToken)
     {
         await base.StopAsync(cancellationToken).ConfigureAwait(false);
+        if (this.ExecuteTask is { IsCompleted: false } registration)
+        {
+            // Do not race a registration still unwinding when the worker's stop timeout expires.
+            await registration.WaitAsync(cancellationToken).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        }
 
         if (!options.Enabled || string.IsNullOrEmpty(this.identity))
         {
@@ -221,22 +224,6 @@ public sealed class BroadcastNodeLifecycleService(
             }
         }
     }
-
-    private static async Task WaitForApplicationStartedAsync(
-        IHostApplicationLifetime applicationLifetime,
-        CancellationToken cancellationToken)
-    {
-        if (applicationLifetime.ApplicationStarted.IsCancellationRequested)
-        {
-            return;
-        }
-
-        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var registration = applicationLifetime.ApplicationStarted.Register(
-            static state => ((TaskCompletionSource)state).TrySetResult(),
-            started);
-        await started.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
-    }
 }
 
 /// <summary>Renews optional node leases and marks expired registrations inactive.</summary>
@@ -246,6 +233,7 @@ public sealed class BroadcastNodeLifecycleService(
 /// <param name="applicationLifetime">The host application lifetime.</param>
 /// <param name="timeProvider">The provider-neutral clock.</param>
 /// <param name="databaseReadyService">The optional shared database-readiness coordinator.</param>
+/// <param name="logger">The logger for lease worker operations.</param>
 /// <example><code>services.AddSingleton&lt;IHostedService, BroadcastRegistrationLeaseService&gt;();</code></example>
 public sealed class BroadcastRegistrationLeaseService(
     BroadcastingOptions options,
@@ -253,7 +241,8 @@ public sealed class BroadcastRegistrationLeaseService(
     IBroadcastRegistryStore registry,
     IHostApplicationLifetime applicationLifetime,
     TimeProvider timeProvider,
-    IDatabaseReadyService databaseReadyService = null
+    IDatabaseReadyService databaseReadyService = null,
+    ILogger<BroadcastRegistrationLeaseService> logger = null
 )
     : BackgroundWorkerService(
         new BackgroundWorkerServiceOptions
@@ -262,10 +251,21 @@ public sealed class BroadcastRegistrationLeaseService(
             StartupDelay = options.StartupDelay,
         },
         applicationLifetime,
+        null,
+        logger,
         timeProvider
     )
 {
     private bool databaseReady;
+
+    /// <summary>Initializes the lease worker using its existing hosting arguments.</summary>
+    /// <example><code>services.AddHostedService&lt;BroadcastRegistrationLeaseService&gt;();</code></example>
+    public BroadcastRegistrationLeaseService(BroadcastingOptions options, IBroadcastNodeIdentityProvider identityProvider,
+        IBroadcastRegistryStore registry, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider,
+        IDatabaseReadyService databaseReadyService)
+        : this(options, identityProvider, registry, applicationLifetime, timeProvider, databaseReadyService, logger: null)
+    {
+    }
 
     /// <inheritdoc />
     /// <example><code>var description = service.Description;</code></example>

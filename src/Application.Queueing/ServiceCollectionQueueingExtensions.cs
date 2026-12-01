@@ -128,9 +128,7 @@ public static class ServiceCollectionQueueingExtensions
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
             services.AddHostedService<QueueingService>();
-            services.TryAddBackgroundServiceHealthCheck<QueueingService>(
-                nameof(QueueingService),
-                tags: ["background", "queueing"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         var context = new QueueingBuilderContext(services, configuration, contextOptions, registrationStore).AliveEnabled();

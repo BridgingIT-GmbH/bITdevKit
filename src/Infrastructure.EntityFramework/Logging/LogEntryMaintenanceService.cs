@@ -10,181 +10,158 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-/// <summary>
-/// Background service responsible for processing log entry maintenance requests and periodic cleanup.
-/// </summary>
+/// <summary>Processes scheduled and on-demand log maintenance on one bounded worker queue.</summary>
 /// <typeparam name="TContext">The logging DbContext type.</typeparam>
-/// <remarks>
-/// Maintenance processing is started after the application host has fully started.
-/// All asynchronous work is explicitly tracked and coordinated with host shutdown
-/// to avoid running after dependency injection container disposal.
-/// </remarks>
-public class LogEntryMaintenanceService<TContext>(
-    ILogger<LogEntryMaintenanceService<TContext>> logger,
-    IServiceProvider serviceProvider,
-    LogEntryMaintenanceQueue queue,
-    IHostApplicationLifetime applicationLifetime,
-    LogEntryMaintenanceServiceOptions options = null) : BackgroundService
+/// <example><code>var status = worker.GetStatus();</code></example>
+public class LogEntryMaintenanceService<TContext> : BackgroundWorkerService
     where TContext : DbContext, ILoggingContext, IDisposable
 {
-    private readonly IServiceProvider serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
-    private readonly ILogger<LogEntryMaintenanceService<TContext>> logger = logger ?? throw new ArgumentNullException(nameof(logger));
-    private readonly LogEntryMaintenanceQueue queue = queue ?? throw new ArgumentNullException(nameof(queue));
-    private readonly IHostApplicationLifetime applicationLifetime = applicationLifetime ?? throw new ArgumentNullException(nameof(applicationLifetime));
-    private readonly LogEntryMaintenanceServiceOptions options = options ?? new LogEntryMaintenanceServiceOptions();
+    private readonly LogEntryMaintenanceServiceOptions options;
+    private readonly LogEntryMaintenanceQueue queue;
+    private readonly IServiceScopeFactory scopes;
+    private readonly ILogger<LogEntryMaintenanceService<TContext>> logger;
+    private readonly TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly BackgroundWorkOperation<MaintenanceRequest, long> archive;
+    private readonly BackgroundWorkOperation<MaintenanceRequest, long> delete;
+    private readonly BackgroundWorkOperation<MaintenanceRequest, long> purge;
 
-    private IDisposable startupRegistration;
-    private CancellationTokenSource linkedCts;
-    private Task processingTask;
-    private Task cleanupTask;
-    private PeriodicTimer timer;
-
-    /// <summary>
-    /// Registers background maintenance processing after the application has started.
-    /// </summary>
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <summary>Initializes a hosted log maintenance worker and binds its submission API.</summary>
+    /// <example><code>var worker = new LogEntryMaintenanceService&lt;AppDbContext&gt;(logger, services, queue, lifetime, options);</code></example>
+    public LogEntryMaintenanceService(ILogger<LogEntryMaintenanceService<TContext>> logger,
+        IServiceProvider serviceProvider, LogEntryMaintenanceQueue queue, IHostApplicationLifetime applicationLifetime,
+        LogEntryMaintenanceServiceOptions options = null)
+        : base(BackgroundWorkerServiceOptions.Combined((options ??= new()).CleanupInterval, options.QueueCapacity),
+            applicationLifetime, serviceProvider.GetRequiredService<IServiceScopeFactory>(), logger)
     {
-        this.linkedCts = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
-
-        this.startupRegistration = this.applicationLifetime.ApplicationStarted.Register(() =>
-        {
-            this.processingTask = Task.Run(() => this.ProcessQueueAsync(this.linkedCts.Token), this.linkedCts.Token);
-            this.cleanupTask = Task.Run(() => this.ExecuteCleanupAsync(this.linkedCts.Token), this.linkedCts.Token);
-        });
-
-        stoppingToken.Register(this.OnStopping);
-
-        return Task.CompletedTask;
+        this.options = options;
+        this.scopes = serviceProvider.GetRequiredService<IServiceScopeFactory>();
+        this.logger = logger;
+        this.archive = new("archive-log-entries", this.ExecuteMaintenanceAsync);
+        this.delete = new("delete-log-entries", this.ExecuteMaintenanceAsync);
+        this.purge = new("purge-log-entries", this.ExecuteMaintenanceAsync);
+        this.queue = queue ?? throw new ArgumentNullException(nameof(queue));
+        this.queue.Bind(this.Submit);
     }
 
-    private void OnStopping()
-    {
-        try
-        {
-            this.startupRegistration?.Dispose();
-            this.linkedCts?.Cancel();
-        }
-        catch
-        {
-            // Ignore shutdown-time exceptions
-        }
-    }
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Archives and deletes log entries in batches.";
 
-    private async Task ProcessQueueAsync(CancellationToken cancellationToken)
+    /// <inheritdoc />
+    protected override bool IsEnabled => this.options.Enabled;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "scheduled-log-cleanup";
+
+    /// <inheritdoc />
+    protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken)
     {
-        try
+        if (first)
         {
+            await this.WaitForPeriodicTickAsync(cancellationToken, waitForTick: false).ConfigureAwait(false);
             if (this.options.StartupDelay > TimeSpan.Zero)
             {
-                this.logger.LogDebug("[{LogKey}] maintenance service startup delayed", "LOG");
-                await Task.Delay(this.options.StartupDelay, cancellationToken);
+                await this.DelayAutomaticWorkAsync(this.options.StartupDelay, cancellationToken).ConfigureAwait(false);
             }
 
-            this.logger.LogInformation("[{LogKey}] maintenance service started", "LOG");
-
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                if (this.queue.TryDequeue(out var request))
-                {
-                    var (olderThan, archive, batchSize, delayInterval) = request;
-
-                    try
-                    {
-                        this.logger.LogDebug("{LogKey}: starting log maintenance (olderThan={OlderThan}, archive={Archive}, batchSize={BatchSize})", "LOG", olderThan, archive, batchSize);
-
-                        using var scope = this.serviceProvider.CreateScope();
-                        var context = scope.ServiceProvider.GetRequiredService<TContext>();
-
-                        if (archive)
-                        {
-                            await ArchiveAsync(context, olderThan, batchSize, delayInterval, cancellationToken);
-                        }
-                        else
-                        {
-                            await DeleteAsync(context, olderThan, batchSize, delayInterval, cancellationToken);
-                        }
-
-                        this.logger.LogDebug("{LogKey}: completed log maintenance", "LOG");
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        break;
-                    }
-                    catch (Exception ex)
-                    {
-                        this.logger.LogError(ex, "{LogKey}: error processing maintenance for logs older than {OlderThan}", "LOG", olderThan);
-                    }
-                }
-                else
-                {
-                    await Task.Delay(this.options.ProcessingInterval, cancellationToken);
-                }
-            }
+            this.ready.TrySetResult();
+            await this.AdmitBufferedRequestsAsync(cancellationToken).ConfigureAwait(false);
         }
-        catch (OperationCanceledException)
+
+        await this.WaitForPeriodicTickAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
+    {
+        var now = this.TimeProvider.GetUtcNow();
+        var archiveBefore = now.AddDays(-this.options.CleanupArchiveOlderThanDays);
+        var deleteBefore = now.AddDays(-this.options.CleanupDeleteOlderThanDays);
+        var archived = await this.ExecuteScheduledPhaseAsync(new(archiveBefore, null, this.options.CleanupBatchSize, TimeSpan.Zero),
+            cancellationToken).ConfigureAwait(false);
+        var deleted = await this.ExecuteScheduledPhaseAsync(new(null, deleteBefore, this.options.CleanupBatchSize, TimeSpan.Zero),
+            cancellationToken).ConfigureAwait(false);
+
+        if (archived.IsFailure && deleted.IsFailure)
         {
-            this.logger.LogDebug("[{LogKey}] log maintenance service stopped", "LOG");
+            this.ReportIterationOutcome(Result<long>.Failure(new Error("Both scheduled log maintenance phases failed.")));
+            return;
+        }
+
+        this.ReportIterationOutcome(Result<long>.Success(archived.Value + deleted.Value), partial: archived.IsFailure || deleted.IsFailure);
+    }
+
+    private async Task AdmitBufferedRequestsAsync(CancellationToken cancellationToken)
+    {
+        while (!cancellationToken.IsCancellationRequested && this.queue.TryDequeue(out var request))
+        {
+            var operation = request.Archive ? this.archive : this.delete;
+            var result = await this.EnqueueAsync(operation, new(
+                request.Archive ? request.OlderThan : null,
+                request.Archive ? null : request.OlderThan,
+                Math.Max(1, request.BatchSize), request.DelayInterval), cancellationToken: cancellationToken).ConfigureAwait(false);
+            if (result.IsFailure)
+            {
+                return;
+            }
         }
     }
 
-    private async Task ExecuteCleanupAsync(CancellationToken cancellationToken)
+    private Result<BackgroundWorkReceipt<long>> Submit(DateTimeOffset? archiveBefore, DateTimeOffset? deleteBefore, int batchSize, TimeSpan delay)
     {
-        this.timer = new PeriodicTimer(this.options.CleanupInterval);
+        var operation = archiveBefore.HasValue
+            ? deleteBefore.HasValue ? this.purge : this.archive
+            : this.delete;
+        return this.Enqueue(operation, new(archiveBefore, deleteBefore, batchSize, delay));
+    }
 
+    private async Task<Result<long>> ExecuteMaintenanceAsync(IServiceProvider services, MaintenanceRequest request, CancellationToken cancellationToken)
+    {
+        await this.ready.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+        var context = services.GetRequiredService<TContext>();
+        var affected = 0L;
+        if (request.ArchiveBefore is { } archiveBefore)
+        {
+            affected += await ArchiveAsync(context, archiveBefore, request.BatchSize, request.Delay, cancellationToken).ConfigureAwait(false);
+        }
+
+        if (request.DeleteBefore is { } deleteBefore)
+        {
+            affected += await DeleteAsync(context, deleteBefore, request.BatchSize, request.Delay, cancellationToken).ConfigureAwait(false);
+        }
+
+        return Result<long>.Success(affected);
+    }
+
+    private async Task<Result<long>> ExecuteScheduledPhaseAsync(MaintenanceRequest request, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
         try
         {
-            while (await this.timer.WaitForNextTickAsync(cancellationToken))
-            {
-                var archiveOlderThan = DateTimeOffset.UtcNow.AddDays(-this.options.CleanupArchiveOlderThanDays);
-                this.logger.LogDebug("{LogKey}: enqueue archive maintenance request for logs older than {OlderThan}", "LOG", archiveOlderThan);
-                this.queue.Enqueue(archiveOlderThan, true, this.options.CleanupBatchSize, TimeSpan.Zero);
-
-                var deleteOlderThan = DateTimeOffset.UtcNow.AddDays(-this.options.CleanupDeleteOlderThanDays);
-                this.logger.LogDebug("{LogKey}: enqueue delete maintenance request for logs older than {OlderThan}", "LOG", deleteOlderThan);
-                this.queue.Enqueue(deleteOlderThan, false, this.options.CleanupBatchSize, TimeSpan.Zero);
-            }
+            await using var scope = this.scopes.CreateAsyncScope();
+            return await this.ExecuteMaintenanceAsync(scope.ServiceProvider, request, cancellationToken).ConfigureAwait(false);
         }
-        catch (OperationCanceledException)
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            // Expected during shutdown
+            this.logger.LogError(exception, "[{LogKey}] scheduled log maintenance phase failed (archiveBefore={ArchiveBefore}, deleteBefore={DeleteBefore})",
+                "LOG", request.ArchiveBefore, request.DeleteBefore);
+            return Result<long>.Failure(new Error("Scheduled log maintenance phase failed."));
         }
     }
 
-    /// <inheritdoc/>
-    public override async Task StopAsync(CancellationToken cancellationToken)
-    {
-        this.logger.LogInformation("[{LogKey}] log maintenance service stopping", "LOG");
+    private sealed record MaintenanceRequest(DateTimeOffset? ArchiveBefore, DateTimeOffset? DeleteBefore, int BatchSize, TimeSpan Delay);
 
-        this.linkedCts?.Cancel();
-
-        await Task.WhenAny(
-            Task.WhenAll(
-                this.processingTask ?? Task.CompletedTask,
-                this.cleanupTask ?? Task.CompletedTask),
-            Task.Delay(TimeSpan.FromSeconds(10), cancellationToken));
-
-        this.timer?.Dispose();
-
-        this.logger.LogInformation("[{LogKey}] log maintenance service stopped", "LOG");
-
-        await base.StopAsync(cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public override void Dispose()
-    {
-        this.timer?.Dispose();
-        this.linkedCts?.Dispose();
-        base.Dispose();
-    }
-
-    private static async Task ArchiveAsync(
+    private static async Task<long> ArchiveAsync(
         TContext context,
         DateTimeOffset olderThan,
         int batchSize,
         TimeSpan delayInterval,
         CancellationToken cancellationToken)
     {
+        var affected = 0L;
         while (true)
         {
             var updatedCount = await context.LogEntries
@@ -195,8 +172,10 @@ public class LogEntryMaintenanceService<TContext>(
 
             if (updatedCount == 0)
             {
-                break;
+                return affected;
             }
+
+            affected += updatedCount;
 
             if (delayInterval > TimeSpan.Zero)
             {
@@ -205,13 +184,14 @@ public class LogEntryMaintenanceService<TContext>(
         }
     }
 
-    private static async Task DeleteAsync(
+    private static async Task<long> DeleteAsync(
         TContext context,
         DateTimeOffset olderThan,
         int batchSize,
         TimeSpan delayInterval,
         CancellationToken cancellationToken)
     {
+        var affected = 0L;
         while (true)
         {
             var deletedCount = await context.LogEntries
@@ -222,8 +202,10 @@ public class LogEntryMaintenanceService<TContext>(
 
             if (deletedCount == 0)
             {
-                break;
+                return affected;
             }
+
+            affected += deletedCount;
 
             if (delayInterval > TimeSpan.Zero)
             {

@@ -119,9 +119,15 @@ public static class ProfilingServiceCollectionExtensions
         }
 
         state.OperationDescriptors.Clear();
-        var before = services.ToHashSet();
         var skipHostedServices = EnvironmentExtensions.IsBuildTimeOpenApiGeneration(); // avoid hosted services during build-time openapi generation
-        if (state.Options.Enabled && !skipHostedServices)
+        var maintenanceEnabled = state.Options.Enabled && !skipHostedServices;
+        if (maintenanceEnabled)
+        {
+            services.TryAddBackgroundWorkerHealthCheck();
+        }
+
+        var before = services.ToHashSet();
+        if (maintenanceEnabled)
         {
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, ProfilingMaintenanceService>());
         }

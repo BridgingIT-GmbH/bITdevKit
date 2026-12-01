@@ -538,6 +538,8 @@ Inspect individual checks to distinguish a database-readiness issue from a backg
 
 Open **Services** to monitor registered `BackgroundWorkerService` instances on the current host. The overview shows each worker's lifecycle, health, schedule, queue depth, and last outcome. Select a worker to see its description, if provided, in the details dialog. The dialog also shows the last run's duration and completion time, active and pending requests, and retained work history.
 
+Select an operation's correlation ID to open Logs filtered by that ID, starting at the operation's admission or start time. The copy button is available on hosts without a log store.
+
 Use the refresh controls in the overview or inside the dialog. Overview refresh pauses while the dialog is open. Work times are shown in UTC. The history shows operation names, request IDs, triggers, and outcomes from the worker's bounded in-memory snapshot. See [Background workers](common-utilities.md#background-workers) for scheduling and retention settings.
 
 On the **Health** page, the `BackgroundWorkers` check appears as **Services**. If it reports `Unhealthy`, open the **Services** dashboard to find the affected worker.

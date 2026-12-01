@@ -13,18 +13,16 @@ using Microsoft.Extensions.Logging.Abstractions;
 /// <summary>
 /// Performs periodic orchestration recovery for due timers and incomplete waiting boundaries.
 /// </summary>
-public class OrchestrationRecoveryService : BackgroundService
+/// <example><code>services.AddOrchestrations();</code></example>
+public class OrchestrationRecoveryService : BackgroundWorkerService
 {
     private readonly InMemoryOrchestrationExecutor executor;
     private readonly IOrchestrationStorageProvider persistenceProvider;
     private readonly IOrchestrationClock clock;
-    private readonly IHostApplicationLifetime applicationLifetime;
     private readonly OrchestrationExecutionSettings settings;
     private readonly ILogger<OrchestrationRecoveryService> logger;
     private readonly IDatabaseReadyService databaseReadyService;
-    private IDisposable startupRegistration;
-    private CancellationTokenSource linkedCts;
-    private Task startupTask;
+    private bool databaseReadinessChecked;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="OrchestrationRecoveryService"/> class.
@@ -44,13 +42,17 @@ public class OrchestrationRecoveryService : BackgroundService
         OrchestrationExecutionSettings settings,
         ILoggerFactory loggerFactory = null,
         IDatabaseReadyService databaseReadyService = null)
+        : base(new()
+        {
+            StartupDelay = TimeSpan.FromTicks(Math.Max(0, (settings ?? throw new ArgumentNullException(nameof(settings))).StartupDelay.Ticks)),
+            Interval = settings.BackgroundSweepInterval,
+        }, applicationLifetime, null, loggerFactory?.CreateLogger<OrchestrationRecoveryService>())
     {
         this.databaseReadyService = databaseReadyService;
         this.executor = executor ?? throw new ArgumentNullException(nameof(executor));
         this.persistenceProvider = persistenceProvider ?? throw new ArgumentNullException(nameof(persistenceProvider));
         this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
-        this.applicationLifetime = applicationLifetime ?? throw new ArgumentNullException(nameof(applicationLifetime));
-        this.settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        this.settings = settings;
         this.logger = (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<OrchestrationRecoveryService>();
     }
 
@@ -65,116 +67,33 @@ public class OrchestrationRecoveryService : BackgroundService
         await this.ContinueDueTimersAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>
-    /// Registers the recovery loop once the host has fully started.
-    /// </summary>
-    /// <param name="stoppingToken">A token that is triggered when the host begins shutting down.</param>
-    /// <returns>A completed task after startup registration has been configured.</returns>
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Repairs incomplete orchestration waits and continues due timers.";
+
+    /// <inheritdoc />
+    protected override bool IsEnabled => this.settings.EnableBackgroundExecution;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "orchestration-recovery-sweep";
+
+    /// <inheritdoc />
+    protected override Task DelayAutomaticWorkAsync(TimeSpan delay, CancellationToken cancellationToken) =>
+        this.clock.DelayAsync(delay, cancellationToken);
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
     {
-        if (!this.settings.EnableBackgroundExecution)
+        if (!this.databaseReadinessChecked)
         {
-            return Task.CompletedTask;
-        }
-
-        this.linkedCts = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
-
-        this.startupRegistration = this.applicationLifetime.ApplicationStarted.Register(() =>
-        {
-            this.startupTask = Task.Run(() => this.StartInternalAsync(this.linkedCts.Token), this.linkedCts.Token);
-        });
-
-        stoppingToken.Register(this.OnStopping);
-
-        return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Stops the recovery service and waits briefly for any startup or sweep work to wind down.
-    /// </summary>
-    /// <param name="cancellationToken">A token that limits how long shutdown coordination may wait.</param>
-    /// <returns>A task that completes once shutdown coordination has finished.</returns>
-    public override async Task StopAsync(CancellationToken cancellationToken)
-    {
-        this.logger.LogInformation("[{LogKey}] orchestration recovery service stopping", Constants.LogKey);
-
-        this.linkedCts?.Cancel();
-
-        if (this.startupTask != null)
-        {
-            try
-            {
-                await Task.WhenAny(this.startupTask, Task.Delay(TimeSpan.FromSeconds(10), cancellationToken)).ConfigureAwait(false);
-            }
-            catch
-            {
-                // Ignore shutdown-time failures
-            }
-        }
-
-        this.logger.LogInformation("[{LogKey}] orchestration recovery service stopped", Constants.LogKey);
-
-        await base.StopAsync(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Releases resources used by the recovery service.
-    /// </summary>
-    public override void Dispose()
-    {
-        this.startupRegistration?.Dispose();
-        this.linkedCts?.Dispose();
-        base.Dispose();
-    }
-
-    private void OnStopping()
-    {
-        try
-        {
-            this.startupRegistration?.Dispose();
-            this.linkedCts?.Cancel();
-        }
-        catch
-        {
-            // Ignore shutdown-time exceptions
-        }
-    }
-
-    private async Task StartInternalAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            if (this.settings.StartupDelay > TimeSpan.Zero)
-            {
-                this.logger.LogDebug("[{LogKey}] orchestration recovery service startup delayed by {Delay}ms", Constants.LogKey, this.settings.StartupDelay.TotalMilliseconds);
-                await this.clock.DelayAsync(this.settings.StartupDelay, cancellationToken).ConfigureAwait(false);
-            }
-
             await this.WaitForDatabaseReadyAsync(cancellationToken).ConfigureAwait(false);
-
-            this.logger.LogInformation(
-                "[{LogKey}] orchestration recovery service starting (sweepInterval={SweepInterval}ms, batchSize={BatchSize})",
-                Constants.LogKey,
-                this.settings.BackgroundSweepInterval.TotalMilliseconds,
-                this.settings.BackgroundSweepBatchSize);
-
-            await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
-
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                await this.clock.DelayAsync(this.settings.BackgroundSweepInterval, cancellationToken).ConfigureAwait(false);
-                await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
-            }
+            this.databaseReadinessChecked = true;
         }
-        catch (OperationCanceledException)
-        {
-            // Expected during shutdown
-        }
-        catch (Exception exception)
-        {
-            this.logger.LogError(exception, "[{LogKey}] orchestration recovery service failed unexpectedly: {ErrorMessage}", Constants.LogKey, exception.Message);
-            throw;
-        }
+
+        await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
     }
 
     // Touching a database that is still being created makes the creator's ALTER DATABASE block on pooled connections.
@@ -212,6 +131,7 @@ public class OrchestrationRecoveryService : BackgroundService
         catch (Exception exception)
         {
             this.logger.LogWarning(exception, "[{LogKey}] orchestration recovery sweep failed; the service will retry on the next interval: {ErrorMessage}", Constants.LogKey, exception.Message);
+            this.ReportIterationOutcome(Result.Failure(new Error("The orchestration recovery sweep failed.")));
         }
     }
 

@@ -1350,6 +1350,8 @@ Pause, resume, cancel, terminate and archive actions appear according to instanc
 
 ## Operational endpoints
 
+The recovery worker is listed in the [Services dashboard](features-presentation-dashboard.md#services), with a correlation ID per sweep. Probes that selected `OrchestrationRecoveryService` by name now use the shared `BackgroundWorkers` health check.
+
 When `Presentation.Web.Orchestrations` is registered, the default group path is `/_bdk/api/orchestrations`.
 
 Key routes:

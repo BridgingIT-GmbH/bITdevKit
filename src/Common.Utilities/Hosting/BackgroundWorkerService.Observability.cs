@@ -5,21 +5,44 @@ namespace BridgingIT.DevKit.Common;
 
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
+using System.Threading.Channels;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Logging;
 
 public abstract partial class BackgroundWorkerService
 {
+    // Keep at most this many lifecycle events waiting behind an observer.
+    private readonly Channel<WorkDiagnostic> workDiagnostics = Channel.CreateBounded<WorkDiagnostic>(
+        new BoundedChannelOptions(256)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest,
+            SingleReader = true,
+            AllowSynchronousContinuations = false,
+        });
+
     /// <summary>Reads the worker lifecycle, queue state, and latest executed work outcome.</summary>
     /// <example><code>var ready = worker.GetStatus().Health == HealthStatus.Healthy;</code></example>
     public BackgroundWorkerServiceStatus GetStatus()
     {
         lock (this.gate)
         {
+            var lifecycle = this.lifecycle;
+            if (lifecycle == BackgroundWorkerLifecycle.NotStarted && this.hasCustomExecution && this.ExecuteTask is { } execution)
+            {
+                lifecycle = execution.Status switch
+                {
+                    TaskStatus.Faulted => BackgroundWorkerLifecycle.Faulted,
+                    TaskStatus.Canceled => BackgroundWorkerLifecycle.Stopped,
+                    TaskStatus.RanToCompletion => BackgroundWorkerLifecycle.Completed,
+                    _ => BackgroundWorkerLifecycle.Running,
+                };
+            }
+
             return new(
                 this.GetType(),
-                this.lifecycle,
-                this.lifecycle == BackgroundWorkerLifecycle.Running,
-                this.lifecycle switch
+                lifecycle,
+                lifecycle == BackgroundWorkerLifecycle.Running,
+                lifecycle switch
                 {
                     BackgroundWorkerLifecycle.NotStarted or BackgroundWorkerLifecycle.Starting or BackgroundWorkerLifecycle.Stopping => HealthStatus.Degraded,
                     BackgroundWorkerLifecycle.Running => HealthStatus.Healthy,
@@ -36,6 +59,83 @@ public abstract partial class BackgroundWorkerService
                 this.lastExecuted?.FinishedAt,
                 this.lastWorkDuration,
                 this.lastExecuted?.Outcome);
+        }
+    }
+
+    private WorkLogScope BeginWorkLogScope(BackgroundWorkStatus status)
+    {
+        try
+        {
+            return new(this.logger.BeginScope(new Dictionary<string, object> { [CorrelationId.HeaderName] = status.CorrelationId }));
+        }
+        catch (Exception)
+        {
+            // A logging provider must not prevent the invocation from running.
+            return default;
+        }
+    }
+
+    private void LogWorkerError(Exception exception, string failure)
+    {
+        try
+        {
+            this.logger.LogError(exception, "Background worker {Failure} (worker={Worker})", failure, this.GetType().Name);
+        }
+        catch (Exception)
+        {
+            // A logging failure must not change the worker's fault policy or interrupt shutdown.
+        }
+    }
+
+    private async Task PublishWorkDiagnosticsAsync()
+    {
+        await foreach (var diagnostic in this.workDiagnostics.Reader.ReadAllAsync().ConfigureAwait(false))
+        {
+            try
+            {
+                var status = diagnostic.Status;
+                using var correlation = CorrelationId.BeginScope(status.CorrelationId);
+                using var logScope = this.BeginWorkLogScope(status);
+                if (status.State == BackgroundWorkState.Completed)
+                {
+                    if (diagnostic.Exception is { } exception)
+                    {
+                        this.LogWorkerError(exception, "operation failed");
+                    }
+
+                    this.metrics.RecordCompletion(status, diagnostic.Duration);
+                    this.logger.LogDebug(
+                        "Background work finished (requestId={RequestId}, operation={Operation}, trigger={Trigger}, outcome={Outcome})",
+                        status.RequestId, status.OperationName, status.Trigger, status.Outcome);
+                }
+                else
+                {
+                    this.logger.LogDebug(
+                        "Background work started (requestId={RequestId}, operation={Operation}, trigger={Trigger})",
+                        status.RequestId, status.OperationName, status.Trigger);
+                }
+            }
+            catch (Exception)
+            {
+                // An observer failure must not stop further diagnostics.
+            }
+        }
+    }
+
+    private readonly record struct WorkDiagnostic(BackgroundWorkStatus Status, TimeSpan? Duration = null, Exception Exception = null);
+
+    private readonly struct WorkLogScope(IDisposable scope) : IDisposable
+    {
+        public void Dispose()
+        {
+            try
+            {
+                scope?.Dispose();
+            }
+            catch (Exception)
+            {
+                // Disposing a log scope must not change the handler's result.
+            }
         }
     }
 

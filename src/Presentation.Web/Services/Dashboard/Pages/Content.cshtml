@@ -111,8 +111,8 @@ else
         </div>
     </section>
 
-    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-live-work", "Active and pending work", "No active or pending work.", live)))
-    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-recent-work", "Recent work", "No retained work history.", recent)))
+    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-live-work", "Active and pending work", "No active or pending work.", live) { LogOptions = Model.LogOptions, PathBase = Model.PathBase }))
+    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-recent-work", "Recent work", "No retained work history.", recent) { LogOptions = Model.LogOptions, PathBase = Model.PathBase }))
 }
 
 @functions {

@@ -236,7 +236,7 @@ services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
 Once outbox processing is enabled:
 
 - new messages are saved through `INotificationStorageProvider`
-- `OutboxNotificationEmailService` runs as a hosted background service
+- `OutboxNotificationEmailService` reports lifecycle health through `BackgroundWorkers`. The Services dashboard shows each poll with its correlation ID.
 - `OutboxNotificationEmailWorker` claims pending messages in batches by taking a time-bounded lease in storage
 - each message is sent through `INotificationService<EmailMessage>`
 - status, retry metadata, and lease state are updated after processing

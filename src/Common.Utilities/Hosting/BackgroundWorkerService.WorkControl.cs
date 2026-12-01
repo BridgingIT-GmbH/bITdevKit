@@ -106,7 +106,6 @@ public abstract partial class BackgroundWorkerService
     private void CloseAdmission()
     {
         WorkItem running;
-        List<BackgroundWorkStatus> cancelled = null;
         lock (this.gate)
         {
             this.lifecycle = this.lifecycle switch
@@ -124,26 +123,12 @@ public abstract partial class BackgroundWorkerService
                     this.queueDepth--;
                     if (this.pending.Remove(item.Status.RequestId))
                     {
-                        var completion = this.CancelPending(item, BackgroundWorkCancellationReason.Shutdown);
-                        item.Completion.TrySetResult(completion.Completion);
-                        cancelled ??= [];
-                        cancelled.Add(completion.Status);
+                        this.PublishCompletion(this.CancelPending(item, BackgroundWorkCancellationReason.Shutdown));
                     }
                 }
             }
         }
 
         running?.SignalCancellation();
-        if (cancelled is not null)
-        {
-            // Shutdown drains the queue once. Keep only status metadata in the deferred diagnostics.
-            ThreadPool.UnsafeQueueUserWorkItem(static batch =>
-            {
-                foreach (var work in batch.Cancelled)
-                {
-                    batch.Worker.RecordCompletion(work, duration: null);
-                }
-            }, (Worker: this, Cancelled: cancelled), preferLocal: false);
-        }
     }
 }

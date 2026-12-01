@@ -2434,7 +2434,9 @@ Derive from `BackgroundWorkerService` to run startup-only, recurring, or on-dema
 
 The worker waits for `IHostApplicationLifetime.ApplicationStarted` before accepting or running work. `StartupDelay` delays the first automatic iteration. A worker with a queue can accept and run explicit requests during that delay.
 
-`ExecuteIterationAsync` defines the automatic iteration. Recurring work uses a fixed delay measured from the end of one iteration to the time the next is due. When the queue is enabled, automatic and explicit requests share one bounded first-in, first-out queue. The worker runs one request at a time in admission order. A due iteration waits for space, then for any earlier requests to finish.
+`ExecuteIterationAsync` defines the automatic iteration. By default, recurring work uses a fixed delay measured from the end of one iteration to the time the next is due. A worker can override `WaitForPeriodicIterationAsync` to preserve an existing timer cadence. When the queue is enabled, automatic and explicit requests share one bounded first-in, first-out queue. The worker runs one request at a time in admission order. A due iteration waits for space, then for any earlier requests to finish.
+
+`StartupDelay`, `Interval`, `StartupRetryDelay`, `StopTimeout`, and `ExecutionTimeout` have a maximum of 4,294,967,294 milliseconds, about 49.7 days. The worker rejects larger values when it validates its configuration or the submitted work. `MaxQueueAge` uses elapsed time and can exceed this timer limit.
 
 ### Run an iteration at startup
 
@@ -2577,7 +2579,7 @@ else
 
 `MaxQueueAge` starts at admission. An expired request completes without calling its handler. `ExecutionTimeout` starts when execution begins and signals cancellation at the deadline. The handler holds the execution slot until it exits. If it returns a result after the signal, the receipt preserves that result. Set automatic-work deadlines through `BackgroundWorkerServiceOptions.AutomaticWorkOptions`.
 
-On shutdown, pending requests complete as cancelled before their diagnostics are emitted, and the worker signals cancellation to active work. `StopTimeout` bounds the wait during graceful shutdown. Diagnostics for discarded requests run asynchronously. The queue lives in the process and starts empty after restart.
+On shutdown, pending requests complete as cancelled, and the worker signals cancellation to active work. `StopTimeout` bounds the wait during graceful shutdown. The queue lives in the process and starts empty after restart.
 
 ### Inspect status and cancel work
 
@@ -2593,13 +2595,21 @@ foreach (var worker in serviceProvider.GetServices<IHostedService>().OfType<Back
 }
 ```
 
-Lifecycle health shows whether the worker can continue. Consult `LastWorkOutcome` or work history to inspect a failed request while the worker is healthy. An unexpected loop fault leaves `BackgroundService.ExecuteTask` faulted.
+Lifecycle health shows whether the worker can continue. Consult `LastWorkOutcome` or work history to inspect a failed request while the worker is healthy. By default, an unexpected loop fault leaves `BackgroundService.ExecuteTask` faulted. A worker can override `PropagateWorkerFault` to return `false` and report `Faulted` health while the host continues running.
+
+A periodic worker can set `PeriodicStartupOperationName` and override `ExecutePeriodicStartupAsync` to run a monitored operation before its first periodic wait. The periodic schedule starts after this operation succeeds. Existing subclasses that own their execution loop can still override `ExecuteAsync`. Use the iteration hooks for work history and correlation.
 
 Use `GetWorkSnapshot()` to inspect `Pending`, `Active`, and `Recent` work, or `GetWorkStatus(requestId)` to look up a receipt. Recent history holds up to `WorkHistoryCapacity` terminal records, 64 by default. Set capacity to zero to keep only live state. Work history records timing and outcomes. The receipt carries the typed result.
 
 Call `TryCancelWork(requestId)` to cancel an accepted request. A pending receipt settles as cancelled and the consumer frees its queue slot when it dequeues the item. For active work, the call signals the handler's cancellation token. The handler must observe that signal to exit early. An unknown, terminal, or already-signalled request returns `false`.
 
 The `bdk` meter includes `bdk.background.worker.completed` for outcomes, `bdk.background.worker.duration` for execution time, and `bdk.background.worker.active` for active work. Queue-enabled workers also publish `bdk.background.worker.queue.admissions`, `bdk.background.worker.queue.wait`, `bdk.background.worker.queue.depth`, and `bdk.background.worker.queue.capacity`. Execution metrics identify the worker type, trigger, and outcome where applicable.
+
+Each worker operation has a correlation ID. On-demand submissions capture a valid caller ID at submission or create one when the caller has none. Startup and periodic invocations each create a fresh ID. The worker applies the ID to the handler's correlation and logging scopes and to its lifecycle logs, including terminal logs for accepted work cancelled or expired before execution.
+
+Pass the host logger to the worker constructor to publish lifecycle logs and include the correlation ID in logs written by the handler.
+
+The worker publishes Debug-level lifecycle logs and completion metrics asynchronously. Each worker buffers up to 256 events and drops the oldest buffered event when the buffer fills.
 
 ## <img class="bdk-doc-icon" src="assets/features/broadcasting.svg" width="24" height="24" alt=""> Broadcasting
 

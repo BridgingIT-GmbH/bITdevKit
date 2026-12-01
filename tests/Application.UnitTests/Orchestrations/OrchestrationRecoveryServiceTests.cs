@@ -384,7 +384,7 @@ public class OrchestrationRecoveryServiceTests(ITestOutputHelper output) : Orche
 
         var healthReport = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
 
-        healthReport.Entries[nameof(OrchestrationRecoveryService)].Status.ShouldBe(HealthStatus.Healthy);
+        healthReport.Entries["BackgroundWorkers"].Status.ShouldBe(HealthStatus.Healthy);
 
         await AdvanceClockUntilAsync(
             clock,

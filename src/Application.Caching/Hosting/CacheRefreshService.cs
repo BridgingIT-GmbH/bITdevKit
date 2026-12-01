@@ -8,6 +8,7 @@ namespace BridgingIT.DevKit.Application.Caching;
 using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 /// <summary>Runs explicitly enabled proactive refresh and bounded warm-up through exactly one monitored source worker.</summary>
 /// <param name="catalog">The finalized startup catalog.</param>
@@ -18,17 +19,28 @@ using Microsoft.Extensions.Hosting;
 /// <param name="scopeFactory">The factory for owned readiness scopes.</param>
 /// <param name="applicationLifetime">The host lifecycle used for application-start gating.</param>
 /// <param name="timeProvider">The clock used for due eligibility, work budgets, and retry state.</param>
+/// <param name="logger">The logger for worker lifecycle and operation scopes.</param>
 /// <example><code>var sweep = await refresh.SweepOnceAsync(cancellationToken);</code></example>
 public sealed class CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess access, IApplicationCache cache,
     CacheWarmupService warmup, CacheBackgroundControl control, IServiceScopeFactory scopeFactory,
-    IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)
-    : CacheBackgroundService(catalog, CacheWorkerOptions.Refresh(catalog), applicationLifetime, timeProvider)
+    IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, ILogger<CacheRefreshService> logger = null)
+    : CacheBackgroundService(catalog, CacheWorkerOptions.Refresh(catalog), applicationLifetime, timeProvider, logger)
 {
     private readonly ConcurrentDictionary<string, DateTimeOffset> lastRefresh = new(StringComparer.OrdinalIgnoreCase);
     private int nextCollection;
     private int remainingCandidates;
     private long admissionDeadlineTicks;
     private readonly ConcurrentDictionary<string, CacheRefreshQuery> pages = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Initializes the cache worker using its existing hosting arguments.</summary>
+    /// <example><code>var worker = services.GetRequiredService&lt;CacheRefreshService&gt;();</code></example>
+    public CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess access, IApplicationCache cache,
+        CacheWarmupService warmup, CacheBackgroundControl control,
+        IServiceScopeFactory scopeFactory,
+        IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)
+        : this(catalog, access, cache, warmup, control, scopeFactory, applicationLifetime, timeProvider, logger: null)
+    {
+    }
 
     /// <inheritdoc />
     /// <example><code>var description = refresh.Description;</code></example>

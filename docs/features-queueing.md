@@ -87,6 +87,7 @@ sequenceDiagram
   - Validates messages, runs behaviors, resolves handlers, and enforces queue semantics.
 - `QueueingService` (`src/Application.Queueing/QueueingService.cs`)
   - The single hosted service for the whole feature.
+  - Reports lifecycle health through the shared `BackgroundWorkers` check. Update probes that select the former `QueueingService` check by name to select `BackgroundWorkers`.
 
 ## Use Cases
 

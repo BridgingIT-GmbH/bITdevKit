@@ -23,9 +23,13 @@ public class LogEntryMaintenanceServiceOptions : OptionsBase
     public TimeSpan StartupDelay { get; set; } = new(0, 0, 15);
 
     /// <summary>
-    /// Gets or sets the processing interval.
+    /// Gets or sets the legacy polling interval. Queued work now dispatches as soon as it is available.
     /// </summary>
     public TimeSpan ProcessingInterval { get; set; } = new(0, 0, 5);
+
+    /// <summary>Gets or sets the maximum number of waiting maintenance requests.</summary>
+    /// <example><code>options.QueueCapacity = 32;</code></example>
+    public int QueueCapacity { get; set; } = 32;
 
     /// <summary>
     /// Gets or sets the cleanup interval.

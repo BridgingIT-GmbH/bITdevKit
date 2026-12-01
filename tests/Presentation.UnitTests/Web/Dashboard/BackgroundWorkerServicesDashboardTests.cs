@@ -4,6 +4,7 @@
 namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Dashboard;
 
 using System.Net;
+using BridgingIT.DevKit.Application.Utilities;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
@@ -95,6 +96,58 @@ public class BackgroundWorkerServicesDashboardTests
         html.ShouldContain(">Report storage</h6>");
         html.ShouldNotContain(">BackgroundWorkers</h6>");
         report.Entries.Keys.ShouldContain("BackgroundWorkers");
+    }
+
+    /// <summary>Shows copyable IDs and links stored logs from the operation's start time.</summary>
+    /// <example><code>GET /monitor/ops/services/1/content</code></example>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Details_CompletedOperation_ShowsCorrelation(bool hasLogStore)
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddDashboard(options => options.AllowAnonymous().WithGroupPath("/ops"));
+        builder.Services.AddHostedService<CompletedWorker>();
+        if (hasLogStore)
+        {
+            builder.Services.AddSingleton(Substitute.For<ILogEntryService>());
+        }
+
+        await using var app = builder.Build();
+        app.UsePathBase("/monitor");
+        app.MapEndpoints();
+        await app.StartAsync();
+        using var sut = app.GetTestClient();
+        var worker = app.Services.GetServices<IHostedService>().OfType<CompletedWorker>().Single();
+        await worker.ExecuteTask.WaitAsync(TimeSpan.FromSeconds(5));
+        var operation = worker.GetWorkSnapshot().Recent.Single();
+
+        var html = WebUtility.HtmlDecode(await sut.GetStringAsync("/monitor/ops/services/1/content"));
+
+        html.ShouldContain($"data-dashboard-copy=\"{operation.CorrelationId}\"");
+        var logsPath = "href=\"/monitor/ops/logentries?";
+        if (hasLogStore)
+        {
+            html.ShouldContain(logsPath);
+            html.ShouldContain($"correlationId={operation.CorrelationId}");
+            html.ShouldContain("from=2025-01-02T03%3A04%3A05");
+        }
+        else
+        {
+            html.ShouldNotContain(logsPath);
+        }
+    }
+
+    private sealed class CompletedWorker(IHostApplicationLifetime lifetime)
+        : BackgroundWorkerService(BackgroundWorkerServiceOptions.StartupOnly(), lifetime, new FixedClock())
+    {
+        protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    private sealed class FixedClock : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => new(2025, 1, 2, 3, 4, 5, TimeSpan.Zero);
     }
 
     private sealed class ReportWorker(IHostApplicationLifetime lifetime)

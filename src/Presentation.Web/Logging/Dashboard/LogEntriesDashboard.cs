@@ -126,7 +126,12 @@ public static class LogEntriesDashboard
     /// var href = LogEntriesDashboard.BuildCorrelationHref(options, "correlation-1");
     /// </code>
     /// </example>
-    public static string BuildCorrelationHref(DashboardEndpointsOptions options, string correlationId)
+    public static string BuildCorrelationHref(DashboardEndpointsOptions options, string correlationId) =>
+        BuildCorrelationHref(options, correlationId, startTime: null);
+
+    /// <summary>Builds a filtered logs link using the specified lower time bound or the current UTC day.</summary>
+    /// <example><code>var url = LogEntriesDashboard.BuildCorrelationHref(options, correlationId, startedAt);</code></example>
+    public static string BuildCorrelationHref(DashboardEndpointsOptions options, string correlationId, DateTimeOffset? startTime)
     {
         if (string.IsNullOrWhiteSpace(correlationId))
         {
@@ -137,7 +142,7 @@ public static class LogEntriesDashboard
         {
             Level = null,
             PageSize = DefaultPageSize,
-            StartTime = new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero),
+            StartTime = startTime ?? new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero),
             CorrelationId = correlationId.Trim()
         };
 

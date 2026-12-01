@@ -45,7 +45,7 @@ public interface ILogEntryService
     /// Cleans up log entries older than the specified date, with optional archiving and batching.
     /// </summary>
     /// <param name="olderThan">Delete entries older than this date.</param>
-    /// <param name="archive">Whether to archive entries before deletion.</param>
+    /// <param name="archive">Whether to archive entries. A false value deletes eligible archived entries.</param>
     /// <param name="batchSize">The number of entries to process per batch.</param>
     /// <param name="delayInterval">Delay between batches (optional).</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -55,11 +55,19 @@ public interface ILogEntryService
     /// Cleans up log entries older than the specified age, with optional archiving and batching.
     /// </summary>
     /// <param name="age">Delete entries older than this age.</param>
-    /// <param name="archive">Whether to archive entries before deletion.</param>
+    /// <param name="archive">Whether to archive entries. A false value deletes eligible archived entries.</param>
     /// <param name="batchSize">The number of entries to process per batch.</param>
     /// <param name="delayInterval">Delay between batches (optional).</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     Task CleanupAsync(TimeSpan age, bool archive = false, int batchSize = 1000, TimeSpan? delayInterval = null, CancellationToken cancellationToken = default);
+
+    /// <summary>Submits maintenance that archives matching entries and then deletes the archived entries.</summary>
+    /// <example><code>await service.PurgeAsync(cutoff, 1000, cancellationToken);</code></example>
+    async Task PurgeAsync(DateTimeOffset olderThan, int batchSize, CancellationToken cancellationToken = default)
+    {
+        await this.CleanupAsync(olderThan, true, batchSize, TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
+        await this.CleanupAsync(olderThan, false, batchSize, TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
+    }
 
     /// <summary>
     /// Queries log entries based on the specified request.

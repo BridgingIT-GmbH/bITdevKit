@@ -4,6 +4,7 @@
 namespace BridgingIT.DevKit.Presentation.Web.Services.Dashboard;
 
 using System.Globalization;
+using BridgingIT.DevKit.Application.Utilities;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Builder;
@@ -96,7 +97,9 @@ public sealed class BackgroundWorkerServicesDashboard(DashboardEndpointsOptions 
             var contentPath = DashboardPath.Combine(overviewPath, id.ToString(CultureInfo.InvariantCulture), "content");
             var details = new ServicesDashboardModel(overviewPath, contentPath, [new(id, worker.GetStatus())], worker.GetWorkSnapshot())
             {
-                WorkerDescription = worker.Description
+                WorkerDescription = worker.Description,
+                LogOptions = context.RequestServices.GetService<ILogEntryService>() is not null ? this.options : null,
+                PathBase = context.Request.PathBase.ToUriComponent(),
             };
             return Results.RazorSlice<Pages.Content, ServicesDashboardModel>(details);
         }
@@ -146,6 +149,14 @@ public sealed record ServicesDashboardModel(
     /// <example><code>new ServicesDashboardModel(overviewPath, contentPath, rows, work) { WorkerDescription = worker.Description };</code></example>
     public string WorkerDescription { get; init; }
 
+    /// <summary>Gets the dashboard route options when stored logs are available.</summary>
+    /// <example><code>var canLinkToLogs = model.LogOptions is not null;</code></example>
+    public DashboardEndpointsOptions LogOptions { get; init; }
+
+    /// <summary>Gets the application path prefix used by log links.</summary>
+    /// <example><code>var prefix = model.PathBase;</code></example>
+    public string PathBase { get; init; }
+
     internal static string OutcomeText(BackgroundWorkOutcome? outcome) => outcome switch
     {
         BackgroundWorkOutcome.TimedOut => "Timed out",
@@ -171,4 +182,13 @@ public sealed record ServicesDashboardModel(
 /// <param name="EmptyMessage">The message shown when the group has no rows.</param>
 /// <param name="Items">The work status rows.</param>
 /// <example><code>var rows = new ServicesWorkTableModel("pending", "Pending", "No pending work.", []);</code></example>
-public sealed record ServicesWorkTableModel(string Id, string Title, string EmptyMessage, IEnumerable<BackgroundWorkStatus> Items);
+public sealed record ServicesWorkTableModel(string Id, string Title, string EmptyMessage, IEnumerable<BackgroundWorkStatus> Items)
+{
+    /// <summary>Gets the dashboard route options when stored logs are available.</summary>
+    /// <example><code>var canLinkToLogs = table.LogOptions is not null;</code></example>
+    public DashboardEndpointsOptions LogOptions { get; init; }
+
+    /// <summary>Gets the application path prefix used by log links.</summary>
+    /// <example><code>var prefix = table.PathBase;</code></example>
+    public string PathBase { get; init; }
+}

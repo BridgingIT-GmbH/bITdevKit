@@ -59,12 +59,21 @@ public class LogEntryMaintenanceServiceOptionsBuilder
     }
 
     /// <summary>
-    /// Sets the interval at which queued maintenance requests are processed.
+    /// Sets the legacy polling interval. The worker now dispatches as soon as a request is available.
     /// </summary>
     public LogEntryMaintenanceServiceOptionsBuilder ProcessingInterval(TimeSpan timespan)
     {
         this.Target.ProcessingInterval = timespan;
 
+        return this;
+    }
+
+    /// <summary>Sets the maximum number of waiting maintenance requests.</summary>
+    /// <example><code>builder.QueueCapacity(32);</code></example>
+    public LogEntryMaintenanceServiceOptionsBuilder QueueCapacity(int capacity)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
+        this.Target.QueueCapacity = capacity;
         return this;
     }
 

@@ -64,9 +64,7 @@ public static partial class ServiceCollectionExtensions
                     sp.GetRequiredService<IHostApplicationLifetime>(),
                     sp.GetRequiredService<EntityFrameworkMessageBrokerOptions>(),
                     ct => sp.GetRequiredService<EntityFrameworkMessageBrokerWorker<TContext>>().ProcessAsync(ct)));
-            context.Services.TryAddBackgroundServiceHealthCheck<EntityFrameworkMessageBrokerService>(
-                $"{nameof(EntityFrameworkMessageBrokerService)}-{typeof(TContext).Name}",
-                tags: ["background", "messaging", "entityframework"]);
+            context.Services.TryAddBackgroundWorkerHealthCheck();
         }
 
         return context;

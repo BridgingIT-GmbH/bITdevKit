@@ -9,6 +9,7 @@ using System.Threading.Channels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
@@ -19,6 +20,69 @@ public class BackgroundWorkerServiceQueueTests
 {
     private static readonly TimeSpan TestTimeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
+
+    /// <summary>A periodic timer factory failure faults the worker and leaves finalization safe.</summary>
+    /// <example><code>dotnet test --filter Periodic_ClockRejectsTimer_FaultsOnlyWorker</code></example>
+    [Fact]
+    public async Task Periodic_ClockRejectsTimer_FaultsOnlyWorker()
+    {
+        using var lifetime = new TestLifetime();
+        using var sut = new PeriodicProbeWorker(lifetime, new ObservedClock(failFor: Interval));
+
+        await sut.StartAsync(default);
+        lifetime.Start();
+        await sut.ExecuteTask.WaitAsync(TestTimeout);
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+
+        sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Faulted);
+        sut.GetWorkSnapshot().Recent.ShouldBeEmpty();
+    }
+
+    /// <summary>A logger scope that throws on disposal leaves a successful startup result intact.</summary>
+    /// <example><code>dotnet test --filter Startup_LogScopeDisposeThrows_PreservesSuccessfulOutcome</code></example>
+    [Fact]
+    public async Task Startup_LogScopeDisposeThrows_PreservesSuccessfulOutcome()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var logScope = Substitute.For<IDisposable>();
+        logScope.When(scope => scope.Dispose()).Do(_ => throw new InvalidOperationException("Log scope could not be disposed."));
+        using var sut = new ProbeWorker(BackgroundWorkerServiceOptions.StartupOnly(), lifetime, services,
+            TimeProvider.System, Return(1), logger: new CallbackLogger(_ => { }, logScope));
+
+        await sut.StartAsync(default);
+        lifetime.Start();
+        await sut.ExecuteTask.WaitAsync(TestTimeout);
+
+        sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Completed);
+        sut.GetWorkSnapshot().Recent.ShouldHaveSingleItem().Outcome.ShouldBe(BackgroundWorkOutcome.Succeeded);
+        logScope.Received().Dispose();
+    }
+
+    /// <summary>Queued handler exceptions produce correlated errors alongside a safe failure receipt.</summary>
+    /// <example><code>dotnet test --filter QueueOnly_HandlerThrows_LogsErrorWithWorkCorrelation</code></example>
+    [Fact]
+    public async Task QueueOnly_HandlerThrows_LogsErrorWithWorkCorrelation()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var logger = new CorrelationLogger();
+        using var sut = new ProbeWorker(BackgroundWorkerServiceOptions.QueueOnly(1), lifetime, services,
+            TimeProvider.System, automatic: null, logger: logger);
+        await StartAsync(sut, lifetime);
+        using var caller = CorrelationId.BeginScope("failed-queue-request");
+
+        var receipt = sut.Submit((_, _) => throw new InvalidOperationException("Handler failed.")).Value;
+        var result = await receipt.Completion.WaitAsync(TestTimeout);
+        await WaitUntilAsync(() => logger.Entries.Any(entry => entry.Level == LogLevel.Error));
+
+        result.IsFailure.ShouldBeTrue();
+        var error = logger.Entries.Single(entry => entry.Level == LogLevel.Error);
+        error.Id.ShouldBe("failed-queue-request");
+        error.Ambient.ShouldBe(error.Id);
+        await sut.StopAsync(default);
+    }
 
     /// <summary>Explicit requests and due automatic work share one FIFO and dispose individual scopes.</summary>
     /// <example><code>dotnet test --filter Combined_UsesOneFifoAndTypedScopedResults</code></example>
@@ -32,12 +96,15 @@ public class BackgroundWorkerServiceQueueTests
         var scopes = new ConcurrentBag<ProbeScope>();
         var hold = NewSignal();
         var entered = NewSignal();
+        const string CallerCorrelation = "reports-caller";
+        string automaticCorrelation = null;
         var options = BackgroundWorkerServiceOptions.Combined(Interval, queueCapacity: 3);
         options.StartupDelay = Interval;
 
         using var sut = new ProbeWorker(options, lifetime, services, clock, (scope, _) =>
         {
             order.Enqueue("automatic");
+            automaticCorrelation = CorrelationId.Current;
             scopes.Add(scope);
             return Task.FromResult(Result<int>.Success(-1));
         });
@@ -46,6 +113,7 @@ public class BackgroundWorkerServiceQueueTests
         sut.Submit(Return(0)).IsFailure.ShouldBeTrue();
         lifetime.Start();
         await clock.WaitForTimerAsync(Interval);
+        using var caller = CorrelationId.BeginScope(CallerCorrelation);
         var first = sut.Submit(async (scope, token) =>
         {
             order.Enqueue("first");
@@ -60,7 +128,7 @@ public class BackgroundWorkerServiceQueueTests
         {
             order.Enqueue("text");
             scopes.Add(scope);
-            return Task.FromResult(Result<string>.Success("two"));
+            return Task.FromResult(Result<string>.Success(CorrelationId.Current));
         }).Value;
         clock.Advance(Interval);
         await WaitUntilAsync(() => sut.GetWorkSnapshot().Pending.Any(work => work.Trigger == BackgroundWorkTrigger.Periodic));
@@ -73,7 +141,7 @@ public class BackgroundWorkerServiceQueueTests
         hold.SetResult();
 
         (await first.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(1);
-        (await text.Completion.WaitAsync(TestTimeout)).Value.ShouldBe("two");
+        (await text.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(CallerCorrelation);
         (await last.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(3);
         order.ToArray().ShouldBe(["first", "text", "automatic", "last"]);
         scopes.Distinct().Count().ShouldBe(4);
@@ -83,8 +151,63 @@ public class BackgroundWorkerServiceQueueTests
         var automatic = history.Single(work => work.Trigger == BackgroundWorkTrigger.Periodic);
         automatic.OperationName.ShouldBe(sut.GetWorkStatus(first.RequestId).OperationName);
         automatic.RequestId.ShouldNotBe(first.RequestId);
+        automatic.CorrelationId.ShouldBe(automaticCorrelation);
+        automatic.CorrelationId.ShouldNotBe(CallerCorrelation);
+        CorrelationId.IsValid(automatic.CorrelationId).ShouldBeTrue();
+        sut.GetWorkStatus(first.RequestId).CorrelationId.ShouldBe(CallerCorrelation);
+        sut.GetWorkStatus(last.RequestId).CorrelationId.ShouldBe(CallerCorrelation);
         automatic.Outcome.ShouldBe(BackgroundWorkOutcome.Partial);
         sut.GetStatus().Health.ShouldBe(HealthStatus.Healthy);
+        await sut.StopAsync(default);
+    }
+
+    /// <summary>Correlates handler logs and terminal logs for requests cancelled before execution.</summary>
+    /// <example><code>dotnet test --filter Correlation_ExecutionAndPendingCancellation_ScopeLogs</code></example>
+    [Fact]
+    public async Task Correlation_ExecutionAndPendingCancellation_ScopeLogs()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var logger = new CorrelationLogger();
+        using var sut = new ProbeWorker(BackgroundWorkerServiceOptions.QueueOnly(1), lifetime, services,
+            TimeProvider.System, automatic: null, logger: logger);
+        await StartAsync(sut, lifetime);
+        var entered = NewSignal();
+        var release = NewSignal();
+        var first = sut.Submit(async (_, token) =>
+        {
+            ((ILogger)logger).LogInformation("Handler running");
+            entered.SetResult();
+            await release.Task.WaitAsync(token);
+            return Result<int>.Success(1);
+        }).Value;
+        await entered.Task.WaitAsync(TestTimeout);
+
+        try
+        {
+            using var caller = CorrelationId.BeginScope("cancelled-submission");
+            var pending = sut.Submit(Return(2)).Value;
+            sut.TryCancelWork(pending.RequestId).ShouldBeTrue();
+            await WaitUntilAsync(() => logger.Entries.Any(entry => entry.Message.Contains(pending.RequestId.ToString(), StringComparison.Ordinal)));
+
+            var terminal = logger.Entries.Single(entry => entry.Message.Contains(pending.RequestId.ToString(), StringComparison.Ordinal));
+            terminal.Message.ShouldContain("Cancelled");
+            terminal.Level.ShouldBe(LogLevel.Debug);
+            terminal.Id.ShouldBe("cancelled-submission");
+            terminal.Ambient.ShouldBe(terminal.Id);
+            var handler = logger.Entries.Single(entry => entry.Message == "Handler running");
+            handler.Id.ShouldBe(sut.GetWorkStatus(first.RequestId).CorrelationId);
+            handler.Ambient.ShouldBe(handler.Id);
+            CorrelationId.IsValid(handler.Id).ShouldBeTrue();
+            var start = logger.Entries.Single(entry => entry.Message.StartsWith("Background work started", StringComparison.Ordinal));
+            start.Level.ShouldBe(LogLevel.Debug);
+            start.Id.ShouldBe(handler.Id);
+        }
+        finally
+        {
+            release.TrySetResult();
+        }
+
         await sut.StopAsync(default);
     }
 
@@ -262,6 +385,134 @@ public class BackgroundWorkerServiceQueueTests
         await sut.StopAsync(default);
     }
 
+    /// <summary>A clock fault while claiming work settles the invocation and faults the worker.</summary>
+    /// <example><code>dotnet test --filter Consume_ClaimClockFault_SettlesWorkAndFaultsWorker</code></example>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Consume_ClaimClockFault_SettlesWorkAndFaultsWorker(bool automatic)
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var clock = new ObservedClock(failUtcFromRead: 2);
+        var options = automatic
+            ? BackgroundWorkerServiceOptions.Combined(Interval, queueCapacity: 1)
+            : BackgroundWorkerServiceOptions.QueueOnly(1);
+        using var sut = new ProbeWorker(options, lifetime, services, clock, Return(0));
+        await sut.StartAsync(default);
+        lifetime.Start();
+
+        BackgroundWorkReceipt<int> receipt = null;
+        if (!automatic)
+        {
+            await WaitUntilAsync(() => sut.GetStatus().IsRunning);
+            receipt = sut.Submit(Return(1)).Value;
+        }
+
+        var error = await Should.ThrowAsync<InvalidOperationException>(() => sut.ExecuteTask.WaitAsync(TestTimeout));
+        error.Message.ShouldBe("The worker clock could not read UTC.");
+        sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Faulted);
+        var status = sut.GetWorkSnapshot().Recent.Single();
+        status.Outcome.ShouldBe(BackgroundWorkOutcome.Failed);
+        status.StartedAt.ShouldBeNull();
+        if (receipt is not null)
+        {
+            (await receipt.Completion.WaitAsync(TestTimeout)).IsFailure.ShouldBeTrue();
+            status.RequestId.ShouldBe(receipt.RequestId);
+        }
+    }
+
+    /// <summary>Rejects intervals and other schedule values that the timer cannot represent.</summary>
+    /// <example><code>dotnet test --filter Constructor_UnsupportedScheduleDuration_RejectsOptions</code></example>
+    [Theory]
+    [InlineData(nameof(BackgroundWorkerServiceOptions.StartupDelay))]
+    [InlineData(nameof(BackgroundWorkerServiceOptions.Interval))]
+    [InlineData(nameof(BackgroundWorkerServiceOptions.StartupRetryDelay))]
+    [InlineData(nameof(BackgroundWorkerServiceOptions.StopTimeout))]
+    public void Constructor_UnsupportedScheduleDuration_RejectsOptions(string option)
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var tooLong = TimeSpan.FromDays(60);
+        var options = option switch
+        {
+            nameof(BackgroundWorkerServiceOptions.StartupDelay) => new() { StartupDelay = tooLong },
+            nameof(BackgroundWorkerServiceOptions.Interval) => new() { Interval = tooLong },
+            nameof(BackgroundWorkerServiceOptions.StartupRetryDelay) => new BackgroundWorkerServiceOptions
+            {
+                Schedule = BackgroundWorkerSchedule.StartupOnly,
+                StartupRetryDelay = tooLong,
+            },
+            _ => new() { StopTimeout = tooLong },
+        };
+
+        Should.Throw<ArgumentOutOfRangeException>(() =>
+        {
+            using var sut = new ProbeWorker(options, lifetime, services, TimeProvider.System, Return(0));
+        }).ParamName.ShouldBe(option);
+    }
+
+    /// <summary>Rejects an unsupported execution timeout before admitting the request.</summary>
+    /// <example><code>dotnet test --filter Enqueue_UnsupportedExecutionTimeout_RejectsBeforeAdmission</code></example>
+    [Fact]
+    public async Task Enqueue_UnsupportedExecutionTimeout_RejectsBeforeAdmission()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        using var sut = new QueueOnlyWorker(lifetime, services);
+        await StartAsync(sut, lifetime);
+
+        Should.Throw<ArgumentOutOfRangeException>(() => sut.Submit(Return(1), new() { ExecutionTimeout = TimeSpan.FromDays(60) }))
+            .ParamName.ShouldBe(nameof(BackgroundWorkOptions.ExecutionTimeout));
+        sut.GetWorkSnapshot().Recent.ShouldBeEmpty();
+        var accepted = sut.Submit(Return(2), new()
+        {
+            ExecutionTimeout = TimeSpan.FromMilliseconds(uint.MaxValue - 1),
+            MaxQueueAge = TimeSpan.FromDays(60),
+        }).Value;
+        (await accepted.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(2);
+        await sut.StopAsync(default);
+    }
+
+    /// <summary>A blocked completion logger leaves the execution slot available for the next request.</summary>
+    /// <example><code>dotnet test --filter Completion_BlockedLogger_ContinuesProcessingWork</code></example>
+    [Fact]
+    public async Task Completion_BlockedLogger_ContinuesProcessingWork()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var loggerEntered = NewSignal();
+        var releaseLogger = NewSignal();
+        var logger = new CallbackLogger(message =>
+        {
+            if (!message.StartsWith("Background work finished", StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            loggerEntered.TrySetResult();
+            releaseLogger.Task.GetAwaiter().GetResult();
+        });
+        using var sut = new ProbeWorker(BackgroundWorkerServiceOptions.QueueOnly(1), lifetime, services,
+            TimeProvider.System, automatic: null, logger: logger);
+        await StartAsync(sut, lifetime);
+
+        try
+        {
+            var first = sut.Submit(Return(1)).Value;
+            (await first.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(1);
+            await loggerEntered.Task.WaitAsync(TestTimeout);
+
+            var second = sut.Submit(Return(2)).Value;
+            (await second.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(2);
+            await sut.StopAsync(default).WaitAsync(TestTimeout);
+        }
+        finally
+        {
+            releaseLogger.TrySetResult();
+        }
+    }
+
     /// <summary>Shutdown settles accepted work exactly once and releases a blocked producer.</summary>
     /// <example><code>dotnet test --filter StopAsync_ClosesAdmissionAndDiscardsPendingWork</code></example>
     [Fact]
@@ -348,6 +599,39 @@ public class BackgroundWorkerServiceQueueTests
 
         (await active.Completion.WaitAsync(TestTimeout)).Value.ShouldBe(2);
         sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Stopped);
+    }
+
+    /// <summary>A failure to arm the stop timeout still cancels work and ends the automatic loop.</summary>
+    /// <example><code>dotnet test --filter StopAsync_TimerCreationFails_StillStopsWorker</code></example>
+    [Fact]
+    public async Task StopAsync_TimerCreationFails_StillStopsWorker()
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var options = BackgroundWorkerServiceOptions.Combined(Interval, queueCapacity: 1);
+        options.StartupDelay = Interval;
+        var clock = new ObservedClock(failFor: options.StopTimeout);
+        using var sut = new ProbeWorker(options, lifetime, services, clock, Return(0));
+        await StartAsync(sut, lifetime);
+        await clock.WaitForTimerAsync(Interval);
+        var entered = NewSignal();
+        var active = sut.Submit(async (_, token) =>
+        {
+            entered.SetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, token);
+            return Result<int>.Success(1);
+        }).Value;
+        await entered.Task.WaitAsync(TestTimeout);
+        var pending = sut.Submit(Return(2)).Value;
+
+        var error = await Should.ThrowAsync<InvalidOperationException>(() => sut.StopAsync(default));
+
+        error.Message.ShouldBe("The timer could not be created.");
+        (await pending.Completion.WaitAsync(TestTimeout)).Errors.ShouldContain(item => item is OperationCancelledError);
+        (await active.Completion.WaitAsync(TestTimeout)).Errors.ShouldContain(item => item is OperationCancelledError);
+        await sut.ExecuteTask.WaitAsync(TestTimeout);
+        sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Stopped);
+        sut.Submit(Return(3)).IsFailure.ShouldBeTrue();
     }
 
     /// <summary>Pending receipts and the stop timeout remain independent of synchronous diagnostics observers.</summary>
@@ -589,6 +873,7 @@ public class BackgroundWorkerServiceQueueTests
         using var services = CreateServices();
         using var lifetime = new TestLifetime();
         var clock = new ObservedClock();
+        var entered = NewSignal();
         var cancelled = NewSignal();
         var release = NewSignal();
         var options = BackgroundWorkerServiceOptions.StartupOnly();
@@ -596,6 +881,7 @@ public class BackgroundWorkerServiceQueueTests
         using var sut = new ProbeWorker(options, lifetime, services, clock, async (_, token) =>
         {
             using var registration = token.Register(() => cancelled.TrySetResult());
+            entered.SetResult();
             await release.Task;
             if (!returnResult)
             {
@@ -606,7 +892,7 @@ public class BackgroundWorkerServiceQueueTests
         });
         await sut.StartAsync(default);
         lifetime.Start();
-        await clock.WaitForTimerAsync(Interval);
+        await entered.Task.WaitAsync(TestTimeout);
 
         clock.Advance(Interval);
         await cancelled.Task.WaitAsync(TestTimeout);
@@ -908,8 +1194,9 @@ public class BackgroundWorkerServiceQueueTests
         BackgroundWorkerServiceOptions options,
         IHostApplicationLifetime lifetime,
         IServiceScopeFactory scopes,
-        TimeProvider time = null)
-        : BackgroundWorkerService(options, lifetime, scopes, NullLogger.Instance, time)
+        TimeProvider time = null,
+        ILogger logger = null)
+        : BackgroundWorkerService(options, lifetime, scopes, logger ?? NullLogger.Instance, time)
     {
         protected static readonly BackgroundWorkOperation<Func<ProbeScope, CancellationToken, Task<Result<int>>>, int> Operation =
             new("probe", static (services, request, token) => request(services.GetRequiredService<ProbeScope>(), token), static result => result < 0);
@@ -935,8 +1222,9 @@ public class BackgroundWorkerServiceQueueTests
         ServiceProvider services,
         TimeProvider time,
         Func<ProbeScope, CancellationToken, Task<Result<int>>> automatic,
-        Func<bool> retry = null)
-        : SubmittingWorker(options, lifetime, services.GetRequiredService<IServiceScopeFactory>(), time)
+        Func<bool> retry = null,
+        ILogger logger = null)
+        : SubmittingWorker(options, lifetime, services.GetRequiredService<IServiceScopeFactory>(), time, logger)
     {
         protected override string AutomaticOperationName => Operation.Name;
 
@@ -950,6 +1238,17 @@ public class BackgroundWorkerServiceQueueTests
         IHostApplicationLifetime lifetime, ServiceProvider services, int capacity = 1, TimeProvider clock = null)
         : SubmittingWorker(BackgroundWorkerServiceOptions.QueueOnly(capacity), lifetime,
             services.GetRequiredService<IServiceScopeFactory>(), clock);
+
+    private sealed class PeriodicProbeWorker(IHostApplicationLifetime lifetime, TimeProvider clock)
+        : BackgroundWorkerService(BackgroundWorkerServiceOptions.Periodic(Interval), lifetime, clock)
+    {
+        protected override bool PropagateWorkerFault => false;
+
+        protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken) =>
+            this.WaitForPeriodicTickAsync(cancellationToken);
+
+        protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+    }
 
     private interface IWorkApi<T>;
 
@@ -978,12 +1277,57 @@ public class BackgroundWorkerServiceQueueTests
         }
     }
 
-    private sealed class ObservedClock(TimeSpan? failFor = null) : TimeProvider
+    private sealed class CorrelationLogger : ILogger
+    {
+        private readonly LoggerExternalScopeProvider scopes = new();
+
+        public readonly ConcurrentQueue<(string Message, string Id, string Ambient, LogLevel Level)> Entries = new();
+
+        IDisposable ILogger.BeginScope<TState>(TState state) => this.scopes.Push(state);
+
+        bool ILogger.IsEnabled(LogLevel logLevel) => true;
+
+        void ILogger.Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception,
+            Func<TState, Exception, string> formatter)
+        {
+            string id = null;
+            this.scopes.ForEachScope<object>((scope, _) =>
+            {
+                if (scope is IReadOnlyDictionary<string, object> values &&
+                    values.TryGetValue(CorrelationId.HeaderName, out var value))
+                {
+                    id = value?.ToString();
+                }
+            }, null);
+            this.Entries.Enqueue((formatter(state, exception), id, CorrelationId.Current, logLevel));
+        }
+    }
+
+    private sealed class CallbackLogger(Action<string> onLog, IDisposable scope = null) : ILogger
+    {
+        IDisposable ILogger.BeginScope<TState>(TState state) => scope;
+
+        bool ILogger.IsEnabled(LogLevel logLevel) => true;
+
+        void ILogger.Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception,
+            Func<TState, Exception, string> formatter) => onLog(formatter(state, exception));
+    }
+
+    private sealed class ObservedClock(TimeSpan? failFor = null, int? failUtcFromRead = null) : TimeProvider
     {
         private readonly FakeTimeProvider clock = new();
         private readonly Channel<TimeSpan> timers = Channel.CreateUnbounded<TimeSpan>();
+        private int utcReads;
 
-        public override DateTimeOffset GetUtcNow() => this.clock.GetUtcNow();
+        public override DateTimeOffset GetUtcNow()
+        {
+            if (failUtcFromRead is { } firstFailure && Interlocked.Increment(ref this.utcReads) >= firstFailure)
+            {
+                throw new InvalidOperationException("The worker clock could not read UTC.");
+            }
+
+            return this.clock.GetUtcNow();
+        }
 
         public override long GetTimestamp() => this.clock.GetTimestamp();
 

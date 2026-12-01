@@ -1,4 +1,6 @@
 @using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Logging.Dashboard
 @using BridgingIT.DevKit.Presentation.Web.Services.Dashboard
 @using RazorSlices
 @inherits RazorSlice<ServicesWorkTableModel>
@@ -16,6 +18,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Operation</th>
+                        <th scope="col">Correlation ID</th>
                         <th scope="col">Trigger</th>
                         <th scope="col">State</th>
                         <th scope="col">Admitted (UTC)</th>
@@ -32,6 +35,16 @@
                                 <div class="fw-semibold text-break">@work.OperationName</div>
                                 <code class="small text-body-secondary">@work.RequestId</code>
                             </th>
+                            <td>
+                                @{
+                                    var canLink = Model.LogOptions is not null;
+                                    var href = canLink
+                                        ? Model.PathBase + LogEntriesDashboard.BuildCorrelationHref(Model.LogOptions,
+                                            work.CorrelationId, work.AdmittedAt ?? work.StartedAt ?? work.FinishedAt)
+                                        : null;
+                                }
+                                @DashboardCorrelationLink.Render(Model.LogOptions, work.CorrelationId, false, href, canLink)
+                            </td>
                             <td>@work.Trigger</td>
                             <td>
                                 <span class="badge @ServicesDashboardModel.OutcomeBadge(work.Outcome)">@stateText</span>

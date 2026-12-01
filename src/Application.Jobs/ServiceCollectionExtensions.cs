@@ -54,9 +54,7 @@ public static class ServiceCollectionExtensions
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
             services.AddHostedService(sp => sp.GetRequiredService<JobSchedulerBackgroundService>());
-            services.TryAddBackgroundServiceHealthCheck<JobSchedulerBackgroundService>(
-                nameof(JobSchedulerBackgroundService),
-                tags: ["background", "jobs"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         var registrations = EnsureRegistrationStore(services);

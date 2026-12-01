@@ -18,8 +18,10 @@ public sealed class AuditRetentionWorker(IServiceScopeFactory scopes, AuditReten
         StartupDelay = options.StartupDelay,
         Interval = options.Interval,
         StopTimeout = TimeSpan.FromSeconds(10)
-    }, applicationLifetime, time)
+    }, applicationLifetime, null, logger, time)
 {
+    private readonly ILogger logger = logger;
+
     /// <inheritdoc />
     /// <example><code>var description = worker.Description;</code></example>
     public override string Description =>
@@ -41,7 +43,7 @@ public sealed class AuditRetentionWorker(IServiceScopeFactory scopes, AuditReten
         {
             var result = await scope.ServiceProvider.GetRequiredService<AuditRetentionCoordinator>().SweepAsync(stoppingToken).ConfigureAwait(false);
             this.ReportIterationOutcome(result);
-            if (result.IsFailure) logger.LogWarning("[Auditing] retention sweep failed (reason={Reason})", "AuditRetentionFailed");
+            if (result.IsFailure) this.logger.LogWarning("[Auditing] retention sweep failed (reason={Reason})", "AuditRetentionFailed");
         }
     }
 }

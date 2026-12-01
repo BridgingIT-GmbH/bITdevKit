@@ -77,6 +77,7 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
         group.MapPost(LogEntriesPurgePath, (Delegate)(async (HttpContext httpContext) =>
             await PurgeLogEntries(httpContext)))
             .Produces((int)HttpStatusCode.Accepted)
+            .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable)
             .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
             .WithName("_bdk.Dashboard.LogEntries.Purge")
             .WithSummary("Purge dashboard log entries")
@@ -297,8 +298,14 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
         }
 
         var olderThan = DateTimeOffset.UtcNow.AddDays(1);
-        await service.CleanupAsync(olderThan, archive: true, batchSize: 10000, delayInterval: TimeSpan.Zero, cancellationToken: httpContext.RequestAborted);
-        await service.CleanupAsync(olderThan, archive: false, batchSize: 10000, delayInterval: TimeSpan.Zero, cancellationToken: httpContext.RequestAborted);
+        try
+        {
+            await service.PurgeAsync(olderThan, batchSize: 10000, cancellationToken: httpContext.RequestAborted);
+        }
+        catch (HttpRequestException exception) when (exception.StatusCode == HttpStatusCode.ServiceUnavailable)
+        {
+            return Results.Problem(statusCode: StatusCodes.Status503ServiceUnavailable, detail: exception.Message);
+        }
 
         return Results.Accepted();
     }

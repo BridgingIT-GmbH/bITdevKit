@@ -488,6 +488,10 @@ The important boundary is that `Application.Utilities` owns the contract, not th
 - For queries, `Age` is subtracted from the start of the current UTC day; use an explicit `StartTime` for a rolling window such as the previous hour.
 - `StreamAsync` polls in batches ordered by descending ID and then advances toward lower IDs. It does not tail entries with higher IDs that arrive after the initial batch.
 - Cleanup is a maintenance operation, not a query concern.
+- EF log maintenance uses the shared `BackgroundWorkers` health check and appears in the Services dashboard. The worker accepts up to 32 waiting requests by default. Configure `QueueCapacity` to change the limit. Cleanup and purge return HTTP 503 when the worker is unavailable or the queue is full.
+- The dashboard purge queues archive followed by delete as one operation. On-demand work starts when the worker has capacity and its startup delay has elapsed. The legacy `ProcessingInterval` option no longer controls dispatch. Scheduled cleanup coalesces missed timer ticks while a cleanup waits or runs.
+- Use `LogEntryMaintenanceQueue.TryEnqueue` or `TryEnqueuePurge` for a hosted worker's admission result and completion receipt. Standalone queues support `Enqueue` and `TryDequeue` for callers that supply their own consumer.
+- Scheduled archival and deletion run as separate phases of one operation. The worker logs phase failures with the operation's correlation ID and records a partial outcome when one phase succeeds.
 - Archival marks matching active rows. Deletion removes only rows that are already archived.
 - Export format is intentionally narrow and operational: `Csv`, `Json`, or `Txt`.
 

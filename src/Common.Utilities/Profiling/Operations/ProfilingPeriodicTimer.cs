@@ -5,7 +5,7 @@
 
 namespace BridgingIT.DevKit.Common;
 
-/// <summary>Coalesces profiling worker ticks without a finalizer on partially constructed injected timers.</summary>
+/// <summary>Coalesces worker ticks without a finalizer on partially constructed injected timers.</summary>
 /// <remarks>Workers contain constructor and disposal faults. One consumer is supported; ticks do not accumulate a work queue.</remarks>
 /// <example><code>using var timer = new ProfilingPeriodicTimer(interval, clock); while (await timer.WaitForNextTickAsync(token)) { await TickAsync(token); }</code></example>
 public sealed class ProfilingPeriodicTimer : IDisposable
@@ -30,7 +30,7 @@ public sealed class ProfilingPeriodicTimer : IDisposable
             this.timer = clock.CreateTimer(static value => ((TickState)value).Signal(), this.state, interval, interval);
         }
 
-        if (this.timer is null) { throw new InvalidOperationException("The profiling clock returned no timer."); }
+        if (this.timer is null) { throw new InvalidOperationException("The clock returned no timer."); }
     }
 
     /// <summary>Waits for one coalesced tick, cancellation of this wait, or disposal; no replacement work is queued.</summary>
@@ -41,7 +41,7 @@ public sealed class ProfilingPeriodicTimer : IDisposable
         {
             if (cancellationToken.IsCancellationRequested) { return ValueTask.FromCanceled<bool>(cancellationToken); }
 
-            if (this.state.Pending is not null) { throw new InvalidOperationException("Only one profiling tick consumer is supported."); }
+            if (this.state.Pending is not null) { throw new InvalidOperationException("Only one periodic tick consumer is supported."); }
 
             if (this.state.Disposed) { return ValueTask.FromResult(false); }
 

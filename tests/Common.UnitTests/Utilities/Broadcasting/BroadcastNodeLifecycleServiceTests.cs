@@ -14,13 +14,14 @@ using Microsoft.Extensions.Time.Testing;
 public class BroadcastNodeLifecycleServiceTests
 {
     /// <summary>Startup delay leaves the host available and postpones registration until the configured time.</summary>
+    /// <example><code>dotnet test --filter StartAsync_WithStartupDelay_DoesNotBlockHostAndRegistersAfterDelay</code></example>
     [Fact]
     public async Task StartAsync_WithStartupDelay_DoesNotBlockHostAndRegistersAfterDelay()
     {
         // Arrange
         var timeProvider = new NotifyingTimeProvider();
         var registry = new RecordingRegistry();
-        var sut = CreateService(
+        using var sut = CreateService(
             new BroadcastingOptions
             {
                 NodeIdentity = "node-a",
@@ -38,8 +39,16 @@ public class BroadcastNodeLifecycleServiceTests
 
         await timeProvider.TimerCreated.Task.WaitAsync(TimeSpan.FromSeconds(1));
         timeProvider.Advance(TimeSpan.FromMinutes(1));
-        var registration = await registry.Upserted.Task.WaitAsync(TimeSpan.FromSeconds(1));
+        var (registration, correlationId) = await registry.Upserted.Task.WaitAsync(TimeSpan.FromSeconds(1));
         registration.NodeIdentity.ShouldBe("node-a");
+
+        await sut.ExecuteTask.WaitAsync(TimeSpan.FromSeconds(1));
+        sut.GetStatus().Lifecycle.ShouldBe(BackgroundWorkerLifecycle.Completed);
+        var work = sut.GetWorkSnapshot().Recent.ShouldHaveSingleItem();
+        work.Trigger.ShouldBe(BackgroundWorkTrigger.Startup);
+        work.Outcome.ShouldBe(BackgroundWorkOutcome.Succeeded);
+        CorrelationId.IsValid(work.CorrelationId).ShouldBeTrue();
+        work.CorrelationId.ShouldBe(correlationId);
 
         await sut.StopAsync(CancellationToken.None);
     }
@@ -274,7 +283,9 @@ public class BroadcastNodeLifecycleServiceTests
 
     private sealed class RecordingRegistry : IBroadcastRegistryStore
     {
-        public TaskCompletionSource<BroadcastNodeRegistrationRequest> Upserted { get; } = new(
+        /// <summary>Signals the startup registration and the correlation ID visible to the registry.</summary>
+        /// <example><code>var (registration, correlationId) = await registry.Upserted.Task;</code></example>
+        public TaskCompletionSource<(BroadcastNodeRegistrationRequest Registration, string CorrelationId)> Upserted { get; } = new(
             TaskCreationOptions.RunContinuationsAsynchronously);
 
         public BroadcastRegistryCapabilities Capabilities { get; } = new(false, false);
@@ -283,7 +294,7 @@ public class BroadcastNodeLifecycleServiceTests
             BroadcastNodeRegistrationRequest request,
             CancellationToken cancellationToken = default)
         {
-            this.Upserted.TrySetResult(request);
+            this.Upserted.TrySetResult((request, CorrelationId.Current));
             return Task.CompletedTask;
         }
 

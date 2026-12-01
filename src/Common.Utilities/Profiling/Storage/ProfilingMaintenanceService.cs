@@ -6,10 +6,11 @@
 namespace BridgingIT.DevKit.Common;
 
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 /// <summary>Resumes bounded provider maintenance independently of enabled capture capabilities.</summary>
 /// <example>Used by the shared profiling writer and its node-local health observations.</example>
-public sealed class ProfilingMaintenanceService : BackgroundService
+public sealed class ProfilingMaintenanceService : BackgroundWorkerService
 {
     private readonly IProfilingStorageProvider provider;
     private readonly IOperationProfiler profiler;
@@ -18,11 +19,22 @@ public sealed class ProfilingMaintenanceService : BackgroundService
     private readonly TimeProvider clock;
     private readonly TimeSpan interval;
     private readonly TimeSpan timeout;
+    private ProfilingPeriodicTimer timer;
 
-    /// <summary>Resumes bounded provider maintenance independently of enabled capture capabilities.</summary>
-    /// <example>Used by the shared profiling writer and its node-local health observations.</example>
+    /// <summary>Creates a maintenance worker for use outside a host.</summary>
+    /// <example><code>using var worker = new ProfilingMaintenanceService(provider, options, health);</code></example>
     public ProfilingMaintenanceService(IProfilingStorageProvider provider, ProfilingOptions options,
         OperationProfilingHealthState health, IOperationProfiler profiler = null, TimeProvider clock = null)
+        : this(provider, new StandaloneLifetime(), options, health, null, profiler, clock)
+    {
+    }
+
+    /// <summary>Creates a maintenance worker that observes host shutdown.</summary>
+    /// <example><code>using var worker = new ProfilingMaintenanceService(provider, lifetime, options, health, logger);</code></example>
+    public ProfilingMaintenanceService(IProfilingStorageProvider provider, IHostApplicationLifetime lifetime,
+        ProfilingOptions options, OperationProfilingHealthState health, ILogger<ProfilingMaintenanceService> logger,
+        IOperationProfiler profiler = null, TimeProvider clock = null)
+        : base(new() { Schedule = BackgroundWorkerSchedule.Periodic }, lifetime, null, logger)
     {
         this.provider = provider;
         this.profiler = profiler;
@@ -41,46 +53,98 @@ public sealed class ProfilingMaintenanceService : BackgroundService
         };
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Resumes profiling storage clears and enforces retention limits.";
+
+    /// <inheritdoc />
+    protected override bool WaitForHostStartup => false;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "profiling-storage-maintenance";
+
+    /// <inheritdoc />
+    protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken)
+    {
+        try
+        {
+            if (first)
+            {
+                // Keep profiling's coalesced timer on its injected clock and use the system clock for hosting.
+                this.timer = new(this.interval, this.clock);
+                cancellationToken.UnsafeRegister(static state => ((ProfilingMaintenanceService)state).DisposeTimer(), this);
+                return;
+            }
+
+            await this.timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            Interlocked.Increment(ref this.health.Faults);
+            this.DisposeTimer();
+            throw;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
     {
         try
         {
             using var boundary = this.profiler?.BeginExecutionBoundary();
             using var suppression = this.profiler?.Suppress();
-            using var timer = new ProfilingPeriodicTimer(this.interval, this.clock);
-            do
+            using var deadline = new CancellationTokenSource(this.timeout, this.clock);
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token, cancellationToken);
+
+            var result = await this.provider.ResumeMaintenanceAsync(this.request, linked.Token).ConfigureAwait(false);
+            if (result.IsSuccess)
             {
-                using var deadline = new CancellationTokenSource(this.timeout, this.clock);
-                using var linked = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token, stoppingToken);
-                try
-                {
-                    // One call at a time, including recovery; never replace a cancellation-ignoring call.
-                    var result = await this.provider.ResumeMaintenanceAsync(this.request, linked.Token).ConfigureAwait(false);
-                    if (result.IsSuccess)
-                    {
-                        Interlocked.Add(ref this.health.RetentionRemovals, result.Value.RetentionRemovedOperations + result.Value.CapacityEvictedOperations);
-                        Interlocked.Exchange(ref this.health.ApplyingClears, result.Value.RemainingClears);
-                    }
-                    else
-                    {
-                        Interlocked.Increment(ref this.health.Faults);
-                    }
-                }
-                catch (Exception) when (!stoppingToken.IsCancellationRequested)
-                {
-                    Interlocked.Increment(ref this.health.Faults);
-                }
+                Interlocked.Add(ref this.health.RetentionRemovals, result.Value.RetentionRemovedOperations + result.Value.CapacityEvictedOperations);
+                Interlocked.Exchange(ref this.health.ApplyingClears, result.Value.RemainingClears);
+                return;
             }
 
-            while (await timer.WaitForNextTickAsync(stoppingToken).ConfigureAwait(false));
+            this.ReportIterationOutcome(result);
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            // No application execution is canceled by maintenance shutdown.
+            this.ReportIterationOutcome(Result.Failure(new Error("Profiling storage maintenance failed.")));
+        }
+
+        Interlocked.Increment(ref this.health.Faults);
+    }
+
+    /// <summary>Releases the maintenance timer and the shared worker resources.</summary>
+    /// <example><code>worker.Dispose();</code></example>
+    public override void Dispose()
+    {
+        base.Dispose();
+        this.DisposeTimer();
+    }
+
+    private void DisposeTimer()
+    {
+        try
+        {
+            this.timer?.Dispose();
         }
         catch (Exception)
         {
             Interlocked.Increment(ref this.health.Faults);
+        }
+    }
+
+    private sealed class StandaloneLifetime : IHostApplicationLifetime
+    {
+        CancellationToken IHostApplicationLifetime.ApplicationStarted => default;
+        CancellationToken IHostApplicationLifetime.ApplicationStopping => default;
+        CancellationToken IHostApplicationLifetime.ApplicationStopped => default;
+
+        void IHostApplicationLifetime.StopApplication()
+        {
         }
     }
 }

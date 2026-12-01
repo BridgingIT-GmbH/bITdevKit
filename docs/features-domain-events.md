@@ -164,6 +164,8 @@ services.AddEntityFrameworkRepository<Customer, CoreDbContext>()
 
 `RepositoryOutboxDomainEventBehavior<TEntity, TContext>` persists each registered domain event into an outbox table. A hosted background service later triggers the worker, which claims eligible rows, deserializes the events, and publishes them through the notifier.
 
+The polling outbox reports lifecycle health through `BackgroundWorkers`. The Services dashboard shows each poll with its correlation ID.
+
 This mode works well when:
 
 - handlers trigger infrastructure side effects

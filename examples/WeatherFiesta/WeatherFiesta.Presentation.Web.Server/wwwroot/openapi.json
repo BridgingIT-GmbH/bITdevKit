@@ -6,6 +6,50 @@
     "version": "v1.0"
   },
   "paths": {
+    "/api/core/profiling/review": {
+      "post": {
+        "tags": [
+          "Core.Profiling"
+        ],
+        "summary": "Core.Profiling.Review",
+        "description": "Reviews bounded stored weather data, enriches the request key and records repeated/nested segments.",
+        "operationId": "Core.Profiling.Review",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeatherProfilingReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeatherCityReviewSummary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/_bdk/api/orchestrations/search": {
       "post": {
         "tags": [
@@ -13914,6 +13958,398 @@
         }
       }
     },
+    "/_bdk/api/identity/connect/.well-known/openid-configuration": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "OIDC Discovery Document",
+        "description": "Returns the OpenID Connect discovery document.",
+        "operationId": "_bdk.IdentityProvider.WellKnownConfiguration",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenIdConfiguration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/authorize": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "Authorization",
+        "description": "Shows the signin page for user selection.",
+        "operationId": "_bdk.IdentityProvider.Authorize",
+        "parameters": [
+          {
+            "name": "response_type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redirect_uri",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nonce",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/authorize/callback": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "Authorization Callback",
+        "description": "Handles the user selection and generates authorization code.",
+        "operationId": "_bdk.IdentityProvider.AuthorizeCallback",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "password",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "response_type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redirect_uri",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nonce",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/token": {
+      "post": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "Token",
+        "description": "Issues tokens for various grant types.",
+        "operationId": "_bdk.IdentityProvider.Token",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "grant_type": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "client_id": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "client_secret": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "redirect_uri": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "refresh_token": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "password": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "scope": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuth2Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/userinfo": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "UserInfo",
+        "description": "Returns information about the authenticated user.",
+        "operationId": "_bdk.IdentityProvider.UserInfo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserInfoResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/logout": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "Logout",
+        "description": "Handles user logout.",
+        "operationId": "_bdk.IdentityProvider.Logout",
+        "parameters": [
+          {
+            "name": "id_token_hint",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "post_logout_redirect_uri",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "302": {
+            "description": "Found"
+          }
+        }
+      }
+    },
+    "/_bdk/api/identity/connect/debuginfo": {
+      "get": {
+        "tags": [
+          "_bdk.IdentityProvider"
+        ],
+        "summary": "Debug Information",
+        "description": "Returns debug information about the identity provider configuration.",
+        "operationId": "_bdk.IdentityProvider.DebugInfo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebugInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/_bdk/api/system": {
       "get": {
         "tags": [
@@ -16086,6 +16522,79 @@
           }
         }
       },
+      "DebugInfoResponse": {
+        "type": "object",
+        "properties": {
+          "tokenIssuer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tokenProvider": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "configuredClients": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DevClientDebugInfo"
+            }
+          },
+          "configuredUsers": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/UserDebugInfo"
+            }
+          },
+          "endpoints": {
+            "$ref": "#/components/schemas/EndpointDebugInfo"
+          }
+        }
+      },
+      "DevClientDebugInfo": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "redirectUris": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedScopes": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "DiagnosticEntry": {
         "required": [
           "type",
@@ -16688,6 +17197,35 @@
           "uptimeSeconds": {
             "type": "number",
             "format": "double"
+          }
+        }
+      },
+      "EndpointDebugInfo": {
+        "type": "object",
+        "properties": {
+          "authorization": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "userInfo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "logout": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -18476,6 +19014,118 @@
           }
         }
       },
+      "OAuth2Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "error_description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "error_uri": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "OpenIdConfiguration": {
+        "type": "object",
+        "properties": {
+          "issuer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "authorization_endpoint": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "token_endpoint": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "userinfo_endpoint": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "end_session_endpoint": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "grant_types_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "response_types_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "response_modes_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "scopes_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "claims_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "token_endpoint_auth_methods_supported": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "OrchestrationContextSnapshotModel": {
         "type": "object",
         "properties": {
@@ -19632,6 +20282,55 @@
           }
         }
       },
+      "TokenResponse": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "refresh_token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refresh_expires_in": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "token_type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id_token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "session_state": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "scope": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "UnitPreferencesModel": {
         "type": "object",
         "properties": {
@@ -19715,6 +20414,94 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "UserDebugInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "roles": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UserInfoResponse": {
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "given_name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "family_name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "preferred_username": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email_verified": {
+            "type": "boolean"
+          },
+          "roles": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -19928,6 +20715,44 @@
           }
         }
       },
+      "WeatherCityReviewSummary": {
+        "required": [
+          "operationId",
+          "cityCount",
+          "weatherReadCount",
+          "missingWeatherCount",
+          "averageTemperature"
+        ],
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "cityCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weatherReadCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "missingWeatherCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "averageTemperature": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
       "WeatherForecastModel": {
         "type": "object",
         "properties": {
@@ -20061,6 +20886,21 @@
           }
         }
       },
+      "WeatherProfilingReviewRequest": {
+        "type": "object",
+        "properties": {
+          "cityLimit": {
+            "type": "integer",
+            "format": "int32",
+            "default": 3
+          },
+          "repetitions": {
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          }
+        }
+      },
       "WeatherRecommendationModel": {
         "type": "object",
         "properties": {
@@ -20106,6 +20946,9 @@
     }
   ],
   "tags": [
+    {
+      "name": "Core.Profiling"
+    },
     {
       "name": "_bdk.Orchestrations"
     },
@@ -20156,6 +20999,9 @@
     },
     {
       "name": "_bdk.Storage.Blobs.Read"
+    },
+    {
+      "name": "_bdk.IdentityProvider"
     },
     {
       "name": "_bdk.System"

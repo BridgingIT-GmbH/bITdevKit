@@ -7,131 +7,79 @@ namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging;
 
 using Microsoft.Extensions.Hosting;
 
-/// <summary>
-/// Hosted service that periodically processes persisted broker messages for the Entity Framework transport.
-/// </summary>
-public class EntityFrameworkMessageBrokerService : BackgroundService
+/// <summary>Polls persisted broker messages for the Entity Framework transport.</summary>
+/// <example><code>services.AddMessaging().WithEntityFrameworkBroker&lt;AppDbContext&gt;();</code></example>
+public class EntityFrameworkMessageBrokerService : BackgroundWorkerService
 {
-    private readonly ILogger<EntityFrameworkMessageBrokerService> logger;
+    private readonly ILogger logger;
     private readonly EntityFrameworkMessageBrokerOptions options;
-    private readonly IHostApplicationLifetime applicationLifetime;
     private readonly Func<CancellationToken, Task> processWork;
-    private Task processingTask;
-    private PeriodicTimer processTimer;
-    private SemaphoreSlim semaphore;
 
-    /// <summary>
-    /// Initializes a new hosted service instance.
-    /// </summary>
-    /// <param name="loggerFactory">The logger factory.</param>
-    /// <param name="applicationLifetime">The host application lifetime.</param>
-    /// <param name="options">The broker runtime options.</param>
-    /// <param name="processWork">The processing delegate invoked each cycle.</param>
+    /// <summary>Initializes a hosted broker poller using the system clock.</summary>
+    /// <example><code>var worker = new EntityFrameworkMessageBrokerService(loggers, lifetime, options, process);</code></example>
     public EntityFrameworkMessageBrokerService(
         ILoggerFactory loggerFactory,
         IHostApplicationLifetime applicationLifetime,
         EntityFrameworkMessageBrokerOptions options,
         Func<CancellationToken, Task> processWork)
+        : this(loggerFactory, applicationLifetime, options, processWork, TimeProvider.System)
     {
-        EnsureArg.IsNotNull(applicationLifetime, nameof(applicationLifetime));
-        EnsureArg.IsNotNull(processWork, nameof(processWork));
+    }
 
-        this.logger = loggerFactory?.CreateLogger<EntityFrameworkMessageBrokerService>() ?? NullLoggerFactory.Instance.CreateLogger<EntityFrameworkMessageBrokerService>();
-        this.applicationLifetime = applicationLifetime;
-        this.options = options ?? new EntityFrameworkMessageBrokerOptions();
+    /// <summary>Initializes a hosted broker poller using the supplied clock.</summary>
+    /// <example><code>var worker = new EntityFrameworkMessageBrokerService(loggers, lifetime, options, process, clock);</code></example>
+    public EntityFrameworkMessageBrokerService(
+        ILoggerFactory loggerFactory,
+        IHostApplicationLifetime applicationLifetime,
+        EntityFrameworkMessageBrokerOptions options,
+        Func<CancellationToken, Task> processWork,
+        TimeProvider timeProvider)
+        : base(new()
+        {
+            StartupDelay = TimeSpan.FromTicks(Math.Max(0, (options ??= new()).StartupDelay.Ticks)),
+            Interval = options.ProcessingInterval,
+        }, applicationLifetime, null, loggerFactory?.CreateLogger<EntityFrameworkMessageBrokerService>(), timeProvider)
+    {
+        ArgumentNullException.ThrowIfNull(processWork);
+        this.options = options;
         this.processWork = processWork;
+        this.logger = loggerFactory?.CreateLogger<EntityFrameworkMessageBrokerService>()
+            ?? NullLogger<EntityFrameworkMessageBrokerService>.Instance;
     }
 
     /// <inheritdoc />
-    public override async Task StopAsync(CancellationToken cancellationToken)
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Processes persisted Entity Framework broker messages on each poll.";
+
+    /// <inheritdoc />
+    protected override bool IsEnabled => this.options.Enabled;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "message-broker-poll";
+
+    /// <inheritdoc />
+    protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken) =>
+        this.WaitForPeriodicTickAsync(cancellationToken);
+
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
     {
-        this.logger.LogInformation("[{LogKey}] entity framework message broker service stopped", Constants.LogKey);
-        if (this.processingTask is not null)
+        if (this.options.ProcessingDelay > TimeSpan.Zero)
         {
-            await Task.WhenAny(this.processingTask, Task.Delay(TimeSpan.FromSeconds(10), cancellationToken));
+            await Task.Delay(this.options.ProcessingDelay, this.TimeProvider, cancellationToken).ConfigureAwait(false);
         }
 
-        await base.StopAsync(cancellationToken);
-    }
-
-    /// <inheritdoc />
-    public override void Dispose()
-    {
-        this.processTimer?.Dispose();
-        this.semaphore?.Dispose();
-
-        base.Dispose();
-    }
-
-    /// <inheritdoc />
-    protected override Task ExecuteAsync(CancellationToken cancellationToken)
-    {
-        if (!this.options.Enabled)
-        {
-            return Task.CompletedTask;
-        }
-
-        this.applicationLifetime.ApplicationStarted.Register(() =>
-        {
-            this.processingTask = Task.Run(async () =>
-            {
-                if (this.options.StartupDelay > TimeSpan.Zero && !cancellationToken.IsCancellationRequested)
-                {
-                    try
-                    {
-                        await Task.Delay(this.options.StartupDelay, cancellationToken);
-                    }
-                    catch (TaskCanceledException)
-                    {
-                        return;
-                    }
-                }
-
-                this.semaphore = new SemaphoreSlim(1, 1);
-                this.processTimer = new PeriodicTimer(this.options.ProcessingInterval);
-                this.logger.LogInformation("[{LogKey}] entity framework message broker service started", Constants.LogKey);
-
-                try
-                {
-                    while (await this.processTimer.WaitForNextTickAsync(cancellationToken))
-                    {
-                        if (this.options.ProcessingDelay > TimeSpan.Zero)
-                        {
-                            await Task.Delay(this.options.ProcessingDelay, cancellationToken);
-                        }
-
-                        await this.ProcessWorkAsync(cancellationToken);
-                    }
-                }
-                catch (OperationCanceledException)
-                {
-                    this.logger.LogInformation("[{LogKey}] entity framework message broker service stopped", Constants.LogKey);
-                }
-            }, cancellationToken);
-        });
-
-        return Task.CompletedTask;
-    }
-
-    private async Task ProcessWorkAsync(CancellationToken cancellationToken)
-    {
         try
         {
-            if (!await this.semaphore.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken))
-            {
-                this.logger.LogWarning("[{LogKey}] entity framework message broker service timed out waiting for semaphore", Constants.LogKey);
-                return;
-            }
-
-            await this.processWork(cancellationToken);
+            await this.processWork(cancellationToken).ConfigureAwait(false);
         }
-        catch (Exception ex)
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            this.logger.LogError(ex, "[{LogKey}] entity framework message broker service failed: {ErrorMessage}", Constants.LogKey, ex.Message);
-        }
-        finally
-        {
-            this.semaphore?.Release();
+            this.logger.LogError(exception, "[{LogKey}] entity framework message broker service failed: {ErrorMessage}", Constants.LogKey, exception.Message);
+            this.ReportIterationOutcome(Result.Failure(new Error("The message broker poll failed.")));
         }
     }
 }

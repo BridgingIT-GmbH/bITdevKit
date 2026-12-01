@@ -50,9 +50,7 @@ public class NotificationServiceInfrastructureBuilder(IServiceCollection service
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) // avoid hosted service during build-time openapi generation
         {
             this.Services.AddHostedService<OutboxNotificationEmailService>();
-            this.Services.TryAddBackgroundServiceHealthCheck<OutboxNotificationEmailService>(
-                $"{nameof(OutboxNotificationEmailService)}-{typeof(TContext).Name}",
-                tags: ["background", "notifications", "outbox"]);
+            this.Services.TryAddBackgroundWorkerHealthCheck();
         }
 
         this.Options.IsOutboxConfigured = true;
@@ -105,9 +103,7 @@ public static class NotificationServiceBuilderExtensions
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) // avoid hosted service during build-time openapi generation
         {
             serviceBuilder.Services.AddHostedService<OutboxNotificationEmailService>();
-            serviceBuilder.Services.TryAddBackgroundServiceHealthCheck<OutboxNotificationEmailService>(
-                $"{nameof(OutboxNotificationEmailService)}-{typeof(TContext).Name}",
-                tags: ["background", "notifications", "outbox"]);
+            serviceBuilder.Services.TryAddBackgroundWorkerHealthCheck();
         }
 
         serviceBuilder.Options.IsOutboxConfigured = true;

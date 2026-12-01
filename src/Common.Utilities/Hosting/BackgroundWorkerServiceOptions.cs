@@ -7,6 +7,9 @@ namespace BridgingIT.DevKit.Common;
 /// <example><code>var options = BackgroundWorkerServiceOptions.Combined(TimeSpan.FromHours(1), 32);</code></example>
 public sealed class BackgroundWorkerServiceOptions
 {
+    // The .NET timer uses uint.MaxValue to represent an infinite delay.
+    private static readonly TimeSpan MaximumTimerDuration = TimeSpan.FromMilliseconds(uint.MaxValue - 1);
+
     /// <summary>Gets or sets the automatic schedule.</summary>
     /// <example><code>options.Schedule = BackgroundWorkerSchedule.StartupOnly;</code></example>
     public BackgroundWorkerSchedule Schedule { get; set; } = BackgroundWorkerSchedule.Periodic;
@@ -67,17 +70,20 @@ public sealed class BackgroundWorkerServiceOptions
 
         if (this.Schedule != BackgroundWorkerSchedule.None)
         {
-            ArgumentOutOfRangeException.ThrowIfLessThan(this.StartupDelay, TimeSpan.Zero);
+            ArgumentOutOfRangeException.ThrowIfLessThan(this.StartupDelay, TimeSpan.Zero, nameof(this.StartupDelay));
+            ValidateTimerDuration(this.StartupDelay, nameof(this.StartupDelay));
         }
 
         if (this.Schedule == BackgroundWorkerSchedule.Periodic)
         {
-            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(this.Interval, TimeSpan.Zero);
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(this.Interval, TimeSpan.Zero, nameof(this.Interval));
+            ValidateTimerDuration(this.Interval, nameof(this.Interval));
         }
 
         if (this.Schedule == BackgroundWorkerSchedule.StartupOnly && this.StartupRetryDelay is { } retryDelay)
         {
             ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(retryDelay, TimeSpan.Zero, nameof(this.StartupRetryDelay));
+            ValidateTimerDuration(retryDelay, nameof(this.StartupRetryDelay));
         }
 
         if (this.QueueCapacity is { } capacity)
@@ -85,9 +91,13 @@ public sealed class BackgroundWorkerServiceOptions
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity, nameof(this.QueueCapacity));
         }
 
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(this.StopTimeout, TimeSpan.Zero);
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(this.StopTimeout, TimeSpan.Zero, nameof(this.StopTimeout));
+        ValidateTimerDuration(this.StopTimeout, nameof(this.StopTimeout));
         ArgumentOutOfRangeException.ThrowIfNegative(this.WorkHistoryCapacity);
         this.AutomaticWorkOptions?.Validate();
         return (BackgroundWorkerServiceOptions)this.MemberwiseClone();
     }
+
+    internal static void ValidateTimerDuration(TimeSpan duration, string paramName) =>
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(duration, MaximumTimerDuration, paramName);
 }

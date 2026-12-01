@@ -7,19 +7,29 @@ namespace BridgingIT.DevKit.Application.Caching;
 
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 /// <summary>Serializes scheduled and explicit cache sweeps through the DevKit host-start and shutdown lifecycle.</summary>
 /// <param name="catalog">The immutable feature catalog.</param>
 /// <param name="options">The specific worker schedule.</param>
 /// <param name="applicationLifetime">The host startup and shutdown signals.</param>
 /// <param name="timeProvider">The deterministic scheduling clock.</param>
+/// <param name="logger">The logger for worker lifecycle and operation scopes.</param>
 /// <example><code>var outcome = await worker.SweepOnceAsync(cancellationToken);</code></example>
 public abstract class CacheBackgroundService(CacheCatalog catalog, CacheWorkerOptions options,
-    IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)
-    : BackgroundWorkerService(options.ToBackgroundWorkerOptions(), applicationLifetime, timeProvider)
+    IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, ILogger logger = null)
+    : BackgroundWorkerService(options.ToBackgroundWorkerOptions(), applicationLifetime, null, logger, timeProvider)
 {
     private readonly SemaphoreSlim sweepGate = new(1, 1);
     private readonly ConcurrentDictionary<string, CacheWorkerOutcome> outcomes = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Initializes the cache worker using its existing hosting arguments.</summary>
+    /// <example><code>base(catalog, options, lifetime, timeProvider)</code></example>
+    protected CacheBackgroundService(CacheCatalog catalog, CacheWorkerOptions options,
+        IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)
+        : this(catalog, options, applicationLifetime, timeProvider, logger: null)
+    {
+    }
 
     /// <summary>Gets the most recent bounded outcome for a declared collection or provider.</summary>
     /// <param name="name">The canonical collection or provider alias reported by this worker.</param>

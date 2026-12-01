@@ -110,6 +110,8 @@ builder.Services.AddMessaging(builder.Configuration, o => o.StartupDelay("00:00:
 
 For durable Entity Framework transport, replace `WithInProcessBroker()` with `WithEntityFrameworkBroker<AppDbContext>()`. Add authorized operational endpoints with `.AddEndpoints(options => options.RequireAuthorization())` or the separate `AddMessagingEndpoints(...)` service registration.
 
+`AddMessaging()` registers the shared `BackgroundWorkers` health check. Update probes that select the former `MessagingService` check by name to select `BackgroundWorkers`. Broker startup failures appear in the shared check and the Services dashboard.
+
 ### Define a message and handler
 
 ```csharp
@@ -204,6 +206,7 @@ Use the transactional outbox for "at least once" delivery. The same transaction 
 - Entity: `src/Domain.Outbox/Message/OutboxMessage.cs`
   - Fields: `AggregateId`, `AggregateType`, `EventType`, `Aggregate`, `AggregateEvent`, `TimeStamp`, `IsProcessed`, `RetryAttempt`, `MessageId`.
 - Registration: `.WithOutbox<TContext>(...)` wires the publisher behavior, hosted service, and worker. See `src/Infrastructure.EntityFramework/Messaging/Outbox/ServiceCollectionExtensions.cs`.
+- Monitoring: the polling outbox uses the shared `BackgroundWorkers` check. The Services dashboard shows each poll with its correlation ID.
   - Common options: `ProcessingInterval`, `StartupDelay` (advanced: `ProcessingModeImmediate`, use cautiously).
 
 Outbox flow:
@@ -480,6 +483,10 @@ The page also provides retry and archive actions for eligible messages, plus pau
 Diagnostics collects completed one-second intervals from the application process and retains up to fifteen minutes, independently of polling or viewer count. Register `IMetricsService` through `AddMetrics()` and the existing `MetricsMessagePublisherBehavior` and `MetricsMessageHandlerBehavior` behaviors. Successful-completion counters use the `.completed` suffix after the aggregate or typed series name; existing attempt and failure counters retain their names. A successful publication means the corresponding pipeline returned normally. Handler counts represent metric-behavior pipeline calls, including fan-out; they are not unique-message counts. Behavior ordering determines retry coverage. Duration averages include measured attempts and remain gaps when no timing was observed. Metrics-disabled hosts keep the chart frames with unavailable values.
 
 ## Operational endpoints
+
+The Entity Framework broker poller is listed in the [Services dashboard](features-presentation-dashboard.md#services), with a correlation ID per poll. Probes that selected the former context-specific `EntityFrameworkMessageBrokerService` check now use `BackgroundWorkers`.
+
+The LiteDB broker poller also appears in Services and contributes to `BackgroundWorkers`. Its startup delay begins when the hosted service starts, and the first poll runs as soon as the delay elapses.
 
 When you add `Presentation.Web.Messaging`, the server can expose an operational API for persisted broker messages.
 

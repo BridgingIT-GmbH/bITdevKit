@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Application.Caching;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 /// <summary>Runs bounded native cleanup and tracked invalidation continuation through one monitored maintenance worker.</summary>
 /// <param name="catalog">The finalized startup catalog.</param>
@@ -16,12 +17,23 @@ using Microsoft.Extensions.Hosting;
 /// <param name="applicationLifetime">The host application lifecycle.</param>
 /// <param name="timeProvider">The deterministic worker clock.</param>
 /// <param name="history">Optional intrinsic history sampled by this existing worker without another hosted loop.</param>
+/// <param name="logger">The logger for worker lifecycle and operation scopes.</param>
 /// <example><code>var sweep = await maintenance.SweepOnceAsync(cancellationToken);</code></example>
 public sealed class CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAccess access, CacheOperationRunner runner,
-    IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history = null)
-    : CacheBackgroundService(catalog, CacheWorkerOptions.Maintenance(catalog), applicationLifetime, timeProvider)
+    IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history = null,
+    ILogger<CacheMaintenanceService> logger = null)
+    : CacheBackgroundService(catalog, CacheWorkerOptions.Maintenance(catalog), applicationLifetime, timeProvider, logger)
 {
     private DateTimeOffset nextMaintenance;
+
+    /// <summary>Initializes the cache worker using its existing hosting arguments.</summary>
+    /// <example><code>var worker = services.GetRequiredService&lt;CacheMaintenanceService&gt;();</code></example>
+    public CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAccess access, CacheOperationRunner runner,
+        IServiceScopeFactory scopeFactory,
+        IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history)
+        : this(catalog, access, runner, scopeFactory, applicationLifetime, timeProvider, history, logger: null)
+    {
+    }
 
     /// <inheritdoc />
     /// <example><code>var description = maintenance.Description;</code></example>

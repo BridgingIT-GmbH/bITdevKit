@@ -5,153 +5,91 @@
 
 namespace BridgingIT.DevKit.Application.Messaging;
 
+using BridgingIT.DevKit.Common;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
-// HostedService > *Worker* > Broker
-/// <summary>
-/// Represents outbox message service.
-/// </summary>
-public class OutboxMessageService : BackgroundService // OutboxMessageHostedService > Publisher?
+/// <summary>Publishes persisted message outbox entries on a periodic timer.</summary>
+/// <example><code>var status = worker.GetStatus();</code></example>
+public class OutboxMessageService : BackgroundWorkerService
 {
-    private readonly ILogger<OutboxMessageService> logger;
+    private readonly ILogger logger;
     private readonly IOutboxMessageWorker worker;
-    private readonly IHostApplicationLifetime applicationLifetime;
     private readonly OutboxMessageOptions options;
-    private Task processingTask;
-    private PeriodicTimer processTimer;
-    private SemaphoreSlim semaphore;
 
-    /// <summary>
-    /// Initializes a new instance of the <c>OutboxMessageService</c> class.
-    /// </summary>
-    /// <param name="loggerFactory">The factory used to create loggers.</param>
-    /// <param name="worker">The worker used by the operation.</param>
-    /// <param name="applicationLifetime">The application lifetime used by the operation.</param>
-    /// <param name="options">The options controlling the operation.</param>
+    /// <summary>Initializes the hosted message outbox poller.</summary>
+    /// <example><code>var worker = new OutboxMessageService(loggers, outbox, lifetime);</code></example>
     public OutboxMessageService(
         ILoggerFactory loggerFactory,
         IOutboxMessageWorker worker,
         IHostApplicationLifetime applicationLifetime,
         OutboxMessageOptions options = null)
+        : base(new()
+        {
+            StartupDelay = TimeSpan.FromTicks(Math.Max(0, (options ??= new()).StartupDelay.Ticks)),
+            Interval = options.ProcessingInterval,
+        }, applicationLifetime, null, loggerFactory?.CreateLogger<OutboxMessageService>())
     {
-        EnsureArg.IsNotNull(worker, nameof(worker));
-
-        this.logger = loggerFactory?.CreateLogger<OutboxMessageService>() ?? NullLoggerFactory.Instance.CreateLogger<OutboxMessageService>();
+        ArgumentNullException.ThrowIfNull(worker);
         this.worker = worker;
-        this.applicationLifetime = applicationLifetime;
-        this.options = options ?? new OutboxMessageOptions();
+        this.options = options;
         this.options.Serializer ??= new SystemTextJsonSerializer();
+        this.logger = loggerFactory?.CreateLogger<OutboxMessageService>() ?? NullLogger<OutboxMessageService>.Instance;
     }
 
-    /// <inheritdoc/>
-    public override async Task StopAsync(CancellationToken cancellationToken)
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Publishes persisted message outbox entries in batches.";
+
+    /// <inheritdoc />
+    protected override bool IsEnabled => this.options.Enabled;
+
+    /// <inheritdoc />
+    protected override bool PropagateWorkerFault => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "message-outbox-poll";
+
+    /// <inheritdoc />
+    protected override string PeriodicStartupOperationName =>
+        this.options.PurgeProcessedOnStartup || this.options.PurgeOnStartup ? "purge-message-outbox" : null;
+
+    /// <inheritdoc />
+    protected override Task ExecutePeriodicStartupAsync(CancellationToken cancellationToken)
     {
-        this.logger.LogInformation("[{LogKey}] outbox message service stopped", Constants.LogKey);
-        if (this.processingTask is not null)
+        if (this.options.PurgeProcessedOnStartup)
         {
-            await Task.WhenAny(this.processingTask, Task.Delay(TimeSpan.FromSeconds(10), cancellationToken));
+            return this.worker.PurgeAsync(true, cancellationToken);
         }
 
-        await base.StopAsync(cancellationToken);
+        return this.options.PurgeOnStartup ? this.worker.PurgeAsync(false, cancellationToken) : Task.CompletedTask;
     }
 
-    /// <inheritdoc/>
-    public override void Dispose()
-    {
-        this.processTimer?.Dispose();
-        this.semaphore?.Dispose();
+    /// <inheritdoc />
+    protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken) =>
+        this.WaitForPeriodicTickAsync(cancellationToken);
 
-        base.Dispose();
-    }
-
-    /// <inheritdoc/>
-    protected override Task ExecuteAsync(CancellationToken cancellationToken)
+    /// <inheritdoc />
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
     {
-        if (!this.options.Enabled)
+        var jitter = this.options.ProcessingJitter > TimeSpan.Zero
+            ? TimeSpan.FromMilliseconds(Random.Shared.Next(0, (int)this.options.ProcessingJitter.TotalMilliseconds))
+            : TimeSpan.Zero;
+        var delay = this.options.ProcessingDelay + jitter;
+        if (delay > TimeSpan.Zero)
         {
-            return Task.CompletedTask;
+            await this.DelayAutomaticWorkAsync(delay, cancellationToken).ConfigureAwait(false);
         }
 
-        this.applicationLifetime.ApplicationStarted.Register(() =>
-        {
-            this.processingTask = Task.Run(async () =>
-            {
-                if (this.options.StartupDelay.TotalMilliseconds > 0)
-                {
-                    this.logger.LogDebug("[{LogKey}] outbox message service startup delayed", Constants.LogKey);
-                    if (!cancellationToken.IsCancellationRequested)
-                    {
-                        try
-                        {
-                            await Task.Delay(this.options.StartupDelay, cancellationToken);
-                        }
-                        catch (TaskCanceledException)
-                        {
-                            // Ignore cancellation during startup delay
-                        }
-                    }
-                }
-
-                if (this.options.PurgeProcessedOnStartup)
-                {
-                    await this.worker.PurgeAsync(true, cancellationToken);
-                }
-                else if (this.options.PurgeOnStartup)
-                {
-                    await this.worker.PurgeAsync(false, cancellationToken);
-                }
-
-                this.semaphore = new SemaphoreSlim(1);
-                this.logger.LogInformation("[{LogKey}] outbox message service started", Constants.LogKey);
-
-                this.processTimer = new PeriodicTimer(this.options.ProcessingInterval);
-
-                try
-                {
-                    while (await this.processTimer.WaitForNextTickAsync(cancellationToken))
-                    {
-                        var jitter = this.options.ProcessingJitter.TotalMilliseconds > 0
-                            ? TimeSpan.FromMilliseconds(Random.Shared.Next(0, (int)this.options.ProcessingJitter.TotalMilliseconds))
-                            : TimeSpan.Zero;
-                        var processingDelay = this.options.ProcessingDelay + jitter;
-                        if (processingDelay > TimeSpan.Zero) // Apply processing delay with jitter before processing
-                        {
-                            this.logger.LogDebug("[{LogKey}] outbox message delay processing by {ProcessingDelay}ms", Constants.LogKey, processingDelay.TotalMilliseconds);
-                            await Task.Delay(processingDelay, cancellationToken);
-                        }
-
-                        await this.ProcessWorkAsync(cancellationToken);
-                    }
-                }
-                catch (OperationCanceledException)
-                {
-                    this.logger.LogInformation("[{LogKey}] outbox message service stopped", Constants.LogKey);
-                }
-            }, cancellationToken);
-        });
-
-        return Task.CompletedTask;
-    }
-
-    private async Task ProcessWorkAsync(CancellationToken cancellationToken)
-    {
         try
         {
-            if (!await this.semaphore.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken))
-            {
-                this.logger.LogWarning("[{LogKey}] outbox message service timed out waiting for semaphore", Constants.LogKey);
-                return;
-            }
-
-            await this.worker.ProcessAsync(cancellationToken: cancellationToken);
+            await this.worker.ProcessAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
         }
-        catch (Exception ex)
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            this.logger.LogError(ex, "[{LogKey}] outbox message service failed: {ErrorMessage}", Constants.LogKey, ex.Message);
-        }
-        finally
-        {
-            this.semaphore?.Release();
+            this.logger.LogError(exception, "[{LogKey}] message outbox poll failed", Constants.LogKey);
+            this.ReportIterationOutcome(Result.Failure(new Error("The message outbox poll failed.")));
         }
     }
 }

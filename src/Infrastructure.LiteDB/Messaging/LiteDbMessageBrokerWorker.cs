@@ -8,6 +8,7 @@ namespace BridgingIT.DevKit.Infrastructure.LiteDb;
 using BridgingIT.DevKit.Application.Messaging;
 using BridgingIT.DevKit.Common;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 public sealed partial class LiteDbMessageBroker
 {
@@ -119,23 +120,58 @@ public sealed partial class LiteDbMessageBroker
 }
 
 /// <summary>Runs the native durable messaging poller through the host lifecycle.</summary>
-/// <param name="broker">The selected durable broker.</param>
-/// <param name="options">The frozen polling settings.</param>
-public sealed class LiteDbMessageBrokerWorker(LiteDbMessageBroker broker, LiteDbMessageBrokerOptions options) : BackgroundService
+/// <example><code>var status = worker.GetStatus();</code></example>
+public sealed class LiteDbMessageBrokerWorker : BackgroundWorkerService
 {
-    /// <inheritdoc />
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    private readonly LiteDbMessageBroker broker;
+    private readonly LiteDbMessageBrokerOptions options;
+
+    /// <summary>Initializes a standalone poller controlled by its start and stop methods.</summary>
+    /// <example><code>using var worker = new LiteDbMessageBrokerWorker(broker, options);</code></example>
+    public LiteDbMessageBrokerWorker(LiteDbMessageBroker broker, LiteDbMessageBrokerOptions options)
+        : this(broker, options, new StandaloneLifetime())
     {
-        if (!options.Enabled) { return; }
+    }
 
-        try
+    /// <summary>Initializes a poller that also observes host shutdown.</summary>
+    /// <example><code>using var worker = new LiteDbMessageBrokerWorker(broker, options, lifetime, logger);</code></example>
+    public LiteDbMessageBrokerWorker(LiteDbMessageBroker broker, LiteDbMessageBrokerOptions options,
+        IHostApplicationLifetime lifetime, ILogger<LiteDbMessageBrokerWorker> logger = null)
+        : base(new() { StartupDelay = options.StartupDelay, Interval = options.ProcessingInterval }, lifetime, null, logger)
+    {
+        this.broker = broker;
+        this.options = options;
+    }
+
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description => "Processes persisted LiteDB broker messages on each poll.";
+
+    /// <inheritdoc />
+    protected override bool IsEnabled => this.options.Enabled;
+
+    /// <inheritdoc />
+    protected override bool WaitForHostStartup => false;
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => "litedb-message-broker-poll";
+
+    /// <inheritdoc />
+    protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken) =>
+        this.WaitForPeriodicTickAsync(cancellationToken, waitForTick: !first);
+
+    /// <inheritdoc />
+    protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
+        this.broker.ProcessPendingAsync(cancellationToken);
+
+    private sealed class StandaloneLifetime : IHostApplicationLifetime
+    {
+        CancellationToken IHostApplicationLifetime.ApplicationStarted => default;
+        CancellationToken IHostApplicationLifetime.ApplicationStopping => default;
+        CancellationToken IHostApplicationLifetime.ApplicationStopped => default;
+
+        void IHostApplicationLifetime.StopApplication()
         {
-            await Task.Delay(options.StartupDelay, stoppingToken).ConfigureAwait(false);
-            using var timer = new PeriodicTimer(options.ProcessingInterval);
-            do { await broker.ProcessPendingAsync(stoppingToken).ConfigureAwait(false); }
-
-            while (await timer.WaitForNextTickAsync(stoppingToken).ConfigureAwait(false));
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
     }
 }

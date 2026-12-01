@@ -1127,6 +1127,8 @@ If you pass `JobDispatchOptions.CorrelationId` or an accepted-event correlation 
 
 ## Operational services
 
+The scheduler is listed in the [Services dashboard](features-presentation-dashboard.md#services), with a correlation ID per sweep. Probes that selected `JobSchedulerBackgroundService` by name now use the shared `BackgroundWorkers` health check.
+
 ### Runtime control
 
 Use `IJobSchedulerService` when application code or support tooling needs to mutate scheduler state.

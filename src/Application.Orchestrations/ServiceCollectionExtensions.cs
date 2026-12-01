@@ -42,9 +42,7 @@ public static class ServiceCollectionExtensions
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
             services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<OrchestrationRecoveryService>());
-            services.TryAddBackgroundServiceHealthCheck<OrchestrationRecoveryService>(
-                nameof(OrchestrationRecoveryService),
-                tags: ["background", "orchestrations"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         services.TryAddSingleton<IOrchestrationQueryService>(serviceProvider =>

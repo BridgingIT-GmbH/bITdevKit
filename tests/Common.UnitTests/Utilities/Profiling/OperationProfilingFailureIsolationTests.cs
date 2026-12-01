@@ -6,6 +6,7 @@
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities.Profiling;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Time.Testing;
 
@@ -13,7 +14,8 @@ using Microsoft.Extensions.Time.Testing;
 /// <example>Injects timer and clock faults into the actual registered workers.</example>
 public sealed class OperationProfilingFailureIsolationTests
 {
-    /// <summary>Timer creation failures cannot fault hosted workers or stop an otherwise healthy application.</summary>
+    /// <summary>Timer creation failures appear in worker health while the host and business execution continue.</summary>
+    /// <example><code>dotnet test --filter RegisteredWorkers_TimerCreationFails_HostAndBusinessWorkSurvive</code></example>
     [Fact]
     public async Task RegisteredWorkers_TimerCreationFails_HostAndBusinessWorkSurvive()
     {
@@ -29,6 +31,9 @@ public sealed class OperationProfilingFailureIsolationTests
         var workers = sut.Services.GetServices<IHostedService>().OfType<BackgroundService>().ToArray();
         foreach (var worker in workers) { await worker.ExecuteTask.WaitAsync(TimeSpan.FromSeconds(5)); }
 
+        var workerHealth = await sut.Services.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == "BackgroundWorkers");
+
         var calls = 0;
         var value = await sut.Services.GetRequiredService<IOperationProfiler>().RunOperationAsync("business", (_, _) =>
         {
@@ -40,6 +45,7 @@ public sealed class OperationProfilingFailureIsolationTests
         // Assert
         workers.Length.ShouldBe(3);
         workers.ShouldAllBe(worker => worker.ExecuteTask.IsCompletedSuccessfully);
+        workerHealth.Entries["BackgroundWorkers"].Status.ShouldBe(HealthStatus.Unhealthy);
         value.ShouldBe(42);
         calls.ShouldBe(1);
         sut.Services.GetRequiredService<IOperationProfilingHealthSource>().GetSnapshot().PersistenceFaults.ShouldBeGreaterThan(0);

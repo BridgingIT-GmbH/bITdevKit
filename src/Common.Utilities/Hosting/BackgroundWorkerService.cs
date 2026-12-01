@@ -30,6 +30,7 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     private readonly BoundedTimeSeries<BackgroundWorkStatus> history;
     private readonly Dictionary<Guid, WorkItem> pending = [];
     private readonly WorkerMetrics metrics;
+    private readonly bool hasCustomExecution;
     private BackgroundWorkerLifecycle lifecycle;
     private bool startupWorkCompleted;
     private bool disposed;
@@ -38,6 +39,7 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     private BackgroundWorkStatus lastExecuted;
     private TimeSpan? lastWorkDuration;
     private BackgroundWorkExecution iterationOutcome;
+    private ProfilingPeriodicTimer periodicTimer;
 
     /// <summary>Initializes a worker that runs automatic work directly.</summary>
     /// <example><code>base(BackgroundWorkerServiceOptions.StartupOnly(), lifetime)</code></example>
@@ -64,6 +66,8 @@ public abstract partial class BackgroundWorkerService : BackgroundService
         this.scopeFactory = scopeFactory;
         this.logger = logger ?? NullLogger.Instance;
         this.TimeProvider = timeProvider ?? TimeProvider.System;
+        var execute = this.ExecuteAsync;
+        this.hasCustomExecution = execute.Method.DeclaringType != typeof(BackgroundWorkerService);
         this.history = new(this.options.WorkHistoryCapacity, static status => status.FinishedAt.GetValueOrDefault());
 
         if (this.options.Schedule != BackgroundWorkerSchedule.None)
@@ -99,6 +103,41 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     /// <example><code>protected override bool IsEnabled =&gt; settings.Enabled;</code></example>
     protected virtual bool IsEnabled => true;
 
+    /// <summary>Gets whether the worker waits for the application-started signal before accepting or running work.</summary>
+    /// <example><code>protected override bool WaitForHostStartup =&gt; false;</code></example>
+    protected virtual bool WaitForHostStartup => true;
+
+    /// <summary>Gets whether a worker fault propagates to the host's background service exception policy.</summary>
+    /// <example><code>protected override bool PropagateWorkerFault =&gt; false;</code></example>
+    protected virtual bool PropagateWorkerFault => true;
+
+    /// <summary>Waits for a configured automatic work delay using the worker clock.</summary>
+    /// <example><code>protected override Task DelayAutomaticWorkAsync(TimeSpan delay, CancellationToken token) =&gt; clock.DelayAsync(delay, token);</code></example>
+    protected virtual Task DelayAutomaticWorkAsync(TimeSpan delay, CancellationToken cancellationToken) =>
+        Task.Delay(delay, this.TimeProvider, cancellationToken);
+
+    /// <summary>Waits before a periodic iteration. The default runs the first iteration immediately after startup.</summary>
+    /// <example><code>protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken token) =&gt; await timer.WaitForNextTickAsync(token);</code></example>
+    protected virtual Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken) =>
+        first ? Task.CompletedTask : this.DelayAutomaticWorkAsync(this.options.Interval, cancellationToken);
+
+    /// <summary>Waits for the next tick on the configured interval, including before the first iteration.</summary>
+    /// <example><code>protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken token) =&gt; this.WaitForPeriodicTickAsync(token);</code></example>
+    protected async Task WaitForPeriodicTickAsync(CancellationToken cancellationToken, bool waitForTick = true)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (this.periodicTimer is null)
+        {
+            this.periodicTimer = new ProfilingPeriodicTimer(this.options.Interval, this.TimeProvider);
+            cancellationToken.UnsafeRegister(static worker => ((BackgroundWorkerService)worker).DisposePeriodicTimer(), this);
+        }
+
+        if (waitForTick)
+        {
+            await this.periodicTimer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false);
+        }
+    }
+
     /// <summary>Gets the worker clock used for delays and execution observations.</summary>
     /// <example><code>var cutoff = this.TimeProvider.GetUtcNow();</code></example>
     protected TimeProvider TimeProvider { get; }
@@ -107,6 +146,14 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     /// <example><code>protected override string AutomaticOperationName =&gt; Sweep.Name;</code></example>
     protected virtual string AutomaticOperationName =>
         this.options.Schedule == BackgroundWorkerSchedule.StartupOnly ? "startup" : "periodic-iteration";
+
+    /// <summary>Gets the name of an optional monitored operation that runs before periodic scheduling begins.</summary>
+    /// <example><code>protected override string PeriodicStartupOperationName =&gt; "prepare-reports";</code></example>
+    protected virtual string PeriodicStartupOperationName => null;
+
+    /// <summary>Executes the optional one-time preparation for a periodic worker.</summary>
+    /// <example><code>protected override Task ExecutePeriodicStartupAsync(CancellationToken token) =&gt; PrepareAsync(token);</code></example>
+    protected virtual Task ExecutePeriodicStartupAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
     /// <summary>Gets whether the startup procedure needs another attempt after a normally returned invocation.</summary>
     /// <example><code>protected override bool ShouldRetryStartupWork =&gt; !providersReady;</code></example>
@@ -140,7 +187,9 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     }
 
     /// <inheritdoc />
-    protected sealed override async Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <remarks>Existing hosted service subclasses can supply their own loop. Override the iteration hooks to use shared scheduling and tracking.</remarks>
+    /// <example><code>protected override Task ExecuteAsync(CancellationToken token) =&gt; base.ExecuteAsync(token);</code></example>
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         lock (this.gate)
         {
@@ -162,7 +211,11 @@ public abstract partial class BackgroundWorkerService : BackgroundService
                 return;
             }
 
-            await this.WaitForApplicationStartedAsync(stop.Token).ConfigureAwait(false);
+            if (this.WaitForHostStartup)
+            {
+                await this.WaitForApplicationStartedAsync(stop.Token).ConfigureAwait(false);
+            }
+
             lock (this.gate)
             {
                 if (this.lifecycle != BackgroundWorkerLifecycle.Starting || this.IsStopping(stop.Token))
@@ -173,6 +226,7 @@ public abstract partial class BackgroundWorkerService : BackgroundService
                 this.lifecycle = BackgroundWorkerLifecycle.Running;
             }
 
+            _ = Task.Run(this.PublishWorkDiagnosticsAsync);
             if (this.queue is null)
             {
                 await this.ProduceAutomaticAsync(stop.Token).ConfigureAwait(false);
@@ -190,13 +244,19 @@ public abstract partial class BackgroundWorkerService : BackgroundService
         {
             // Host shutdown is expected.
         }
-        catch
+        catch (Exception exception)
         {
             this.SetLifecycle(BackgroundWorkerLifecycle.Faulted);
-            throw;
+            if (this.PropagateWorkerFault)
+            {
+                throw;
+            }
+
+            this.LogWorkerError(exception, "faulted");
         }
         finally
         {
+            this.DisposePeriodicTimer();
             this.CloseAdmission();
             lock (this.gate)
             {
@@ -208,14 +268,41 @@ public abstract partial class BackgroundWorkerService : BackgroundService
         }
     }
 
+    private void DisposePeriodicTimer()
+    {
+        try
+        {
+            this.periodicTimer?.Dispose();
+        }
+        catch (Exception exception)
+        {
+            this.LogWorkerError(exception, "timer disposal failed");
+        }
+    }
+
     /// <summary>Closes admission, cancels owned work, and waits up to the configured stop timeout.</summary>
+    /// <remarks>If the stop timer cannot be created, shutdown is still requested and the timer error propagates.</remarks>
     /// <example><code>await worker.StopAsync(cancellationToken);</code></example>
     public override async Task StopAsync(CancellationToken cancellationToken)
     {
-        using var timeout = new CancellationTokenSource(this.options.StopTimeout, this.TimeProvider);
         this.CloseAdmission();
-        using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
-        await base.StopAsync(stop.Token).ConfigureAwait(false);
+
+        CancellationTokenSource timeout;
+        try
+        {
+            timeout = new(this.options.StopTimeout, this.TimeProvider);
+        }
+        catch
+        {
+            await base.StopAsync(new CancellationToken(canceled: true)).ConfigureAwait(false);
+            throw;
+        }
+
+        using (timeout)
+        using (var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token))
+        {
+            await base.StopAsync(stop.Token).ConfigureAwait(false);
+        }
     }
 
     /// <summary>Releases the worker's process-local queue and metrics.</summary>
@@ -234,6 +321,7 @@ public abstract partial class BackgroundWorkerService : BackgroundService
 
         this.CloseAdmission();
         base.Dispose();
+        this.workDiagnostics.Writer.TryComplete();
         this.metrics.Dispose();
     }
 
@@ -286,17 +374,32 @@ public abstract partial class BackgroundWorkerService : BackgroundService
     {
         if (this.options.StartupDelay > TimeSpan.Zero)
         {
-            await Task.Delay(this.options.StartupDelay, this.TimeProvider, stoppingToken).ConfigureAwait(false);
+            await this.DelayAutomaticWorkAsync(this.options.StartupDelay, stoppingToken).ConfigureAwait(false);
         }
 
-        var startup = this.options.Schedule == BackgroundWorkerSchedule.StartupOnly;
+        var startupOnly = this.options.Schedule == BackgroundWorkerSchedule.StartupOnly;
+        var preparationName = startupOnly ? null : this.PeriodicStartupOperationName;
+        var first = true;
         while (!this.IsStopping(stoppingToken))
         {
+            var preparing = preparationName is not null;
+            var startup = startupOnly || preparing;
+            if (!startup)
+            {
+                await this.WaitForPeriodicIterationAsync(first, stoppingToken).ConfigureAwait(false);
+                first = false;
+                if (this.IsStopping(stoppingToken))
+                {
+                    return;
+                }
+            }
+
             var item = new WorkItem(
-                this.AutomaticOperationName,
+                preparationName ?? this.AutomaticOperationName,
                 startup ? BackgroundWorkTrigger.Startup : BackgroundWorkTrigger.Periodic,
+                CorrelationIdGenerator.Create(),
                 this.options.AutomaticWorkOptions,
-                this.InvokeIterationAsync);
+                preparing ? this.InvokePeriodicStartupAsync : this.InvokeIterationAsync);
 
             WorkCompletion completed;
             if (this.queue is null)
@@ -321,10 +424,24 @@ public abstract partial class BackgroundWorkerService : BackgroundService
                     return;
                 }
 
-                completed = await item.Completion.Task.ConfigureAwait(false);
+                completed = await item.Completion.Task.WaitAsync(stoppingToken).ConfigureAwait(false);
             }
 
-            if (startup)
+            if (preparing)
+            {
+                if (this.IsStopping(stoppingToken))
+                {
+                    return;
+                }
+
+                if (completed.Outcome != BackgroundWorkOutcome.Succeeded)
+                {
+                    throw new InvalidOperationException("The background worker could not complete its periodic startup operation.");
+                }
+
+                preparationName = null;
+            }
+            else if (startupOnly)
             {
                 if (this.IsStopping(stoppingToken))
                 {
@@ -341,13 +458,15 @@ public abstract partial class BackgroundWorkerService : BackgroundService
                     return;
                 }
 
-                await Task.Delay(delay, this.TimeProvider, stoppingToken).ConfigureAwait(false);
-            }
-            else
-            {
-                await Task.Delay(this.options.Interval, this.TimeProvider, stoppingToken).ConfigureAwait(false);
+                await this.DelayAutomaticWorkAsync(delay, stoppingToken).ConfigureAwait(false);
             }
         }
+    }
+
+    private async Task<BackgroundWorkExecution> InvokePeriodicStartupAsync(CancellationToken cancellationToken)
+    {
+        await this.ExecutePeriodicStartupAsync(cancellationToken).ConfigureAwait(false);
+        return default;
     }
 
     private async Task<BackgroundWorkExecution> InvokeIterationAsync(CancellationToken cancellationToken)

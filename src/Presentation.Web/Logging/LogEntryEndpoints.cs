@@ -78,6 +78,7 @@ public class LogEntryEndpoints(LogEntryEndpointsOptions options = null, ILogger<
         group.MapDelete("", this.CleanupLogEntries)
             .Produces<string>((int)HttpStatusCode.Accepted)
             .Produces<ProblemDetails>((int)HttpStatusCode.BadRequest)
+            .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable)
             .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
             .WithName("_bdk.Logging.LogEntries.Cleanup")
             .WithSummary("Cleanup logs")
@@ -421,6 +422,14 @@ public class LogEntryEndpoints(LogEntryEndpointsOptions options = null, ILogger<
                     Detail = "Either olderThan or ageDays must be specified."
                 });
             }
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.ServiceUnavailable)
+        {
+            return Results.Problem(statusCode: (int)HttpStatusCode.ServiceUnavailable, detail: ex.Message);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
         }
         catch (InvalidOperationException ex)
         {

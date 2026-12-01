@@ -15,8 +15,8 @@ public sealed record BackgroundWorkOptions
     /// <example><code>var limits = new BackgroundWorkOptions { ExecutionTimeout = TimeSpan.FromMinutes(2) };</code></example>
     public TimeSpan? ExecutionTimeout { get; init; }
 
-    /// <summary>Checks that configured deadlines are positive.</summary>
-    /// <exception cref="ArgumentOutOfRangeException">A configured deadline is zero or negative.</exception>
+    /// <summary>Checks that configured deadlines are positive and that the execution timeout fits a .NET timer.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">A deadline is zero or negative, or the execution timeout exceeds the timer limit.</exception>
     /// <example><code>limits.Validate();</code></example>
     public void Validate()
     {
@@ -28,6 +28,7 @@ public sealed record BackgroundWorkOptions
         if (this.ExecutionTimeout is { } executionTimeout)
         {
             ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(executionTimeout, TimeSpan.Zero, nameof(this.ExecutionTimeout));
+            BackgroundWorkerServiceOptions.ValidateTimerDuration(executionTimeout, nameof(this.ExecutionTimeout));
         }
     }
 }

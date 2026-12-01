@@ -394,7 +394,7 @@ public class JobSchedulerBackgroundServiceTests(ITestOutputHelper output) : JobS
         context.ExecutionId.ShouldBeNull();
         context.Exception.ShouldBeOfType<InvalidOperationException>();
         context.Exception.Message.ShouldBe("trigger evaluator boom");
-        healthReport.Entries[nameof(JobSchedulerBackgroundService)].Status.ShouldBe(HealthStatus.Healthy);
+        healthReport.Entries["BackgroundWorkers"].Status.ShouldBe(HealthStatus.Healthy);
     }
 
     private ServiceProvider CreateProvider(Action<JobSchedulerHostedOptions> configureOptions, Action<IServiceCollection> configureServices)

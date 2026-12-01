@@ -88,7 +88,12 @@ public sealed record BackgroundWorkStatus(
     DateTimeOffset? StartedAt = null,
     DateTimeOffset? FinishedAt = null,
     BackgroundWorkOutcome? Outcome = null,
-    BackgroundWorkCancellationReason? CancellationReason = null);
+    BackgroundWorkCancellationReason? CancellationReason = null)
+{
+    /// <summary>Gets the correlation identifier used by the operation and its lifecycle logs.</summary>
+    /// <example><code>var correlationId = worker.GetWorkStatus(receipt.RequestId)?.CorrelationId;</code></example>
+    public string CorrelationId { get; init; }
+}
 
 /// <summary>Captures the worker's waiting, running, and retained terminal metadata.</summary>
 /// <param name="Pending">Admitted work still waiting to run.</param>

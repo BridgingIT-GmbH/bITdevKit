@@ -44,7 +44,9 @@ public static class LiteDbMessagingBuilderExtensions
         context.Services.Replace(ServiceDescriptor.Singleton<IMessageBrokerRuntime>(sp => sp.GetRequiredService<LiteDbMessageBroker>()));
         context.Services.Replace(ServiceDescriptor.Singleton<IMessageBroker>(sp => sp.GetRequiredService<LiteDbMessageBroker>()));
         context.Services.Replace(ServiceDescriptor.Singleton<IMessageBrokerService>(sp => sp.GetRequiredService<LiteDbMessageBroker>()));
-        context.Services.AddSingleton<IHostedService>(sp => new LiteDbMessageBrokerWorker(sp.GetRequiredService<LiteDbMessageBroker>(), options));
+        context.Services.AddSingleton<IHostedService>(sp => new LiteDbMessageBrokerWorker(sp.GetRequiredService<LiteDbMessageBroker>(), options,
+            sp.GetRequiredService<IHostApplicationLifetime>(), sp.GetService<ILogger<LiteDbMessageBrokerWorker>>()));
+        context.Services.TryAddBackgroundWorkerHealthCheck();
         return context;
     }
 }

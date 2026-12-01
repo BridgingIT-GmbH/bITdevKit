@@ -448,7 +448,8 @@ public class JobFoundationRegistrationTests(ITestOutputHelper output) : JobSched
         definitions.Select(x => x.JobName).OrderBy(x => x).ShouldBe(["cleanup", "rebuild-index"]);
         scheduler.ShouldBeSameAs(schedulerService);
         hostedServices.Count.ShouldBe(1);
-        healthReport.Entries.ShouldContainKey(nameof(JobSchedulerBackgroundService));
+        healthReport.Entries.ShouldContainKey("BackgroundWorkers");
+        healthReport.Entries.ShouldNotContainKey(nameof(JobSchedulerBackgroundService));
     }
 
     [Fact]

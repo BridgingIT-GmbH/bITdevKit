@@ -4,7 +4,6 @@
 namespace BridgingIT.DevKit.Common;
 
 using System.Runtime.ExceptionServices;
-using Microsoft.Extensions.Logging;
 
 public abstract partial class BackgroundWorkerService
 {
@@ -41,7 +40,7 @@ public abstract partial class BackgroundWorkerService
     {
         ArgumentNullException.ThrowIfNull(operation);
         workOptions?.Validate();
-        return new(operation.Name, BackgroundWorkTrigger.Explicit, workOptions,
+        return new(operation.Name, BackgroundWorkTrigger.Explicit, CorrelationIdGenerator.GetOrCreate(null), workOptions,
             token => this.ExecuteScopedAsync(operation, request, token));
     }
 
@@ -81,13 +80,18 @@ public abstract partial class BackgroundWorkerService
                 return Admission.Unavailable;
             }
 
-            if (!this.queue.Writer.TryWrite(item))
+            if (this.queueDepth == this.options.QueueCapacity)
             {
                 return Admission.Full;
             }
 
             item.AdmissionTimestamp = this.TimeProvider.GetTimestamp();
             item.Status = item.Status with { AdmittedAt = this.TimeProvider.GetUtcNow() };
+            if (!this.queue.Writer.TryWrite(item))
+            {
+                return Admission.Unavailable;
+            }
+
             this.pending.Add(item.Status.RequestId, item);
             this.queueDepth++;
             return Admission.Accepted;
@@ -138,15 +142,24 @@ public abstract partial class BackgroundWorkerService
                 }
 
                 this.pending.Remove(item.Status.RequestId);
-                if (item.Options?.MaxQueueAge is { } maxAge
-                    && this.TimeProvider.GetElapsedTime(item.AdmissionTimestamp) >= maxAge)
+                try
                 {
-                    expired = this.Finish(item, new(
-                        BackgroundWorkOutcome.Expired, Error: new TimeoutError("The background work expired while waiting.")));
+                    if (item.Options?.MaxQueueAge is { } maxAge
+                        && this.TimeProvider.GetElapsedTime(item.AdmissionTimestamp) >= maxAge)
+                    {
+                        expired = this.Finish(item, new(
+                            BackgroundWorkOutcome.Expired, Error: new TimeoutError("The background work expired while waiting.")));
+                    }
+                    else
+                    {
+                        this.Claim(item);
+                    }
                 }
-                else
+                catch
                 {
-                    this.Claim(item);
+                    this.PublishCompletion(this.Finish(item, new(
+                        BackgroundWorkOutcome.Failed, Error: new Error("The background work failed."))));
+                    throw;
                 }
             }
 
@@ -175,12 +188,16 @@ public abstract partial class BackgroundWorkerService
         this.metrics.RecordStart(item);
         WorkCompletion completion;
         ExceptionDispatchInfo failure = null;
+        Exception queuedError = null;
         try
         {
             using var deadline = item.Options?.ExecutionTimeout is { } limit ? new CancellationDeadline(limit, this.TimeProvider) : null;
             using var timeout = deadline?.Token.UnsafeRegister(
                 _ => this.TryInterruptActive(item, BackgroundWorkCancellationReason.ExecutionTimeout), null);
             token.ThrowIfCancellationRequested();
+            using var correlation = CorrelationId.BeginScope(item.Status.CorrelationId);
+            using var logScope = this.BeginWorkLogScope(item.Status);
+            this.workDiagnostics.Writer.TryWrite(new(item.Status));
             var execution = await item.ExecuteAsync(token).ConfigureAwait(false);
             var outcome = execution.Result?.IsFailure == true ? BackgroundWorkOutcome.Failed
                 : execution.Partial ? BackgroundWorkOutcome.Partial : BackgroundWorkOutcome.Succeeded;
@@ -200,11 +217,15 @@ public abstract partial class BackgroundWorkerService
             {
                 failure = ExceptionDispatchInfo.Capture(exception);
             }
+            else
+            {
+                queuedError = exception;
+            }
         }
 
         try
         {
-            this.Complete(item, completion);
+            this.Complete(item, completion, queuedError);
         }
         finally
         {
@@ -214,7 +235,7 @@ public abstract partial class BackgroundWorkerService
         failure?.Throw();
     }
 
-    private void Complete(WorkItem item, WorkCompletion completion)
+    private void Complete(WorkItem item, WorkCompletion completion, Exception exception)
     {
         CompletedWork work;
         lock (this.gate)
@@ -222,25 +243,39 @@ public abstract partial class BackgroundWorkerService
             work = this.Finish(item, completion);
         }
 
-        this.PublishCompletion(work);
+        this.PublishCompletion(work, exception);
     }
 
     // The lifecycle lock owns waiting slots, the active invocation, and terminal transitions.
     private CompletedWork Finish(WorkItem item, WorkCompletion completion)
     {
+        var finishedAt = item.Status.StartedAt ?? item.Status.AdmittedAt ?? TimeProvider.System.GetUtcNow();
+        TimeSpan? duration = null;
+        var wasActive = ReferenceEquals(this.active, item);
+        try
+        {
+            finishedAt = this.TimeProvider.GetUtcNow();
+            if (wasActive)
+            {
+                duration = this.TimeProvider.GetElapsedTime(item.StartTimestamp);
+            }
+        }
+        catch (Exception)
+        {
+            // Timing metadata must not prevent a terminal state or strand the receipt.
+        }
+
         var status = item.Status with
         {
             State = BackgroundWorkState.Completed,
-            FinishedAt = this.TimeProvider.GetUtcNow(),
+            FinishedAt = finishedAt,
             Outcome = completion.Outcome,
         };
         item.Status = status;
         this.history.Add(status);
-        TimeSpan? duration = null;
-        if (ReferenceEquals(this.active, item))
+        if (wasActive)
         {
             this.active = null;
-            duration = this.TimeProvider.GetElapsedTime(item.StartTimestamp);
             this.lastExecuted = status;
             this.lastWorkDuration = duration;
         }
@@ -251,26 +286,10 @@ public abstract partial class BackgroundWorkerService
         });
     }
 
-    private void PublishCompletion(CompletedWork work)
+    private void PublishCompletion(CompletedWork work, Exception exception = null)
     {
         work.Item.Completion.TrySetResult(work.Completion);
-        this.RecordCompletion(work.Status, work.Duration);
-    }
-
-    private void RecordCompletion(BackgroundWorkStatus status, TimeSpan? duration)
-    {
-        try
-        {
-            this.metrics.RecordCompletion(status, duration);
-            this.logger.Log(
-                status.Outcome == BackgroundWorkOutcome.Failed ? LogLevel.Warning : LogLevel.Debug,
-                "Background work finished (requestId={RequestId}, operation={Operation}, trigger={Trigger}, outcome={Outcome})",
-                status.RequestId, status.OperationName, status.Trigger, status.Outcome);
-        }
-        catch (Exception)
-        {
-            // An observer failure must not stop subsequent work.
-        }
+        this.workDiagnostics.Writer.TryWrite(new(work.Status, work.Duration, exception));
     }
 
     private enum Admission { Accepted, Full, Cancelled, Unavailable }
@@ -283,6 +302,7 @@ public abstract partial class BackgroundWorkerService
     private sealed class WorkItem(
         string name,
         BackgroundWorkTrigger trigger,
+        string correlationId,
         BackgroundWorkOptions options,
         Func<CancellationToken, Task<BackgroundWorkExecution>> executeAsync)
     {
@@ -294,7 +314,10 @@ public abstract partial class BackgroundWorkerService
         public BackgroundWorkOptions Options { get; } = options;
         public Func<CancellationToken, Task<BackgroundWorkExecution>> ExecuteAsync { get; } = executeAsync;
         public TaskCompletionSource<WorkCompletion> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        public BackgroundWorkStatus Status { get; set; } = new(Guid.NewGuid(), name, trigger, BackgroundWorkState.Pending);
+        public BackgroundWorkStatus Status { get; set; } = new(Guid.NewGuid(), name, trigger, BackgroundWorkState.Pending)
+        {
+            CorrelationId = correlationId,
+        };
         public long AdmissionTimestamp { get; set; }
         public long StartTimestamp { get; set; }
         public CancellationToken CancellationToken => this.cancellation.Token;

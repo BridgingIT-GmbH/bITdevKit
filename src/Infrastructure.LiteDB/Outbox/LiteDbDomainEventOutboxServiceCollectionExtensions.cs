@@ -65,6 +65,7 @@ public static class LiteDbDomainEventOutboxServiceCollectionExtensions
         services.AddSingleton<IHostedService>(sp => new OutboxDomainEventService(sp.GetService<ILoggerFactory>(),
             sp.GetRequiredKeyedService<LiteDbDomainEventOutboxWorker>(databaseName), sp.GetRequiredService<IHostApplicationLifetime>(),
             sp.GetService<IDatabaseReadyService>(), options));
+        services.TryAddBackgroundWorkerHealthCheck();
         services.AddSingleton<IHostedService>(sp => new LiteDbDomainEventOutboxService(sp.GetRequiredKeyedService<LiteDbDomainEventOutboxWorker>(databaseName), options, sp.GetRequiredService<IHostApplicationLifetime>(),
             sp.GetRequiredService<ILogger<LiteDbDomainEventOutboxService>>(), sp.GetService<IDatabaseReadyService>()));
         return services;

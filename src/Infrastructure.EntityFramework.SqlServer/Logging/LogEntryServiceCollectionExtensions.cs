@@ -10,6 +10,8 @@ using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 /// <summary>
 /// Provides service collection extensions for registering the log entry (database logging) services.
@@ -48,16 +50,21 @@ public static class LogEntryServiceCollectionExtensions
             return new LogEntryServicesBuilderContext(services, options);
         }
 
-        services.TryAddScoped<ILogEntryService, LogEntryService<TContext>>();
-        services.TryAddSingleton<LogEntryMaintenanceQueue>();
+        services.TryAddKeyedSingleton<LogEntryMaintenanceQueue>(typeof(TContext),
+            static (_, _) => LogEntryMaintenanceQueue.CreateForHostedWorker());
+        services.TryAddSingleton(sp => sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext)));
+        services.TryAddScoped<ILogEntryService>(sp => new LogEntryService<TContext>(
+            sp.GetRequiredService<ILogger<LogEntryService<TContext>>>(), sp.GetRequiredService<TContext>(),
+            sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext))));
         services.TryAddSingleton(options);
 
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
-            services.AddHostedService<LogEntryMaintenanceService<TContext>>();
-            services.TryAddBackgroundServiceHealthCheck<LogEntryMaintenanceService<TContext>>(
-                nameof(LogEntryMaintenanceService<>),
-                tags: ["background", "jobs"]);
+            services.AddHostedService(sp => new LogEntryMaintenanceService<TContext>(
+                sp.GetRequiredService<ILogger<LogEntryMaintenanceService<TContext>>>(), sp,
+                sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext)),
+                sp.GetRequiredService<IHostApplicationLifetime>(), options));
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         return new LogEntryServicesBuilderContext(services, options);

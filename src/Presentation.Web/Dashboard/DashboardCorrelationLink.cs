@@ -25,6 +25,12 @@ public static class DashboardCorrelationLink
         string correlationId,
         bool shorten = false,
         string href = null
+    ) => Render(options, correlationId, shorten, href, linkToLogs: true);
+
+    /// <summary>Renders a copyable correlation identifier with an optional link to stored logs.</summary>
+    /// <example><code>var id = DashboardCorrelationLink.Render(options, correlationId, false, null, false);</code></example>
+    public static IHtmlContent Render(
+        DashboardEndpointsOptions options, string correlationId, bool shorten, string href, bool linkToLogs
     )
     {
         if (string.IsNullOrWhiteSpace(correlationId))
@@ -37,12 +43,12 @@ public static class DashboardCorrelationLink
         var label = encoder.Encode(
             shorten ? LogEntriesDashboard.ShortId(correlationId) : correlationId
         );
-        var destination = encoder.Encode(
-            href ?? LogEntriesDashboard.BuildCorrelationHref(options ?? new(), correlationId)
-        );
+        var value = linkToLogs
+            ? $"""<a class="text-break text-decoration-none" href="{encoder.Encode(href ?? LogEntriesDashboard.BuildCorrelationHref(options ?? new(), correlationId))}" title="Show logs for correlation {identifier}">{label}</a>"""
+            : $"""<span class="text-break">{label}</span>""";
         return new HtmlString(
             $"""
-            <span class="d-inline-flex align-items-center gap-1 mw-100" data-dashboard-correlation><a class="text-break text-decoration-none" href="{destination}" title="Show logs for correlation {identifier}">{label}</a><button type="button" class="btn btn-link btn-sm p-0 text-muted flex-shrink-0" data-dashboard-copy="{identifier}" title="Copy correlation ID" aria-label="Copy correlation ID"><i class="bi bi-copy" aria-hidden="true"></i></button></span>
+            <span class="d-inline-flex align-items-center gap-1 mw-100" data-dashboard-correlation>{value}<button type="button" class="btn btn-link btn-sm p-0 text-muted flex-shrink-0" data-dashboard-copy="{identifier}" title="Copy correlation ID" aria-label="Copy correlation ID"><i class="bi bi-copy" aria-hidden="true"></i></button></span>
             """
         );
     }

@@ -11,7 +11,7 @@
 {
     <section class="card" aria-labelledby="services-workers-title">
         <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <h2 class="h6 mb-0" id="services-workers-title">Hosted workers</h2>
+            <h2 class="h6 mb-0" id="services-workers-title">Background workers</h2>
             <span class="text-body-secondary small">@Model.Workers.Count registered</span>
         </div>
         @if (Model.Workers.Count == 0)
@@ -39,7 +39,9 @@
                             var workerPath = DashboardPath.Combine(Model.OverviewPath, worker.Id.ToString(CultureInfo.InvariantCulture));
                             <tr>
                                 <th scope="row">
-                                    <a class="text-break" href="@workerPath" title="@status.ServiceType.FullName">@status.ServiceType.Name</a>
+                                    <a class="text-break" href="@workerPath" title="@status.ServiceType.FullName"
+                                       aria-haspopup="dialog" data-services-worker-id="@worker.Id"
+                                       data-services-details-url="@DashboardPath.Combine(workerPath, "content")">@status.ServiceType.Name</a>
                                 </th>
                                 <td>@LifecycleText(status.Lifecycle)</td>
                                 <td><span class="badge @HealthBadge(status.Health)">@HealthText(status.Health)</span></td>
@@ -62,9 +64,13 @@ else
     var live = active is null ? waiting.AsEnumerable() : waiting.Prepend(active);
     var recent = Model.Work.Recent.OrderByDescending(work => work.FinishedAt).ThenBy(work => work.RequestId);
 
-    <section class="card mb-3" aria-labelledby="service-details-title">
+    if (!string.IsNullOrWhiteSpace(Model.WorkerDescription))
+    {
+        <p id="services-worker-description" class="small text-body-secondary text-break mb-3">@Model.WorkerDescription</p>
+    }
+
+    <section class="card mb-3" aria-label="Worker status" data-services-worker-details>
         <div class="card-header d-flex flex-wrap align-items-center gap-2">
-            <h2 class="h6 mb-0 text-break" id="service-details-title" title="@status.ServiceType.FullName">@status.ServiceType.Name</h2>
             <span class="badge @LifecycleBadge(status.Lifecycle)">@LifecycleText(status.Lifecycle)</span>
             <span class="badge @HealthBadge(status.Health)">@HealthText(status.Health)</span>
         </div>

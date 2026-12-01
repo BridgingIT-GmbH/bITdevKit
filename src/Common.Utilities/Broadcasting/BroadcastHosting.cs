@@ -268,6 +268,11 @@ public sealed class BroadcastRegistrationLeaseService(
     private bool databaseReady;
 
     /// <inheritdoc />
+    /// <example><code>var description = service.Description;</code></example>
+    public override string Description =>
+        "Renews this node's broadcasting registration and marks nodes with expired leases inactive.";
+
+    /// <inheritdoc />
     protected override bool IsEnabled => options.Enabled && options.RegistrationLeaseEnabled;
 
     /// <inheritdoc />

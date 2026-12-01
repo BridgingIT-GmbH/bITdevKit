@@ -46,6 +46,11 @@ public sealed class DocumentStorageMaintenanceService(
     private readonly IReadOnlyList<DocumentStoreClientDescriptor> descriptors = descriptors?.ToArray() ?? [];
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, DocumentRetentionDiagnostics> outcomes = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <inheritdoc />
+    /// <example><code>var description = service.Description;</code></example>
+    public override string Description =>
+        "Removes expired documents from supported stores and processes queued deletes by query.";
+
     /// <summary>Gets the latest completed retention outcome for a registered client.</summary>
     /// <param name="clientId">The stable descriptor client identifier.</param>
     /// <returns>The latest outcome, or null before the first supported sweep completes.</returns>

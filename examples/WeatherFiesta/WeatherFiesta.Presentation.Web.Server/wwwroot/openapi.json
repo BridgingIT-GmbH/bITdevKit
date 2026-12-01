@@ -17074,7 +17074,14 @@
             ]
           },
           "direction": {
-            "$ref": "#/components/schemas/OrderDirection"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/OrderDirection"
+              }
+            ]
           }
         }
       },
@@ -18886,17 +18893,7 @@
           }
         }
       },
-      "OrderDirection": {
-        "examples": [
-          "asc"
-        ],
-        "enum": [
-          "asc",
-          "desc"
-        ],
-        "type": "string",
-        "description": "Order direction"
-      },
+      "OrderDirection": { },
       "ProblemDetails": {
         "type": "object",
         "properties": {

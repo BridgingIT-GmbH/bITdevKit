@@ -423,8 +423,8 @@ The dashboard shell uses fixed built-in routes below the configured `GroupPath`.
 | Health content fragment | `/_bdk/dashboard/health/content` |
 | Services overview | `/_bdk/dashboard/services` |
 | Services overview content fragment | `/_bdk/dashboard/services/content` |
-| Service details | `/_bdk/dashboard/services/{workerId}` |
-| Service details content fragment | `/_bdk/dashboard/services/{workerId}/content` |
+| Services overview with a worker dialog open | `/_bdk/dashboard/services/{workerId}` |
+| Worker dialog content fragment | `/_bdk/dashboard/services/{workerId}/content` |
 | Metrics page | `/_bdk/dashboard/metrics` |
 | Metrics content fragment | `/_bdk/dashboard/metrics/content` |
 | Identity page | `/_bdk/dashboard/identity` |
@@ -536,11 +536,11 @@ Inspect individual checks to distinguish a database-readiness issue from a backg
 
 ### <img class="bdk-doc-icon" src="assets/features/background-worker.svg" width="24" height="24" alt=""> Services
 
-Open **Services** to monitor registered `BackgroundWorkerService` instances on the current host. The overview shows each worker's lifecycle, health, schedule, queue depth, and last outcome. Open a worker to see its most recent duration and completion time, active and pending requests, and retained work history.
+Open **Services** to monitor registered `BackgroundWorkerService` instances on the current host. The overview shows each worker's lifecycle, health, schedule, queue depth, and last outcome. Select a worker to see its description, if provided, in the details dialog. The dialog also shows the last run's duration and completion time, active and pending requests, and retained work history.
 
-Use the shared refresh controls to update the current view. Work times are shown in UTC. The history shows operation names, request IDs, triggers, and outcomes from the worker's bounded in-memory snapshot. See [Background workers](common-utilities.md#background-workers) for scheduling and retention settings.
+Use the refresh controls in the overview or inside the dialog. Overview refresh pauses while the dialog is open. Work times are shown in UTC. The history shows operation names, request IDs, triggers, and outcomes from the worker's bounded in-memory snapshot. See [Background workers](common-utilities.md#background-workers) for scheduling and retention settings.
 
-The dashboard's **Health** page shows one `BackgroundWorkers` result for the host. If that check reports `Unhealthy`, open **Services** to find the affected worker.
+On the **Health** page, the `BackgroundWorkers` check appears as **Services**. If it reports `Unhealthy`, open the **Services** dashboard to find the affected worker.
 
 ### <img class="bdk-doc-icon" src="assets/features/identity.svg" width="24" height="24" alt=""> Identity
 

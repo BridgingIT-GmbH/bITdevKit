@@ -42,7 +42,7 @@ public sealed class BackgroundWorkerServicesDashboard(DashboardEndpointsOptions 
             .Produces<string>();
         group.MapGet("/{workerId:int}", (HttpContext context, int workerId) => this.Render(context, workerId, fragment: false))
             .WithName("_bdk.Dashboard.ServiceDetails")
-            .WithSummary("Dashboard Service Details")
+            .WithSummary("Dashboard Services with a worker selected")
             .Produces<string>()
             .Produces(StatusCodes.Status404NotFound);
         group.MapGet("/{workerId:int}/content", (HttpContext context, int workerId) => this.Render(context, workerId, fragment: true))
@@ -85,30 +85,34 @@ public sealed class BackgroundWorkerServicesDashboard(DashboardEndpointsOptions 
     {
         var workers = GetWorkers(context.RequestServices);
         var overviewPath = this.BuildOverviewPath(context);
-        ServicesDashboardModel model;
-        if (workerId is { } id)
+        if (workerId is { } requestedId && (requestedId <= 0 || requestedId > workers.Length))
         {
-            if (id <= 0 || id > workers.Length)
-            {
-                return Results.NotFound();
-            }
+            return Results.NotFound();
+        }
 
+        if (fragment && workerId is { } id)
+        {
             var worker = workers[id - 1];
             var contentPath = DashboardPath.Combine(overviewPath, id.ToString(CultureInfo.InvariantCulture), "content");
-            model = new(overviewPath, contentPath, [new(id, worker.GetStatus())], worker.GetWorkSnapshot());
-        }
-        else
-        {
-            var rows = workers.Select((worker, index) => new ServicesDashboardRow(index + 1, worker.GetStatus()))
-                .OrderBy(row => row.Status.ServiceType.Name, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(row => row.Id)
-                .ToArray();
-            model = new(overviewPath, DashboardPath.Combine(overviewPath, "content"), rows);
+            var details = new ServicesDashboardModel(overviewPath, contentPath, [new(id, worker.GetStatus())], worker.GetWorkSnapshot())
+            {
+                WorkerDescription = worker.Description
+            };
+            return Results.RazorSlice<Pages.Content, ServicesDashboardModel>(details);
         }
 
+        var rows = workers.Select((worker, index) => new ServicesDashboardRow(index + 1, worker.GetStatus()))
+            .OrderBy(row => row.Status.ServiceType.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(row => row.Id)
+            .ToArray();
+        var overview = new ServicesDashboardModel(overviewPath, DashboardPath.Combine(overviewPath, "content"), rows)
+        {
+            SelectedWorkerId = workerId
+        };
+
         return fragment
-            ? Results.RazorSlice<Pages.Content, ServicesDashboardModel>(model)
-            : Results.RazorSlice<Pages.Index, ServicesDashboardModel>(model);
+            ? Results.RazorSlice<Pages.Content, ServicesDashboardModel>(overview)
+            : Results.RazorSlice<Pages.Index, ServicesDashboardModel>(overview);
     }
 
     private string BuildOverviewPath(HttpContext context) =>
@@ -134,6 +138,14 @@ public sealed record ServicesDashboardRow(int Id, BackgroundWorkerServiceStatus 
 public sealed record ServicesDashboardModel(
     string OverviewPath, string ContentPath, IReadOnlyList<ServicesDashboardRow> Workers, BackgroundWorkSnapshot Work = null)
 {
+    /// <summary>Gets the worker whose dialog should open when the overview loads, if any.</summary>
+    /// <example><code>new ServicesDashboardModel("/ops/services", "/ops/services/content", rows) { SelectedWorkerId = 1 };</code></example>
+    public int? SelectedWorkerId { get; init; }
+
+    /// <summary>Gets the selected worker's optional description for the details dialog.</summary>
+    /// <example><code>new ServicesDashboardModel(overviewPath, contentPath, rows, work) { WorkerDescription = worker.Description };</code></example>
+    public string WorkerDescription { get; init; }
+
     internal static string OutcomeText(BackgroundWorkOutcome? outcome) => outcome switch
     {
         BackgroundWorkOutcome.TimedOut => "Timed out",

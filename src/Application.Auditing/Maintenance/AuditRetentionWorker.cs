@@ -20,6 +20,11 @@ public sealed class AuditRetentionWorker(IServiceScopeFactory scopes, AuditReten
         StopTimeout = TimeSpan.FromSeconds(10)
     }, applicationLifetime, time)
 {
+    /// <inheritdoc />
+    /// <example><code>var description = worker.Description;</code></example>
+    public override string Description =>
+        "Archives older audit records and removes archived records according to the configured retention policy.";
+
     /// <summary>Starts maintenance without retaining the caller's ambient execution context.</summary>
     /// <example><code>await worker.StartAsync(cancellationToken);</code></example>
     public override Task StartAsync(CancellationToken cancellationToken)

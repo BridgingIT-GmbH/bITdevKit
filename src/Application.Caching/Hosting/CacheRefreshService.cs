@@ -31,6 +31,11 @@ public sealed class CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess 
     private readonly ConcurrentDictionary<string, CacheRefreshQuery> pages = new(StringComparer.OrdinalIgnoreCase);
 
     /// <inheritdoc />
+    /// <example><code>var description = refresh.Description;</code></example>
+    public override string Description =>
+        "Refreshes eligible entries before expiry and preloads the cache from configured sources.";
+
+    /// <inheritdoc />
     protected override bool IsEnabled => this.Catalog.Options.Enabled && this.Catalog.Collections.Values.Any(c => c.Options.Enabled &&
         (c.Options.Refresh.Enabled || c.Options.Warmup.Enabled));
 

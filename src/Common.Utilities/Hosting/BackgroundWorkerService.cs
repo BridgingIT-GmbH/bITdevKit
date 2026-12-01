@@ -91,6 +91,10 @@ public abstract partial class BackgroundWorkerService : BackgroundService
         this.metrics = new(this);
     }
 
+    /// <summary>Gets a short, plain-text description of the worker's purpose, or <see langword="null"/> if omitted.</summary>
+    /// <example><code>public override string Description =&gt; "Removes expired reports on a schedule.";</code></example>
+    public virtual string Description => null;
+
     /// <summary>Gets whether this worker accepts or schedules work.</summary>
     /// <example><code>protected override bool IsEnabled =&gt; settings.Enabled;</code></example>
     protected virtual bool IsEnabled => true;

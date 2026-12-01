@@ -1,0 +1,110 @@
+// MIT-License
+// Copyright BridgingIT GmbH - All Rights Reserved
+
+namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Dashboard;
+
+using System.Net;
+using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Hosting;
+
+/// <summary>Verifies the Services catalog, worker-dialog routes, and Health card.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BackgroundWorkerServicesDashboardTests</code></example>
+public class BackgroundWorkerServicesDashboardTests
+{
+    /// <summary>Checks that normal and direct entry points render the overview and load worker details separately.</summary>
+    /// <example><code>GET /monitor/ops/services/1</code></example>
+    [Fact]
+    public async Task Routes_WorkerRegistered_OverviewHostsDialogAndDetailsAreAFragment()
+    {
+        // Arrange
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddDashboard(options => options.AllowAnonymous().WithGroupPath("/ops"));
+        builder.Services.AddHostedService<ReportWorker>();
+        builder.Services.AddHostedService<CleanupWorker>();
+        await using var app = builder.Build();
+        app.UsePathBase("/monitor");
+        app.MapEndpoints();
+        await app.StartAsync();
+        using var sut = app.GetTestClient();
+        const string ServicesPath = "/monitor/ops/services";
+        const string WorkerPath = ServicesPath + "/1";
+
+        // Act
+        var overview = await sut.GetStringAsync(ServicesPath);
+        var catalog = await sut.GetStringAsync(ServicesPath + "/content");
+        var directLink = await sut.GetStringAsync(WorkerPath);
+        var details = await sut.GetStringAsync(WorkerPath + "/content");
+        var detailsWithoutDescription = await sut.GetStringAsync(ServicesPath + "/2/content");
+        using var missingWorker = await sut.GetAsync(ServicesPath + "/3");
+        using var missingFragment = await sut.GetAsync(ServicesPath + "/3/content");
+
+        // Assert
+        overview.ShouldContain(">Background workers</h2>");
+        overview.ShouldContain("id=\"services-details-modal\"");
+        overview.ShouldNotContain("aria-label=\"Worker status\"");
+        catalog.ShouldContain($"href=\"{WorkerPath}\"");
+        catalog.ShouldContain("aria-haspopup=\"dialog\"");
+        catalog.ShouldContain($"data-services-details-url=\"{WorkerPath}/content\"");
+        catalog.ShouldNotContain("id=\"services-details-modal\"");
+        catalog.ShouldNotContain("id=\"services-worker-description\"");
+        directLink.ShouldContain(">Background workers</h2>");
+        directLink.ShouldContain("data-selected-worker-id=\"1\"");
+        directLink.ShouldContain($"data-content-url=\"{ServicesPath}/content\"");
+        details.ShouldContain("data-services-worker-details");
+        details.ShouldContain("Prepares reports from &lt;draft&gt; &amp; approved records.");
+        details.ShouldNotContain("<draft>");
+        details.ShouldContain("Active and pending work");
+        details.ShouldContain("Recent work");
+        details.ShouldNotContain("id=\"services-details-modal\"");
+        detailsWithoutDescription.ShouldContain("data-services-worker-details");
+        detailsWithoutDescription.ShouldNotContain("id=\"services-worker-description\"");
+        missingWorker.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        missingFragment.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+    }
+
+    /// <summary>Checks that the aggregate worker health result has a Services label in the dashboard.</summary>
+    /// <example><code>GET /ops/health/content</code></example>
+    [Fact]
+    public async Task Health_WorkerCheckRegistered_DisplaysServicesAndPreservesReportKey()
+    {
+        // Arrange
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddDashboard(options => options.AllowAnonymous().WithGroupPath("/ops"));
+        builder.Services.AddHostedService<ReportWorker>();
+        builder.Services.TryAddBackgroundWorkerHealthCheck();
+        builder.Services.AddHealthChecks().AddCheck("Report storage", () => HealthCheckResult.Healthy());
+        await using var app = builder.Build();
+        app.MapEndpoints();
+        await app.StartAsync();
+        using var sut = app.GetTestClient();
+
+        // Act
+        var html = await sut.GetStringAsync("/ops/health/content");
+        var report = await app.Services.GetRequiredService<HealthCheckService>().CheckHealthAsync();
+
+        // Assert
+        html.ShouldContain(">Services</h6>");
+        html.ShouldContain(">Report storage</h6>");
+        html.ShouldNotContain(">BackgroundWorkers</h6>");
+        report.Entries.Keys.ShouldContain("BackgroundWorkers");
+    }
+
+    private sealed class ReportWorker(IHostApplicationLifetime lifetime)
+        : BackgroundWorkerService(new() { Schedule = BackgroundWorkerSchedule.None }, lifetime)
+    {
+        /// <inheritdoc />
+        /// <example><code>var description = worker.Description;</code></example>
+        public override string Description => "Prepares reports from <draft> & approved records.";
+    }
+
+    private sealed class CleanupWorker(IHostApplicationLifetime lifetime)
+        : BackgroundWorkerService(new() { Schedule = BackgroundWorkerSchedule.None }, lifetime);
+}

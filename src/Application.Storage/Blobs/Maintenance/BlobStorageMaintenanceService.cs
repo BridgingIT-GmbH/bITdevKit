@@ -59,6 +59,11 @@ public sealed partial class BlobStorageMaintenanceService(
     private readonly string workerId = $"{Environment.MachineName}:{Guid.NewGuid():N}";
 
     /// <inheritdoc />
+    /// <example><code>var description = service.Description;</code></example>
+    public override string Description =>
+        "Removes expired blobs from supported stores and processes queued deletes by prefix.";
+
+    /// <inheritdoc />
     public Result<BackgroundWorkReceipt<BlobDeletePrefixResult>> EnqueueBlobDeletePrefix(BlobDeletePrefixMaintenanceRequest request)
     {
         if (request is null || string.IsNullOrWhiteSpace(request.StoreName) || string.IsNullOrWhiteSpace(request.Container) ||

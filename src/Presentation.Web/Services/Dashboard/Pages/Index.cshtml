@@ -9,30 +9,106 @@
 <div class="dashboard-page-toolbar">
     <div class="d-flex flex-wrap align-items-center gap-2">
         @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("services", "Refresh services")))
-        @if (Model.Work is not null)
-        {
-            <a href="@Model.OverviewPath" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i> All services
-            </a>
-        }
     </div>
 </div>
 
-<div id="dashboard-services-content" data-content-url="@Model.ContentPath">
+<div id="dashboard-services-content" data-content-url="@Model.ContentPath" data-selected-worker-id="@Model.SelectedWorkerId">
     @(await RenderPartialAsync<Content, ServicesDashboardModel>(Model))
+</div>
+
+<div class="dashboard-dialog modal fade" id="services-details-modal" tabindex="-1" aria-labelledby="services-details-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 text-break" id="services-details-title">Worker details</h2>
+                <button class="btn-close flex-shrink-0" type="button" data-bs-dismiss="modal" aria-label="Close worker details"></button>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 p-2 border-bottom">
+                @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("services-details", "Refresh worker details")))
+            </div>
+            <div class="modal-body" id="services-details-content"></div>
+            @(await RenderPartialAsync<ModalActions, DashboardModalActionsModel>(new()))
+        </div>
+    </div>
 </div>
 
 <script>
     (() => {
         const content = document.getElementById('dashboard-services-content');
-        window.bdkDashboard.createRefresher({
+        const modal = document.getElementById('services-details-modal');
+        const title = document.getElementById('services-details-title');
+        const body = document.getElementById('services-details-content');
+        const status = document.getElementById('services-details-refresh-status');
+        let workerLink = null;
+
+        const overview = window.bdkDashboard.createRefresher({
             contentUrl: content.dataset.contentUrl,
-            contentSelector: '#dashboard-services-content',
+            contentElement: content,
             statusSelector: '#services-refresh-status',
             intervalSelector: '#services-refresh-interval',
             refreshButtonSelector: '#services-refresh-now',
-            storageKey: 'bdk.dashboard.services.refreshInterval'
+            storageKey: 'bdk.dashboard.services.refreshInterval',
+            shouldRefresh: () => workerLink === null
         });
+        const details = window.bdkDashboard.createRefresher({
+            buildUrl: () => workerLink.dataset.servicesDetailsUrl,
+            contentElement: body,
+            statusElement: status,
+            intervalSelector: '#services-details-refresh-interval',
+            refreshButtonSelector: '#services-details-refresh-now',
+            storageKey: 'bdk.dashboard.services.details.refreshInterval',
+            shouldRefresh: () => workerLink !== null && modal.classList.contains('show'),
+            errorText: 'Could not load worker details. Try refreshing.',
+            applyResponse: (element, html) => {
+                const fragment = document.createElement('template');
+                fragment.innerHTML = html;
+                if (!fragment.content.querySelector('[data-services-worker-details]')) {
+                    throw new Error('Missing worker details');
+                }
+                element.replaceChildren(fragment.content);
+            }
+        });
+
+        function openWorker(link) {
+            workerLink = link;
+            overview.cancel();
+            title.textContent = link.textContent.trim();
+            title.title = link.title;
+            status.textContent = 'Loading worker details…';
+            status.classList.remove('text-danger');
+            status.classList.add('text-muted');
+            link.focus({ preventScroll: true });
+            window.bootstrap.Modal.getOrCreateInstance(modal).show(link);
+        }
+
+        content.addEventListener('click', event => {
+            const link = event.target.closest('a[data-services-details-url]');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !window.bootstrap?.Modal) {
+                return;
+            }
+
+            event.preventDefault();
+            if (workerLink === null) {
+                openWorker(link);
+            }
+        });
+        modal.addEventListener('shown.bs.modal', () => details.refresh());
+        modal.addEventListener('hide.bs.modal', () => details.cancel());
+        modal.addEventListener('hidden.bs.modal', () => {
+            workerLink = null;
+            body.replaceChildren();
+            window.bdkDashboard.clearRefreshError(body);
+            overview.schedule();
+        });
+
+        if (content.dataset.selectedWorkerId) {
+            document.addEventListener('DOMContentLoaded', () => {
+                const link = content.querySelector(`[data-services-worker-id="${content.dataset.selectedWorkerId}"]`);
+                if (link && window.bootstrap?.Modal) {
+                    openWorker(link);
+                }
+            }, { once: true });
+        }
     })();
 </script>
 

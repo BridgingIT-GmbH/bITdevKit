@@ -2440,12 +2440,16 @@ The worker waits for `IHostApplicationLifetime.ApplicationStarted` before accept
 
 Use `StartupOnly()` to run an iteration once after the host starts. Register the example with `services.AddHostedService<ReportStartupWorker>()`.
 
+Override `Description` to show a short explanation of the worker's purpose in the [Services dashboard](features-presentation-dashboard.md#services). The details dialog omits the description when it is blank.
+
 ```csharp
 public sealed class ReportStartupWorker(
 	IHostApplicationLifetime lifetime,
 	ILogger<ReportStartupWorker> logger)
 	: BackgroundWorkerService(BackgroundWorkerServiceOptions.StartupOnly(), lifetime)
 {
+	public override string Description => "Logs when the reporting host is ready.";
+
 	protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)
 	{
 		cancellationToken.ThrowIfCancellationRequested();

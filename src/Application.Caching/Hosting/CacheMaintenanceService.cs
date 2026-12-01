@@ -24,6 +24,11 @@ public sealed class CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAcc
     private DateTimeOffset nextMaintenance;
 
     /// <inheritdoc />
+    /// <example><code>var description = maintenance.Description;</code></example>
+    public override string Description =>
+        "Reclaims expired or obsolete cache entries and continues pending cache invalidations.";
+
+    /// <inheritdoc />
     protected override async Task<IReadOnlyList<CacheWorkerOutcome>> ExecuteSweepAsync(CancellationToken cancellationToken)
     {
         history?.Sample();

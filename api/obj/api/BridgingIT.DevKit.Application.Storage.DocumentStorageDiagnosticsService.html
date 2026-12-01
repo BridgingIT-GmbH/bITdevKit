@@ -260,8 +260,8 @@ output excludes payloads, continuation tokens, encryption material, and provider
 
   <a id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_" data-uid="BridgingIT.DevKit.Application.Storage.DocumentStorageDiagnosticsService.#ctor*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentRetentionBackgroundService_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Storage.DocumentStorageDiagnosticsService.#ctor(BridgingIT.DevKit.Application.Storage.IDocumentStoreClientFactory,BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService,System.TimeProvider)">
-  DocumentStorageDiagnosticsService(IDocumentStoreClientFactory, DocumentRetentionBackgroundService, TimeProvider)
+  <h3 id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentStorageMaintenanceService_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Storage.DocumentStorageDiagnosticsService.#ctor(BridgingIT.DevKit.Application.Storage.IDocumentStoreClientFactory,BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService,System.TimeProvider)">
+  DocumentStorageDiagnosticsService(IDocumentStoreClientFactory, DocumentStorageMaintenanceService, TimeProvider)
   
   </h3>
 
@@ -270,7 +270,7 @@ output excludes payloads, continuation tokens, encryption material, and provider
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DocumentStorageDiagnosticsService(IDocumentStoreClientFactory factory, DocumentRetentionBackgroundService retentionService, TimeProvider timeProvider)</code></pre>
+    <pre><code class="lang-csharp hljs">public DocumentStorageDiagnosticsService(IDocumentStoreClientFactory factory, DocumentStorageMaintenanceService maintenanceService, TimeProvider timeProvider)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -278,7 +278,7 @@ output excludes payloads, continuation tokens, encryption material, and provider
     <dt><code>factory</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStoreClientFactory.html">IDocumentStoreClientFactory</a></dt>
     <dd><p>The scoped factory exposing named client descriptors and accessors.</p>
 </dd>
-    <dt><code>retentionService</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService.html">DocumentRetentionBackgroundService</a></dt>
+    <dt><code>maintenanceService</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService.html">DocumentStorageMaintenanceService</a></dt>
     <dd></dd>
     <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
     <dd><p>The clock used to timestamp completed snapshots.</p>
@@ -291,11 +291,11 @@ output excludes payloads, continuation tokens, encryption material, and provider
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentRetentionBackgroundService_System_TimeProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentStorageMaintenanceService_System_TimeProvider__examples">Examples</h4>
   <pre><code class="lang-csharp">var result = await service.CaptureAsync(cancellationToken);</code></pre>
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentRetentionBackgroundService_System_TimeProvider__remarks">Remarks</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentStorageDiagnosticsService__ctor_BridgingIT_DevKit_Application_Storage_IDocumentStoreClientFactory_BridgingIT_DevKit_Application_Storage_DocumentStorageMaintenanceService_System_TimeProvider__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Health probes execute through the configured client graph and therefore honor keyed lifetimes and behaviors. Snapshot
 output excludes payloads, continuation tokens, encryption material, and provider connection details.</p>
 </div>

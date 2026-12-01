@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ServicesDashboardModel | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ServicesDashboardModel | bITdevKit API Reference ">
+      
+      <meta name="description" content="Supplies the Services overview or a selected worker&#39;s monitoring view.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel" class="text-break">
+Class ServicesDashboardModel  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<span class="xref">Services</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.html">Dashboard</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Supplies the Services overview or a selected worker's monitoring view.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record ServicesDashboardModel</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ServicesDashboardModel</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_examples">Examples</h2>
+  <pre><code class="lang-csharp">var model = new ServicesDashboardModel("/ops/services", "/ops/services/content", []);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel__ctor_System_String_System_String_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardRow__BridgingIT_DevKit_Common_BackgroundWorkSnapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow},BridgingIT.DevKit.Common.BackgroundWorkSnapshot)">
+  ServicesDashboardModel(string, string, IReadOnlyList&lt;ServicesDashboardRow&gt;, BackgroundWorkSnapshot)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies the Services overview or a selected worker's monitoring view.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ServicesDashboardModel(string OverviewPath, string ContentPath, IReadOnlyList&lt;ServicesDashboardRow&gt; Workers, BackgroundWorkSnapshot Work = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>OverviewPath</code> <span class="xref">string</span></dt>
+    <dd><p>The Services overview URL.</p>
+</dd>
+    <dt><code>ContentPath</code> <span class="xref">string</span></dt>
+    <dd><p>The refresh URL for the current view.</p>
+</dd>
+    <dt><code>Workers</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.html">ServicesDashboardRow</a>&gt;</dt>
+    <dd><p>The workers shown in the view.</p>
+</dd>
+    <dt><code>Work</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkSnapshot.html">BackgroundWorkSnapshot</a></dt>
+    <dd><p>The selected worker's work snapshot, when viewing its details.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel__ctor_System_String_System_String_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardRow__BridgingIT_DevKit_Common_BackgroundWorkSnapshot__examples">Examples</h4>
+  <pre><code class="lang-csharp">var model = new ServicesDashboardModel("/ops/services", "/ops/services/content", []);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_ContentPath_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.ContentPath*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_ContentPath" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.ContentPath">
+  ContentPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The refresh URL for the current view.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentPath { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_LogOptions_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.LogOptions*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_LogOptions" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.LogOptions">
+  LogOptions
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the dashboard route options when stored logs are available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DashboardEndpointsOptions LogOptions { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardEndpointsOptions.html">DashboardEndpointsOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_LogOptions_examples">Examples</h4>
+  <pre><code class="lang-csharp">var canLinkToLogs = model.LogOptions is not null;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_OverviewPath_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.OverviewPath*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_OverviewPath" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.OverviewPath">
+  OverviewPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Services overview URL.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string OverviewPath { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_PathBase_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.PathBase*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_PathBase" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.PathBase">
+  PathBase
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the application path prefix used by log links.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PathBase { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_PathBase_examples">Examples</h4>
+  <pre><code class="lang-csharp">var prefix = model.PathBase;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_SelectedWorkerId_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.SelectedWorkerId*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_SelectedWorkerId" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.SelectedWorkerId">
+  SelectedWorkerId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the worker whose dialog should open when the overview loads, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? SelectedWorkerId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_SelectedWorkerId_examples">Examples</h4>
+  <pre><code class="lang-csharp">new ServicesDashboardModel("/ops/services", "/ops/services/content", rows) { SelectedWorkerId = 1 };</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Work_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Work*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Work" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Work">
+  Work
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The selected worker's work snapshot, when viewing its details.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkSnapshot Work { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkSnapshot.html">BackgroundWorkSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_WorkerDescription_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.WorkerDescription*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_WorkerDescription" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.WorkerDescription">
+  WorkerDescription
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the selected worker's optional description for the details dialog.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string WorkerDescription { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_WorkerDescription_examples">Examples</h4>
+  <pre><code class="lang-csharp">new ServicesDashboardModel(overviewPath, contentPath, rows, work) { WorkerDescription = worker.Description };</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Workers_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Workers*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Workers" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Workers">
+  Workers
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The workers shown in the view.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ServicesDashboardRow&gt; Workers { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.html">ServicesDashboardRow</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Deconstruct_System_String__System_String__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardRow___BridgingIT_DevKit_Common_BackgroundWorkSnapshot__" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Deconstruct(System.String@,System.String@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow}@,BridgingIT.DevKit.Common.BackgroundWorkSnapshot@)">
+  Deconstruct(out string, out string, out IReadOnlyList&lt;ServicesDashboardRow&gt;, out BackgroundWorkSnapshot)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string OverviewPath, out string ContentPath, out IReadOnlyList&lt;ServicesDashboardRow&gt; Workers, out BackgroundWorkSnapshot Work)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>OverviewPath</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ContentPath</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Workers</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.html">ServicesDashboardRow</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Work</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkSnapshot.html">BackgroundWorkSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Equals_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Equals(BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel)">
+  Equals(ServicesDashboardModel?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(ServicesDashboardModel? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html">ServicesDashboardModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_op_Equality_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.op_Equality(BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel,BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel)">
+  operator ==(ServicesDashboardModel?, ServicesDashboardModel?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(ServicesDashboardModel? left, ServicesDashboardModel? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html">ServicesDashboardModel</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html">ServicesDashboardModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_op_Inequality_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_BridgingIT_DevKit_Presentation_Web_Services_Dashboard_ServicesDashboardModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.op_Inequality(BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel,BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel)">
+  operator !=(ServicesDashboardModel?, ServicesDashboardModel?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(ServicesDashboardModel? left, ServicesDashboardModel? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html">ServicesDashboardModel</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html">ServicesDashboardModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -5540,6 +5540,7 @@ registered one event. A repository behavior publishes the event after persistenc
 </code></pre></div>
 <h3 id="outbox-publication"> <span class="bdk-feature-name" data-feature-name="outbox"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="outbox" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l2 4h6l2-4h8M3 19v8h26v-8M3 19l4-9h5M29 19l-4-9h-5" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V3m-4 4 4-4 4 4" /></g></svg></span>Outbox</span> publication<a class="headerlink" href="#outbox-publication" title="Permanent link">&para;</a></h3>
 <p><code>RepositoryOutboxDomainEventBehavior&lt;TEntity, TContext&gt;</code> persists each registered domain event into an outbox table. A hosted background service later triggers the worker, which claims eligible rows, deserializes the events, and publishes them through the notifier.</p>
+<p>The polling outbox reports lifecycle health through <code>BackgroundWorkers</code>. The Services dashboard shows each poll with its correlation ID.</p>
 <p>This mode works well when:</p>
 <ul>
 <li>handlers trigger infrastructure side effects</li>

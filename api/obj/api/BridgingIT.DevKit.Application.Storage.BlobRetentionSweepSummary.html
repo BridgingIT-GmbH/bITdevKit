@@ -239,7 +239,8 @@ Class BlobRetentionSweepSummary
 
 
   <h2 id="BridgingIT_DevKit_Application_Storage_BlobRetentionSweepSummary_examples">Examples</h2>
-  <pre><code class="lang-csharp">var summary = await service.SweepOnceAsync();</code></pre>
+  <pre><code class="lang-csharp">var admitted = queue.EnqueueRetentionSweep();
+if (admitted.IsSuccess) { var summary = await admitted.Value.Completion; }</code></pre>
 
 
 

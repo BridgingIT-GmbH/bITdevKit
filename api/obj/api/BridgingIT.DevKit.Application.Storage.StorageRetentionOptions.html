@@ -239,11 +239,8 @@ Class StorageRetentionOptions
 
 
   <h2 id="BridgingIT_DevKit_Application_Storage_StorageRetentionOptions_examples">Examples</h2>
-  <pre><code class="lang-csharp">services.AddBlobStorage(options =&gt; options.WithRetention(retention =&gt;
-{
-    retention.SweepInterval = TimeSpan.FromHours(1);
-    retention.BatchSize = 500;
-}));</code></pre>
+  <pre><code class="lang-csharp">services.AddBlobStorage()
+    .WithMaintenanceService(options =&gt; options.SweepInterval(TimeSpan.FromHours(1)).BatchSize(500));</code></pre>
 
 
 

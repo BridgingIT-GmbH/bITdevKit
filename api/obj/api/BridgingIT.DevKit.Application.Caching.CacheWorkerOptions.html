@@ -148,7 +148,7 @@ Class CacheWorkerOptions
     <dd><p>The delay after application startup.</p>
 </dd>
     <dt><code>Interval</code> <span class="xref">TimeSpan</span></dt>
-    <dd><p>The delay after a completed iteration.</p>
+    <dd><p>The periodic delay or the delay before retrying incomplete startup work.</p>
 </dd>
     <dt><code>StopTimeout</code> <span class="xref">TimeSpan</span></dt>
     <dd><p>The bounded graceful stop wait.</p>
@@ -180,7 +180,7 @@ Class CacheWorkerOptions
   
   </h3>
 
-  <div class="markdown level1 summary"><p>The delay after a completed iteration.</p>
+  <div class="markdown level1 summary"><p>The periodic delay or the delay before retrying incomplete startup work.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -199,6 +199,41 @@ Class CacheWorkerOptions
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Schedule_" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.Schedule*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Schedule" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.Schedule">
+  Schedule
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the automatic schedule for the cache worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkerSchedule Schedule { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html">BackgroundWorkerSchedule</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Schedule_examples">Examples</h4>
+  <pre><code class="lang-csharp">var schedule = CacheWorkerOptions.Refresh(catalog).Schedule;</code></pre>
 
 
 
@@ -475,7 +510,7 @@ Class CacheWorkerOptions
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.html">CacheWorkerOptions</a></dt>
-    <dd><p>The shortest configured periodic delay, or the default idle delay when no periodic work is enabled.</p>
+    <dd><p>The shortest configured periodic delay or the startup-only schedule with its retry delay.</p>
 </dd>
   </dl>
 
@@ -484,15 +519,18 @@ Class CacheWorkerOptions
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Refresh_BridgingIT_DevKit_Application_Caching_CacheCatalog__examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = CacheWorkerOptions.Refresh(catalog);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_ToPeriodicOptions_" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.ToPeriodicOptions*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_ToPeriodicOptions" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.ToPeriodicOptions">
-  ToPeriodicOptions()
+  <a id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_ToBackgroundWorkerOptions_" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.ToBackgroundWorkerOptions*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_ToBackgroundWorkerOptions" data-uid="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.ToBackgroundWorkerOptions">
+  ToBackgroundWorkerOptions()
   
   </h3>
 
@@ -501,14 +539,14 @@ Class CacheWorkerOptions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PeriodicBackgroundServiceOptions ToPeriodicOptions()</code></pre>
+    <pre><code class="lang-csharp hljs">public BackgroundWorkerServiceOptions ToBackgroundWorkerOptions()</code></pre>
   </div>
 
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions.html">PeriodicBackgroundServiceOptions</a></dt>
-    <dd><p>The scheduling options consumed by PeriodicBackgroundService.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions.html">BackgroundWorkerServiceOptions</a></dt>
+    <dd><p>The direct execution options consumed by <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a>.</p>
 </dd>
   </dl>
 
@@ -516,6 +554,9 @@ Class CacheWorkerOptions
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_ToBackgroundWorkerOptions_examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = CacheWorkerOptions.Refresh(catalog).ToBackgroundWorkerOptions();</code></pre>
 
 
 

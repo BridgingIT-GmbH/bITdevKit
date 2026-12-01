@@ -109,7 +109,7 @@ Class CacheMaintenanceService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
-      <div><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html">PeriodicBackgroundService</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.html">CacheBackgroundService</a></div>
       <div><span class="xref">CacheMaintenanceService</span></div>
     </dd>
@@ -127,7 +127,22 @@ Class CacheMaintenanceService
       <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.html#BridgingIT_DevKit_Application_Caching_CacheBackgroundService_SweepOnceAsync_System_Threading_CancellationToken_">CacheBackgroundService.SweepOnceAsync(CancellationToken)</a>
     </div>
     <div>
-      <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html#BridgingIT_DevKit_Common_PeriodicBackgroundService_StopAsync_System_Threading_CancellationToken_">PeriodicBackgroundService.StopAsync(CancellationToken)</a>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
     </div>
   </dd></dl>
 
@@ -150,12 +165,59 @@ Class CacheMaintenanceService
   
   </h3>
 
+  <div class="markdown level1 summary"><p>Initializes the cache worker using its existing hosting arguments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAccess access, CacheOperationRunner runner, IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>catalog</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCatalog.html">CacheCatalog</a></dt>
+    <dd></dd>
+    <dt><code>access</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheWorkerAccess.html">CacheWorkerAccess</a></dt>
+    <dd></dd>
+    <dt><code>runner</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheOperationRunner.html">CacheOperationRunner</a></dt>
+    <dd></dd>
+    <dt><code>scopeFactory</code> <span class="xref">IServiceScopeFactory</span></dt>
+    <dd></dd>
+    <dt><code>applicationLifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+    <dt><code>history</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetricHistory.html">CacheMetricHistory</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_CacheOperationRunner_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_BridgingIT_DevKit_Application_Caching_CacheMetricHistory__examples">Examples</h4>
+  <pre><code class="lang-csharp">var worker = services.GetRequiredService&lt;CacheMaintenanceService&gt;();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.CacheMaintenanceService.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_CacheOperationRunner_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_BridgingIT_DevKit_Application_Caching_CacheMetricHistory_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__" data-uid="BridgingIT.DevKit.Application.Caching.CacheMaintenanceService.#ctor(BridgingIT.DevKit.Application.Caching.CacheCatalog,BridgingIT.DevKit.Application.Caching.CacheWorkerAccess,BridgingIT.DevKit.Application.Caching.CacheOperationRunner,Microsoft.Extensions.DependencyInjection.IServiceScopeFactory,Microsoft.Extensions.Hosting.IHostApplicationLifetime,System.TimeProvider,BridgingIT.DevKit.Application.Caching.CacheMetricHistory,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Application.Caching.CacheMaintenanceService})">
+  CacheMaintenanceService(CacheCatalog, CacheWorkerAccess, CacheOperationRunner, IServiceScopeFactory, IHostApplicationLifetime, TimeProvider, CacheMetricHistory, ILogger&lt;CacheMaintenanceService&gt;)
+  
+  </h3>
+
   <div class="markdown level1 summary"><p>Runs bounded native cleanup and tracked invalidation continuation through one monitored maintenance worker.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAccess access, CacheOperationRunner runner, IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public CacheMaintenanceService(CacheCatalog catalog, CacheWorkerAccess access, CacheOperationRunner runner, IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, CacheMetricHistory history = null, ILogger&lt;CacheMaintenanceService&gt; logger = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -181,6 +243,9 @@ Class CacheMaintenanceService
     <dt><code>history</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetricHistory.html">CacheMetricHistory</a></dt>
     <dd><p>Optional intrinsic history sampled by this existing worker without another hosted loop.</p>
 </dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMaintenanceService.html">CacheMaintenanceService</a>&gt;</dt>
+    <dd><p>The logger for worker lifecycle and operation scopes.</p>
+</dd>
   </dl>
 
 
@@ -189,8 +254,49 @@ Class CacheMaintenanceService
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_CacheOperationRunner_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_BridgingIT_DevKit_Application_Caching_CacheMetricHistory__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_CacheOperationRunner_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_BridgingIT_DevKit_Application_Caching_CacheMetricHistory_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Caching_CacheMaintenanceService___examples">Examples</h4>
   <pre><code class="lang-csharp">var sweep = await maintenance.SweepOnceAsync(cancellationToken);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService_Description_" data-uid="BridgingIT.DevKit.Application.Caching.CacheMaintenanceService.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService_Description" data-uid="BridgingIT.DevKit.Application.Caching.CacheMaintenanceService.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMaintenanceService_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = maintenance.Description;</code></pre>
 
 
 

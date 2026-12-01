@@ -178,6 +178,54 @@ Class DashboardCorrelationLink
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardCorrelationLink_Render_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardCorrelationLink.Render*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardCorrelationLink_Render_BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardEndpointsOptions_System_String_System_Boolean_System_String_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardCorrelationLink.Render(BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardEndpointsOptions,System.String,System.Boolean,System.String,System.Boolean)">
+  Render(DashboardEndpointsOptions, string, bool, string, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Renders a copyable correlation identifier with an optional link to stored logs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IHtmlContent Render(DashboardEndpointsOptions options, string correlationId, bool shorten, string href, bool linkToLogs)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardEndpointsOptions.html">DashboardEndpointsOptions</a></dt>
+    <dd></dd>
+    <dt><code>correlationId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>shorten</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>href</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>linkToLogs</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IHtmlContent</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardCorrelationLink_Render_BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardEndpointsOptions_System_String_System_Boolean_System_String_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = DashboardCorrelationLink.Render(options, correlationId, false, null, false);</code></pre>
+
+
+
+
+
+
 
 </article>
 

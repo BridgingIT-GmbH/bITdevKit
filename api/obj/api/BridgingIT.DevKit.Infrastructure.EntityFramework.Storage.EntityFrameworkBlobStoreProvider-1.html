@@ -787,6 +787,8 @@ The caller owns and disposes every returned <a class="xref" href="BridgingIT.Dev
   <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_EntityFrameworkBlobStoreProvider_1_ListContainersAsync_System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var result = await catalog.ListContainersAsync(cancellationToken);</code></pre>
 
+  <pre><code class="lang-csharp">var containers = await provider.ListContainersAsync(cancellationToken);</code></pre>
+
 
 
 

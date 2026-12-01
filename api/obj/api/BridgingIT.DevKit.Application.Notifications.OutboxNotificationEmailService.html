@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class OutboxNotificationEmailService | bITdevKit API Reference ">
       
-      <meta name="description" content="Hosts the background loop that periodically invokes the notification email outbox worker.">
+      <meta name="description" content="Publishes persisted notification email outbox entries on a periodic timer.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,12 +93,12 @@ Class OutboxNotificationEmailService
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Hosts the background loop that periodically invokes the notification email outbox worker.</p>
+  <div class="markdown summary"><p>Publishes persisted notification email outbox entries on a periodic timer.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class OutboxNotificationEmailService : BackgroundService</code></pre>
+    <pre><code class="lang-csharp hljs">public class OutboxNotificationEmailService : BackgroundWorkerService</code></pre>
   </div>
 
 
@@ -109,14 +109,70 @@ Class OutboxNotificationEmailService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><span class="xref">OutboxNotificationEmailService</span></div>
     </dd>
   </dl>
 
 
 
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_DelayAutomaticWorkAsync_System_TimeSpan_System_Threading_CancellationToken_">BackgroundWorkerService.DelayAutomaticWorkAsync(TimeSpan, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForPeriodicTickAsync_System_Threading_CancellationToken_System_Boolean_">BackgroundWorkerService.WaitForPeriodicTickAsync(CancellationToken, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAutomaticAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAutomaticAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ReportIterationOutcome_BridgingIT_DevKit_Common_IResult_System_Boolean_">BackgroundWorkerService.ReportIterationOutcome(IResult, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAsync_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Enqueue__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_">BackgroundWorkerService.Enqueue&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_EnqueueAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_System_Threading_CancellationToken_">BackgroundWorkerService.EnqueueAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForHostStartup">BackgroundWorkerService.WaitForHostStartup</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TimeProvider">BackgroundWorkerService.TimeProvider</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ShouldRetryStartupWork">BackgroundWorkerService.ShouldRetryStartupWork</a>
+    </div>
+  </dd></dl>
 
 
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_examples">Examples</h2>
+  <pre><code class="lang-csharp">var status = worker.GetStatus();</code></pre>
 
 
 
@@ -132,7 +188,7 @@ Class OutboxNotificationEmailService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Hosts the background loop that periodically invokes the notification email outbox worker.</p>
+  <div class="markdown level1 summary"><p>Initializes the hosted notification email outbox poller.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -158,6 +214,190 @@ Class OutboxNotificationEmailService
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService__ctor_Microsoft_Extensions_Logging_ILoggerFactory_BridgingIT_DevKit_Application_Notifications_IOutboxNotificationEmailWorker_Microsoft_Extensions_Hosting_IHostApplicationLifetime_BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var worker = new OutboxNotificationEmailService(loggers, outbox, lifetime);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_AutomaticOperationName_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.AutomaticOperationName*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_AutomaticOperationName" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.AutomaticOperationName">
+  AutomaticOperationName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operation name to record when an automatic invocation is admitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string AutomaticOperationName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_AutomaticOperationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override string AutomaticOperationName =&gt; Sweep.Name;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_Description_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_Description" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = worker.Description;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_IsEnabled_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.IsEnabled*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_IsEnabled" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.IsEnabled">
+  IsEnabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this worker accepts or schedules work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool IsEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_IsEnabled_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; settings.Enabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PeriodicStartupOperationName_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.PeriodicStartupOperationName*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PeriodicStartupOperationName" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.PeriodicStartupOperationName">
+  PeriodicStartupOperationName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the name of an optional monitored operation that runs before periodic scheduling begins.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string PeriodicStartupOperationName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PeriodicStartupOperationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override string PeriodicStartupOperationName =&gt; "prepare-reports";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PropagateWorkerFault_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.PropagateWorkerFault*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PropagateWorkerFault" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.PropagateWorkerFault">
+  PropagateWorkerFault
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a worker fault propagates to the host's background service exception policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool PropagateWorkerFault { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_PropagateWorkerFault_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool PropagateWorkerFault =&gt; false;</code></pre>
+
 
 
 
@@ -167,46 +407,19 @@ Class OutboxNotificationEmailService
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_Dispose_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.Dispose*"></a>
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecuteIterationAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecuteIterationAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_Dispose" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.Dispose">
-  Dispose()
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecuteIterationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecuteIterationAsync(System.Threading.CancellationToken)">
+  ExecuteIterationAsync(CancellationToken)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Releases background processing resources.</p>
+  <div class="markdown level1 summary"><p>Executes one monitored startup or periodic invocation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecuteAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecuteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecuteAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecuteAsync(System.Threading.CancellationToken)">
-  ExecuteAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Starts the background outbox processing loop.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override Task ExecuteAsync(CancellationToken cancellationToken)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -226,24 +439,27 @@ Class OutboxNotificationEmailService
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecuteIterationAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task ExecuteIterationAsync(CancellationToken token) =&gt; CleanupAsync(token);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_StopAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.StopAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_StopAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.StopAsync(System.Threading.CancellationToken)">
-  StopAsync(CancellationToken)
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecutePeriodicStartupAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecutePeriodicStartupAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecutePeriodicStartupAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.ExecutePeriodicStartupAsync(System.Threading.CancellationToken)">
+  ExecutePeriodicStartupAsync(CancellationToken)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Stops the background service.</p>
+  <div class="markdown level1 summary"><p>Executes the optional one-time preparation for a periodic worker.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task StopAsync(CancellationToken cancellationToken)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Task ExecutePeriodicStartupAsync(CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -262,6 +478,51 @@ Class OutboxNotificationEmailService
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_ExecutePeriodicStartupAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task ExecutePeriodicStartupAsync(CancellationToken token) =&gt; PrepareAsync(token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_WaitForPeriodicIterationAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.WaitForPeriodicIterationAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.WaitForPeriodicIterationAsync(System.Boolean,System.Threading.CancellationToken)">
+  WaitForPeriodicIterationAsync(bool, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Waits before a periodic iteration. The default runs the first iteration immediately after startup.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>first</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_OutboxNotificationEmailService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken token) =&gt; await timer.WaitForNextTickAsync(token);</code></pre>
 
 
 

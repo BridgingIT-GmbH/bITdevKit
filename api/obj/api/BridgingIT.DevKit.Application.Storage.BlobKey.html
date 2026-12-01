@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class BlobKey | bITdevKit API Reference ">
       
-      <meta name="description" content="Identifies a blob by logical container and name.">
+      <meta name="description" content="Identifies a blob by its case-insensitive, trimmed container and name.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Class BlobKey
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Storage.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Identifies a blob by logical container and name.</p>
+  <div class="markdown summary"><p>Identifies a blob by its case-insensitive, trimmed container and name.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -298,7 +298,7 @@ Class BlobKey
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the logical top-level blob container.</p>
+  <div class="markdown level1 summary"><p>Gets the trimmed, lowercase logical container.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -333,7 +333,7 @@ Class BlobKey
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the path-like blob name inside the container.</p>
+  <div class="markdown level1 summary"><p>Gets the trimmed, lowercase blob name inside the container.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -462,6 +462,48 @@ Class BlobKey
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_BlobKey_Normalize_" data-uid="BridgingIT.DevKit.Application.Storage.BlobKey.Normalize*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobKey_Normalize_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.BlobKey.Normalize(System.String)">
+  Normalize(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Trims surrounding whitespace and lowercases a blob identifier using the invariant culture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Normalize(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd><p>The container, name, or prefix to normalize.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd><p>The canonical identifier, or null when the input is null.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobKey_Normalize_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var container = BlobKey.Normalize(" Reports "); // reports</code></pre>
 
 
 

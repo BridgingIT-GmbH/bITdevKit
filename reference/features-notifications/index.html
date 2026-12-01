@@ -5622,7 +5622,7 @@
 <p>Once outbox processing is enabled:</p>
 <ul>
 <li>new messages are saved through <code>INotificationStorageProvider</code></li>
-<li><code>OutboxNotificationEmailService</code> runs as a hosted background service</li>
+<li><code>OutboxNotificationEmailService</code> reports lifecycle health through <code>BackgroundWorkers</code>. The Services dashboard shows each poll with its correlation ID.</li>
 <li><code>OutboxNotificationEmailWorker</code> claims pending messages in batches by taking a time-bounded lease in storage</li>
 <li>each message is sent through <code>INotificationService&lt;EmailMessage&gt;</code></li>
 <li>status, retry metadata, and lease state are updated after processing</li>

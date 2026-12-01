@@ -98,7 +98,7 @@ Class OrchestrationRecoveryService
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class OrchestrationRecoveryService : BackgroundService</code></pre>
+    <pre><code class="lang-csharp hljs">public class OrchestrationRecoveryService : BackgroundWorkerService</code></pre>
   </div>
 
 
@@ -109,14 +109,76 @@ Class OrchestrationRecoveryService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><span class="xref">OrchestrationRecoveryService</span></div>
     </dd>
   </dl>
 
 
 
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken_">BackgroundWorkerService.WaitForPeriodicIterationAsync(bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForPeriodicTickAsync_System_Threading_CancellationToken_System_Boolean_">BackgroundWorkerService.WaitForPeriodicTickAsync(CancellationToken, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecutePeriodicStartupAsync_System_Threading_CancellationToken_">BackgroundWorkerService.ExecutePeriodicStartupAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAutomaticAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAutomaticAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ReportIterationOutcome_BridgingIT_DevKit_Common_IResult_System_Boolean_">BackgroundWorkerService.ReportIterationOutcome(IResult, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAsync_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Enqueue__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_">BackgroundWorkerService.Enqueue&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_EnqueueAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_System_Threading_CancellationToken_">BackgroundWorkerService.EnqueueAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForHostStartup">BackgroundWorkerService.WaitForHostStartup</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TimeProvider">BackgroundWorkerService.TimeProvider</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_PeriodicStartupOperationName">BackgroundWorkerService.PeriodicStartupOperationName</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ShouldRetryStartupWork">BackgroundWorkerService.ShouldRetryStartupWork</a>
+    </div>
+  </dd></dl>
 
 
+
+  <h2 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddOrchestrations();</code></pre>
 
 
 
@@ -176,64 +238,183 @@ Class OrchestrationRecoveryService
 
 
 
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_AutomaticOperationName_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.AutomaticOperationName*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_AutomaticOperationName" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.AutomaticOperationName">
+  AutomaticOperationName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operation name to record when an automatic invocation is admitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string AutomaticOperationName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_AutomaticOperationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override string AutomaticOperationName =&gt; Sweep.Name;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_Description_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_Description" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = worker.Description;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_IsEnabled_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.IsEnabled*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_IsEnabled" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.IsEnabled">
+  IsEnabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this worker accepts or schedules work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool IsEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_IsEnabled_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; settings.Enabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_PropagateWorkerFault_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.PropagateWorkerFault*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_PropagateWorkerFault" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.PropagateWorkerFault">
+  PropagateWorkerFault
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a worker fault propagates to the host's background service exception policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool PropagateWorkerFault { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_PropagateWorkerFault_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool PropagateWorkerFault =&gt; false;</code></pre>
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_Dispose_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.Dispose*"></a>
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_DelayAutomaticWorkAsync_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.DelayAutomaticWorkAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_Dispose" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.Dispose">
-  Dispose()
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_DelayAutomaticWorkAsync_System_TimeSpan_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.DelayAutomaticWorkAsync(System.TimeSpan,System.Threading.CancellationToken)">
+  DelayAutomaticWorkAsync(TimeSpan, CancellationToken)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Releases resources used by the recovery service.</p>
+  <div class="markdown level1 summary"><p>Waits for a configured automatic work delay using the worker clock.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_ExecuteAsync_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.ExecuteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_ExecuteAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.ExecuteAsync(System.Threading.CancellationToken)">
-  ExecuteAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Registers the recovery loop once the host has fully started.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override Task ExecuteAsync(CancellationToken stoppingToken)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Task DelayAutomaticWorkAsync(TimeSpan delay, CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>stoppingToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token that is triggered when the host begins shutting down.</p>
-</dd>
+    <dt><code>delay</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">Task</span></dt>
-    <dd><p>A completed task after startup registration has been configured.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -241,44 +422,48 @@ Class OrchestrationRecoveryService
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_DelayAutomaticWorkAsync_System_TimeSpan_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task DelayAutomaticWorkAsync(TimeSpan delay, CancellationToken token) =&gt; clock.DelayAsync(delay, token);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_StopAsync_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.StopAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_StopAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.StopAsync(System.Threading.CancellationToken)">
-  StopAsync(CancellationToken)
+  <a id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_ExecuteIterationAsync_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.ExecuteIterationAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_ExecuteIterationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Orchestrations.OrchestrationRecoveryService.ExecuteIterationAsync(System.Threading.CancellationToken)">
+  ExecuteIterationAsync(CancellationToken)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Stops the recovery service and waits briefly for any startup or sweep work to wind down.</p>
+  <div class="markdown level1 summary"><p>Executes one monitored startup or periodic invocation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task StopAsync(CancellationToken cancellationToken)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token that limits how long shutdown coordination may wait.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">Task</span></dt>
-    <dd><p>A task that completes once shutdown coordination has finished.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Orchestrations_OrchestrationRecoveryService_ExecuteIterationAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task ExecuteIterationAsync(CancellationToken token) =&gt; CleanupAsync(token);</code></pre>
 
 
 

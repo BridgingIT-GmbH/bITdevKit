@@ -6030,6 +6030,10 @@
 <li>For queries, <code>Age</code> is subtracted from the start of the current UTC day; use an explicit <code>StartTime</code> for a rolling window such as the previous hour.</li>
 <li><code>StreamAsync</code> polls in batches ordered by descending ID and then advances toward lower IDs. It does not tail entries with higher IDs that arrive after the initial batch.</li>
 <li>Cleanup is a maintenance operation, not a query concern.</li>
+<li>EF log maintenance uses the shared <code>BackgroundWorkers</code> health check and appears in the Services dashboard. The worker accepts up to 32 waiting requests by default. Configure <code>QueueCapacity</code> to change the limit. Cleanup and purge return HTTP 503 when the worker is unavailable or the queue is full.</li>
+<li>The dashboard purge queues archive followed by delete as one operation. On-demand work starts when the worker has capacity and its startup delay has elapsed. The legacy <code>ProcessingInterval</code> option no longer controls dispatch. Scheduled cleanup coalesces missed timer ticks while a cleanup waits or runs.</li>
+<li>Use <code>LogEntryMaintenanceQueue.TryEnqueue</code> or <code>TryEnqueuePurge</code> for a hosted worker's admission result and completion receipt. Standalone queues support <code>Enqueue</code> and <code>TryDequeue</code> for callers that supply their own consumer.</li>
+<li>Scheduled archival and deletion run as separate phases of one operation. The worker logs phase failures with the operation's correlation ID and records a partial outcome when one phase succeeds.</li>
 <li>Archival marks matching active rows. Deletion removes only rows that are already archived.</li>
 <li>Export format is intentionally narrow and operational: <code>Csv</code>, <code>Json</code>, or <code>Txt</code>.</li>
 </ul>

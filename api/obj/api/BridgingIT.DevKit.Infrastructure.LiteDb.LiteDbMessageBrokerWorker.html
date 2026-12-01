@@ -98,7 +98,7 @@ Class LiteDbMessageBrokerWorker
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class LiteDbMessageBrokerWorker : BackgroundService</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class LiteDbMessageBrokerWorker : BackgroundWorkerService</code></pre>
   </div>
 
 
@@ -109,14 +109,40 @@ Class LiteDbMessageBrokerWorker
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><span class="xref">LiteDbMessageBrokerWorker</span></div>
     </dd>
   </dl>
 
 
 
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
+    </div>
+  </dd></dl>
 
 
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_examples">Examples</h2>
+  <pre><code class="lang-csharp">var status = worker.GetStatus();</code></pre>
 
 
 
@@ -132,7 +158,7 @@ Class LiteDbMessageBrokerWorker
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Runs the native durable messaging poller through the host lifecycle.</p>
+  <div class="markdown level1 summary"><p>Initializes a standalone poller controlled by its start and stop methods.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -143,11 +169,9 @@ Class LiteDbMessageBrokerWorker
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>broker</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBroker.html">LiteDbMessageBroker</a></dt>
-    <dd><p>The selected durable broker.</p>
-</dd>
+    <dd></dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerOptions.html">LiteDbMessageBrokerOptions</a></dt>
-    <dd><p>The frozen polling settings.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -155,6 +179,196 @@ Class LiteDbMessageBrokerWorker
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBroker_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var worker = new LiteDbMessageBrokerWorker(broker, options);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBroker_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker__" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.#ctor(BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBroker,BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerOptions,Microsoft.Extensions.Hosting.IHostApplicationLifetime,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker})">
+  LiteDbMessageBrokerWorker(LiteDbMessageBroker, LiteDbMessageBrokerOptions, IHostApplicationLifetime, ILogger&lt;LiteDbMessageBrokerWorker&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a poller that also observes host shutdown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LiteDbMessageBrokerWorker(LiteDbMessageBroker broker, LiteDbMessageBrokerOptions options, IHostApplicationLifetime lifetime, ILogger&lt;LiteDbMessageBrokerWorker&gt; logger = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>broker</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBroker.html">LiteDbMessageBroker</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerOptions.html">LiteDbMessageBrokerOptions</a></dt>
+    <dd></dd>
+    <dt><code>lifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.html">LiteDbMessageBrokerWorker</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBroker_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker___examples">Examples</h4>
+  <pre><code class="lang-csharp">using var worker = new LiteDbMessageBrokerWorker(broker, options, lifetime, logger);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_AutomaticOperationName_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.AutomaticOperationName*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_AutomaticOperationName" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.AutomaticOperationName">
+  AutomaticOperationName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operation name to record when an automatic invocation is admitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string AutomaticOperationName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_AutomaticOperationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override string AutomaticOperationName =&gt; Sweep.Name;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_Description_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_Description" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = worker.Description;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_IsEnabled_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.IsEnabled*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_IsEnabled" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.IsEnabled">
+  IsEnabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this worker accepts or schedules work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool IsEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_IsEnabled_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; settings.Enabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForHostStartup_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.WaitForHostStartup*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForHostStartup" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.WaitForHostStartup">
+  WaitForHostStartup
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the worker waits for the application-started signal before accepting or running work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool WaitForHostStartup { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForHostStartup_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool WaitForHostStartup =&gt; false;</code></pre>
 
 
 
@@ -165,23 +379,24 @@ Class LiteDbMessageBrokerWorker
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_ExecuteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.ExecuteAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_ExecuteIterationAsync_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.ExecuteIterationAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_ExecuteAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.ExecuteAsync(System.Threading.CancellationToken)">
-  ExecuteAsync(CancellationToken)
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_ExecuteIterationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.ExecuteIterationAsync(System.Threading.CancellationToken)">
+  ExecuteIterationAsync(CancellationToken)
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Executes one monitored startup or periodic invocation.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override Task ExecuteAsync(CancellationToken stoppingToken)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>stoppingToken</code> <span class="xref">CancellationToken</span></dt>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
     <dd></dd>
   </dl>
 
@@ -195,6 +410,51 @@ Class LiteDbMessageBrokerWorker
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_ExecuteIterationAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task ExecuteIterationAsync(CancellationToken token) =&gt; CleanupAsync(token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForPeriodicIterationAsync_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.WaitForPeriodicIterationAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbMessageBrokerWorker.WaitForPeriodicIterationAsync(System.Boolean,System.Threading.CancellationToken)">
+  WaitForPeriodicIterationAsync(bool, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Waits before a periodic iteration. The default runs the first iteration immediately after startup.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>first</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbMessageBrokerWorker_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken token) =&gt; await timer.WaitForNextTickAsync(token);</code></pre>
 
 
 

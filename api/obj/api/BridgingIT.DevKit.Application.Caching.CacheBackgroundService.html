@@ -98,7 +98,7 @@ Class CacheBackgroundService
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public abstract class CacheBackgroundService : PeriodicBackgroundService</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract class CacheBackgroundService : BackgroundWorkerService</code></pre>
   </div>
 
 
@@ -109,7 +109,7 @@ Class CacheBackgroundService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
-      <div><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html">PeriodicBackgroundService</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><span class="xref">CacheBackgroundService</span></div>
     </dd>
   </dl>
@@ -127,13 +127,70 @@ Class CacheBackgroundService
     <dt>Inherited Members</dt>
     <dd>
     <div>
-      <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html#BridgingIT_DevKit_Common_PeriodicBackgroundService_ExecuteAsync_System_Threading_CancellationToken_">PeriodicBackgroundService.ExecuteAsync(CancellationToken)</a>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_DelayAutomaticWorkAsync_System_TimeSpan_System_Threading_CancellationToken_">BackgroundWorkerService.DelayAutomaticWorkAsync(TimeSpan, CancellationToken)</a>
     </div>
     <div>
-      <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html#BridgingIT_DevKit_Common_PeriodicBackgroundService_StopAsync_System_Threading_CancellationToken_">PeriodicBackgroundService.StopAsync(CancellationToken)</a>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken_">BackgroundWorkerService.WaitForPeriodicIterationAsync(bool, CancellationToken)</a>
     </div>
     <div>
-      <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html#BridgingIT_DevKit_Common_PeriodicBackgroundService_TimeProvider">PeriodicBackgroundService.TimeProvider</a>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForPeriodicTickAsync_System_Threading_CancellationToken_System_Boolean_">BackgroundWorkerService.WaitForPeriodicTickAsync(CancellationToken, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecutePeriodicStartupAsync_System_Threading_CancellationToken_">BackgroundWorkerService.ExecutePeriodicStartupAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAutomaticAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAutomaticAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ReportIterationOutcome_BridgingIT_DevKit_Common_IResult_System_Boolean_">BackgroundWorkerService.ReportIterationOutcome(IResult, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ExecuteAsync_System_Threading_CancellationToken_">BackgroundWorkerService.ExecuteAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Enqueue__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_">BackgroundWorkerService.Enqueue&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_EnqueueAsync__2_BridgingIT_DevKit_Common_BackgroundWorkOperation___0___1____0_BridgingIT_DevKit_Common_BackgroundWorkOptions_System_Threading_CancellationToken_">BackgroundWorkerService.EnqueueAsync&lt;TRequest, TResult&gt;(BackgroundWorkOperation&lt;TRequest, TResult&gt;, TRequest, BackgroundWorkOptions, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Description">BackgroundWorkerService.Description</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_WaitForHostStartup">BackgroundWorkerService.WaitForHostStartup</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_PropagateWorkerFault">BackgroundWorkerService.PropagateWorkerFault</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TimeProvider">BackgroundWorkerService.TimeProvider</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_AutomaticOperationName">BackgroundWorkerService.AutomaticOperationName</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_PeriodicStartupOperationName">BackgroundWorkerService.PeriodicStartupOperationName</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_ShouldRetryStartupWork">BackgroundWorkerService.ShouldRetryStartupWork</a>
     </div>
   </dd></dl>
 
@@ -156,12 +213,53 @@ Class CacheBackgroundService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Serializes scheduled and explicit cache sweeps through the DevKit host-start and shutdown lifecycle.</p>
+  <div class="markdown level1 summary"><p>Initializes the cache worker using its existing hosting arguments.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">protected CacheBackgroundService(CacheCatalog catalog, CacheWorkerOptions options, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>catalog</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCatalog.html">CacheCatalog</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheWorkerOptions.html">CacheWorkerOptions</a></dt>
+    <dd></dd>
+    <dt><code>applicationLifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">base(catalog, options, lifetime, timeProvider)</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.#ctor(BridgingIT.DevKit.Application.Caching.CacheCatalog,BridgingIT.DevKit.Application.Caching.CacheWorkerOptions,Microsoft.Extensions.Hosting.IHostApplicationLifetime,System.TimeProvider,Microsoft.Extensions.Logging.ILogger)">
+  CacheBackgroundService(CacheCatalog, CacheWorkerOptions, IHostApplicationLifetime, TimeProvider, ILogger)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serializes scheduled and explicit cache sweeps through the DevKit host-start and shutdown lifecycle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected CacheBackgroundService(CacheCatalog catalog, CacheWorkerOptions options, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, ILogger logger = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -178,6 +276,9 @@ Class CacheBackgroundService
     <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
     <dd><p>The deterministic scheduling clock.</p>
 </dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
+    <dd><p>The logger for worker lifecycle and operation scopes.</p>
+</dd>
   </dl>
 
 
@@ -186,7 +287,7 @@ Class CacheBackgroundService
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerOptions_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_Microsoft_Extensions_Logging_ILogger__examples">Examples</h4>
   <pre><code class="lang-csharp">var outcome = await worker.SweepOnceAsync(cancellationToken);</code></pre>
 
 
@@ -237,7 +338,7 @@ Class CacheBackgroundService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets whether scheduled execution is enabled.</p>
+  <div class="markdown level1 summary"><p>Gets whether this worker accepts or schedules work.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -258,7 +359,7 @@ Class CacheBackgroundService
 
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheBackgroundService_IsEnabled_examples">Examples</h4>
-  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; options.Enabled;</code></pre>
+  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; settings.Enabled;</code></pre>
 
 
 
@@ -276,7 +377,7 @@ Class CacheBackgroundService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes one complete monitored iteration.</p>
+  <div class="markdown level1 summary"><p>Executes one monitored startup or periodic invocation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -287,15 +388,13 @@ Class CacheBackgroundService
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The host shutdown token.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">Task</span></dt>
-    <dd><p>A task representing the iteration.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 

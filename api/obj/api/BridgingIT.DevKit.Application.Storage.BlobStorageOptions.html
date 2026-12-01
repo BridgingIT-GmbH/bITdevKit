@@ -351,41 +351,6 @@ Class BlobStorageOptions
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_Retention_" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.Retention*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_Retention" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.Retention">
-  Retention
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the hosted retention sweeper options.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public StorageRetentionOptions Retention { get; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageRetentionOptions.html">StorageRetentionOptions</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_Retention_examples">Examples</h4>
-  <pre><code class="lang-csharp">options.Retention.BatchSize = 500;</code></pre>
-
-
-
-
-
-
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -474,42 +439,47 @@ Class BlobStorageOptions
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithRetention_" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.WithRetention*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithPayloadType_" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.WithPayloadType*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithRetention_System_Action_BridgingIT_DevKit_Application_Storage_StorageRetentionOptions__" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.WithRetention(System.Action{BridgingIT.DevKit.Application.Storage.StorageRetentionOptions})">
-  WithRetention(Action&lt;StorageRetentionOptions&gt;)
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithPayloadType__2_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.WithPayloadType``2(System.String)">
+  WithPayloadType&lt;T, TRepresentation&gt;(string)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Configures the hosted blob-retention sweeper.</p>
+  <div class="markdown level1 summary"><p>Registers a payload alias for HTTP uploads and downloads across all named blob clients.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public BlobStorageOptions WithRetention(Action&lt;StorageRetentionOptions&gt; configure)</code></pre>
+    <pre><code class="lang-csharp hljs">public BlobStorageOptions WithPayloadType&lt;T, TRepresentation&gt;(string payloadType) where TRepresentation : class, IBlobPayloadRepresentation&lt;T&gt;</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageRetentionOptions.html">StorageRetentionOptions</a>&gt;</dt>
-    <dd><p>The retention options callback.</p>
-</dd>
+    <dt><code>payloadType</code> <span class="xref">string</span></dt>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStorageOptions.html">BlobStorageOptions</a></dt>
-    <dd><p>The current options instance.</p>
-</dd>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+    <dt><code>TRepresentation</code></dt>
+    <dd></dd>
   </dl>
 
 
 
 
 
-
-  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithRetention_System_Action_BridgingIT_DevKit_Application_Storage_StorageRetentionOptions___examples">Examples</h4>
-  <pre><code class="lang-csharp">options.WithRetention(retention =&gt; retention.SweepInterval = TimeSpan.FromHours(1));</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobStorageOptions_WithPayloadType__2_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddBlobStorage(options =&gt; options.WithPayloadType&lt;MeasurementBatch, MeasurementCsvRepresentation&gt;("measurements"));</code></pre>
 
 
 

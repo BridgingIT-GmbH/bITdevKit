@@ -178,18 +178,8 @@ Intended for inheritance by concrete providers, ensuring testability and consist
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.html">BlobDeletePrefixMaintenanceJob</a></dt>
-      <dd><p>Scheduled job that deletes blobs under a configured prefix for a named blob-store client.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.TypedLogger.html">BlobDeletePrefixMaintenanceJob.TypedLogger</a></dt>
-      <dd><p>Represents typed logger.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJobData.html">BlobDeletePrefixMaintenanceJobData</a></dt>
-      <dd><p>Defines the typed payload for <a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.html">BlobDeletePrefixMaintenanceJob</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceRequest.html">BlobDeletePrefixMaintenanceRequest</a></dt>
+      <dd><p>Describes a bounded prefix deletion for a named blob store.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -346,7 +336,7 @@ travels through the complete client behavior pipeline on its own.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobKey.html">BlobKey</a></dt>
-      <dd><p>Identifies a blob by logical container and name.</p>
+      <dd><p>Identifies a blob by its case-insensitive, trimmed container and name.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -377,6 +367,16 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobPage.html">BlobPage</a></dt>
       <dd><p>Represents one page of blob information returned from listing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobPayloadRegistration.html">BlobPayloadRegistration</a></dt>
+      <dd><p>Identifies a host-approved pairing of a blob payload alias and its value contract.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobPayloadService.html">BlobPayloadService</a></dt>
+      <dd><p>Applies host-registered codecs at the boundary between blob storage and HTTP representations.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -430,11 +430,6 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobRetentionBackgroundService.html">BlobRetentionBackgroundService</a></dt>
-      <dd><p>Runs provider-native expired blob sweeps in the background.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobRetentionSweepRequest.html">BlobRetentionSweepRequest</a></dt>
       <dd><p>Describes one provider-side expired blob sweep request.</p>
 </dd>
@@ -477,6 +472,11 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStorageHealthCheck.html">BlobStorageHealthCheck</a></dt>
       <dd><p>Checks whether all registered blob-store clients can execute a non-mutating existence probe.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStorageMaintenanceService.html">BlobStorageMaintenanceService</a></dt>
+      <dd><p>Runs bounded prefix deletes and provider-native expiration sweeps for blob storage.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -850,6 +850,11 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryMaintenanceRequest-1.html">DocumentDeleteByQueryMaintenanceRequest&lt;T&gt;</a></dt>
+      <dd><p>Describes a bounded deletion of documents matching a query on a named client.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryOptions.html">DocumentDeleteByQueryOptions</a></dt>
       <dd><p>Configures bounded key-only discovery and deletion of documents matching a query.</p>
 </dd>
@@ -1030,11 +1035,6 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService.html">DocumentRetentionBackgroundService</a></dt>
-      <dd><p>Runs monitored, bounded provider-native physical cleanup for expired documents.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentRetentionDiagnostics.html">DocumentRetentionDiagnostics</a></dt>
       <dd><p>Contains the latest non-sensitive retention outcome for one named document client.</p>
 </dd>
@@ -1072,6 +1072,11 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStorageHealthCheck.html">DocumentStorageHealthCheck</a></dt>
       <dd><p>Checks whether all registered document-store clients can execute an exact-key existence probe.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService.html">DocumentStorageMaintenanceService</a></dt>
+      <dd><p>Runs bounded query deletions and provider-native expiration sweeps for document storage.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1584,6 +1589,21 @@ Uses structured logging with TypedLogger for consistent formatting, similar to R
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageMaintenanceBackgroundService.html">StorageMaintenanceBackgroundService</a></dt>
+      <dd><p>Maps a storage feature's maintenance settings to its hosted worker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptions.html">StorageMaintenanceServiceOptions</a></dt>
+      <dd><p>Contains the worker and sweep options for one storage feature.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptionsBuilder.html">StorageMaintenanceServiceOptionsBuilder</a></dt>
+      <dd><p>Configures the hosted maintenance worker for a storage feature.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StoragePermalinkChangeHandler.html">StoragePermalinkChangeHandler</a></dt>
       <dd><p>Applies queued storage mutations to the configured registry provider.</p>
 </dd>
@@ -1783,7 +1803,7 @@ Structs
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentKey.html">DocumentKey</a></dt>
-      <dd><p>Represents the logical key of a document in the store.</p>
+      <dd><p>Represents the logical key of a document with case-insensitive, trimmed partition and row keys.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1816,8 +1836,18 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobPayloadRepresentation-1.html">IBlobPayloadRepresentation&lt;T&gt;</a></dt>
+      <dd><p>Reads and writes the HTTP representation of a typed blob payload.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobStorageDiagnosticsService.html">IBlobStorageDiagnosticsService</a></dt>
       <dd><p>Provides provider-neutral Blob Storage diagnostics snapshots.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobStorageMaintenanceQueue.html">IBlobStorageMaintenanceQueue</a></dt>
+      <dd><p>Submits bounded maintenance work to the hosted blob storage worker.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1880,6 +1910,11 @@ regular client behavior pipeline (compression, encryption, caching, retry and so
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStorageDiagnosticsService.html">IDocumentStorageDiagnosticsService</a></dt>
       <dd><p>Captures non-sensitive registration, capability, limit, and health diagnostics for Document Storage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStorageMaintenanceQueue.html">IDocumentStorageMaintenanceQueue</a></dt>
+      <dd><p>Submits bounded maintenance work to the hosted document storage worker.</p>
 </dd>
     </dl>
     <dl class="jumplist">

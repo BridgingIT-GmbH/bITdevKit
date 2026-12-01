@@ -98,7 +98,7 @@ Class ProfilingMaintenanceService
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class ProfilingMaintenanceService : BackgroundService</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class ProfilingMaintenanceService : BackgroundWorkerService</code></pre>
   </div>
 
 
@@ -109,12 +109,32 @@ Class ProfilingMaintenanceService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><span class="xref">ProfilingMaintenanceService</span></div>
     </dd>
   </dl>
 
 
 
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
+    </div>
+  </dd></dl>
 
   <dl class="typelist extensionMethods">
     <dt>Extension Methods</dt>
@@ -151,7 +171,7 @@ Class ProfilingMaintenanceService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Resumes bounded provider maintenance independently of enabled capture capabilities.</p>
+  <div class="markdown level1 summary"><p>Creates a maintenance worker for use outside a host.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -180,7 +200,200 @@ Class ProfilingMaintenanceService
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService__ctor_BridgingIT_DevKit_Common_IProfilingStorageProvider_BridgingIT_DevKit_Common_ProfilingOptions_BridgingIT_DevKit_Common_OperationProfilingHealthState_BridgingIT_DevKit_Common_IOperationProfiler_System_TimeProvider__examples">Examples</h4>
-  <p>Used by the shared profiling writer and its node-local health observations.</p>
+  <pre><code class="lang-csharp">using var worker = new ProfilingMaintenanceService(provider, options, health);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService__ctor_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService__ctor_BridgingIT_DevKit_Common_IProfilingStorageProvider_Microsoft_Extensions_Hosting_IHostApplicationLifetime_BridgingIT_DevKit_Common_ProfilingOptions_BridgingIT_DevKit_Common_OperationProfilingHealthState_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_ProfilingMaintenanceService__BridgingIT_DevKit_Common_IOperationProfiler_System_TimeProvider_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.#ctor(BridgingIT.DevKit.Common.IProfilingStorageProvider,Microsoft.Extensions.Hosting.IHostApplicationLifetime,BridgingIT.DevKit.Common.ProfilingOptions,BridgingIT.DevKit.Common.OperationProfilingHealthState,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Common.ProfilingMaintenanceService},BridgingIT.DevKit.Common.IOperationProfiler,System.TimeProvider)">
+  ProfilingMaintenanceService(IProfilingStorageProvider, IHostApplicationLifetime, ProfilingOptions, OperationProfilingHealthState, ILogger&lt;ProfilingMaintenanceService&gt;, IOperationProfiler, TimeProvider)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a maintenance worker that observes host shutdown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingMaintenanceService(IProfilingStorageProvider provider, IHostApplicationLifetime lifetime, ProfilingOptions options, OperationProfilingHealthState health, ILogger&lt;ProfilingMaintenanceService&gt; logger, IOperationProfiler profiler = null, TimeProvider clock = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="BridgingIT.DevKit.Common.IProfilingStorageProvider.html">IProfilingStorageProvider</a></dt>
+    <dd></dd>
+    <dt><code>lifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingOptions.html">ProfilingOptions</a></dt>
+    <dd></dd>
+    <dt><code>health</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingHealthState.html">OperationProfilingHealthState</a></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingMaintenanceService.html">ProfilingMaintenanceService</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>profiler</code> <a class="xref" href="BridgingIT.DevKit.Common.IOperationProfiler.html">IOperationProfiler</a></dt>
+    <dd></dd>
+    <dt><code>clock</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService__ctor_BridgingIT_DevKit_Common_IProfilingStorageProvider_Microsoft_Extensions_Hosting_IHostApplicationLifetime_BridgingIT_DevKit_Common_ProfilingOptions_BridgingIT_DevKit_Common_OperationProfilingHealthState_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_ProfilingMaintenanceService__BridgingIT_DevKit_Common_IOperationProfiler_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var worker = new ProfilingMaintenanceService(provider, lifetime, options, health, logger);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_AutomaticOperationName_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.AutomaticOperationName*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_AutomaticOperationName" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.AutomaticOperationName">
+  AutomaticOperationName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operation name to record when an automatic invocation is admitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string AutomaticOperationName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_AutomaticOperationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override string AutomaticOperationName =&gt; Sweep.Name;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Description_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Description" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = worker.Description;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_PropagateWorkerFault_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.PropagateWorkerFault*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_PropagateWorkerFault" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.PropagateWorkerFault">
+  PropagateWorkerFault
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a worker fault propagates to the host's background service exception policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool PropagateWorkerFault { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_PropagateWorkerFault_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool PropagateWorkerFault =&gt; false;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForHostStartup_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.WaitForHostStartup*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForHostStartup" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.WaitForHostStartup">
+  WaitForHostStartup
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the worker waits for the application-started signal before accepting or running work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool WaitForHostStartup { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForHostStartup_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool WaitForHostStartup =&gt; false;</code></pre>
 
 
 
@@ -191,23 +404,54 @@ Class ProfilingMaintenanceService
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_ExecuteAsync_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.ExecuteAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Dispose_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.Dispose*"></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_ExecuteAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.ExecuteAsync(System.Threading.CancellationToken)">
-  ExecuteAsync(CancellationToken)
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Dispose" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.Dispose">
+  Dispose()
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Releases the maintenance timer and the shared worker resources.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override Task ExecuteAsync(CancellationToken stoppingToken)</code></pre>
+    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_Dispose_examples">Examples</h4>
+  <pre><code class="lang-csharp">worker.Dispose();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_ExecuteIterationAsync_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.ExecuteIterationAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_ExecuteIterationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.ExecuteIterationAsync(System.Threading.CancellationToken)">
+  ExecuteIterationAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes one monitored startup or periodic invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>stoppingToken</code> <span class="xref">CancellationToken</span></dt>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
     <dd></dd>
   </dl>
 
@@ -221,6 +465,51 @@ Class ProfilingMaintenanceService
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_ExecuteIterationAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override Task ExecuteIterationAsync(CancellationToken token) =&gt; CleanupAsync(token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForPeriodicIterationAsync_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.WaitForPeriodicIterationAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ProfilingMaintenanceService.WaitForPeriodicIterationAsync(System.Boolean,System.Threading.CancellationToken)">
+  WaitForPeriodicIterationAsync(bool, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Waits before a periodic iteration. The default runs the first iteration immediately after startup.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task WaitForPeriodicIterationAsync(bool first, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>first</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMaintenanceService_WaitForPeriodicIterationAsync_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override async Task WaitForPeriodicIterationAsync(bool first, CancellationToken token) =&gt; await timer.WaitForNextTickAsync(token);</code></pre>
 
 
 

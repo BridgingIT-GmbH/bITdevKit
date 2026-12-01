@@ -347,6 +347,56 @@ This attribute is used to categorize and filter tests during test discovery.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOperation-2.html">BackgroundWorkOperation&lt;TRequest, TResult&gt;</a></dt>
+      <dd><p>Defines a named typed handler that executes inside a worker-owned dependency injection scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOptions.html">BackgroundWorkOptions</a></dt>
+      <dd><p>Defines admission age and cooperative execution limits for one invocation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkReceipt-1.html">BackgroundWorkReceipt&lt;TResult&gt;</a></dt>
+      <dd><p>Identifies accepted work and exposes its typed result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkSnapshot.html">BackgroundWorkSnapshot</a></dt>
+      <dd><p>Captures the worker's waiting, running, and retained terminal metadata.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkStatus.html">BackgroundWorkStatus</a></dt>
+      <dd><p>Describes one invocation without retaining its payload, executor, or result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerHealthCheck.html">BackgroundWorkerHealthCheck</a></dt>
+      <dd><p>Reports one health result for the background workers registered in the current host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></dt>
+      <dd><p>Runs startup, periodic, and on-demand work with one execution slot per hosted instance.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceCollectionExtensions.html">BackgroundWorkerServiceCollectionExtensions</a></dt>
+      <dd><p>Registers a shared worker instance for hosting and typed submission.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions.html">BackgroundWorkerServiceOptions</a></dt>
+      <dd><p>Configures automatic work, on-demand admission, and shutdown for a hosted worker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+      <dd><p>Captures the current lifecycle, queue, and latest executed work outcome.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.Base36.html">Base36</a></dt>
       <dd><p>Provides methods to encode and decode numbers in Base36.</p>
 </dd>
@@ -2961,16 +3011,6 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html">PeriodicBackgroundService</a></dt>
-      <dd><p>Runs one asynchronous operation at a time after application startup and at a configured interval.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions.html">PeriodicBackgroundServiceOptions</a></dt>
-      <dd><p>Configures the scheduling and shutdown behavior of a <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html">PeriodicBackgroundService</a>.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.PipelineAttribute.html">PipelineAttribute</a></dt>
       <dd><p>Marks a packaged pipeline definition class for source-generated pipeline authoring support.</p>
 </dd>
@@ -3477,7 +3517,7 @@ contained within a specified set of disallowed values.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingPeriodicTimer.html">ProfilingPeriodicTimer</a></dt>
-      <dd><p>Coalesces profiling worker ticks without a finalizer on partially constructed injected timers.</p>
+      <dd><p>Coalesces worker ticks without a finalizer on partially constructed injected timers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6204,6 +6244,36 @@ Enums
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.AuditScopeMode.html">AuditScopeMode</a></dt>
       <dd><p>Determines execution ownership.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkCancellationReason.html">BackgroundWorkCancellationReason</a></dt>
+      <dd><p>Identifies the first cancellation request recorded for work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOutcome.html">BackgroundWorkOutcome</a></dt>
+      <dd><p>Describes the terminal outcome of an invocation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkState.html">BackgroundWorkState</a></dt>
+      <dd><p>Describes the current state of a single invocation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkTrigger.html">BackgroundWorkTrigger</a></dt>
+      <dd><p>Identifies how an invocation entered the worker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.html">BackgroundWorkerLifecycle</a></dt>
+      <dd><p>Describes the hosted worker lifecycle independently of any work result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html">BackgroundWorkerSchedule</a></dt>
+      <dd><p>Specifies which automatic work a hosted worker submits.</p>
 </dd>
     </dl>
     <dl class="jumplist">

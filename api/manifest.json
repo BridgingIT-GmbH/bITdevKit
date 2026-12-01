@@ -12415,7 +12415,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Jobs.JobSchedulerBackgroundService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Jobs.JobSchedulerBackgroundService.yml\" sourcestartlinenumber=\"1\">Runs trigger materialization and due-occurrence execution in the background over the in-memory provider.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Jobs.JobSchedulerBackgroundService.yml\" sourcestartlinenumber=\"1\">Runs trigger materialization and due-occurrence execution in the background.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14249,7 +14249,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Messaging.MessagingService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Messaging.MessagingService.yml\" sourcestartlinenumber=\"1\">Background service responsible for initializing and managing the message broker subscription lifecycle.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Messaging.MessagingService.yml\" sourcestartlinenumber=\"1\">Owns the message broker scope from host startup through subscription cleanup.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14361,7 +14361,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Messaging.OutboxMessageService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Messaging.OutboxMessageService.yml\" sourcestartlinenumber=\"1\">Represents outbox message service.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Messaging.OutboxMessageService.yml\" sourcestartlinenumber=\"1\">Publishes persisted message outbox entries on a periodic timer.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14977,7 +14977,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.yml\" sourcestartlinenumber=\"1\">Hosts the background loop that periodically invokes the notification email outbox worker.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.yml\" sourcestartlinenumber=\"1\">Publishes persisted notification email outbox entries on a periodic timer.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -18029,7 +18029,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Queueing.QueueingService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Queueing.QueueingService.yml\" sourcestartlinenumber=\"1\">Applies collected queue subscriptions to the configured broker once the host has started.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Queueing.QueueingService.yml\" sourcestartlinenumber=\"1\">Applies queue subscriptions after host startup and owns the broker until shutdown.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -18299,45 +18299,17 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.TypedLogger.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceRequest.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.TypedLogger.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceRequest.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.TypedLogger",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.TypedLogger.yml\" sourcestartlinenumber=\"1\">Represents typed logger.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob.yml\" sourcestartlinenumber=\"1\">Scheduled job that deletes blobs under a configured prefix for a named blob-store client.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJobData.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJobData.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJobData",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJobData.yml\" sourcestartlinenumber=\"1\">Defines the typed payload for <xref href=\"BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceJob\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceRequest",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobDeletePrefixMaintenanceRequest.yml\" sourcestartlinenumber=\"1\">Describes a bounded prefix deletion for a named blob store.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -18799,7 +18771,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.BlobKey",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobKey.yml\" sourcestartlinenumber=\"1\">Identifies a blob by logical container and name.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobKey.yml\" sourcestartlinenumber=\"1\">Identifies a blob by its case-insensitive, trimmed container and name.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -18898,6 +18870,34 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.BlobPage",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobPage.yml\" sourcestartlinenumber=\"1\">Represents one page of blob information returned from listing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadRegistration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadRegistration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.BlobPayloadRegistration",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadRegistration.yml\" sourcestartlinenumber=\"1\">Identifies a host-approved pairing of a blob payload alias and its value contract.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.BlobPayloadService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.yml\" sourcestartlinenumber=\"1\">Applies host-registered codecs at the boundary between blob storage and HTTP representations.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -19041,20 +19041,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobRetentionBackgroundService.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobRetentionBackgroundService.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Storage.BlobRetentionBackgroundService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobRetentionBackgroundService.yml\" sourcestartlinenumber=\"1\">Runs provider-native expired blob sweeps in the background.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobRetentionSweepRequest.yml",
       "output": {
         ".html": {
@@ -19178,6 +19164,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.BlobStorageHealthCheck",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobStorageHealthCheck.yml\" sourcestartlinenumber=\"1\">Checks whether all registered blob-store clients can execute a non-mutating existence probe.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobStorageMaintenanceService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.BlobStorageMaintenanceService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.BlobStorageMaintenanceService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobStorageMaintenanceService.yml\" sourcestartlinenumber=\"1\">Runs bounded prefix deletes and provider-native expiration sweeps for blob storage.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -20245,6 +20245,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryMaintenanceRequest-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryMaintenanceRequest-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryMaintenanceRequest<T>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryMaintenanceRequest-1.yml\" sourcestartlinenumber=\"1\">Describes a bounded deletion of documents matching a query on a named client.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentDeleteByQueryOptions.yml",
       "output": {
         ".html": {
@@ -20647,7 +20661,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.DocumentKey",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentKey.yml\" sourcestartlinenumber=\"1\">Represents the logical key of a document in the store.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentKey.yml\" sourcestartlinenumber=\"1\">Represents the logical key of a document with case-insensitive, trimmed partition and row keys.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -20819,20 +20833,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentRetentionBackgroundService.yml\" sourcestartlinenumber=\"1\">Runs monitored, bounded provider-native physical cleanup for expired documents.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentRetentionDiagnostics.yml",
       "output": {
         ".html": {
@@ -20942,6 +20942,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.DocumentStorageHealthCheck",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentStorageHealthCheck.yml\" sourcestartlinenumber=\"1\">Checks whether all registered document-store clients can execute an exact-key existence probe.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.DocumentStorageMaintenanceService.yml\" sourcestartlinenumber=\"1\">Runs bounded query deletions and provider-native expiration sweeps for document storage.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -21799,6 +21813,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IBlobPayloadRepresentation-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IBlobPayloadRepresentation-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.IBlobPayloadRepresentation<T>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.IBlobPayloadRepresentation-1.yml\" sourcestartlinenumber=\"1\">Reads and writes the HTTP representation of a typed blob payload.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IBlobStorageDiagnosticsService.yml",
       "output": {
         ".html": {
@@ -21810,6 +21838,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.IBlobStorageDiagnosticsService",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.IBlobStorageDiagnosticsService.yml\" sourcestartlinenumber=\"1\">Provides provider-neutral Blob Storage diagnostics snapshots.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IBlobStorageMaintenanceQueue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IBlobStorageMaintenanceQueue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.IBlobStorageMaintenanceQueue",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.IBlobStorageMaintenanceQueue.yml\" sourcestartlinenumber=\"1\">Submits bounded maintenance work to the hosted blob storage worker.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -21978,6 +22020,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.IDocumentStorageDiagnosticsService",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.IDocumentStorageDiagnosticsService.yml\" sourcestartlinenumber=\"1\">Captures non-sensitive registration, capability, limit, and health diagnostics for Document Storage.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IDocumentStorageMaintenanceQueue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.IDocumentStorageMaintenanceQueue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.IDocumentStorageMaintenanceQueue",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.IDocumentStorageMaintenanceQueue.yml\" sourcestartlinenumber=\"1\">Submits bounded maintenance work to the hosted document storage worker.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -23028,6 +23084,48 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.StorageFilterQuery",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.StorageFilterQuery.yml\" sourcestartlinenumber=\"1\">Normalizes shared FilterModel criteria and continuation state for storage listing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceBackgroundService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceBackgroundService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.StorageMaintenanceBackgroundService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceBackgroundService.yml\" sourcestartlinenumber=\"1\">Maps a storage feature's maintenance settings to its hosted worker.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptions.yml\" sourcestartlinenumber=\"1\">Contains the worker and sweep options for one storage feature.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptionsBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptionsBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptionsBuilder",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.StorageMaintenanceServiceOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Configures the hosted maintenance worker for a storage feature.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -25954,6 +26052,230 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.BackgroundServiceHealthCheckServiceCollectionExtensions",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundServiceHealthCheckServiceCollectionExtensions.yml\" sourcestartlinenumber=\"1\">Registers background-service health checks without duplicating entries when feature builders are called more than once.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkCancellationReason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkCancellationReason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkCancellationReason",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkCancellationReason.yml\" sourcestartlinenumber=\"1\">Identifies the first cancellation request recorded for work.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOperation-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOperation-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkOperation<TRequest, TResult>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkOperation-2.yml\" sourcestartlinenumber=\"1\">Defines a named typed handler that executes inside a worker-owned dependency injection scope.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkOptions.yml\" sourcestartlinenumber=\"1\">Defines admission age and cooperative execution limits for one invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkOutcome",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkOutcome.yml\" sourcestartlinenumber=\"1\">Describes the terminal outcome of an invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkReceipt-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkReceipt-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkReceipt<TResult>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkReceipt-1.yml\" sourcestartlinenumber=\"1\">Identifies accepted work and exposes its typed result.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkSnapshot.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkSnapshot.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkSnapshot",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkSnapshot.yml\" sourcestartlinenumber=\"1\">Captures the worker's waiting, running, and retained terminal metadata.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkState",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkState.yml\" sourcestartlinenumber=\"1\">Describes the current state of a single invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkStatus",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkStatus.yml\" sourcestartlinenumber=\"1\">Describes one invocation without retaining its payload, executor, or result.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkTrigger.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkTrigger.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkTrigger",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkTrigger.yml\" sourcestartlinenumber=\"1\">Identifies how an invocation entered the worker.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerHealthCheck.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerHealthCheck.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerHealthCheck",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerHealthCheck.yml\" sourcestartlinenumber=\"1\">Reports one health result for the background workers registered in the current host.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerLifecycle",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.yml\" sourcestartlinenumber=\"1\">Describes the hosted worker lifecycle independently of any work result.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerSchedule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerSchedule",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerSchedule.yml\" sourcestartlinenumber=\"1\">Specifies which automatic work a hosted worker submits.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerService.yml\" sourcestartlinenumber=\"1\">Runs startup, periodic, and on-demand work with one execution slot per hosted instance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceCollectionExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceCollectionExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerServiceCollectionExtensions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceCollectionExtensions.yml\" sourcestartlinenumber=\"1\">Registers a shared worker instance for hosting and typed submission.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceOptions.yml\" sourcestartlinenumber=\"1\">Configures automatic work, on-demand admission, and shutdown for a hosted worker.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.yml\" sourcestartlinenumber=\"1\">Captures the current lifecycle, queue, and latest executed work outcome.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -36331,34 +36653,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundService.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundService.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Common.PeriodicBackgroundService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundService.yml\" sourcestartlinenumber=\"1\">Runs one asynchronous operation at a time after application startup and at a configured interval.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.PeriodicBackgroundServiceOptions.yml\" sourcestartlinenumber=\"1\">Configures the scheduling and shutdown behavior of a <xref href=\"BridgingIT.DevKit.Common.PeriodicBackgroundService\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Common.Permission.yml",
       "output": {
         ".html": {
@@ -38007,7 +38301,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.ProfilingPeriodicTimer",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.ProfilingPeriodicTimer.yml\" sourcestartlinenumber=\"1\">Coalesces profiling worker ticks without a finalizer on partially constructed injected timers.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.ProfilingPeriodicTimer.yml\" sourcestartlinenumber=\"1\">Coalesces worker ticks without a finalizer on partially constructed injected timers.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46883,7 +47177,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Outbox.OutboxDomainEventService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Outbox.OutboxDomainEventService.yml\" sourcestartlinenumber=\"1\">Background service responsible for processing and publishing outbox domain events.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Outbox.OutboxDomainEventService.yml\" sourcestartlinenumber=\"1\">Publishes persisted domain event outbox entries on a periodic timer.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -52665,7 +52959,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue.yml\" sourcestartlinenumber=\"1\">Represents log entry maintenance queue.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue.yml\" sourcestartlinenumber=\"1\">Submits on-demand requests to the hosted log maintenance worker.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -52679,7 +52973,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceService<TContext>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceService-1.yml\" sourcestartlinenumber=\"1\">Background service responsible for processing log entry maintenance requests and periodic cleanup.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceService-1.yml\" sourcestartlinenumber=\"1\">Processes scheduled and on-demand log maintenance on one bounded worker queue.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -52833,7 +53127,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerService.yml\" sourcestartlinenumber=\"1\">Hosted service that periodically processes persisted broker messages for the Entity Framework transport.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerService.yml\" sourcestartlinenumber=\"1\">Polls persisted broker messages for the Entity Framework transport.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -71149,6 +71443,132 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.BackgroundWorkerServicesDashboard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.BackgroundWorkerServicesDashboard.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.BackgroundWorkerServicesDashboard",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.BackgroundWorkerServicesDashboard.yml\" sourcestartlinenumber=\"1\">Maps the Services dashboard and provides its navigation and overview card.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Content.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Content.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Content",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Content.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Services/Dashboard/Pages/Content.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Index.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Index.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Index",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.Index.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Services/Dashboard/Pages/Index.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.WorkTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.WorkTable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.WorkTable",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.WorkTable.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Services/Dashboard/Pages/WorkTable.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardModel.yml\" sourcestartlinenumber=\"1\">Supplies the Services overview or a selected worker's monitoring view.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesDashboardRow.yml\" sourcestartlinenumber=\"1\">Identifies a hosted worker by registration order and carries its current status.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesWorkTableModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesWorkTableModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesWorkTableModel",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.ServicesWorkTableModel.yml\" sourcestartlinenumber=\"1\">Supplies a group of live or recent work rows to the dashboard.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Services.Dashboard.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Services.Dashboard",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.SharedSecretBroadcastHttpAuthentication.yml",
       "output": {
         ".html": {
@@ -71174,6 +71594,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Presentation.Web.StatusConsoleCommand",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.StatusConsoleCommand.yml\" sourcestartlinenumber=\"1\">Represents status console command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Storage.BlobPayloadDownloadResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Storage.BlobPayloadDownloadResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Storage.BlobPayloadDownloadResult",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Storage.BlobPayloadDownloadResult.yml\" sourcestartlinenumber=\"1\">Prepares the HTTP representation and streams a blob attachment.</p>\n"
     },
     {
       "type": "ManagedReference",

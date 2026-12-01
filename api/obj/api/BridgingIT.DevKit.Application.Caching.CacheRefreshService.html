@@ -109,7 +109,7 @@ Class CacheRefreshService
     <dd>
       <div><span class="xref">object</span></div>
       <div><span class="xref">BackgroundService</span></div>
-      <div><a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html">PeriodicBackgroundService</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html">BackgroundWorkerService</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.html">CacheBackgroundService</a></div>
       <div><span class="xref">CacheRefreshService</span></div>
     </dd>
@@ -127,7 +127,22 @@ Class CacheRefreshService
       <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheBackgroundService.html#BridgingIT_DevKit_Application_Caching_CacheBackgroundService_SweepOnceAsync_System_Threading_CancellationToken_">CacheBackgroundService.SweepOnceAsync(CancellationToken)</a>
     </div>
     <div>
-      <a class="xref" href="BridgingIT.DevKit.Common.PeriodicBackgroundService.html#BridgingIT_DevKit_Common_PeriodicBackgroundService_StopAsync_System_Threading_CancellationToken_">PeriodicBackgroundService.StopAsync(CancellationToken)</a>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_StopAsync_System_Threading_CancellationToken_">BackgroundWorkerService.StopAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_Dispose">BackgroundWorkerService.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetStatus">BackgroundWorkerService.GetStatus()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkSnapshot">BackgroundWorkerService.GetWorkSnapshot()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_GetWorkStatus_System_Guid_">BackgroundWorkerService.GetWorkStatus(Guid)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerService.html#BridgingIT_DevKit_Common_BackgroundWorkerService_TryCancelWork_System_Guid_">BackgroundWorkerService.TryCancelWork(Guid)</a>
     </div>
   </dd></dl>
 
@@ -150,12 +165,61 @@ Class CacheRefreshService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Runs explicitly enabled proactive refresh and bounded warm-up through exactly one monitored source worker.</p>
+  <div class="markdown level1 summary"><p>Initializes the cache worker using its existing hosting arguments.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess access, IApplicationCache cache, CacheWarmupService warmup, CacheBackgroundControl control, IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>catalog</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCatalog.html">CacheCatalog</a></dt>
+    <dd></dd>
+    <dt><code>access</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheWorkerAccess.html">CacheWorkerAccess</a></dt>
+    <dd></dd>
+    <dt><code>cache</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.IApplicationCache.html">IApplicationCache</a></dt>
+    <dd></dd>
+    <dt><code>warmup</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheWarmupService.html">CacheWarmupService</a></dt>
+    <dd></dd>
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheBackgroundControl.html">CacheBackgroundControl</a></dt>
+    <dd></dd>
+    <dt><code>scopeFactory</code> <span class="xref">IServiceScopeFactory</span></dt>
+    <dd></dd>
+    <dt><code>applicationLifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_IApplicationCache_BridgingIT_DevKit_Application_Caching_CacheWarmupService_BridgingIT_DevKit_Application_Caching_CacheBackgroundControl_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var worker = services.GetRequiredService&lt;CacheRefreshService&gt;();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheRefreshService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_IApplicationCache_BridgingIT_DevKit_Application_Caching_CacheWarmupService_BridgingIT_DevKit_Application_Caching_CacheBackgroundControl_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Caching_CacheRefreshService__" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.#ctor(BridgingIT.DevKit.Application.Caching.CacheCatalog,BridgingIT.DevKit.Application.Caching.CacheWorkerAccess,BridgingIT.DevKit.Application.Caching.IApplicationCache,BridgingIT.DevKit.Application.Caching.CacheWarmupService,BridgingIT.DevKit.Application.Caching.CacheBackgroundControl,Microsoft.Extensions.DependencyInjection.IServiceScopeFactory,Microsoft.Extensions.Hosting.IHostApplicationLifetime,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Application.Caching.CacheRefreshService})">
+  CacheRefreshService(CacheCatalog, CacheWorkerAccess, IApplicationCache, CacheWarmupService, CacheBackgroundControl, IServiceScopeFactory, IHostApplicationLifetime, TimeProvider, ILogger&lt;CacheRefreshService&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs explicitly enabled proactive refresh and bounded warm-up through exactly one monitored source worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess access, IApplicationCache cache, CacheWarmupService warmup, CacheBackgroundControl control, IServiceScopeFactory scopeFactory, IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider, ILogger&lt;CacheRefreshService&gt; logger = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -184,6 +248,9 @@ Class CacheRefreshService
     <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
     <dd><p>The clock used for due eligibility, work budgets, and retry state.</p>
 </dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheRefreshService.html">CacheRefreshService</a>&gt;</dt>
+    <dd><p>The logger for worker lifecycle and operation scopes.</p>
+</dd>
   </dl>
 
 
@@ -192,7 +259,7 @@ Class CacheRefreshService
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_IApplicationCache_BridgingIT_DevKit_Application_Caching_CacheWarmupService_BridgingIT_DevKit_Application_Caching_CacheBackgroundControl_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheWorkerAccess_BridgingIT_DevKit_Application_Caching_IApplicationCache_BridgingIT_DevKit_Application_Caching_CacheWarmupService_BridgingIT_DevKit_Application_Caching_CacheBackgroundControl_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_Microsoft_Extensions_Hosting_IHostApplicationLifetime_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Caching_CacheRefreshService___examples">Examples</h4>
   <pre><code class="lang-csharp">var sweep = await refresh.SweepOnceAsync(cancellationToken);</code></pre>
 
 
@@ -204,6 +271,43 @@ Class CacheRefreshService
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_Description_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.Description*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_Description" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.Description">
+  Description
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a short, plain-text description of the worker's purpose, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if omitted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_Description_examples">Examples</h4>
+  <pre><code class="lang-csharp">public override string Description =&gt; "Removes expired reports on a schedule.";</code></pre>
+
+  <pre><code class="lang-csharp">var description = refresh.Description;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_IsEnabled_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.IsEnabled*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_IsEnabled" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.IsEnabled">
@@ -211,7 +315,7 @@ Class CacheRefreshService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets whether scheduled execution is enabled.</p>
+  <div class="markdown level1 summary"><p>Gets whether this worker accepts or schedules work.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -232,7 +336,42 @@ Class CacheRefreshService
 
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_IsEnabled_examples">Examples</h4>
-  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; options.Enabled;</code></pre>
+  <pre><code class="lang-csharp">protected override bool IsEnabled =&gt; settings.Enabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ShouldRetryStartupWork_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.ShouldRetryStartupWork*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ShouldRetryStartupWork" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.ShouldRetryStartupWork">
+  ShouldRetryStartupWork
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the startup procedure needs another attempt after a normally returned invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override bool ShouldRetryStartupWork { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ShouldRetryStartupWork_examples">Examples</h4>
+  <pre><code class="lang-csharp">protected override bool ShouldRetryStartupWork =&gt; !providersReady;</code></pre>
 
 
 
@@ -241,48 +380,6 @@ Class CacheRefreshService
 
   <h2 class="section" id="methods">Methods
 </h2>
-
-
-  <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ExecuteIterationAsync_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.ExecuteIterationAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ExecuteIterationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.ExecuteIterationAsync(System.Threading.CancellationToken)">
-  ExecuteIterationAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes one complete monitored iteration.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The host shutdown token.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span></dt>
-    <dd><p>A task representing the iteration.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ExecuteIterationAsync_System_Threading_CancellationToken__examples">Examples</h4>
-  <pre><code class="lang-csharp">protected override Task ExecuteIterationAsync(CancellationToken token) =&gt; CleanupAsync(token);</code></pre>
-
-
-
-
 
 
   <a id="BridgingIT_DevKit_Application_Caching_CacheRefreshService_ExecuteSweepAsync_" data-uid="BridgingIT.DevKit.Application.Caching.CacheRefreshService.ExecuteSweepAsync*"></a>

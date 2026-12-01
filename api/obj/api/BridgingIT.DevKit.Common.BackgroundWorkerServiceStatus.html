@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BackgroundWorkerServiceStatus | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BackgroundWorkerServiceStatus | bITdevKit API Reference ">
+      
+      <meta name="description" content="Captures the current lifecycle, queue, and latest executed work outcome.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus" class="text-break">
+Class BackgroundWorkerServiceStatus  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Captures the current lifecycle, queue, and latest executed work outcome.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record BackgroundWorkerServiceStatus</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">BackgroundWorkerServiceStatus</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_examples">Examples</h2>
+  <pre><code class="lang-csharp">var queueDepth = worker.GetStatus().QueueDepth;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus__ctor_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus__ctor_System_Type_BridgingIT_DevKit_Common_BackgroundWorkerLifecycle_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__BridgingIT_DevKit_Common_BackgroundWorkerSchedule_System_Boolean_System_Boolean_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Int32_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_TimeSpan__System_Nullable_BridgingIT_DevKit_Common_BackgroundWorkOutcome__" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.#ctor(System.Type,BridgingIT.DevKit.Common.BackgroundWorkerLifecycle,System.Boolean,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus},BridgingIT.DevKit.Common.BackgroundWorkerSchedule,System.Boolean,System.Boolean,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Int32,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{BridgingIT.DevKit.Common.BackgroundWorkOutcome})">
+  BackgroundWorkerServiceStatus(Type, BackgroundWorkerLifecycle, bool, HealthStatus?, BackgroundWorkerSchedule, bool, bool, int?, int?, int, DateTimeOffset?, DateTimeOffset?, TimeSpan?, BackgroundWorkOutcome?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the current lifecycle, queue, and latest executed work outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkerServiceStatus(Type ServiceType, BackgroundWorkerLifecycle Lifecycle, bool IsRunning, HealthStatus? Health, BackgroundWorkerSchedule Schedule, bool StartupWorkCompleted, bool QueueEnabled, int? QueueDepth, int? QueueCapacity, int ActiveWorkCount, DateTimeOffset? ActiveWorkStartedAt, DateTimeOffset? LastWorkFinishedAt, TimeSpan? LastWorkDuration, BackgroundWorkOutcome? LastWorkOutcome)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ServiceType</code> <span class="xref">Type</span></dt>
+    <dd><p>The concrete hosted worker type.</p>
+</dd>
+    <dt><code>Lifecycle</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.html">BackgroundWorkerLifecycle</a></dt>
+    <dd><p>The current hosted lifecycle.</p>
+</dd>
+    <dt><code>IsRunning</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether the worker is available to run work.</p>
+</dd>
+    <dt><code>Health</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd><p>The worker health, or null for an intentionally inactive worker.</p>
+</dd>
+    <dt><code>Schedule</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html">BackgroundWorkerSchedule</a></dt>
+    <dd><p>The configured automatic schedule.</p>
+</dd>
+    <dt><code>StartupWorkCompleted</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether a startup-only producer has finished.</p>
+</dd>
+    <dt><code>QueueEnabled</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether the worker has a FIFO.</p>
+</dd>
+    <dt><code>QueueDepth</code> <span class="xref">int</span>?</dt>
+    <dd><p>The number of occupied waiting slots, or null for a direct worker.</p>
+</dd>
+    <dt><code>QueueCapacity</code> <span class="xref">int</span>?</dt>
+    <dd><p>The configured waiting slots, or null for a direct worker.</p>
+</dd>
+    <dt><code>ActiveWorkCount</code> <span class="xref">int</span></dt>
+    <dd><p>Zero while idle or one during execution.</p>
+</dd>
+    <dt><code>ActiveWorkStartedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The start time of the active invocation, if any.</p>
+</dd>
+    <dt><code>LastWorkFinishedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The completion time of the last executed invocation.</p>
+</dd>
+    <dt><code>LastWorkDuration</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd><p>The elapsed duration of the last executed invocation.</p>
+</dd>
+    <dt><code>LastWorkOutcome</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOutcome.html">BackgroundWorkOutcome</a>?</dt>
+    <dd><p>The terminal outcome of the last executed invocation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus__ctor_System_Type_BridgingIT_DevKit_Common_BackgroundWorkerLifecycle_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__BridgingIT_DevKit_Common_BackgroundWorkerSchedule_System_Boolean_System_Boolean_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Int32_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_TimeSpan__System_Nullable_BridgingIT_DevKit_Common_BackgroundWorkOutcome___examples">Examples</h4>
+  <pre><code class="lang-csharp">var queueDepth = worker.GetStatus().QueueDepth;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ActiveWorkCount_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ActiveWorkCount*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ActiveWorkCount" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ActiveWorkCount">
+  ActiveWorkCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Zero while idle or one during execution.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ActiveWorkCount { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ActiveWorkStartedAt_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ActiveWorkStartedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ActiveWorkStartedAt" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ActiveWorkStartedAt">
+  ActiveWorkStartedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The start time of the active invocation, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? ActiveWorkStartedAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Health_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Health*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Health" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Health">
+  Health
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The worker health, or null for an intentionally inactive worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HealthStatus? Health { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_IsRunning_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.IsRunning*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_IsRunning" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.IsRunning">
+  IsRunning
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the worker is available to run work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsRunning { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkDuration_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkDuration*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkDuration" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkDuration">
+  LastWorkDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The elapsed duration of the last executed invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan? LastWorkDuration { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkFinishedAt_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkFinishedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkFinishedAt" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkFinishedAt">
+  LastWorkFinishedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The completion time of the last executed invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastWorkFinishedAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkOutcome_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkOutcome*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_LastWorkOutcome" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.LastWorkOutcome">
+  LastWorkOutcome
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The terminal outcome of the last executed invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkOutcome? LastWorkOutcome { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOutcome.html">BackgroundWorkOutcome</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Lifecycle_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Lifecycle*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Lifecycle" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Lifecycle">
+  Lifecycle
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The current hosted lifecycle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkerLifecycle Lifecycle { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.html">BackgroundWorkerLifecycle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueCapacity_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueCapacity*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueCapacity" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueCapacity">
+  QueueCapacity
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configured waiting slots, or null for a direct worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? QueueCapacity { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueDepth_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueDepth*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueDepth" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueDepth">
+  QueueDepth
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of occupied waiting slots, or null for a direct worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? QueueDepth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueEnabled_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueEnabled*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_QueueEnabled" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.QueueEnabled">
+  QueueEnabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the worker has a FIFO.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool QueueEnabled { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Schedule_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Schedule*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Schedule" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Schedule">
+  Schedule
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configured automatic schedule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackgroundWorkerSchedule Schedule { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html">BackgroundWorkerSchedule</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ServiceType_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ServiceType*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ServiceType" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ServiceType">
+  ServiceType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The concrete hosted worker type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type ServiceType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Type</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_StartupWorkCompleted_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.StartupWorkCompleted*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_StartupWorkCompleted" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.StartupWorkCompleted">
+  StartupWorkCompleted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a startup-only producer has finished.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool StartupWorkCompleted { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Deconstruct_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Deconstruct_System_Type__BridgingIT_DevKit_Common_BackgroundWorkerLifecycle__System_Boolean__System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus___BridgingIT_DevKit_Common_BackgroundWorkerSchedule__System_Boolean__System_Boolean__System_Nullable_System_Int32___System_Nullable_System_Int32___System_Int32__System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_TimeSpan___System_Nullable_BridgingIT_DevKit_Common_BackgroundWorkOutcome___" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Deconstruct(System.Type@,BridgingIT.DevKit.Common.BackgroundWorkerLifecycle@,System.Boolean@,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus}@,BridgingIT.DevKit.Common.BackgroundWorkerSchedule@,System.Boolean@,System.Boolean@,System.Nullable{System.Int32}@,System.Nullable{System.Int32}@,System.Int32@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.TimeSpan}@,System.Nullable{BridgingIT.DevKit.Common.BackgroundWorkOutcome}@)">
+  Deconstruct(out Type, out BackgroundWorkerLifecycle, out bool, out HealthStatus?, out BackgroundWorkerSchedule, out bool, out bool, out int?, out int?, out int, out DateTimeOffset?, out DateTimeOffset?, out TimeSpan?, out BackgroundWorkOutcome?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out Type ServiceType, out BackgroundWorkerLifecycle Lifecycle, out bool IsRunning, out HealthStatus? Health, out BackgroundWorkerSchedule Schedule, out bool StartupWorkCompleted, out bool QueueEnabled, out int? QueueDepth, out int? QueueCapacity, out int ActiveWorkCount, out DateTimeOffset? ActiveWorkStartedAt, out DateTimeOffset? LastWorkFinishedAt, out TimeSpan? LastWorkDuration, out BackgroundWorkOutcome? LastWorkOutcome)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ServiceType</code> <span class="xref">Type</span></dt>
+    <dd></dd>
+    <dt><code>Lifecycle</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerLifecycle.html">BackgroundWorkerLifecycle</a></dt>
+    <dd></dd>
+    <dt><code>IsRunning</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Health</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+    <dt><code>Schedule</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerSchedule.html">BackgroundWorkerSchedule</a></dt>
+    <dd></dd>
+    <dt><code>StartupWorkCompleted</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>QueueEnabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>QueueDepth</code> <span class="xref">int</span>?</dt>
+    <dd></dd>
+    <dt><code>QueueCapacity</code> <span class="xref">int</span>?</dt>
+    <dd></dd>
+    <dt><code>ActiveWorkCount</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>ActiveWorkStartedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastWorkFinishedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastWorkDuration</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+    <dt><code>LastWorkOutcome</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkOutcome.html">BackgroundWorkOutcome</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Equals_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Equals_BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Equals(BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus)">
+  Equals(BackgroundWorkerServiceStatus?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(BackgroundWorkerServiceStatus? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Equals_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_GetHashCode_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_GetHashCode" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ToString_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_ToString" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_op_Equality_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_op_Equality_BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.op_Equality(BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus,BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus)">
+  operator ==(BackgroundWorkerServiceStatus?, BackgroundWorkerServiceStatus?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(BackgroundWorkerServiceStatus? left, BackgroundWorkerServiceStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_op_Inequality_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_op_Inequality_BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_BridgingIT_DevKit_Common_BackgroundWorkerServiceStatus_" data-uid="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.op_Inequality(BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus,BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus)">
+  operator !=(BackgroundWorkerServiceStatus?, BackgroundWorkerServiceStatus?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(BackgroundWorkerServiceStatus? left, BackgroundWorkerServiceStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.BackgroundWorkerServiceStatus.html">BackgroundWorkerServiceStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

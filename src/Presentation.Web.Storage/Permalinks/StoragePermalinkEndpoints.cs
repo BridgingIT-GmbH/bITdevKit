@@ -101,26 +101,14 @@ public sealed class StoragePermalinkEndpoints(
 
         var result = await client.DownloadAsync(new(entry.Location.Scope, entry.Location.Path), cancellationToken).ConfigureAwait(false);
         if (result.IsFailure) return this.StorageFailure(entry, started, result);
-        var download = result.Value;
-        var contentType = ResolveBlobMimeType(download.Info, entry.Location.Path);
-        return Results.Stream(async output =>
-        {
-            try
-            {
-                await using (download.ConfigureAwait(false)) await download.Content.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
-                metrics.RecordDownload(started, "success", entry.Location.Kind);
-            }
-            catch (OperationCanceledException)
-            {
-                metrics.RecordDownload(started, "cancelled", entry.Location.Kind);
-                throw;
-            }
-            catch
-            {
-                metrics.RecordDownload(started, "failure", entry.Location.Kind);
-                throw;
-            }
-        }, contentType: contentType, fileDownloadName: Path.GetFileName(entry.Location.Path));
+        var prepared = await BlobPayloadDownloadResult.PrepareAsync(
+            context, entry.Location.RegistrationName, result.Value, cancellationToken).ConfigureAwait(false);
+        if (prepared.IsFailure) return this.StorageFailure(entry, started, prepared);
+
+        var (download, mediaType) = prepared.Value;
+        return BlobPayloadDownloadResult.Stream(
+            download, mediaType, entry.Location.Path, Path.GetFileName(entry.Location.Path), cancellationToken,
+            outcome => metrics.RecordDownload(started, outcome, entry.Location.Kind));
     }
 
     private async Task<HttpResult> DownloadDocumentAsync(HttpContext context, StoragePermalinkEntry entry, long started, CancellationToken cancellationToken)
@@ -201,11 +189,4 @@ public sealed class StoragePermalinkEndpoints(
             : $"{fileName}.json";
     }
 
-    private static string ResolveBlobMimeType(BlobInfo info, string blobName)
-    {
-        var storedMimeType = info?.ContentType?.MimeType();
-        return !string.IsNullOrWhiteSpace(storedMimeType)
-            ? storedMimeType
-            : ContentTypeExtensions.FromFileName(blobName, ContentType.DEFAULT).MimeType();
-    }
 }

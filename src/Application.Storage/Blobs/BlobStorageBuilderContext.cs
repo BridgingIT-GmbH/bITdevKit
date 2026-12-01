@@ -29,6 +29,8 @@ public sealed class BlobStorageBuilderContext(
 {
     private readonly List<Func<IBlobStoreClient, IServiceProvider, string, IBlobStoreClient>> behaviors = [];
 
+    internal UploadConcurrencyBlobStoreClientBehaviorOptions UploadAdmissionOptions { get; set; }
+
     private bool auditing;
     private StorageAuditOptions auditOptions;
     private readonly AuditBoundaryRegistrationCatalog auditRegistrations = AuditBoundaryRegistrationCatalog.GetOrAdd(services, "BlobStorage", "Client");
@@ -232,6 +234,10 @@ public sealed class BlobStorageBuilderContext(
             throw new InvalidOperationException(optionsResult.Errors.FirstOrDefault()?.Message ?? "Blob store options are invalid.");
         }
 
+        var maxBlobSize = options.MaxBlobSize;
+        if (maxBlobSize is null && this.Services.Any(descriptor => descriptor.ServiceType == typeof(BlobPayloadRegistration)))
+            throw PayloadSizeLimitRequired(name);
+
         var resolvedProviderName = string.IsNullOrWhiteSpace(providerName) ? "Custom" : providerName;
         var resolvedCapabilities = capabilities ?? new BlobStoreProviderCapabilities();
         var resolvedLifetime = lifetime ?? this.Lifetime;
@@ -255,16 +261,18 @@ public sealed class BlobStorageBuilderContext(
         {
             this.Services.AddSingleton(new BlobStoreClientRegistration
             {
-                Name = name, ProviderName = resolvedProviderName, Capabilities = resolvedCapabilities, Lifetime = resolvedLifetime
+                Name = name, ProviderName = resolvedProviderName, Capabilities = resolvedCapabilities, Lifetime = resolvedLifetime,
+                MaxBlobSize = maxBlobSize, GetUploadAdmissionOptions = () => this.UploadAdmissionOptions
             });
         }
         else
         {
-            this.Services.AddSingleton(new RegistrationName(name));
+            this.Services.AddSingleton(new RegistrationName(name, maxBlobSize));
             this.Services.AddSingleton(serviceProvider => new BlobStoreClientRegistration
             {
                 Name = name, ProviderName = resolvedProviderName,
-                Capabilities = capabilitiesFactory(serviceProvider) ?? resolvedCapabilities, Lifetime = resolvedLifetime
+                Capabilities = capabilitiesFactory(serviceProvider) ?? resolvedCapabilities, Lifetime = resolvedLifetime,
+                MaxBlobSize = maxBlobSize, GetUploadAdmissionOptions = () => this.UploadAdmissionOptions
             });
         }
 
@@ -327,6 +335,25 @@ public sealed class BlobStorageBuilderContext(
 
         return client;
     }
-    private sealed record RegistrationName(string Name);
+
+    internal static void ValidateExistingPayloadSizeLimits(IServiceCollection services)
+    {
+        foreach (var descriptor in services)
+        {
+            var unlimitedStore = descriptor.ImplementationInstance switch
+            {
+                BlobStoreClientRegistration { MaxBlobSize: null } registration => registration.Name,
+                RegistrationName { MaxBlobSize: null } registration => registration.Name,
+                _ => null
+            };
+            if (unlimitedStore is not null)
+                throw PayloadSizeLimitRequired(unlimitedStore);
+        }
+    }
+
+    private static InvalidOperationException PayloadSizeLimitRequired(string storeName) =>
+        new($"MaxBlobSize must be configured for blob store '{storeName}' when global payload types are registered.");
+
+    private sealed record RegistrationName(string Name, long? MaxBlobSize);
 
 }

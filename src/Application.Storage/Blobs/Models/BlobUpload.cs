@@ -100,4 +100,6 @@ public sealed class BlobUpload
     public BlobOverwriteMode OverwriteMode { get; init; } = BlobOverwriteMode.Overwrite;
 
     internal PropertyBag TransformMetadata { get; init; }
+
+    internal string AdmissionStoreName { get; init; }
 }

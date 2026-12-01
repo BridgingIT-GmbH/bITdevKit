@@ -18,6 +18,7 @@ using Microsoft.Extensions.DependencyInjection;
 public sealed class BlobStorageOptions
 {
     private readonly StorageMaintenanceServiceOptions maintenanceService = new();
+    private readonly Dictionary<string, BlobPayloadRegistration> payloadTypes = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets a value indicating whether blob-storage client registration is enabled.
@@ -75,6 +76,22 @@ public sealed class BlobStorageOptions
 
         return this;
     }
+
+    /// <summary>Registers a payload alias for HTTP uploads and downloads across all named blob clients.</summary>
+    /// <example><code>services.AddBlobStorage(options => options.WithPayloadType&lt;MeasurementBatch, MeasurementCsvRepresentation&gt;("measurements"));</code></example>
+    public BlobStorageOptions WithPayloadType<T, TRepresentation>(string payloadType)
+        where TRepresentation : class, IBlobPayloadRepresentation<T>
+    {
+        if (!BlobPayloadRegistration.IsValidAlias(payloadType))
+            throw new ArgumentException("Invalid blob payload type alias.", nameof(payloadType));
+
+        if (!this.payloadTypes.TryAdd(payloadType, BlobPayloadRegistration.Create<T, TRepresentation>(payloadType.ToLowerInvariant())))
+            throw new InvalidOperationException($"Blob payload type '{payloadType}' is already registered.");
+
+        return this;
+    }
+
+    internal IReadOnlyCollection<BlobPayloadRegistration> PayloadTypes => this.payloadTypes.Values;
 
     internal StorageMaintenanceServiceOptions GetMaintenanceServiceOptions() => this.maintenanceService;
 }

@@ -62,4 +62,10 @@ public sealed class BlobStoreClientRegistration
     /// </example>
     public ServiceLifetime Lifetime { get; init; } = ServiceLifetime.Scoped;
 
+    /// <summary>Gets the configured maximum per blob in bytes, or null when no payload types are registered.</summary>
+    /// <example><code>var maximum = registration.MaxBlobSize;</code></example>
+    public long? MaxBlobSize { get; init; } = BlobStoreOptions.DefaultMaxBlobSize;
+
+    internal Func<UploadConcurrencyBlobStoreClientBehaviorOptions> GetUploadAdmissionOptions { get; init; }
+
 }

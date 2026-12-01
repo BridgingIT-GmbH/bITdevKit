@@ -5,6 +5,8 @@
 
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities;
 
+/// <summary>Verifies the stream wrappers' access, limits, and ownership contracts.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~StreamWrapperTests</code></example>
 [UnitTest("Common")]
 public sealed class StreamWrapperTests
 {
@@ -75,6 +77,25 @@ public sealed class StreamWrapperTests
         destination.ToArray().ShouldBe("ab"u8.ToArray());
         sut.Dispose();
         destination.CanWrite.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void LimitedWriteStream_WithSeeking_BoundsFileLengthAndPermitsHeaderRewrites()
+    {
+        using var destination = new MemoryStream();
+        using var sut = new LimitedWriteStream(destination, 4, allowSeeking: true);
+        sut.Position = 1;
+        sut.Write("bcd"u8);
+        sut.Seek(0, SeekOrigin.Begin);
+        sut.Write("a"u8);
+
+        sut.CompletedSuccessfully.ShouldBeTrue();
+        sut.Length.ShouldBe(4);
+        destination.ToArray().ShouldBe("abcd"u8.ToArray());
+
+        Should.Throw<StreamSizeLimitExceededException>(() => sut.SetLength(5));
+        sut.LimitExceeded.ShouldBeTrue();
+        destination.Length.ShouldBe(4);
     }
 
     [Fact]

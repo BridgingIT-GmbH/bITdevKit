@@ -58,7 +58,7 @@ public sealed partial class BlobStorageReadEndpoints(
             .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
             .WithName($"{RouteNamePrefix}.Download")
             .WithSummary("Download blob content")
-            .WithDescription("Streams one blob by exact key through the configured Blob Storage client.");
+            .WithDescription("Downloads one blob by exact key. Typed blobs are decoded into their registered upload media type.");
 
         this.MapDimensions(group);
 
@@ -84,24 +84,13 @@ public sealed partial class BlobStorageReadEndpoints(
             return MapFailure(result, $"{container}/{name}");
         }
 
-        var download = result.Value;
-        HttpETag.Write(context.Response, download.Info?.ETag);
-        var contentType = download.Info?.ContentType?.MimeType();
-        if (string.IsNullOrWhiteSpace(contentType))
-        {
-            contentType = ContentTypeExtensions.FromFileName(name, ContentType.DEFAULT).MimeType();
-        }
+        var prepared = await BlobPayloadDownloadResult.PrepareAsync(context, storeName, result.Value, cancellationToken).ConfigureAwait(false);
+        if (prepared.IsFailure)
+            return MapFailure(prepared, $"{container}/{name}");
 
-        return Results.Stream(
-            async output =>
-            {
-                await using (download.ConfigureAwait(false))
-                {
-                    await download.Content.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
-                }
-            },
-            contentType: string.IsNullOrWhiteSpace(contentType) ? "application/octet-stream" : contentType,
-            fileDownloadName: Path.GetFileName(name));
+        var (download, mediaType) = prepared.Value;
+        HttpETag.Write(context.Response, download.Info?.ETag);
+        return BlobPayloadDownloadResult.Stream(download, mediaType, name, Path.GetFileName(name), cancellationToken);
     }
 
     private static bool TryCreateClient(IBlobStoreClientFactory factory, string storeName, out IBlobStoreClient client, out HttpResult failure)

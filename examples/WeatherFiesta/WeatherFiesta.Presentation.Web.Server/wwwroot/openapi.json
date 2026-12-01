@@ -13317,7 +13317,7 @@
           "_bdk.Storage.Blobs.Maintenance"
         ],
         "summary": "Create a blob",
-        "description": "Streams the request body into a new blob. An existing key conflicts. If-Match is invalid for creation; X-Storage-Properties optionally supplies a JSON scalar-property object.",
+        "description": "Creates a blob from the request body. Optional payloadType selects a registered storage codec for the request representation. An existing key conflicts. If-Match is invalid for creation; X-Storage-Properties optionally supplies a JSON scalar-property object.",
         "operationId": "_bdk.Storage.Blobs.Maintenance.Create",
         "parameters": [
           {
@@ -13360,6 +13360,13 @@
           {
             "name": "X-Storage-Properties",
             "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "payloadType",
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -13416,6 +13423,16 @@
               }
             }
           },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Payload Too Large",
             "content": {
@@ -13443,7 +13460,7 @@
           "_bdk.Storage.Blobs.Maintenance"
         ],
         "summary": "Create or replace blob content",
-        "description": "Streams the request body into the blob. Optional If-Match requires the previously observed version; omission permits unconditional creation or replacement. X-Storage-Properties optionally supplies a JSON scalar-property object.",
+        "description": "Replaces blob content from the request body. Optional payloadType selects a registered storage codec for the request representation. Optional If-Match requires the previously observed version; omission permits unconditional creation or replacement. X-Storage-Properties optionally supplies a JSON scalar-property object.",
         "operationId": "_bdk.Storage.Blobs.Maintenance.Upsert",
         "parameters": [
           {
@@ -13486,6 +13503,13 @@
           {
             "name": "X-Storage-Properties",
             "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "payloadType",
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -13534,6 +13558,16 @@
           },
           "409": {
             "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
             "content": {
               "application/json": {
                 "schema": {
@@ -13845,7 +13879,7 @@
           "_bdk.Storage.Blobs.Read"
         ],
         "summary": "Download blob content",
-        "description": "Streams one blob by exact key through the configured Blob Storage client.",
+        "description": "Downloads one blob by exact key. Typed blobs are decoded into their registered upload media type.",
         "operationId": "_bdk.Storage.Blobs.Read.Download",
         "parameters": [
           {

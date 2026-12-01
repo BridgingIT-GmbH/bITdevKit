@@ -80,6 +80,7 @@ public sealed class ContentTypeDetectionBlobStoreClientBehavior : IBlobStoreClie
             ExpiresAt = upload.ExpiresAt,
             Properties = upload.Properties,
             TransformMetadata = upload.TransformMetadata,
+            AdmissionStoreName = upload.AdmissionStoreName,
             IfMatchETag = upload.IfMatchETag,
             OverwriteMode = upload.OverwriteMode
         }, cancellationToken);

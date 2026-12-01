@@ -135,7 +135,7 @@ Container names, blob names, and listing prefixes are case-insensitive across pr
 - `ContentType?` is used in public models, with MIME conversion through `ContentTypeExtensions`.
 - Content hashes use `sha256:<lowercase-64-character-hex>`.
 - `ExpectedContentHash` is validated before content is committed.
-- `BlobStoreOptions.MaxBlobSize` is enforced per named client.
+- `BlobStoreOptions.MaxBlobSize` applies to each blob in the named client, across its containers. The default is 250 MB (262,144,000 bytes). Set an explicit limit for larger blobs, or set it to `null` when the host registers no payload types.
 - Properties, list, and exists operations do not download blob content.
 - Listing returns `BlobInfo` only, never content streams.
 - Full container scans require global client configuration and query-level approval.
@@ -353,7 +353,7 @@ services.AddBlobStorage()
 
 `WithMetricsBehavior()` and the provider-level EF flush instruments resolve the optional shared `IMetricsService`. Register it once with `AddMetrics(options => options.Enabled())` to emit metrics through the `bdk` meter. When it is not registered, blob operations, upload admission, and EF flushing continue unchanged without emitting measurements.
 
-The defaults above are also the built-in defaults. `MaxQueuedUploads = 0` disables waiting: an upload either starts immediately or returns `BlobStoreUploadOverloadedError`. A queued caller whose wait expires receives `BlobStoreUploadAdmissionTimeoutError`; caller cancellation continues to throw `OperationCanceledException`. Neither admission path reads, buffers, rewinds, or disposes the caller stream.
+The defaults above are also the built-in defaults. `MaxQueuedUploads = 0` disables waiting: an upload either starts immediately or returns `BlobStoreUploadOverloadedError`. A queued caller whose wait expires receives `BlobStoreUploadAdmissionTimeoutError`; caller cancellation continues to throw `OperationCanceledException`. Neither admission path reads, buffers, rewinds, or disposes the caller stream. With this behavior enabled, typed HTTP uploads acquire a slot before staging or encoding the request and hold it through the storage write.
 
 The first registered behavior is outermost. The shown order means operation metrics and the overall timeout include queue time. Retry is outside admission, so each failed attempt releases its permit before backoff and reacquires a permit for the next attempt.
 
@@ -454,7 +454,7 @@ DELETE /_bdk/api/storage/blobs/{storeName}/blobs?container=reports&name=2026/rep
 
 See the [FilterModel request example](#filter-metadata-with-filtermodel) for the JSON request to `POST /{storeName}/search`.
 
-POST streams the raw request body and atomically creates a new key, returning HTTP 201 with a metadata body and `Location`. An existing physical key returns HTTP 409. PUT streams the raw request body and creates or replaces content, returning HTTP 200 with committed metadata. Set `Content-Type` to the payload MIME type; no multipart envelope is required. Both accept optional `expiresAt` in the query and `X-Storage-Properties` containing a JSON object of scalar values. Uploads replace the property bag and expiration: omitted properties produce an empty bag, and omitted expiration produces an unexpired blob. Nested property objects and arrays return HTTP 400. Numeric values that overflow or underflow the supported finite .NET numeric types also return HTTP 400.
+POST atomically creates a new key and returns HTTP 201 with a metadata body and `Location`. An existing physical key returns HTTP 409. PUT creates or replaces content and returns HTTP 200 with committed metadata. When you omit `payloadType`, both methods stream the raw request body. Set `Content-Type` to the payload MIME type; no multipart envelope is required. Both accept optional `expiresAt` in the query and `X-Storage-Properties` containing a JSON object of scalar values. Uploads replace the property bag and expiration: omitted properties produce an empty bag, and omitted expiration produces an unexpired blob. Nested property objects and arrays return HTTP 400. Numeric values that overflow or underflow the supported finite .NET numeric types also return HTTP 400.
 
 PUT, property PATCH, and DELETE accept an optional `If-Match` header. Copy the complete `ETag` header from a prior content download, properties GET, or successful write. It identifies the whole item: changing content, properties, or expiration invalidates the previous version. A stale condition returns HTTP 409 without changing the item, including a conditional PUT after deletion. Omitting the condition permits unconditional creation or replacement. Deleting an already absent target remains a successful no-op. POST rejects any `If-Match` header with HTTP 400 because creation is already guarded by create-only semantics.
 
@@ -471,13 +471,104 @@ Revised report content
 
 Property PATCH retains its existing JSON shape (`container`, `name`, optional `contentType`, `expiresAt`, `properties`, and legacy `ifMatchETag`). It replaces properties and expiration according to `BlobPropertiesUpdate`; it leaves content bytes unchanged. Every successful mutation returns a fresh whole-item ETag from the exact commit, without a follow-up read.
 
-The content-download endpoint streams a single exact-key blob through the configured named client:
+The content-download endpoint returns a single blob by exact key:
 
 ```http
 GET /_bdk/api/storage/blobs/{storeName}/content?container=reports&name=2026/report.pdf
 ```
 
 Full scans through the list endpoint still require both global client approval and `allowFullScan=true` on the query. The HTTP response models stay provider-neutral and use MIME strings at the presentation boundary while the Application models continue to use `ContentType?`.
+
+### List blobs and filter by Dimensions
+
+Enable maintenance endpoints to list blob metadata by container and name prefix. This request lists up to 25 invoices whose blob names start with `INV-`.
+
+```http
+GET /_bdk/api/storage/blobs/reports/blobs?container=invoices&prefix=INV-&take=25
+```
+
+Read the metadata from `items`. To get the next page, send the same request with the returned `continuationToken` as a URL-encoded query parameter. Stop when the response has no continuation token.
+
+To filter the same listing by Dimensions, enable read endpoints and use a named store backed by a provider that supports Dimension queries. The following request selects invoices from fiscal year 2026 with an amount of at least 125.50. The `all` group requires both conditions to match.
+
+```http
+POST /_bdk/api/storage/blobs/reports/blobs/search
+Content-Type: application/json
+
+{
+  "container": "invoices",
+  "prefix": "INV-",
+  "take": 25,
+  "dimensionFilter": {
+    "all": [
+      { "name": "FiscalYear", "operator": "Equal", "operand": { "type": "integer", "value": 2026 } },
+      { "name": "Amount", "operator": "GreaterThanOrEqual", "operand": { "type": "decimal", "value": "125.50" } }
+    ]
+  }
+}
+```
+
+The response includes each matching blob's Dimensions in `items`. When the response includes a `continuationToken`, repeat the POST with that token at the top level of the JSON body and keep the query unchanged. Use the configured authorization policy for each endpoint group.
+
+### Upload a payload with a server-side codec
+
+Register the value codec and use `WithPayloadType` inside `AddBlobStorage` to associate an alias with its HTTP representation. Every named blob client can use the registered alias. For example, an application can register `timeseries` with a JSON representation and `measurements` with a byte-preserving CSV representation. Each representation adapter implements `IBlobPayloadRepresentation<T>`. Its `MediaType` defines the format for both directions. Keep that value stable across deployments. Leave the supplied streams open and return a failed result from the adapter for invalid input or an unsupported charset.
+
+```csharp
+using BridgingIT.DevKit.Common;
+using Microsoft.Extensions.DependencyInjection;
+
+services.AddValueCodecs(codecs => codecs
+    .WithCodec<TimeSeries, TimeSeriesCodec>(isDefault: true)
+    .WithCodec<byte[], MeasurementFileCodec>(isDefault: true));
+
+services.AddBlobStorage(options => options
+        .WithPayloadType<TimeSeries, TimeSeriesJsonRepresentation>("timeseries")
+        .WithPayloadType<byte[], MeasurementCsvRepresentation>("measurements"))
+    .WithInMemoryClient("telemetry")
+    .AddMaintenanceEndpoints(options => options.RequireAuthorization())
+    .AddReadEndpoints(options => options.RequireAuthorization());
+```
+
+The example model, codecs, and representation adapters are application-defined. For `timeseries`, the adapter reads and validates a JSON measurement series and writes it back as JSON. For `measurements`, the adapter reads and writes CSV bytes so a download preserves the file's line endings and quoting. Add any application-specific limits, such as a maximum sample count, to the adapter and codec that read that data.
+
+```http
+POST /_bdk/api/storage/blobs/telemetry/blobs?container=sensors&name=series.json&payloadType=timeseries
+Content-Type: application/json
+
+{"values":[3,5,8]}
+```
+
+```http
+PUT /_bdk/api/storage/blobs/telemetry/blobs?container=sensors&name=measurements.csv&payloadType=measurements
+Content-Type: text/csv; charset=utf-8
+
+sensor,value
+north,42
+```
+
+The server validates the request, encodes it with the configured writer, and stores the codec ID and version in private metadata with the blob. Upload responses still return blob metadata.
+
+To download either blob, call `GET /{storeName}/content` with the same container and name. The stored codec metadata selects the reader automatically.
+
+```http
+GET /_bdk/api/storage/blobs/telemetry/content?container=sensors&name=series.json
+```
+
+The response is a `series.json` attachment with `Content-Type: application/json`.
+
+```http
+GET /_bdk/api/storage/blobs/telemetry/content?container=sensors&name=measurements.csv
+Accept: application/json
+```
+
+The response is a `measurements.csv` attachment with `Content-Type: text/csv` and the original CSV bytes. The registered media type determines the download format regardless of `Accept`. The dashboard Download action and blob permalinks use the same decoding behavior.
+
+Keep the payload registration and the readers for every stored version while blobs use that type. A missing reader or failed decode returns HTTP 500 before the endpoint sends the attachment.
+
+An unknown or invalid `payloadType` or malformed input returns HTTP 400. A missing or mismatched `Content-Type` returns HTTP 415. Typed uploads and downloads use the named store's size limit for request, encoded, and decoded bytes. An oversized upload returns HTTP 413. When the host registers a payload type, every named client must have a finite `MaxBlobSize`. Hosting and proxy limits can impose a smaller request limit. The server stages typed content in temporary files and prepares the decoded attachment before sending it.
+
+A metadata-only update preserves the private codec marker. A PUT without `payloadType` stores the submitted content as an ordinary blob and clears the marker. Blob metadata such as length, hash, and content type describes the codec representation before any transparent compression or encryption. HTTP download headers describe the decoded attachment.
 
 ## Dashboard
 
@@ -529,7 +620,7 @@ Use **Upload** to add a file and optionally enter a JSON object of scalar proper
 
 Use the funnel button beside a saved dimension in **Blob Details** to add its value to the active filter. Edit or remove conditions in **Dimensions**, then select **Apply**. In **Dimension columns**, pin up to three keys in the results table. The dashboard remembers these keys for each store. A dash indicates a missing dimension, and `null` indicates an explicit null.
 
-Open **Preview content** in **Blob Details** to view UTF-8 text, JSON, PNG, JPEG, GIF, or WebP blobs up to 1 MiB. Choose **Download** to retrieve the file.
+Open **Preview content** in **Blob Details** to view ordinary UTF-8 text, JSON, PNG, JPEG, GIF, or WebP blobs up to 1 MiB. For a typed blob, use **Download** to retrieve its decoded representation.
 
 New uploads use create-only semantics. **Replace content** retains the selected row's identity and preserves the blob's current properties, dimensions, and expiration. Content replacement and metadata edits send the originally displayed ETag. An ordinary edit without that token is invalid.
 
@@ -1106,7 +1197,7 @@ The byte helpers intentionally buffer content in memory and are not a replacemen
 
 ### Store with a versioned codec and compression
 
-Use `IValueCodec<T>` to encode a typed value into a binary stream before upload. Store its `FormatId` and `FormatVersion` in blob properties. On download, resolve that exact format through `ValueCodecRegistry` before decoding. Blob Storage does not select codecs automatically.
+Use `IValueCodec<T>` to encode a typed value into a binary stream before upload. Store its `FormatId` and `FormatVersion` in blob properties. On download, resolve that exact format through `ValueCodecRegistry` before decoding. When you use the blob client directly, your code selects the codec. The HTTP endpoints can select a registered codec through the [payload type on upload](#upload-a-payload-with-a-server-side-codec).
 
 This example stores an inventory snapshot as a `List<InventoryItem>`. `InventoryItem` is an application-defined record with a product code and a quantity. `InventoryCodecV1` and `InventoryCodecV2` are application-provided implementations of `IValueCodec<List<InventoryItem>>`. Both declare `FormatId = "inventory"`; their `FormatVersion` values are `1` and `2`. The codec implementations are omitted so the example focuses on the storage API.
 

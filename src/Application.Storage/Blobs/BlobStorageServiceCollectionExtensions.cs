@@ -46,7 +46,28 @@ public static partial class ServiceCollectionExtensions
         var options = new BlobStorageOptions();
         configure?.Invoke(options);
 
+        if (options.PayloadTypes.Count > 0)
+        {
+            BlobStorageBuilderContext.ValidateExistingPayloadSizeLimits(services);
+            var aliases = services.Select(descriptor => descriptor.ImplementationInstance)
+                .OfType<BlobPayloadRegistration>()
+                .Select(registration => registration.Alias)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var registration in options.PayloadTypes)
+            {
+                if (aliases.Contains(registration.Alias))
+                    throw new InvalidOperationException($"Blob payload type '{registration.Alias}' is already registered.");
+            }
+
+            foreach (var registration in options.PayloadTypes)
+            {
+                registration.RegisterAdapter(services);
+                services.AddSingleton(registration);
+            }
+        }
+
         services.Replace(ServiceDescriptor.Singleton(options));
+        services.TryAddScoped<BlobPayloadService>();
         services.TryAddBlobStorageDiagnostics();
         services.TryAddBlobStorageMcpHandler();
         services.TryAddSingleton(TimeProvider.System);

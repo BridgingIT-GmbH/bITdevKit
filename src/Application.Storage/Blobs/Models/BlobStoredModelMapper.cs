@@ -16,7 +16,8 @@ internal static class BlobStoredModelMapper
         OverwriteMode = value.OverwriteMode,
         IfMatchETag = value.IfMatchETag,
         Properties = BlobPropertyValues.Clone(value.Properties),
-        TransformMetadata = BlobPropertyValues.Clone(value.TransformMetadata)
+        TransformMetadata = BlobPropertyValues.Clone(value.TransformMetadata),
+        AdmissionStoreName = value.AdmissionStoreName
     };
 
     internal static BlobPropertiesUpdate Snapshot(BlobPropertiesUpdate value) => value is null ? null : new()

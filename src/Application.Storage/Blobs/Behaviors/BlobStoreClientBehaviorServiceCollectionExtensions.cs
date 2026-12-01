@@ -123,6 +123,7 @@ public static partial class ServiceCollectionExtensions
                 "Blob-store upload concurrency behavior is already registered.");
         }
 
+        context.UploadAdmissionOptions = options;
         context.Services.AddSingleton<UploadConcurrencyBehaviorRegistration>();
         context.Services.TryAddSingleton<BlobUploadAdmissionCoordinator>();
         context.Services.TryAddSingleton<IBlobUploadAdmissionCoordinator>(serviceProvider =>

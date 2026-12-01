@@ -309,7 +309,7 @@ public class BlobStorageModelTests
         // Assert
         sut.DefaultTake.ShouldBe(100);
         sut.MaxTake.ShouldBe(1000);
-        sut.MaxBlobSize.ShouldBeNull();
+        sut.MaxBlobSize.ShouldBe(262_144_000);
         sut.AllowFullScans.ShouldBeFalse();
         sut.RequireExplicitFullScanApproval.ShouldBeTrue();
         sut.ChunkSize.ShouldBe((int)ByteSize.Megabytes(4));

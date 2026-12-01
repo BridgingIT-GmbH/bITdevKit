@@ -116,6 +116,7 @@ public sealed class CompressionBlobStoreClientBehavior : IBlobStoreClient
                 ExpiresAt = upload.ExpiresAt,
                 Properties = BlobPropertyValues.Clone(upload.Properties),
                 TransformMetadata = properties,
+                AdmissionStoreName = upload.AdmissionStoreName,
                 IfMatchETag = upload.IfMatchETag,
                 OverwriteMode = upload.OverwriteMode
             }, cancellationToken).ConfigureAwait(false);

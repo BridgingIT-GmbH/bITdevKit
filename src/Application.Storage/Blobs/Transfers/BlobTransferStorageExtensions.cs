@@ -125,7 +125,8 @@ public static class BlobTransferStorageExtensions
                     Properties = CreateTargetProperties(download.Info, options),
                     Dimensions = dimensions,
                     IfMatchETag = options.IfMatchETag,
-                    OverwriteMode = options.OverwriteMode
+                    OverwriteMode = options.OverwriteMode,
+                    TransformMetadata = BlobPayloadService.CopyPayloadMarker(download.Info)
                 },
                 cancellationToken).ConfigureAwait(false);
             if (uploadResult.IsFailure)

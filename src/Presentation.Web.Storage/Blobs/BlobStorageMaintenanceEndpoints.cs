@@ -6,6 +6,7 @@
 namespace BridgingIT.DevKit.Presentation.Web.Storage;
 
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using BridgingIT.DevKit.Application.Storage;
 using BridgingIT.DevKit.Common;
@@ -14,6 +15,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using HttpResult = Microsoft.AspNetCore.Http.IResult;
@@ -95,31 +97,33 @@ public sealed partial class BlobStorageMaintenanceEndpoints(
             .WithSummary("Get blob properties")
             .WithDescription("Retrieves blob metadata without downloading blob content.");
 
-        group.MapPost("{storeName}/blobs", (HttpContext context, string storeName, [FromQuery] string container, [FromQuery] string name, [FromQuery] DateTimeOffset? expiresAt, [FromHeader(Name = "If-Match")] string ifMatchETag, [FromHeader(Name = "X-Storage-Properties")] string properties, [FromServices] IBlobStoreClientFactory factory, CancellationToken cancellationToken) =>
-            this.UploadAsync(factory, storeName, container, name, expiresAt, ifMatchETag, properties, context, true, cancellationToken))
+        group.MapPost("{storeName}/blobs", (HttpContext context, string storeName, [FromQuery] string container, [FromQuery] string name, [FromQuery] DateTimeOffset? expiresAt, [FromHeader(Name = "If-Match")] string ifMatchETag, [FromHeader(Name = "X-Storage-Properties")] string properties, [FromServices] IBlobStoreClientFactory factory, CancellationToken cancellationToken, [FromQuery] string payloadType = null) =>
+            this.UploadAsync(factory, storeName, container, name, payloadType, expiresAt, ifMatchETag, properties, context, true, cancellationToken))
             .Accepts<Stream>("*/*")
             .Produces<BlobStorageBlobInfoModel>((int)HttpStatusCode.Created)
             .Produces<string>((int)HttpStatusCode.NotFound)
             .Produces<ProblemDetails>((int)HttpStatusCode.BadRequest)
             .Produces<ProblemDetails>((int)HttpStatusCode.Conflict)
+            .Produces<ProblemDetails>((int)HttpStatusCode.UnsupportedMediaType)
             .Produces<ProblemDetails>((int)HttpStatusCode.RequestEntityTooLarge)
             .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
             .WithName($"{RouteNamePrefix}.Create")
             .WithSummary("Create a blob")
-            .WithDescription("Streams the request body into a new blob. An existing key conflicts. If-Match is invalid for creation; X-Storage-Properties optionally supplies a JSON scalar-property object.");
+            .WithDescription("Creates a blob from the request body. Optional payloadType selects a registered storage codec for the request representation. An existing key conflicts. If-Match is invalid for creation; X-Storage-Properties optionally supplies a JSON scalar-property object.");
 
-        group.MapPut("{storeName}/blobs", (HttpContext context, string storeName, [FromQuery] string container, [FromQuery] string name, [FromQuery] DateTimeOffset? expiresAt, [FromHeader(Name = "If-Match")] string ifMatchETag, [FromHeader(Name = "X-Storage-Properties")] string properties, [FromServices] IBlobStoreClientFactory factory, CancellationToken cancellationToken) =>
-            this.UploadAsync(factory, storeName, container, name, expiresAt, ifMatchETag, properties, context, false, cancellationToken))
+        group.MapPut("{storeName}/blobs", (HttpContext context, string storeName, [FromQuery] string container, [FromQuery] string name, [FromQuery] DateTimeOffset? expiresAt, [FromHeader(Name = "If-Match")] string ifMatchETag, [FromHeader(Name = "X-Storage-Properties")] string properties, [FromServices] IBlobStoreClientFactory factory, CancellationToken cancellationToken, [FromQuery] string payloadType = null) =>
+            this.UploadAsync(factory, storeName, container, name, payloadType, expiresAt, ifMatchETag, properties, context, false, cancellationToken))
             .Accepts<Stream>("*/*")
             .Produces<BlobStorageBlobInfoModel>()
             .Produces<string>((int)HttpStatusCode.NotFound)
             .Produces<ProblemDetails>((int)HttpStatusCode.BadRequest)
             .Produces<ProblemDetails>((int)HttpStatusCode.Conflict)
+            .Produces<ProblemDetails>((int)HttpStatusCode.UnsupportedMediaType)
             .Produces<ProblemDetails>((int)HttpStatusCode.RequestEntityTooLarge)
             .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
             .WithName($"{RouteNamePrefix}.Upsert")
             .WithSummary("Create or replace blob content")
-            .WithDescription("Streams the request body into the blob. Optional If-Match requires the previously observed version; omission permits unconditional creation or replacement. X-Storage-Properties optionally supplies a JSON scalar-property object.");
+            .WithDescription("Replaces blob content from the request body. Optional payloadType selects a registered storage codec for the request representation. Optional If-Match requires the previously observed version; omission permits unconditional creation or replacement. X-Storage-Properties optionally supplies a JSON scalar-property object.");
 
         group.MapPatch("{storeName}/blobs/properties", (HttpContext context, string storeName, BlobStorageUpdatePropertiesRequestModel request, [FromHeader(Name = "If-Match")] string ifMatchETag, [FromServices] IBlobStoreClientFactory factory, CancellationToken cancellationToken) =>
             this.UpdatePropertiesAsync(factory, storeName, request, ifMatchETag, context, cancellationToken))
@@ -241,6 +245,7 @@ public sealed partial class BlobStorageMaintenanceEndpoints(
         string storeName,
         string container,
         string name,
+        string payloadType,
         DateTimeOffset? expiresAt,
         string ifMatchETag,
         string propertiesJson,
@@ -280,7 +285,7 @@ public sealed partial class BlobStorageMaintenanceEndpoints(
             return MapFailure(properties, $"{container}/{name}");
         }
 
-        var result = await client.UploadAsync(new BlobUpload
+        var upload = new BlobUpload
         {
             Key = new BlobKey(container, name),
             Content = context.Request.Body,
@@ -292,7 +297,41 @@ public sealed partial class BlobStorageMaintenanceEndpoints(
             ExpiresAt = expiresAt,
             IfMatchETag = condition.Value,
             OverwriteMode = createOnly ? BlobOverwriteMode.FailIfExists : BlobOverwriteMode.Overwrite
-        }, cancellationToken).ConfigureAwait(false);
+        };
+
+        Result<BlobInfo> result;
+        if (context.Request.Query.TryGetValue("payloadType", out var aliases))
+        {
+            if (aliases.Count != 1)
+                return Results.Problem("Supply exactly one payload type.", statusCode: StatusCodes.Status400BadRequest);
+
+            var payloads = context.RequestServices.GetRequiredService<BlobPayloadService>();
+            var selection = payloads.ResolveUpload(storeName, payloadType);
+            if (selection.IsFailure)
+                return MapFailure(selection, $"{container}/{name}");
+
+            if (!MediaTypeHeaderValue.TryParse(context.Request.ContentType, out var mediaType) ||
+                !string.Equals(mediaType.MediaType, selection.Value.MediaType, StringComparison.OrdinalIgnoreCase))
+            {
+                return Results.Problem("Use the registered Content-Type for this payload type.", statusCode: StatusCodes.Status415UnsupportedMediaType);
+            }
+
+            if (context.Request.ContentLength is { } length && length > selection.Value.MaximumBytes)
+                return MapFailure(Result.Failure(new BlobStoreSizeLimitExceededError(length, selection.Value.MaximumBytes)), $"{container}/{name}");
+
+            try
+            {
+                result = await payloads.UploadAsync(storeName, client, upload, selection.Value, mediaType.CharSet?.Trim('"'), cancellationToken).ConfigureAwait(false);
+            }
+            catch (BadHttpRequestException exception) when (exception.StatusCode == StatusCodes.Status413PayloadTooLarge)
+            {
+                return Results.Problem("The request body exceeds the hosting limit.", statusCode: StatusCodes.Status413PayloadTooLarge);
+            }
+        }
+        else
+        {
+            result = await client.UploadAsync(upload, cancellationToken).ConfigureAwait(false);
+        }
 
         if (result.IsFailure)
         {

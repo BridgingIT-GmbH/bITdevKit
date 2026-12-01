@@ -5,6 +5,8 @@
 
 namespace BridgingIT.DevKit.Application.Storage;
 
+using BridgingIT.DevKit.Common;
+
 /// <summary>
 /// Configures per-client blob-store behavior and provider limits.
 /// </summary>
@@ -47,7 +49,11 @@ public sealed class BlobStoreOptions
     /// options.MaxBlobSize = ByteSize.Megabytes(50);
     /// </code>
     /// </example>
-    public long? MaxBlobSize { get; set; }
+    public long? MaxBlobSize { get; set; } = DefaultMaxBlobSize;
+
+    /// <summary>Gets the default maximum per blob, in bytes.</summary>
+    /// <example><code>var maximum = BlobStoreOptions.DefaultMaxBlobSize;</code></example>
+    public static long DefaultMaxBlobSize { get; } = ByteSize.Megabytes(250);
 
     /// <summary>
     /// Gets or sets a value indicating whether full container scans are globally allowed.

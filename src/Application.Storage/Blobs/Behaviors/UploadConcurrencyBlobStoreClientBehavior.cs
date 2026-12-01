@@ -67,29 +67,38 @@ public sealed partial class UploadConcurrencyBlobStoreClientBehavior
         CancellationToken cancellationToken)
     {
         if (!string.Equals(operation, "upload", StringComparison.Ordinal) ||
-            context.Upload is null)
+            context.Upload is null ||
+            string.Equals(context.Upload.AdmissionStoreName, this.StoreName, StringComparison.OrdinalIgnoreCase))
         {
             return await next(cancellationToken).ConfigureAwait(false);
         }
 
+        return await ExecuteWithAdmissionAsync(this.coordinator, this.options, this.logger, this.StoreName, next, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal static async Task<Result<T>> ExecuteWithAdmissionAsync<T>(
+        IBlobUploadAdmissionCoordinator coordinator, UploadConcurrencyBlobStoreClientBehaviorOptions options,
+        ILogger logger, string storeName, Func<CancellationToken, Task<Result<T>>> next, CancellationToken cancellationToken)
+    {
         cancellationToken.ThrowIfCancellationRequested();
 
         BlobUploadAdmissionLease admission;
         try
         {
-            admission = await this.coordinator
-                .AcquireAsync(this.StoreName, this.options, cancellationToken)
+            admission = await coordinator
+                .AcquireAsync(storeName, options, cancellationToken)
                 .ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             BlobStoreClientBehaviorTelemetry.IncrementAdmissionCancellation();
-            TypedLogger.LogQueuedCancellation(this.logger, this.StoreName);
+            TypedLogger.LogQueuedCancellation(logger, storeName);
             throw;
         }
         catch (Exception exception)
         {
-            TypedLogger.LogCoordinatorFailure(this.logger, this.StoreName, exception);
+            TypedLogger.LogCoordinatorFailure(logger, storeName, exception);
             throw;
         }
 
@@ -101,18 +110,18 @@ public sealed partial class UploadConcurrencyBlobStoreClientBehavior
                 {
                     BlobStoreClientBehaviorTelemetry.IncrementAdmissionRejection();
                     TypedLogger.LogQueueFull(
-                        this.logger,
-                        this.StoreName,
-                        this.options.MaxConcurrentUploads,
-                        this.options.MaxQueuedUploads);
+                        logger,
+                        storeName,
+                        options.MaxConcurrentUploads,
+                        options.MaxQueuedUploads);
                 }
                 else if (admission.Error is BlobStoreUploadAdmissionTimeoutError)
                 {
                     BlobStoreClientBehaviorTelemetry.IncrementAdmissionTimeout();
                     TypedLogger.LogQueueTimeout(
-                        this.logger,
-                        this.StoreName,
-                        this.options.QueueWaitTimeout.TotalMilliseconds);
+                        logger,
+                        storeName,
+                        options.QueueWaitTimeout.TotalMilliseconds);
                 }
 
                 return Result<T>.Failure(admission.Error);
@@ -120,8 +129,8 @@ public sealed partial class UploadConcurrencyBlobStoreClientBehavior
 
             BlobStoreClientBehaviorTelemetry.RecordAdmission(admission.WaitDuration);
             TypedLogger.LogAdmitted(
-                this.logger,
-                this.StoreName,
+                logger,
+                storeName,
                 admission.WaitDuration.TotalMilliseconds);
 
             return await next(cancellationToken).ConfigureAwait(false);

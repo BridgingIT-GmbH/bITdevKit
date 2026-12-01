@@ -323,20 +323,12 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             return MapFailure(result);
         }
 
-        var download = result.Value;
-        var contentType = download.Info?.ContentType?.MimeType()
-            ?? ContentTypeExtensions.FromFileName(name, ContentType.DEFAULT).MimeType();
+        var prepared = await BlobPayloadDownloadResult.PrepareAsync(context, storeName, result.Value, cancellationToken).ConfigureAwait(false);
+        if (prepared.IsFailure)
+            return MapFailure(prepared);
 
-        return Results.Stream(
-            async output =>
-            {
-                await using (download.ConfigureAwait(false))
-                {
-                    await download.Content.CopyToAsync(output, cancellationToken);
-                }
-            },
-            string.IsNullOrWhiteSpace(contentType) ? "application/octet-stream" : contentType,
-            CreateDownloadFileName(name));
+        var (download, mediaType) = prepared.Value;
+        return BlobPayloadDownloadResult.Stream(download, mediaType, name, CreateDownloadFileName(name), cancellationToken);
     }
 
     private static async Task<HttpResult> PreviewBlobAsync(
@@ -356,6 +348,9 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             return MapFailure(properties);
         }
 
+        if (BlobPayloadService.HasPayloadMarker(properties.Value))
+            return TypedPreviewUnavailable();
+
         var contentType = PreviewContentType(properties.Value, key.Name);
         if (GetPreviewError(properties.Value.Length, contentType) is { } preflightError)
         {
@@ -370,6 +365,9 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
 
         await using var download = result.Value;
         var info = download.Info ?? properties.Value;
+        if (BlobPayloadService.HasPayloadMarker(info))
+            return TypedPreviewUnavailable();
+
         contentType = PreviewContentType(info, key.Name);
         if (GetPreviewError(info.Length, contentType) is { } downloadError)
         {
@@ -398,6 +396,9 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
         }
     }
+
+    private static HttpResult TypedPreviewUnavailable() =>
+        Results.Problem("Use Download to view this typed blob.", statusCode: StatusCodes.Status415UnsupportedMediaType);
 
     private static HttpResult GetPreviewError(long length, string contentType)
     {

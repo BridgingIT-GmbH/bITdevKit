@@ -64,6 +64,17 @@ public sealed class BlobStorageBuilderContext(
     /// </example>
     public BlobStorageOptions Options { get; } = options ?? new BlobStorageOptions();
 
+    /// <summary>Configures the blob maintenance worker and its automatic sweeps.</summary>
+    /// <param name="configure">The maintenance configuration callback.</param>
+    /// <returns>The current blob storage builder.</returns>
+    /// <example><code>services.AddBlobStorage().WithMaintenanceService(o =&gt; o.SweepInterval(TimeSpan.FromMinutes(30)));</code></example>
+    public BlobStorageBuilderContext WithMaintenanceService(Action<StorageMaintenanceServiceOptionsBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(new(this.Options.GetMaintenanceServiceOptions()));
+        return this;
+    }
+
     /// <summary>
     /// Gets the optional configuration root available to provider extensions.
     /// </summary>

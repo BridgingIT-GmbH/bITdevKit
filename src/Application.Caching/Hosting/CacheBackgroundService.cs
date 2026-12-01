@@ -16,7 +16,7 @@ using Microsoft.Extensions.Hosting;
 /// <example><code>var outcome = await worker.SweepOnceAsync(cancellationToken);</code></example>
 public abstract class CacheBackgroundService(CacheCatalog catalog, CacheWorkerOptions options,
     IHostApplicationLifetime applicationLifetime, TimeProvider timeProvider)
-    : PeriodicBackgroundService(options.ToPeriodicOptions(), applicationLifetime, timeProvider)
+    : BackgroundWorkerService(options.ToBackgroundWorkerOptions(), applicationLifetime, timeProvider)
 {
     private readonly SemaphoreSlim sweepGate = new(1, 1);
     private readonly ConcurrentDictionary<string, CacheWorkerOutcome> outcomes = new(StringComparer.OrdinalIgnoreCase);
@@ -63,8 +63,23 @@ public abstract class CacheBackgroundService(CacheCatalog catalog, CacheWorkerOp
     protected abstract Task<IReadOnlyList<CacheWorkerOutcome>> ExecuteSweepAsync(CancellationToken cancellationToken);
 
     /// <inheritdoc />
-    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
-        await this.SweepOnceAsync(cancellationToken).ConfigureAwait(false);
+    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
+    {
+        var result = await this.SweepOnceAsync(cancellationToken).ConfigureAwait(false);
+        if (result.IsFailure || result.Value.All(outcome => outcome.Failures == 0))
+        {
+            this.ReportIterationOutcome(result);
+            return;
+        }
+
+        if (result.Value.Any(outcome => outcome.Failures == 0 || outcome.Completed > 0))
+        {
+            this.ReportIterationOutcome(result, partial: true);
+            return;
+        }
+
+        this.ReportIterationOutcome(Result.Failure(new Error("The cache sweep failed in every scope.")));
+    }
 }
 
 /// <summary>Reports a bounded worker scope without exposing keys, payloads, connection strings, or source exceptions.</summary>

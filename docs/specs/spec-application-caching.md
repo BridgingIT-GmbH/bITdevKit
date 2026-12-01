@@ -175,7 +175,7 @@ The repository already provides:
 - `Common.Serialization.ISerializer`, which reads and writes streams, and implementations such as `SystemTextJsonSerializer` and `CborSerializer`.
 - `CompressionSerializer`, an existing serializer decorator with a fixed Deflate representation.
 - `CompressionHelper.CreateGZipCompressionStream` and `CreateGZipDecompressionStream`, public GZip stream factories that can be reused without the serializer decorator's fixed format.
-- Result types, options builders, `TimeProvider`, `PeriodicBackgroundService`, `PeriodicBackgroundServiceOptions`, `IDatabaseReadyService`, metrics, tracing, and host diagnostics conventions.
+- Result types, options builders, `TimeProvider`, `BackgroundWorkerService`, `BackgroundWorkerServiceOptions`, `IDatabaseReadyService`, metrics, tracing, and host diagnostics conventions.
 
 The richer feature needs collection identity, metadata indexes, conditional publication, bounded bulk operations, and provider capability reporting. The existing `ICacheProvider` contract does not express these requirements.
 
@@ -858,7 +858,9 @@ The coordinator is part of the cache engine. In shared-store mode, its authorita
 
 ### 6.5 Independent proactive refresh and background maintenance
 
-Application Caching owns its scheduled work through hosted background services. It does not depend on Jobs, JobScheduling, Quartz, or StartupTasks for refresh, warm-up, cleanup, or index maintenance. Use the existing [PeriodicBackgroundService](../../src/Common.Utilities/Hosting/PeriodicBackgroundService.cs) and its options for host-startup gating, `TimeProvider` delays, one iteration at a time, and bounded shutdown. The [DocumentRetentionBackgroundService](../../src/Application.Storage/Documents/Retention/DocumentRetentionBackgroundService.cs) provides the named-provider and owned-scope pattern; [OrchestrationRecoveryService](../../src/Application.Orchestrations/Execution/OrchestrationRecoveryService.cs) demonstrates the database-readiness integration. These are source references for conventions, not dependencies on those features.
+Application Caching owns refresh, warm-up, cleanup, and index maintenance through hosted workers. Use `BackgroundWorkerService` and its options for host-startup gating, `TimeProvider` delays, one iteration at a time, and bounded shutdown. Choose startup-only mode when only startup warm-up is configured. [BackgroundWorkerService](../../src/Common.Utilities/Hosting/BackgroundWorkerService.cs)
+
+Follow the named-provider and owned-scope pattern in Document Storage maintenance and the database-readiness pattern in orchestration recovery. [DocumentStorageMaintenanceService](../../src/Application.Storage/Documents/Maintenance/DocumentStorageMaintenanceService.cs) [OrchestrationRecoveryService](../../src/Application.Orchestrations/Execution/OrchestrationRecoveryService.cs)
 
 Provide a proposed `CacheMaintenanceBackgroundService` for bounded cleanup, local idle eviction, staging recovery, and provider index compaction. A separate proposed `CacheRefreshBackgroundService` handles explicitly enabled proactive refresh and optional warm-up. Register a shared monitored instance per host, using the existing `TryAddBackgroundServiceHealthCheck<T>` convention. Disabled refresh/warm-up creates no active refresh polling. Services use the same finalized collection catalog, decorated handles, and container-owned providers as foreground callers.
 
@@ -2953,7 +2955,7 @@ Status: accepted user direction.
 
 Context: proactive refresh and maintenance need host lifecycle, readiness, bounded work, and source scopes without introducing a dependency on another scheduling feature.
 
-Decision: use cache-owned hosted services following `PeriodicBackgroundService`, `IHostApplicationLifetime`, `TimeProvider`, named `IDatabaseReadyService` gates, and existing background health monitoring. Refresh/warm-up are explicit opt-ins with trusted registered loaders and conditional publication. Jobs, JobScheduling, and StartupTasks are not scheduling dependencies.
+Use cache-owned hosted services based on `BackgroundWorkerService`, `IHostApplicationLifetime`, `TimeProvider`, named `IDatabaseReadyService` gates, and background health monitoring. Refresh and warm-up are explicit opt-ins with trusted registered loaders and conditional publication. The shared worker provides scheduling.
 
 Consequence: cache scheduling remains headless and independent. The cache owns bounded due queries, refresh backoff, worker fairness, readiness states, and shutdown rather than delegating those contracts to another feature. Ordinary valid reads remain available during refresh, and no expired value is served as fallback.
 
@@ -3299,8 +3301,8 @@ Sections 6.1, 6.2, 14.1, 15.2, and 15.20 define these contracts. Section 2.3 rem
 - [Filesystem infrastructure and providers](../storage-filesystem-providers.md)
 - [Shared filesystem infrastructure](../adr/0038-shared-filesystem-infrastructure-for-file-storage.md)
 - [DocumentStorage](../features-storage-documents.md)
-- [Periodic background service](../../src/Common.Utilities/Hosting/PeriodicBackgroundService.cs)
-- [Background-service scheduling options](../../src/Common.Utilities/Hosting/PeriodicBackgroundServiceOptions.cs)
+- [Background worker service](../../src/Common.Utilities/Hosting/BackgroundWorkerService.cs)
+- [Background worker options](../../src/Common.Utilities/Hosting/BackgroundWorkerServiceOptions.cs)
 - [Database-ready contract](../../src/Common.Abstractions/IDatabaseReadyService.cs)
 - [Metrics](../features-metrics.md)
 - [Presentation Dashboard](../features-presentation-dashboard.md)

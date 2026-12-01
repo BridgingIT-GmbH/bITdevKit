@@ -37,6 +37,31 @@ public sealed class BackgroundServiceHealthCheck<TService>(
             return Task.FromResult(HealthCheckResult.Unhealthy($"{serviceName} is not registered as a hosted service."));
         }
 
+        if (service is BackgroundWorkerService worker)
+        {
+            var status = worker.GetStatus();
+            var workerData = new Dictionary<string, object>
+            {
+                ["service"] = status.ServiceType.FullName,
+                ["state"] = status.Lifecycle.ToString(),
+                ["source"] = nameof(BackgroundWorkerService.GetStatus),
+                ["schedule"] = status.Schedule.ToString(),
+                ["startupWorkCompleted"] = status.StartupWorkCompleted,
+                ["isRunning"] = status.IsRunning,
+            };
+            if (status.QueueDepth is { } depth)
+            {
+                workerData["queueDepth"] = depth;
+                workerData["queueCapacity"] = status.QueueCapacity;
+            }
+
+            return Task.FromResult(new HealthCheckResult(
+                status.Health ?? HealthStatus.Healthy,
+                $"{serviceName} is {status.Lifecycle}.",
+                worker.ExecuteTask?.Exception?.GetBaseException(),
+                workerData));
+        }
+
         var backgroundService = service as BackgroundService;
         var executeTask = backgroundService?.ExecuteTask;
         var trackedTask = GetMonitoredTask(service);

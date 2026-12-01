@@ -114,6 +114,7 @@ public sealed class AuditingBuilder
         options.Validate();
         this.Services.Replace(ServiceDescriptor.Singleton(options));
         this.Services.AddHostedService<AuditRetentionWorker>();
+        this.Services.TryAddBackgroundWorkerHealthCheck();
         return this;
     }
 }

@@ -12,9 +12,13 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Time.Testing;
 
+/// <summary>Verifies document storage client registration, provider behavior, and health probes.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~DocumentStorageBuilderContextTests</code></example>
 [UnitTest("Application")]
 public class DocumentStorageBuilderContextTests
 {
+    private const string HealthCheckName = "DocumentStorage";
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -275,7 +279,7 @@ public class DocumentStorageBuilderContextTests
     }
 
     [Fact]
-    public async Task DocumentRetentionBackgroundService_SweepOnce_UsesContainerOwnedKeyedProvider()
+    public async Task DocumentStorageMaintenanceService_QueuesSweepUsingContainerOwnedKeyedProvider()
     {
         var provider = new InMemoryDocumentStoreProvider();
         var services = new ServiceCollection();
@@ -287,13 +291,8 @@ public class DocumentStorageBuilderContextTests
         services.AddLogging();
         services.AddSingleton<TimeProvider>(timeProvider);
         services.AddStoragePermalinks().UseInMemory();
-        services.AddDocumentStorage(options => options
-                .UseLifetime(ServiceLifetime.Singleton)
-                .WithRetention(retention =>
-                {
-                    retention.BatchSize = 10;
-                    retention.MaxBatchesPerStore = 1;
-                }))
+        services.AddDocumentStorage(options => options.UseLifetime(ServiceLifetime.Singleton))
+            .WithMaintenanceService(o => o.AutomaticSweeps(false).BatchSize(10).MaxBatchesPerStore(1))
             .WithProvider<DocumentStorageBuilderPersonStub>(
                 _ => provider,
                 lifetime: ServiceLifetime.Singleton)
@@ -305,11 +304,25 @@ public class DocumentStorageBuilderContextTests
         var queue = serviceProvider.GetRequiredService<StoragePermalinkChangeQueue>();
         while (queue.Reader.TryRead(out _)) { }
 
-        var result = await serviceProvider.GetRequiredService<DocumentRetentionBackgroundService>().SweepOnceAsync();
+        var worker = serviceProvider.GetRequiredService<DocumentStorageMaintenanceService>();
+        await worker.StartAsync(CancellationToken.None);
+        Result<IReadOnlyList<DocumentRetentionSweepResult>> result;
+        try
+        {
+            await StorageMaintenanceTestHost.WaitUntilAsync(() => worker.GetStatus().IsRunning);
+            result = await StorageMaintenanceTestHost.CompleteAsync(
+                serviceProvider.GetRequiredService<IDocumentStorageMaintenanceQueue>().EnqueueRetentionSweep());
+        }
+        finally
+        {
+            await worker.StopAsync(CancellationToken.None);
+        }
 
         result.IsSuccess.ShouldBeTrue();
         result.Value.Single().DeletedCount.ShouldBe(1);
         result.Value.Single().DeletedKeys.ShouldBe([key]);
+        var descriptor = serviceProvider.GetServices<DocumentStoreClientDescriptor>().Single();
+        worker.GetLastOutcome(descriptor.ClientId).DeletedCount.ShouldBe(1);
         queue.Reader.TryRead(out var notification).ShouldBeTrue();
         notification.ChangeKind.ShouldBe(StorageResourceChangeKind.Deleted);
         notification.Location.ShouldBe(StorageResourceLocation.ForDocument(
@@ -319,6 +332,8 @@ public class DocumentStorageBuilderContextTests
         (await provider.DeleteAsync(DocumentTypeIdentity.For<DocumentStorageBuilderPersonStub>(), key)).IsSuccess.ShouldBeTrue();
     }
 
+    /// <summary>The document provider health check probes every registered typed client once.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~HealthCheck_WithRegisteredClients_ShouldProbeEveryTypedClient</code></example>
     [Fact]
     public async Task HealthCheck_WithRegisteredClients_ShouldProbeEveryTypedClient()
     {
@@ -342,16 +357,17 @@ public class DocumentStorageBuilderContextTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Act
-        var report = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
+        var report = await serviceProvider.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == HealthCheckName);
 
         // Assert
-        report.Status.ShouldBe(HealthStatus.Healthy);
-        report.Entries.Count.ShouldBe(1);
-        report.Entries.Keys.Single().ShouldBe("DocumentStorage");
+        report.Entries[HealthCheckName].Status.ShouldBe(HealthStatus.Healthy);
         await personProvider.Received(1).ExistsAsync(Arg.Any<DocumentTypeIdentity>(), probeKey, Arg.Any<DateTimeOffset>(), Arg.Any<CancellationToken>());
         await archiveProvider.Received(1).ExistsAsync(Arg.Any<DocumentTypeIdentity>(), probeKey, Arg.Any<DateTimeOffset>(), Arg.Any<CancellationToken>());
     }
 
+    /// <summary>A failed client probe makes the document health check unhealthy and identifies the failing client.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~HealthCheck_WithFailingClient_ShouldReportFailedClient</code></example>
     [Fact]
     public async Task HealthCheck_WithFailingClient_ShouldReportFailedClient()
     {
@@ -375,11 +391,12 @@ public class DocumentStorageBuilderContextTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Act
-        var report = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
-        var entry = report.Entries["DocumentStorage"];
+        var report = await serviceProvider.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == HealthCheckName);
+        var entry = report.Entries[HealthCheckName];
 
         // Assert
-        report.Status.ShouldBe(HealthStatus.Unhealthy);
+        entry.Status.ShouldBe(HealthStatus.Unhealthy);
         entry.Description.ShouldContain(nameof(DocumentStorageBuilderArchiveStub));
         entry.Data["failedClientCount"].ShouldBe(1);
         entry.Data["clientErrors"].ShouldBeAssignableTo<string[]>()

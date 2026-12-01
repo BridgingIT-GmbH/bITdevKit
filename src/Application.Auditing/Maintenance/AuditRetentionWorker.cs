@@ -13,7 +13,7 @@ using BridgingIT.DevKit.Common;
 /// <summary>Owns automatic retention only after explicit host scheduling configuration.</summary>
 /// <example><code>builder.WithRetention(new() { ArchiveAfter = TimeSpan.FromDays(30) });</code></example>
 public sealed class AuditRetentionWorker(IServiceScopeFactory scopes, AuditRetentionOptions options, TimeProvider time, ILogger<AuditRetentionWorker> logger,
-    IHostApplicationLifetime applicationLifetime) : PeriodicBackgroundService(new()
+    IHostApplicationLifetime applicationLifetime) : BackgroundWorkerService(new()
     {
         StartupDelay = options.StartupDelay,
         Interval = options.Interval,
@@ -35,6 +35,7 @@ public sealed class AuditRetentionWorker(IServiceScopeFactory scopes, AuditReten
         await using (var scope = scopes.CreateAsyncScope())
         {
             var result = await scope.ServiceProvider.GetRequiredService<AuditRetentionCoordinator>().SweepAsync(stoppingToken).ConfigureAwait(false);
+            this.ReportIterationOutcome(result);
             if (result.IsFailure) logger.LogWarning("[Auditing] retention sweep failed (reason={Reason})", "AuditRetentionFailed");
         }
     }

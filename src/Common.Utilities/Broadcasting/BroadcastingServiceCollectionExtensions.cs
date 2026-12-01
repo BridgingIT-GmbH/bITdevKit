@@ -69,6 +69,7 @@ public static class BroadcastingServiceCollectionExtensions
         services.TryAddEnumerable(
             ServiceDescriptor.Singleton<IHostedService, BroadcastRegistrationLeaseService>()
         );
+        services.TryAddBackgroundWorkerHealthCheck();
 
         return new BroadcastingBuilderContext(services, options, state)
             .AddHandler<BroadcastProbe, BroadcastProbeHandler>();

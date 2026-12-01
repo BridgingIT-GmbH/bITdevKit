@@ -1,5 +1,6 @@
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
 @using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@using Microsoft.Extensions.DependencyInjection
 @inherits RazorSlice<DashboardSidebarItem[]>
 
 <nav id="sidebarMenu" class="d-md-block sidebar collapse">
@@ -10,9 +11,12 @@
                 .ThenBy(item => item.Group, StringComparer.OrdinalIgnoreCase)
                 .GroupBy(item => item.Group ?? "Dashboard")
                 .ToArray();
-            var requestPath = HttpContext.Request.Path.Value?.TrimEnd('/') ?? string.Empty;
+            var request = HttpContext.Request;
+            var groupPath = (HttpContext.RequestServices.GetService<DashboardEndpointsOptions>() ?? new()).GroupPath;
+            string[] requestPaths = [request.PathBase.Add(request.Path).Value?.TrimEnd('/'), request.Path.Value?.TrimEnd('/')];
+            string[] dashboardRoots = [DashboardPath.Combine(request.PathBase.Value, groupPath), DashboardPath.Combine(groupPath)];
             var activeItem = Model
-                .Where(item => IsPathMatch(requestPath, item.Url))
+                .Where(item => IsPathMatch(item.Url, requestPaths, dashboardRoots))
                 .OrderByDescending(item => item.Url.Split('?')[0].TrimEnd('/').Length)
                 .FirstOrDefault();
         }
@@ -40,7 +44,7 @@
                 var tooltip = string.IsNullOrWhiteSpace(item.Tooltip) ? item.Title : item.Tooltip;
                 var featureIcon = DashboardFeatureIcons.GetSvg(item.Key);
                 <li class="nav-item">
-                    <a class="nav-link @(isActive ? "active" : "")" href="@item.Url" aria-label="@tooltip" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="@tooltip">
+                    <a class="nav-link @(isActive ? "active" : "")" href="@item.Url" aria-label="@tooltip" aria-current="@(isActive ? "true" : null)" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="@tooltip">
                         @if (featureIcon is not null)
                         {
                             @featureIcon
@@ -64,10 +68,11 @@
 </nav>
 
 @functions {
-    private static bool IsPathMatch(string requestPath, string itemUrl)
+    private static bool IsPathMatch(string itemUrl, string[] requestPaths, string[] dashboardRoots)
     {
         var itemPath = itemUrl.Split('?')[0].TrimEnd('/');
-        return string.Equals(requestPath, itemPath, StringComparison.OrdinalIgnoreCase)
-            || (itemPath.Count(ch => ch == '/') > 2 && requestPath.StartsWith($"{itemPath}/", StringComparison.OrdinalIgnoreCase));
+        return requestPaths.Contains(itemPath, StringComparer.OrdinalIgnoreCase)
+            || (!dashboardRoots.Contains(itemPath, StringComparer.OrdinalIgnoreCase)
+                && requestPaths.Any(path => path?.StartsWith($"{itemPath}/", StringComparison.OrdinalIgnoreCase) == true));
     }
 }

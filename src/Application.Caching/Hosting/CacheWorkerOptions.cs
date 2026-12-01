@@ -7,11 +7,15 @@ namespace BridgingIT.DevKit.Application.Caching;
 
 /// <summary>Maps the finalized cache schedule to the shared nonoverlapping worker lifecycle.</summary>
 /// <param name="StartupDelay">The delay after application startup.</param>
-/// <param name="Interval">The delay after a completed iteration.</param>
+/// <param name="Interval">The periodic delay or the delay before retrying incomplete startup work.</param>
 /// <param name="StopTimeout">The bounded graceful stop wait.</param>
 /// <example><code>var schedule = CacheWorkerOptions.Maintenance(catalog);</code></example>
 public sealed record CacheWorkerOptions(TimeSpan StartupDelay, TimeSpan Interval, TimeSpan StopTimeout)
 {
+    /// <summary>Gets the automatic schedule for the cache worker.</summary>
+    /// <example><code>var schedule = CacheWorkerOptions.Refresh(catalog).Schedule;</code></example>
+    public BackgroundWorkerSchedule Schedule { get; init; } = BackgroundWorkerSchedule.Periodic;
+
     /// <summary>Builds the maintenance worker's startup schedule.</summary>
     /// <param name="catalog">The validated startup catalog.</param>
     /// <returns>The independent maintenance schedule.</returns>
@@ -22,14 +26,36 @@ public sealed record CacheWorkerOptions(TimeSpan StartupDelay, TimeSpan Interval
 
     /// <summary>Builds one refresh-worker schedule for all opted-in refresh and warm-up collections.</summary>
     /// <param name="catalog">The validated startup catalog.</param>
-    /// <returns>The shortest configured periodic delay, or the default idle delay when no periodic work is enabled.</returns>
-    public static CacheWorkerOptions Refresh(CacheCatalog catalog) => new(catalog.Options.BackgroundServices.StartupDelay,
-        catalog.Collections.Values.Where(c => c.Options.Enabled).SelectMany(c =>
-            (c.Options.Refresh.Enabled ? new[] { c.Options.Refresh.Interval } : Array.Empty<TimeSpan>()).Concat(
-                c.Options.Warmup.Enabled && c.Options.Warmup.Interval.HasValue ? [c.Options.Warmup.Interval.Value] : []))
-            .DefaultIfEmpty(TimeSpan.FromSeconds(15)).Min(), catalog.Options.BackgroundServices.StopTimeout);
+    /// <returns>The shortest configured periodic delay or the startup-only schedule with its retry delay.</returns>
+    /// <example><code>var options = CacheWorkerOptions.Refresh(catalog);</code></example>
+    public static CacheWorkerOptions Refresh(CacheCatalog catalog)
+    {
+        var periodicInterval = catalog.Collections.Values
+            .Where(collection => collection.Options.Enabled)
+            .SelectMany(collection =>
+                (collection.Options.Refresh.Enabled ? new[] { collection.Options.Refresh.Interval } : [])
+                .Concat(collection.Options.Warmup.Enabled && collection.Options.Warmup.Interval is { } warmupInterval
+                    ? [warmupInterval]
+                    : []))
+            .Select(interval => (TimeSpan?)interval)
+            .Min();
+
+        return new(catalog.Options.BackgroundServices.StartupDelay, periodicInterval ?? TimeSpan.FromSeconds(15),
+            catalog.Options.BackgroundServices.StopTimeout)
+        {
+            Schedule = periodicInterval.HasValue ? BackgroundWorkerSchedule.Periodic : BackgroundWorkerSchedule.StartupOnly
+        };
+    }
 
     /// <summary>Creates shared hosting options without altering the finalized cache policy.</summary>
-    /// <returns>The scheduling options consumed by PeriodicBackgroundService.</returns>
-    public PeriodicBackgroundServiceOptions ToPeriodicOptions() => new() { StartupDelay = this.StartupDelay, Interval = this.Interval, StopTimeout = this.StopTimeout };
+    /// <returns>The direct execution options consumed by <see cref="BackgroundWorkerService"/>.</returns>
+    /// <example><code>var options = CacheWorkerOptions.Refresh(catalog).ToBackgroundWorkerOptions();</code></example>
+    public BackgroundWorkerServiceOptions ToBackgroundWorkerOptions() => new()
+    {
+        Schedule = this.Schedule,
+        StartupDelay = this.StartupDelay,
+        Interval = this.Interval,
+        StartupRetryDelay = this.Schedule == BackgroundWorkerSchedule.StartupOnly ? this.Interval : null,
+        StopTimeout = this.StopTimeout
+    };
 }

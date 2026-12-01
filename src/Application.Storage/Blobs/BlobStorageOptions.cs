@@ -17,6 +17,8 @@ using Microsoft.Extensions.DependencyInjection;
 /// </example>
 public sealed class BlobStorageOptions
 {
+    private readonly StorageMaintenanceServiceOptions maintenanceService = new();
+
     /// <summary>
     /// Gets a value indicating whether blob-storage client registration is enabled.
     /// </summary>
@@ -39,16 +41,6 @@ public sealed class BlobStorageOptions
     /// </code>
     /// </example>
     public ServiceLifetime Lifetime { get; private set; } = ServiceLifetime.Scoped;
-
-    /// <summary>
-    /// Gets the hosted retention sweeper options.
-    /// </summary>
-    /// <example>
-    /// <code>
-    /// options.Retention.BatchSize = 500;
-    /// </code>
-    /// </example>
-    public StorageRetentionOptions Retention { get; } = new();
 
     /// <summary>
     /// Enables or disables blob-storage client registration.
@@ -84,22 +76,5 @@ public sealed class BlobStorageOptions
         return this;
     }
 
-    /// <summary>
-    /// Configures the hosted blob-retention sweeper.
-    /// </summary>
-    /// <param name="configure">The retention options callback.</param>
-    /// <returns>The current options instance.</returns>
-    /// <example>
-    /// <code>
-    /// options.WithRetention(retention => retention.SweepInterval = TimeSpan.FromHours(1));
-    /// </code>
-    /// </example>
-    public BlobStorageOptions WithRetention(Action<StorageRetentionOptions> configure)
-    {
-        ArgumentNullException.ThrowIfNull(configure);
-
-        configure(this.Retention);
-
-        return this;
-    }
+    internal StorageMaintenanceServiceOptions GetMaintenanceServiceOptions() => this.maintenanceService;
 }

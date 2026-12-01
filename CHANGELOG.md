@@ -4,6 +4,8 @@ This changelog includes unreleased changes on `main` and the full tagged release
 
 ## [Unreleased]
 
+- Renamed `PeriodicBackgroundService` and `PeriodicBackgroundServiceOptions` to `BackgroundWorkerService` and `BackgroundWorkerServiceOptions`. The base supports startup-only work, recurring work, on-demand requests, work status, and cancellation.
+- Removed `BlobDeletePrefixMaintenanceJob`, `BlobDeletePrefixMaintenanceJobData`, `BlobRetentionBackgroundService`, and `DocumentRetentionBackgroundService`. Use `IBlobStorageMaintenanceQueue.EnqueueBlobDeletePrefix()` or `IDocumentStorageMaintenanceQueue.EnqueueDeleteByQuery<T>()` for bounded deletes and `EnqueueRetentionSweep()` for manual sweeps. `WithMaintenanceService` replaces the storage features' `WithRetention` setup.
 - Blob Storage and Document Storage trim and lowercase logical keys with invariant casing. Exact lookups, queries, and continuation tokens accept equivalent spellings and return canonical keys.
 - EF Blob Storage returns an indeterminate result when a property update commit cannot be confirmed, preventing a retry with a stale ETag.
 - EF Blob Storage uses a separate SQL Server discovery read for retention and rechecks the candidate version and expiry before deleting.

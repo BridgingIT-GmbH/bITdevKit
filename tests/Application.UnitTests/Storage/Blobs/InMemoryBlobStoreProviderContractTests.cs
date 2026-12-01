@@ -107,7 +107,7 @@ public sealed class InMemoryBlobStoreProviderContractTests : BlobStoreProviderCo
     }
 
     [Fact]
-    public async Task BlobRetentionBackgroundService_SweepOnce_UsesRegisteredRetentionProvider()
+    public async Task BlobStorageMaintenanceService_QueuesSweepUsingRegisteredRetentionProvider()
     {
         // Arrange
         var context = new InMemoryBlobStoreContext();
@@ -115,13 +115,12 @@ public sealed class InMemoryBlobStoreProviderContractTests : BlobStoreProviderCo
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddSingleton<TimeProvider>(timeProvider);
-        services.AddSingleton<IHostApplicationLifetime, TestHostApplicationLifetime>();
+        var applicationLifetime = Substitute.For<IHostApplicationLifetime>();
+        applicationLifetime.ApplicationStarted.Returns(new CancellationToken(canceled: true));
+        services.AddSingleton(applicationLifetime);
         services.AddStoragePermalinks().UseInMemory();
-        services.AddBlobStorage(options => options.WithRetention(retention =>
-            {
-                retention.StartupDelay = TimeSpan.Zero;
-                retention.SweepInterval = TimeSpan.FromMinutes(1);
-            }))
+        services.AddBlobStorage()
+            .WithMaintenanceService(o => o.AutomaticSweeps(false).BatchSize(10).MaxBatchesPerStore(1))
             .WithInMemoryClient("memory", contextFactory: _ => context)
             .WithPermalinks("memory");
         using var serviceProvider = services.BuildServiceProvider();
@@ -137,7 +136,20 @@ public sealed class InMemoryBlobStoreProviderContractTests : BlobStoreProviderCo
         while (queue.Reader.TryRead(out _)) { }
 
         // Act
-        var result = await serviceProvider.GetRequiredService<BlobRetentionBackgroundService>().SweepOnceAsync();
+        var worker = serviceProvider.GetRequiredService<BlobStorageMaintenanceService>();
+        await worker.StartAsync(CancellationToken.None);
+        Result<BlobRetentionSweepSummary> result;
+        try
+        {
+            await StorageMaintenanceTestHost.WaitUntilAsync(() => worker.GetStatus().IsRunning);
+            result = await StorageMaintenanceTestHost.CompleteAsync(
+                serviceProvider.GetRequiredService<IBlobStorageMaintenanceQueue>().EnqueueRetentionSweep());
+        }
+        finally
+        {
+            await worker.StopAsync(CancellationToken.None);
+        }
+
         var exists = await client.ExistsAsync(key);
 
         // Assert
@@ -149,23 +161,5 @@ public sealed class InMemoryBlobStoreProviderContractTests : BlobStoreProviderCo
         notification.ChangeKind.ShouldBe(StorageResourceChangeKind.Deleted);
         notification.Location.ShouldBe(StorageResourceLocation.ForBlob("memory", key));
         notification.OccurredAt.ShouldBe(timeProvider.GetUtcNow());
-    }
-
-    private sealed class TestHostApplicationLifetime : IHostApplicationLifetime
-    {
-        private readonly CancellationTokenSource started = new();
-        private readonly CancellationTokenSource stopping = new();
-        private readonly CancellationTokenSource stopped = new();
-
-        public CancellationToken ApplicationStarted => this.started.Token;
-
-        public CancellationToken ApplicationStopping => this.stopping.Token;
-
-        public CancellationToken ApplicationStopped => this.stopped.Token;
-
-        public void StopApplication()
-        {
-            this.stopping.Cancel();
-        }
     }
 }

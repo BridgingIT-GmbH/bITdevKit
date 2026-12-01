@@ -255,8 +255,8 @@ public sealed class BroadcastRegistrationLeaseService(
     TimeProvider timeProvider,
     IDatabaseReadyService databaseReadyService = null
 )
-    : PeriodicBackgroundService(
-        new PeriodicBackgroundServiceOptions
+    : BackgroundWorkerService(
+        new BackgroundWorkerServiceOptions
         {
             Interval = options.RegistrationLeaseRenewalInterval,
             StartupDelay = options.StartupDelay,

@@ -25,6 +25,7 @@ internal static class DashboardFeatureIcons
         ["profiling.operations"] = "profiling-operations",
         ["profiling.requests"] = "profiling-requests",
         ["health"] = "health",
+        ["services"] = "background-worker",
         ["identity"] = "identity",
         ["logging.logs"] = "log-entries",
         ["logging.errors"] = "errors",

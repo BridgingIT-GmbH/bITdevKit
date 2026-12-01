@@ -1,0 +1,149 @@
+@using System.Globalization
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Services.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages
+@using Microsoft.Extensions.Diagnostics.HealthChecks
+@using RazorSlices
+@inherits RazorSlice<ServicesDashboardModel>
+
+@if (Model.Work is null)
+{
+    <section class="card" aria-labelledby="services-workers-title">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <h2 class="h6 mb-0" id="services-workers-title">Hosted workers</h2>
+            <span class="text-body-secondary small">@Model.Workers.Count registered</span>
+        </div>
+        @if (Model.Workers.Count == 0)
+        {
+            <div class="card-body text-body-secondary small">No background workers are registered.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0 small" aria-labelledby="services-workers-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Service</th>
+                            <th scope="col">Lifecycle</th>
+                            <th scope="col">Health</th>
+                            <th scope="col">Schedule</th>
+                            <th scope="col">Queue</th>
+                            <th scope="col">Last outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var worker in Model.Workers)
+                        {
+                            var status = worker.Status;
+                            var workerPath = DashboardPath.Combine(Model.OverviewPath, worker.Id.ToString(CultureInfo.InvariantCulture));
+                            <tr>
+                                <th scope="row">
+                                    <a class="text-break" href="@workerPath" title="@status.ServiceType.FullName">@status.ServiceType.Name</a>
+                                </th>
+                                <td>@LifecycleText(status.Lifecycle)</td>
+                                <td><span class="badge @HealthBadge(status.Health)">@HealthText(status.Health)</span></td>
+                                <td class="text-nowrap">@ScheduleText(status.Schedule)</td>
+                                <td class="text-nowrap">@QueueText(status)</td>
+                                <td><span class="badge @ServicesDashboardModel.OutcomeBadge(status.LastWorkOutcome)">@ServicesDashboardModel.OutcomeText(status.LastWorkOutcome)</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+else
+{
+    var status = Model.Workers[0].Status;
+    var active = Model.Work.Active;
+    var waiting = Model.Work.Pending.OrderBy(work => work.AdmittedAt).ThenBy(work => work.RequestId);
+    var live = active is null ? waiting.AsEnumerable() : waiting.Prepend(active);
+    var recent = Model.Work.Recent.OrderByDescending(work => work.FinishedAt).ThenBy(work => work.RequestId);
+
+    <section class="card mb-3" aria-labelledby="service-details-title">
+        <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <h2 class="h6 mb-0 text-break" id="service-details-title" title="@status.ServiceType.FullName">@status.ServiceType.Name</h2>
+            <span class="badge @LifecycleBadge(status.Lifecycle)">@LifecycleText(status.Lifecycle)</span>
+            <span class="badge @HealthBadge(status.Health)">@HealthText(status.Health)</span>
+        </div>
+        <div class="card-body">
+            <dl class="row row-cols-2 row-cols-lg-4 g-3 small mb-0">
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Schedule</dt>
+                    <dd class="fw-semibold mb-0">@ScheduleText(status.Schedule)</dd>
+                </div>
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Queue depth / capacity</dt>
+                    <dd class="fw-semibold mb-0">@QueueText(status)</dd>
+                </div>
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Active work</dt>
+                    <dd class="fw-semibold mb-0">@status.ActiveWorkCount</dd>
+                </div>
+                @if (status.Schedule == BackgroundWorkerSchedule.StartupOnly)
+                {
+                    <div class="col">
+                        <dt class="text-body-secondary fw-normal">Startup work</dt>
+                        <dd class="fw-semibold mb-0">@(status.StartupWorkCompleted ? "Finished" : "Unfinished")</dd>
+                    </div>
+                }
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Last outcome</dt>
+                    <dd class="mb-0"><span class="badge @ServicesDashboardModel.OutcomeBadge(status.LastWorkOutcome)">@ServicesDashboardModel.OutcomeText(status.LastWorkOutcome)</span></dd>
+                </div>
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Last duration</dt>
+                    <dd class="fw-semibold mb-0">@FormatDuration(status.LastWorkDuration)</dd>
+                </div>
+                <div class="col">
+                    <dt class="text-body-secondary fw-normal">Last finished (UTC)</dt>
+                    <dd class="fw-semibold mb-0">@ServicesDashboardModel.FormatTimestamp(status.LastWorkFinishedAt)</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-live-work", "Active and pending work", "No active or pending work.", live)))
+    @(await RenderPartialAsync<WorkTable, ServicesWorkTableModel>(new("services-recent-work", "Recent work", "No retained work history.", recent)))
+}
+
+@functions {
+    internal static string LifecycleText(BackgroundWorkerLifecycle lifecycle) => lifecycle == BackgroundWorkerLifecycle.NotStarted
+        ? "Not started"
+        : lifecycle.ToString();
+
+    internal static string LifecycleBadge(BackgroundWorkerLifecycle lifecycle) => lifecycle switch
+    {
+        BackgroundWorkerLifecycle.Running => "text-bg-success",
+        BackgroundWorkerLifecycle.Faulted => "text-bg-danger",
+        BackgroundWorkerLifecycle.Starting or BackgroundWorkerLifecycle.Stopping => "text-bg-warning",
+        _ => "text-bg-secondary"
+    };
+
+    internal static string HealthText(HealthStatus? health) => health?.ToString() ?? "Unrated";
+
+    internal static string HealthBadge(HealthStatus? health) => health switch
+    {
+        HealthStatus.Healthy => "text-bg-success",
+        HealthStatus.Degraded => "text-bg-warning",
+        HealthStatus.Unhealthy => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+
+    private static string ScheduleText(BackgroundWorkerSchedule schedule) => schedule switch
+    {
+        BackgroundWorkerSchedule.StartupOnly => "Startup only",
+        BackgroundWorkerSchedule.Periodic => "Periodic",
+        _ => "None"
+    };
+
+    private static string QueueText(BackgroundWorkerServiceStatus status) => status.QueueEnabled
+        ? $"{status.QueueDepth} / {status.QueueCapacity}"
+        : "—";
+
+    private static string FormatDuration(TimeSpan? value) => value is { } duration
+        ? duration.TotalMilliseconds.ToString("N1", CultureInfo.InvariantCulture) + " ms"
+        : "—";
+}

@@ -10,11 +10,8 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </summary>
 /// <example>
 /// <code>
-/// services.AddBlobStorage(options => options.WithRetention(retention =>
-/// {
-///     retention.SweepInterval = TimeSpan.FromHours(1);
-///     retention.BatchSize = 500;
-/// }));
+/// services.AddBlobStorage()
+///     .WithMaintenanceService(options =&gt; options.SweepInterval(TimeSpan.FromHours(1)).BatchSize(500));
 /// </code>
 /// </example>
 public sealed class StorageRetentionOptions

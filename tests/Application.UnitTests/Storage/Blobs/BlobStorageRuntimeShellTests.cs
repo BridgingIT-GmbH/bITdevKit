@@ -9,10 +9,14 @@ using Application.Storage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 
+/// <summary>Verifies blob storage client registration, validation, diagnostics, and provider health probes.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStorageRuntimeShellTests</code></example>
 [UnitTest("Application")]
 public class BlobStorageRuntimeShellTests
 {
+    private const string HealthCheckName = "BlobStorage";
     private static readonly BlobKey HealthProbeKey = new("__bdk", "healthcheck/probe");
 
     [Fact]
@@ -121,7 +125,7 @@ public class BlobStorageRuntimeShellTests
     }
 
     [Fact]
-    public void AddBlobStorage_WhenConfigured_RegistersRetentionBackgroundService()
+    public void AddBlobStorage_WhenConfigured_RegistersOneSharedMaintenanceWorker()
     {
         // Arrange
         var services = new ServiceCollection();
@@ -133,8 +137,9 @@ public class BlobStorageRuntimeShellTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Assert
-        var retention = serviceProvider.GetRequiredService<BlobRetentionBackgroundService>();
-        serviceProvider.GetServices<IHostedService>().ShouldContain(retention);
+        var worker = serviceProvider.GetRequiredService<BlobStorageMaintenanceService>();
+        serviceProvider.GetServices<IHostedService>().OfType<BlobStorageMaintenanceService>().Single().ShouldBeSameAs(worker);
+        serviceProvider.GetRequiredService<IBlobStorageMaintenanceQueue>().ShouldBeSameAs(worker);
     }
 
     [Fact]
@@ -185,8 +190,10 @@ public class BlobStorageRuntimeShellTests
         client.QueuedUploads.ShouldBe(0);
     }
 
+    /// <summary>Disabling blob storage omits client registrations and the blob provider health check.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~AddBlobStorage_WhenDisabled_DoesNotRegisterClientsOrBlobHealthCheck</code></example>
     [Fact]
-    public void AddBlobStorage_WhenDisabled_DoesNotRegisterRuntimeClientsOrHealthChecks()
+    public void AddBlobStorage_WhenDisabled_DoesNotRegisterClientsOrBlobHealthCheck()
     {
         // Arrange
         var provider = CreateProvider();
@@ -200,7 +207,8 @@ public class BlobStorageRuntimeShellTests
         // Assert
         serviceProvider.GetRequiredService<BlobStorageOptions>().IsEnabled.ShouldBeFalse();
         serviceProvider.GetService<IBlobStoreClientFactory>().ShouldBeNull();
-        serviceProvider.GetService<HealthCheckService>().ShouldBeNull();
+        serviceProvider.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations
+            .ShouldNotContain(registration => registration.Name == HealthCheckName);
         services.Any(descriptor => descriptor.ServiceType == typeof(BlobStoreClientRegistration)).ShouldBeFalse();
     }
 
@@ -469,6 +477,8 @@ public class BlobStorageRuntimeShellTests
         await provider.DidNotReceive().UploadAsync(Arg.Any<StoredBlobUpload>(), Arg.Any<CancellationToken>());
     }
 
+    /// <summary>The blob provider health check probes each configured client once.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~HealthCheck_WithRegisteredClients_ProbesEveryConfiguredClient</code></example>
     [Fact]
     public async Task HealthCheck_WithRegisteredClients_ProbesEveryConfiguredClient()
     {
@@ -487,15 +497,17 @@ public class BlobStorageRuntimeShellTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Act
-        var report = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
+        var report = await serviceProvider.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == HealthCheckName);
 
         // Assert
-        report.Status.ShouldBe(HealthStatus.Healthy);
-        report.Entries.Keys.Single().ShouldBe("BlobStorage");
+        report.Entries[HealthCheckName].Status.ShouldBe(HealthStatus.Healthy);
         await firstProvider.Received(1).ExistsAsync(HealthProbeKey, Arg.Any<CancellationToken>());
         await secondProvider.Received(1).ExistsAsync(HealthProbeKey, Arg.Any<CancellationToken>());
     }
 
+    /// <summary>A provider can report that the probe blob is missing and still pass the blob health check.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~HealthCheck_WithMissingProbeBlob_ReturnsHealthy</code></example>
     [Fact]
     public async Task HealthCheck_WithMissingProbeBlob_ReturnsHealthy()
     {
@@ -510,12 +522,15 @@ public class BlobStorageRuntimeShellTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Act
-        var report = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
+        var report = await serviceProvider.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == HealthCheckName);
 
         // Assert
-        report.Status.ShouldBe(HealthStatus.Healthy);
+        report.Entries[HealthCheckName].Status.ShouldBe(HealthStatus.Healthy);
     }
 
+    /// <summary>A failed provider probe makes the blob health check unhealthy and identifies the failing client.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~HealthCheck_WithProviderFailure_ReturnsUnhealthyAndReadableFailedClientNames</code></example>
     [Fact]
     public async Task HealthCheck_WithProviderFailure_ReturnsUnhealthyAndReadableFailedClientNames()
     {
@@ -534,11 +549,12 @@ public class BlobStorageRuntimeShellTests
         using var serviceProvider = services.BuildServiceProvider();
 
         // Act
-        var report = await serviceProvider.GetRequiredService<HealthCheckService>().CheckHealthAsync();
-        var entry = report.Entries["BlobStorage"];
+        var report = await serviceProvider.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(registration => registration.Name == HealthCheckName);
+        var entry = report.Entries[HealthCheckName];
 
         // Assert
-        report.Status.ShouldBe(HealthStatus.Unhealthy);
+        entry.Status.ShouldBe(HealthStatus.Unhealthy);
         entry.Description.ShouldContain("failing");
         entry.Data["failedClientCount"].ShouldBe(1);
         entry.Data["failedClients"].ShouldBeOfType<string>().ShouldBe("failing");

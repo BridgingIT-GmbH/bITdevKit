@@ -993,7 +993,7 @@ For isolated verification rather than operator recovery, `dotnet run --project t
 
 ## Refresh, warm-up, and maintenance
 
-Exactly two cache-owned hosted workers handle refresh/warm-up and maintenance/operation progress. They use the host lifecycle, `TimeProvider`, readiness gates, and existing background health monitoring. Jobs, JobScheduling, and StartupTasks are not scheduler dependencies.
+Two cache-owned hosted workers use `BackgroundWorkerService`. One handles refresh and warm-up. The other runs maintenance and advances tracked operations. Both run their work directly and use `TimeProvider`, readiness gates, and background health monitoring.
 
 Register trusted loaders with `WithRefreshLoader<T,TLoader>(alias)` or `WithBinaryRefreshLoader<TLoader>(alias)`. A typed loader implements `ICacheRefreshLoader<T>.LoadAsync`. Select its alias with `collection.Refresh(refresh => refresh.UseLoader(alias))`. Use `Warmup` to select a loader and bounded items or a `WithWarmupSource<TSource>` key-source alias.
 
@@ -1030,6 +1030,10 @@ sequenceDiagram
 ```
 
 ### Readiness and bounded warm-up
+
+With warm-up enabled and no recurring refresh or warm-up interval configured, the refresh worker uses startup-only mode. If a provider or registered loader is temporarily unready, the worker waits before checking again. Each finished startup warm-up pass stays complete while other collections wait. When all startup passes finish, the worker reports `Completed`.
+
+When a collection enables refresh or specifies a warm-up interval, the worker runs on its configured recurring schedule. A collection with startup-only warm-up still runs that warm-up pass once.
 
 ```mermaid
 sequenceDiagram
@@ -1338,7 +1342,7 @@ Use the operating system's temporary directory for isolated local Windows/Linux 
 - `IValueCodec` and [Common Serialization](common-serialization.md) for typed representation, serializer adapters, and [continuation token protection](common-serialization.md#continuation-token-protection).
 - [Results](features-results.md) for explicit cache, provider, source, and partial-operation outcomes.
 - [Requester and Notifier](features-requester-notifier.md) for the common management request pipeline used by presentation adapters.
-- [Common Utilities: storage-neutral utilities](common-utilities.md#storage-neutral-utilities) for periodic worker hosting and background-service health checks.
+- [Background workers](common-utilities.md#background-workers) for worker modes and lifecycle status.
 - [Common Options Builders: presence-aware composition](common-options-builders.md#presence-aware-composition) for explicit assignments, configuration overlays, and provenance.
 - [Common Utilities: resource capacity budgets](common-utilities.md#resource-capacity-budgets), [stream operations](common-utilities.md#stream-operations-and-temporary-files), and [ByteSize](common-utilities.md#bytesize) for capacity ownership, stream wrappers, and size formatting.
 - [Common Utilities: operation admission](common-utilities.md#hierarchical-operation-admission), [deadlines](common-utilities.md#fixed-and-transfer-deadlines), and [resource and task lifetimes](common-utilities.md#resource-lifetimes-and-owned-tasks) for shared bounded execution mechanisms. Cache adapters apply collection limits, cache errors, logging and shutdown policy.

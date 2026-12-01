@@ -1,0 +1,41 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@using BridgingIT.DevKit.Presentation.Web.Services.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Services.Dashboard.Pages
+@using RazorSlices
+@inherits RazorSlice<ServicesDashboardModel>
+@implements IUsesLayout<_DashboardLayout, DashboardLayoutModel>
+
+<div class="dashboard-page-toolbar">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("services", "Refresh services")))
+        @if (Model.Work is not null)
+        {
+            <a href="@Model.OverviewPath" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> All services
+            </a>
+        }
+    </div>
+</div>
+
+<div id="dashboard-services-content" data-content-url="@Model.ContentPath">
+    @(await RenderPartialAsync<Content, ServicesDashboardModel>(Model))
+</div>
+
+<script>
+    (() => {
+        const content = document.getElementById('dashboard-services-content');
+        window.bdkDashboard.createRefresher({
+            contentUrl: content.dataset.contentUrl,
+            contentSelector: '#dashboard-services-content',
+            statusSelector: '#services-refresh-status',
+            intervalSelector: '#services-refresh-interval',
+            refreshButtonSelector: '#services-refresh-now',
+            storageKey: 'bdk.dashboard.services.refreshInterval'
+        });
+    })();
+</script>
+
+@functions {
+    public DashboardLayoutModel LayoutModel => new() { Title = "Services" };
+}

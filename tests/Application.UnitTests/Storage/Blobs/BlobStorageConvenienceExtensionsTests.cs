@@ -631,42 +631,6 @@ public sealed class BlobStorageConvenienceExtensionsTests
     }
 
     [Fact]
-    public async Task BlobDeletePrefixMaintenanceJob_Process_DeletesByPrefixUsingNamedBlobClient()
-    {
-        // Arrange
-        var services = new ServiceCollection();
-        services.AddBlobStorage()
-            .WithInMemoryClient("reports");
-        using var serviceProvider = services.BuildServiceProvider();
-        var blobs = serviceProvider.GetRequiredService<IBlobStoreClientFactory>().CreateClient("reports");
-        await blobs.UploadTextAsync(new BlobKey("reports", "tmp/a.txt"), "a");
-        await blobs.UploadTextAsync(new BlobKey("reports", "keep/b.txt"), "b");
-        var sut = new BlobDeletePrefixMaintenanceJob(
-            NullLogger<BlobDeletePrefixMaintenanceJob>.Instance,
-            serviceProvider.GetRequiredService<IBlobStoreClientFactory>());
-        var context = new JobExecutionContextBuilder<BlobDeletePrefixMaintenanceJobData>()
-            .WithJobName("blob-delete-prefix")
-            .WithData(new BlobDeletePrefixMaintenanceJobData
-            {
-                StoreName = "reports",
-                Container = "reports",
-                Prefix = "tmp/"
-            })
-            .Build();
-
-        // Act
-        var result = await sut.ExecuteAsync(context);
-        var remaining = await blobs.ListAllAsync(new BlobQuery { Container = "reports", Prefix = "keep/" });
-
-        // Assert
-        result.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, result.Errors.Select(e => e.Message)));
-        context.Items["CandidateCount"].ShouldBe(1);
-        context.Items["DeletedCount"].ShouldBe(1);
-        context.Items["DryRun"].ShouldBe(false);
-        remaining.Value.Select(item => item.Key.Name).ShouldBe(["keep/b.txt"]);
-    }
-
-    [Fact]
     public async Task FileMonitoringLocationScanJob_ExecuteAsync_ScansLocationWithTypedData()
     {
         // Arrange

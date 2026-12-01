@@ -130,8 +130,7 @@ public static class ServiceCollectionExtensions
         {
             services.AddHostedService(sp => sp.GetRequiredService<CacheMaintenanceService>());
             services.AddHostedService(sp => sp.GetRequiredService<CacheRefreshService>());
-            services.TryAddBackgroundServiceHealthCheck<CacheMaintenanceService>(nameof(CacheMaintenanceService), tags: ["background", "caching"]);
-            services.TryAddBackgroundServiceHealthCheck<CacheRefreshService>(nameof(CacheRefreshService), tags: ["background", "caching"]);
+            services.TryAddBackgroundWorkerHealthCheck();
         }
 
         return builder;

@@ -9,7 +9,6 @@ using BridgingIT.DevKit.Application.Storage;
 using BridgingIT.DevKit.Common;
 using Configuration;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Hosting;
 
 /// <summary>
 /// Provides service-collection extensions for registering named blob-store clients.
@@ -51,11 +50,7 @@ public static partial class ServiceCollectionExtensions
         services.TryAddBlobStorageDiagnostics();
         services.TryAddBlobStorageMcpHandler();
         services.TryAddSingleton(TimeProvider.System);
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, BlobRetentionBackgroundService>());
-        services.TryAddSingleton(sp => sp
-            .GetServices<IHostedService>()
-            .OfType<BlobRetentionBackgroundService>()
-            .Single());
+        services.AddBackgroundWorker<BlobStorageMaintenanceService, IBlobStorageMaintenanceQueue>();
 
         return new BlobStorageBuilderContext(services, options, configuration);
     }

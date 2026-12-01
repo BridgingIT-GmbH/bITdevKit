@@ -4,6 +4,7 @@ using Application.Storage;
 using Infrastructure.FileSystem;
 using Infrastructure.FileSystem.Probes;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 public sealed class LocalFileSystemFactAttribute : FactAttribute
 {
@@ -94,6 +95,8 @@ public sealed class FileSystemBufferedBlobContractTests : FileSystemBlobContract
     protected override FileSystemStorageDurability Durability => FileSystemStorageDurability.Buffered;
 }
 
+/// <summary>Verifies local filesystem storage contracts for blob and document providers.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~FileSystemProviderTests</code></example>
 public sealed class FileSystemProviderTests
 {
     [LocalFileSystemFact]
@@ -291,14 +294,16 @@ public sealed class FileSystemProviderTests
     }
 
     [LocalFileSystemFact]
-    public async Task NamedRegistrations_ExistingRetentionWorkers_DeleteOnlyExpiredRecords()
+    public async Task NamedRegistrations_MaintenanceWorkers_DeleteOnlyExpiredRecords()
     {
         using var root = new OwnedFileSystemRoot();
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddSingleton(Substitute.For<Microsoft.Extensions.Hosting.IHostApplicationLifetime>());
-        services.AddBlobStorage().WithFileSystemClient("local", root.Path);
-        services.AddDocumentStorage().WithFileSystemClient<TestDocument>(root.Path);
+        var applicationLifetime = Substitute.For<IHostApplicationLifetime>();
+        applicationLifetime.ApplicationStarted.Returns(new CancellationToken(canceled: true));
+        services.AddSingleton(applicationLifetime);
+        services.AddBlobStorage().WithMaintenanceService(o => o.AutomaticSweeps(false)).WithFileSystemClient("local", root.Path);
+        services.AddDocumentStorage().WithMaintenanceService(o => o.AutomaticSweeps(false)).WithFileSystemClient<TestDocument>(root.Path);
         using var container = services.BuildServiceProvider();
         var blob = container.GetRequiredService<IBlobStoreClientFactory>().CreateClient("local");
         var document = container.GetRequiredService<IDocumentStoreClient<TestDocument>>();
@@ -306,23 +311,48 @@ public sealed class FileSystemProviderTests
         var documentKey = new DocumentKey("catalog", "expired");
         (await blob.UploadAsync(new() { Key = key, Content = new MemoryStream([1]), ExpiresAt = DateTimeOffset.UtcNow.AddDays(-1) })).IsSuccess.ShouldBeTrue();
         (await document.UpsertAsync(documentKey, new(), new() { Expiration = ExpirationChange.At(DateTimeOffset.UtcNow.AddDays(-1)) })).IsSuccess.ShouldBeTrue();
-        var blobSweep = await container.GetRequiredService<BlobRetentionBackgroundService>().SweepOnceAsync();
-        var documentSweep = await container.GetRequiredService<DocumentRetentionBackgroundService>().SweepOnceAsync();
-        blobSweep.IsSuccess.ShouldBeTrue();
-        blobSweep.Value.DeletedCount.ShouldBe(1);
-        documentSweep.IsSuccess.ShouldBeTrue();
-        documentSweep.Value.Sum(s => s.DeletedCount).ShouldBe(1);
+        var blobWorker = container.GetRequiredService<BlobStorageMaintenanceService>();
+        var documentWorker = container.GetRequiredService<DocumentStorageMaintenanceService>();
+        await blobWorker.StartAsync(CancellationToken.None);
+        try
+        {
+            await documentWorker.StartAsync(CancellationToken.None);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            while (!blobWorker.GetStatus().IsRunning || !documentWorker.GetStatus().IsRunning)
+            {
+                await Task.Delay(1, timeout.Token);
+            }
+
+            var admittedBlob = container.GetRequiredService<IBlobStorageMaintenanceQueue>().EnqueueRetentionSweep();
+            var admittedDocument = container.GetRequiredService<IDocumentStorageMaintenanceQueue>().EnqueueRetentionSweep();
+            admittedBlob.IsSuccess.ShouldBeTrue();
+            admittedDocument.IsSuccess.ShouldBeTrue();
+            var blobSweep = await admittedBlob.Value.Completion.WaitAsync(timeout.Token);
+            var documentSweep = await admittedDocument.Value.Completion.WaitAsync(timeout.Token);
+            blobSweep.IsSuccess.ShouldBeTrue();
+            blobSweep.Value.DeletedCount.ShouldBe(1);
+            documentSweep.IsSuccess.ShouldBeTrue();
+            documentSweep.Value.Sum(s => s.DeletedCount).ShouldBe(1);
+        }
+        finally
+        {
+            await documentWorker.StopAsync(CancellationToken.None);
+            await blobWorker.StopAsync(CancellationToken.None);
+        }
+
         (await blob.ExistsAsync(key)).Value.ShouldBeFalse();
         (await document.ExistsAsync(documentKey)).Value.ShouldBeFalse();
     }
 
+    /// <summary>Pages through each canonical key once in ordinal order when two writes differ by case.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~DocumentPaging_CaseInsensitiveKeysAndFixedCutoff</code></example>
     [LocalFileSystemFact]
-    public async Task DocumentPaging_OrdinalKeysAndFixedCutoff_TraversesUnchangedDatasetOnce()
+    public async Task DocumentPaging_CaseInsensitiveKeysAndFixedCutoff_ReturnsDistinctKeysInOrdinalOrder()
     {
         using var root = new OwnedFileSystemRoot();
         var sut = new FileSystemDocumentStoreProvider(root.Options);
         var type = DocumentTypeIdentity.For<TestDocument>();
-        var names = new[]
+        var rowKeys = new[]
         {
             "a",
             "A",
@@ -330,11 +360,11 @@ public sealed class FileSystemProviderTests
             "文件",
             "a/b",
             "a\\b"
-        }.Order(StringComparer.Ordinal).ToArray();
+        };
 
-        foreach (var name in names)
+        foreach (var rowKey in rowKeys)
         {
-            (await sut.UpsertAsync(type, new() { Key = new("part", name), Content = [1] })).IsSuccess.ShouldBeTrue();
+            (await sut.UpsertAsync(type, new() { Key = new("part", rowKey), Content = [1] })).IsSuccess.ShouldBeTrue();
         }
 
         var cutoff = DateTimeOffset.UtcNow;
@@ -348,7 +378,7 @@ public sealed class FileSystemProviderTests
             token = page.Value.ContinuationToken;
         }
         while (token is not null);
-        actual.ShouldBe(names);
+        actual.ShouldBe(["a", "a/b", "a\\b", "é", "文件"]);
     }
 
     [LocalFileSystemFact]

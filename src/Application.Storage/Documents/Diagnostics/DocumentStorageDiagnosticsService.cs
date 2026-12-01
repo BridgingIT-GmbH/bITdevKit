@@ -13,7 +13,7 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// <example><code>var result = await service.CaptureAsync(cancellationToken);</code></example>
 public sealed class DocumentStorageDiagnosticsService(
     IDocumentStoreClientFactory factory,
-    DocumentRetentionBackgroundService retentionService,
+    DocumentStorageMaintenanceService maintenanceService,
     TimeProvider timeProvider)
     : IDocumentStorageDiagnosticsService
 {
@@ -51,7 +51,7 @@ public sealed class DocumentStorageDiagnosticsService(
                 Capabilities = descriptor.Capabilities,
                 MaxStoredDocumentSize = descriptor.Capabilities.MaxStoredDocumentSize,
                 TransformIdentifiers = descriptor.TransformIdentifiers,
-                LastRetentionOutcome = retentionService.GetLastOutcome(descriptor.ClientId),
+                LastRetentionOutcome = maintenanceService.GetLastOutcome(descriptor.ClientId),
                 IsHealthy = health.IsSuccess,
                 HealthDetail = health.IsSuccess ? "Healthy" : health.Messages?.LastOrDefault() ?? health.Errors?.FirstOrDefault()?.Message ?? "Probe failed"
             });

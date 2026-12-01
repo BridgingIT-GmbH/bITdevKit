@@ -10,7 +10,8 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </summary>
 /// <example>
 /// <code>
-/// var summary = await service.SweepOnceAsync();
+/// var admitted = queue.EnqueueRetentionSweep();
+/// if (admitted.IsSuccess) { var summary = await admitted.Value.Completion; }
 /// </code>
 /// </example>
 public sealed class BlobRetentionSweepSummary

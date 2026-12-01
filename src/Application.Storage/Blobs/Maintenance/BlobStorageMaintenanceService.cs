@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 /// <summary>
-/// Runs provider-native expired blob sweeps in the background.
+/// Runs bounded prefix deletes and provider-native expiration sweeps for blob storage.
 /// </summary>
 /// <remarks>
 /// The service is safe to register even when no configured provider supports retention sweeping. Each provider is
@@ -20,58 +20,91 @@ using Microsoft.Extensions.Logging.Abstractions;
 /// </remarks>
 /// <example>
 /// <code>
-/// services.AddBlobStorage(options => options.WithRetention(retention => retention.SweepInterval = TimeSpan.FromHours(1)));
+/// services.AddBlobStorage().WithMaintenanceService(o =&gt; o.SweepInterval(TimeSpan.FromHours(1)));
 /// </code>
 /// </example>
-/// <remarks>
-/// Initializes a new instance of the <see cref="BlobRetentionBackgroundService" /> class.
-/// </remarks>
 /// <param name="scopeFactory">The root scope factory used to resolve keyed providers.</param>
 /// <param name="registrations">The configured blob-store client registrations.</param>
 /// <param name="options">The blob-storage options.</param>
 /// <param name="applicationLifetime">The host application lifetime.</param>
 /// <param name="timeProvider">The time provider used for deterministic scheduling.</param>
 /// <param name="loggerFactory">The logger factory.</param>
-/// <example>
-/// <code>
-/// var service = serviceProvider.GetRequiredService&lt;BlobRetentionBackgroundService&gt;();
-/// </code>
-/// </example>
-public sealed partial class BlobRetentionBackgroundService(
+/// <param name="permalinkQueue">The optional queue for permalink change notifications.</param>
+public sealed partial class BlobStorageMaintenanceService(
     IServiceScopeFactory scopeFactory,
     IEnumerable<BlobStoreClientRegistration> registrations,
     BlobStorageOptions options,
     IHostApplicationLifetime applicationLifetime,
     TimeProvider timeProvider = null,
     ILoggerFactory loggerFactory = null,
-    IStoragePermalinkChangeQueue permalinkQueue = null) : PeriodicBackgroundService(
-        new()
-        {
-            StartupDelay = options.Retention.StartupDelay,
-            Interval = options.Retention.SweepInterval,
-            StopTimeout = options.Retention.StopTimeout
-        },
+    IStoragePermalinkChangeQueue permalinkQueue = null) : StorageMaintenanceBackgroundService(
+        (options ?? throw new ArgumentNullException(nameof(options))).GetMaintenanceServiceOptions(),
+        options.IsEnabled,
+        scopeFactory,
         applicationLifetime,
-        timeProvider)
+        (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<BlobStorageMaintenanceService>(),
+        timeProvider), IBlobStorageMaintenanceQueue
 {
+    private static readonly BackgroundWorkOperation<ValueTuple, BlobRetentionSweepSummary> Sweep = new(
+        "blob-retention-sweep",
+        static (services, _, token) => services.GetRequiredService<BlobStorageMaintenanceService>().SweepOnceAsync(token));
+
+    private static readonly BackgroundWorkOperation<BlobDeletePrefixMaintenanceRequest, BlobDeletePrefixResult> DeletePrefix = new(
+        "blob-delete-prefix",
+        DeletePrefixAsync);
+
     private readonly IServiceScopeFactory scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
     private readonly IReadOnlyList<BlobStoreClientRegistration> registrations = registrations?.OrderBy(registration => registration.Name, StringComparer.OrdinalIgnoreCase).ToArray() ?? [];
-    private readonly BlobStorageOptions options = options ?? new BlobStorageOptions();
-    private readonly ILogger<BlobRetentionBackgroundService> logger = (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<BlobRetentionBackgroundService>();
+    private readonly ILogger<BlobStorageMaintenanceService> logger = (loggerFactory ?? NullLoggerFactory.Instance).CreateLogger<BlobStorageMaintenanceService>();
     private readonly string workerId = $"{Environment.MachineName}:{Guid.NewGuid():N}";
-    /// <summary>
-    /// Performs one retention sweep across configured providers.
-    /// </summary>
-    /// <param name="cancellationToken">The token used to cancel the sweep.</param>
-    /// <returns>A result containing the sweep summary.</returns>
-    /// <example>
-    /// <code>
-    /// var summary = await service.SweepOnceAsync(cancellationToken);
-    /// </code>
-    /// </example>
-    public async Task<Result<BlobRetentionSweepSummary>> SweepOnceAsync(CancellationToken cancellationToken = default)
+
+    /// <inheritdoc />
+    public Result<BackgroundWorkReceipt<BlobDeletePrefixResult>> EnqueueBlobDeletePrefix(BlobDeletePrefixMaintenanceRequest request)
     {
-        var validation = this.options.Retention.Validate();
+        if (request is null || string.IsNullOrWhiteSpace(request.StoreName) || string.IsNullOrWhiteSpace(request.Container) ||
+            request.Options is null || request.Options.MaxItems is null or <= 0 || request.Options.Take is <= 0)
+        {
+            return Result<BackgroundWorkReceipt<BlobDeletePrefixResult>>.Failure(
+                new BlobStoreValidationError("A named store, container, and positive MaxItems are required. Take must be positive when supplied."));
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Prefix) && !request.Options.AllowFullScan)
+        {
+            return Result<BackgroundWorkReceipt<BlobDeletePrefixResult>>.Failure(
+                new BlobStoreQueryTooBroadError("A nonblank prefix is required unless a full scan is approved."));
+        }
+
+        return this.Enqueue(DeletePrefix, request, request.WorkOptions);
+    }
+
+    /// <inheritdoc />
+    public Result<BackgroundWorkReceipt<BlobRetentionSweepSummary>> EnqueueRetentionSweep(BackgroundWorkOptions workOptions = null) =>
+        this.Enqueue(Sweep, default, workOptions);
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => Sweep.Name;
+
+    /// <inheritdoc />
+    protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
+        this.ExecuteAutomaticAsync(Sweep, default, cancellationToken);
+
+    private static async Task<Result<BlobDeletePrefixResult>> DeletePrefixAsync(
+        IServiceProvider services, BlobDeletePrefixMaintenanceRequest request, CancellationToken cancellationToken)
+    {
+        var factory = services.GetService<IBlobStoreClientFactory>();
+        if (factory is null || !factory.GetRegistrations().Any(registration =>
+            string.Equals(registration.Name, request.StoreName, StringComparison.OrdinalIgnoreCase)))
+        {
+            return Result<BlobDeletePrefixResult>.Failure(new NotFoundError("The requested blob store is not registered."));
+        }
+
+        return await factory.CreateClient(request.StoreName)
+            .DeleteByPrefixAsync(request.Container, request.Prefix, request.Options, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task<Result<BlobRetentionSweepSummary>> SweepOnceAsync(CancellationToken cancellationToken)
+    {
+        var validation = this.RetentionOptions.Validate();
         if (validation.IsFailure)
         {
             return Result<BlobRetentionSweepSummary>.Failure(validation);
@@ -88,7 +121,7 @@ public sealed partial class BlobRetentionBackgroundService(
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            using var scope = this.scopeFactory.CreateScope();
+            await using var scope = this.scopeFactory.CreateAsyncScope();
             var provider = scope.ServiceProvider.GetKeyedService<IBlobStoreProvider>(registration.Name)
                 as IBlobStoreRetentionProvider;
             if (provider is null)
@@ -104,9 +137,9 @@ public sealed partial class BlobRetentionBackgroundService(
                 ProviderName = registration.ProviderName,
                 StartedAt = started,
                 ExpiresOnOrBefore = started,
-                BatchSize = this.options.Retention.BatchSize,
-                MaxBatches = this.options.Retention.MaxBatchesPerStore,
-                BatchDelay = this.options.Retention.BatchDelay,
+                BatchSize = this.RetentionOptions.BatchSize,
+                MaxBatches = this.RetentionOptions.MaxBatchesPerStore,
+                BatchDelay = this.RetentionOptions.BatchDelay,
                 WorkerId = this.workerId
             };
 
@@ -171,38 +204,6 @@ public sealed partial class BlobRetentionBackgroundService(
                 $"Blob retention sweep failed for client(s): {string.Join(", ", summary.FailedClientNames)}."));
     }
 
-    /// <inheritdoc />
-    protected override bool IsEnabled => this.options.IsEnabled && this.options.Retention.Enabled;
-
-    /// <inheritdoc />
-    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
-        await this.RunSweepSafelyAsync(cancellationToken).ConfigureAwait(false);
-
-    /// <inheritdoc />
-    public override async Task StopAsync(CancellationToken cancellationToken)
-    {
-        LogServiceStopping(this.logger, Constants.LogKey, this.workerId);
-
-        await base.StopAsync(cancellationToken).ConfigureAwait(false);
-        LogServiceStopped(this.logger, Constants.LogKey, this.workerId);
-    }
-
-    private async Task RunSweepSafelyAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            await this.SweepOnceAsync(cancellationToken).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            LogBackgroundSweepFailed(this.logger, exception, Constants.LogKey, exception.Message);
-        }
-    }
-
     [LoggerMessage(0, LogLevel.Debug, "[{LogKey}] blob retention sweep starting (workerId={WorkerId}, clientCount={ClientCount}, cutoff={Cutoff})")]
     private static partial void LogSweepStarting(ILogger logger, string logKey, string workerId, int clientCount, DateTimeOffset cutoff);
 
@@ -221,24 +222,4 @@ public sealed partial class BlobRetentionBackgroundService(
     [LoggerMessage(5, LogLevel.Debug, "[{LogKey}] blob retention sweep completed (workerId={WorkerId}, clientCount={ClientCount}, supportedClientCount={SupportedClientCount}, deleted={DeletedCount}, failedClientCount={FailedClientCount})")]
     private static partial void LogSweepCompleted(ILogger logger, string logKey, string workerId, int clientCount, int supportedClientCount, int deletedCount, int failedClientCount);
 
-    [LoggerMessage(6, LogLevel.Debug, "[{LogKey}] blob retention background service disabled (blobStorageEnabled={BlobStorageEnabled}, retentionEnabled={RetentionEnabled})")]
-    private static partial void LogServiceDisabled(ILogger logger, string logKey, bool blobStorageEnabled, bool retentionEnabled);
-
-    [LoggerMessage(7, LogLevel.Information, "[{LogKey}] blob retention background service stopping (workerId={WorkerId})")]
-    private static partial void LogServiceStopping(ILogger logger, string logKey, string workerId);
-
-    [LoggerMessage(8, LogLevel.Information, "[{LogKey}] blob retention background service stopped (workerId={WorkerId})")]
-    private static partial void LogServiceStopped(ILogger logger, string logKey, string workerId);
-
-    [LoggerMessage(9, LogLevel.Debug, "[{LogKey}] blob retention startup delayed by {Delay}ms (workerId={WorkerId})")]
-    private static partial void LogStartupDelayed(ILogger logger, string logKey, double delay, string workerId);
-
-    [LoggerMessage(10, LogLevel.Information, "[{LogKey}] blob retention background service starting (workerId={WorkerId}, sweepInterval={SweepInterval}ms, batchSize={BatchSize}, maxBatches={MaxBatches})")]
-    private static partial void LogServiceStarting(ILogger logger, string logKey, string workerId, double sweepInterval, int batchSize, int maxBatches);
-
-    [LoggerMessage(11, LogLevel.Error, "[{LogKey}] blob retention background service failed unexpectedly: {ErrorMessage}")]
-    private static partial void LogServiceFailedUnexpectedly(ILogger logger, Exception exception, string logKey, string errorMessage);
-
-    [LoggerMessage(12, LogLevel.Warning, "[{LogKey}] blob retention background sweep failed; the service will retry on the next interval: {ErrorMessage}")]
-    private static partial void LogBackgroundSweepFailed(ILogger logger, Exception exception, string logKey, string errorMessage);
 }

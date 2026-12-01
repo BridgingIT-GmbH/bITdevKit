@@ -6,12 +6,17 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 using System.Collections.Concurrent;
 using Application.Storage;
 
+/// <summary>Verifies batch upload validation, concurrency, and per-item outcomes.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobUploadManyTests</code></example>
 [UnitTest("Application")]
 public sealed class BlobUploadManyTests
 {
+    /// <summary>A batch attempts every upload at the configured concurrency and returns outcomes in input order.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~UploadManyAsync_ItemFailure_AttemptsEveryItemWithinBoundAndRetainsInputOrder</code></example>
     [Fact]
     public async Task UploadManyAsync_ItemFailure_AttemptsEveryItemWithinBoundAndRetainsInputOrder()
     {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         var provider = Provider();
         var firstStarted = Signal();
         var releaseFirst = Signal();
@@ -23,6 +28,7 @@ public sealed class BlobUploadManyTests
         provider.UploadAsync(Arg.Any<StoredBlobUpload>(), Arg.Any<CancellationToken>()).Returns(async call =>
         {
             var upload = call.Arg<StoredBlobUpload>();
+            var cancellationToken = call.Arg<CancellationToken>();
             var index = int.Parse(upload.Key.Name);
             var concurrent = Interlocked.Increment(ref active);
             int previous;
@@ -37,7 +43,11 @@ public sealed class BlobUploadManyTests
                 if (index == 0)
                 {
                     firstStarted.TrySetResult();
-                    await releaseFirst.Task.WaitAsync(call.Arg<CancellationToken>());
+                    await releaseFirst.Task.WaitAsync(cancellationToken);
+                }
+                else
+                {
+                    await firstStarted.Task.WaitAsync(cancellationToken);
                 }
 
                 return index == 1 ? Result<StoredBlobInfo>.Failure(new BlobStoreProviderError("Expected failure")) : Success(upload);
@@ -58,9 +68,8 @@ public sealed class BlobUploadManyTests
         var pending = sut.UploadManyAsync(uploads, new()
         {
             MaxConcurrency = 2
-        });
-        await firstStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        await othersFinished.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        }, timeout.Token);
+        await othersFinished.Task.WaitAsync(timeout.Token);
         pending.IsCompleted.ShouldBeFalse();
         releaseFirst.TrySetResult();
         var result = await pending;

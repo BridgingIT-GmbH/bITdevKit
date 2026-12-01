@@ -108,10 +108,10 @@ public sealed class StorageCommonUtilitiesTests
     }
 
     [Fact]
-    public async Task PeriodicBackgroundService_WaitsForStartupAndRunsOneIterationAtATime()
+    public async Task BackgroundWorkerService_WaitsForStartupAndRunsOneIterationAtATime()
     {
         var lifetime = new TestApplicationLifetime();
-        var service = new TestPeriodicService(lifetime);
+        using var service = new TestPeriodicService(lifetime);
 
         await service.StartAsync(CancellationToken.None);
         await Task.Delay(25);
@@ -125,11 +125,11 @@ public sealed class StorageCommonUtilitiesTests
     }
 
     [Fact]
-    public async Task PeriodicBackgroundService_ExposesUnexpectedIterationFailure()
+    public async Task BackgroundWorkerService_ExposesUnexpectedIterationFailure()
     {
         var lifetime = new TestApplicationLifetime();
         lifetime.Start();
-        var service = new TestPeriodicService(lifetime, fail: true);
+        using var service = new TestPeriodicService(lifetime, fail: true);
 
         await service.StartAsync(CancellationToken.None);
 
@@ -143,7 +143,7 @@ public sealed class StorageCommonUtilitiesTests
     }
 
     private sealed class TestPeriodicService(IHostApplicationLifetime lifetime, bool fail = false)
-        : PeriodicBackgroundService(
+        : BackgroundWorkerService(
             new()
             {
                 Interval = TimeSpan.FromMilliseconds(10),

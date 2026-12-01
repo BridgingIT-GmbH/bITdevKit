@@ -35,6 +35,9 @@ public sealed class CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess 
         (c.Options.Refresh.Enabled || c.Options.Warmup.Enabled));
 
     /// <inheritdoc />
+    protected override bool ShouldRetryStartupWork => !warmup.StartupPassesCompleted;
+
+    /// <inheritdoc />
     protected override async Task<IReadOnlyList<CacheWorkerOutcome>> ExecuteSweepAsync(CancellationToken cancellationToken)
     {
         this.remainingCandidates = this.Catalog.Options.Limits.MaxRefreshCandidates;
@@ -43,17 +46,6 @@ public sealed class CacheRefreshService(CacheCatalog catalog, CacheWorkerAccess 
         var offset = bindings.Length == 0 ? 0 : (int)((uint)Interlocked.Increment(ref this.nextCollection) % (uint)bindings.Length);
         var tasks = Enumerable.Range(0, bindings.Length).Select(index => this.SweepCollectionAsync(bindings[(index + offset) % bindings.Length], cancellationToken)).ToArray();
         return Array.AsReadOnly(await Task.WhenAll(tasks).ConfigureAwait(false));
-    }
-
-    /// <inheritdoc />
-    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken)
-    {
-        await base.ExecuteIterationAsync(cancellationToken).ConfigureAwait(false);
-        if (!this.Catalog.Collections.Values.Any(c => c.Options.Enabled && (c.Options.Refresh.Enabled || c.Options.Warmup.Enabled && c.Options.Warmup.Interval.HasValue)) &&
-            warmup.StartupPassesCompleted)
-        {
-            await Task.Delay(Timeout.InfiniteTimeSpan, this.TimeProvider, cancellationToken).ConfigureAwait(false);
-        }
     }
 
     private async Task<CacheWorkerOutcome> SweepCollectionAsync(CacheCollectionBinding binding, CancellationToken cancellationToken)

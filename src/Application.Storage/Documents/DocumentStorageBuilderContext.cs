@@ -40,6 +40,17 @@ public sealed class DocumentStorageBuilderContext(
     /// <summary>Gets top-level Document Storage options.</summary>
     public DocumentStorageOptions Options { get; } = options ?? new();
 
+    /// <summary>Configures the document maintenance worker and its automatic sweeps.</summary>
+    /// <param name="configure">The maintenance configuration callback.</param>
+    /// <returns>The current document storage builder.</returns>
+    /// <example><code>services.AddDocumentStorage().WithMaintenanceService(o =&gt; o.AutomaticSweeps(false));</code></example>
+    public DocumentStorageBuilderContext WithMaintenanceService(Action<StorageMaintenanceServiceOptionsBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(new(this.Options.GetMaintenanceServiceOptions()));
+        return this;
+    }
+
     /// <summary>Gets optional application configuration.</summary>
     public IConfiguration Configuration { get; } = configuration;
 

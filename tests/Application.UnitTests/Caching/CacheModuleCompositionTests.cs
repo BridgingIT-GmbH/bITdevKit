@@ -9,7 +9,9 @@ using System.Text;
 using BridgingIT.DevKit.Application.Caching;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 
 /// <summary>Checks modular startup contributions, configuration precedence, lazy activation, and catalog finalization.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~CacheModuleCompositionTests</code></example>
@@ -53,6 +55,8 @@ public sealed class CacheModuleCompositionTests
         var workers = provider.GetServices<IHostedService>().ToArray();
         workers.OfType<CacheMaintenanceService>().ShouldHaveSingleItem().ShouldBeSameAs(provider.GetRequiredService<CacheMaintenanceService>());
         workers.OfType<CacheRefreshService>().ShouldHaveSingleItem().ShouldBeSameAs(provider.GetRequiredService<CacheRefreshService>());
+        provider.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations.ShouldHaveSingleItem()
+            .Name.ShouldBe("BackgroundWorkers");
     }
 
     /// <summary>Separate host containers keep different builders, catalogs, resource accounts, and in-memory entries.</summary>

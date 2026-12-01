@@ -8,36 +8,41 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-/// <summary>Runs monitored, bounded provider-native physical cleanup for expired documents.</summary>
+/// <summary>Runs bounded query deletions and provider-native expiration sweeps for document storage.</summary>
 /// <param name="scopeFactory">The root scope factory used to resolve each keyed client in a fresh owned scope.</param>
 /// <param name="options">The top-level feature and shared retention scheduling options.</param>
 /// <param name="descriptors">The immutable named client registrations considered by each sweep.</param>
 /// <param name="applicationLifetime">The host lifetime used to delay scheduling until application startup completes.</param>
 /// <param name="timeProvider">The clock used for scheduling and expiration cutoffs.</param>
 /// <param name="logger">The typed logger used for non-sensitive sweep outcomes.</param>
+/// <param name="permalinkQueue">The optional queue for permalink change notifications.</param>
 /// <remarks>
 /// Unsupported providers are skipped. Retention-capable providers are resolved from the same container-owned client graph
 /// used by application operations, preventing duplicate providers and respecting configured lifetimes. Scheduling is
-/// serialized and monitored by <see cref="PeriodicBackgroundService" />.
+/// serialized and monitored by <see cref="BackgroundWorkerService" />.
 /// </remarks>
-/// <example><code>var result = await service.SweepOnceAsync(cancellationToken);</code></example>
-public sealed class DocumentRetentionBackgroundService(
+/// <example><code>var admitted = service.EnqueueRetentionSweep();</code></example>
+public sealed class DocumentStorageMaintenanceService(
     IServiceScopeFactory scopeFactory,
     DocumentStorageOptions options,
     IEnumerable<DocumentStoreClientDescriptor> descriptors,
     IHostApplicationLifetime applicationLifetime,
     TimeProvider timeProvider,
-    ILogger<DocumentRetentionBackgroundService> logger,
-    IStoragePermalinkChangeQueue permalinkQueue = null) : PeriodicBackgroundService(
-        new()
-        {
-            StartupDelay = options.Retention.StartupDelay,
-            Interval = options.Retention.SweepInterval,
-            StopTimeout = options.Retention.StopTimeout
-        },
+    ILogger<DocumentStorageMaintenanceService> logger,
+    IStoragePermalinkChangeQueue permalinkQueue = null) : StorageMaintenanceBackgroundService(
+        (options ?? throw new ArgumentNullException(nameof(options))).GetMaintenanceServiceOptions(),
+        options.IsEnabled,
+        scopeFactory,
         applicationLifetime,
-        timeProvider)
+        logger,
+        timeProvider), IDocumentStorageMaintenanceQueue
 {
+    private static readonly BackgroundWorkOperation<ValueTuple, IReadOnlyList<DocumentRetentionSweepResult>> Sweep = new(
+        "document-retention-sweep",
+        static (services, _, token) => services.GetRequiredService<DocumentStorageMaintenanceService>().SweepOnceAsync(token));
+
+    private readonly IServiceScopeFactory scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
+    private readonly ILogger<DocumentStorageMaintenanceService> logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IReadOnlyList<DocumentStoreClientDescriptor> descriptors = descriptors?.ToArray() ?? [];
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, DocumentRetentionDiagnostics> outcomes = new(StringComparer.OrdinalIgnoreCase);
 
@@ -48,13 +53,34 @@ public sealed class DocumentRetentionBackgroundService(
     public DocumentRetentionDiagnostics GetLastOutcome(string clientId) =>
         string.IsNullOrWhiteSpace(clientId) ? null : this.outcomes.GetValueOrDefault(clientId);
 
-    /// <summary>Executes one bounded retention sweep across all retention-capable registered named clients.</summary>
-    /// <param name="cancellationToken">The token used to cancel provider cleanup and inter-batch delays.</param>
-    /// <returns>A result containing one sweep result per supported provider, in descriptor order.</returns>
-    /// <example><code>var result = await service.SweepOnceAsync(cancellationToken);</code></example>
-    public async Task<Result<IReadOnlyList<DocumentRetentionSweepResult>>> SweepOnceAsync(CancellationToken cancellationToken = default)
+    /// <inheritdoc />
+    public Result<BackgroundWorkReceipt<DocumentBatchResult<DocumentKey>>> EnqueueDeleteByQuery<T>(
+        DocumentDeleteByQueryMaintenanceRequest<T> request) where T : class, new()
     {
-        var validation = options.Retention.Validate();
+        if (request is null || request.Query is null || string.IsNullOrWhiteSpace(request.ClientName) ||
+            request.Options is null || request.Options.MaxItems <= 0 || request.Query.Take is <= 0)
+        {
+            return Result<BackgroundWorkReceipt<DocumentBatchResult<DocumentKey>>>.Failure(new DocumentStoreInvalidQueryError(
+                "A named client, query, and positive MaxItems are required. Query Take must be positive when supplied."));
+        }
+
+        return this.Enqueue(DeleteByQuery<T>.Operation, request, request.WorkOptions);
+    }
+
+    /// <inheritdoc />
+    public Result<BackgroundWorkReceipt<IReadOnlyList<DocumentRetentionSweepResult>>> EnqueueRetentionSweep(BackgroundWorkOptions workOptions = null) =>
+        this.Enqueue(Sweep, default, workOptions);
+
+    /// <inheritdoc />
+    protected override string AutomaticOperationName => Sweep.Name;
+
+    /// <inheritdoc />
+    protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
+        this.ExecuteAutomaticAsync(Sweep, default, cancellationToken);
+
+    private async Task<Result<IReadOnlyList<DocumentRetentionSweepResult>>> SweepOnceAsync(CancellationToken cancellationToken)
+    {
+        var validation = this.RetentionOptions.Validate();
         if (validation.IsFailure)
         {
             return Result<IReadOnlyList<DocumentRetentionSweepResult>>.Failure(validation);
@@ -63,7 +89,8 @@ public sealed class DocumentRetentionBackgroundService(
         var results = new List<DocumentRetentionSweepResult>();
         foreach (var descriptor in this.descriptors)
         {
-            await using var scope = scopeFactory.CreateAsyncScope();
+            cancellationToken.ThrowIfCancellationRequested();
+            await using var scope = this.scopeFactory.CreateAsyncScope();
             var key = new DocumentStoreServiceKey(descriptor.DocumentType, descriptor.Name);
             var provider = scope.ServiceProvider.GetRequiredKeyedService<IDocumentStoreProvider>(key);
             if (provider is not IDocumentStoreRetentionProvider retention)
@@ -76,9 +103,9 @@ public sealed class DocumentRetentionBackgroundService(
             {
                 DocumentType = descriptor.TypeIdentity,
                 VisibilityCutoff = sweepStartedAt,
-                BatchSize = options.Retention.BatchSize,
-                MaxBatches = options.Retention.MaxBatchesPerStore,
-                BatchDelay = options.Retention.BatchDelay
+                BatchSize = this.RetentionOptions.BatchSize,
+                MaxBatches = this.RetentionOptions.MaxBatchesPerStore,
+                BatchDelay = this.RetentionOptions.BatchDelay
             }, cancellationToken);
             if (result.IsFailure)
             {
@@ -88,7 +115,7 @@ public sealed class DocumentRetentionBackgroundService(
                     IsSuccess = false,
                     Detail = result.Errors.FirstOrDefault()?.Message ?? "Retention sweep failed."
                 };
-                logger.LogWarning("[DocumentStorage] retention sweep failed (clientName={ClientName}, provider={Provider})", descriptor.Name, descriptor.ProviderName);
+                this.logger.LogWarning("[DocumentStorage] retention sweep failed (clientName={ClientName}, provider={Provider})", descriptor.Name, descriptor.ProviderName);
                 return Result<IReadOnlyList<DocumentRetentionSweepResult>>.Failure(result);
             }
 
@@ -111,16 +138,26 @@ public sealed class DocumentRetentionBackgroundService(
                 HasMore = result.Value.HasMore,
                 Detail = "Retention sweep completed."
             };
-            logger.LogInformation("[DocumentStorage] retention sweep completed (clientName={ClientName}, deletedCount={DeletedCount}, batchCount={BatchCount})", descriptor.Name, result.Value.DeletedCount, result.Value.BatchCount);
+            this.logger.LogInformation("[DocumentStorage] retention sweep completed (clientName={ClientName}, deletedCount={DeletedCount}, batchCount={BatchCount})", descriptor.Name, result.Value.DeletedCount, result.Value.BatchCount);
         }
 
         return Result<IReadOnlyList<DocumentRetentionSweepResult>>.Success(results);
     }
 
-    /// <inheritdoc />
-    protected override bool IsEnabled => options.IsEnabled && options.Retention.Enabled;
+    private static class DeleteByQuery<T> where T : class, new()
+    {
+        internal static readonly BackgroundWorkOperation<DocumentDeleteByQueryMaintenanceRequest<T>, DocumentBatchResult<DocumentKey>> Operation = new(
+            "document-delete-by-query",
+            ExecuteAsync,
+            static result => result.FailedKeys.Count > 0);
 
-    /// <inheritdoc />
-    protected override async Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
-        await this.SweepOnceAsync(cancellationToken).ConfigureAwait(false);
+        private static async Task<Result<DocumentBatchResult<DocumentKey>>> ExecuteAsync(
+            IServiceProvider services, DocumentDeleteByQueryMaintenanceRequest<T> request, CancellationToken cancellationToken)
+        {
+            var client = services.GetService<IDocumentStoreClientFactory>()?.CreateClient<T>(request.ClientName);
+            return client is null
+                ? Result<DocumentBatchResult<DocumentKey>>.Failure(new NotFoundError("The requested document client is not registered."))
+                : await client.DeleteByQueryAsync(request.Query, request.Options, cancellationToken).ConfigureAwait(false);
+        }
+    }
 }

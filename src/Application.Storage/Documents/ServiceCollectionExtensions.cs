@@ -8,7 +8,6 @@ namespace Microsoft.Extensions.DependencyInjection;
 using BridgingIT.DevKit.Application.Storage;
 using Configuration;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Hosting;
 
 /// <summary>
 /// Provides service-collection extensions for registering document-store clients.
@@ -46,11 +45,7 @@ public static partial class ServiceCollectionExtensions
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddScoped<IDocumentStorageDiagnosticsService, DocumentStorageDiagnosticsService>();
         services.TryAddDocumentStorageMcpHandler();
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, DocumentRetentionBackgroundService>());
-        services.TryAddSingleton(serviceProvider => serviceProvider
-            .GetServices<IHostedService>()
-            .OfType<DocumentRetentionBackgroundService>()
-            .Single());
+        services.AddBackgroundWorker<DocumentStorageMaintenanceService, IDocumentStorageMaintenanceQueue>();
 
         if (options.IsEnabled)
         {

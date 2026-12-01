@@ -2388,6 +2388,15 @@ Use this for operational visibility into long-running `BackgroundService` implem
 service can be healthy or degraded depending on whether it represents completed startup work or a
 worker that was expected to remain active.
 
+`AddBackgroundWorker<TWorker, TApi>()` registers one `BackgroundWorkers` check for the host. The
+check covers all hosted `BackgroundWorkerService` instances and carries the `ready` and `background`
+tags. If you register workers directly with `AddHostedService<TWorker>()`, call
+`TryAddBackgroundWorkerHealthCheck()` to register the same check.
+
+The check returns `Unhealthy` if any worker reports degraded or unhealthy lifecycle health.
+Intentionally inactive workers, including disabled workers and completed startup-only workers, pass
+the check. See [Background workers](#background-workers) for how to inspect work outcomes.
+
 ## Storage-neutral utilities
 
 Storage features share the following helpers instead of implementing local byte, stream, expiration, hashing, initialization, or key-display logic:
@@ -2399,7 +2408,7 @@ Storage features share the following helpers instead of implementing local byte,
 - `ExpirationHelper` for UTC preserve/set/clear/relative expiration resolution and due checks.
 - `ContentHashHelper` for canonical `sha256:<lowercase-hex>` hashes.
 - `AsyncInitializationGate` for retryable, concurrent, idempotent resource initialization.
-- `PeriodicBackgroundService` for monitored startup-gated work that runs one iteration at a time with `TimeProvider`-based delays and bounded shutdown.
+- `BackgroundWorkerService` for startup-only, recurring, and on-demand maintenance.
 - `RawKeyDisplayStrategy` and `Sha256KeyDisplayStrategy` for operational key logging.
 
 ```csharp
@@ -2411,24 +2420,182 @@ var expiresAt = ExpirationHelper.Resolve(
     TimeProvider.System);
 ```
 
-Recurring hosted work derives from `PeriodicBackgroundService` and implements one iteration. The base class waits for `ApplicationStarted`, applies `StartupDelay`, serializes iterations, exposes unexpected failures through `BackgroundService.ExecuteTask`, and applies `StopTimeout` during shutdown.
+## Background workers
+
+Derive from `BackgroundWorkerService` to run startup-only, recurring, or on-demand work. Select a mode through `BackgroundWorkerServiceOptions`.
+
+| Factory | Automatic work | On-demand work |
+|---|---|---|
+| `StartupOnly()` | One iteration after startup by default. | Off. |
+| `StartupOnly(queueCapacity: 32)` | One iteration after startup by default, through the queue. | On. |
+| `Periodic(interval)` | Recurring iterations run directly. | Off. |
+| `QueueOnly(queueCapacity)` | Off. | On. |
+| `Combined(interval, queueCapacity)` | Recurring iterations run through the queue. | On. |
+
+The worker waits for `IHostApplicationLifetime.ApplicationStarted` before accepting or running work. `StartupDelay` delays the first automatic iteration. A worker with a queue can accept and run explicit requests during that delay.
+
+`ExecuteIterationAsync` defines the automatic iteration. Recurring work uses a fixed delay measured from the end of one iteration to the time the next is due. When the queue is enabled, automatic and explicit requests share one bounded first-in, first-out queue. The worker runs one request at a time in admission order. A due iteration waits for space, then for any earlier requests to finish.
+
+### Run an iteration at startup
+
+Use `StartupOnly()` to run an iteration once after the host starts. Register the example with `services.AddHostedService<ReportStartupWorker>()`.
 
 ```csharp
-public sealed class CleanupService(IHostApplicationLifetime lifetime, TimeProvider timeProvider)
-    : PeriodicBackgroundService(
-        new()
-        {
-            StartupDelay = TimeSpan.FromSeconds(15),
-            Interval = TimeSpan.FromHours(1),
-            StopTimeout = TimeSpan.FromSeconds(10)
-        },
-        lifetime,
-        timeProvider)
+public sealed class ReportStartupWorker(
+	IHostApplicationLifetime lifetime,
+	ILogger<ReportStartupWorker> logger)
+	: BackgroundWorkerService(BackgroundWorkerServiceOptions.StartupOnly(), lifetime)
 {
-    protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
-        CleanupAsync(cancellationToken);
+	protected override Task ExecuteIterationAsync(CancellationToken cancellationToken)
+	{
+		cancellationToken.ThrowIfCancellationRequested();
+		logger.LogInformation("The reporting host is ready.");
+		return Task.CompletedTask;
+	}
 }
 ```
+
+A direct startup-only worker reports `Completed` when startup work ends normally. With a queue, the worker stays available for explicit requests after startup work completes. The startup item has the `startup` trigger in either mode.
+
+If a startup procedure needs several attempts, set `StartupRetryDelay` and override `ShouldRetryStartupWork`. The base checks that property after each returned iteration and waits the delay before the next attempt. This gives temporarily unready dependencies time to recover and leaves the execution slot available between attempts.
+
+### Reuse a typed operation
+
+Use `BackgroundWorkOperation<TRequest, TResult>` to give an operation a stable name and a typed handler. The worker supplies the service provider from a fresh scope and the cancellation token for each request. Register the scoped handler and use `AddBackgroundWorker<TWorker, TApi>()` so the submission API and `IHostedService` resolve to the same worker instance.
+
+Use the helper to register the submission API and hosted entry. If you need a custom factory for `TWorker`, register the concrete worker as a singleton before calling the helper. The host checks for duplicate hosted entries before starting workers, including entries created by factories registered as `IHostedService`.
+
+```csharp
+services.AddScoped<ReportInventory>();
+services.AddBackgroundWorker<ReportInventoryWorker, IReportInventoryQueue>();
+```
+
+```csharp
+public sealed class ReportInventory
+{
+	public static BackgroundWorkOperation<string, int> CountReports { get; } =
+		new("count-reports", static (services, extension, token) =>
+			services.GetRequiredService<ReportInventory>().CountAsync(extension, token));
+
+	private static readonly string[] Reports = ["daily.csv", "monthly.csv", "yearly.pdf"];
+
+	private Task<Result<int>> CountAsync(string extension, CancellationToken cancellationToken)
+	{
+		cancellationToken.ThrowIfCancellationRequested();
+		var count = Reports.Count(file => string.Equals(
+			Path.GetExtension(file), extension, StringComparison.OrdinalIgnoreCase));
+		return Task.FromResult(Result<int>.Success(count));
+	}
+}
+
+public interface IReportInventoryQueue
+{
+	Result<BackgroundWorkReceipt<int>> RequestCount(string extension);
+
+	ValueTask<Result<BackgroundWorkReceipt<int>>> RequestCountAsync(
+		string extension, BackgroundWorkOptions options, CancellationToken cancellationToken);
+}
+
+public sealed class ReportInventoryWorker(
+	IHostApplicationLifetime lifetime,
+	IServiceScopeFactory scopeFactory,
+	ILogger<ReportInventoryWorker> logger)
+	: BackgroundWorkerService(
+		BackgroundWorkerServiceOptions.Combined(TimeSpan.FromMinutes(30), queueCapacity: 32),
+		lifetime, scopeFactory, logger), IReportInventoryQueue
+{
+	protected override string AutomaticOperationName => ReportInventory.CountReports.Name;
+
+	protected override Task ExecuteIterationAsync(CancellationToken cancellationToken) =>
+		this.ExecuteAutomaticAsync(ReportInventory.CountReports, ".csv", cancellationToken);
+
+	public Result<BackgroundWorkReceipt<int>> RequestCount(string extension) =>
+		this.Enqueue(ReportInventory.CountReports, extension);
+
+	public ValueTask<Result<BackgroundWorkReceipt<int>>> RequestCountAsync(
+		string extension, BackgroundWorkOptions options, CancellationToken cancellationToken) =>
+		this.EnqueueAsync(ReportInventory.CountReports, extension, options, cancellationToken);
+}
+```
+
+`ExecuteAutomaticAsync` runs the operation in the current automatic execution slot. Automatic and explicit invocations share the operation name in work history. Each invocation gets its own request ID. The trigger identifies whether the invocation came from startup, a periodic iteration, or an explicit submission.
+
+For on-demand work alone, register `OnDemandReportInventoryWorker` in place of `ReportInventoryWorker`. `QueueOnly` needs only a queue capacity, so the subclass supplies its submission methods.
+
+```csharp
+public sealed class OnDemandReportInventoryWorker(
+	IHostApplicationLifetime lifetime,
+	IServiceScopeFactory scopeFactory,
+	ILogger<OnDemandReportInventoryWorker> logger)
+	: BackgroundWorkerService(
+		BackgroundWorkerServiceOptions.QueueOnly(queueCapacity: 32),
+		lifetime, scopeFactory, logger), IReportInventoryQueue
+{
+	public Result<BackgroundWorkReceipt<int>> RequestCount(string extension) =>
+		this.Enqueue(ReportInventory.CountReports, extension);
+
+	public ValueTask<Result<BackgroundWorkReceipt<int>>> RequestCountAsync(
+		string extension, BackgroundWorkOptions options, CancellationToken cancellationToken) =>
+		this.EnqueueAsync(ReportInventory.CountReports, extension, options, cancellationToken);
+}
+```
+
+### Submit and await work
+
+`Enqueue` returns immediately. A full or unavailable queue returns a failed admission result. `EnqueueAsync` lets the caller wait for space. Its cancellation token applies while waiting for admission. Once admitted, the request belongs to the worker. Use the receipt's `Completion` to get the operation's typed result.
+
+```csharp
+var queue = serviceProvider.GetRequiredService<IReportInventoryQueue>();
+var submission = await queue.RequestCountAsync(".csv", new BackgroundWorkOptions
+{
+	MaxQueueAge = TimeSpan.FromSeconds(30),
+	ExecutionTimeout = TimeSpan.FromSeconds(10)
+}, cancellationToken);
+
+if (submission.IsSuccess)
+{
+	var receipt = submission.Value;
+	var outcome = await receipt.Completion;
+	if (outcome.IsSuccess)
+	{
+		Console.WriteLine($"Counted {outcome.Value} CSV reports.");
+	}
+	else
+	{
+		Console.WriteLine($"Request {receipt.RequestId} failed.");
+	}
+}
+else
+{
+	Console.WriteLine("The inventory worker rejected the request.");
+}
+```
+
+`MaxQueueAge` starts at admission. An expired request completes without calling its handler. `ExecutionTimeout` starts when execution begins and signals cancellation at the deadline. The handler holds the execution slot until it exits. If it returns a result after the signal, the receipt preserves that result. Set automatic-work deadlines through `BackgroundWorkerServiceOptions.AutomaticWorkOptions`.
+
+On shutdown, pending requests complete as cancelled before their diagnostics are emitted, and the worker signals cancellation to active work. `StopTimeout` bounds the wait during graceful shutdown. Diagnostics for discarded requests run asynchronously. The queue lives in the process and starts empty after restart.
+
+### Inspect status and cancel work
+
+Read `GetStatus()` on a worker even when metrics collection is off. Discover all registered workers through `IHostedService`.
+
+The [Services dashboard](features-presentation-dashboard.md#services) shows these snapshots for the current host and lets you open a worker's active, pending, and recent work.
+
+```csharp
+foreach (var worker in serviceProvider.GetServices<IHostedService>().OfType<BackgroundWorkerService>())
+{
+	var status = worker.GetStatus();
+	Console.WriteLine($"{worker.GetType().Name} {status.Lifecycle}, queued {status.QueueDepth}");
+}
+```
+
+Lifecycle health shows whether the worker can continue. Consult `LastWorkOutcome` or work history to inspect a failed request while the worker is healthy. An unexpected loop fault leaves `BackgroundService.ExecuteTask` faulted.
+
+Use `GetWorkSnapshot()` to inspect `Pending`, `Active`, and `Recent` work, or `GetWorkStatus(requestId)` to look up a receipt. Recent history holds up to `WorkHistoryCapacity` terminal records, 64 by default. Set capacity to zero to keep only live state. Work history records timing and outcomes. The receipt carries the typed result.
+
+Call `TryCancelWork(requestId)` to cancel an accepted request. A pending receipt settles as cancelled and the consumer frees its queue slot when it dequeues the item. For active work, the call signals the handler's cancellation token. The handler must observe that signal to exit early. An unknown, terminal, or already-signalled request returns `false`.
+
+The `bdk` meter includes `bdk.background.worker.completed` for outcomes, `bdk.background.worker.duration` for execution time, and `bdk.background.worker.active` for active work. Queue-enabled workers also publish `bdk.background.worker.queue.admissions`, `bdk.background.worker.queue.wait`, `bdk.background.worker.queue.depth`, and `bdk.background.worker.queue.capacity`. Execution metrics identify the worker type, trigger, and outcome where applicable.
 
 ## <img class="bdk-doc-icon" src="assets/features/broadcasting.svg" width="24" height="24" alt=""> Broadcasting
 

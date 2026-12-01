@@ -4,7 +4,6 @@ using System.Net;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using BridgingIT.DevKit.Application.Auditing;
-using BridgingIT.DevKit.Application.Storage;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web;
 using Microsoft.AspNetCore.Authentication;
@@ -93,9 +92,6 @@ public sealed class SampleHostProblemDetailsTests
             {
                 // These probes exercise HTTP middleware without starting workers or touching any database.
                 services.RemoveAll<IHostedService>();
-                // Storage diagnostics resolve these workers by type during Development endpoint registration.
-                KeepUnstartedWorker<DocumentRetentionBackgroundService>(services);
-                KeepUnstartedWorker<BlobRetentionBackgroundService>(services);
                 services.Replace(ServiceDescriptor.Singleton<IAuditingStorageProvider, InMemoryAuditStorageProvider>());
                 services.AddControllers().AddApplicationPart(typeof(SampleProblemDetailsController).Assembly);
                 services.AddAuthentication(options =>
@@ -106,15 +102,6 @@ public sealed class SampleHostProblemDetailsTests
                     SampleProblemDetailsAuthenticationHandler.SchemeName, _ => { });
             });
         });
-
-    private static void KeepUnstartedWorker<TWorker>(IServiceCollection services)
-        where TWorker : class, IHostedService
-    {
-        if (services.Any(descriptor => descriptor.ServiceType == typeof(TWorker)))
-        {
-            services.Replace(ServiceDescriptor.Singleton<TWorker, TWorker>());
-        }
-    }
 
     private static HttpClient CreateClient(WebApplicationFactory<Program> host)
     {

@@ -41,7 +41,7 @@ Named `IBlobStoreClient` instances expose Result-native upload, download, proper
 
 ## Architecture
 
-`IBlobStoreClientFactory` resolves a named decorated client. Client behaviors wrap `BlobStoreClient`, which validates provider-neutral requests and calls `IBlobStoreProvider`. Providers own persistence and native paging; the client and behaviors own cross-provider semantics. The retention service resolves providers directly so cleanup remains bounded and provider-native.
+`IBlobStoreClientFactory` resolves a named decorated client. Client behaviors wrap `BlobStoreClient`, which validates provider-neutral requests and calls `IBlobStoreProvider`. Providers own persistence and native paging; the client and behaviors own cross-provider semantics. For retention sweeps, the maintenance worker resolves providers directly for bounded, provider-native cleanup.
 
 ## Use Cases
 
@@ -157,14 +157,8 @@ using Microsoft.Extensions.DependencyInjection;
 services.AddMetrics(options => options.Enabled());
 services.AddSingleton(new BlobServiceClient(connectionString));
 
-services.AddBlobStorage(options => options
-        .Enabled(true)
-        .WithRetention(retention =>
-        {
-            retention.StartupDelay = TimeSpan.FromSeconds(15);
-            retention.SweepInterval = TimeSpan.FromHours(1);
-            retention.BatchSize = 1000;
-        }))
+services.AddBlobStorage(options => options.Enabled(true))
+    .WithMaintenanceService(o => o.SweepInterval(TimeSpan.FromMinutes(30)).QueueCapacity(64))
     .WithLoggingBehavior()
     .WithMetricsBehavior()
     .WithTracingBehavior()
@@ -852,7 +846,7 @@ A blob becomes unavailable as soon as the current UTC instant reaches `ExpiresAt
 
 Reads leave expired data in storage for the retention sweep. Explicit delete can still remove an expired blob. An upload over an expired key creates a new blob with a fresh `CreatedAt` and ETag. `FailIfExists` allows that upload, while an upload with `IfMatchETag` conflicts. Azure checks blob metadata before upload and when discovering live containers, so those calls require the corresponding read and list permissions. Replacing an expired Azure blob also needs delete permission.
 
-The hosted retention service is registered by `AddBlobStorage`. It starts after the host application has started, logs sweep progress, and calls provider-native retention sweep paths. It does not use public `ListPageAsync` scans. Providers that do not support retention are skipped.
+`AddBlobStorage` registers a hosted maintenance worker. Retention sweeps call provider-native cleanup and log their progress. The worker skips providers without retention support. See [Maintenance queue](#maintenance-queue) for scheduling and manual sweeps.
 
 Provider behavior:
 
@@ -1639,7 +1633,7 @@ var deleteResult = await blobs.DeleteByPrefixAsync(
     cancellationToken: cancellationToken);
 ```
 
-Prefix delete requires a non-empty prefix unless `AllowFullScan` is explicitly set. Each deletion uses the ETag observed during enumeration, so a changed blob is retained and reported as a failed deletion. Use dry runs before scheduled cleanup jobs.
+Prefix delete requires a non-empty prefix unless `AllowFullScan` is explicitly set. Each deletion uses the ETag observed during enumeration, so a changed blob is retained and reported as a failed deletion. Use a dry run to preview candidates before deletion.
 
 ## <img class="bdk-doc-icon" src="assets/features/storage-health.svg" width="24" height="24" alt=""> Health checks
 
@@ -1687,33 +1681,81 @@ Use bdk MCP to inspect Blob Storage clients. Call bdk_blobs_summary first, then 
 
 The MCP operations use the same `IBlobStorageDiagnosticsService` as application diagnostics. They run non-mutating `ExistsAsync` probes against a reserved health probe key and treat a missing probe blob as healthy.
 
-## <img class="bdk-doc-icon" src="assets/features/storage-cleanup.svg" width="24" height="24" alt=""> Maintenance jobs
+## <img class="bdk-doc-icon" src="assets/features/storage-cleanup.svg" width="24" height="24" alt=""> Maintenance queue
 
-`Application.Storage.Jobs` includes `BlobDeletePrefixMaintenanceJob` for deleting blobs by prefix through a named blob client.
+`AddBlobStorage` registers one maintenance worker and its `IBlobStorageMaintenanceQueue`. The worker runs retention sweeps and deletes by prefix in the order it accepts them. Each prefix delete uses the named client, its scan policy, and the same ETag checks as `DeleteByPrefixAsync`. Set a positive `MaxItems` to bound the number of candidates.
 
 ```csharp
-services.AddJobScheduler()
-    .WithJob<BlobDeletePrefixMaintenanceJob>("blob-delete-prefix", job => job
-        .Description("Deletes temporary report blobs.")
-        .WithConcurrency(1)
-        .WithRetry(retry => retry.MaxAttempts(3).FixedDelay(TimeSpan.FromSeconds(1)))
-        .AddTrigger("nightly", trigger => trigger
-            .Cron(CronExpressions.DailyAt2AM)
-            .Data(new BlobDeletePrefixMaintenanceJobData
-            {
-                StoreName = "reports",
-                Container = "reports",
-                Prefix = "tmp/",
-                DryRun = true,
-                MaxItems = 1000
-            })));
+services.AddBlobStorage().WithInMemoryClient("reports");
 ```
 
-The job uses the new `Application.Jobs` feature. It receives `BlobDeletePrefixMaintenanceJobData`, resolves the named blob client through `IBlobStoreClientFactory`, and calls `DeleteByPrefixAsync` directly. The job writes candidate/deleted counts into the execution context items and returns Result failures for expected delete or query failures.
+After the host starts, resolve the queue and submit a bounded dry run. Check the submission result and then await the receipt to get the outcome.
+
+```csharp
+var queue = serviceProvider.GetRequiredService<IBlobStorageMaintenanceQueue>();
+var submission = queue.EnqueueBlobDeletePrefix(new BlobDeletePrefixMaintenanceRequest(
+	"reports",
+	"exports",
+	"tmp/",
+	new BlobDeletePrefixOptions { DryRun = true, MaxItems = 1000 }));
+
+if (submission.IsSuccess)
+{
+	var result = await submission.Value.Completion;
+	if (result.IsSuccess)
+	{
+		Console.WriteLine($"Found {result.Value.CandidateCount} candidate blobs.");
+	}
+	else
+	{
+		Console.WriteLine($"Prefix scan {submission.Value.RequestId} failed.");
+	}
+}
+else
+{
+	Console.WriteLine("The maintenance queue rejected the prefix scan.");
+}
+```
+
+To sweep all registered blob stores, submit `EnqueueRetentionSweep()` on the same queue. The worker evaluates expiry when the sweep starts.
+
+```csharp
+var sweep = queue.EnqueueRetentionSweep();
+if (sweep.IsSuccess)
+{
+	var result = await sweep.Value.Completion;
+	if (result.IsSuccess)
+	{
+		Console.WriteLine($"Deleted {result.Value.DeletedCount} expired blobs.");
+	}
+	else
+	{
+		Console.WriteLine($"Retention sweep {sweep.Value.RequestId} failed.");
+	}
+}
+else
+{
+	Console.WriteLine("The maintenance queue rejected the retention sweep.");
+}
+```
+
+The worker and automatic sweeps are enabled by default. The first automatic sweep is due 15 seconds after startup. The next one is due one hour after the last automatic sweep finishes, including a failed sweep. The worker queues one automatic sweep at a time. Defaults are 32 waiting requests, 1,000 items per batch, up to 10 batches per store, zero delay between batches, and a 10-second stop timeout.
+
+Use the optional `WithMaintenanceService` callback to change these settings. `AutomaticSweeps(false)` leaves explicit requests available. `Enabled(false)` stops maintenance while regular blob client operations remain available.
+
+```csharp
+services.AddBlobStorage()
+	.WithMaintenanceService(o => o.Enabled(false))
+	.WithInMemoryClient("reports");
+```
+
+A full or unavailable queue rejects the submission immediately. On host shutdown, pending requests complete as cancelled and the worker signals cancellation to active work. The queue lives in the process and starts empty after restart. A delete that committed before cancellation stays committed. See [Background workers](common-utilities.md#background-workers) for deadlines, status, and cancellation by request ID.
+
+Set `WorkOptions` on a delete request or pass `BackgroundWorkOptions` to `EnqueueRetentionSweep()` to set deadlines for explicit work. Use `AutomaticSweepWorkOptions` in the builder for automatic sweep deadlines.
 
 ## Shared storage primitives
 
-Blob Storage and Document Storage use the same `StorageRetentionOptions`, `ExpirationChange`/`ExpirationHelper`, `ContentHashHelper`, key-display strategies, Base64Url/token codecs, stream helpers, temporary-file leases, encryption-key resolution, and transform-envelope conventions. This alignment does not merge the APIs: Blob Storage remains stream-first binary storage, while Document Storage remains typed and queryable by partition/row key.
+Blob Storage and Document Storage share `BackgroundWorkerService`, `StorageRetentionOptions`, `ExpirationChange` and `ExpirationHelper`, `ContentHashHelper`, key-display strategies, Base64Url and token codecs, stream helpers, temporary-file leases, encryption-key resolution, and transform-envelope conventions. Blob Storage provides stream-first binary storage. Document Storage stores typed records queryable by partition and row key.
 
 ## Errors
 

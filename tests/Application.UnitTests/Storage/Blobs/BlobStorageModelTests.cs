@@ -352,17 +352,17 @@ public class BlobStorageModelTests
     }
 
     [Fact]
-    public void BlobStorageOptions_WithDefaults_EnablesRetentionSweeperOptions()
+    public void StorageRetentionOptions_WithDefaults_EnablesRetentionSweeps()
     {
         // Arrange & Act
-        var sut = new BlobStorageOptions();
+        var sut = new StorageRetentionOptions();
 
         // Assert
-        sut.Retention.Enabled.ShouldBeTrue();
-        sut.Retention.BatchSize.ShouldBe(1000);
-        sut.Retention.MaxBatchesPerStore.ShouldBe(10);
-        sut.Retention.SweepInterval.ShouldBe(TimeSpan.FromHours(1));
-        sut.Retention.Validate().IsSuccess.ShouldBeTrue();
+        sut.Enabled.ShouldBeTrue();
+        sut.BatchSize.ShouldBe(1000);
+        sut.MaxBatchesPerStore.ShouldBe(10);
+        sut.SweepInterval.ShouldBe(TimeSpan.FromHours(1));
+        sut.Validate().IsSuccess.ShouldBeTrue();
     }
 
     [Fact]

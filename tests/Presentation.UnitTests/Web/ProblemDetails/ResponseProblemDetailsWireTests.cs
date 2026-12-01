@@ -911,7 +911,12 @@ public sealed class ResponseProblemDetailsWireTests
         var finishIndexResponse = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         using var key = RSA.Create(2048);
         var certificateRequest = new CertificateRequest("CN=localhost", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
-        using var certificate = certificateRequest.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
+        using var selfSignedCertificate = certificateRequest.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
+        // Schannel needs a user-store key. Disposing the imported certificate deletes the temporary key.
+        using var windowsCertificate = OperatingSystem.IsWindows()
+            ? X509CertificateLoader.LoadPkcs12(selfSignedCertificate.Export(X509ContentType.Pfx), null, X509KeyStorageFlags.UserKeySet)
+            : null;
+        var certificate = windowsCertificate ?? selfSignedCertificate;
 
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Production" });
         builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 0, endpoint =>

@@ -4,7 +4,9 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using BridgingIT.DevKit.Infrastructure.FileSystem;
 
-internal static class SourceMap
+/// <summary>Collects source references and hashes for filesystem provider qualification.</summary>
+/// <example><code>var evidence = SourceMap.Capture(repositoryRoot);</code></example>
+public static class SourceMap
 {
     internal static object Capture(string repositoryRoot)
     {
@@ -16,8 +18,8 @@ internal static class SourceMap
             ("src/Application.Storage/Documents/IDocumentStoreProvider.cs", ["Task<"]),
             ("src/Application.Storage/Blobs/Behaviors/RetryBlobStoreClientBehavior.cs", ["IsTransient", "ProviderError", "Timeout"]),
             ("src/Application.Storage/Documents/Behaviors/RetryDocumentStoreClientBehavior.cs", ["IsRetryable", "DocumentStoreProviderError"]),
-            ("src/Application.Storage/Blobs/Retention/BlobRetentionBackgroundService.cs", ["SweepOnceAsync", "SweepExpiredAsync"]),
-            ("src/Application.Storage/Documents/Retention/DocumentRetentionBackgroundService.cs", ["SweepOnceAsync", "SweepExpiredAsync"]),
+            ("src/Application.Storage/Blobs/Maintenance/BlobStorageMaintenanceService.cs", ["SweepOnceAsync", "SweepExpiredAsync"]),
+            ("src/Application.Storage/Documents/Maintenance/DocumentStorageMaintenanceService.cs", ["SweepOnceAsync", "SweepExpiredAsync"]),
             ("src/Application.Storage/Retention/StorageRetentionOptions.cs", ["public "]),
             ("tests/Application.UnitTests/Storage/Blobs/BlobStoreProviderContractTests.cs", ["class ", "Task "]),
             ("tests/Infrastructure.UnitTests/Infrastructure.UnitTests.csproj", ["BlobStoreProviderContractTests"]),

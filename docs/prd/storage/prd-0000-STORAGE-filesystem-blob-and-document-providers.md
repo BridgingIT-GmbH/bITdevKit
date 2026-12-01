@@ -374,8 +374,8 @@ Data Requirements:
 
 Notes:
 
-- Dependencies: `IBlobStoreRetentionProvider`, `IDocumentStoreRetentionProvider`, `StorageRetentionOptions`, `BlobRetentionBackgroundService`, and `DocumentRetentionBackgroundService`. Existing named/keyed registration exposes providers to the workers.
-- Keep existing defaults and configuration, including `Enabled`, startup delay, sweep interval, batch limits, delay, and stop timeout. Expiration is a deletion eligibility time, not a guarantee of deletion at that exact instant.
+- Reuse `IBlobStoreRetentionProvider`, `IDocumentStoreRetentionProvider`, and `StorageRetentionOptions`. `BlobStorageMaintenanceService` and `DocumentStorageMaintenanceService` resolve providers through named or keyed registrations.
+- Keep the existing defaults. `WithMaintenanceService` configures `Enabled`, startup delay, sweep interval, batch limits, batch delay, and stop timeout. Expiration sets the earliest time a record is eligible for deletion.
 - Prove a bounded provider-side discovery path, such as expiration buckets or a resumable metadata traversal, before selecting the persisted layout. Deletion batch limits alone do not bound the cost of discovering due records. Do not perform an unbounded full-store scan every sweep.
 - Candidate maintenance and recovery must not permanently miss an item after an expiration update or crash. Measure discovery, candidate repair, and deletion costs with R5's foreground workloads on local disk, SMB, and NFS.
 - Coordinate deletion and later content reclamation with readers on all hosts. Removing a published record does not permit deleting files still required by an active download.

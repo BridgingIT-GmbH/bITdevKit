@@ -76,7 +76,7 @@ The goals of this feature are:
 * Support sliding expiration.
 * Enforce expiry on reads.
 * Physically clean up expired entries through a hosted `KeyValueStoreExpiryCleanupBackgroundService`.
-* Reuse the DevKit `PeriodicBackgroundService` and `StorageRetentionOptions` scheduling conventions.
+* Reuse the DevKit `BackgroundWorkerService` and `StorageRetentionOptions` scheduling conventions.
 * Keep cleanup work bounded, cancellable, observable, and safe when several application nodes run the service.
 * Propagate physical cleanup through the shared change log so every node, including the cleanup host, invalidates local state.
 * Propagate creation and re-creation so cached not-found state on other nodes converges to existence.
@@ -2040,11 +2040,11 @@ Cleanup behavior:
 
 ## Expiry Cleanup Background Service
 
-Physical cleanup runs through one hosted `KeyValueStoreExpiryCleanupBackgroundService` per process. The service derives from the shared `PeriodicBackgroundService`, matching Blob and Document Storage retention workers.
+Physical cleanup runs through one hosted `KeyValueStoreExpiryCleanupBackgroundService` per process. The service derives from the shared `BackgroundWorkerService` and uses direct periodic execution.
 
 ```csharp
 public sealed class KeyValueStoreExpiryCleanupBackgroundService
-    : PeriodicBackgroundService
+    : BackgroundWorkerService
 {
     public Task<Result<KeyValueStoreExpiryCleanupSummary>> SweepOnceAsync(
         CancellationToken cancellationToken = default);
@@ -2121,7 +2121,7 @@ Scheduling and lifecycle:
 
 * the worker waits for `IHostApplicationLifetime.ApplicationStarted`;
 * it honors the configured startup delay and then runs at `StorageRetentionOptions.SweepInterval`;
-* `PeriodicBackgroundService` guarantees one in-process iteration at a time;
+* `BackgroundWorkerService` guarantees one in-process automatic iteration at a time;
 * `SweepOnceAsync` uses the same asynchronous gate as scheduled execution so manual diagnostics cannot overlap a scheduled sweep;
 * the host stopping token flows through backend calls and inter-batch delays;
 * host cancellation is normal completion;
@@ -3493,7 +3493,7 @@ Acceptance criteria:
 * Negative caching is optional and disabled by default.
 * Expiry correctness is based on read-time logical expiry, not cleanup timing.
 * Physical expiry cleanup runs through one `KeyValueStoreExpiryCleanupBackgroundService` per process.
-* The cleanup worker derives from the shared `PeriodicBackgroundService` and reuses `StorageRetentionOptions`.
+* The cleanup worker derives from the shared `BackgroundWorkerService` and reuses `StorageRetentionOptions`.
 * Cleanup is bounded per store, sequential across stores by default, and safe to run on multiple nodes without leader election.
 * `ExpiredEntryRetention` delays physical deletion only; it never extends logical visibility.
 * Cleanup deletions publish `ExpiryCleanup` change-log entries with a cleanup-worker origin, ensuring the cleanup host and all other nodes invalidate local state.
@@ -3544,7 +3544,7 @@ Acceptance criteria:
 * Implement the new optional `KeyValueStoreProvider` over `IKeyValueStoreClient`, with independent registrations and options.
 * Use `IKeyValueStoreBackend` for the new feature's internal storage SPI, including capabilities, errors, factories, diagnostics, and tests.
 * Use the key/value local-acceleration names consistently, including `LocalReadTtl` and `KeyValueReadConsistency.BackendOnly`.
-* Implement `KeyValueStoreExpiryCleanupBackgroundService` over `PeriodicBackgroundService` and register it once with `TryAddEnumerable`.
+* Implement `KeyValueStoreExpiryCleanupBackgroundService` over `BackgroundWorkerService` and register it once with `TryAddEnumerable`.
 * Reuse `StorageRetentionOptions`; do not implement another timer loop or cleanup scheduler.
 * Implement `IKeyValueStoreExpiryCleanupBackend` for EF and Azure Table Storage with bounded, conditional, multi-node-safe deletion.
 * Resolve each cleanup backend from a worker-owned asynchronous DI scope and never retain a scoped backend or `DbContext` on the singleton worker.

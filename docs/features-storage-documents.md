@@ -411,19 +411,46 @@ Writes use `ExpirationChange`:
 Due documents are immediately hidden from exact reads, existence, count, pages, enumeration, copy, and move. They remain physical records until retention runs. `CreateOnly` therefore still conflicts with an expired physical record, while clearing or extending expiration revives it.
 
 ```csharp
-services.AddDocumentStorage(options => options.WithRetention(retention =>
-{
-    retention.SweepInterval = TimeSpan.FromMinutes(15);
-    retention.BatchSize = 500;
-    retention.MaxBatchesPerStore = 5;
-}));
+services.AddDocumentStorage()
+	.WithMaintenanceService(o => o.SweepInterval(TimeSpan.FromMinutes(30)).QueueCapacity(64));
 ```
 
-`DocumentRetentionBackgroundService` resolves each named client in a fresh DI scope and invokes only `IDocumentStoreRetentionProvider`. It never emulates cleanup through public scans. In-memory, filesystem, Entity Framework, Azure Blob, and Azure Table use bounded provider-native cleanup; Cosmos uses native item TTL.
+`AddDocumentStorage` registers one maintenance worker and its `IDocumentStorageMaintenanceQueue`. On each retention sweep, the worker takes the current time as the expiry cutoff and resolves each named provider in a fresh DI scope. In-memory, filesystem, Entity Framework, Azure Blob, and Azure Table use bounded cleanup through `IDocumentStoreRetentionProvider`. Cosmos uses native item TTL.
 
 Filesystem retention uses a persisted discovery cursor that resumes across sweeps and restarts. Each candidate is rechecked under key authority without waiting for busy keys. Clearing or extending expiration prevents stale discovery from deleting the document. Cleanup reclaims superseded payload files, while open readers can retain their disk blocks. Tombstones and coordination directories remain on disk; offline compaction is not implemented. No additional retention scheduler or public scan approval is needed.
 
-The defaults are enabled retention, a 15-second startup delay, one-hour interval, batch size 1000, at most 10 batches per client, no batch delay, and a 10-second stop timeout.
+The worker and automatic sweeps are enabled by default. The first automatic sweep is due 15 seconds after startup. The next one is due one hour after the last automatic sweep finishes, including a failed sweep. The worker queues one automatic sweep at a time. Defaults are 32 waiting requests, 1,000 items per batch, up to 10 batches per client, zero delay between batches, and a 10-second stop timeout.
+
+Use the optional `WithMaintenanceService` callback to change these settings. `AutomaticSweeps(false)` leaves explicit requests available. `Enabled(false)` stops maintenance while regular document client operations remain available.
+
+```csharp
+services.AddDocumentStorage()
+	.WithMaintenanceService(o => o.Enabled(false));
+```
+
+To run a sweep on demand, resolve the queue after the host starts and check admission before awaiting completion.
+
+```csharp
+var queue = serviceProvider.GetRequiredService<IDocumentStorageMaintenanceQueue>();
+var sweep = queue.EnqueueRetentionSweep();
+if (sweep.IsSuccess)
+{
+	var result = await sweep.Value.Completion;
+	if (result.IsSuccess)
+	{
+		var deleted = result.Value.Sum(store => store.DeletedCount);
+		Console.WriteLine($"Deleted {deleted} expired documents.");
+	}
+	else
+	{
+		Console.WriteLine($"Retention sweep {sweep.Value.RequestId} failed.");
+	}
+}
+else
+{
+	Console.WriteLine("The maintenance queue rejected the retention sweep.");
+}
+```
 
 EF retention saves each batch together. If a transient SQL Server error or a concurrency conflict aborts that save, the sweep retries each selected delete in its own context. A delete that still encounters contention is deferred to a later sweep. The result sets `HasMore` when deferred rows may remain due, and a permanent error fails the sweep.
 
@@ -489,6 +516,55 @@ For EF document upserts, known permanent failures stop after one save attempt. T
 `CopyAsync` and `MoveAsync` work across any two clients of the same document type. They reserialize through the target client and preserve properties and expiration unless overridden. Move copies first, then conditionally deletes the source ETag. A changed source remains intact and returns `DocumentStoreTransferError`; a move to the same client/key is a successful existence-checked no-op.
 
 `DocumentTransferOptions.IfMatchETag` refers to the destination version. Set it when replacing a previously read target. `CreateOnly = true` prevents replacing any physical target record and cannot be combined with a nonempty ETag. Without either condition, the destination write is unconditional. A failed destination condition prevents move source deletion.
+
+### Queue a bounded delete by query
+
+Use `IDocumentStorageMaintenanceQueue.EnqueueDeleteByQuery<T>()` to run a bounded query delete in the background. Supply a named client, a query, and a positive `MaxItems`. The worker applies the client's query policy. The delete helper uses the observed ETag for each conditional deletion and keeps partial results in the receipt.
+
+```csharp
+services.AddDocumentStorage()
+	.WithProvider<CustomerDocument>(_ => new InMemoryDocumentStoreProvider(),
+		name: "customers", lifetime: ServiceLifetime.Singleton);
+```
+
+After the host starts, resolve the queue and submit a dry run for temporary records. Check `FailedKeys` on a successful batch result. A partially completed batch can still have a successful `Result`.
+
+```csharp
+var queue = serviceProvider.GetRequiredService<IDocumentStorageMaintenanceQueue>();
+var query = DocumentQueries.Query()
+	.ForKey("customers", "tmp-")
+	.WithRowKeyPrefix()
+	.Take(100)
+	.Build();
+
+var submission = queue.EnqueueDeleteByQuery(new DocumentDeleteByQueryMaintenanceRequest<CustomerDocument>(
+	"customers", query, new DocumentDeleteByQueryOptions { MaxItems = 100, DryRun = true }));
+
+if (submission.IsSuccess)
+{
+	var result = await submission.Value.Completion;
+	if (result.IsFailure)
+	{
+		Console.WriteLine($"Query scan {submission.Value.RequestId} failed.");
+	}
+	else if (result.Value.FailedKeys.Count > 0)
+	{
+		Console.WriteLine($"The batch reported {result.Value.FailedKeys.Count} failed keys.");
+	}
+	else
+	{
+		Console.WriteLine($"Found {result.Value.Items.Count} candidate documents.");
+	}
+}
+else
+{
+	Console.WriteLine("The maintenance queue rejected the query scan.");
+}
+```
+
+The worker processes deletes and sweeps in the order it accepts them. A full or unavailable queue rejects the submission immediately. On host shutdown, pending requests complete as cancelled and the worker signals cancellation to active work. The queue lives in the process and starts empty after restart. A delete that committed before cancellation stays committed. See [Background workers](common-utilities.md#background-workers) for deadlines, status, and cancellation by request ID.
+
+Set `WorkOptions` on a delete request or pass `BackgroundWorkOptions` to `EnqueueRetentionSweep()` to set deadlines for explicit work. Use `AutomaticSweepWorkOptions` in the builder for automatic sweep deadlines.
 
 ## HTTP endpoints
 
@@ -721,7 +797,7 @@ Document and Blob Storage share:
 - `IEncryptionKeyProvider`;
 - raw and SHA-256 key display strategies;
 - `AsyncInitializationGate`.
-- `PeriodicBackgroundService` and `PeriodicBackgroundServiceOptions` for the monitored retention loop.
+- `BackgroundWorkerService` and `BackgroundWorkerServiceOptions` for maintenance work.
 
 See [Common Utilities](./common-utilities.md), [Common Serialization](./common-serialization.md), and [Blob Storage](./features-storage-blobs.md).
 

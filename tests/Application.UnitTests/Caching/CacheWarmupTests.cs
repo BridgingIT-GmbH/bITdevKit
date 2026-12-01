@@ -8,11 +8,14 @@ namespace BridgingIT.DevKit.Application.UnitTests.Caching;
 using BridgingIT.DevKit.Application.Caching;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Time.Testing;
 
 using System.Runtime.CompilerServices;
+using System.Threading.Channels;
 using NSubstitute;
 
 /// <summary>Checks bounded scoped warm-up, node-local pause, and independent named readiness.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~CacheWarmupTests</code></example>
 public class CacheWarmupTests
 {
     /// <summary>Startup warm-up is a single helper pass and does not mark its stored value as foreground activity.</summary>
@@ -78,6 +81,99 @@ public class CacheWarmupTests
         fixture.Source.Calls.ShouldBe(1);
     }
 
+    /// <summary>Startup warm-up retries the unready collection and completes after each configured pass finishes.</summary>
+    /// <example><code>await tests.HostedWarmup_StartupOnlyRetriesUnreadyLoaderThenCompletes(true, BackgroundWorkOutcome.Partial);</code></example>
+    [Theory]
+    [InlineData(true, BackgroundWorkOutcome.Partial)]
+    [InlineData(false, BackgroundWorkOutcome.Failed)]
+    public async Task HostedWarmup_StartupOnlyRetriesUnreadyLoaderThenCompletes(bool includeReadyCollection, BackgroundWorkOutcome firstOutcome)
+    {
+        var retryDelay = TimeSpan.FromSeconds(15);
+        var clock = new ObservedClock(retryDelay);
+        var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate = Substitute.For<IDatabaseReadyService>();
+        gate.WaitForReadyAsync(Arg.Any<string>(), Arg.Any<TimeSpan?>(), Arg.Any<TimeSpan?>(), Arg.Any<CancellationToken>())
+            .Returns(_ => ready.Task.IsCompleted ? Task.CompletedTask : Task.FromException(new TimeoutException()));
+        await using var fixture = new CacheBackgroundFixture(b =>
+        {
+            b.WithRefreshLoader<string, CacheBackgroundFixture.Loader>("database-source", "catalog-db")
+                .WithCollection<string>("blocked", c => c.With(x => x.Warmup.Enabled, true).With(x => x.Warmup.Loader, "database-source")
+                    .With(x => x.Warmup.Items, new[] { new CacheItem("blocked") }));
+            if (includeReadyCollection)
+            {
+                b.WithCollection<string>("ready", c => c.With(x => x.Warmup.Enabled, true).With(x => x.Warmup.Items, new[] { new CacheItem("ready") }));
+            }
+        },
+            services => services.AddSingleton(gate).AddSingleton<TimeProvider>(clock));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var sut = fixture.Services.GetServices<IHostedService>().OfType<CacheRefreshService>().Single();
+        await sut.StartAsync(timeout.Token);
+        try
+        {
+            fixture.ApplicationLifetime.Started.Cancel();
+            await clock.WaitForDelayAsync(timeout.Token);
+
+            sut.GetStatus().Schedule.ShouldBe(BackgroundWorkerSchedule.StartupOnly);
+            sut.GetStatus().StartupWorkCompleted.ShouldBeFalse();
+            sut.GetLastOutcome("blocked").Ready.ShouldBeFalse();
+            sut.GetStatus().LastWorkOutcome.ShouldBe(firstOutcome);
+            sut.GetWorkSnapshot().Recent.ShouldHaveSingleItem().Outcome.ShouldBe(firstOutcome);
+            string[] initiallyReady = includeReadyCollection ? ["READY"] : [];
+            fixture.Source.Collections.ToArray().ShouldBe(initiallyReady);
+
+            ready.SetResult();
+            clock.Advance(retryDelay - TimeSpan.FromTicks(1));
+            fixture.Source.Calls.ShouldBe(initiallyReady.Length);
+            clock.Advance(TimeSpan.FromTicks(1));
+            await sut.ExecuteTask.WaitAsync(timeout.Token);
+
+            sut.GetStatus().StartupWorkCompleted.ShouldBeTrue();
+            sut.GetStatus().LastWorkOutcome.ShouldBe(BackgroundWorkOutcome.Succeeded);
+            sut.GetLastOutcome("blocked").Ready.ShouldBeTrue();
+            fixture.Source.Collections.ToArray().ShouldBe([.. initiallyReady, "BLOCKED"]);
+            clock.Advance(TimeSpan.FromMinutes(1));
+            fixture.Source.Calls.ShouldBe(initiallyReady.Length + 1);
+        }
+        finally
+        {
+            await sut.StopAsync(timeout.Token);
+        }
+    }
+
+    /// <summary>Configured recurring warm-up keeps the worker running and honors its interval.</summary>
+    /// <example><code>await tests.HostedWarmup_IntervalConfiguredContinuesPeriodicSweeps();</code></example>
+    [Fact]
+    public async Task HostedWarmup_IntervalConfiguredContinuesPeriodicSweeps()
+    {
+        var interval = TimeSpan.FromSeconds(23);
+        var clock = new ObservedClock(interval);
+        await using var fixture = new CacheBackgroundFixture(b => b.WithCollection<string>("cards",
+            c => c.Warmup(warmup => warmup.Interval(interval).Items(new CacheItem("seed")))),
+            services => services.AddSingleton<TimeProvider>(clock));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var sut = fixture.Services.GetServices<IHostedService>().OfType<CacheRefreshService>().Single();
+        await sut.StartAsync(timeout.Token);
+        try
+        {
+            fixture.ApplicationLifetime.Started.Cancel();
+            await clock.WaitForDelayAsync(timeout.Token);
+            var firstSweep = sut.GetLastOutcome("cards").SweptAt;
+
+            clock.Advance(interval - TimeSpan.FromTicks(1));
+            sut.GetLastOutcome("cards").SweptAt.ShouldBe(firstSweep);
+            clock.Advance(TimeSpan.FromTicks(1));
+            await clock.WaitForDelayAsync(timeout.Token);
+
+            sut.GetLastOutcome("cards").SweptAt.ShouldBe(firstSweep + interval);
+            sut.GetStatus().Schedule.ShouldBe(BackgroundWorkerSchedule.Periodic);
+            sut.ExecuteTask.IsCompleted.ShouldBeFalse();
+        }
+        finally
+        {
+            await sut.StopAsync(timeout.Token);
+        }
+    }
+
     /// <summary>Resume cannot opt in a collection whose startup refresh and warm-up are disabled.</summary>
     [Fact]
     public async Task ResumeDisabledCollection_DoesNotEnableBackgroundFeatures()
@@ -103,6 +199,34 @@ public class CacheWarmupTests
                 yield return new("two");
             }
             finally { disposed.TrySetResult(); }
+        }
+    }
+
+    private sealed class ObservedClock(TimeSpan interval) : TimeProvider
+    {
+        private readonly FakeTimeProvider clock = new();
+        private readonly Channel<bool> delays = Channel.CreateUnbounded<bool>();
+
+        public void Advance(TimeSpan duration) => this.clock.Advance(duration);
+
+        public async Task WaitForDelayAsync(CancellationToken cancellationToken) =>
+            await this.delays.Reader.ReadAsync(cancellationToken);
+
+        public override DateTimeOffset GetUtcNow() => this.clock.GetUtcNow();
+
+        public override long GetTimestamp() => this.clock.GetTimestamp();
+
+        public override long TimestampFrequency => this.clock.TimestampFrequency;
+
+        public override ITimer CreateTimer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period)
+        {
+            var timer = this.clock.CreateTimer(callback, state, dueTime, period);
+            if (dueTime == interval)
+            {
+                this.delays.Writer.TryWrite(true);
+            }
+
+            return timer;
         }
     }
 }

@@ -1,0 +1,61 @@
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web.Services.Dashboard
+@using RazorSlices
+@inherits RazorSlice<ServicesWorkTableModel>
+
+<section class="card mb-3" aria-labelledby="@Model.Id">
+    <div class="card-header"><h2 class="h6 mb-0" id="@Model.Id">@Model.Title</h2></div>
+    @if (!Model.Items.Any())
+    {
+        <div class="card-body text-body-secondary small">@Model.EmptyMessage</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 small" aria-labelledby="@Model.Id">
+                <thead>
+                    <tr>
+                        <th scope="col">Operation</th>
+                        <th scope="col">Trigger</th>
+                        <th scope="col">State</th>
+                        <th scope="col">Admitted (UTC)</th>
+                        <th scope="col">Started (UTC)</th>
+                        <th scope="col">Finished (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var work in Model.Items)
+                    {
+                        var stateText = work.Outcome is null ? work.State.ToString() : ServicesDashboardModel.OutcomeText(work.Outcome);
+                        <tr>
+                            <th scope="row" class="fw-normal">
+                                <div class="fw-semibold text-break">@work.OperationName</div>
+                                <code class="small text-body-secondary">@work.RequestId</code>
+                            </th>
+                            <td>@work.Trigger</td>
+                            <td>
+                                <span class="badge @ServicesDashboardModel.OutcomeBadge(work.Outcome)">@stateText</span>
+                                @if (work.CancellationReason is { } reason)
+                                {
+                                    <div class="text-body-secondary small">@CancellationText(reason)</div>
+                                }
+                            </td>
+                            <td class="text-nowrap">@ServicesDashboardModel.FormatTimestamp(work.AdmittedAt)</td>
+                            <td class="text-nowrap">@ServicesDashboardModel.FormatTimestamp(work.StartedAt)</td>
+                            <td class="text-nowrap">@ServicesDashboardModel.FormatTimestamp(work.FinishedAt)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@functions {
+    private static string CancellationText(BackgroundWorkCancellationReason reason) => reason switch
+    {
+        BackgroundWorkCancellationReason.ExecutionTimeout => "Execution deadline reached",
+        BackgroundWorkCancellationReason.Shutdown => "Shutdown requested",
+        _ => "Cancellation requested"
+    };
+}

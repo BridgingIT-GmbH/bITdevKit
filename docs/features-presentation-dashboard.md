@@ -221,6 +221,7 @@ Built-in page keys:
 | Overview | `dashboard.overview` | [Overview](#dashboard-index) | [Overview](assets/dashboard/01-overview-overview.png) |
 | System | `dashboard.system` | [System](#system) | [System](assets/dashboard/03-system-system.png) |
 | Health | `health` | [Health](#health) | [Health](assets/dashboard/05-health-health.png) |
+| Services | `services` | [Services](#services) | — |
 | Metrics | `metrics` | [Metrics](features-metrics.md#dashboard-guide) | [Metrics](assets/dashboard/04-metrics-metrics.png) |
 | Profiling | `profiling` | [Profiling](features-profiling.md#dashboard) | [Runtime](assets/dashboard/profiling/runtime-overview.png), [Operations](assets/dashboard/profiling/operations.png), [Requests](assets/dashboard/profiling/requests.png) |
 | Identity | `identity` | [Authentication](features-presentation-authentication.md#dashboard-identity) | [Identity](assets/dashboard/02-identity-identity.png) |
@@ -420,6 +421,10 @@ The dashboard shell uses fixed built-in routes below the configured `GroupPath`.
 | Dashboard sign-out | `POST /_bdk/dashboard/signout` |
 | Health page | `/_bdk/dashboard/health` |
 | Health content fragment | `/_bdk/dashboard/health/content` |
+| Services overview | `/_bdk/dashboard/services` |
+| Services overview content fragment | `/_bdk/dashboard/services/content` |
+| Service details | `/_bdk/dashboard/services/{workerId}` |
+| Service details content fragment | `/_bdk/dashboard/services/{workerId}/content` |
 | Metrics page | `/_bdk/dashboard/metrics` |
 | Metrics content fragment | `/_bdk/dashboard/metrics/content` |
 | Identity page | `/_bdk/dashboard/identity` |
@@ -528,6 +533,14 @@ If `AddHealthChecks()` is not registered, the page and card show an unavailable 
 [![Health dashboard with overall status and registered check durations](assets/dashboard/05-health-health.png)](assets/dashboard/05-health-health.png)
 
 Inspect individual checks to distinguish a database-readiness issue from a background-service or provider failure. The page reports the registered checks; registering the dashboard does not add feature-specific checks by itself.
+
+### <img class="bdk-doc-icon" src="assets/features/background-worker.svg" width="24" height="24" alt=""> Services
+
+Open **Services** to monitor registered `BackgroundWorkerService` instances on the current host. The overview shows each worker's lifecycle, health, schedule, queue depth, and last outcome. Open a worker to see its most recent duration and completion time, active and pending requests, and retained work history.
+
+Use the shared refresh controls to update the current view. Work times are shown in UTC. The history shows operation names, request IDs, triggers, and outcomes from the worker's bounded in-memory snapshot. See [Background workers](common-utilities.md#background-workers) for scheduling and retention settings.
+
+The dashboard's **Health** page shows one `BackgroundWorkers` result for the host. If that check reports `Unhealthy`, open **Services** to find the affected worker.
 
 ### <img class="bdk-doc-icon" src="assets/features/identity.svg" width="24" height="24" alt=""> Identity
 

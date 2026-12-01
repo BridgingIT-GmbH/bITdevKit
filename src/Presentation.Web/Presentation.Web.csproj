@@ -22,6 +22,7 @@
                                ../../docs/assets/features/profiling-operations.svg;
                                ../../docs/assets/features/profiling-requests.svg;
                                ../../docs/assets/features/health.svg;
+                               ../../docs/assets/features/background-worker.svg;
                                ../../docs/assets/features/identity.svg;
                                ../../docs/assets/features/log-entries.svg;
                                ../../docs/assets/features/errors.svg;

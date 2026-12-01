@@ -22,6 +22,8 @@ public sealed class BlobStoreClient : IBlobStoreClient, IBlobStoreContainerCatal
     private readonly BlobStoreOptions options;
     private readonly BlobStoreProviderCapabilities capabilities;
     private readonly IContinuationTokenProtector continuationTokenProtector;
+    private readonly string clientName;
+    private readonly Func<ValueCodecRegistry> getValueCodecs;
 
     /// <summary>
     /// Gets the validated client's configured behavior pipeline.
@@ -60,8 +62,16 @@ public sealed class BlobStoreClient : IBlobStoreClient, IBlobStoreContainerCatal
     }
 
     /// <summary>Initializes a named blob client with its continuation-token protection and behavior pipeline.</summary>
+    /// <example><code>var client = new BlobStoreClient("memory", provider, options, null, null, "reports");</code></example>
     public BlobStoreClient(string providerName, IBlobStoreProvider provider, BlobStoreOptions options,
         Func<IBlobStoreClient, IBlobStoreClient> decorate, IContinuationTokenProtector continuationTokenProtector, string clientName)
+        : this(providerName, provider, options, decorate, continuationTokenProtector, clientName, getValueCodecs: null)
+    {
+    }
+
+    internal BlobStoreClient(string providerName, IBlobStoreProvider provider, BlobStoreOptions options,
+        Func<IBlobStoreClient, IBlobStoreClient> decorate, IContinuationTokenProtector continuationTokenProtector,
+        string clientName, Func<ValueCodecRegistry> getValueCodecs)
     {
         this.providerName = string.IsNullOrWhiteSpace(providerName) ? "custom" : providerName;
         ArgumentNullException.ThrowIfNull(provider);
@@ -69,10 +79,21 @@ public sealed class BlobStoreClient : IBlobStoreClient, IBlobStoreContainerCatal
         this.options = options ?? new BlobStoreOptions();
         this.capabilities = provider.Capabilities;
         this.continuationTokenProtector = continuationTokenProtector;
+        this.clientName = clientName;
+        this.getValueCodecs = getValueCodecs;
         var normalizedName = string.IsNullOrWhiteSpace(clientName) ? "default" : clientName.Trim().ToLowerInvariant();
         var providerClient = new ProviderClient(provider, this.providerName, normalizedName, this.options, continuationTokenProtector);
         this.inner = decorate?.Invoke(providerClient) ?? providerClient;
     }
+
+    internal static (string RegisteredName, long MaximumBytes, Func<ValueCodecRegistry> GetRegistry) GetValueCodecContext(IBlobStoreClient client) =>
+        client switch
+        {
+            BlobStoreClient store => (store.getValueCodecs is null ? null : store.clientName,
+                store.options.MaxBlobSize ?? long.MaxValue, store.getValueCodecs),
+            IBlobStoreClientDecorator decorator => GetValueCodecContext(decorator.InnerClient),
+            _ => (null, BlobStoreOptions.DefaultMaxBlobSize, null)
+        };
 
     /// <inheritdoc />
     public Task<Result<BlobDimensionDiagnostics>> GetDimensionDiagnosticsAsync(bool includeDictionaryCount = false, CancellationToken cancellationToken = default) =>

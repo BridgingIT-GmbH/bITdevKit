@@ -244,6 +244,7 @@ public static class BlobContentStorageExtensions
     /// <param name="options">Optional object download options.</param>
     /// <param name="cancellationToken">A token to cancel the download.</param>
     /// <returns>A result containing the deserialized value and blob metadata.</returns>
+    /// <remarks>A named client uses the registered codec for a typed payload. Ordinary blobs use the configured serializer and content type checks.</remarks>
     /// <example>
     /// <code>
     /// var result = await blobs.DownloadObjectAsync&lt;Profile&gt;(new BlobKey("profiles", "user.json"));
@@ -275,20 +276,31 @@ public static class BlobContentStorageExtensions
         }
 
         await using var download = downloadResult.Value;
-        var contentTypeValidation = ValidateTextContentType(
-            download.Info?.ContentType,
-            options.RejectBinaryContentType,
-            options.RequireTextContentType);
-        if (contentTypeValidation.IsFailure)
-        {
-            return Result<BlobObjectContent<T>>.Failure(contentTypeValidation);
-        }
-
-        var serializer = options.Serializer ?? new SystemTextJsonSerializer();
 
         try
         {
-            var value = serializer.Deserialize<T>(download.Content);
+            T value;
+            if (BlobPayloadService.HasPayloadMarker(download.Info))
+            {
+                var (_, maximum, getRegistry) = BlobStoreClient.GetValueCodecContext(blobClient);
+                var decoded = await BlobPayloadService.DecodeValueAsync<T>(download, getRegistry, maximum, cancellationToken)
+                    .ConfigureAwait(false);
+                if (decoded.IsFailure)
+                    return Result<BlobObjectContent<T>>.Failure(decoded);
+
+                value = decoded.Value;
+            }
+            else
+            {
+                var contentTypeValidation = ValidateTextContentType(
+                    download.Info?.ContentType, options.RejectBinaryContentType, options.RequireTextContentType);
+                if (contentTypeValidation.IsFailure)
+                    return Result<BlobObjectContent<T>>.Failure(contentTypeValidation);
+
+                var serializer = options.Serializer ?? new SystemTextJsonSerializer();
+                value = serializer.Deserialize<T>(download.Content);
+            }
+
             if (value is null)
             {
                 return Result<BlobObjectContent<T>>.Failure(new BlobStoreSerializationError("Blob object content deserialized to null."));

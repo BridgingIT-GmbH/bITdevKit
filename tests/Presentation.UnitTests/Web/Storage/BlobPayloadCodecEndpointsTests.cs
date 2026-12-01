@@ -29,6 +29,66 @@ public sealed class BlobPayloadCodecEndpointsTests
     private const string Csv = "label,value\r\n\"a,b\né\",42\r\n";
     private static readonly BlobKey CsvKey = new("data", "measurements.csv");
 
+    /// <summary>Reads a typed rewrite through the service and content route when the public properties still reference the old version.</summary>
+    /// <example><code>await tests.DownloadAsync_WithInProcessTypedOverwrite_UsesPrivateCodecVersion();</code></example>
+    [Fact]
+    public async Task DownloadAsync_WithInProcessTypedOverwrite_UsesPrivateCodecVersion()
+    {
+        await using var app = await StartAsync(writerVersion: 2, useUploadAdmission: true);
+        using var scope = app.Services.CreateScope();
+        using var sut = app.GetTestClient();
+        var client = scope.ServiceProvider.GetRequiredService<IBlobStoreClientFactory>().CreateClient("reports");
+        var payloads = scope.ServiceProvider.GetRequiredService<BlobPayloadService>();
+        var value = Encoding.UTF8.GetBytes(Csv);
+        using var encodedV1 = new MemoryStream(new byte[] { 1 }.Concat(value).ToArray());
+        var legacy = await client.UploadAsync(new BlobUpload
+        {
+            Key = CsvKey,
+            Content = encodedV1,
+            ContentType = ContentType.BIN,
+            Properties = new PropertyBag { ["codec_id"] = "measurements-bytes", ["codec_version"] = 1 }
+        });
+        legacy.IsSuccess.ShouldBeTrue();
+        (await payloads.DownloadValueAsync<byte[]>(client, CsvKey)).Value.ShouldBe(value);
+
+        var uploaded = await payloads.UploadValueAsync(client, CsvKey, value, "measurements", ifMatchETag: legacy.Value.ETag);
+        uploaded.IsSuccess.ShouldBeTrue();
+        uploaded.Value.Properties.Get<int>("codec_version").ShouldBe(1);
+
+        (await payloads.DownloadValueAsync<byte[]>(client, CsvKey)).Value.ShouldBe(value);
+        using var response = await sut.GetAsync(ContentUrl(CsvKey.Name));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        response.Content.Headers.ContentType.MediaType.ShouldBe("text/csv");
+        (await response.Content.ReadAsByteArrayAsync()).ShouldBe(value);
+    }
+
+    /// <summary>Verifies that public copies of the private marker keys cannot select an HTTP representation.</summary>
+    /// <example><code>await tests.DownloadAsync_WithPublicCodecProperties_ReturnsOrdinaryContent();</code></example>
+    [Fact]
+    public async Task DownloadAsync_WithPublicCodecProperties_ReturnsOrdinaryContent()
+    {
+        await using var app = await StartAsync();
+        using var sut = app.GetTestClient();
+        var encoded = new byte[] { 1 }.Concat(Encoding.UTF8.GetBytes(Csv)).ToArray();
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{Api}/reports/blobs?container=data&name={CsvKey.Name}")
+        {
+            Content = new ByteArrayContent(encoded)
+        };
+        request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        request.Headers.TryAddWithoutValidation("X-Storage-Properties",
+            """{"codec_id":"measurements-bytes","codec_version":1,"bdk_payload_type":"measurements","bdk_payload_codec_id":"measurements-bytes","bdk_payload_codec_version":1}""")
+            .ShouldBeTrue();
+        using var created = await sut.SendAsync(request);
+        created.StatusCode.ShouldBe(HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+
+        using var response = await sut.GetAsync(ContentUrl(CsvKey.Name));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        response.Content.Headers.ContentType.MediaType.ShouldBe("application/octet-stream");
+        (await response.Content.ReadAsByteArrayAsync()).ShouldBe(encoded);
+    }
+
     [Fact]
     public async Task DownloadAsync_WithTypedCsv_ReturnsOriginalCsvOnEveryRoute()
     {
@@ -39,6 +99,10 @@ public sealed class BlobPayloadCodecEndpointsTests
 
         using var scope = app.Services.CreateScope();
         var blobs = scope.ServiceProvider.GetRequiredService<IBlobStoreClientFactory>().CreateClient("reports");
+        var payloads = scope.ServiceProvider.GetRequiredService<BlobPayloadService>();
+        var decoded = await payloads.DownloadValueAsync<byte[]>(blobs, CsvKey);
+        decoded.IsSuccess.ShouldBeTrue();
+        decoded.Value.ShouldBe(Encoding.UTF8.GetBytes(Csv));
         await using var stored = (await blobs.DownloadAsync(CsvKey)).Value;
         using var encoded = new MemoryStream();
         await stored.Content.CopyToAsync(encoded);
@@ -96,6 +160,11 @@ public sealed class BlobPayloadCodecEndpointsTests
         using var patch = JsonContent.Create(new { container = "data", name, properties = new { codec_id = "unrelated", codec_version = 99 } });
         using var patched = await sut.PatchAsync($"{Api}/reports/blobs/properties", patch);
         patched.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var payloads = scope.ServiceProvider.GetRequiredService<BlobPayloadService>();
+        var key = new BlobKey("data", name);
+        var decoded = await payloads.DownloadValueAsync<TimeSeries>(blobs, key);
+        decoded.Value.Values.ShouldBe([8, 13]);
+        (await blobs.DownloadObjectAsync<TimeSeries>(key)).Value.Value.Values.ShouldBe([8, 13]);
         using var downloaded = await sut.GetAsync(ContentUrl(name));
         downloaded.Content.Headers.ContentType.MediaType.ShouldBe("application/json");
         (await downloaded.Content.ReadFromJsonAsync<TimeSeries>()).Values.ShouldBe([8, 13]);
@@ -203,8 +272,10 @@ public sealed class BlobPayloadCodecEndpointsTests
         var upgradedFactory = upgradedScope.ServiceProvider.GetRequiredService<IBlobStoreClientFactory>();
         var upgradedBlobs = upgradedFactory.CreateClient("reports");
         var archive = upgradedFactory.CreateClient("archive");
+        var payloads = upgradedScope.ServiceProvider.GetRequiredService<BlobPayloadService>();
         (await source.CopyToAsync(CsvKey, upgradedBlobs, CsvKey)).IsSuccess.ShouldBeTrue();
         (await upgradedBlobs.MoveToAsync(CsvKey, archive, CsvKey)).IsSuccess.ShouldBeTrue();
+        (await payloads.DownloadValueAsync<byte[]>(archive, CsvKey)).Value.ShouldBe(Encoding.UTF8.GetBytes(Csv));
 
         using var old = await upgradedHttp.GetAsync(ContentUrl(CsvKey.Name, "archive"));
         old.StatusCode.ShouldBe(HttpStatusCode.OK);

@@ -547,9 +547,11 @@ sensor,value
 north,42
 ```
 
-The server validates the request, encodes it with the configured writer, and stores the codec ID and version in private metadata with the blob. Upload responses still return blob metadata.
+The server validates the request, encodes it with the configured writer, and commits the payload alias, codec ID, and codec version in private metadata with the content. Upload responses return blob metadata.
 
-To download either blob, call `GET /{storeName}/content` with the same container and name. The stored codec metadata selects the reader automatically.
+In application code, inject `BlobPayloadService` and call `UploadValueAsync` with the registered alias to store an existing value. Both upload paths use the same writer and private marker. Read a value from either path with `DownloadValueAsync<T>`, or download its registered representation from the content API. See [the in-process example](#store-with-a-versioned-codec-and-compression).
+
+To download the representation, call `GET /{storeName}/content` with the same container and name. The stored codec metadata selects the reader automatically.
 
 ```http
 GET /_bdk/api/storage/blobs/telemetry/content?container=sensors&name=series.json
@@ -568,7 +570,7 @@ Keep the payload registration and the readers for every stored version while blo
 
 An unknown or invalid `payloadType` or malformed input returns HTTP 400. A missing or mismatched `Content-Type` returns HTTP 415. Typed uploads and downloads use the named store's size limit for request, encoded, and decoded bytes. An oversized upload returns HTTP 413. When the host registers a payload type, every named client must have a finite `MaxBlobSize`. Hosting and proxy limits can impose a smaller request limit. The server stages typed content in temporary files and prepares the decoded attachment before sending it.
 
-A metadata-only update preserves the private codec marker. A PUT without `payloadType` stores the submitted content as an ordinary blob and clears the marker. Blob metadata such as length, hash, and content type describes the codec representation before any transparent compression or encryption. HTTP download headers describe the decoded attachment.
+A metadata-only update, copy, or move preserves the private codec marker. An ordinary content write, including a PUT without `payloadType`, clears the marker. The HTTP routes use the private marker to select a representation. Public properties and request headers cannot supply the private marker. Blob metadata such as length, hash, and content type describes the codec bytes before any transparent compression or encryption. HTTP download headers describe the decoded attachment.
 
 ## Dashboard
 
@@ -1197,11 +1199,11 @@ The byte helpers intentionally buffer content in memory and are not a replacemen
 
 ### Store with a versioned codec and compression
 
-Use `IValueCodec<T>` to encode a typed value into a binary stream before upload. Store its `FormatId` and `FormatVersion` in blob properties. On download, resolve that exact format through `ValueCodecRegistry` before decoding. When you use the blob client directly, your code selects the codec. The HTTP endpoints can select a registered codec through the [payload type on upload](#upload-a-payload-with-a-server-side-codec).
+Store a typed value in application code with `BlobPayloadService.UploadValueAsync`, or submit its registered representation in an HTTP upload with `payloadType`. Read either blob in process with `DownloadValueAsync<T>` or over HTTP in its registered representation. See [upload a payload with a server-side codec](#upload-a-payload-with-a-server-side-codec).
 
-This example stores an inventory snapshot as a `List<InventoryItem>`. `InventoryItem` is an application-defined record with a product code and a quantity. `InventoryCodecV1` and `InventoryCodecV2` are application-provided implementations of `IValueCodec<List<InventoryItem>>`. Both declare `FormatId = "inventory"`; their `FormatVersion` values are `1` and `2`. The codec implementations are omitted so the example focuses on the storage API.
+This example stores an inventory snapshot as a `List<InventoryItem>`. `InventoryItem` is an application-defined record with a product code and a quantity. `InventoryCodecV1` and `InventoryCodecV2` implement `IValueCodec<List<InventoryItem>>` with format ID `inventory` and versions `1` and `2`. The application provides `InventoryJsonRepresentation` to read and write the inventory list as JSON over HTTP.
 
-1. Register both readers, select V2 for new writes, and enable the [compression behavior](#compression-and-encryption-behaviors).
+Register both readers, select V2 for new writes, and enable compression. See [compression and encryption behaviors](#compression-and-encryption-behaviors).
 
 ```csharp
 using BridgingIT.DevKit.Application.Storage;
@@ -1212,7 +1214,8 @@ services.AddValueCodecs(codecs => codecs
 	.WithCodec<List<InventoryItem>, InventoryCodecV1>()
 	.WithCodec<List<InventoryItem>, InventoryCodecV2>(isDefault: true));
 
-services.AddBlobStorage()
+services.AddBlobStorage(options => options
+	.WithPayloadType<List<InventoryItem>, InventoryJsonRepresentation>("inventory"))
 	.WithCompressionBehavior() // GZip, applied after inventory encoding.
 	.WithInMemoryClient("inventory");
 ```
@@ -1221,92 +1224,52 @@ services.AddBlobStorage()
 
 The in-memory provider keeps this example self-contained. Replace `WithInMemoryClient` with a persistent provider registration for durable storage. Compression applies to clients registered through this builder, across their containers.
 
-2. Encode the list and upload the bytes with their codec properties.
-
-Pass the injected `IBlobStoreClientFactory` and current `IValueCodec<List<InventoryItem>>` to this helper. For example, use `new BlobKey("snapshots", "warehouse-42/current.bin")` as the key.
+Inject `IBlobStoreClientFactory` and `BlobPayloadService` to store the list. The service validates the alias against the value type and takes upload admission before encoding if the store has admission enabled.
 
 ```csharp
-static async Task<Result<BlobInfo>> UploadInventoryAsync(
-	IBlobStoreClientFactory factory,
-	IValueCodec<List<InventoryItem>> writer,
-	BlobKey key,
-	List<InventoryItem> inventory,
-	CancellationToken cancellationToken)
+var blobs = factory.CreateClient("inventory");
+var key = new BlobKey("snapshots", "warehouse-42/current.json");
+var uploaded = await payloads.UploadValueAsync(blobs, key, inventory, "inventory",
+	cancellationToken: cancellationToken);
+if (uploaded.IsFailure)
 {
-	var blobs = factory.CreateClient("inventory");
-	await using var content = new MemoryStream();
-
-	var encoded = await writer.EncodeAsync(inventory, content, cancellationToken);
-	if (encoded.IsFailure)
-	{
-		return Result<BlobInfo>.Failure(encoded);
-	}
-
-	content.Position = 0;
-	return await blobs.UploadAsync(new BlobUpload
-	{
-		Key = key,
-		Content = content,
-		ContentType = ContentType.BIN,
-		Properties = new PropertyBag
-		{
-			["codec_id"] = writer.FormatId,
-			["codec_version"] = writer.FormatVersion
-		}
-	}, cancellationToken);
+	return Result<List<InventoryItem>>.Failure(uploaded);
 }
+
+return await payloads.DownloadValueAsync<List<InventoryItem>>(blobs, key, cancellationToken);
 ```
 
-The write path is `inventory -> encoded bytes -> GZip -> provider`. The compression behavior preserves the custom codec properties and manages its own compression metadata. Do not compress the encoded stream manually when this behavior is enabled.
-
-3. Download the blob and decode it with the registered reader for its stored format.
-
-Pass the injected `ValueCodecRegistry` and the same blob key to this helper. Read the codec properties from the returned `BlobDownload.Info`, so the metadata and content come from the same download.
-
-```csharp
-static async Task<Result<List<InventoryItem>>> DownloadInventoryAsync(
-	IBlobStoreClientFactory factory,
-	ValueCodecRegistry registry,
-	BlobKey key,
-	CancellationToken cancellationToken)
-{
-	var blobs = factory.CreateClient("inventory");
-	var downloaded = await blobs.DownloadAsync(key, cancellationToken);
-	if (downloaded.IsFailure)
-	{
-		return Result<List<InventoryItem>>.Failure(downloaded);
-	}
-
-	await using var download = downloaded.Value;
-	var properties = download.Info.Properties;
-	if (!properties.TryGet<string>("codec_id", out var formatId) ||
-		string.IsNullOrWhiteSpace(formatId) ||
-		!properties.TryGet<int>("codec_version", out var formatVersion) ||
-		formatVersion < 1)
-	{
-		return Result<List<InventoryItem>>.Failure(
-			new ValueCodecError("MissingFormat", "Blob codec properties are missing or invalid."));
-	}
-
-	var format = new ValueCodecFormat(formatId, formatVersion);
-	if (!registry.TryGet<List<InventoryItem>>(format, out var reader))
-	{
-		return Result<List<InventoryItem>>.Failure(
-			new ValueCodecError("UnsupportedFormat", "No reader is registered for the blob's codec format."));
-	}
-
-	// The blob behavior has already decompressed the encoded bytes.
-	return await reader.DecodeAsync(download.Content, cancellationToken);
-}
-```
-
-The read path is `provider -> GZip decompression -> stored codec reader -> inventory`. Both helpers return failures to the caller and propagate cancellation. The upload helper disposes its staging stream; the download helper disposes the returned `BlobDownload` after decoding.
+The service stages codec bytes in temporary files under the named store's size limit. The compression behavior compresses those bytes after encoding and decompresses them before decoding. It preserves the private payload marker alongside its compression metadata.
 
 Keep V1 registered while V1 blobs exist. Selecting V2 for new writes does not rewrite existing blobs. The registry resolves the exact value type, format ID, and format version; it does not fall back to the newest reader. Codec format versions describe the byte representation independently of application schema versions.
 
-Treat `codec_id` and `codec_version` as part of the payload contract. Upload them together with the encoded content, and preserve them during later property updates. Changing these properties alone does not convert the stored bytes.
+To write codec bytes directly with `IBlobStoreClient.UploadAsync`, inject `IValueCodec<List<InventoryItem>>` as `writer`. Store the writer's format ID and version alongside the encoded stream.
 
-This example buffers the encoded list in a `MemoryStream`. For larger lists, use a temporary file as the upload staging stream. Honor the codec's declared stream access requirements when choosing streams or changing the behavior pipeline.
+```csharp
+await using var content = new MemoryStream();
+var encoded = await writer.EncodeAsync(inventory, content, cancellationToken);
+if (encoded.IsFailure)
+{
+	return Result<BlobInfo>.Failure(encoded);
+}
+
+content.Position = 0;
+return await blobs.UploadAsync(new BlobUpload
+{
+	Key = key,
+	Content = content,
+	ContentType = ContentType.BIN,
+	Properties = new PropertyBag
+	{
+		["codec_id"] = writer.FormatId,
+		["codec_version"] = writer.FormatVersion
+	}
+}, cancellationToken);
+```
+
+For unmarked blobs, `DownloadValueAsync<T>` uses the public `codec_id` and `codec_version` pair to select the reader. A private payload marker takes precedence over public codec properties. If the private marker is incomplete or invalid, the read fails.
+
+HTTP downloads of blobs with only public codec properties return the stored content and content type. To make a legacy value available as a registered HTTP representation, read it with `DownloadValueAsync<T>` and write it with `UploadValueAsync`. On named clients, `DownloadObjectAsync<T>` also recognizes the private payload marker.
 
 ### Reading many blobs at once
 

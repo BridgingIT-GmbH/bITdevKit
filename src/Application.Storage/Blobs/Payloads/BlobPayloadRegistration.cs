@@ -26,6 +26,8 @@ public abstract class BlobPayloadRegistration
         alias is { Length: > 0 and <= 64 } && char.IsAsciiLetter(alias[0]) &&
         alias.All(character => char.IsAsciiLetterOrDigit(character) || character == '-');
 
+    internal abstract bool MatchesValueType<TValue>();
+
     internal abstract void RegisterAdapter(IServiceCollection services);
 
     internal abstract string GetMediaType(IServiceProvider services);
@@ -37,36 +39,48 @@ public abstract class BlobPayloadRegistration
     internal static BlobPayloadRegistration Create<T, TRepresentation>(string alias)
         where TRepresentation : class, IBlobPayloadRepresentation<T> => new Registration<T, TRepresentation>(alias);
 
+    internal static async Task<Result<ValueCodecFormat>> EncodeValueAsync<T>(
+        IServiceProvider services, Func<ValueTask<Result<T>>> getValue, Stream destination, long maximum, CancellationToken cancellationToken)
+    {
+        var codec = services.GetRequiredService<IValueCodec<T>>();
+        var format = new ValueCodecFormat(codec.FormatId, codec.FormatVersion);
+        if (!services.GetRequiredService<ValueCodecRegistry>().TryGet<T>(format, out _))
+            return Result<ValueCodecFormat>.Failure(new BlobStoreSerializationError("Blob payload writer has no registered reader."));
+
+        var value = await getValue().ConfigureAwait(false);
+        if (value.IsFailure)
+            return Result<ValueCodecFormat>.Failure(value);
+
+        using var output = new LimitedWriteStream(destination, maximum, allowSeeking: !codec.Capabilities.CanWriteForwardOnly);
+        var result = await codec.EncodeAsync(value.Value, output, cancellationToken).ConfigureAwait(false);
+        if (output.LimitExceeded)
+            return Result<ValueCodecFormat>.Failure(new BlobStoreSizeLimitExceededError(maximum == long.MaxValue ? maximum : maximum + 1, maximum));
+
+        return result.IsSuccess && output.CompletedSuccessfully
+            ? Result<ValueCodecFormat>.Success(format)
+            : Result<ValueCodecFormat>.Failure(new BlobStoreSerializationError("Blob payload encoding failed."));
+    }
+
     private sealed class Registration<T, TRepresentation>(string alias) : BlobPayloadRegistration(alias)
         where TRepresentation : class, IBlobPayloadRepresentation<T>
     {
+        internal override bool MatchesValueType<TValue>() => typeof(TValue) == typeof(T);
+
         internal override void RegisterAdapter(IServiceCollection services) => services.TryAddScoped<TRepresentation>();
 
         internal override string GetMediaType(IServiceProvider services) =>
             services.GetRequiredService<TRepresentation>().MediaType;
 
-        internal override async Task<Result<ValueCodecFormat>> EncodeAsync(
-            IServiceProvider services, Stream source, string charset, Stream destination, long maximum, CancellationToken cancellationToken)
-        {
-            var codec = services.GetRequiredService<IValueCodec<T>>();
-            var format = new ValueCodecFormat(codec.FormatId, codec.FormatVersion);
-            if (!services.GetRequiredService<ValueCodecRegistry>().TryGet<T>(format, out _))
-                return Result<ValueCodecFormat>.Failure(new BlobStoreSerializationError("Blob payload writer has no registered reader."));
-
-            var representation = services.GetRequiredService<TRepresentation>();
-            var value = await representation.ReadAsync(source, charset, cancellationToken).ConfigureAwait(false);
-            if (value.IsFailure)
-                return Result<ValueCodecFormat>.Failure(new BlobStoreValidationError("The request body is invalid for this payload type."));
-
-            using var output = new LimitedWriteStream(destination, maximum, allowSeeking: !codec.Capabilities.CanWriteForwardOnly);
-            var result = await codec.EncodeAsync(value.Value, output, cancellationToken).ConfigureAwait(false);
-            if (output.LimitExceeded)
-                return Result<ValueCodecFormat>.Failure(new BlobStoreSizeLimitExceededError(maximum == long.MaxValue ? maximum : maximum + 1, maximum));
-
-            return result.IsSuccess && output.CompletedSuccessfully
-                ? Result<ValueCodecFormat>.Success(format)
-                : Result<ValueCodecFormat>.Failure(new BlobStoreSerializationError("Blob payload encoding failed."));
-        }
+        internal override Task<Result<ValueCodecFormat>> EncodeAsync(
+            IServiceProvider services, Stream source, string charset, Stream destination, long maximum, CancellationToken cancellationToken) =>
+            EncodeValueAsync<T>(services, async () =>
+            {
+                var representation = services.GetRequiredService<TRepresentation>();
+                var value = await representation.ReadAsync(source, charset, cancellationToken).ConfigureAwait(false);
+                return value.IsSuccess
+                    ? value
+                    : Result<T>.Failure(new BlobStoreValidationError("The request body is invalid for this payload type."));
+            }, destination, maximum, cancellationToken);
 
         internal override async Task<Result> DecodeAsync(
             IServiceProvider services, ValueCodecFormat format, Stream source, Stream destination, long maximum, CancellationToken cancellationToken)

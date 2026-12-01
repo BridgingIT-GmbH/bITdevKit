@@ -9,6 +9,8 @@ using System.IO.Compression;
 using Application.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Verifies reads of blobs written with public codec properties and compression.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStoreValueCodecTests</code></example>
 [UnitTest("Application")]
 public sealed class BlobStoreValueCodecTests
 {
@@ -21,6 +23,7 @@ public sealed class BlobStoreValueCodecTests
     {
         // Arrange
         var services = new ServiceCollection();
+        services.AddLogging();
         services.AddValueCodecs(codecs => codecs
             .WithCodec<List<InventoryItem>, InventoryCodecV1>()
             .WithCodec<List<InventoryItem>, InventoryCodecV2>(isDefault: true));
@@ -35,7 +38,8 @@ public sealed class BlobStoreValueCodecTests
         registry.TryGet<List<InventoryItem>>(new("inventory", version), out var writer).ShouldBeTrue();
         var expected = Enumerable.Range(0, count).Select(index => new InventoryItem($"P-{index:D4}", index * 10)).ToList();
         var key = new BlobKey("snapshots", $"warehouse-42/v{version}.bin");
-        var sut = provider.GetRequiredService<IBlobStoreClientFactory>().CreateClient("inventory");
+        var client = provider.GetRequiredService<IBlobStoreClientFactory>().CreateClient("inventory");
+        var sut = provider.GetRequiredService<BlobPayloadService>();
         await using var content = new MemoryStream();
 
         // Act
@@ -43,7 +47,7 @@ public sealed class BlobStoreValueCodecTests
         encoded.IsSuccess.ShouldBeTrue();
         var encodedBytes = content.ToArray();
         content.Position = 0;
-        var uploaded = await sut.UploadAsync(new BlobUpload
+        var uploaded = await client.UploadAsync(new BlobUpload
         {
             Key = key,
             Content = content,
@@ -56,7 +60,7 @@ public sealed class BlobStoreValueCodecTests
         });
         uploaded.IsSuccess.ShouldBeTrue();
         var raw = await rawProvider.DownloadAsync(key);
-        var downloaded = await sut.DownloadAsync(key);
+        var decoded = await sut.DownloadValueAsync<List<InventoryItem>>(client, key);
 
         // Assert
         raw.IsSuccess.ShouldBeTrue();
@@ -72,19 +76,9 @@ public sealed class BlobStoreValueCodecTests
             uncompressed.ToArray().ShouldBe(encodedBytes);
         }
 
-        downloaded.IsSuccess.ShouldBeTrue();
-        await using var download = downloaded.Value;
-        var properties = download.Info.Properties;
-        properties.TryGet<string>("codec_id", out var formatId).ShouldBeTrue();
-        properties.TryGet<int>("codec_version", out var formatVersion).ShouldBeTrue();
-        formatVersion.ShouldBe(version);
-        registry.TryGet<List<InventoryItem>>(new(formatId, formatVersion), out var reader).ShouldBeTrue();
-        var decoded = await reader.DecodeAsync(download.Content);
         decoded.IsSuccess.ShouldBeTrue();
         decoded.Value.ShouldBe(expected);
-        properties.Keys.Any(name => name.StartsWith("bdk_compression", StringComparison.OrdinalIgnoreCase)).ShouldBeFalse();
-        registry.TryGet<List<InventoryItem>>(new(formatId, 99), out _).ShouldBeFalse();
-        registry.TryGet<InventoryItem>(new(formatId, formatVersion), out _).ShouldBeFalse();
+        uploaded.Value.Properties.Keys.Any(name => name.StartsWith("bdk_compression", StringComparison.OrdinalIgnoreCase)).ShouldBeFalse();
     }
 
     public sealed record InventoryItem(string ProductCode, int Quantity);

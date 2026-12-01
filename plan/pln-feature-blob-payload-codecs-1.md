@@ -14,6 +14,8 @@ tags: ['feature', 'storage', 'blobs', 'codecs', 'http']
 
 Add server-side codec selection to Blob Storage HTTP uploads and downloads. An upload with `payloadType=timeseries` can accept JSON. An upload with `payloadType=measurements` can accept CSV. The payload type selects the server-side storage codec. The host registers the HTTP representation for each payload type, and downloads return that same format. The same decoded representation is available from the content API, dashboard download, and blob permalink.
 
+The in-process follow-up adds `BlobPayloadService.UploadValueAsync` for writes that share the HTTP upload's private marker and admission. `DownloadValueAsync<T>` uses the private marker to resolve the exact codec for marked blobs and public codec properties for unmarked blobs.
+
 ## 1. Requirements & Constraints
 
 - **REQ-001** — Accept the optional `payloadType` query parameter on both `POST /{storeName}/blobs` and `PUT /{storeName}/blobs`. Register each alias once with `WithPayloadType<T, TRepresentation>` inside `AddBlobStorage`. Every named blob client accepts each registered alias. Use ordinal, case-insensitive alias matching. Accept 1–64 ASCII letters, digits, or hyphens, beginning with a letter. Return `400` for blank, repeated, malformed, or unknown values.

@@ -2,15 +2,17 @@
 
 This changelog includes unreleased changes on `main` and the full tagged release history from the `main` branch.
 
-## [Unreleased]
+## [10.0.136] - 2026-12-01
 
-- Renamed `PeriodicBackgroundService` and `PeriodicBackgroundServiceOptions` to `BackgroundWorkerService` and `BackgroundWorkerServiceOptions`. The base supports startup-only work, recurring work, on-demand requests, work status, and cancellation.
-- Removed `BlobDeletePrefixMaintenanceJob`, `BlobDeletePrefixMaintenanceJobData`, `BlobRetentionBackgroundService`, and `DocumentRetentionBackgroundService`. Use `IBlobStorageMaintenanceQueue.EnqueueBlobDeletePrefix()` or `IDocumentStorageMaintenanceQueue.EnqueueDeleteByQuery<T>()` for bounded deletes and `EnqueueRetentionSweep()` for manual sweeps. `WithMaintenanceService` replaces the storage features' `WithRetention` setup.
-- Blob Storage and Document Storage trim and lowercase logical keys with invariant casing. Exact lookups, queries, and continuation tokens accept equivalent spellings and return canonical keys.
-- EF Blob Storage returns an indeterminate result when a property update commit cannot be confirmed, preventing a retry with a stale ETag.
-- EF Blob Storage uses a separate SQL Server discovery read for retention and rechecks the candidate version and expiry before deleting.
-- Added an opt-in SQL Server stress test for inline blob read consistency under concurrent replacement, with and without read-committed snapshot isolation.
-- Qualified EF blob paging on SQL Server, PostgreSQL, and SQLite. The provider retains name and hash ordering to preserve collation ties without the cost of a database tie check.
+- Added server-side blob payload codecs through `WithPayloadType<T, TRepresentation>()` and `IBlobPayloadRepresentation<T>`. HTTP uploads select a registered type with `payloadType`, and read, permalink, and dashboard downloads return its decoded representation. Typed payloads require a finite `MaxBlobSize` and enforce limits on request, encoded, and decoded bytes.
+- Changed `PeriodicBackgroundService` and `PeriodicBackgroundServiceOptions` to `BackgroundWorkerService` and `BackgroundWorkerServiceOptions`. **Breaking change.** Update derived workers and option types. The shared worker supports startup-only work, recurring work, bounded on-demand queues, work status, and cancellation.
+- Removed `BlobDeletePrefixMaintenanceJob`, `BlobDeletePrefixMaintenanceJobData`, `BlobRetentionBackgroundService`, and `DocumentRetentionBackgroundService`. **Breaking change.** Use `IBlobStorageMaintenanceQueue.EnqueueBlobDeletePrefix()` or `IDocumentStorageMaintenanceQueue.EnqueueDeleteByQuery<T>()` for bounded deletes and `EnqueueRetentionSweep()` for manual sweeps. Replace storage `WithRetention` setup with `WithMaintenanceService`.
+- Added `BackgroundWorkerServicesDashboard` to monitor worker lifecycle, health, queued work, and recent operations. Worker details include descriptions and links to logs filtered by operation correlation ID.
+- Changed messaging, queueing, outbox, job scheduling, orchestration recovery, profiling maintenance, and broadcast workers to share lifecycle monitoring and health reporting. Worker operations include correlation IDs, and diagnostics observer failures no longer prevent work completion.
+- Added `LogEntryMaintenanceQueue.TryEnqueue()` and `TryEnqueuePurge()` to report admission outcomes and track queued log maintenance work.
+- Changed Blob Storage and Document Storage to trim and lowercase logical keys with invariant casing. **Breaking change.** Exact lookups, queries, and continuation tokens accept equivalent spellings and return canonical keys. Review existing stored keys before upgrading.
+- Fixed EF Blob Storage property updates to return an indeterminate result when a commit cannot be confirmed, preventing a retry with a stale ETag.
+- Fixed EF Blob Storage retention to discover SQL Server candidates without shared row locks, recheck candidate version and expiry before deletion, and detach previously attempted rows when they reappear in a sweep.
 
 ## [10.0.135] - 2026-11-26
 

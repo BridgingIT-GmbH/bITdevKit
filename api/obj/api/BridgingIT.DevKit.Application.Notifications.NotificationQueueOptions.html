@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationQueueOptions | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationQueueOptions | bITdevKit API Reference ">
+      
+      <meta name="description" content="Sets the delivery window for a durable notification.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions" class="text-break">
+Class NotificationQueueOptions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Sets the delivery window for a durable notification.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record NotificationQueueOptions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationQueueOptions</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_examples">Examples</h2>
+  <pre><code class="lang-csharp">var options = new NotificationQueueOptions(DateTimeOffset.UtcNow.AddHours(1));</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions__ctor_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.#ctor(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})">
+  NotificationQueueOptions(DateTimeOffset?, DateTimeOffset?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the delivery window for a durable notification.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationQueueOptions(DateTimeOffset? NotBeforeUtc = null, DateTimeOffset? ExpiresAtUtc = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>NotBeforeUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The first eligible delivery time.</p>
+</dd>
+    <dt><code>ExpiresAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The deadline for starting another attempt.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions__ctor_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset___examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = new NotificationQueueOptions(DateTimeOffset.UtcNow.AddHours(1));</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_ExpiresAtUtc_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.ExpiresAtUtc*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_ExpiresAtUtc" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.ExpiresAtUtc">
+  ExpiresAtUtc
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The deadline for starting another attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? ExpiresAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_NotBeforeUtc_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.NotBeforeUtc*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_NotBeforeUtc" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.NotBeforeUtc">
+  NotBeforeUtc
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The first eligible delivery time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? NotBeforeUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Deconstruct_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Deconstruct_System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Deconstruct(System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@)">
+  Deconstruct(out DateTimeOffset?, out DateTimeOffset?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out DateTimeOffset? NotBeforeUtc, out DateTimeOffset? ExpiresAtUtc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>NotBeforeUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>ExpiresAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Equals_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Equals(BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions)">
+  Equals(NotificationQueueOptions?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(NotificationQueueOptions? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_Equals_System_Object_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_GetHashCode_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_GetHashCode" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_ToString_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_ToString" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_op_Equality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_op_Equality_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.op_Equality(BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions,BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions)">
+  operator ==(NotificationQueueOptions?, NotificationQueueOptions?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(NotificationQueueOptions? left, NotificationQueueOptions? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_op_Inequality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_op_Inequality_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.op_Inequality(BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions,BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions)">
+  operator !=(NotificationQueueOptions?, NotificationQueueOptions?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(NotificationQueueOptions? left, NotificationQueueOptions? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

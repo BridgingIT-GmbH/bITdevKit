@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationTypeOptions&lt;TMessage&gt; | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationTypeOptions&lt;TMessage&gt; | bITdevKit API Reference ">
+      
+      <meta name="description" content="Specifies admission rules and delivery guarantees for one registered message type.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1" class="text-break">
+Class NotificationTypeOptions&lt;TMessage&gt;  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Specifies admission rules and delivery guarantees for one registered message type.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class NotificationTypeOptions&lt;TMessage&gt; where TMessage : class, INotificationMessage</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TMessage</code></dt>
+    <dd></dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationTypeOptions&lt;TMessage&gt;</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">options.SafeSummary = message =&gt; message.PublicLabel;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1__ctor" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.#ctor">
+  NotificationTypeOptions()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationTypeOptions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_AttemptTimeout_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.AttemptTimeout*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_AttemptTimeout" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.AttemptTimeout">
+  AttemptTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Overrides the shared transport attempt timeout for this adapter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan? AttemptTimeout { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_AttemptTimeout_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.AttemptTimeout = TimeSpan.FromSeconds(15);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_DeduplicationScope_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.DeduplicationScope*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_DeduplicationScope" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.DeduplicationScope">
+  DeduplicationScope
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves the current provider identity that deduplicates sends by message ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;IServiceProvider, string&gt; DeduplicationScope { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_DeduplicationScope_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.DeduplicationScope = services =&gt; services.GetRequiredService&lt;PrintSettings&gt;().QueueKey;</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_DeduplicationScope_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Only supply this for a provider that guarantees deduplication within an unchanged scope.</p>
+</div>
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ExtractBinaryParts_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.ExtractBinaryParts*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ExtractBinaryParts" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.ExtractBinaryParts">
+  ExtractBinaryParts
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves binary parts out of a detached message before its fields are serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;TMessage, IReadOnlyList&lt;byte[]&gt;&gt; ExtractBinaryParts { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;TMessage, <span class="xref">IReadOnlyList</span>&lt;<span class="xref">byte</span>[]&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ExtractBinaryParts_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.ExtractBinaryParts = message =&gt; message.TakeDocuments();</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ExtractBinaryParts_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Clear extracted bytes from the snapshot to keep them in the binary store only.</p>
+</div>
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_Prepare_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.Prepare*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_Prepare" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.Prepare">
+  Prepare
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies channel defaults to a detached snapshot and validates it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;IServiceProvider, TMessage, Result&gt; Prepare { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, TMessage, <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_Prepare_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.Prepare = (_, message) =&gt; Validate(message);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_RestoreBinaryParts_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.RestoreBinaryParts*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_RestoreBinaryParts" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.RestoreBinaryParts">
+  RestoreBinaryParts
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restores ordered binary parts after deserializing the claimed message.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Action&lt;TMessage, IReadOnlyList&lt;byte[]&gt;&gt; RestoreBinaryParts { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Action</span>&lt;TMessage, <span class="xref">IReadOnlyList</span>&lt;<span class="xref">byte</span>[]&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_RestoreBinaryParts_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.RestoreBinaryParts = (message, parts) =&gt; message.RestoreDocuments(parts);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_SafeSummary_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.SafeSummary*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_SafeSummary" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.SafeSummary">
+  SafeSummary
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a short label that operators are authorized to see.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;TMessage, string&gt; SafeSummary { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;TMessage, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_SafeSummary_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.SafeSummary = _ =&gt; "Reservation confirmation";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ValidateConfiguration_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.ValidateConfiguration*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ValidateConfiguration" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions`1.ValidateConfiguration">
+  ValidateConfiguration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks provider settings at registration. A failure leaves this transport unavailable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;Result&gt; ValidateConfiguration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationTypeOptions_1_ValidateConfiguration_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.ValidateConfiguration = () =&gt; printSettings.Validate();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

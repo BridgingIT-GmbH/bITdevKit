@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationOutboxQuery | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationOutboxQuery | bITdevKit API Reference ">
+      
+      <meta name="description" content="Filters the metadata-only notification history.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery" class="text-break">
+Class NotificationOutboxQuery  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Filters the metadata-only notification history.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record NotificationOutboxQuery</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationOutboxQuery</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_examples">Examples</h2>
+  <pre><code class="lang-csharp">var query = new NotificationOutboxQuery(TypeKey: "email");</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery__ctor_System_String_System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState__System_Nullable_System_Boolean__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_Guid__System_Int32_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.#ctor(System.String,System.Nullable{BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState},System.Nullable{System.Boolean},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.Guid},System.Int32)">
+  NotificationOutboxQuery(string, NotificationDeliveryState?, bool?, DateTimeOffset?, DateTimeOffset?, string, DateTimeOffset?, Guid?, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Filters the metadata-only notification history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationOutboxQuery(string TypeKey = null, NotificationDeliveryState? State = null, bool? Archived = false, DateTimeOffset? From = null, DateTimeOffset? Until = null, string Summary = null, DateTimeOffset? Before = null, Guid? BeforeId = null, int Limit = 50)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TypeKey</code> <span class="xref">string</span></dt>
+    <dd><p>An exact registered type key.</p>
+</dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd><p>A delivery state filter.</p>
+</dd>
+    <dt><code>Archived</code> <span class="xref">bool</span>?</dt>
+    <dd><p>The archive filter, or null for both.</p>
+</dd>
+    <dt><code>From</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The minimum queued timestamp.</p>
+</dd>
+    <dt><code>Until</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The exclusive maximum queued timestamp.</p>
+</dd>
+    <dt><code>Summary</code> <span class="xref">string</span></dt>
+    <dd><p>A substring of the safe summary.</p>
+</dd>
+    <dt><code>Before</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The continuation or restored boundary queue timestamp.</p>
+</dd>
+    <dt><code>BeforeId</code> <span class="xref">Guid</span>?</dt>
+    <dd><p>The continuation or restored boundary notification ID.</p>
+</dd>
+    <dt><code>Limit</code> <span class="xref">int</span></dt>
+    <dd><p>Maximum number of records to return.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery__ctor_System_String_System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState__System_Nullable_System_Boolean__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_Guid__System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">var query = new NotificationOutboxQuery(TypeKey: "email");</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Archived_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Archived*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Archived" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Archived">
+  Archived
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The archive filter, or null for both.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? Archived { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Before_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Before*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Before" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Before">
+  Before
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The continuation or restored boundary queue timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? Before { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_BeforeId_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.BeforeId*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_BeforeId" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.BeforeId">
+  BeforeId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The continuation or restored boundary notification ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? BeforeId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_From_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.From*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_From" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.From">
+  From
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The minimum queued timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? From { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_IncludeBefore_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.IncludeBefore*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_IncludeBefore" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.IncludeBefore">
+  IncludeBefore
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Includes the boundary row when resuming the first page of a previously loaded history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IncludeBefore { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_IncludeBefore_examples">Examples</h4>
+  <pre><code class="lang-csharp">var restored = query with { IncludeBefore = true };</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Limit_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Limit*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Limit" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Limit">
+  Limit
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum number of records to return.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Limit { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_State_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.State*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_State" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.State">
+  State
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A delivery state filter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationDeliveryState? State { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Summary_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Summary*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Summary" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Summary">
+  Summary
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A substring of the safe summary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Summary { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_TypeKey_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.TypeKey*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_TypeKey" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.TypeKey">
+  TypeKey
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An exact registered type key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TypeKey { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Until_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Until*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Until" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Until">
+  Until
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The exclusive maximum queued timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? Until { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Deconstruct_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Deconstruct_System_String__System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState___System_Nullable_System_Boolean___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_String__System_Nullable_System_DateTimeOffset___System_Nullable_System_Guid___System_Int32__" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Deconstruct(System.String@,System.Nullable{BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState}@,System.Nullable{System.Boolean}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.String@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.Guid}@,System.Int32@)">
+  Deconstruct(out string, out NotificationDeliveryState?, out bool?, out DateTimeOffset?, out DateTimeOffset?, out string, out DateTimeOffset?, out Guid?, out int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string TypeKey, out NotificationDeliveryState? State, out bool? Archived, out DateTimeOffset? From, out DateTimeOffset? Until, out string Summary, out DateTimeOffset? Before, out Guid? BeforeId, out int Limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TypeKey</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd></dd>
+    <dt><code>Archived</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+    <dt><code>From</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>Until</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>Summary</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Before</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>BeforeId</code> <span class="xref">Guid</span>?</dt>
+    <dd></dd>
+    <dt><code>Limit</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Equals_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Equals(BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery)">
+  Equals(NotificationOutboxQuery?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(NotificationOutboxQuery? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_Equals_System_Object_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_GetHashCode_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_GetHashCode" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_ToString_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_ToString" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_op_Equality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_op_Equality_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.op_Equality(BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery,BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery)">
+  operator ==(NotificationOutboxQuery?, NotificationOutboxQuery?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(NotificationOutboxQuery? left, NotificationOutboxQuery? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_op_Inequality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_op_Inequality_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.op_Inequality(BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery,BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery)">
+  operator !=(NotificationOutboxQuery?, NotificationOutboxQuery?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(NotificationOutboxQuery? left, NotificationOutboxQuery? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

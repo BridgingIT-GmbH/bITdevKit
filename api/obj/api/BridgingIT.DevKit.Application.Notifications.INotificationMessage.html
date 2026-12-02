@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface INotificationMessage | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents a notification message that can be sent immediately or persisted to an outbox.">
+      <meta name="description" content="Represents a notification message that can be persisted to the notification outbox.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Interface INotificationMessage
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents a notification message that can be sent immediately or persisted to an outbox.</p>
+  <div class="markdown summary"><p>Represents a notification message that can be persisted to the notification outbox.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -116,7 +116,7 @@ Interface INotificationMessage
     Id = Guid.NewGuid(),
     To = ["alice@example.com"],
     Subject = "Todo created",
-    Body = "Your todo item is ready."
+    TextBody = "Your todo item is ready."
 };</code></pre>
 
 

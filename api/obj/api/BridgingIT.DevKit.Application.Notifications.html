@@ -91,11 +91,6 @@
 Classes
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.AuditingNotificationOperationBehavior.html">AuditingNotificationOperationBehavior</a></dt>
-      <dd><p>Records notification admission, SMTP acceptance and worker executions without email contents.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailAddress.html">EmailAddress</a></dt>
       <dd><p>Represents an email address with an optional display name.</p>
 </dd>
@@ -107,7 +102,12 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessage.html">EmailMessage</a></dt>
-      <dd><p>Represents an email notification that can be queued in the outbox or delivered immediately.</p>
+      <dd><p>Represents an email notification for durable SMTP delivery.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder.html">EmailMessageBuilder</a></dt>
+      <dd><p>Composes an email with independent body alternatives and resources.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -118,103 +118,143 @@ Includes a LogKey in each log message.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.FakeSmtpClientOptions.html">FakeSmtpClientOptions</a></dt>
-      <dd><p>Configures the fake SMTP client used for development and test scenarios.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.html">InMemoryNotificationOutboxStore</a></dt>
+      <dd><p>Keeps notification metadata and payloads in the current host for tests and local development.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationStorageProvider.html">InMemoryNotificationStorageProvider</a></dt>
-      <dd><p>Stores notification emails in memory for development and test scenarios.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAudit.html">NotificationAudit</a></dt>
+      <dd><p>Captures safe admission and delivery outcomes through DevKit Auditing when registered.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditOptions.html">NotificationAuditOptions</a></dt>
-      <dd><p>Selects notification admission and independent worker recording separately.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+      <dd><p>Selects which notification boundaries use DevKit Auditing.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailAttachmentInfo.html">NotificationEmailAttachmentInfo</a></dt>
-      <dd><p>Represents the operational metadata for a persisted notification email attachment.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.html">NotificationConfigurationWarnings</a></dt>
+      <dd><p>Reports unavailable notification transports during host startup.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailContentInfo.html">NotificationEmailContentInfo</a></dt>
-      <dd><p>Represents the persisted body content for a notification email.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.html">NotificationCountedHistoryPage</a></dt>
+      <dd><p>Contains an exact total and the continuation state of a bounded history query.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailInfo.html">NotificationEmailInfo</a></dt>
-      <dd><p>Represents the operational view of a persisted notification email.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryContext.html">NotificationDeliveryContext</a></dt>
+      <dd><p>Identifies one outbox attempt for transport correlation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailService.html">NotificationEmailService</a></dt>
-      <dd><p>Sends <a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessage.html">EmailMessage</a> instances through SMTP and coordinates optional outbox persistence.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryOutcome.html">NotificationDeliveryOutcome</a></dt>
+      <dd><p>Classifies the result of a transport call.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailStats.html">NotificationEmailStats</a></dt>
-      <dd><p>Represents aggregate statistics for persisted notification emails.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationFeatureOptions.html">NotificationFeatureOptions</a></dt>
+      <dd><p>Indicates whether the host enables notification admission, delivery, and operator routes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOperationContext.html">NotificationOperationContext</a></dt>
-      <dd><p>Contains source-owned operation facts and opaque causal transport metadata.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationHistoryItem.html">NotificationHistoryItem</a></dt>
+      <dd><p>Contains operator-visible notification metadata.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationSendOptions.html">NotificationSendOptions</a></dt>
-      <dd><p>Controls how a notification message should be processed when it is submitted to a notification service.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationHistoryPage.html">NotificationHistoryPage</a></dt>
+      <dd><p>Contains a cursor page of safe notification metadata.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationServiceBuilder.html">NotificationServiceBuilder</a></dt>
-      <dd><p>Provides fluent registration helpers for the notification service infrastructure.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxOperations.html">NotificationOutboxOperations</a></dt>
+      <dd><p>Applies notification transitions through the store's conditional writes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationServiceOptions.html">NotificationServiceOptions</a></dt>
-      <dd><p>Holds notification service infrastructure settings such as SMTP connectivity and outbox behavior.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.html">NotificationOutboxPolicy</a></dt>
+      <dd><p>Configures shared worker scheduling, retries and retention.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions.html">OutboxNotificationEmailOptions</a></dt>
-      <dd><p>Configures background outbox processing for notification emails.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQueries.html">NotificationOutboxQueries</a></dt>
+      <dd><p>Reads operator-visible metadata through the selected notification store.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptionsBuilder.html">OutboxNotificationEmailOptionsBuilder</a></dt>
-      <dd><p>Provides fluent configuration helpers for <a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions.html">OutboxNotificationEmailOptions</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+      <dd><p>Filters the metadata-only notification history.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailQueue.html">OutboxNotificationEmailQueue</a></dt>
-      <dd><p>Serializes immediate outbox processing requests so notification emails are handled in order.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+      <dd><p>Stores delivery metadata independently of the notification payload.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.html">OutboxNotificationEmailService</a></dt>
-      <dd><p>Publishes persisted notification email outbox entries on a periodic timer.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxService.html">NotificationOutboxService</a></dt>
+      <dd><p>Processes the shared outbox on its interval or after durable admission.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailWorker.html">OutboxNotificationEmailWorker</a></dt>
-      <dd><p>Claims and processes persisted notification emails from the configured storage provider.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationPayload.html">NotificationPayload</a></dt>
+      <dd><p>Stores serialized message fields and opaque binary parts independently.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.RetryProgress.html">RetryProgress</a></dt>
-      <dd><p>Represents retry progress notifications emitted by <a class="xref" href="BridgingIT.DevKit.Application.Notifications.RetryerBuilder.html">RetryerBuilder</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+      <dd><p>Sets the delivery window for a durable notification.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.RetryerBuilder.html">RetryerBuilder</a></dt>
-      <dd><p>Provides a placeholder fluent surface for retry-related settings.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a></dt>
+      <dd><p>Confirms a notification was committed to the outbox.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationRegistration.html">NotificationRegistration</a></dt>
+      <dd><p>Identifies a registered payload and the adapter to invoke after claiming it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationService-1.html">NotificationService&lt;TMessage&gt;</a></dt>
+      <dd><p>Admits typed messages and reads their delivery state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationStatus.html">NotificationStatus</a></dt>
+      <dd><p>Describes a persisted delivery without exposing its contents.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationSweepResult.html">NotificationSweepResult</a></dt>
+      <dd><p>Reports the number of delivery outcomes from one sweep.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions-1.html">NotificationTypeOptions&lt;TMessage&gt;</a></dt>
+      <dd><p>Specifies admission rules and delivery guarantees for one registered message type.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry.html">NotificationTypeRegistry</a></dt>
+      <dd><p>Resolves notification payload versions and their single registered transport.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationsHealthCheck.html">NotificationsHealthCheck</a></dt>
+      <dd><p>Reports health for the shared outbox and all configured notification transports.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.html">SmtpNotificationTransport</a></dt>
+      <dd><p>Hands off queued email to the configured SMTP relay.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpSettings.html">SmtpSettings</a></dt>
-      <dd><p>Configures the SMTP connection and default sender identity used by <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailService.html">NotificationEmailService</a>.</p>
+      <dd><p>Configures the SMTP connection and default sender identity used by <a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.html">SmtpNotificationTransport</a>.</p>
 </dd>
     </dl>
     <h3 id="structs">
@@ -229,38 +269,33 @@ Structs
 Interfaces
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService.html">INotificationEmailOutboxService</a></dt>
-      <dd><p>Provides operational access to persisted notification email outbox entries.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationMessage.html">INotificationMessage</a></dt>
-      <dd><p>Represents a notification message that can be sent immediately or persisted to an outbox.</p>
+      <dd><p>Represents a notification message that can be persisted to the notification outbox.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationOperationBehavior.html">INotificationOperationBehavior</a></dt>
-      <dd><p>Wraps one complete notification operation without exposing addresses, headers, body, or attachments.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore.html">INotificationOutboxStore</a></dt>
+      <dd><p>Persists notification payloads and coordinates claims across workers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationOutboxWakeup.html">INotificationOutboxWakeup</a></dt>
+      <dd><p>Wakes the periodic worker after a successful durable admission.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationService-1.html">INotificationService&lt;TMessage&gt;</a></dt>
-      <dd><p>Sends or queues notification messages of the specified type.</p>
+      <dd><p>Submits one typed notification and reads its durable delivery state.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationStorageProvider.html">INotificationStorageProvider</a></dt>
-      <dd><p>Persists notification messages for immediate delivery and outbox processing.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider.html">INotificationSmtpTokenProvider</a></dt>
+      <dd><p>Supplies a current OAuth2 access token for the configured SMTP identity.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailQueue.html">IOutboxNotificationEmailQueue</a></dt>
-      <dd><p>Signals the outbox worker that a notification email should be processed as soon as possible.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailWorker.html">IOutboxNotificationEmailWorker</a></dt>
-      <dd><p>Processes persisted notification emails from the outbox store.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationTransport-1.html">INotificationTransport&lt;TMessage&gt;</a></dt>
+      <dd><p>Sends one claimed notification to its configured provider.</p>
 </dd>
     </dl>
     <h3 id="enums">
@@ -272,13 +307,28 @@ Enums
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessageStatus.html">EmailMessageStatus</a></dt>
-      <dd><p>Represents the persisted processing state of a notification email.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a></dt>
+      <dd><p>Tracks the lifecycle of a persisted notification.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailProcessingMode.html">OutboxNotificationEmailProcessingMode</a></dt>
-      <dd><p>Determines how the notification email outbox worker is triggered.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind.html">NotificationMaintenanceKind</a></dt>
+      <dd><p>Identifies bounded maintenance work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationResolution.html">NotificationResolution</a></dt>
+      <dd><p>Records how an operator closed an unresolved notification.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.html">NotificationTransportDisposition</a></dt>
+      <dd><p>Defines the result of one provider attempt.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode.html">SmtpConnectionMode</a></dt>
+      <dd><p>Defines SMTP connection encryption.</p>
 </dd>
     </dl>
 

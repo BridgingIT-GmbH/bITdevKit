@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationOutboxRecord | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationOutboxRecord | bITdevKit API Reference ">
+      
+      <meta name="description" content="Stores delivery metadata independently of the notification payload.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord" class="text-break">
+Class NotificationOutboxRecord  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Stores delivery metadata independently of the notification payload.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class NotificationOutboxRecord</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationOutboxRecord</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_examples">Examples</h2>
+  <pre><code class="lang-csharp">var row = new NotificationOutboxRecord { Id = id, TypeKey = "email" };</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord__ctor" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.#ctor">
+  NotificationOutboxRecord()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationOutboxRecord()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AcceptedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AcceptedAt">
+  AcceptedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The timestamp of confirmed provider acceptance, including partial handoff.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? AcceptedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var acceptedAt = row.AcceptedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedRecipients_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AcceptedRecipients*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedRecipients" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AcceptedRecipients">
+  AcceptedRecipients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The safe count of accepted recipients.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? AcceptedRecipients { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AcceptedRecipients_examples">Examples</h4>
+  <pre><code class="lang-csharp">var count = row.AcceptedRecipients;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ArchivedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ArchivedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ArchivedAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ArchivedAt">
+  ArchivedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The archived timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? ArchivedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ArchivedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var archived = row.ArchivedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptCount_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptCount*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptCount" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptCount">
+  AttemptCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of started attempts over the lifetime of the notification.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AttemptCount { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptCount_examples">Examples</h4>
+  <pre><code class="lang-csharp">var attempts = row.AttemptCount;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptScope_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptScope*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptScope" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptScope">
+  AttemptScope
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The hashed provider scope recorded when the transport attempt begins.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AttemptScope { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptScope_examples">Examples</h4>
+  <pre><code class="lang-csharp">var scope = row.AttemptScope;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptStartedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptStartedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptStartedAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptStartedAt">
+  AttemptStartedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The active claim's attempt start timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? AttemptStartedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptStartedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var started = row.AttemptStartedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptsInCycle_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptsInCycle*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptsInCycle" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AttemptsInCycle">
+  AttemptsInCycle
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of attempts since admission or the most recent explicit retry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AttemptsInCycle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AttemptsInCycle_examples">Examples</h4>
+  <pre><code class="lang-csharp">var attempts = row.AttemptsInCycle;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AuditHandoff_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AuditHandoff*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AuditHandoff" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.AuditHandoff">
+  AuditHandoff
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The protected audit handoff bound to this notification ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AuditHandoff { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_AuditHandoff_examples">Examples</h4>
+  <pre><code class="lang-csharp">var handoff = row.AuditHandoff;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CompletedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.CompletedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CompletedAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.CompletedAt">
+  CompletedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The terminal or resolved timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? CompletedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CompletedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var completed = row.CompletedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CorrelationId_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.CorrelationId*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CorrelationId" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.CorrelationId">
+  CorrelationId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The application correlation ID captured when the notification was queued.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CorrelationId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_CorrelationId_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.CorrelationId = "reservation-123";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_DeliveryKey_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.DeliveryKey*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_DeliveryKey" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.DeliveryKey">
+  DeliveryKey
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The indexed transport key and payload version.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string DeliveryKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_DeliveryKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.DeliveryKey = "email:1";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ExpiresAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ExpiresAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ExpiresAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ExpiresAt">
+  ExpiresAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The delivery deadline in UTC, if supplied.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? ExpiresAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ExpiresAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var deadline = row.ExpiresAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_FailureCategory_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.FailureCategory*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_FailureCategory" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.FailureCategory">
+  FailureCategory
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The safe diagnostic category.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FailureCategory { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_FailureCategory_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.FailureCategory = "timeout";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Fingerprint_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Fingerprint*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Fingerprint" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Fingerprint">
+  Fingerprint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The stable content fingerprint for duplicate admission.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Fingerprint { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Fingerprint_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.Fingerprint = fingerprint;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Id_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Id*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Id" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Id">
+  Id
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The unique notification ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid Id { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Id_examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = row.Id;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_InternetMessageId_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.InternetMessageId*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_InternetMessageId" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.InternetMessageId">
+  InternetMessageId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The stable Internet Message-ID for email.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string InternetMessageId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_InternetMessageId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var internetId = row.InternetMessageId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LastDisposition_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LastDisposition*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LastDisposition" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LastDisposition">
+  LastDisposition
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The original disposition of the most recent transport attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationTransportDisposition? LastDisposition { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.html">NotificationTransportDisposition</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LastDisposition_examples">Examples</h4>
+  <pre><code class="lang-csharp">var disposition = row.LastDisposition;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseExpiresAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LeaseExpiresAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseExpiresAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LeaseExpiresAt">
+  LeaseExpiresAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The claim deadline in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LeaseExpiresAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseExpiresAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var deadline = row.LeaseExpiresAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseToken_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LeaseToken*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseToken" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.LeaseToken">
+  LeaseToken
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The original token of the active claim.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? LeaseToken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_LeaseToken_examples">Examples</h4>
+  <pre><code class="lang-csharp">var token = row.LeaseToken;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_NextAttemptAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.NextAttemptAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_NextAttemptAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.NextAttemptAt">
+  NextAttemptAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The next eligible attempt in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset NextAttemptAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_NextAttemptAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var due = row.NextAttemptAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_PayloadVersion_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.PayloadVersion*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_PayloadVersion" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.PayloadVersion">
+  PayloadVersion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The version of the serialized message.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PayloadVersion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_PayloadVersion_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.PayloadVersion = 1;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_QueuedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.QueuedAt*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_QueuedAt" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.QueuedAt">
+  QueuedAt
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The admission timestamp in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset QueuedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_QueuedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var timestamp = row.QueuedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RejectedRecipients_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.RejectedRecipients*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RejectedRecipients" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.RejectedRecipients">
+  RejectedRecipients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The safe count of rejected recipients.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? RejectedRecipients { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RejectedRecipients_examples">Examples</h4>
+  <pre><code class="lang-csharp">var count = row.RejectedRecipients;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RequiredRetryScope_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.RequiredRetryScope*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RequiredRetryScope" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.RequiredRetryScope">
+  RequiredRetryScope
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The provider scope that must still match before retrying an unknown outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RequiredRetryScope { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_RequiredRetryScope_examples">Examples</h4>
+  <pre><code class="lang-csharp">var scope = row.RequiredRetryScope;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Resolution_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Resolution*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Resolution" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Resolution">
+  Resolution
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The explicit operator disposition for a held outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationResolution? Resolution { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationResolution.html">NotificationResolution</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Resolution_examples">Examples</h4>
+  <pre><code class="lang-csharp">var resolution = row.Resolution;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ResolvedState_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ResolvedState*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ResolvedState" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ResolvedState">
+  ResolvedState
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The delivery state before operator resolution.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationDeliveryState? ResolvedState { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ResolvedState_examples">Examples</h4>
+  <pre><code class="lang-csharp">var original = row.ResolvedState;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Revision_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Revision*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Revision" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Revision">
+  Revision
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The provider-neutral optimistic concurrency token.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid Revision { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Revision_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.Revision = Guid.NewGuid();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_State_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.State*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_State" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.State">
+  State
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The current delivery state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationDeliveryState State { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_State_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.State = NotificationDeliveryState.Pending;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Summary_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Summary*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Summary" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.Summary">
+  Summary
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The optional safe summary supplied by the registered type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Summary { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_Summary_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.Summary = "Reservation confirmation";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_TypeKey_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.TypeKey*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_TypeKey" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.TypeKey">
+  TypeKey
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The stable transport registration key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TypeKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_TypeKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">row.TypeKey = "email";</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ToStatus_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ToStatus*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ToStatus" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.ToStatus">
+  ToStatus()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects delivery state without reading message content.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationStatus ToStatus()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationStatus.html">NotificationStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_ToStatus_examples">Examples</h4>
+  <pre><code class="lang-csharp">var status = row.ToStatus();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

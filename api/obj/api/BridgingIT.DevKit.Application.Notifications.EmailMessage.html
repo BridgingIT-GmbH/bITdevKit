@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class EmailMessage | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents an email notification that can be queued in the outbox or delivered immediately.">
+      <meta name="description" content="Represents an email notification for durable SMTP delivery.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Class EmailMessage
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents an email notification that can be queued in the outbox or delivered immediately.</p>
+  <div class="markdown summary"><p>Represents an email notification for durable SMTP delivery.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -129,8 +129,8 @@ Class EmailMessage
     Id = Guid.NewGuid(),
     To = ["alice@example.com"],
     Subject = "Todo created",
-    Body = "A new todo item was assigned to you.",
-    From = new EmailAddress { Name = "DoFiesta", Address = "noreply@example.com" }
+    TextBody = "A new todo item was assigned to you.",
+    From = new EmailAddress { Name = "Reservations", Address = "noreply@example.com" }
 };</code></pre>
 
 
@@ -234,38 +234,6 @@ Class EmailMessage
 
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Body_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Body*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Body" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Body">
-  Body
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the plain text or HTML body content.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Body { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_CC_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.CC*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_CC" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.CC">
@@ -288,38 +256,6 @@ Class EmailMessage
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><span class="xref">List</span>&lt;<span class="xref">string</span>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_CreatedAt_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.CreatedAt*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_CreatedAt" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.CreatedAt">
-  CreatedAt
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the message creation timestamp.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DateTimeOffset CreatedAt { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">DateTimeOffset</span></dt>
     <dd></dd>
   </dl>
 
@@ -394,6 +330,41 @@ Class EmailMessage
 
 
 
+  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_HtmlBody_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.HtmlBody*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_HtmlBody" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.HtmlBody">
+  HtmlBody
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The HTML body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HtmlBody { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_EmailMessage_HtmlBody_examples">Examples</h4>
+  <pre><code class="lang-csharp">message.HtmlBody = "&lt;p&gt;Your order is ready.&lt;/p&gt;";</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Id_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Id*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Id" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Id">
@@ -426,19 +397,19 @@ Class EmailMessage
 
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_IsHtml_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.IsHtml*"></a>
+  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_InlineResources_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.InlineResources*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_IsHtml" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.IsHtml">
-  IsHtml
+  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_InlineResources" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.InlineResources">
+  InlineResources
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether <a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessage.html#BridgingIT_DevKit_Application_Notifications_EmailMessage_Body">Body</a> contains HTML markup.</p>
+  <div class="markdown level1 summary"><p>The resources referenced by content ID from the HTML body.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool IsHtml { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public List&lt;EmailAttachment&gt; InlineResources { get; set; }</code></pre>
   </div>
 
 
@@ -447,11 +418,14 @@ Class EmailMessage
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><span class="xref">bool</span></dt>
+    <dt><span class="xref">List</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailAttachment.html">EmailAttachment</a>&gt;</dt>
     <dd></dd>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_EmailMessage_InlineResources_examples">Examples</h4>
+  <pre><code class="lang-csharp">message.InlineResources.Add(resource);</code></pre>
 
 
 
@@ -480,38 +454,6 @@ Class EmailMessage
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessagePriority.html">EmailMessagePriority</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Properties_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Properties*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Properties" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Properties">
-  Properties
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets additional outbox properties persisted alongside the email.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, object&gt; Properties { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Dictionary</span>&lt;<span class="xref">string</span>, <span class="xref">object</span>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -554,102 +496,6 @@ Class EmailMessage
 
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_RetryCount_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.RetryCount*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_RetryCount" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.RetryCount">
-  RetryCount
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the number of outbox processing attempts performed so far.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int RetryCount { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">int</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_SentAt_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.SentAt*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_SentAt" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.SentAt">
-  SentAt
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the successful delivery timestamp.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DateTimeOffset? SentAt { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">DateTimeOffset</span>?</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Status_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Status*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Status" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Status">
-  Status
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the current outbox processing status.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EmailMessageStatus Status { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessageStatus.html">EmailMessageStatus</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Subject_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Subject*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Subject" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Subject">
@@ -682,6 +528,41 @@ Class EmailMessage
 
 
 
+  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_TextBody_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.TextBody*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_TextBody" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.TextBody">
+  TextBody
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The plain text body, including a fallback for HTML messages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TextBody { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_EmailMessage_TextBody_examples">Examples</h4>
+  <pre><code class="lang-csharp">message.TextBody = "Your order is ready.";</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_To_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.To*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_To" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.To">
@@ -708,6 +589,45 @@ Class EmailMessage
   </dl>
 
 
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Create_" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Create*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Create" data-uid="BridgingIT.DevKit.Application.Notifications.EmailMessage.Create">
+  Create()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts composing an email notification.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EmailMessageBuilder Create()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder.html">EmailMessageBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_EmailMessage_Create_examples">Examples</h4>
+  <pre><code class="lang-csharp">var message = EmailMessage.Create().To("reader@example.com").TextBody("Ready").Build();</code></pre>
 
 
 

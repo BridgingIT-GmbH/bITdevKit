@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationAudit | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationAudit | bITdevKit API Reference ">
+      
+      <meta name="description" content="Captures safe admission and delivery outcomes through DevKit Auditing when registered.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit" class="text-break">
+Class NotificationAudit  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Captures safe admission and delivery outcomes through DevKit Auditing when registered.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class NotificationAudit</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationAudit</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_examples">Examples</h2>
+  <pre><code class="lang-csharp">await audit.AdmitAsync(row, () =&gt; store.AdmitAsync(row, payload, cancellationToken));</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAudit__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.#ctor(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory,BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection)">
+  NotificationAudit(IServiceScopeFactory, NotificationAuditSelection)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures safe admission and delivery outcomes through DevKit Auditing when registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationAudit(IServiceScopeFactory scopes, NotificationAuditSelection selection)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scopes</code> <span class="xref">IServiceScopeFactory</span></dt>
+    <dd></dd>
+    <dt><code>selection</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationAudit__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection__examples">Examples</h4>
+  <pre><code class="lang-csharp">await audit.AdmitAsync(row, () =&gt; store.AdmitAsync(row, payload, cancellationToken));</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_AdmitAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.AdmitAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_AdmitAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Application_Notifications_NotificationReceipt____" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.AdmitAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord,System.Func{System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{BridgingIT.DevKit.Application.Notifications.NotificationReceipt}}})">
+  AdmitAsync(NotificationOutboxRecord, Func&lt;Task&lt;Result&lt;NotificationReceipt&gt;&gt;&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the notification submission and its admission outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;NotificationReceipt&gt;&gt; AdmitAsync(NotificationOutboxRecord row, Func&lt;Task&lt;Result&lt;NotificationReceipt&gt;&gt;&gt; commit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+    <dd></dd>
+    <dt><code>commit</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_AdmitAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Application_Notifications_NotificationReceipt_____examples">Examples</h4>
+  <pre><code class="lang-csharp">await audit.AdmitAsync(row, commit);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_DeliverAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.DeliverAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_DeliverAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord___" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.DeliverAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord,System.Func{System.Threading.Tasks.Task{BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord}})">
+  DeliverAsync(NotificationOutboxRecord, Func&lt;Task&lt;NotificationOutboxRecord&gt;&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures one delivery attempt and the metadata committed to the outbox, if available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;NotificationOutboxRecord&gt; DeliverAsync(NotificationOutboxRecord row, Func&lt;Task&lt;NotificationOutboxRecord&gt;&gt; sendAndCommit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+    <dd></dd>
+    <dt><code>sendAndCommit</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_DeliverAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord____examples">Examples</h4>
+  <pre><code class="lang-csharp">await audit.DeliverAsync(row, sendAndCommit);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_RecordRecoveredDeliveryAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.RecordRecoveredDeliveryAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_RecordRecoveredDeliveryAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAudit.RecordRecoveredDeliveryAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord)">
+  RecordRecoveredDeliveryAsync(NotificationOutboxRecord)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records the committed recovery decision for a started attempt whose lease expired.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task RecordRecoveredDeliveryAsync(NotificationOutboxRecord row)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationAudit_RecordRecoveredDeliveryAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord__examples">Examples</h4>
+  <pre><code class="lang-csharp">await audit.RecordRecoveredDeliveryAsync(row);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

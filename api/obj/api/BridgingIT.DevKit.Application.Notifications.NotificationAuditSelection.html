@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationAuditSelection | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationAuditSelection | bITdevKit API Reference ">
+      
+      <meta name="description" content="Selects which notification boundaries use DevKit Auditing.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection" class="text-break">
+Class NotificationAuditSelection  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Selects which notification boundaries use DevKit Auditing.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record NotificationAuditSelection</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationAuditSelection</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_examples">Examples</h2>
+  <pre><code class="lang-csharp">var selection = new NotificationAuditSelection(Admission: true, Delivery: false);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection__ctor_System_Boolean_System_Boolean_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.#ctor(System.Boolean,System.Boolean)">
+  NotificationAuditSelection(bool, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects which notification boundaries use DevKit Auditing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationAuditSelection(bool Admission = false, bool Delivery = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Admission</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether to record durable admission.</p>
+</dd>
+    <dt><code>Delivery</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether to record transport attempts and their lease recovery.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection__ctor_System_Boolean_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var selection = new NotificationAuditSelection(Admission: true, Delivery: false);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Admission_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Admission*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Admission" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Admission">
+  Admission
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether to record durable admission.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Admission { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Delivery_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Delivery*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Delivery" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Delivery">
+  Delivery
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether to record transport attempts and their lease recovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Delivery { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Deconstruct_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Deconstruct_System_Boolean__System_Boolean__" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Deconstruct(System.Boolean@,System.Boolean@)">
+  Deconstruct(out bool, out bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out bool Admission, out bool Delivery)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Admission</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Delivery</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Equals_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Equals(BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection)">
+  Equals(NotificationAuditSelection?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(NotificationAuditSelection? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Equals_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_Equals_System_Object_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_GetHashCode_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_GetHashCode" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_ToString_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_ToString" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_op_Equality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_op_Equality_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.op_Equality(BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection,BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection)">
+  operator ==(NotificationAuditSelection?, NotificationAuditSelection?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(NotificationAuditSelection? left, NotificationAuditSelection? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_op_Inequality_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_op_Inequality_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_BridgingIT_DevKit_Application_Notifications_NotificationAuditSelection_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.op_Inequality(BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection,BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection)">
+  operator !=(NotificationAuditSelection?, NotificationAuditSelection?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(NotificationAuditSelection? left, NotificationAuditSelection? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html">NotificationAuditSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface INotificationService&lt;TMessage&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Sends or queues notification messages of the specified type.">
+      <meta name="description" content="Submits one typed notification and reads its durable delivery state.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Interface INotificationService&lt;TMessage&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Sends or queues notification messages of the specified type.</p>
+  <div class="markdown summary"><p>Submits one typed notification and reads its durable delivery state.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -106,8 +106,7 @@ Interface INotificationService&lt;TMessage&gt;
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TMessage</code></dt>
-    <dd><p>The notification message type.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -117,22 +116,141 @@ Interface INotificationService&lt;TMessage&gt;
 
 
   <h2 id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_examples">Examples</h2>
-  <pre><code class="lang-csharp">var result = await notificationService.SendAsync(
-    new EmailMessage
-    {
-        Id = Guid.NewGuid(),
-        To = ["alice@example.com"],
-        Subject = "Todo created",
-        Body = "Your todo item is ready."
-    },
-    new NotificationSendOptions { SendImmediately = true },
-    cancellationToken);</code></pre>
+  <pre><code class="lang-csharp">var result = await notifications.QueueAsync(message, cancellationToken);</code></pre>
 
 
 
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_CancelAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.CancelAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_CancelAsync_System_Guid_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.CancelAsync(System.Guid,System.Threading.CancellationToken)">
+  CancelAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops pending delivery of this type and preserves an unknown outcome that triggered an automatic retry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Result&gt; CancelAsync(Guid messageId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>messageId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_CancelAsync_System_Guid_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await notifications.CancelAsync(messageId, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_GetStatusAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.GetStatusAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_GetStatusAsync_System_Guid_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.GetStatusAsync(System.Guid,System.Threading.CancellationToken)">
+  GetStatusAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads delivery metadata for an ID of this message type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Result&lt;NotificationStatus&gt;&gt; GetStatusAsync(Guid messageId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>messageId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationStatus.html">NotificationStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_GetStatusAsync_System_Guid_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await notifications.GetStatusAsync(messageId, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_QueueAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.QueueAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_QueueAsync__0_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.QueueAsync(`0,BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions,System.Threading.CancellationToken)">
+  QueueAsync(TMessage, NotificationQueueOptions, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Commits a notification and its delivery window to the outbox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;Result&lt;NotificationReceipt&gt;&gt; QueueAsync(TMessage message, NotificationQueueOptions options = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <span class="xref">TMessage</span></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html">NotificationQueueOptions</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_QueueAsync__0_BridgingIT_DevKit_Application_Notifications_NotificationQueueOptions_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await notifications.QueueAsync(message, new(NotBeforeUtc: start), cancellationToken);</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_QueueAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.QueueAsync*"></a>
@@ -142,29 +260,26 @@ Interface INotificationService&lt;TMessage&gt;
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Persists the message to the configured notification outbox without forcing an immediate send.</p>
+  <div class="markdown level1 summary"><p>Commits a notification using the default delivery window.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;Result&gt; QueueAsync(TMessage message, CancellationToken cancellationToken)</code></pre>
+    <pre><code class="lang-csharp hljs">Task&lt;Result&lt;NotificationReceipt&gt;&gt; QueueAsync(TMessage message, CancellationToken cancellationToken)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>message</code> <span class="xref">TMessage</span></dt>
-    <dd><p>The notification message to queue.</p>
-</dd>
+    <dd></dd>
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The cancellation token.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>The operation result.</p>
-</dd>
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
   </dl>
 
 
@@ -172,50 +287,8 @@ Interface INotificationService&lt;TMessage&gt;
 
 
 
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_SendAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.SendAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_SendAsync__0_BridgingIT_DevKit_Application_Notifications_NotificationSendOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.INotificationService`1.SendAsync(`0,BridgingIT.DevKit.Application.Notifications.NotificationSendOptions,System.Threading.CancellationToken)">
-  SendAsync(TMessage, NotificationSendOptions, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Sends the message immediately or persists it to the outbox, depending on the supplied options and configuration.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;Result&gt; SendAsync(TMessage message, NotificationSendOptions options, CancellationToken cancellationToken)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>message</code> <span class="xref">TMessage</span></dt>
-    <dd><p>The notification message to process.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationSendOptions.html">NotificationSendOptions</a></dt>
-    <dd><p>The send options that control immediate delivery behavior.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The cancellation token.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>The operation result.</p>
-</dd>
-  </dl>
-
-
-
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_INotificationService_1_QueueAsync__0_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await notifications.QueueAsync(message, cancellationToken);</code></pre>
 
 
 

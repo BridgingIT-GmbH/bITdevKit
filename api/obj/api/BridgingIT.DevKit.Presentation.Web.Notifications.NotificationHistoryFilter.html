@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NotificationHistoryFilter | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NotificationHistoryFilter | bITdevKit API Reference ">
+      
+      <meta name="description" content="Supplies a metadata filter and optionally a continuation cursor.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter" class="text-break">
+Class NotificationHistoryFilter  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Supplies a metadata filter and optionally a continuation cursor.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record NotificationHistoryFilter</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">NotificationHistoryFilter</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_examples">Examples</h2>
+  <pre><code class="lang-csharp">var filter = new NotificationHistoryFilter("email");</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter__ctor_System_String_System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState__System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_String_System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.#ctor(System.String,System.Nullable{BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState},System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.String,System.Int32,System.Boolean)">
+  NotificationHistoryFilter(string, NotificationDeliveryState?, string, DateTimeOffset?, DateTimeOffset?, string, string, int, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies a metadata filter and optionally a continuation cursor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationHistoryFilter(string Type = null, NotificationDeliveryState? State = null, string Archive = null, DateTimeOffset? From = null, DateTimeOffset? Until = null, string Summary = null, string Cursor = null, int Take = 50, bool IncludeTotal = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Type</code> <span class="xref">string</span></dt>
+    <dd><p>The exact type key.</p>
+</dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd><p>A delivery state filter.</p>
+</dd>
+    <dt><code>Archive</code> <span class="xref">string</span></dt>
+    <dd><p>Active, archived or all.</p>
+</dd>
+    <dt><code>From</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The first included UTC timestamp.</p>
+</dd>
+    <dt><code>Until</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The last excluded UTC timestamp.</p>
+</dd>
+    <dt><code>Summary</code> <span class="xref">string</span></dt>
+    <dd><p>A substring of the registered safe summary.</p>
+</dd>
+    <dt><code>Cursor</code> <span class="xref">string</span></dt>
+    <dd><p>The opaque continuation from the previous page.</p>
+</dd>
+    <dt><code>Take</code> <span class="xref">int</span></dt>
+    <dd><p>The requested number of rows.</p>
+</dd>
+    <dt><code>IncludeTotal</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether to issue a separate exact count.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter__ctor_System_String_System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState__System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_String_System_Int32_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var filter = new NotificationHistoryFilter("email");</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Archive_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Archive*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Archive" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Archive">
+  Archive
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Active, archived or all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Archive { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Cursor_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Cursor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Cursor" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Cursor">
+  Cursor
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque continuation from the previous page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Cursor { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_From_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.From*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_From" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.From">
+  From
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The first included UTC timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? From { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_IncludeTotal_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.IncludeTotal*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_IncludeTotal" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.IncludeTotal">
+  IncludeTotal
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether to issue a separate exact count.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IncludeTotal { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_State_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.State*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_State" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.State">
+  State
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A delivery state filter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationDeliveryState? State { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Summary_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Summary*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Summary" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Summary">
+  Summary
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A substring of the registered safe summary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Summary { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Take_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Take*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Take" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Take">
+  Take
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The requested number of rows.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Take { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Type_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Type*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Type" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Type">
+  Type
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The exact type key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Type { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Until_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Until*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Until" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Until">
+  Until
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The last excluded UTC timestamp.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? Until { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Deconstruct*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Deconstruct_System_String__System_Nullable_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryState___System_String__System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_String__System_String__System_Int32__System_Boolean__" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Deconstruct(System.String@,System.Nullable{BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState}@,System.String@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.String@,System.String@,System.Int32@,System.Boolean@)">
+  Deconstruct(out string, out NotificationDeliveryState?, out string, out DateTimeOffset?, out DateTimeOffset?, out string, out string, out int, out bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Type, out NotificationDeliveryState? State, out string Archive, out DateTimeOffset? From, out DateTimeOffset? Until, out string Summary, out string Cursor, out int Take, out bool IncludeTotal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Type</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html">NotificationDeliveryState</a>?</dt>
+    <dd></dd>
+    <dt><code>Archive</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>From</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>Until</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>Summary</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Cursor</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Take</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>IncludeTotal</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Equals_BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Equals(BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter)">
+  Equals(NotificationHistoryFilter?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(NotificationHistoryFilter? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html">NotificationHistoryFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Equals*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.Equals(System.Object)">
+  Equals(object?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.GetHashCode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.GetHashCode">
+  GetHashCode()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_ToQuery_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.ToQuery*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_ToQuery" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.ToQuery">
+  ToQuery()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks cursor and date bounds and creates the provider-neutral query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NotificationOutboxQuery ToQuery()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_ToQuery_examples">Examples</h4>
+  <pre><code class="lang-csharp">var query = filter.ToQuery();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.ToString*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.ToString">
+  ToString()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.op_Equality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_op_Equality_BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.op_Equality(BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter,BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter)">
+  operator ==(NotificationHistoryFilter?, NotificationHistoryFilter?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(NotificationHistoryFilter? left, NotificationHistoryFilter? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html">NotificationHistoryFilter</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html">NotificationHistoryFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.op_Inequality*"></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_op_Inequality_BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_BridgingIT_DevKit_Presentation_Web_Notifications_NotificationHistoryFilter_" data-uid="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.op_Inequality(BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter,BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter)">
+  operator !=(NotificationHistoryFilter?, NotificationHistoryFilter?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(NotificationHistoryFilter? left, NotificationHistoryFilter? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html">NotificationHistoryFilter</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html">NotificationHistoryFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

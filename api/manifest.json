@@ -14533,20 +14533,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.AuditingNotificationOperationBehavior.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.AuditingNotificationOperationBehavior.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.AuditingNotificationOperationBehavior",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.AuditingNotificationOperationBehavior.yml\" sourcestartlinenumber=\"1\">Records notification admission, SMTP acceptance and worker executions without email contents.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.Constants.yml",
       "output": {
         ".html": {
@@ -14599,7 +14585,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.EmailMessage",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessage.yml\" sourcestartlinenumber=\"1\">Represents an email notification that can be queued in the outbox or delivered immediately.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessage.yml\" sourcestartlinenumber=\"1\">Represents an email notification for durable SMTP delivery.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageBuilder.yml\" sourcestartlinenumber=\"1\">Composes an email with independent body alternatives and resources.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14617,20 +14617,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageStatus.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageStatus.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.EmailMessageStatus",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailMessageStatus.yml\" sourcestartlinenumber=\"1\">Represents the persisted processing state of a notification email.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClient.yml",
       "output": {
         ".html": {
@@ -14645,34 +14631,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClientOptions.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClientOptions.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.FakeSmtpClientOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClientOptions.yml\" sourcestartlinenumber=\"1\">Configures the fake SMTP client used for development and test scenarios.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService.yml\" sourcestartlinenumber=\"1\">Provides operational access to persisted notification email outbox entries.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationMessage.yml",
       "output": {
         ".html": {
@@ -14683,21 +14641,35 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.INotificationMessage",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationMessage.yml\" sourcestartlinenumber=\"1\">Represents a notification message that can be sent immediately or persisted to an outbox.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationMessage.yml\" sourcestartlinenumber=\"1\">Represents a notification message that can be persisted to the notification outbox.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOperationBehavior.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOperationBehavior.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationOperationBehavior",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOperationBehavior.yml\" sourcestartlinenumber=\"1\">Wraps one complete notification operation without exposing addresses, headers, body, or attachments.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore.yml\" sourcestartlinenumber=\"1\">Persists notification payloads and coordinates claims across workers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxWakeup.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxWakeup.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationOutboxWakeup",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationOutboxWakeup.yml\" sourcestartlinenumber=\"1\">Wakes the periodic worker after a successful durable admission.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14711,315 +14683,483 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.INotificationService<TMessage>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationService-1.yml\" sourcestartlinenumber=\"1\">Sends or queues notification messages of the specified type.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationService-1.yml\" sourcestartlinenumber=\"1\">Submits one typed notification and reads its durable delivery state.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationStorageProvider.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationStorageProvider.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationStorageProvider",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationStorageProvider.yml\" sourcestartlinenumber=\"1\">Persists notification messages for immediate delivery and outbox processing.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider.yml\" sourcestartlinenumber=\"1\">Supplies a current OAuth2 access token for the configured SMTP identity.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailQueue.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationTransport-1.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailQueue.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationTransport-1.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailQueue",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailQueue.yml\" sourcestartlinenumber=\"1\">Signals the outbox worker that a notification email should be processed as soon as possible.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationTransport<TMessage>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationTransport-1.yml\" sourcestartlinenumber=\"1\">Sends one claimed notification to its configured provider.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailWorker.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailWorker.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailWorker",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.IOutboxNotificationEmailWorker.yml\" sourcestartlinenumber=\"1\">Processes persisted notification emails from the outbox store.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.yml\" sourcestartlinenumber=\"1\">Keeps notification metadata and payloads in the current host for tests and local development.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationStorageProvider.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAudit.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationStorageProvider.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAudit.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.InMemoryNotificationStorageProvider",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.InMemoryNotificationStorageProvider.yml\" sourcestartlinenumber=\"1\">Stores notification emails in memory for development and test scenarios.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationAudit",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAudit.yml\" sourcestartlinenumber=\"1\">Captures safe admission and delivery outcomes through DevKit Auditing when registered.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditOptions.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditOptions.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationAuditOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditOptions.yml\" sourcestartlinenumber=\"1\">Selects notification admission and independent worker recording separately.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationAuditSelection.yml\" sourcestartlinenumber=\"1\">Selects which notification boundaries use DevKit Auditing.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailAttachmentInfo.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailAttachmentInfo.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationEmailAttachmentInfo",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailAttachmentInfo.yml\" sourcestartlinenumber=\"1\">Represents the operational metadata for a persisted notification email attachment.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.yml\" sourcestartlinenumber=\"1\">Reports unavailable notification transports during host startup.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailContentInfo.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailContentInfo.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationEmailContentInfo",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailContentInfo.yml\" sourcestartlinenumber=\"1\">Represents the persisted body content for a notification email.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.yml\" sourcestartlinenumber=\"1\">Contains an exact total and the continuation state of a bounded history query.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailInfo.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryContext.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailInfo.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryContext.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationEmailInfo",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailInfo.yml\" sourcestartlinenumber=\"1\">Represents the operational view of a persisted notification email.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationDeliveryContext",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryContext.yml\" sourcestartlinenumber=\"1\">Identifies one outbox attempt for transport correlation.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailService.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryOutcome.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailService.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryOutcome.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationEmailService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailService.yml\" sourcestartlinenumber=\"1\">Sends <xref href=\"BridgingIT.DevKit.Application.Notifications.EmailMessage\" data-throw-if-not-resolved=\"false\"></xref> instances through SMTP and coordinates optional outbox persistence.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationDeliveryOutcome",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryOutcome.yml\" sourcestartlinenumber=\"1\">Classifies the result of a transport call.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailStats.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailStats.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationEmailStats",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationEmailStats.yml\" sourcestartlinenumber=\"1\">Represents aggregate statistics for persisted notification emails.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationDeliveryState.yml\" sourcestartlinenumber=\"1\">Tracks the lifecycle of a persisted notification.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOperationContext.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationFeatureOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOperationContext.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationFeatureOptions.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOperationContext",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOperationContext.yml\" sourcestartlinenumber=\"1\">Contains source-owned operation facts and opaque causal transport metadata.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationFeatureOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationFeatureOptions.yml\" sourcestartlinenumber=\"1\">Indicates whether the host enables notification admission, delivery, and operator routes.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSendOptions.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryItem.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSendOptions.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryItem.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationSendOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSendOptions.yml\" sourcestartlinenumber=\"1\">Controls how a notification message should be processed when it is submitted to a notification service.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationHistoryItem",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryItem.yml\" sourcestartlinenumber=\"1\">Contains operator-visible notification metadata.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceBuilder.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryPage.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceBuilder.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryPage.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationServiceBuilder",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceBuilder.yml\" sourcestartlinenumber=\"1\">Provides fluent registration helpers for the notification service infrastructure.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationHistoryPage",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationHistoryPage.yml\" sourcestartlinenumber=\"1\">Contains a cursor page of safe notification metadata.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceOptions.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceOptions.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationServiceOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationServiceOptions.yml\" sourcestartlinenumber=\"1\">Holds notification service infrastructure settings such as SMTP connectivity and outbox behavior.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind.yml\" sourcestartlinenumber=\"1\">Identifies bounded maintenance work.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxOperations.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxOperations.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions.yml\" sourcestartlinenumber=\"1\">Configures background outbox processing for notification emails.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxOperations",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxOperations.yml\" sourcestartlinenumber=\"1\">Applies notification transitions through the store's conditional writes.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptionsBuilder.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptionsBuilder.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptionsBuilder",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Provides fluent configuration helpers for <xref href=\"BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailOptions\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.yml\" sourcestartlinenumber=\"1\">Configures shared worker scheduling, retries and retention.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailProcessingMode.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQueries.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailProcessingMode.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQueries.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailProcessingMode",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailProcessingMode.yml\" sourcestartlinenumber=\"1\">Determines how the notification email outbox worker is triggered.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxQueries",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQueries.yml\" sourcestartlinenumber=\"1\">Reads operator-visible metadata through the selected notification store.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailQueue.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailQueue.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailQueue",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailQueue.yml\" sourcestartlinenumber=\"1\">Serializes immediate outbox processing requests so notification emails are handled in order.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.yml\" sourcestartlinenumber=\"1\">Filters the metadata-only notification history.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailService.yml\" sourcestartlinenumber=\"1\">Publishes persisted notification email outbox entries on a periodic timer.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.yml\" sourcestartlinenumber=\"1\">Stores delivery metadata independently of the notification payload.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailWorker.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxService.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailWorker.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxService.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailWorker",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.OutboxNotificationEmailWorker.yml\" sourcestartlinenumber=\"1\">Claims and processes persisted notification emails from the configured storage provider.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationOutboxService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxService.yml\" sourcestartlinenumber=\"1\">Processes the shared outbox on its interval or after durable admission.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.RetryProgress.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationPayload.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.RetryProgress.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationPayload.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.RetryProgress",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.RetryProgress.yml\" sourcestartlinenumber=\"1\">Represents retry progress notifications emitted by <xref href=\"BridgingIT.DevKit.Application.Notifications.RetryerBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationPayload",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationPayload.yml\" sourcestartlinenumber=\"1\">Stores serialized message fields and opaque binary parts independently.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.RetryerBuilder.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.RetryerBuilder.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Application.Notifications.RetryerBuilder",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.RetryerBuilder.yml\" sourcestartlinenumber=\"1\">Provides a placeholder fluent surface for retry-related settings.</p>\n"
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationQueueOptions.yml\" sourcestartlinenumber=\"1\">Sets the delivery window for a durable notification.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationReceipt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationReceipt",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationReceipt.yml\" sourcestartlinenumber=\"1\">Confirms a notification was committed to the outbox.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationRegistration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationRegistration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationRegistration",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationRegistration.yml\" sourcestartlinenumber=\"1\">Identifies a registered payload and the adapter to invoke after claiming it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationResolution.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationResolution.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationResolution",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationResolution.yml\" sourcestartlinenumber=\"1\">Records how an operator closed an unresolved notification.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationService-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationService-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationService<TMessage>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationService-1.yml\" sourcestartlinenumber=\"1\">Admits typed messages and reads their delivery state.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationStatus",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationStatus.yml\" sourcestartlinenumber=\"1\">Describes a persisted delivery without exposing its contents.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSweepResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSweepResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationSweepResult",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationSweepResult.yml\" sourcestartlinenumber=\"1\">Reports the number of delivery outcomes from one sweep.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.yml\" sourcestartlinenumber=\"1\">Defines the result of one provider attempt.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions<TMessage>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeOptions-1.yml\" sourcestartlinenumber=\"1\">Specifies admission rules and delivery guarantees for one registered message type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry.yml\" sourcestartlinenumber=\"1\">Resolves notification payload versions and their single registered transport.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationsHealthCheck.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationsHealthCheck.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationsHealthCheck",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationsHealthCheck.yml\" sourcestartlinenumber=\"1\">Reports health for the shared outbox and all configured notification transports.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode.yml\" sourcestartlinenumber=\"1\">Defines SMTP connection encryption.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.yml\" sourcestartlinenumber=\"1\">Hands off queued email to the configured SMTP relay.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -15033,7 +15173,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.SmtpSettings",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.SmtpSettings.yml\" sourcestartlinenumber=\"1\">Configures the SMTP connection and default sender identity used by <xref href=\"BridgingIT.DevKit.Application.Notifications.NotificationEmailService\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.SmtpSettings.yml\" sourcestartlinenumber=\"1\">Configures the SMTP connection and default sender identity used by <xref href=\"BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -58255,59 +58395,17 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailClaim.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationOutboxStore.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailClaim.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationOutboxStore.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailClaim",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailClaim.yml\" sourcestartlinenumber=\"1\">Retains immutable delivery ownership independently of mutable notification properties.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailOutboxWorker.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailOutboxWorker.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailOutboxWorker",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationEmailOutboxWorker.yml\" sourcestartlinenumber=\"1\">Claims emails at delivery time, renews their ownership, and purges through native status selection.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationRecord.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationRecord.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationRecord",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationRecord.yml\" sourcestartlinenumber=\"1\">Stores a notification email, attachments, and its fenced delivery claim together.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationStorageProvider.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationStorageProvider.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationStorageProvider",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationStorageProvider.yml\" sourcestartlinenumber=\"1\">Persists email notifications and exposes existing storage and operational outbox contracts.</p>\n"
+      "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationOutboxStore",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbNotificationOutboxStore.yml\" sourcestartlinenumber=\"1\">Uses the shared LiteDB database to persist all notification types.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -58759,73 +58857,59 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageAttachmentEntity.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationOutboxStore-1.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageAttachmentEntity.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationOutboxStore-1.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageAttachmentEntity",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageAttachmentEntity.yml\" sourcestartlinenumber=\"1\">Represents a persisted attachment row for a notification email.</p>\n"
+      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationOutboxStore<TContext>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationOutboxStore-1.yml\" sourcestartlinenumber=\"1\">Implements atomic notification mutations using relational conditional writes.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageEntity.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationOutboxContext.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageEntity.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationOutboxContext.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageEntity",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageEntity.yml\" sourcestartlinenumber=\"1\">Represents a persisted notification email row managed by the Entity Framework outbox.</p>\n"
+      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.INotificationOutboxContext",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationOutboxContext.yml\" sourcestartlinenumber=\"1\">Exposes the shared notification table on a relational context.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailOutboxService-1.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxContent.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailOutboxService-1.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxContent.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailOutboxService<TContext>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailOutboxService-1.yml\" sourcestartlinenumber=\"1\">Provides an Entity Framework backed implementation of <xref href=\"BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxContent",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxContent.yml\" sourcestartlinenumber=\"1\">Groups the serialized payload and binary parts on the outbox entity.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailStorageProvider-1.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxEntity.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailStorageProvider-1.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxEntity.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailStorageProvider<TContext>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailStorageProvider-1.yml\" sourcestartlinenumber=\"1\">Persists notification emails in an Entity Framework backed outbox store.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationEmailContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationEmailContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.INotificationEmailContext",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.INotificationEmailContext.yml\" sourcestartlinenumber=\"1\">Defines the Entity Framework sets required for notification email persistence.</p>\n"
+      "Title": "BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxEntity",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxEntity.yml\" sourcestartlinenumber=\"1\">Maps a notification's metadata and content to one outbox row.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -69301,101 +69385,255 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailStatsQueryModel.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveChannel.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailStatsQueryModel.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveChannel.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailStatsQueryModel",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailStatsQueryModel.yml\" sourcestartlinenumber=\"1\">Represents the supported query string filters for notification email statistics.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveChannel",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveChannel.yml\" sourcestartlinenumber=\"1\">Connects a dashboard test form to the typed notification service registered by the host.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailsQueryModel.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveDialogModel.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailsQueryModel.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveDialogModel.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailsQueryModel",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.NotificationEmailsQueryModel.yml\" sourcestartlinenumber=\"1\">Represents the supported query string filters for listing notification emails.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveDialogModel",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveDialogModel.yml\" sourcestartlinenumber=\"1\">Supplies available test forms and the antiforgery token to the dashboard dialog.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.PurgeNotificationEmailsQueryModel.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveField.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.PurgeNotificationEmailsQueryModel.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveField.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Models.PurgeNotificationEmailsQueryModel",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.PurgeNotificationEmailsQueryModel.yml\" sourcestartlinenumber=\"1\">Represents the supported query string filters for purging notification emails.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveField",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveField.yml\" sourcestartlinenumber=\"1\">Defines an input for composing a test notification.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveFieldKind.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Models.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveFieldKind.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Models",
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveFieldKind",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationAliveFieldKind.yml\" sourcestartlinenumber=\"1\">Chooses the control for a test notification input.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardEndpoints.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardEndpoints.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardEndpoints",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardEndpoints.yml\" sourcestartlinenumber=\"1\">Maps the Notifications dashboard, delivery status, and test notification action.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardPageProvider.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardPageProvider.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardPageProvider",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.NotificationDashboardPageProvider.yml\" sourcestartlinenumber=\"1\">Shows the Notifications entry to authenticated dashboard operators.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveDialog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveDialog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveDialog",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveDialog.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/AliveDialog.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveScript.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveScript.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveScript",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.AliveScript.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/AliveScript.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Content.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Content.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Content",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Content.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/Content.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDetails",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDetails.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/DeliveryDetails.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDialog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDialog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDialog",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.DeliveryDialog.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/DeliveryDialog.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Index.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Index.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Index",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.Index.yml\" sourcestartlinenumber=\"1\">Static proxy for the Razor Slice defined in <code>Dashboard/Pages/Index.cshtml</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.Pages",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpoints.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpoints.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpoints",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpoints.yml\" sourcestartlinenumber=\"1\">Exposes operational REST endpoints for inspecting and managing notification email outbox state.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptions.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptions.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptions.yml\" sourcestartlinenumber=\"1\">Configures the operational notification email endpoint group.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationHistoryFilter.yml\" sourcestartlinenumber=\"1\">Supplies a metadata filter and optionally a continuation cursor.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptionsBuilder.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorApiOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptionsBuilder.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorApiOptions.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptionsBuilder",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Provides a fluent builder for <xref href=\"BridgingIT.DevKit.Presentation.Web.Notifications.NotificationEmailEndpointsOptions\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorApiOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorApiOptions.yml\" sourcestartlinenumber=\"1\">Names the authorization policy governing the operational API.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorEndpoints.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorEndpoints.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorEndpoints",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorEndpoints.yml\" sourcestartlinenumber=\"1\">Maps the shared metadata and mutation API for authorized operators.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorRegistration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorRegistration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorRegistration",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Presentation.Web.Notifications.NotificationOperatorRegistration.yml\" sourcestartlinenumber=\"1\">Registers independent operator authorization for notification routes.</p>\n"
     },
     {
       "type": "ManagedReference",

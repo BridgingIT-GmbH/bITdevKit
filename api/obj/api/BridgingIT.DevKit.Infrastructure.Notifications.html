@@ -91,31 +91,26 @@
 Classes
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageAttachmentEntity.html">EmailMessageAttachmentEntity</a></dt>
-      <dd><p>Represents a persisted attachment row for a notification email.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationOutboxStore-1.html">EntityFrameworkNotificationOutboxStore&lt;TContext&gt;</a></dt>
+      <dd><p>Implements atomic notification mutations using relational conditional writes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.EmailMessageEntity.html">EmailMessageEntity</a></dt>
-      <dd><p>Represents a persisted notification email row managed by the Entity Framework outbox.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxContent.html">NotificationOutboxContent</a></dt>
+      <dd><p>Groups the serialized payload and binary parts on the outbox entity.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailOutboxService-1.html">EntityFrameworkNotificationEmailOutboxService&lt;TContext&gt;</a></dt>
-      <dd><p>Provides an Entity Framework backed implementation of <a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationEmailOutboxService.html">INotificationEmailOutboxService</a>.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.EntityFrameworkNotificationEmailStorageProvider-1.html">EntityFrameworkNotificationEmailStorageProvider&lt;TContext&gt;</a></dt>
-      <dd><p>Persists notification emails in an Entity Framework backed outbox store.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.NotificationOutboxEntity.html">NotificationOutboxEntity</a></dt>
+      <dd><p>Maps a notification's metadata and content to one outbox row.</p>
 </dd>
     </dl>
     <h3 id="interfaces">
 Interfaces
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.INotificationEmailContext.html">INotificationEmailContext</a></dt>
-      <dd><p>Defines the Entity Framework sets required for notification email persistence.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Notifications.INotificationOutboxContext.html">INotificationOutboxContext</a></dt>
+      <dd><p>Exposes the shared notification table on a relational context.</p>
 </dd>
     </dl>
 

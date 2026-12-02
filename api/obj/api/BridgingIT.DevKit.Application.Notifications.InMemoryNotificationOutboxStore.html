@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class InMemoryNotificationOutboxStore | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class InMemoryNotificationOutboxStore | bITdevKit API Reference ">
+      
+      <meta name="description" content="Keeps notification metadata and payloads in the current host for tests and local development.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore">
+
+
+
+  <h1 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore" class="text-break">
+Class InMemoryNotificationOutboxStore  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Application.html">Application</a>.<a class="xref" href="BridgingIT.DevKit.Application.Notifications.html">Notifications</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Keeps notification metadata and payloads in the current host for tests and local development.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class InMemoryNotificationOutboxStore : INotificationOutboxStore</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">InMemoryNotificationOutboxStore</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationOutboxStore.html">INotificationOutboxStore</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_examples">Examples</h2>
+  <pre><code class="lang-csharp">notifications.WithInMemoryOutbox();</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore__ctor_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.#ctor(System.TimeProvider)">
+  InMemoryNotificationOutboxStore(TimeProvider)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Keeps notification metadata and payloads in the current host for tests and local development.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InMemoryNotificationOutboxStore(TimeProvider clock = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clock</code> <span class="xref">TimeProvider</span></dt>
+    <dd><p>The clock used for eligibility and lease expiration.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore__ctor_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">notifications.WithInMemoryOutbox();</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_AdmitAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.AdmitAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_AdmitAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_BridgingIT_DevKit_Application_Notifications_NotificationPayload_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.AdmitAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord,BridgingIT.DevKit.Application.Notifications.NotificationPayload,System.Threading.CancellationToken)">
+  AdmitAsync(NotificationOutboxRecord, NotificationPayload, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Atomically stores the notification and returns its original receipt on a matching replay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;NotificationReceipt&gt;&gt; AdmitAsync(NotificationOutboxRecord record, NotificationPayload payload, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+    <dd></dd>
+    <dt><code>payload</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationPayload.html">NotificationPayload</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationReceipt.html">NotificationReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_CountAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.CountAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_CountAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.CountAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery,System.Threading.CancellationToken)">
+  CountAsync(NotificationOutboxQuery, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Counts metadata rows with the same filters as the search.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;long&gt; CountAsync(NotificationOutboxQuery query, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">long</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_FindAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.FindAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_FindAsync_System_Guid_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.FindAsync(System.Guid,System.Threading.CancellationToken)">
+  FindAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads one notification's metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;NotificationOutboxRecord&gt; FindAsync(Guid id, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_LoadPayloadAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.LoadPayloadAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_LoadPayloadAsync_System_Guid_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.LoadPayloadAsync(System.Guid,System.Threading.CancellationToken)">
+  LoadPayloadAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads only the separately stored transport payload.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;NotificationPayload&gt; LoadPayloadAsync(Guid id, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationPayload.html">NotificationPayload</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_PurgeAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.PurgeAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_PurgeAsync_System_Guid_System_Guid_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.PurgeAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+  PurgeAsync(Guid, Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes an archived row and its payload if the revision still matches.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; PurgeAsync(Guid id, Guid revision, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>revision</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SearchAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SearchAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SearchAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SearchAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery,System.Threading.CancellationToken)">
+  SearchAsync(NotificationOutboxQuery, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a bounded page of operational metadata in reverse queue order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IReadOnlyList&lt;NotificationOutboxRecord&gt;&gt; SearchAsync(NotificationOutboxQuery query, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxQuery.html">NotificationOutboxQuery</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SelectDueAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SelectDueAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SelectDueAsync_System_Collections_Generic_IReadOnlyCollection_System_String__System_Int32_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SelectDueAsync(System.Collections.Generic.IReadOnlyCollection{System.String},System.Int32,System.Threading.CancellationToken)">
+  SelectDueAsync(IReadOnlyCollection&lt;string&gt;, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads bounded eligible notifications in FIFO order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IReadOnlyList&lt;NotificationOutboxRecord&gt;&gt; SelectDueAsync(IReadOnlyCollection&lt;string&gt; supported, int limit, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>supported</code> <span class="xref">IReadOnlyCollection</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>limit</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SelectMaintenanceAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SelectMaintenanceAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_SelectMaintenanceAsync_BridgingIT_DevKit_Application_Notifications_NotificationMaintenanceKind_System_DateTimeOffset_System_Int32_System_Threading_CancellationToken_System_Collections_Generic_IReadOnlyCollection_System_String__" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.SelectMaintenanceAsync(BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind,System.DateTimeOffset,System.Int32,System.Threading.CancellationToken,System.Collections.Generic.IReadOnlyCollection{System.String})">
+  SelectMaintenanceAsync(NotificationMaintenanceKind, DateTimeOffset, int, CancellationToken, IReadOnlyCollection&lt;string&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads bounded maintenance candidates for the selected operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IReadOnlyList&lt;NotificationOutboxRecord&gt;&gt; SelectMaintenanceAsync(NotificationMaintenanceKind kind, DateTimeOffset cutoff, int limit, CancellationToken cancellationToken, IReadOnlyCollection&lt;string&gt; supported = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>kind</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationMaintenanceKind.html">NotificationMaintenanceKind</a></dt>
+    <dd></dd>
+    <dt><code>cutoff</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>limit</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+    <dt><code>supported</code> <span class="xref">IReadOnlyCollection</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_TryWriteAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.TryWriteAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_TryWriteAsync_BridgingIT_DevKit_Application_Notifications_NotificationOutboxRecord_System_Guid_System_Nullable_System_Guid__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.TryWriteAsync(BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord,System.Guid,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+  TryWriteAsync(NotificationOutboxRecord, Guid, Guid?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes delivery state if the original revision still owns it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; TryWriteAsync(NotificationOutboxRecord row, Guid revision, Guid? requiredLeaseToken, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationOutboxRecord.html">NotificationOutboxRecord</a></dt>
+    <dd></dd>
+    <dt><code>revision</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>requiredLeaseToken</code> <span class="xref">Guid</span>?</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_UtcNowAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.UtcNowAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_InMemoryNotificationOutboxStore_UtcNowAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.InMemoryNotificationOutboxStore.UtcNowAsync(System.Threading.CancellationToken)">
+  UtcNowAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads authoritative UTC time for this store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;DateTimeOffset&gt; UtcNowAsync(CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">DateTimeOffset</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

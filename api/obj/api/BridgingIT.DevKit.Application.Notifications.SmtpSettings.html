@@ -93,7 +93,7 @@ Class SmtpSettings
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Notifications.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Configures the SMTP connection and default sender identity used by <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationEmailService.html">NotificationEmailService</a>.</p>
+  <div class="markdown summary"><p>Configures the SMTP connection and default sender identity used by <a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.html">SmtpNotificationTransport</a>.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -120,7 +120,7 @@ Class SmtpSettings
   <h2 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_examples">Examples</h2>
   <pre><code class="lang-csharp">var settings = new SmtpSettings()
     .Credentials("smtp-user", "smtp-password")
-    .Sender("DoFiesta", "noreply@example.com");</code></pre>
+    .Sender("Reservations", "noreply@example.com");</code></pre>
 
 
 
@@ -157,6 +157,111 @@ Class SmtpSettings
 
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AttemptTimeout*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AttemptTimeout">
+  AttemptTimeout
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Overrides the shared timeout for SMTP attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan? AttemptTimeout { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.AttemptTimeout = TimeSpan.FromSeconds(20);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ConnectionMode_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.ConnectionMode*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ConnectionMode" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.ConnectionMode">
+  ConnectionMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The explicit encryption mode for the SMTP connection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SmtpConnectionMode ConnectionMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpConnectionMode.html">SmtpConnectionMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ConnectionMode_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.ConnectionMode = SmtpConnectionMode.ImplicitTls;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_EnvelopeSender_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.EnvelopeSender*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_EnvelopeSender" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.EnvelopeSender">
+  EnvelopeSender
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The optional bounce address used in the SMTP envelope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string EnvelopeSender { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_EnvelopeSender_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.EnvelopeSender = "bounces@example.com";</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_Host_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.Host*"></a>
@@ -319,19 +424,19 @@ Class SmtpSettings
 
 
 
-  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_SkipServerCertificateValidation_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.SkipServerCertificateValidation*"></a>
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_UseOAuth2_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.UseOAuth2*"></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_SkipServerCertificateValidation" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.SkipServerCertificateValidation">
-  SkipServerCertificateValidation
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_UseOAuth2" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.UseOAuth2">
+  UseOAuth2
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether server certificate validation should be bypassed.</p>
+  <div class="markdown level1 summary"><p>Uses the registered OAuth2 token provider to authenticate.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool SkipServerCertificateValidation { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public bool UseOAuth2 { get; set; }</code></pre>
   </div>
 
 
@@ -346,37 +451,8 @@ Class SmtpSettings
 
 
 
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_UseSsl_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.UseSsl*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_UseSsl" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.UseSsl">
-  UseSsl
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether SSL/TLS should be used when connecting.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool UseSsl { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_UseOAuth2_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.UseOAuth2 = true;</code></pre>
 
 
 

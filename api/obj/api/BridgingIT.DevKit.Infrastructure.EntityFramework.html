@@ -172,7 +172,7 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.BlobRowIdConfiguration.Owner.html">BlobRowIdConfiguration.Owner</a></dt>
-      <dd><p>Maps the blob primary key to fixed-width UUID text and preserves application-generated IDs.</p>
+      <dd><p>Maps blob row IDs and binary lookup hashes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -425,7 +425,7 @@ An explicit call makes the adapter run before the automatically found ones.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DocumentRowIdConfiguration.Owner.html">DocumentRowIdConfiguration.Owner</a></dt>
-      <dd><p>Maps the application-assigned document ID to fixed-width UUID text.</p>
+      <dd><p>Maps document row IDs and binary lookup hashes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -947,6 +947,11 @@ in SQLite, so schema parameters are ignored but kept for interface consistency.<
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocumentDimensionName.html">StorageDocumentDimensionName</a></dt>
       <dd><p>A scoped, database-generated identity for an immutable document dimension name.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.html">StorageLookupHashConfiguration</a></dt>
+      <dd><p>Maps hexadecimal SHA-256 lookup hashes to their compact binary representation.</p>
 </dd>
     </dl>
     <dl class="jumplist">

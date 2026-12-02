@@ -571,13 +571,12 @@ public string PartitionKey { get; set; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the SHA-256 lookup hash for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_PartitionKey">PartitionKey</a>.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_PartitionKey">PartitionKey</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(64)]
 public string PartitionKeyHash { get; set; }</code></pre>
   </div>
 
@@ -592,6 +591,9 @@ public string PartitionKeyHash { get; set; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_PartitionKeyHash_examples">Examples</h4>
+  <pre><code class="lang-csharp">document.PartitionKeyHash = HashHelper.ComputeSha256(document.PartitionKey);</code></pre>
 
 
 
@@ -705,13 +707,12 @@ public string RowKey { get; set; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the SHA-256 lookup hash for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_RowKey">RowKey</a>.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_RowKey">RowKey</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(64)]
 public string RowKeyHash { get; set; }</code></pre>
   </div>
 
@@ -726,6 +727,9 @@ public string RowKeyHash { get; set; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_RowKeyHash_examples">Examples</h4>
+  <pre><code class="lang-csharp">document.RowKeyHash = HashHelper.ComputeSha256(document.RowKey);</code></pre>
 
 
 
@@ -872,13 +876,12 @@ public string Type { get; set; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the SHA-256 lookup hash for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_Type">Type</a>.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocument.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_Type">Type</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(64)]
 public string TypeHash { get; set; }</code></pre>
   </div>
 
@@ -893,6 +896,9 @@ public string TypeHash { get; set; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_StorageDocument_TypeHash_examples">Examples</h4>
+  <pre><code class="lang-csharp">document.TypeHash = HashHelper.ComputeSha256(document.Type);</code></pre>
 
 
 

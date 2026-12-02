@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class BlobPayloadService | bITdevKit API Reference ">
       
-      <meta name="description" content="Applies host-registered codecs at the boundary between blob storage and HTTP representations.">
+      <meta name="description" content="Stores and reads typed blobs using host-registered codecs and prepares their HTTP representations.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Class BlobPayloadService
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Application.Storage.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Applies host-registered codecs at the boundary between blob storage and HTTP representations.</p>
+  <div class="markdown summary"><p>Stores and reads typed blobs using host-registered codecs and prepares their HTTP representations.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -255,7 +255,7 @@ Class BlobPayloadService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Applies host-registered codecs at the boundary between blob storage and HTTP representations.</p>
+  <div class="markdown level1 summary"><p>Stores and reads typed blobs using host-registered codecs and prepares their HTTP representations.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -289,6 +289,64 @@ Class BlobPayloadService
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync_" data-uid="BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,System.Threading.CancellationToken)">
+  DownloadValueAsync&lt;T&gt;(IBlobStoreClient, BlobKey, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Downloads a blob and decodes it with the reader registered for its stored format.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;T&gt;&gt; DownloadValueAsync&lt;T&gt;(IBlobStoreClient client, BlobKey key, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobStoreClient.html">IBlobStoreClient</a></dt>
+    <dd><p>The blob client used to download the content and its metadata.</p>
+</dd>
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobKey.html">BlobKey</a></dt>
+    <dd><p>The source blob key.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels storage I/O, staging, and decoding.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
+    <dd><p>The decoded value, or a storage, size, or decoding failure.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The value contract to resolve in <a class="xref" href="BridgingIT.DevKit.Common.ValueCodecRegistry.html">ValueCodecRegistry</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var blobs = factory.CreateClient("telemetry");
+var result = await payloads.DownloadValueAsync&lt;TimeSeries&gt;(blobs, key, cancellationToken);</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The private payload marker determines the codec format for marked blobs. Unmarked blobs use public codec properties.</p>
+</div>
+
+
 
 
   <a id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_HasPayloadMarker_" data-uid="BridgingIT.DevKit.Application.Storage.BlobPayloadService.HasPayloadMarker*"></a>
@@ -464,6 +522,83 @@ Class BlobPayloadService
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadAsync_System_String_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobUpload_System_ValueTuple_BridgingIT_DevKit_Application_Storage_BlobPayloadRegistration_System_String_System_Int64__System_String_System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var result = await payloads.UploadAsync(storeName, client, upload, selected.Value, "utf-8", cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadValueAsync_" data-uid="BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey___0_System_String_BridgingIT_DevKit_Common_PropertyBag_BridgingIT_DevKit_Application_Storage_BlobDimensions_System_Nullable_System_DateTimeOffset__System_String_BridgingIT_DevKit_Application_Storage_BlobOverwriteMode_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,``0,System.String,BridgingIT.DevKit.Common.PropertyBag,BridgingIT.DevKit.Application.Storage.BlobDimensions,System.Nullable{System.DateTimeOffset},System.String,BridgingIT.DevKit.Application.Storage.BlobOverwriteMode,System.Threading.CancellationToken)">
+  UploadValueAsync&lt;T&gt;(IBlobStoreClient, BlobKey, T, string, PropertyBag, BlobDimensions, DateTimeOffset?, string, BlobOverwriteMode, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encodes a value with the default writer and commits the blob with its registered payload alias and codec format.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;BlobInfo&gt;&gt; UploadValueAsync&lt;T&gt;(IBlobStoreClient client, BlobKey key, T value, string payloadType, PropertyBag properties = null, BlobDimensions dimensions = null, DateTimeOffset? expiresAt = null, string ifMatchETag = null, BlobOverwriteMode overwriteMode = BlobOverwriteMode.Overwrite, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobStoreClient.html">IBlobStoreClient</a></dt>
+    <dd><p>The named blob client resolved from the host's <a class="xref" href="BridgingIT.DevKit.Application.Storage.IBlobStoreClientFactory.html">IBlobStoreClientFactory</a>.</p>
+</dd>
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobKey.html">BlobKey</a></dt>
+    <dd><p>The destination blob key.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to encode.</p>
+</dd>
+    <dt><code>payloadType</code> <span class="xref">string</span></dt>
+    <dd><p>The case-insensitive alias registered with <code>WithPayloadType</code>.</p>
+</dd>
+    <dt><code>properties</code> <a class="xref" href="BridgingIT.DevKit.Common.PropertyBag.html">PropertyBag</a></dt>
+    <dd><p>Replacement application properties. Null preserves existing properties.</p>
+</dd>
+    <dt><code>dimensions</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensions.html">BlobDimensions</a></dt>
+    <dd><p>Optional queryable dimensions.</p>
+</dd>
+    <dt><code>expiresAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The instant when the blob expires, or null for no expiration.</p>
+</dd>
+    <dt><code>ifMatchETag</code> <span class="xref">string</span></dt>
+    <dd><p>The current ETag required for conditional replacement.</p>
+</dd>
+    <dt><code>overwriteMode</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobOverwriteMode.html">BlobOverwriteMode</a></dt>
+    <dd><p>Whether to allow replacement or require a new key.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels admission, encoding, and storage I/O.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobInfo.html">BlobInfo</a>&gt;&gt;</dt>
+    <dd><p>The committed blob metadata, or a failure for invalid configuration, size, encoding, or storage.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The exact value contract registered for the alias.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey___0_System_String_BridgingIT_DevKit_Common_PropertyBag_BridgingIT_DevKit_Application_Storage_BlobDimensions_System_Nullable_System_DateTimeOffset__System_String_BridgingIT_DevKit_Application_Storage_BlobOverwriteMode_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var blobs = factory.CreateClient("telemetry");
+var result = await payloads.UploadValueAsync(blobs, key, series, "timeseries",
+    overwriteMode: BlobOverwriteMode.FailIfExists, cancellationToken: cancellationToken);</code></pre>
 
 
 

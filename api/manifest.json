@@ -18897,7 +18897,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Storage.BlobPayloadService",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.yml\" sourcestartlinenumber=\"1\">Applies host-registered codecs at the boundary between blob storage and HTTP representations.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.yml\" sourcestartlinenumber=\"1\">Stores and reads typed blobs using host-registered codecs and prepares their HTTP representations.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -50355,7 +50355,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.BlobRowIdConfiguration.Owner",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.BlobRowIdConfiguration.Owner.yml\" sourcestartlinenumber=\"1\">Maps the blob primary key to fixed-width UUID text and preserves application-generated IDs.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.BlobRowIdConfiguration.Owner.yml\" sourcestartlinenumber=\"1\">Maps blob row IDs and binary lookup hashes.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -51685,7 +51685,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.DocumentRowIdConfiguration.Owner",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.DocumentRowIdConfiguration.Owner.yml\" sourcestartlinenumber=\"1\">Maps the application-assigned document ID to fixed-width UUID text.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.DocumentRowIdConfiguration.Owner.yml\" sourcestartlinenumber=\"1\">Maps document row IDs and binary lookup hashes.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -55452,6 +55452,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocumentDimensionName",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocumentDimensionName.yml\" sourcestartlinenumber=\"1\">A scoped, database-generated identity for an immutable document dimension name.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.yml\" sourcestartlinenumber=\"1\">Maps hexadecimal SHA-256 lookup hashes to their compact binary representation.</p>\n"
     },
     {
       "type": "ManagedReference",

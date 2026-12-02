@@ -144014,6 +144014,21 @@ references:
   fullName.vb: BridgingIT.DevKit.Application.Storage.BlobPayloadService.New
   nameWithType: BlobPayloadService.BlobPayloadService
   nameWithType.vb: BlobPayloadService.New
+- uid: BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync*
+  name: DownloadValueAsync
+  href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html#BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync_
+  commentId: Overload:BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync
+  fullName: BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync
+  nameWithType: BlobPayloadService.DownloadValueAsync
+- uid: BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,System.Threading.CancellationToken)
+  name: DownloadValueAsync<T>(IBlobStoreClient, BlobKey, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html#BridgingIT_DevKit_Application_Storage_BlobPayloadService_DownloadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,System.Threading.CancellationToken)
+  name.vb: DownloadValueAsync(Of T)(IBlobStoreClient, BlobKey, CancellationToken)
+  fullName: BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync<T>(BridgingIT.DevKit.Application.Storage.IBlobStoreClient, BridgingIT.DevKit.Application.Storage.BlobKey, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Application.Storage.BlobPayloadService.DownloadValueAsync(Of T)(BridgingIT.DevKit.Application.Storage.IBlobStoreClient, BridgingIT.DevKit.Application.Storage.BlobKey, System.Threading.CancellationToken)
+  nameWithType: BlobPayloadService.DownloadValueAsync<T>(IBlobStoreClient, BlobKey, CancellationToken)
+  nameWithType.vb: BlobPayloadService.DownloadValueAsync(Of T)(IBlobStoreClient, BlobKey, CancellationToken)
 - uid: BridgingIT.DevKit.Application.Storage.BlobPayloadService.HasPayloadMarker(BridgingIT.DevKit.Application.Storage.BlobInfo)
   name: HasPayloadMarker(BlobInfo)
   href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html#BridgingIT_DevKit_Application_Storage_BlobPayloadService_HasPayloadMarker_BridgingIT_DevKit_Application_Storage_BlobInfo_
@@ -144071,6 +144086,21 @@ references:
   commentId: Overload:BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadAsync
   fullName: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadAsync
   nameWithType: BlobPayloadService.UploadAsync
+- uid: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync*
+  name: UploadValueAsync
+  href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html#BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadValueAsync_
+  commentId: Overload:BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync
+  fullName: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync
+  nameWithType: BlobPayloadService.UploadValueAsync
+- uid: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,``0,System.String,BridgingIT.DevKit.Common.PropertyBag,BridgingIT.DevKit.Application.Storage.BlobDimensions,System.Nullable{System.DateTimeOffset},System.String,BridgingIT.DevKit.Application.Storage.BlobOverwriteMode,System.Threading.CancellationToken)
+  name: UploadValueAsync<T>(IBlobStoreClient, BlobKey, T, string, PropertyBag, BlobDimensions, DateTimeOffset?, string, BlobOverwriteMode, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPayloadService.html#BridgingIT_DevKit_Application_Storage_BlobPayloadService_UploadValueAsync__1_BridgingIT_DevKit_Application_Storage_IBlobStoreClient_BridgingIT_DevKit_Application_Storage_BlobKey___0_System_String_BridgingIT_DevKit_Common_PropertyBag_BridgingIT_DevKit_Application_Storage_BlobDimensions_System_Nullable_System_DateTimeOffset__System_String_BridgingIT_DevKit_Application_Storage_BlobOverwriteMode_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync``1(BridgingIT.DevKit.Application.Storage.IBlobStoreClient,BridgingIT.DevKit.Application.Storage.BlobKey,``0,System.String,BridgingIT.DevKit.Common.PropertyBag,BridgingIT.DevKit.Application.Storage.BlobDimensions,System.Nullable{System.DateTimeOffset},System.String,BridgingIT.DevKit.Application.Storage.BlobOverwriteMode,System.Threading.CancellationToken)
+  name.vb: UploadValueAsync(Of T)(IBlobStoreClient, BlobKey, T, String, PropertyBag, BlobDimensions, DateTimeOffset?, String, BlobOverwriteMode, CancellationToken)
+  fullName: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync<T>(BridgingIT.DevKit.Application.Storage.IBlobStoreClient, BridgingIT.DevKit.Application.Storage.BlobKey, T, string, BridgingIT.DevKit.Common.PropertyBag, BridgingIT.DevKit.Application.Storage.BlobDimensions, System.DateTimeOffset?, string, BridgingIT.DevKit.Application.Storage.BlobOverwriteMode, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Application.Storage.BlobPayloadService.UploadValueAsync(Of T)(BridgingIT.DevKit.Application.Storage.IBlobStoreClient, BridgingIT.DevKit.Application.Storage.BlobKey, T, String, BridgingIT.DevKit.Common.PropertyBag, BridgingIT.DevKit.Application.Storage.BlobDimensions, System.DateTimeOffset?, String, BridgingIT.DevKit.Application.Storage.BlobOverwriteMode, System.Threading.CancellationToken)
+  nameWithType: BlobPayloadService.UploadValueAsync<T>(IBlobStoreClient, BlobKey, T, string, PropertyBag, BlobDimensions, DateTimeOffset?, string, BlobOverwriteMode, CancellationToken)
+  nameWithType.vb: BlobPayloadService.UploadValueAsync(Of T)(IBlobStoreClient, BlobKey, T, String, PropertyBag, BlobDimensions, DateTimeOffset?, String, BlobOverwriteMode, CancellationToken)
 - uid: BridgingIT.DevKit.Application.Storage.BlobPropertiesUpdate
   name: BlobPropertiesUpdate
   href: obj/api/BridgingIT.DevKit.Application.Storage.BlobPropertiesUpdate.html
@@ -404203,6 +404233,27 @@ references:
   commentId: Overload:BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocumentDimensionName.Values
   fullName: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageDocumentDimensionName.Values
   nameWithType: StorageDocumentDimensionName.Values
+- uid: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration
+  name: StorageLookupHashConfiguration
+  href: obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.html
+  commentId: T:BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration
+  fullName: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration
+  nameWithType: StorageLookupHashConfiguration
+- uid: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder{System.String})
+  name: Configure(PropertyBuilder<string>)
+  href: obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageLookupHashConfiguration_Configure_Microsoft_EntityFrameworkCore_Metadata_Builders_PropertyBuilder_System_String__
+  commentId: M:BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder{System.String})
+  name.vb: Configure(PropertyBuilder(Of String))
+  fullName: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string>)
+  fullName.vb: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder(Of String))
+  nameWithType: StorageLookupHashConfiguration.Configure(PropertyBuilder<string>)
+  nameWithType.vb: StorageLookupHashConfiguration.Configure(PropertyBuilder(Of String))
+- uid: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure*
+  name: Configure
+  href: obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageLookupHashConfiguration_Configure_
+  commentId: Overload:BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure
+  fullName: BridgingIT.DevKit.Infrastructure.EntityFramework.StorageLookupHashConfiguration.Configure
+  nameWithType: StorageLookupHashConfiguration.Configure
 - uid: BridgingIT.DevKit.Infrastructure.EntityFramework.StoragePermalink
   name: StoragePermalink
   href: obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.StoragePermalink.html

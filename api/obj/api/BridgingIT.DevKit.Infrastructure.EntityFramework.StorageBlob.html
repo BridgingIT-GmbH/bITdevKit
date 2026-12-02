@@ -331,7 +331,7 @@ public sealed class StorageBlob</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Defines the fixed maximum length for SHA-256 lookup hashes without the algorithm prefix.</p>
+  <div class="markdown level1 summary"><p>Defines the length of the CLR hexadecimal SHA-256 digest without the algorithm prefix.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -508,13 +508,12 @@ public string Container { get; set; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the SHA-256 lookup hash for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageBlob.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageBlob_Container">Container</a>.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary, for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageBlob.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageBlob_Container">Container</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(64)]
 public string ContainerHash { get; set; }</code></pre>
   </div>
 
@@ -1041,13 +1040,12 @@ public string Name { get; set; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the SHA-256 lookup hash for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageBlob.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageBlob_Name">Name</a>.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary, for <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.StorageBlob.html#BridgingIT_DevKit_Infrastructure_EntityFramework_StorageBlob_Name">Name</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(64)]
 public string NameHash { get; set; }</code></pre>
   </div>
 

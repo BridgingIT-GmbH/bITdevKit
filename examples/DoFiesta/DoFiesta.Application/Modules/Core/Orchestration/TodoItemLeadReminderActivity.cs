@@ -37,15 +37,7 @@ public class TodoItemLeadReminderActivity(
                 Id = Guid.NewGuid(),
                 To = [data.Assignee],
                 Subject = $"DoFiesta todo #{data.Number} is approaching its due date",
-                Body = BuildBody(data),
-                IsHtml = false,
-                Properties =
-                {
-                    ["Source"] = "DoFiesta.Orchestration",
-                    ["TodoItemId"] = data.TodoItemId.ToString("D"),
-                    ["OrchestrationInstanceId"] = context.InstanceId.ToString("D"),
-                    ["ReminderKind"] = "LeadReminder"
-                }
+                TextBody = BuildBody(data)
             },
             cancellationToken);
 

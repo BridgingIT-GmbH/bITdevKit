@@ -1481,6 +1481,7 @@
           "BridgingIT.DevKit.Presentation.Web.EntityFramework": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web.Jobs": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web.Messaging": "[1.0.0, )",
+          "BridgingIT.DevKit.Presentation.Web.Notifications": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web.Orchestrations": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web.Queueing": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web.Storage": "[1.0.0, )",
@@ -1496,7 +1497,6 @@
           "OpenTelemetry.Instrumentation.Http": "[1.20.2, )",
           "OpenTelemetry.Instrumentation.Runtime": "[1.20.1, )",
           "OpenTelemetry.Instrumentation.SqlClient": "[1.20.2, )",
-          "Presentation.Web.Notifications": "[1.0.0, )",
           "RazorSlices": "[0.12.2, )",
           "Scalar.AspNetCore": "[3.2.0, )",
           "Serilog.AspNetCore": "[10.0.0, )",
@@ -1663,6 +1663,15 @@
           "RazorSlices": "[0.12.2, )"
         }
       },
+      "BridgingIT.DevKit.Presentation.Web.Notifications": {
+        "type": "Project",
+        "dependencies": {
+          "BridgingIT.DevKit.Application.Notifications": "[1.0.0, )",
+          "BridgingIT.DevKit.Presentation.Web": "[1.0.0, )",
+          "Ensure.That": "[10.1.0, )",
+          "RazorSlices": "[0.12.2, )"
+        }
+      },
       "BridgingIT.DevKit.Presentation.Web.Orchestrations": {
         "type": "Project",
         "dependencies": {
@@ -1693,14 +1702,6 @@
           "BridgingIT.DevKit.Presentation.Web": "[1.0.0, )",
           "Ensure.That": "[10.1.0, )",
           "RazorSlices": "[0.12.2, )"
-        }
-      },
-      "presentation.web.notifications": {
-        "type": "Project",
-        "dependencies": {
-          "BridgingIT.DevKit.Application.Notifications": "[1.0.0, )",
-          "BridgingIT.DevKit.Presentation.Web": "[1.0.0, )",
-          "Ensure.That": "[10.1.0, )"
         }
       },
       "Azure.Core": {

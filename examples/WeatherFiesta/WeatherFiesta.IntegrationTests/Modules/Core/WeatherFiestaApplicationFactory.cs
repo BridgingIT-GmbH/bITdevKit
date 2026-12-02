@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests;
 
 using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 using BridgingIT.DevKit.Application.Caching;
+using BridgingIT.DevKit.Application.Notifications;
 using Microsoft.Data.SqlClient;
 using Testcontainers.MsSql;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -17,6 +18,7 @@ using Microsoft.Extensions.Configuration;
 /// Uses a test EF Core database so real handlers, ActiveEntity, and IRequester pipeline
 /// run against isolated data. Only external HTTP services are mocked.
 /// </summary>
+/// <example><code>using var client = factory.CreateClient();</code></example>
 public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly string dbName = $"WeatherFiestaTestDb_{Guid.NewGuid():N}";
@@ -146,11 +148,16 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
             .AddInMemoryCollection(new Dictionary<string, string>
             {
                 ["Caching:Application:Providers:core:Kind"] = "InMemory",
-                ["Caching:Application:Collections:city-suggestions:Loading:CoordinationScope"] = "NodeLocal"
+                ["Caching:Application:Collections:city-suggestions:Loading:CoordinationScope"] = "NodeLocal",
+                ["Notifications:Email:Smtp:Host"] = string.Empty
             }));
 
         builder.ConfigureServices(services =>
         {
+            var outboxPolicy = (NotificationOutboxPolicy)services
+                .Single(descriptor => descriptor.ServiceType == typeof(NotificationOutboxPolicy)).ImplementationInstance;
+            outboxPolicy.StartupDelay = TimeSpan.Zero;
+
             // Remove DbContext registrations from the application host.
             // Remove by index (backwards) because ServiceDescriptor.Equals checks
             // factory delegates, making Remove(descriptor) fail for factory-registered services.

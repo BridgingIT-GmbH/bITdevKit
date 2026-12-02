@@ -1,9 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BridgingIT.DevKit.Presentation.Web.Notifications</AssemblyName>
+    <RootNamespace>BridgingIT.DevKit.Presentation.Web.Notifications</RootNamespace>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
   </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="RazorSlices" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Application.Notifications\Application.Notifications.csproj" />

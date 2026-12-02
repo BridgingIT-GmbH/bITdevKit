@@ -123,6 +123,14 @@ public sealed class LiteDbFeatureDatabase(IServiceScopeFactory scopes, LiteDbFea
         return Task.FromResult(0);
     }, cancellationToken);
 
+    /// <summary>Runs a feature command directly on the native transaction thread.</summary>
+    /// <example><code>await feature.ExecuteNativeAsync(database => database.CollectionExists(name), cancellationToken);</code></example>
+    public Task<T> ExecuteNativeAsync<T>(Func<LiteDatabase, T> action, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return this.ExecuteAsync(() => Task.FromResult(action(this.Current.Database)), cancellationToken);
+    }
+
     /// <summary>Inspects native state without starting a write transaction, tracking models, or creating indexes.</summary>
     /// <typeparam name="T">The fully materialized inspection result.</typeparam>
     /// <param name="inspect">Synchronous inspection that does not mutate native state or return a cursor.</param>

@@ -3,9 +3,11 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Presentation;
 
+using System.Text.RegularExpressions;
 using BridgingIT.DevKit.Application.Auditing;
+using BridgingIT.DevKit.Application.Notifications;
 
-/// <summary>Proves the sample host records Active Entity operations and exposes its protected audit dashboard.</summary>
+/// <summary>Verifies audit capture for the sample host's business and notification operations.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~AuditingSampleTests</code></example>
 [Collection(WeatherFiestaTestCollection.Name)]
 public sealed class AuditingSampleTests(WeatherFiestaApplicationFactory factory, ITestOutputHelper output) : IAsyncLifetime
@@ -55,5 +57,65 @@ public sealed class AuditingSampleTests(WeatherFiestaApplicationFactory factory,
         using var response = await this.client.GetAsync("/_bdk/dashboard/auditing");
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         (await response.Content.ReadAsStringAsync()).ShouldContain("Auditing");
+    }
+
+    /// <summary>Verifies the administrator's test email is queued, delivered, and recorded in a linked audit trail.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~SendTestEmail_FromDashboard_RecordsLinkedAdmissionAndDelivery</code></example>
+    [Fact]
+    public async Task SendTestEmail_FromDashboard_RecordsLinkedAdmissionAndDelivery()
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var ct = timeout.Token;
+        const string pagePath = "/_bdk/dashboard/notifications";
+        const string correlation = "weatherfiesta-test-email";
+        var messageId = Guid.NewGuid();
+
+        var page = await this.client.GetStringAsync(pagePath, ct);
+        page.ShouldContain("Send test notification");
+        var token = WebUtility.HtmlDecode(Regex.Match(page, "name=\"__RequestVerificationToken\" value=\"([^\"]+)\"").Groups[1].Value);
+        token.ShouldNotBeNullOrWhiteSpace();
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{pagePath}/alive")
+        {
+            Content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["type"] = "email",
+                ["submissionId"] = messageId.ToString("D"),
+                ["field.recipient"] = "operator@example.com",
+                ["field.subject"] = "Test forecast",
+                ["field.message"] = "The test forecast is ready.",
+                ["__RequestVerificationToken"] = token
+            })
+        };
+        request.Headers.Add(CorrelationId.HeaderName, correlation);
+        using var response = await this.client.SendAsync(request, ct);
+        response.StatusCode.ShouldBe(HttpStatusCode.Accepted, await response.Content.ReadAsStringAsync(ct));
+
+        await using var scope = factory.Services.CreateAsyncScope();
+        var sut = scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>();
+        var queued = await sut.GetStatusAsync(messageId, ct);
+        queued.IsSuccess.ShouldBeTrue();
+        queued.Value.State.ShouldBe(NotificationDeliveryState.Pending);
+
+        var worker = factory.Services.GetRequiredService<NotificationOutboxService>();
+        await worker.StartAsync(ct);
+        try
+        {
+            while ((await sut.GetStatusAsync(messageId, ct)).Value.State != NotificationDeliveryState.Accepted)
+                await Task.Delay(TimeSpan.FromMilliseconds(50), ct);
+        }
+        finally
+        {
+            await worker.StopAsync(CancellationToken.None);
+        }
+
+        await factory.Services.GetRequiredService<AuditRuntime>().WaitForIdleAsync(ct);
+        var db = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var records = await db.AuditRecords.AsNoTracking().Where(record => record.CorrelationId == correlation).ToListAsync(ct);
+        var admission = records.Single(record => record.Key == "notifications.admit");
+        var delivery = records.Single(record => record.Key == "notifications.deliver");
+        delivery.CausationAuditId.ShouldBe(admission.AuditId);
+        delivery.Outcome.ShouldBe(nameof(AuditOutcome.Succeeded));
+        (await db.NotificationOutbox.AsNoTracking().SingleAsync(record => record.Id == messageId, ct))
+            .CorrelationId.ShouldBe(correlation);
     }
 }

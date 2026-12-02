@@ -1,351 +1,540 @@
-
 <img class="bdk-doc-icon" src="assets/features/notifications.svg" width="32" height="32" alt="" align="right">
 
 # Notifications
 
-> Send and queue application notifications through transport-agnostic contracts with clear delivery boundaries.
+> Queue typed notifications durably, deliver them through channel-specific transports, and inspect their outcomes through a shared outbox.
 
 [TOC]
 
 ## Overview
 
-The Notifications feature provides an application-level abstraction for sending and queueing notification messages, with the current built-in focus on email. It separates the notification contract from the delivery mechanism so application code can work with `INotificationService<TMessage>` instead of directly depending on SMTP or storage concerns.
+Notifications delivers application messages such as reservation confirmations, SMS alerts, and print jobs. Application code queues a typed message and receives an outbox receipt. A hosted worker then hands the message to its registered transport.
 
-At the core, `Application.Notifications` defines:
-
-- `INotificationMessage` as the message contract
-- `INotificationService<TMessage>` as the send and queue API
-- `EmailMessage` as the built-in email notification model
-- `INotificationStorageProvider` as the persistence abstraction for queued notifications
-
-The feature supports two main operating modes:
-
-- direct sending through an SMTP client
-- queued and outbox-style sending through a storage provider plus background worker
+DevKit supplies an SMTP adapter and a fake SMTP client. You can register additional message types and transports against the same outbox.
 
 ## Challenges
 
-Application code should not need SMTP connection logic, MIME construction or persistence details. Direct delivery must return actionable failures, while queued delivery needs durable state, retries and coordination between workers. Operational teams also need a way to inspect and retry persisted notifications without exposing mail-composition APIs.
+- A process can stop after a request accepts a notification but before the provider receives it.
+- A provider may accept a message just before the connection drops. Sending it again can create a duplicate.
+- Separate queues for each channel duplicate scheduling, retry, and operational code.
+- Operators need to investigate delivery problems without reading recipients, message bodies, or attachments.
 
 ## Solution
 
-Use `INotificationService<EmailMessage>` for direct or queued delivery. A configured SMTP client handles transport, and `Result` reports send or persistence failures. For queued delivery, an `INotificationStorageProvider` stores messages and an optional outbox worker claims and processes pending rows. The Entity Framework provider and web endpoints add durable storage and operational controls.
+`INotificationService<TMessage>` validates and commits each notification before returning a receipt. The worker claims eligible messages using renewable leases, then calls the transport registered for each message type. It records confirmed handoffs, schedules retryable failures, and holds outcomes that require review. The dashboard and operator API read outbox metadata through the same query service.
 
 ## Key Features
 
-- Email-focused notification model with recipients, headers, priority, reply-to, and attachments
-- Real SMTP delivery through MailKit
-- Fake SMTP delivery for tests and local verification
-- In-memory storage provider by default when no persistent provider is configured
-- Optional outbox processing with hosted background delivery
-- Immediate processing mode that can wake the outbox worker as soon as a message is queued
-- Consistent `Result`-based success and failure handling
+- Queue receipts and typed status lookup through `Result<T>`.
+- One shared store and worker for all registered message types.
+- Scheduled delivery, deadlines, cancellation, and repeat submission with a stable ID.
+- SMTP with separate text and HTML bodies, attachments, inline resources, and partial recipient outcomes.
+- Periodic polling and an optional post-commit wake-up through the same hosted worker.
+- An authenticated dashboard, a separate operator API, and configurable retention.
 
 ## Architecture
 
-`AddNotificationService<EmailMessage>` registers `NotificationEmailService`, SMTP settings and a storage provider. If no provider is supplied, registration uses `InMemoryNotificationStorageProvider`. `SendAsync` sends directly when the outbox is not configured; with an outbox, it first persists the message and either sends immediately or leaves delivery to the worker. `QueueAsync` persists only when outbox processing is configured.
-
-### Delivery flow
-
 ```mermaid
 sequenceDiagram
-    participant App as Application service
-    participant Notifications as INotificationService<EmailMessage>
-    participant Storage as INotificationStorageProvider
-    participant Worker as OutboxNotificationEmailWorker
-    participant Smtp as ISmtpClient
+	actor App as Calling application
+	participant API as INotificationService
+	participant Store as Shared outbox
+	participant Worker as NotificationOutboxService
+	participant Transport as Registered transport
+	participant Provider as Delivery provider
 
-    alt direct send
-        App->>Notifications: SendAsync(message, SendImmediately=true)
-        Notifications->>Smtp: Connect / authenticate / send / disconnect
-        Smtp-->>Notifications: Result
-    else outbox
-        App->>Notifications: QueueAsync(message)
-        Notifications->>Storage: Save pending message
-        Worker->>Storage: Claim pending batch
-        Worker->>Notifications: SendAsync(message, SendImmediately=true)
-        Notifications->>Smtp: Send email
-        Notifications->>Storage: Update status and processing information
-    end
+	App->>API: QueueAsync(message, options)
+	API->>Store: Commit metadata and content
+	Store-->>API: Durable receipt
+	opt Immediate mode
+		API->>Worker: Signal a sweep
+	end
+	API-->>App: Result with receipt
+	Worker->>Store: Select due rows and claim one
+	Worker->>Store: Load claimed content and record attempt start
+	Worker->>Transport: SendAsync(message, context)
+	Transport->>Provider: Attempt one handoff
+	Provider-->>Transport: Provider response
+	Transport-->>Worker: Delivery outcome
+	Worker->>Store: Record outcome with the active lease token
 ```
 
-### Core types
-
-#### Notification contracts
-
-- `INotificationMessage`: minimal message contract with an `Id`
-- `INotificationService<TMessage>`: exposes `SendAsync(...)` and `QueueAsync(...)`
-- `INotificationStorageProvider`: persists pending notifications and retrieves batches for processing
-
-#### Email model
-
-`EmailMessage` is the built-in notification type and contains:
-
-- `To`, `CC`, and `BCC`
-- `From` and `ReplyTo`
-- `Subject` and `Body`
-- `IsHtml`
-- `Headers`
-- `Attachments`
-- `Priority`
-- `Status`
-- `RetryCount`
-- `CreatedAt` and `SentAt`
-- a flexible `Properties` bag for outbox metadata and processing details
-
-Attachments are represented by `EmailAttachment` and can be regular or embedded attachments.
+| Component | Responsibility |
+| --- | --- |
+| `INotificationService<TMessage>` | Queue, look up, and cancel notifications of one registered type. |
+| `NotificationTypeRegistry` | Map a persisted type key and payload version to a message model and transport. |
+| `INotificationOutboxStore` | Commit metadata and content together, select eligible work, and apply conditional state changes. |
+| `NotificationOutboxService` | Reuse `BackgroundWorkerService` for delivery, lease recovery, and retention. |
+| `INotificationTransport<TMessage>` | Map a typed message to a provider request and classify one delivery attempt. |
+| `NotificationOutboxQueries` and `NotificationOutboxOperations` | Provide metadata reads and operator actions for the presentation layer. |
 
 ## Use Cases
 
-Use direct sending for notifications that the current request must submit to SMTP immediately. Use the Entity Framework outbox for business notifications that should survive restarts and be retried by background processing. Use the fake SMTP client for local verification and tests. Messaging is a better fit when consumers, rather than the notification service, decide which delivery channels or side effects to invoke.
+- Queue a reservation confirmation after the booking commits.
+- Schedule an appointment reminder with a deadline so late delivery loses its eligibility.
+- Send print jobs and email through separate transports while keeping one operational history.
+- Use [Jobs](features-jobs.md) to generate recurring notifications. Use [Queueing](features-queueing.md) for general background work and [Messaging](features-messaging.md) to publish events to independent subscribers.
+
+Keep recipient preferences and the decision to send in application code. Pass rendered text or HTML to the email builder. The [Templating specification](specs/spec-application-templating.md) describes the planned rendering feature.
 
 ## Basic Usage
 
-The base registration entry point is `AddNotificationService<TMessage>(...)`.
+Queue a reservation email through fake SMTP and the default in-memory outbox. Reference `BridgingIT.DevKit.Application.Notifications`.
+
+Choose the setup that fits your host.
+
+- **Local or test worker.** Follow the quickstart below for in-memory storage and fake SMTP.
+- **Durable worker.** [Register the EF Core outbox](#entity-framework-core) and [configure a relay](#configure-smtp).
+- **Custom channels.** [Register a message type and transport](#register-another-transport) alongside email or on its own.
+- **Dashboard.** [Enable and authorize the host dashboard](#use-the-dashboard). It discovers enabled Notifications automatically.
+- **Operator API.** [Opt into API routes](#enable-the-operator-api) with a host authorization policy.
+- **Audited delivery.** [Enable auditing](#enable-auditing) for admission, delivery, or both.
+- **Disable Notifications.** [Turn the feature off](#disable-notifications) for a host or environment.
+
+### Configure the outbox
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.WithInMemoryOutbox(options => options.Immediate = true)
+	.AddEmail(email => email
+		.WithFakeSmtpClient()
+		.WithSmtpSettings(settings => settings.Sender("Reservations", "desk@example.com"))));
+```
+
+### Queue and track a message
+
+Inject `INotificationService<EmailMessage>` into application code. Once the host starts, use the service to queue the message and keep the returned ID. Use `Map` when the caller only needs that ID and should receive the original errors on failure.
 
 ```csharp
 using BridgingIT.DevKit.Application.Notifications;
+using BridgingIT.DevKit.Common;
 
-services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
+static async Task<Result<Guid>> QueueConfirmationAsync(
+	INotificationService<EmailMessage> notifications, CancellationToken cancellationToken)
 {
-    o.WithSmtpClient()
-     .WithSmtpSettings(s =>
-     {
-         s.Host = "smtp.example.com";
-         s.Port = 587;
-         s.UseSsl = true;
-         s.Username = "smtp-user";
-         s.Password = "smtp-password";
-         s.SenderAddress = "noreply@example.com";
-         s.SenderName = "Example App";
-     });
-});
-```
+	var email = EmailMessage.Create()
+		.To("guest@example.com")
+		.Subject("Reservation confirmed")
+		.TextBody("Your reservation is ready.")
+		.HtmlBody("<p>Your reservation is ready.</p>")
+		.Build();
 
-If no storage provider is registered, the feature falls back to the in-memory notification storage provider.
-
-Expose a direct-send endpoint and map the `Result` to an HTTP outcome:
-
-```csharp
-var app = builder.Build();
-
-app.MapPost("/notifications/welcome", async (
-    WelcomeNotificationRequest request,
-    INotificationService<EmailMessage> notifications,
-    CancellationToken cancellationToken) =>
-{
-    var message = new EmailMessage
-    {
-        Id = Guid.NewGuid(),
-        Subject = "Welcome",
-        Body = "Your account is ready.",
-        To = [request.Email]
-    };
-
-    var result = await notifications.SendAsync(
-        message,
-        new NotificationSendOptions { SendImmediately = true },
-        cancellationToken);
-
-    return result.IsSuccess
-        ? Results.Ok(new { message = "Welcome notification sent." })
-        : Results.Problem(string.Join("; ", result.Errors.Select(error => error.Message)));
-});
-
-app.Run();
-
-public sealed record WelcomeNotificationRequest(string Email);
-```
-
-On success, the endpoint returns HTTP 200 with `Welcome notification sent.`. A failed SMTP operation returns a problem response containing the collected error messages.
-
-## <img class="bdk-doc-icon" src="assets/features/provider-smtp.svg" width="24" height="24" alt=""> Fake SMTP
-
-For local verification or tests, the feature can use `FakeSmtpClient` instead of a real SMTP server.
-
-```csharp
-services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
-{
-    o.WithFakeSmtpClient()
-     .WithInMemoryStorageProvider();
-});
-```
-
-`FakeSmtpClient` implements MailKit's `ISmtpClient` but logs activity instead of delivering mail to a real server. That makes it useful for integration-style tests and local debugging of email flows.
-
-## Sending and queueing
-
-### Direct send
-
-When outbox processing is not configured, `SendAsync(...)` sends the email immediately through the configured SMTP client.
-
-```csharp
-public sealed class WelcomeService(INotificationService<EmailMessage> notifications)
-{
-    public async Task SendWelcomeAsync(string email, CancellationToken cancellationToken)
-    {
-        var message = new EmailMessage
-        {
-            Id = Guid.NewGuid(),
-            Subject = "Welcome",
-            Body = "Your account is ready.",
-            To = [email],
-            IsHtml = false
-        };
-
-        var result = await notifications.SendAsync(
-            message,
-            new NotificationSendOptions { SendImmediately = true },
-            cancellationToken);
-
-        if (result.IsFailure)
-        {
-            // inspect result.Errors
-        }
-    }
+	var result = await notifications.QueueAsync(email, cancellationToken);
+	return result.Map(receipt => receipt.MessageId);
 }
 ```
 
-### Queueing
+A successful receipt contains the message ID and `QueuedAtUtc`. After the worker runs, the fake SMTP client logs that it accepted a message and includes the recipient count. Read the resulting state with `GetStatusAsync`. The value is available when the result succeeds.
 
-`QueueAsync(...)` is intended for outbox-backed processing. Without an outbox configuration, queueing does not persist work and only logs a warning. In practice, that means `QueueAsync(...)` should be used together with a persistent storage provider and `WithOutbox<TContext>(...)`.
+```csharp
+var status = await notifications.GetStatusAsync(messageId, cancellationToken);
+if (status.IsSuccess)
+{
+	Console.WriteLine(status.Value.State); // Accepted once fake SMTP runs.
+}
+```
 
-## <img class="bdk-doc-icon" src="assets/features/outbox.svg" width="24" height="24" alt=""> Outbox processing
+## Compose email
 
-The outbox integration is added by the infrastructure package and turns queued notifications into a background delivery pipeline.
+`EmailMessage.Create()` returns an `EmailMessageBuilder`. Call `Build()` to create the message with its own recipient, header, and attachment collections. You can also initialize `EmailMessage` directly. Admission applies the same validation and sender defaults to both forms.
+
+| Builder methods | Behavior |
+| --- | --- |
+| `To`, `Cc`, `Bcc` | Append recipients on each call. Supply at least one valid recipient across the three lists. |
+| `From`, `ReplyTo` | Set the visible sender and optional reply address. The configured sender is used when you omit `From`. |
+| `Subject`, `Priority` | Set the subject and MIME importance. |
+| `TextBody`, `HtmlBody` | Supply one or both bodies. When you supply both, MimeKit creates multipart alternatives using your plain-text content. |
+| `Header` | Set an allowed custom header. The adapter accepts `X-*`, `List-Unsubscribe`, and `List-Unsubscribe-Post`. |
+| `AddAttachment` | Add a downloadable file with its name, bytes, and media type. |
+| `AddInlineResource` | Add a resource for the HTML body. Use unique content IDs and reference them with `cid:` URLs. |
+| `Id` | Supply a stable notification ID for repeat submission. The service generates the receipt ID when you omit it. |
+
+```csharp
+var email = EmailMessage.Create()
+	.Id(confirmationId)
+	.To("guest@example.com")
+	.ReplyTo("help@example.com", "Reservations")
+	.Subject("Your reservation details")
+	.TextBody("Your confirmation is attached.")
+	.HtmlBody("<p>Your confirmation is attached.</p><img src=\"cid:logo@example.com\" alt=\"Reservations\">")
+	.AddAttachment("confirmation.pdf", confirmationPdf, "application/pdf")
+	.AddInlineResource("logo@example.com", "logo.png", logoBytes, "image/png")
+	.Build();
+```
+
+The outbox assigns an Internet `Message-ID` at admission and reuses it on each delivery attempt. When the SMTP relay accepts only some recipients, the outbox records `PartiallyAccepted` with the accepted and rejected counts. The worker holds the message for review. SMTP acceptance describes the handoff to the relay. Final mailbox delivery depends on the relay and recipient system.
+
+## Configure SMTP
+
+Replace `WithFakeSmtpClient()` with `WithSmtpClient()`, or use `AddEmail()` to select the default MailKit client. A custom factory passed to `WithSmtpClient(...)` must provide a fresh client for each attempt.
+
+`AddNotifications(configuration, ...)` supplies the host configuration. `AddEmail()` binds SMTP settings from `Notifications:Email:Smtp`. Use `WithSmtpSettings` to override bound values.
+
+Use `AddEmail(email => email.WithFakeSmtpClientFallback())` to select fake SMTP when the configured host is blank. You can supply a default sender address and display name for the fallback. The builder uses them only when it selects fake SMTP and the settings have no sender address.
+
+With `AddEmail()`, missing or invalid SMTP settings disable the email transport and log a warning at startup. Other registered transports continue to work. Email submissions fail validation, and the worker skips delivery for any stored emails. Correct the settings and restart the host to enable email.
+
+A valid SMTP configuration can omit the default sender when each message supplies its own `From` address.
+
+```json
+{
+	"Notifications": {
+		"Email": {
+			"Smtp": {
+				"Host": "smtp.example.com",
+				"Port": 587,
+				"ConnectionMode": "StartTls",
+				"SenderAddress": "desk@example.com",
+				"SenderName": "Reservations",
+				"EnvelopeSender": "bounces@example.com",
+				"AttemptTimeout": "00:00:15"
+			}
+		}
+	}
+}
+```
+
+| Setting | Behavior |
+| --- | --- |
+| `Host`, `Port` | Relay host and port. The port defaults to `587`. Set it to the value your relay requires. |
+| `ConnectionMode` | `StartTls` requires a TLS upgrade and is the default. `ImplicitTls` uses TLS from connection start. Select `Plaintext` only for a trusted relay that requires it. |
+| `SenderAddress`, `SenderName` | Visible sender defaults for messages that omit `From`. |
+| `EnvelopeSender` | Optional SMTP bounce address. The visible sender stays the same. |
+| `Username`, `Password` | Password authentication. Supply the password through the host's secret configuration. Leave the username unset for a relay that accepts unauthenticated mail. |
+| `UseOAuth2` | Authenticate with an access token and the configured username. Register the host's `INotificationSmtpTokenProvider` before calling `AddNotifications`. The provider obtains and refreshes tokens. |
+| `AttemptTimeout` | Optional timeout override for email. |
+
+## Admission and delivery state
+
+### Schedule a delivery window
+
+Pass `NotificationQueueOptions` to set the earliest attempt or the delivery deadline. Supply a deadline later than the start when you set both. APIs use UTC `DateTimeOffset` values. The stores use UTC epoch milliseconds for comparison and indexing.
+
+```csharp
+var result = await notifications.QueueAsync(
+	email,
+	new NotificationQueueOptions(NotBeforeUtc: reminderTime, ExpiresAtUtc: appointmentTime),
+	cancellationToken);
+```
+
+A delayed message stays `Pending` before it is eligible. A worker checks the deadline before starting each attempt. An attempt that has started may finish after the deadline.
+
+### Reuse an ID and handle results
+
+Use the same supplied ID, message input, and delivery window when repeating a submission. While the row is retained, a matching submission returns the original receipt. Changing the type, content, or delivery window for the same ID returns `ConflictError`. Keep the ID in application state when you need to repeat a submission after an interrupted request.
+
+| Call | Success | Common failure |
+| --- | --- | --- |
+| `QueueAsync` | `Result<NotificationReceipt>` with the ID and UTC commit timestamp. | `ValidationError` for invalid input, `ConflictError` for a reused ID with different input, or `NotificationError` when storage fails. |
+| `GetStatusAsync` | `Result<NotificationStatus>` with state, attempt count, timestamps, and safe diagnostics. | `NotFoundError` when the ID is missing or belongs to another type. |
+| `CancelAsync` | `Result` after stopping pending delivery or confirming a prior cancellation. If the worker scheduled an automatic retry after an uncertain attempt, the notification stays `Unknown` for operator review. | `NotFoundError` for an ID outside the typed service and `ConflictError` when the row cannot be canceled, such as when a worker has claimed it. |
+
+The outbox commit is independent of the caller's business transaction. If a notification depends on a successful booking, queue it after the booking commits or use a [Domain Event Outbox](features-domain-events.md) to bridge the business commit to later processing.
+
+### Read the current state
+
+| State | Meaning |
+| --- | --- |
+| `Pending` | Waiting for the first attempt or a scheduled retry. |
+| `Leased` | A worker holds the current claim. |
+| `Accepted` | The provider confirmed acceptance. |
+| `PartiallyAccepted` | The provider confirmed acceptance for a subset of recipients. |
+| `Failed` | The provider or adapter declined delivery permanently, or retryable failures used up the attempt budget. |
+| `Unknown` | The worker could not establish the provider outcome and the notification requires review. |
+| `Canceled` | The caller canceled the pending notification. |
+| `Expired` | The delivery deadline passed before an eligible attempt could start. |
+| `Resolved` | An operator recorded a decision on an unresolved notification. |
+
+Archiving adds a timestamp while preserving the delivery state. A typed status lookup can still read the row until purge removes it.
+
+### Trace deferred delivery
+
+`QueueAsync` captures the current DevKit correlation ID. If an HTTP request supplies a valid `CorrelationId` header, request correlation middleware makes it available to `QueueAsync`. Outside HTTP, you can establish it with `CorrelationId.BeginScope(...)`. Admission generates an ID when the caller has none. [Request correlation](features-presentation-correlationid.md#ambient-correlation-scope)
+
+The outbox stores the ID with the notification. Every attempt runs with that ID in `CorrelationId.Current` and in its application log scope, including retries and, with a durable store, delivery after a restart. Duplicate submissions keep the original ID. This works independently of Auditing. SMTP uses the separate Internet `Message-ID` for the email itself.
+
+## Outbox storage
+
+Register at least one transport per host. All registered message types share the same outbox.
+
+### In-memory outbox
+
+`AddNotifications` uses an in-memory outbox by default. The worker and application scopes share the same store within a host. Each new host starts with an empty outbox. Use the default for tests and local development, or call `WithInMemoryOutbox()` to make the default explicit in the registration.
+
+### Entity Framework Core
+
+Configure `WithEntityFrameworkOutbox<TContext>()` to replace the in-memory outbox. For the SQLite example, reference `BridgingIT.DevKit.Infrastructure.EntityFramework` and `Microsoft.EntityFrameworkCore.Sqlite`.
+
+Give the host context a set for the annotated outbox entity.
+
+```csharp
+using BridgingIT.DevKit.Infrastructure.Notifications;
+using Microsoft.EntityFrameworkCore;
+
+public class ReservationsDbContext(DbContextOptions<ReservationsDbContext> options)
+	: DbContext(options), INotificationOutboxContext
+{
+	public DbSet<NotificationOutboxEntity> NotificationOutbox { get; set; }
+}
+```
+
+Register the context and select the EF Core outbox before building the host. Initialize the schema before starting the host. For a fresh, disposable SQLite database, you can call `Database.EnsureCreatedAsync()` from a scope on the built host.
+
+This registration uses the configured SMTP relay and waits 10 seconds after application startup before the first sweep. [SMTP configuration](#configure-smtp)
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+builder.Services.AddDbContext<ReservationsDbContext>(options =>
+	options.UseSqlite("Data Source=reservations-notifications.db"));
+
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.WithEntityFrameworkOutbox<ReservationsDbContext>(options =>
+	{
+		options.Immediate = true;
+		options.StartupDelay = TimeSpan.FromSeconds(10);
+	})
+	.AddEmail());
+```
+
+`WithEntityFrameworkOutbox<TContext>()` uses the SQL Server, PostgreSQL, or SQLite provider configured on the host context. The store uses database UTC time for claims. This lets several workers share the same relational outbox while comparing lease deadlines against the same database clock.
+
+The annotated `NotificationOutboxEntity` maps to the `__Notifications_Outbox` table. Its embedded `NotificationOutboxContent` maps to `Payload` and `BinaryParts` columns on the same row. History and maintenance reads project metadata. The delivery worker reads content by ID after claiming a row.
+
+## Register another transport
+
+Define a serializable message and an adapter. Use `NotificationDeliveryContext.MessageId` as the durable identifier when calling the provider. The example uses an application-owned `IPrintGateway` to translate the print provider response into a `NotificationDeliveryOutcome`.
 
 ```csharp
 using BridgingIT.DevKit.Application.Notifications;
 
-services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
+public sealed record PrintMessage(Guid Id, string JobLabel, string DocumentReference)
+	: INotificationMessage;
+
+public interface IPrintGateway
 {
-    o.WithSmtpClient()
-     .WithEntityFrameworkStorageProvider<AppDbContext>()
-     .WithOutbox<AppDbContext>(c => c
-          .StartupDelay(TimeSpan.FromSeconds(10))
-          .ProcessingInterval(TimeSpan.FromSeconds(30))
-          .LeaseDuration(TimeSpan.FromMinutes(5))
-          .ProcessingMode(OutboxNotificationEmailProcessingMode.Interval)
-          .ProcessingCount(100)
-          .RetryCount(3));
-});
+	Task<NotificationDeliveryOutcome> SendAsync(
+		Guid notificationId, string documentReference, CancellationToken cancellationToken);
+}
+
+public sealed class PrintTransport(IPrintGateway gateway) : INotificationTransport<PrintMessage>
+{
+	public Task<NotificationDeliveryOutcome> SendAsync(
+		PrintMessage message, NotificationDeliveryContext context, CancellationToken cancellationToken) =>
+		gateway.SendAsync(context.MessageId, message.DocumentReference, cancellationToken);
+}
 ```
 
-`AppDbContext` must implement `INotificationEmailContext` and expose the notification email and attachment sets. Add and apply an Entity Framework migration after enabling the provider.
-
-Once outbox processing is enabled:
-
-- new messages are saved through `INotificationStorageProvider`
-- `OutboxNotificationEmailService` reports lifecycle health through `BackgroundWorkers`. The Services dashboard shows each poll with its correlation ID.
-- `OutboxNotificationEmailWorker` claims pending messages in batches by taking a time-bounded lease in storage
-- each message is sent through `INotificationService<EmailMessage>`
-- status, retry metadata, and lease state are updated after processing
-
-Two processing styles are supported:
-
-- `Interval`: the hosted worker polls on the configured interval
-- `Immediate`: queueing can trigger worker processing immediately through `IOutboxNotificationEmailQueue`
-
-## Storage providers
-
-The notification feature depends on `INotificationStorageProvider` for queued delivery.
-
-Available providers include:
-
-- `InMemoryNotificationStorageProvider` for tests, demos, and ephemeral processing
-- Entity Framework provider registration from infrastructure for persistent outbox storage
-
-- `EntityFrameworkNotificationEmailStorageProvider<TContext>` for Entity Framework Core-based persistence, typically used with `WithOutbox<TContext>(...)`
-
-The storage abstraction is intentionally small:
-
-- `SaveAsync(...)`
-- `UpdateAsync(...)`
-- `DeleteAsync(...)`
-- `GetPendingAsync(...)`
-
-That keeps the application layer focused on notification workflows while letting infrastructure choose how messages are stored.
-
-### Entity Framework provider
-
-The Entity Framework provider stores queued emails in `__Notifications_Emails` and attachments in `__Notifications_EmailAttachments`.
-
-For outbox polling, it is hardened for shared-database and multi-node deployments:
-
-- workers **claim** pending rows before processing them
-- each claim writes `Status=Locked`, `LockedBy`, `LockedUntil`, and a new provider-neutral `ConcurrencyVersion`
-- only the worker instance that owns the current lease can persist the final status change for that claimed message
-- expired leases can be taken over by another node, so a crashed worker does not strand mail forever
-- failed rows remain eligible for retry until `RetryCount` reaches the configured `OutboxNotificationEmailOptions.RetryCount`
-
-For higher-volume outbox usage, the provider uses a composite polling index on `(Status, LockedUntil, CreatedAt)` and keeps attachments in a separate table so the hot polling query does not need attachment payload columns.
-
-Because the lease and concurrency columns are part of the EF entity model, consuming applications must add and apply their own migration after upgrading the package.
-
-## Operational endpoints
-
-`Presentation.Web.Notifications` exposes an operational REST surface for the persisted email outbox. These endpoints are intended for dashboards and support tooling rather than end-user mail composition.
-
-Register them from the fluent notification builder:
+Register your gateway implementation with the host. Add the transport to the same `AddNotifications` registration as email. Inject `INotificationService<PrintMessage>` to submit jobs to that transport.
 
 ```csharp
-services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
+notifications.AddTransport<PrintMessage, PrintTransport>("print", version: 1, configure: options =>
 {
-    o.WithEntityFrameworkStorageProvider<AppDbContext>()
-     .WithOutbox<AppDbContext>()
-     .AddEndpoints(options => options
-         .RequireAuthorization()
-         .GroupPath("/_bdk/api/notifications/emails"));
+	options.SafeSummary = message => message.JobLabel;
+	options.AttemptTimeout = TimeSpan.FromSeconds(15);
 });
 ```
 
-The endpoint group exposes:
+For the built-in email transport, set `Notifications:Email:Smtp:AttemptTimeout` to `"00:00:15"` in appsettings for the same per-attempt limit. Each transport uses the shared `Notifications:Outbox:AttemptTimeout` when its own timeout is unset. [SMTP appsettings example](#configure-smtp)
 
-- `GET /_bdk/api/notifications/emails` to list persisted emails with filters such as `status`, `subject`, `lockedBy`, and `take`
-- `GET /_bdk/api/notifications/emails/stats` to retrieve aggregate outbox counts
-- `GET /_bdk/api/notifications/emails/{id}` to inspect one email
-- `GET /_bdk/api/notifications/emails/{id}/content` to fetch the stored body
-- `POST /_bdk/api/notifications/emails/{id}/retry` to reset a failed row back to pending
-- `POST /_bdk/api/notifications/emails/{id}/archive` to archive a sent or failed row
-- `DELETE /_bdk/api/notifications/emails` to purge rows by age and status
+| Type option | When to use it |
+| --- | --- |
+| `Prepare` | Apply defaults and validate the detached message before admission. Return a failure result to reject the message. |
+| `SafeSummary` | Expose a short operator-safe label. Use a label such as a job category and keep document names and personal data out of it. |
+| `AttemptTimeout` | Override the worker's shared attempt timeout for this adapter. |
+| `ValidateConfiguration` | Return a failed `Result` to disable this transport at startup. Other transports stay available. |
+| `DeduplicationScope` | Identify a provider that guarantees deduplication by message ID within that scope. This enables scoped automatic retries of uncertain outcomes. |
+| `ExtractBinaryParts`, `RestoreBinaryParts` | Move binary data out of the serialized message and reconstruct it in the same order before delivery. Register both delegates together. |
 
-For typed operational access inside the application layer, use `INotificationEmailOutboxService`.
+Use `Accepted` for a confirmed provider handoff, `Retryable` for a temporary rejection, `PermanentFailure` when repeating the attempt cannot help, and `Unknown` when the provider may have accepted the message. Use `PartiallyAccepted` when only a subset was accepted. Report safe failure categories such as `printer-offline`.
 
-## Configuration notes
+Keep the type key stable across deployments. A worker that lacks the stored type and payload version skips delivery of that notification. Keep a worker that can read outstanding payloads available during a version change.
 
-`NotificationServiceOptions` groups:
+Use `ValidateConfiguration` to report expected configuration failures. Notifications logs a warning, reports the type as `InvalidConfiguration` in transport health, and rejects new submissions for that type. Errors such as duplicate keys or exceptions in registration still fail startup.
 
-- `SmtpSettings`
-- `OutboxOptions`
-- `Timeout`
-- `IsOutboxConfigured`
+## Worker configuration and guarantees
 
-`WithTimeout(...)` sets `NotificationServiceOptions.Timeout`, but the current SMTP delivery implementation uses a fixed 30-second timeout and three retry attempts. Treat the fluent timeout and retry builder as configuration metadata until the delivery path consumes those values.
+`AddNotifications` binds worker settings from `Notifications:Outbox`. Pass an options callback to the outbox registration to override those settings in code.
 
-`OutboxNotificationEmailOptions` controls background behavior such as:
+When the host registers database readiness, the EF Core outbox checks the signal named for its `DbContext` before resolving the context or accessing the database. Admission, reads, operator actions, and health probes fail while initialization is pending. After the startup delay, the worker waits for the outbox's readiness signal before its first sweep and before accepting immediate wake-ups. In-memory storage can proceed without a readiness signal.
 
-- `StartupDelay`
-- `ProcessingInterval`
-- `LeaseDuration`
-- `ProcessingDelay`
-- `ProcessingJitter`
-- `ProcessingMode`
-- `ProcessingCount`
-- `RetryCount`
-- `PurgeOnStartup`
-- `PurgeProcessedOnStartup`
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `Immediate` | `false` | Signal a sweep after a successful commit. Polling still recovers missed signals and finds scheduled retries. |
+| `StartupDelay` | `00:00:00` | Time to wait after application startup before delivery or startup retention begins. Notifications queued during the delay remain pending until the first sweep. |
+| `Interval` | `00:00:30` | Polling interval. |
+| `WakeCapacity` | `32` | Maximum pending wake requests in immediate mode. |
+| `BatchSize` | `100` | Maximum rows selected in each delivery or maintenance pass. |
+| `MaxAttempts` | `3` | Attempt budget for a delivery cycle, including the first attempt. |
+| `RetryDelay` | `00:00:30` | Base delay for exponential backoff. |
+| `AttemptTimeout` | `00:00:30` | Default timeout for a transport attempt. |
+| `LeaseDuration` | `00:05:00` | Length of a renewable claim. |
+| `ArchiveAfter` | Unset | Archive eligible rows after this age, measured from completion. |
+| `PurgeAfter` | Unset | Delete archived rows after this age, measured from archiving. |
+| `StartupRetention` | `false` | Run a bounded retention pass before periodic delivery starts. |
 
-## Best practices
+Each sweep selects a bounded batch of due rows in queued-time order, with message ID as the tie-breaker. A worker claims each row when it is ready to deliver it. Competing workers can read the same candidate, and only the worker that wins the conditional claim can start the attempt. Multiple workers can complete different notifications out of order.
 
-- Use `SendAsync(...)` for simple, synchronous notification flows.
-- Use `QueueAsync(...)` only when an outbox storage provider is configured.
-- Prefer a persistent provider plus `WithOutbox<TContext>(...)` for important business notifications.
-- Use `FakeSmtpClient` in tests and local environments where you want to inspect behavior without real delivery.
-- Treat handlers and application services as responsible for building `EmailMessage` content, while the notification feature owns transport and persistence.
-- Keep attachments modest in size and be deliberate about when you embed binary payloads in queued messages.
+The worker renews the lease during delivery. An expired claim whose attempt never started can return to the queue. An expired claim after attempt start has an uncertain outcome. A worker cannot make an external provider call and a database update atomic. If it stops between the provider handoff and the outcome write, the outbox preserves that uncertainty.
 
-## Related docs
+Automatic retries after an unknown outcome require the original provider deduplication scope. A temporary rejection keeps that scope on the next scheduled retry. If the scope changes, the window closes, the retry budget runs out, or the provider permanently rejects a later attempt, the worker holds the notification as `Unknown` for review.
 
-- [Messaging](./features-messaging.md)
-- [Results](./features-results.md)
-- [JobScheduling](./features-jobscheduling.md)
+If a transport keeps running after timeout, the worker suspends new sends for that type and payload version on that host until the call exits. Other types remain eligible. The [Services dashboard](features-presentation-dashboard.md#services) shows worker execution history, health, and queue depth. [Background workers](common-utilities.md#background-workers)
+
+## Operate the outbox
+
+### Check transport and outbox health
+
+The `Notifications` health check reports the shared outbox and each transport in one entry. It carries the `notifications` and `ready` tags. A transport that implements `IHealthCheck` contributes its result under its type key. To report reachability and authentication separately, return `HealthStatus` values under the `connection` and `authentication` data keys. Other transports report `Configured`, which confirms registration.
+
+SMTP reports `InvalidConfiguration` when invalid settings disable email. With valid settings, the health check reports `email.connection` after opening a connection using the configured TLS mode. It reports `email.authentication` when it reaches the password or OAuth2 authentication step. The five-second timeout covers both steps. The probe closes the session without sending mail.
+
+With fake SMTP, the probe exercises the fake client.
+
+The `outbox.status` and `outbox.description` fields show the storage result. The check reads up to one metadata row through the configured store with a five-second timeout. An empty outbox passes the check. The in-memory store reports healthy without a storage probe.
+
+The combined check reports `Unhealthy` if the outbox is unreadable, its database is still initializing, or all transports are unavailable. It reports `Degraded` when the outbox is healthy and transport health needs attention, with at least one transport still available. A host readiness endpoint that filters by the `ready` tag uses this combined result.
+
+A temporary transport outage leaves the outbox open for new valid messages. The worker applies its retry budget and delivery deadlines.
+
+### Handle an SMTP outage
+
+With valid SMTP settings and an available outbox, the host keeps accepting email while the relay is offline. The fake SMTP fallback is selected at setup when the relay host is blank. [Configure SMTP](#configure-smtp)
+
+- **Brief outage.** A refused connection or an attempt rejected with a temporary SMTP `4xx` response schedules another attempt while the message has attempts remaining and its delivery window is open. The message stays `Pending`. By default, the worker makes three attempts total, with delays of 30 seconds after the first failure and 60 seconds after the second. Each retry runs on a worker sweep once the delay has elapsed. [Worker settings](#worker-configuration-and-guarantees)
+- **Retry budget exhausted.** The outbox retains the message as `Failed`. After the relay recovers, `NotificationOutboxOperations.RetryAsync` or the opt-in operator API can start another retry cycle while the delivery window is open. A pending email that reaches its delivery deadline becomes `Expired`. [Operator API](#call-the-operator-api)
+- **Unconfirmed send or attempt timeout.** A connection that drops during sending before confirmation leaves the message `Unknown`. The worker also records `Unknown` when an SMTP attempt reaches its timeout, including when a connection hangs before sending begins. The default timeout is 30 seconds and SMTP settings can override it. Check the relay before resending an `Unknown` message because the relay may already have accepted it.
+
+The `Notifications` check reports the SMTP failure. If SMTP is the only transport, a readiness endpoint such as `/readyz` that selects the `ready` tag can report `Unhealthy` while the application continues running.
+
+### Use the dashboard
+
+Reference `BridgingIT.DevKit.Presentation.Web.Notifications`. When the host has an enabled dashboard, authentication, and enabled Notifications, the dashboard discovers the page and adds it to navigation. Configure operator access through the dashboard's authorization settings. For example, with a registered authentication scheme named `ApplicationCookie`, configure the dashboard as follows.
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+
+builder.Services.AddDashboard(options => options
+	.Authorize(authorization => authorization
+		.UseExistingScheme("ApplicationCookie")
+		.RequireRole("Operations")));
+```
+
+Use the host's authentication and authorization middleware and call `app.MapEndpoints()`. Under the default dashboard path, open `/_bdk/dashboard/notifications`. The page, its data fragment, and its details route require authenticated operator access, even when the dashboard shell allows anonymous requests. [Dashboard setup](features-presentation-dashboard.md#register-the-dashboard)
+
+The view defaults to active notifications and newest first. Filter by type, state, time range, and archive status. Search safe summaries within a date range of up to 31 days. **Load more** appends older matches and shows how many rows are loaded. **Rows per load** defaults to 50. Select 10, 25, 50, or 100 to start a fresh first batch with the same applied filters. A store with a lower read limit can offer smaller batches.
+
+Select the info icon on a row or in the test notification confirmation to open **Delivery status** and inspect lease expiry, retry timing, and recipient counts. The dialog shows delivery metadata and omits stored message content.
+
+### Enable the operator API
+
+Reference `BridgingIT.DevKit.Presentation.Web.Notifications`. Register an authorization policy and add `AddEndpoints` to the host's notification registration. Use the host's authentication and authorization middleware and call `app.MapEndpoints()`. A host can expose the API alongside the dashboard or on its own.
+
+```csharp
+using BridgingIT.DevKit.Presentation.Web.Notifications;
+using Microsoft.Extensions.DependencyInjection;
+
+builder.Services.AddAuthorizationBuilder().AddPolicy("NotificationOperators",
+	policy => policy.RequireAuthenticatedUser().RequireRole("Operations"));
+
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.AddEmail()
+	.AddEndpoints("NotificationOperators"));
+```
+
+The API is off by default. To control registration with a host setting, pass its value as the `enabled` argument to `AddEndpoints`.
+
+### Send a test notification
+
+Open **Tools** in the Notifications toolbar and select **Send test notification**. Pick a channel, fill in its fields or JSON payload, and select **Queue notification**. After the outbox accepts the message, use the confirmation's info icon to check its delivery status. The worker uses the configured transport, including fake SMTP when the host selects it for local testing.
+
+Every registered notification type appears automatically. Email has recipient, subject, and message fields. Other types have a JSON payload editor. Supply the selected type's JSON fields. For example, the print message above accepts `{"jobLabel":"Test print","documentReference":"test-page.pdf"}`. The dashboard supplies the notification ID.
+
+Use `AddNotificationAlive<TMessage>` to replace the JSON editor with channel-specific inputs or to construct a message whose JSON contract cannot accept the submission ID. Use the supplied ID in the factory so repeating the same submission returns the original receipt.
+
+```csharp
+using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation.Web.Notifications;
+using BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard;
+
+builder.Services.AddNotificationAlive<PrintMessage>("Print",
+	[new("document", "Test document reference", "test-page.pdf")],
+	(id, fields) => Result<PrintMessage>.Success(new(id, "Test print", fields["document"])));
+```
+
+### Call the operator API
+
+All paths in the table are relative to `/_bdk/api/notifications`.
+
+| Method and path | Behavior |
+| --- | --- |
+| `GET /` | Read a metadata page. Supports `type`, `state`, `archive`, `from`, `until`, `summary`, `cursor`, `take`, and `includeTotal`. |
+| `GET /stats` | Count active notifications. |
+| `GET /{id}` | Read metadata for one retained notification. |
+| `POST /{id}/retry` | Requeue a failed or unknown notification with a new attempt budget if its delivery window is still open. |
+| `POST /{id}/resolve?resolution=ClosedWithoutResend` | Close a failed, unknown, or partially accepted notification. Use `ConfirmedAccepted` when you can confirm acceptance independently. |
+| `POST /{id}/archive` | Archive an accepted, canceled, expired, or resolved notification. |
+| `DELETE /{id}` | Purge an archived notification, including its payload and binary parts. |
+
+Keep filters the same when passing the returned `cursor` to the next request. The API treats `from` as inclusive and `until` as exclusive. Set `archive=archived` or `archive=all` to include archived rows. Use `includeTotal=true` to run a separate exact count and receive a `ResultPaged<T>` in the response.
+
+Successful mutations return `204 No Content`. A missing row returns `404`, and a transition that the current state does not allow returns `409`. Investigate an `Unknown` result with the provider before retrying. An explicit retry can deliver a duplicate if the original attempt was accepted. For partial acceptance, resolve the original record and make any follow-up for rejected recipients a separate application decision.
+
+### Set retention
+
+Set `ArchiveAfter` to move eligible completed rows out of active history. The outbox retains their metadata, content, and original receipts. Resolve failed, unknown, or partially accepted notifications before archiving them.
+
+Set `PurgeAfter` separately to remove archived rows after their archive age reaches the configured value. Purge deletes the receipt and content together. Once the row is gone, submitting the same ID can create a new notification.
+
+### Enable auditing
+
+Register auditing on the host and opt in on the notifications builder. This example captures admission and delivery.
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+
+builder.Services.AddAuditing();
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.AddEmail()
+	.WithAuditing());
+```
+
+Use `WithAuditing(admission: true, delivery: false)` to capture admission alone. Use `WithAuditing(admission: false, delivery: true)` to capture delivery alone. [Application Auditing](features-application-auditing.md#explicit-contributor-selection)
+
+- `notifications.admit` records the notification identity, type when known, correlation ID, and outcome. Matching replays are `Duplicate`. Validation failures and conflicting IDs are `Rejected` with a safe reason code. The original submission remains the cause of delivery.
+- `notifications.deliver` records each started attempt, including retries and operator resends. It records the lifetime attempt number, committed outbox state, and transport disposition when available. A late transport response leaves the recorded outcome for that attempt intact. If lease loss prevents a write, the audit records `NotCommitted`.
+- `notifications.recover-delivery` records the state committed when a worker recovers an expired lease for a started attempt. It uses the original admission link, correlation ID, and attempt number. The entry shows whether the outbox holds the delivery as `Unknown` or returns it to `Pending` for a safe retry.
+
+Audit entries omit the payload and raw validation messages. If a stored audit link cannot be restored, the worker continues delivery and records `AuditHandoffUnavailable`. The delivery audit keeps the worker’s service identity and the notification’s correlation ID.
+
+The outbox commits before the worker records recovery in audit storage. A process exit between those writes can leave a gap in the audit trail.
+
+### Disable Notifications
+
+Notifications is enabled by default. To disable it in an environment, set the following in that environment's configuration.
+
+```json
+{
+	"Notifications": {
+		"Enabled": false
+	}
+}
+```
+
+Call `Enabled(false)` at the start of the notifications builder to disable the feature in code. Call `Enabled()` to explicitly enable it. The fluent setting takes precedence over configuration.
+
+```csharp
+builder.Services.AddNotifications(builder.Configuration,
+	notifications => notifications.Enabled(false).AddEmail());
+```
+
+When disabled, the host skips transport registration and omits the worker, dashboard page, and operator API.
+
+## Switch from the email-only outbox
+
+Initialize the fresh `__Notifications_Outbox` table through the host's schema setup. If you have outstanding mail, drain it through the previous deployment before switching. Keep a backup if you need the previous delivery history.
+
+See the [notifications specification](specs/spec-application-notifications.md) for the design and acceptance criteria.

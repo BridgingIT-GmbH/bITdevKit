@@ -84,14 +84,7 @@ public class TodoItemCreatedDomainEventHandler(
                 Id = Guid.NewGuid(),
                 To = [notification.Model.Assignee],
                 Subject = $"DoFiesta Todo #{notification.Model?.Number}: {notification.Model?.Title}",
-                Body = BuildBody(notification),
-                IsHtml = false,
-                Properties =
-                {
-                    ["Source"] = "DoFiesta.TodoItems",
-                    ["TodoItemId"] = notification.Model?.Id?.ToString(),
-                    ["TodoItemTitle"] = notification.Model?.Title
-                }
+                TextBody = BuildBody(notification)
             },
             cancellationToken);
 

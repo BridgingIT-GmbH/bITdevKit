@@ -11,90 +11,252 @@ using Application.DataPorter;
 using Application.Notifications;
 using Application.Storage;
 using Application.Utilities;
-using MailKit;
-using MailKit.Net.Smtp;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Time.Testing;
 
+/// <summary>Verifies audit evidence from application features.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BusinessContributorTests</code></example>
 public sealed class BusinessContributorTests
 {
-    [Fact]
-    public async Task Email_QueueWithoutOutbox_IsIgnoredAndDoesNotClaimAcceptance()
+    /// <summary>Verifies that notification audit capture requires opt-in and links delivery to admission.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Notifications_OptInRecordsSafeAdmissionAndLinkedDelivery</code></example>
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task Notifications_OptInRecordsSafeAdmissionAndLinkedDelivery(bool enabled, bool committed)
     {
         var services = Services();
-        var smtp = Smtp();
-        services.AddNotificationService<EmailMessage>(configure: builder => builder.WithAuditing());
-        services.AddSingleton(smtp);
-        await using var host = services.BuildServiceProvider();
-        await using var scope = host.CreateAsyncScope();
-        (await scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>().QueueAsync(Email(), default)).IsSuccess.ShouldBeTrue();
-        var record = (await Records(host)).ShouldHaveSingleItem();
-        Status(record).ShouldBe("Ignored");
-        record.Kind.ShouldBe("EmailQueue");
-        record.Actions.ShouldBeEmpty();
-        await smtp.DidNotReceive().SendAsync(Arg.Any<ISendRequest>(), Arg.Any<CancellationToken>());
-        Safe(record);
-    }
-
-    [Fact]
-    public async Task Email_DirectRetry_RecordsActualSmtpAcceptanceWithoutRecipientDeliveryClaim()
-    {
-        var services = Services();
-        var smtp = Smtp();
-        var attempts = 0;
-        smtp.SendAsync(Arg.Any<ISendRequest>(), Arg.Any<CancellationToken>()).Returns(_ =>
-            ++attempts == 1 ? Task.FromException<SendResult>(new InvalidOperationException("private-smtp-error")) : Task.FromResult(new SendResult("accepted", [], [])));
-        services.AddNotificationService<EmailMessage>(configure: builder => builder.WithAuditing());
-        services.AddSingleton(smtp);
-        await using var host = services.BuildServiceProvider();
-        await using var scope = host.CreateAsyncScope();
-        var result = await scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>().SendAsync(Email(), new() { SendImmediately = true }, default);
-        result.IsSuccess.ShouldBeTrue();
-        attempts.ShouldBe(2);
-        var record = (await Records(host)).ShouldHaveSingleItem();
-        Status(record).ShouldBe("SmtpAccepted");
-        record.Outcome.ShouldBe(AuditOutcome.Succeeded);
-        record.Actions.Select(action => action.Attempt).ShouldBe(new int?[] { 1, 2 });
-        record.Actions.Select(action => action.Outcome).ShouldBe(new[] { AuditOutcome.Failed, AuditOutcome.Succeeded });
-        record.Actions.Last().ExecutionStatus.ShouldBe("SmtpAccepted");
-        record.EntityChanges.ShouldBeEmpty();
-        Safe(record);
-    }
-
-    [Fact]
-    public async Task Email_OutboxWorker_IsIndependentAndRetainsAuthenticatedOriginalInitiator()
-    {
-        var services = Services();
-        services.AddNotificationService<EmailMessage>(configure: builder =>
+        services.AddNotifications(null, notifications =>
         {
-            builder.Options.IsOutboxConfigured = true;
-            builder.WithAuditing();
+            notifications.AddEmail(email => email.WithFakeSmtpClient());
+            if (enabled) notifications.WithAuditing();
         });
-        services.AddSingleton(Smtp());
-        await using var host = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        await using (var scope = host.CreateAsyncScope())
+        await using var host = services.BuildServiceProvider();
+        var sut = host.GetRequiredService<NotificationAudit>();
+        var row = new NotificationOutboxRecord { Id = Guid.NewGuid(), TypeKey = "print", AttemptCount = 1 };
+        var receipt = await sut.AdmitAsync(row, () => Task.FromResult(
+            Result<NotificationReceipt>.Success(new(row.Id, DateTimeOffset.UtcNow))));
+        receipt.IsSuccess.ShouldBeTrue();
+
+        row.State = NotificationDeliveryState.Accepted;
+        row.LastDisposition = NotificationTransportDisposition.Accepted;
+        await sut.DeliverAsync(row, () => Task.FromResult(committed ? row : null));
+
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        await host.GetRequiredService<AuditRuntime>().WaitForIdleAsync(timeout.Token);
+        var records = await Records(host);
+        if (!enabled)
         {
-            (await scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>().QueueAsync(Email(), default)).IsSuccess.ShouldBeTrue();
+            row.AuditHandoff.ShouldBeNull();
+            records.ShouldBeEmpty();
+            return;
         }
 
-        var admission = (await Records(host)).ShouldHaveSingleItem();
-        Status(admission).ShouldBe("OutboxAccepted");
-        await using var caller = host.CreateAsyncScope();
-        var root = caller.ServiceProvider.GetRequiredService<IAuditContext>().BeginScope(builder => builder.Key("unrelated.request"));
-        var worker = new OutboxNotificationEmailWorker(host.GetRequiredService<ILoggerFactory>(), host);
-        await worker.ProcessAsync();
-        var execution = (await Records(host)).Single(record => record.Kind == "EmailWorker");
-        execution.AuditId.ShouldNotBe(root.AuditId);
-        execution.Actor.Kind.ShouldBe("Service");
-        execution.CausationAuditId.ShouldBe(admission.AuditId);
-        execution.InitiatingActor.UserId.ShouldBe("alice");
-        Status(execution).ShouldBe("SmtpAccepted");
-        execution.Actions.ShouldContain(action => action.Kind == "EmailSmtpAttempt" && action.Attempt == 1);
-        root.Complete();
-        await root.DisposeAsync();
-        Safe(execution);
+        row.AuditHandoff.ShouldNotBeNullOrWhiteSpace();
+        var admission = records.Single(record => record.Kind == "NotificationAdmission");
+        var delivery = records.Single(record => record.Kind == "NotificationDelivery");
+        delivery.CausationAuditId.ShouldBe(admission.AuditId);
+        admission.Details["notification.type"].Data.GetString().ShouldBe("print");
+        delivery.Details["notification.outcome"].Data.GetString().ShouldBe(committed ? "Accepted" : "NotCommitted");
+        delivery.Outcome.ShouldBe(committed ? AuditOutcome.Succeeded : AuditOutcome.Failed);
+        delivery.Completeness.ShouldBe(AuditCompleteness.Complete);
+        delivery.InitiatingActor.ShouldNotBeNull();
+        delivery.Actor.Kind.ShouldBe("Service");
+    }
+
+    /// <summary>Verifies rejected and replayed admissions and the persisted outcomes of delivery attempts.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Notifications_AdmissionAndDelivery_RecordOutboxDecisions</code></example>
+    [Fact]
+    public async Task Notifications_AdmissionAndDelivery_RecordOutboxDecisions()
+    {
+        var services = Services();
+        using var started = new CancellationTokenSource();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        var ct = timeout.Token;
+        var lifetime = Substitute.For<IHostApplicationLifetime>();
+        lifetime.ApplicationStarted.Returns(started.Token);
+        var late = new TaskCompletionSource<NotificationDeliveryOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
+        services.AddSingleton(lifetime);
+        services.AddSingleton(late);
+        services.AddNotifications(null, notifications => notifications.WithAuditing()
+            .WithInMemoryOutbox(options =>
+            {
+                options.AttemptTimeout = TimeSpan.FromMilliseconds(250);
+                options.Interval = TimeSpan.FromMilliseconds(25);
+            })
+            .AddTransport<AuditProbeMessage, AuditProbeTransport>("print", configure: options =>
+                options.Prepare = (_, message) => message.Text switch
+                {
+                    "" => Result.Failure(new ValidationError("private-validation-message")),
+                    "empty-error-list" => Result.Failure(),
+                    "custom-conflict" => Result.Failure(new ConflictError("private-validation-conflict")),
+                    _ => Result.Success()
+                }));
+
+        await using var host = services.BuildServiceProvider();
+        await using var scope = host.CreateAsyncScope();
+        var sut = scope.ServiceProvider.GetRequiredService<INotificationService<AuditProbeMessage>>();
+        var operations = scope.ServiceProvider.GetRequiredService<NotificationOutboxOperations>();
+        var id = Guid.NewGuid();
+        var message = new AuditProbeMessage(id, "private-payload");
+        (await sut.QueueAsync(new AuditProbeMessage(Guid.NewGuid(), ""), ct)).IsFailure.ShouldBeTrue();
+        var emptyErrorResult = await sut.QueueAsync(new AuditProbeMessage(Guid.NewGuid(), "empty-error-list"), ct);
+        emptyErrorResult.IsFailure.ShouldBeTrue();
+        emptyErrorResult.Errors.ShouldBeEmpty();
+        (await sut.QueueAsync(new AuditProbeMessage(Guid.NewGuid(), "custom-conflict"), ct)).Errors
+            .ShouldHaveSingleItem().ShouldBeOfType<ConflictError>();
+        var first = await sut.QueueAsync(message, ct);
+        first.IsSuccess.ShouldBeTrue();
+        (await sut.QueueAsync(message, ct)).Value.ShouldBe(first.Value);
+        (await sut.QueueAsync(message with { Text = "private-change" }, ct)).IsFailure.ShouldBeTrue();
+
+        var worker = host.GetRequiredService<NotificationOutboxService>();
+        await worker.StartAsync(ct);
+        started.Cancel();
+        try
+        {
+            while ((await sut.GetStatusAsync(id, ct)).Value.State != NotificationDeliveryState.Unknown)
+                await Task.Delay(20, ct);
+
+            late.TrySetResult(new(NotificationTransportDisposition.Accepted));
+            (await operations.RetryAsync(id, ct)).IsSuccess.ShouldBeTrue();
+            while ((await sut.GetStatusAsync(id, ct)).Value.State != NotificationDeliveryState.Accepted)
+                await Task.Delay(20, ct);
+        }
+        finally
+        {
+            late.TrySetResult(new(NotificationTransportDisposition.Accepted));
+            await worker.StopAsync(CancellationToken.None);
+        }
+
+        await host.GetRequiredService<AuditRuntime>().WaitForIdleAsync(ct);
+        var records = await Records(host);
+        var admissions = records.Where(record => record.Kind == "NotificationAdmission").ToArray();
+        static string Outcome(AuditRecord record) => record.Details["notification.outcome"].Data.GetString();
+        admissions.Select(Outcome).Order().ShouldBe(["Duplicate", "Queued", "Rejected", "Rejected", "Rejected", "Rejected"]);
+        admissions.Where(record => record.Outcome == AuditOutcome.Rejected)
+            .Select(record => record.Details["notification.reason"].Data.GetString()).Order()
+            .ShouldBe(["id-conflict", "validation-failed", "validation-failed", "validation-failed"]);
+        var original = admissions.Single(record => Outcome(record) == "Queued");
+        var deliveries = records.Where(record => record.Kind == "NotificationDelivery")
+            .OrderBy(record => record.Details["source.attempt"].Data.GetInt64()).ToArray();
+        deliveries.Select(Outcome).ShouldBe(["Unknown", "Accepted"]);
+        deliveries.ShouldAllBe(record => record.CausationAuditId == original.AuditId);
+        deliveries.ShouldAllBe(record => record.Completeness == AuditCompleteness.Complete);
+        deliveries[0].Outcome.ShouldBe(AuditOutcome.Failed);
+        deliveries[0].Details["notification.reason"].Data.GetString().ShouldBe("transport-timeout");
+        foreach (var record in records) Safe(record);
+    }
+
+    /// <summary>Verifies that lease recovery records the committed decision for a stopped worker's attempt.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Notifications_StoppedAttempt_RecordsRecoveredOutboxDecision</code></example>
+    [Theory]
+    [InlineData(false, NotificationDeliveryState.Unknown)]
+    [InlineData(true, NotificationDeliveryState.Pending)]
+    public async Task Notifications_StoppedAttempt_RecordsRecoveredOutboxDecision(bool allowsSafeRetry, NotificationDeliveryState expectedState)
+    {
+        var services = Services();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        var ct = timeout.Token;
+        var lifetime = Substitute.For<IHostApplicationLifetime>();
+        lifetime.ApplicationStarted.Returns(new CancellationToken(canceled: true));
+        var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
+        var outbox = new InMemoryNotificationOutboxStore(clock);
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var late = new TaskCompletionSource<NotificationDeliveryOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
+        services.AddSingleton(lifetime);
+        services.AddSingleton(entered);
+        services.AddSingleton(late);
+        services.AddSingleton<INotificationOutboxStore>(outbox);
+        services.AddNotifications(null, notifications => notifications.WithAuditing()
+            .WithInMemoryOutbox(options => options.Interval = TimeSpan.FromMilliseconds(25))
+            .AddTransport<AuditProbeMessage, AuditProbeTransport>("print", configure: options =>
+            {
+                if (allowsSafeRetry) options.DeduplicationScope = _ => "deduplicated-queue";
+            }));
+
+        await using var first = services.BuildServiceProvider();
+        await using var scope = first.CreateAsyncScope();
+        var sut = scope.ServiceProvider.GetRequiredService<INotificationService<AuditProbeMessage>>();
+        var message = new AuditProbeMessage(Guid.NewGuid(), "private-payload");
+        const string Correlation = "notification-recovery-test";
+        using (CorrelationId.BeginScope(Correlation))
+        {
+            (await sut.QueueAsync(message, ct)).IsSuccess.ShouldBeTrue();
+        }
+
+        var worker = first.GetRequiredService<NotificationOutboxService>();
+        await worker.StartAsync(ct);
+        try
+        {
+            await entered.Task.WaitAsync(ct);
+        }
+        finally
+        {
+            await worker.StopAsync(ct);
+            late.TrySetResult(new(NotificationTransportDisposition.Unknown));
+        }
+
+        var row = await outbox.FindAsync(message.Id, ct);
+        row.State.ShouldBe(NotificationDeliveryState.Leased);
+        await first.GetRequiredService<AuditRuntime>().WaitForIdleAsync(ct);
+        var firstRecords = await Records(first);
+        var admission = firstRecords.Single(record => record.Kind == "NotificationAdmission");
+        firstRecords.Single(record => record.Kind == "NotificationDelivery").Outcome.ShouldBe(AuditOutcome.Canceled);
+
+        clock.Advance(row.LeaseExpiresAt.Value - clock.GetUtcNow());
+        await using var second = services.BuildServiceProvider();
+        var recoveringWorker = second.GetRequiredService<NotificationOutboxService>();
+        await recoveringWorker.StartAsync(ct);
+        try
+        {
+            while ((await outbox.FindAsync(message.Id, ct)).State == NotificationDeliveryState.Leased)
+                await Task.Delay(20, ct);
+        }
+        finally
+        {
+            await recoveringWorker.StopAsync(ct);
+        }
+
+        (await outbox.FindAsync(message.Id, ct)).State.ShouldBe(expectedState);
+        await second.GetRequiredService<AuditRuntime>().WaitForIdleAsync(ct);
+        var recovered = (await Records(second)).ShouldHaveSingleItem();
+        recovered.Key.ShouldBe("notifications.recover-delivery");
+        recovered.CausationAuditId.ShouldBe(admission.AuditId);
+        recovered.CorrelationId.ShouldBe(Correlation);
+        recovered.RequestId.ShouldBe(message.Id.ToString("D"));
+        recovered.Details["source.attempt"].Data.GetInt64().ShouldBe(1);
+        recovered.Details["notification.outcome"].Data.GetString().ShouldBe(expectedState.ToString());
+        recovered.Details["notification.disposition"].Data.GetString().ShouldBe("Unknown");
+        recovered.Details["notification.reason"].Data.GetString().ShouldBe("lease-expired-after-start");
+        recovered.Completeness.ShouldBe(AuditCompleteness.Complete);
+        Safe(recovered);
+    }
+
+    /// <summary>Supplies a payload to the auditing test transport.</summary>
+    /// <example><code>var message = new AuditProbeMessage(id, "Ready");</code></example>
+    public sealed record AuditProbeMessage(Guid Id, string Text) : INotificationMessage;
+
+    /// <summary>Allows the first attempt to return after the worker times out.</summary>
+    /// <example><code>var transport = new AuditProbeTransport(late);</code></example>
+    public sealed class AuditProbeTransport(TaskCompletionSource<NotificationDeliveryOutcome> late, TaskCompletionSource entered = null)
+        : INotificationTransport<AuditProbeMessage>
+    {
+        /// <inheritdoc />
+        /// <example><code>await transport.SendAsync(message, context, cancellationToken);</code></example>
+        public Task<NotificationDeliveryOutcome> SendAsync(AuditProbeMessage message, NotificationDeliveryContext context,
+            CancellationToken cancellationToken)
+        {
+            if (context.Attempt != 1)
+                return Task.FromResult(new NotificationDeliveryOutcome(NotificationTransportDisposition.Accepted));
+
+            entered?.TrySetResult();
+            return late.Task;
+        }
     }
 
     [Fact]
@@ -345,31 +507,6 @@ public sealed class BusinessContributorTests
     }
 
     [Fact]
-    public async Task Email_WorkerReturnedFailure_IsObservedEvenAfterSmtpAcceptance()
-    {
-        var services = Services();
-        var message = Email();
-        var storage = Substitute.For<INotificationStorageProvider>();
-        storage.GetPendingAsync<EmailMessage>(Arg.Any<int>(), Arg.Any<CancellationToken>()).Returns(Result<IEnumerable<EmailMessage>>.Success([message]));
-        storage.UpdateAsync(message, Arg.Any<CancellationToken>()).Returns(Result.Failure(new Error("private-store-error")));
-        services.AddNotificationService<EmailMessage>(configure: builder =>
-        {
-            builder.Options.IsOutboxConfigured = true;
-            builder.WithAuditing();
-        });
-        services.AddSingleton(storage);
-        services.AddSingleton(Smtp());
-        await using var host = services.BuildServiceProvider();
-        await new OutboxNotificationEmailWorker(host.GetRequiredService<ILoggerFactory>(), host).ProcessAsync();
-        var record = (await Records(host)).ShouldHaveSingleItem();
-        record.Kind.ShouldBe("EmailWorker");
-        record.Outcome.ShouldBe(AuditOutcome.Failed);
-        Status(record).ShouldBe("Failed");
-        record.Actions.ShouldContain(action => action.Kind == "EmailSmtpAttempt" && action.ExecutionStatus == "SmtpAccepted");
-        Safe(record);
-    }
-
-    [Fact]
     public async Task FileMonitoring_RoutineUnchangedScan_IsOmittedEvenWhenScanCaptureIsAvailable()
     {
         var services = Services();
@@ -384,49 +521,6 @@ public sealed class BusinessContributorTests
         record.Kind.ShouldBe("FileScan");
         record.Actions.ShouldBeEmpty();
         await handler.StopAsync();
-    }
-
-    [Fact]
-    public async Task Email_DisconnectFailure_RetainsKnownAcceptanceAndFailedCleanup()
-    {
-        var services = Services();
-        var smtp = Smtp();
-        var disconnects = 0;
-        smtp.DisconnectAsync(true, Arg.Any<CancellationToken>()).Returns(_ => ++disconnects == 1 ? Task.FromException(new IOException("private-disconnect")) : Task.CompletedTask);
-        services.AddNotificationService<EmailMessage>(configure: builder => builder.WithAuditing());
-        services.AddSingleton(smtp);
-        await using var host = services.BuildServiceProvider();
-        await using var scope = host.CreateAsyncScope();
-        (await scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>().SendAsync(Email(), new(), default)).IsSuccess.ShouldBeTrue();
-        var record = (await Records(host)).ShouldHaveSingleItem();
-        var failed = record.Actions.Single(action => action.Outcome == AuditOutcome.Failed);
-        failed.ExecutionStatus.ShouldBe("SmtpAccepted");
-        failed.Details["notification.smtpAccepted"].Data.GetBoolean().ShouldBeTrue();
-        failed.Attempt.ShouldBe(1);
-        record.Actions.Last().Attempt.ShouldBe(2);
-        Safe(record);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Email_SmtpPipelineShortCircuit_PreservesResultWithoutInventingAcceptance(bool success)
-    {
-        var services = Services();
-        var smtp = Smtp();
-        var expected = success ? Result.Success() : Result.Failure(new Error("private-rejection"));
-        services.AddNotificationService<EmailMessage>(configure: builder => builder.WithAuditing());
-        services.AddSingleton(smtp);
-        services.AddSingleton<INotificationOperationBehavior>(new SmtpShortCircuit(expected));
-        await using var host = services.BuildServiceProvider();
-        await using var scope = host.CreateAsyncScope();
-        var actual = await scope.ServiceProvider.GetRequiredService<INotificationService<EmailMessage>>().SendAsync(Email(), new(), default);
-        actual.ShouldBe(expected);
-        var record = (await Records(host)).ShouldHaveSingleItem();
-        Status(record).ShouldBe(success ? "NotSent" : "Failed");
-        record.Actions.ShouldBeEmpty();
-        await smtp.DidNotReceive().SendAsync(Arg.Any<ISendRequest>(), Arg.Any<CancellationToken>());
-        Safe(record);
     }
 
     [Fact]
@@ -494,13 +588,6 @@ public sealed class BusinessContributorTests
         services.AddAuditing();
         return services;
     }
-    private static ISmtpClient Smtp()
-    {
-        var smtp = Substitute.For<ISmtpClient>();
-        smtp.SendAsync(Arg.Any<ISendRequest>(), Arg.Any<CancellationToken>()).Returns(Task.FromResult(new SendResult("accepted", [], [])));
-        return smtp;
-    }
-    private static EmailMessage Email() => new() { Id = Guid.NewGuid(), From = new() { Address = "private-sender@example.com" }, To = ["private-recipient@example.com"], Subject = "private-subject", Body = "private-body" };
     private static string Status(AuditRecord record) => record.Details["source.executionStatus"].Data.GetString();
     private static void Safe(AuditRecord record) => Encoding.UTF8.GetString(AuditRecordCodec.Encode(record)).ShouldNotContain("private");
     private static async Task<AuditRecord[]> Records(IServiceProvider services)
@@ -508,10 +595,6 @@ public sealed class BusinessContributorTests
         var provider = services.GetRequiredService<IAuditingStorageProvider>();
         var plan = services.GetRequiredService<AuditSearchPlanBuilder>().Build(null, withRange: false).Value;
         return await Task.WhenAll((await provider.SearchAsync(plan)).Value.Select(async item => (await provider.FindAsync(item.AuditId)).Value));
-    }
-    public sealed class SmtpShortCircuit(Result result) : INotificationOperationBehavior
-    {
-        public Task<Result> ExecuteAsync(NotificationOperationContext context, Func<Task<Result>> next) => context.Operation == "SmtpAttempt" ? Task.FromResult(result) : next();
     }
     public sealed class UnrequestedCancellationProcessor : IFileEventProcessor
     {

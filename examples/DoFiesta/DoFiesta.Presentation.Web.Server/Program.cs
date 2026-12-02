@@ -7,6 +7,7 @@ using System.Text.Json;
 using BridgingIT.DevKit.Application.Auditing;
 using BridgingIT.DevKit.Presentation.Web.Auditing;
 using BridgingIT.DevKit.Application.Messaging;
+using BridgingIT.DevKit.Presentation.Web.Notifications;
 using BridgingIT.DevKit.Application.Notifications;
 using BridgingIT.DevKit.Application.Utilities;
 using BridgingIT.DevKit.Common;
@@ -86,35 +87,21 @@ builder.Services.AddQueueing(builder.Configuration, o => o
     .WithEntityFrameworkBroker<CoreDbContext>()
     .AddMcpHandlers();
 
-builder.Services.AddNotificationService<EmailMessage>(builder.Configuration, o =>
+const string notificationOperatorPolicy = "NotificationOperators";
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+    .WithEntityFrameworkOutbox<CoreDbContext>(options =>
     {
-        o.WithAuditing()
-            .WithEntityFrameworkStorageProvider<CoreDbContext>()
-            .WithOutbox<CoreDbContext>(options => options
-                .StartupDelay(TimeSpan.FromSeconds(5))
-                .AutoArchiveAfter(TimeSpan.FromHours(1))
-                .ProcessingInterval(TimeSpan.FromSeconds(5))
-                .ProcessingModeImmediate()
-                .ProcessingCount(25)
-                .RetryCount(3)
-                .LeaseDuration(TimeSpan.FromMinutes(2)));
+        options.Immediate = true;
+        options.Interval = TimeSpan.FromSeconds(5);
+        options.BatchSize = 25;
+        options.LeaseDuration = TimeSpan.FromMinutes(2);
+        options.ArchiveAfter = TimeSpan.FromHours(1);
+    })
+    .AddEmail(email => email.WithFakeSmtpClientFallback())
+    .AddEndpoints(notificationOperatorPolicy));
 
-        // If no SMTP host is configured, use the fake SMTP client that logs email messages instead of sending them.
-        if (string.IsNullOrWhiteSpace(builder.Configuration["Notifications:Email:Smtp:Host"]))
-        {
-            o.WithFakeSmtpClient(new FakeSmtpClientOptions { LogMessageBodyLength = 1024 });
-        }
-        else
-        {
-            o.WithSmtpClient();
-        }
-
-        // o.WithSmtpSettings(settings =>
-        // {
-        //     settings.SenderName ??= "DoFiesta";
-        //     settings.SenderAddress ??= "noreply@dofiesta.local";
-        // });
-    });
+builder.Services.AddAuthorizationBuilder().AddPolicy(notificationOperatorPolicy,
+    policy => policy.RequireAuthenticatedUser().RequireRole(Role.Administrators));
 
 builder.Services.AddMapping().WithMapster();
 
@@ -296,6 +283,11 @@ app.MapRazorComponents<App>()
 
 app.MapHealthChecks("/healthz", new HealthCheckOptions
 {
+    ResponseWriter = WriteHealthCheckResponse
+});
+app.MapHealthChecks("/readyz", new HealthCheckOptions
+{
+    Predicate = registration => registration.Tags.Contains("ready"),
     ResponseWriter = WriteHealthCheckResponse
 });
 

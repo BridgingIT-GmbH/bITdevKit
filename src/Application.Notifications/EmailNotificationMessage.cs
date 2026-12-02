@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 
 /// <summary>
-/// Represents an email notification that can be queued in the outbox or delivered immediately.
+/// Represents an email notification for durable SMTP delivery.
 /// </summary>
 /// <example>
 /// <code>
@@ -13,13 +13,29 @@ using System.Collections.Generic;
 ///     Id = Guid.NewGuid(),
 ///     To = ["alice@example.com"],
 ///     Subject = "Todo created",
-///     Body = "A new todo item was assigned to you.",
-///     From = new EmailAddress { Name = "DoFiesta", Address = "noreply@example.com" }
+///     TextBody = "A new todo item was assigned to you.",
+///     From = new EmailAddress { Name = "Reservations", Address = "noreply@example.com" }
 /// };
 /// </code>
 /// </example>
 public class EmailMessage : INotificationMessage
 {
+    /// <summary>Starts composing an email notification.</summary>
+    /// <example><code>var message = EmailMessage.Create().To("reader@example.com").TextBody("Ready").Build();</code></example>
+    public static EmailMessageBuilder Create() => new();
+
+    /// <summary>The plain text body, including a fallback for HTML messages.</summary>
+    /// <example><code>message.TextBody = "Your order is ready.";</code></example>
+    public string TextBody { get; set; }
+
+    /// <summary>The HTML body.</summary>
+    /// <example><code>message.HtmlBody = "&lt;p&gt;Your order is ready.&lt;/p&gt;";</code></example>
+    public string HtmlBody { get; set; }
+
+    /// <summary>The resources referenced by content ID from the HTML body.</summary>
+    /// <example><code>message.InlineResources.Add(resource);</code></example>
+    public List<EmailAttachment> InlineResources { get; set; } = [];
+
     /// <summary>
     /// Gets or sets the message identifier.
     /// </summary>
@@ -56,49 +72,14 @@ public class EmailMessage : INotificationMessage
     public string Subject { get; set; }
 
     /// <summary>
-    /// Gets or sets the plain text or HTML body content.
-    /// </summary>
-    public string Body { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether <see cref="Body" /> contains HTML markup.
-    /// </summary>
-    public bool IsHtml { get; set; }
-
-    /// <summary>
     /// Gets or sets additional transport headers.
     /// </summary>
     public Dictionary<string, string> Headers { get; set; } = [];
 
     /// <summary>
-    /// Gets or sets additional outbox properties persisted alongside the email.
-    /// </summary>
-    public Dictionary<string, object> Properties { get; set; } = [];
-
-    /// <summary>
     /// Gets or sets the message delivery priority.
     /// </summary>
     public EmailMessagePriority Priority { get; set; } = EmailMessagePriority.Normal;
-
-    /// <summary>
-    /// Gets or sets the current outbox processing status.
-    /// </summary>
-    public EmailMessageStatus Status { get; set; } = EmailMessageStatus.Pending;
-
-    /// <summary>
-    /// Gets or sets the number of outbox processing attempts performed so far.
-    /// </summary>
-    public int RetryCount { get; set; }
-
-    /// <summary>
-    /// Gets or sets the message creation timestamp.
-    /// </summary>
-    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
-
-    /// <summary>
-    /// Gets or sets the successful delivery timestamp.
-    /// </summary>
-    public DateTimeOffset? SentAt { get; set; }
 
     /// <summary>
     /// Gets or sets the attachments stored with the email.
@@ -109,6 +90,7 @@ public class EmailMessage : INotificationMessage
 /// <summary>
 /// Represents an email address with an optional display name.
 /// </summary>
+/// <example><code>var sender = new EmailAddress { Address = "reserve@example.com", Name = "Reservations" };</code></example>
 public class EmailAddress
 {
     /// <summary>
@@ -125,18 +107,9 @@ public class EmailAddress
 /// <summary>
 /// Represents an email attachment or embedded resource.
 /// </summary>
+/// <example><code>var part = new EmailAttachment { FileName = "receipt.pdf", ContentType = "application/pdf", Content = bytes };</code></example>
 public class EmailAttachment
 {
-    /// <summary>
-    /// Gets or sets the attachment identifier.
-    /// </summary>
-    public Guid Id { get; set; }
-
-    /// <summary>
-    /// Gets or sets the parent email identifier.
-    /// </summary>
-    public Guid EmailMessageId { get; set; }
-
     /// <summary>
     /// Gets or sets the attachment file name.
     /// </summary>
@@ -156,11 +129,6 @@ public class EmailAttachment
     /// Gets or sets the content identifier for inline attachments.
     /// </summary>
     public string ContentId { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the attachment should be rendered inline.
-    /// </summary>
-    public bool IsEmbedded { get; set; }
 }
 
 /// <summary>
@@ -182,30 +150,4 @@ public enum EmailMessagePriority
     /// Marks the message as low priority.
     /// </summary>
     Low = 3
-}
-
-/// <summary>
-/// Represents the persisted processing state of a notification email.
-/// </summary>
-public enum EmailMessageStatus
-{
-    /// <summary>
-    /// The message is waiting to be claimed by an outbox worker.
-    /// </summary>
-    Pending = 0,
-
-    /// <summary>
-    /// The message has been delivered successfully.
-    /// </summary>
-    Sent = 1,
-
-    /// <summary>
-    /// The message is currently leased by an outbox worker.
-    /// </summary>
-    Locked = 2,
-
-    /// <summary>
-    /// The message failed delivery and may require intervention or retry.
-    /// </summary>
-    Failed = 3
 }

@@ -1,0 +1,141 @@
+@using Microsoft.AspNetCore.WebUtilities
+@inherits RazorSlice
+@implements IUsesLayout<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages._DashboardLayout, DashboardLayoutModel>
+@{
+    var path = $"{HttpContext.Request.PathBase}{NotificationDashboardEndpoints.GetPath(HttpContext.RequestServices.GetRequiredService<DashboardEndpointsOptions>())}";
+    var query = HttpContext.Request.Query;
+    var reset = query.ContainsKey("take") ? QueryHelpers.AddQueryString(path, "take", query["take"].ToString()) : path;
+    var alive = HttpContext.Items[typeof(NotificationAliveDialogModel)] as NotificationAliveDialogModel;
+}
+<div class="dashboard-page-toolbar d-flex flex-wrap justify-content-end align-items-center gap-2">
+    @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("notifications", "Refresh notifications")))
+    @if (alive is not null)
+    {
+        <details class="dashboard-tools">
+            <summary class="btn btn-outline-secondary btn-sm">Tools</summary>
+            <div class="dashboard-tools-menu">
+                <button type="button" class="btn btn-outline-primary btn-sm" title="Send test notification" aria-label="Send test notification"
+                        aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#notification-alive-dialog">
+                    <i class="bi bi-broadcast" aria-hidden="true"></i>
+                </button>
+            </div>
+        </details>
+    }
+</div>
+@if (alive is not null)
+{
+    <div id="notification-alive-confirmation" class="alert alert-success py-2" role="status" hidden>
+        Queued for delivery.
+        <a class="btn btn-outline-secondary btn-sm ms-1" data-notification-delivery-link aria-haspopup="dialog"
+           aria-controls="notification-delivery-dialog" title="Show test notification delivery status"
+           aria-label="Show test notification delivery status">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+        </a>
+    </div>
+    @(await RenderPartialAsync<AliveDialog, NotificationAliveDialogModel>(alive))
+}
+<form id="notification-filters" method="get" action="@path" class="dashboard-filter-panel mb-3">
+    <div class="row g-2 align-items-end p-2">
+        <div class="col-md">
+            <label class="form-label small" for="notification-type">Type key</label>
+            <input id="notification-type" name="type" class="form-control form-control-sm" value="@query["type"]" />
+        </div>
+        <div class="col-md">
+            <label class="form-label small" for="notification-state">Status</label>
+            <select id="notification-state" name="state" class="form-select form-select-sm">
+                <option value="">All statuses</option>
+                @foreach (var state in Enum.GetValues<NotificationDeliveryState>())
+                {
+                    <option value="@state" selected="@(query["state"] == state.ToString())">@state</option>
+                }
+            </select>
+        </div>
+        <div class="col-md">
+            <label class="form-label small" for="notification-archive">Archive</label>
+            <select id="notification-archive" name="archive" class="form-select form-select-sm">
+                <option value="active">Active</option>
+                <option value="archived" selected="@(query["archive"] == "archived")">Archived</option>
+                <option value="all" selected="@(query["archive"] == "all")">All</option>
+            </select>
+        </div>
+        <div class="col-md">
+            <label class="form-label small" for="notification-from">From (UTC)</label>
+            <input type="date" id="notification-from" name="from" class="form-control form-control-sm" value="@query["from"]" />
+        </div>
+        <div class="col-md">
+            <label class="form-label small" for="notification-until">Through (UTC)</label>
+            <input type="date" id="notification-until" name="until" class="form-control form-control-sm" value="@query["until"]" />
+        </div>
+        <div class="col-md">
+            <label class="form-label small" for="notification-summary">Summary</label>
+            <input id="notification-summary" name="summary" class="form-control form-control-sm" value="@query["summary"]"
+                maxlength="256" placeholder="Use a date range" />
+        </div>
+        <div class="col-12 col-lg-auto d-flex justify-content-end ms-auto">
+            @(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new(ResetId: "notification-filter-reset", ResetUrl: reset)))
+        </div>
+    </div>
+</form>
+<div id="dashboard-notifications-content" data-content-url="@(path + "/data")">
+    @(await RenderPartialAsync<Content>())
+</div>
+<script>
+    const notificationsRefresher = (() => {
+        const content = document.getElementById('dashboard-notifications-content');
+        const reset = document.getElementById('notification-filter-reset');
+        const filters = window.bdkDashboard.createAppliedFilters(() => {
+            const url = new URL(content.dataset.contentUrl, window.location.origin);
+            url.search = window.location.search;
+            return url;
+        });
+        const list = window.bdkDashboard.createGrowingLists({
+            owner: content,
+            root: () => content,
+            appliedUrl: () => filters.applied(),
+            hasPending: () => filters.hasPending(),
+            lists: [{ key: 'notifications', cursor: 'cursor', boundary: 'boundary', size: 'take' }],
+            onSizeChange: (selection, size) => {
+                filters.stageApplied(url => {
+                    url.searchParams.set(selection.size, size);
+                    url.searchParams.delete(selection.cursor);
+                    url.searchParams.delete(selection.boundary);
+                });
+                refresher.refresh(true);
+            }
+        });
+        const refresher = window.bdkDashboard.createRefresher({
+            buildUrl: () => filters.request(),
+            applyResponse: list.applyResponse,
+            onSuccess: () => {
+                filters.accept();
+                const size = content.querySelector('[data-dashboard-batch-size]')?.value;
+                if (!size) return;
+                const url = new URL(reset.href);
+                url.searchParams.set('take', size);
+                reset.href = url.href;
+            },
+            onError: () => {
+                filters.reject();
+                const select = content.querySelector('[data-dashboard-batch-size]');
+                const applied = select?.querySelector('option[selected]');
+                if (applied) select.value = applied.value;
+            },
+            contentElement: content,
+            statusSelector: '#notifications-refresh-status',
+            intervalSelector: '#notifications-refresh-interval',
+            refreshButtonSelector: '#notifications-refresh-now',
+            storageKey: 'bdk.dashboard.notifications.refreshInterval',
+            shouldRefresh: () => (filters.hasPending() || !list.busy()) &&
+                !document.querySelector('#notification-delivery-dialog.show, #notification-alive-dialog.show')
+        });
+        return refresher;
+    })();
+</script>
+@(await RenderPartialAsync<DeliveryDialog>())
+@if (alive is not null)
+{
+    @(await RenderPartialAsync<AliveScript>())
+}
+@functions {
+    public DashboardLayoutModel LayoutModel => new() { Title = "Notifications" };
+}

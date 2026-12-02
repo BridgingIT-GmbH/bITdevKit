@@ -1,0 +1,72 @@
+@inherits RazorSlice
+<div class="dashboard-dialog modal fade" id="notification-delivery-dialog" tabindex="-1"
+     aria-labelledby="notification-delivery-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="notification-delivery-title">Delivery status</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" aria-busy="false"></div>
+            @(await RenderPartialAsync<ModalActions, DashboardModalActionsModel>(new()))
+        </div>
+    </div>
+</div>
+<script>
+    (() => {
+        const dialog = document.getElementById('notification-delivery-dialog');
+        const body = dialog.querySelector('.modal-body');
+        let request = null;
+
+        document.addEventListener('click', async event => {
+            const link = event.target.closest('a[data-notification-delivery-link][href]');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || !window.bootstrap?.Modal) return;
+
+            event.preventDefault();
+            if (request) return;
+
+            const controller = new AbortController();
+            request = controller;
+            notificationsRefresher.cancel();
+            const loading = document.createElement('p');
+            loading.className = 'text-muted small mb-0';
+            loading.setAttribute('role', 'status');
+            loading.textContent = 'Loading delivery status…';
+            body.replaceChildren(loading);
+            body.setAttribute('aria-busy', 'true');
+            link.focus({ preventScroll: true });
+            window.bootstrap.Modal.getOrCreateInstance(dialog).show(link);
+
+            try {
+                const response = await fetch(link.href, { cache: 'no-store', signal: controller.signal });
+                if (!response.ok || response.redirected || !response.headers.get('content-type')?.includes('text/html'))
+                    throw new Error('Unexpected delivery status response');
+
+                const html = await response.text();
+                if (controller.signal.aborted) return;
+                const details = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-notification-delivery-details]');
+                if (!details) throw new Error('Delivery status is missing');
+                body.replaceChildren(details);
+                body.scrollTop = 0;
+            } catch {
+                if (controller.signal.aborted) return;
+                const error = document.createElement('p');
+                error.className = 'alert alert-warning mb-0';
+                error.setAttribute('role', 'alert');
+                error.textContent = 'Delivery status could not be loaded. Close the dialog and try again.';
+                body.replaceChildren(error);
+            } finally {
+                if (!controller.signal.aborted) body.setAttribute('aria-busy', 'false');
+            }
+        });
+
+        dialog.addEventListener('hide.bs.modal', () => request?.abort());
+        dialog.addEventListener('hidden.bs.modal', () => {
+            request = null;
+            body.replaceChildren();
+            body.setAttribute('aria-busy', 'false');
+            notificationsRefresher.schedule();
+        });
+    })();
+</script>

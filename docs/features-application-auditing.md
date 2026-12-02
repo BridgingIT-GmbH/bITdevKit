@@ -230,7 +230,7 @@ Each row adds behavior to an already configured source. Keep its normal handlers
 | File storage | Named provider builder `.WithAuditing()` | Native operation; safe provider alias/counts |
 | Blob storage | `services.AddBlobStorage().WithAuditing()` | Named client operations; reads explicitly selected |
 | Document storage | `services.AddDocumentStorage().WithAuditing<CustomerDocument>()` | Selected document-type operations; partial batch failures remain visible |
-| Email | Notification-service builder `.WithAuditing(operations: true, workers: true)` | Queue/send admission, actual SMTP attempts and outbox execution |
+| Notifications | Notifications builder `.WithAuditing(admission: true, delivery: true)` | Admission decisions and committed outbox outcomes for delivery attempts |
 | DataPorter | `services.AddDataPorter().WithAuditing()` | Complete aggregate or enumerator lifetime, safe counts and partial results |
 | StartupTasks | `services.AddStartupTasks().WithBehavior<AuditingStartupTaskBehavior>()` | Actual task invocations under existing behavior order |
 | File monitoring | Global/location builder `.WithAuditing(options)` or processor `.WithAuditing()` | Accepted event, actual processors, and separately selected explicit scans |
@@ -243,7 +243,7 @@ Read selectors and qualifications:
 - Bulk insertion does not enumerate an input twice or read a baseline. Auditing does not add backend bulk capabilities absent from the source provider.
 - StartupTask behavior order matters. Put auditing inside retry to observe repeated native invocations. Its native contract has no attempt number, so auditing does not invent one.
 - File-monitoring events/processors default selected after opt-in; automatic scans remain omitted. Capturing a scan additionally requires `Scans = true` and `new FileScanOptions { CaptureAudit = true }` or `FileScanOptionsBuilder.WithAuditing()` for that invocation.
-- Email queueing without an outbox is Ignored. Outbox acceptance, SMTP acceptance and recipient delivery are different facts. Disconnect cleanup can fail after SMTP accepted a message. Addresses, subject, body, headers and attachments are excluded by default.
+- Notification admission records queued, duplicate, and rejected submissions. Delivery records each started attempt and the resulting outbox state. `NotCommitted` identifies an attempt whose worker could not commit the outcome. SMTP acceptance describes handoff to the relay. The audit entries omit recipients, subject, body, headers, attachments, and raw validation messages.
 - DataPorter preserves partial/error/cancellation and early-disposal outcomes. Accepted rows do not prove imported business entities committed.
 - A durable orchestration wait retains no live audit scope. Resumption owns a new finite execution; snapshot concurrency version is not a workflow-definition version.
 

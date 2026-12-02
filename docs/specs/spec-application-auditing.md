@@ -572,7 +572,7 @@ Existing feature retry policies can invoke their next delegate repeatedly. Audit
 | Active Entities                         | Rough entity action and outcome across its operation lifecycle. No inferred property deltas.                                                 | Optional behavior joins or owns a root; avoid duplicate reports of the same underlying action when repository adapters also participate. |
 | Entity bulk insertion                   | Operation ID, counts, policy, summary versus detailed change capture.                                                                        | Join or own. Preserve bulk limits.                                                                                                       |
 | Storage clients                         | Provider/client, logical operation, safe resource key, counts, result.                                                                       | Optional existing client behaviors. Never capture file/blob bytes or secrets.                                                            |
-| Email notifications | Queue/send intent, notification ID, approved business/template identity, outbox acceptance, send attempt, and observed outcome. | Queue/direct send joins or owns; deferred outbox execution owns a linked root. SMTP acceptance does not prove recipient delivery. |
+| Notifications | Admission intent, notification ID, type key, outbox acceptance, delivery attempt and observed outcome. | Admission joins or owns the source scope. Deferred outbox execution owns a linked root. SMTP records relay acceptance. |
 | DataPorter import/export | Operation ID, format/profile/type, aggregate or streaming mode, row counts, partial results, and outcome. No row payloads by default. | One operation action/root, lasting through actual stream enumeration or output completion. Selected row evidence remains bounded. |
 | StartupTasks | Task identity, observed invocation/outcome, and exposed retry attempts. | Each selected startup task owns a finite root or joins an explicit surrounding execution. No host-lifetime scope. |
 | File monitoring and processing | Selected scan/event, approved location/resource identity, processor, attempts where exposed, counts, and outcomes. | Selected scans join or own; background file-event processing owns a root with processor children. Routine polling remains unselected. |
@@ -641,9 +641,9 @@ Deferred initiation metadata is an opaque Data Protection token bound to the fea
 
 Hosts that retain deferred work across restarts or distribute it across nodes must persist/share an appropriately protected Data Protection key ring and matching application discriminator. The handoff purpose is separate from record HMAC and HTTP export tokens. Key-ring availability is not a business delivery or retained-record integrity guarantee. The built-in outbox copies the opaque token through its stored properties and marks later publishing as a distinct service transport attempt, preserving the original admission link.
 
-### 8.4 Email notifications and deferred sending
+### 8.4 Durable notifications
 
-Email notifications in `Application.Notifications` are separate from Common Notifier dispatch. Provide explicit queue/send and outbox-execution audit selections through the notification feature's own builder. Add compatible operation hooks around `INotificationService<EmailMessage>.QueueAsync`, `SendAsync`, and the outbox worker's per-message execution; no suitable behavior pipeline is assumed to exist today. Selecting only queue/send capture does not implicitly select worker capture, or conversely.
+Durable notifications in `Application.Notifications` capture admission and transport attempts through DevKit Auditing. Use `WithAuditing(admission: true, delivery: false)` on the notifications builder to configure these boundaries independently. Capture the notification ID, type key and safe outcome.
 
 Capture notification ID, approved business/template identity, related resources, send mode, and the actual queue/send outcome. Distinguish confirmed outbox acceptance, ignored/skipped queueing when no outbox exists, SMTP acceptance, failure, cancellation, and retry exhaustion. A successful Result alone cannot turn ignored queueing into acceptance. SMTP acceptance is not proof of recipient delivery. Bodies, subjects, addresses, attachments, and raw provider error text are excluded by default; explicit projections still pass through the shared policy. Never capture SMTP credentials or other secrets.
 
@@ -2222,10 +2222,10 @@ Implemented status records software acceptance. Production clocks, authorization
 - [ChangeHistory application contracts](../../src/Application.Entities/ChangeHistory/ChangeHistoryContracts.cs)
 - [ChangeHistory dashboard provider](../../src/Presentation.Web.EntityFramework/ChangeHistory/Dashboard/DashboardPageProvider.cs)
 - [Application Jobs test-harness pattern](../../src/Application.Jobs/Testing/JobTestHarness.cs)
-- [Email notification service contract](../../src/Application.Notifications/INotificationService.cs)
-- [Email notification send/queue executor](../../src/Application.Notifications/NotificationEmailService.cs)
-- [Email notification outbox worker](../../src/Application.Notifications/Outbox/OutboxNotificationEmailWorker.cs)
-- [Email notification builder](../../src/Application.Notifications/Builder/NotificationServiceBuilder.cs)
+- [Typed notification service contract](../../src/Application.Notifications/INotificationService.cs)
+- [Notification auditing](../../src/Application.Notifications/Behaviors/NotificationAudit.cs)
+- [Notification outbox worker](../../src/Application.Notifications/Outbox/NotificationOutboxService.cs)
+- [Notification builder](../../src/Application.Notifications/Builder/NotificationRegistrationExtensions.cs)
 - [DataPorter operation executor](../../src/Application.DataPorter/DataPorterService.cs)
 - [DataPorter import row interceptor](../../src/Application.DataPorter/Abstractions/IImportRowInterceptor.cs)
 - [DataPorter export row interceptor](../../src/Application.DataPorter/Abstractions/IExportRowInterceptor.cs)

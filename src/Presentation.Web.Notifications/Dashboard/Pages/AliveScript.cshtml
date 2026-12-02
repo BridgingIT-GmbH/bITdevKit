@@ -1,0 +1,70 @@
+@inherits RazorSlice
+<script>
+    (() => {
+        const dialog = document.getElementById('notification-alive-dialog');
+        const form = dialog.querySelector('form');
+        const channel = document.getElementById('notification-alive-type');
+        const inputs = document.getElementById('notification-alive-inputs');
+        const submit = document.getElementById('notification-alive-submit');
+        const confirmation = document.getElementById('notification-alive-confirmation');
+        const statusLink = confirmation.querySelector('a');
+        let pending = false;
+
+        function updateChannel() {
+            for (const fields of form.querySelectorAll('[data-notification-channel]')) {
+                const active = fields.dataset.notificationChannel === channel.value;
+                fields.disabled = fields.hidden = !active;
+            }
+        }
+
+        channel.addEventListener('change', updateChannel);
+        dialog.addEventListener('show.bs.modal', event => {
+            const tools = event.relatedTarget?.closest('details.dashboard-tools');
+            if (!tools) return;
+            tools.open = false;
+            tools.querySelector('summary')?.focus();
+        });
+        dialog.addEventListener('hide.bs.modal', event => {
+            if (pending) event.preventDefault();
+        });
+        dialog.addEventListener('hidden.bs.modal', () => {
+            const submissionId = form.elements.submissionId.value;
+            form.reset();
+            form.elements.submissionId.value = submissionId;
+            updateChannel();
+        });
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (pending) return;
+
+            const body = new URLSearchParams(new FormData(form));
+            pending = inputs.disabled = submit.disabled = true;
+            let queued = false;
+            try {
+                const response = await fetch(form.action, { method: 'POST', body, headers: { 'X-Requested-With': 'fetch' } });
+                const result = await response.json().catch(() => null);
+                if (response.status !== 202 || !result?.messageId) {
+                    const errors = Object.values(result?.errors ?? {}).flat().filter(error => typeof error === 'string').join(' ');
+                    window.bdkDashboard.showDialogError(dialog, errors || result?.detail || 'The test notification could not be queued.');
+                    return;
+                }
+
+                form.elements.submissionId.value = result.nextSubmissionId;
+                statusLink.href = `${result.statusUrl}/details`;
+                confirmation.hidden = false;
+                queued = true;
+            } catch {
+                window.bdkDashboard.showDialogError(dialog, 'Queueing could not be confirmed. Retry with the same values.');
+            } finally {
+                pending = inputs.disabled = submit.disabled = false;
+            }
+
+            if (queued) {
+                window.bdkDashboard.markDialogSaved(dialog);
+                dialog.addEventListener('hidden.bs.modal', () => notificationsRefresher.refresh(true), { once: true });
+                window.bootstrap.Modal.getInstance(dialog)?.hide();
+            }
+        });
+    })();
+</script>

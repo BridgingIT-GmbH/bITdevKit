@@ -6,10 +6,12 @@
 using System.Text.Json;
 using BridgingIT.DevKit.Application.Auditing;
 using BridgingIT.DevKit.Application.Messaging;
+using BridgingIT.DevKit.Application.Notifications;
 using BridgingIT.DevKit.Application.Orchestrations;
 using BridgingIT.DevKit.Application.Queueing;
 using BridgingIT.DevKit.Application.Storage;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
+using BridgingIT.DevKit.Infrastructure.Notifications;
 
 // ===============================================================================================
 // Create the app host
@@ -85,6 +87,16 @@ builder.Services.AddQueueing(builder.Configuration, o => o
     .WithSubscription<WeatherReportGenerationMessage, WeatherReportGenerationHandler>()
     .WithEntityFrameworkBroker<CoreDbContext>()
     .AddEndpoints();
+
+builder.Services.AddNotifications(builder.Configuration, o => o
+    .Enabled()
+    .WithEntityFrameworkOutbox<CoreDbContext>(options =>
+    {
+        options.Immediate = true;
+        options.StartupDelay = TimeSpan.FromSeconds(10);
+    })
+    .WithAuditing()
+    .AddEmail(e => e.WithFakeSmtpClientFallback("weatherfiesta@example.com", "WeatherFiesta")));
 
 builder.Services.AddOrchestrations(o => o
         .Enabled()
@@ -178,6 +190,7 @@ builder.Services
 // Identity Provider ==============================================================================
 builder.Services.AddFakeIdentityProvider(o => o
     .Enabled(builder.Environment.IsDevelopment())
+    .WithIssuer(builder.Configuration["Authentication:Authority"])
     .WithUsers(FakeUsers.Starwars)
     .WithTokenLifetimes(accessToken: TimeSpan.FromHours(48), refreshToken: TimeSpan.FromDays(14))
     .WithClient(
@@ -310,7 +323,9 @@ app.UseModules();
 app.UseActiveEntity(app.Services);
 
 app.UseAuthentication();
-app.UseAuditing();
+// Let the test email action capture admission through Notifications despite the HTTP audit dashboard exclusion.
+app.UseWhen(context => context.GetEndpoint()?.Metadata.GetMetadata<IEndpointNameMetadata>()?.EndpointName
+    != "_bdk.Dashboard.Notifications.Alive", branch => branch.UseAuditing());
 app.UseResponseProblemDetails();
 app.UseAuthorization();
 
@@ -322,6 +337,11 @@ app.MapEndpoints();
 
 app.MapHealthChecks("/healthz", new HealthCheckOptions
 {
+    ResponseWriter = WriteHealthCheckResponse
+});
+app.MapHealthChecks("/readyz", new HealthCheckOptions
+{
+    Predicate = registration => registration.Tags.Contains("ready"),
     ResponseWriter = WriteHealthCheckResponse
 });
 

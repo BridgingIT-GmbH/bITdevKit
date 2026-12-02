@@ -3,7 +3,7 @@ namespace BridgingIT.DevKit.Application.Notifications;
 using System;
 
 /// <summary>
-/// Represents a notification message that can be sent immediately or persisted to an outbox.
+/// Represents a notification message that can be persisted to the notification outbox.
 /// </summary>
 /// <example>
 /// <code>
@@ -12,7 +12,7 @@ using System;
 ///     Id = Guid.NewGuid(),
 ///     To = ["alice@example.com"],
 ///     Subject = "Todo created",
-///     Body = "Your todo item is ready."
+///     TextBody = "Your todo item is ready."
 /// };
 /// </code>
 /// </example>

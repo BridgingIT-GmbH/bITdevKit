@@ -14,15 +14,18 @@ using BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Orchestrations;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Queueing;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Storage;
+using BridgingIT.DevKit.Infrastructure.Notifications;
 
 /// <summary>
 /// Entity Framework Core DbContext for the WeatherFiesta Core module.
 /// Manages city, weather, user profile, and subscription entities.
 /// </summary>
+/// <example><code>var context = services.GetRequiredService&lt;CoreDbContext&gt;();</code></example>
 /// <param name="options">The host-owned Core database options.</param>
 public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     ModuleDbContextBase(options),
-    IOutboxDomainEventContext, IOrchestrationContext, IJobsContext, IMessagingContext, IQueueingContext, ILoggingContext, IFileStorageContext, IDocumentStoreContext, IBlobStoreContext, IStoragePermalinkRegistryContext, IBroadcastingContext, IAuditingDbContext, IApplicationCachingContext
+    IOutboxDomainEventContext, IOrchestrationContext, IJobsContext, IMessagingContext, IQueueingContext, ILoggingContext, IFileStorageContext, IDocumentStoreContext, IBlobStoreContext, IStoragePermalinkRegistryContext, IBroadcastingContext, IAuditingDbContext, IApplicationCachingContext,
+    INotificationOutboxContext
 {
     /// <inheritdoc />
     public DbSet<CacheStoreEntity> CacheStores { get; set; }
@@ -89,6 +92,10 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
 
     /// <inheritdoc />
     public DbSet<QueueMessage> QueueMessages { get; set; }
+
+    /// <summary>Stores queued notifications and their content in the core database.</summary>
+    /// <example><code>var outbox = context.NotificationOutbox;</code></example>
+    public DbSet<NotificationOutboxEntity> NotificationOutbox { get; set; }
 
     /// <inheritdoc />
     public DbSet<OrchestrationInstance> OrchestrationInstances { get; set; }

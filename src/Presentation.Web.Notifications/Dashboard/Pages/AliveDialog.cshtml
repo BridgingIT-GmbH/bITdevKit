@@ -1,0 +1,53 @@
+@inherits RazorSlice<NotificationAliveDialogModel>
+<div class="dashboard-dialog modal fade" id="notification-alive-dialog" tabindex="-1"
+     aria-labelledby="notification-alive-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <form class="modal-content" method="post" action="@Model.Action">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="notification-alive-title">Send test notification</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="@Model.Tokens.FormFieldName" value="@Model.Tokens.RequestToken" />
+                <input type="hidden" name="submissionId" value="@Guid.NewGuid()" />
+                <fieldset id="notification-alive-inputs">
+                    <div class="mb-3">
+                        <label for="notification-alive-type" class="form-label">Channel</label>
+                        <select id="notification-alive-type" name="type" class="form-select form-select-sm">
+                            @foreach (var (key, channel) in Model.Channels)
+                            {
+                                <option value="@key">@channel.Label</option>
+                            }
+                        </select>
+                    </div>
+                    @foreach (var (key, channel) in Model.Channels)
+                    {
+                        var inactive = key != Model.Channels.Keys.First();
+                        <fieldset data-notification-channel="@key" hidden="@inactive" disabled="@inactive">
+                            @foreach (var field in channel.Fields)
+                            {
+                                var fieldId = $"notification-alive-{key}-{field.Name}";
+                                var name = $"field.{field.Name}";
+                                <div class="mb-3">
+                                    <label for="@fieldId" class="form-label">@field.Label</label>
+                                    @if (field.Kind == NotificationAliveFieldKind.Multiline)
+                                    {
+                                        <textarea id="@fieldId" name="@name" class="form-control form-control-sm"
+                                                  rows="4" maxlength="@field.MaxLength" required="@field.Required">@field.DefaultValue</textarea>
+                                    }
+                                    else
+                                    {
+                                        <input id="@fieldId" name="@name" class="form-control form-control-sm"
+                                               type="@(field.Kind == NotificationAliveFieldKind.Email ? "email" : "text")"
+                                               value="@field.DefaultValue" maxlength="@field.MaxLength" required="@field.Required" />
+                                    }
+                                </div>
+                            }
+                        </fieldset>
+                    }
+                </fieldset>
+            </div>
+            @(await RenderPartialAsync<ModalActions, DashboardModalActionsModel>(new("Queue notification", "notification-alive-submit")))
+        </form>
+    </div>
+</div>

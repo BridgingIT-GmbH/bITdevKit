@@ -1,17 +1,33 @@
 namespace BridgingIT.DevKit.Application.Notifications;
 
 /// <summary>
-/// Configures the SMTP connection and default sender identity used by <see cref="NotificationEmailService" />.
+/// Configures the SMTP connection and default sender identity used by <see cref="SmtpNotificationTransport" />.
 /// </summary>
 /// <example>
 /// <code>
 /// var settings = new SmtpSettings()
 ///     .Credentials("smtp-user", "smtp-password")
-///     .Sender("DoFiesta", "noreply@example.com");
+///     .Sender("Reservations", "noreply@example.com");
 /// </code>
 /// </example>
 public class SmtpSettings
 {
+    /// <summary>The explicit encryption mode for the SMTP connection.</summary>
+    /// <example><code>settings.ConnectionMode = SmtpConnectionMode.ImplicitTls;</code></example>
+    public SmtpConnectionMode ConnectionMode { get; set; } = SmtpConnectionMode.StartTls;
+
+    /// <summary>The optional bounce address used in the SMTP envelope.</summary>
+    /// <example><code>settings.EnvelopeSender = "bounces@example.com";</code></example>
+    public string EnvelopeSender { get; set; }
+
+    /// <summary>Overrides the shared timeout for SMTP attempts.</summary>
+    /// <example><code>settings.AttemptTimeout = TimeSpan.FromSeconds(20);</code></example>
+    public TimeSpan? AttemptTimeout { get; set; }
+
+    /// <summary>Uses the registered OAuth2 token provider to authenticate.</summary>
+    /// <example><code>settings.UseOAuth2 = true;</code></example>
+    public bool UseOAuth2 { get; set; }
+
     /// <summary>
     /// Gets or sets the SMTP server host name.
     /// </summary>
@@ -31,16 +47,6 @@ public class SmtpSettings
     /// Gets or sets the SMTP password.
     /// </summary>
     public string Password { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether SSL/TLS should be used when connecting.
-    /// </summary>
-    public bool UseSsl { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether server certificate validation should be bypassed.
-    /// </summary>
-    public bool SkipServerCertificateValidation { get; set; }
 
     /// <summary>
     /// Gets or sets the default sender display name.

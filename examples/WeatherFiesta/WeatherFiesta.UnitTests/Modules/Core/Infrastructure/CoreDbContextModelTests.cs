@@ -6,8 +6,9 @@
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.Infrastructure;
 
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Caching;
+using BridgingIT.DevKit.Infrastructure.Notifications;
 
-/// <summary>Checks the module-owned cache schema and independent contexts from its SQL Server registration.</summary>
+/// <summary>Checks the module-owned schema and independent contexts from its SQL Server registration.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~CoreDbContextModelTests</code></example>
 public sealed class CoreDbContextModelTests
 {
@@ -29,5 +30,18 @@ public sealed class CoreDbContextModelTests
         first.Model.FindEntityType(typeof(CacheEntryEntity)).GetTableName().ShouldBe("__Caching_Entries");
         first.Model.GetEntityTypes().Count(entity => entity.ClrType.Namespace == typeof(CacheEntryEntity).Namespace).ShouldBe(12);
         first.Database.CreateExecutionStrategy().RetriesOnFailure.ShouldBeFalse();
+    }
+
+    /// <summary>Checks that the core schema includes the shared notification outbox.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Model_NotificationOutbox_UsesAnnotatedTable</code></example>
+    [Fact]
+    public void Model_NotificationOutbox_UsesAnnotatedTable()
+    {
+        var options = new DbContextOptionsBuilder<CoreDbContext>()
+            .UseSqlServer("Server=localhost;Database=ModelOnly;Integrated Security=True;TrustServerCertificate=True").Options;
+        using var sut = new CoreDbContext(options);
+
+        sut.ShouldBeAssignableTo<INotificationOutboxContext>();
+        sut.Model.FindEntityType(typeof(NotificationOutboxEntity)).GetTableName().ShouldBe("__Notifications_Outbox");
     }
 }

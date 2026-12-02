@@ -38,15 +38,7 @@ public class TodoItemOverdueReminderActivity(
                 Id = Guid.NewGuid(),
                 To = [data.Assignee],
                 Subject = $"DoFiesta todo #{data.Number} is overdue",
-                Body = BuildBody(data, now),
-                IsHtml = false,
-                Properties =
-                {
-                    ["Source"] = "DoFiesta.Orchestration",
-                    ["TodoItemId"] = data.TodoItemId.ToString("D"),
-                    ["OrchestrationInstanceId"] = context.InstanceId.ToString("D"),
-                    ["ReminderKind"] = "OverdueReminder"
-                }
+                TextBody = BuildBody(data, now)
             },
             cancellationToken);
 

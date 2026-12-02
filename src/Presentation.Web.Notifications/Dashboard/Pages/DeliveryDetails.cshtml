@@ -1,0 +1,23 @@
+@using System.Globalization
+@inherits RazorSlice<NotificationHistoryItem>
+<table class="table table-sm dashboard-detail-table mb-0" data-notification-delivery-details>
+    <tbody>
+        <tr><th scope="row">Notification ID</th><td>@Model.Status.MessageId</td></tr>
+        <tr><th scope="row">Type</th><td>@Model.Status.TypeKey</td></tr>
+        <tr><th scope="row">Status</th><td>@Model.Status.State</td></tr>
+        <tr><th scope="row">Queued (UTC)</th><td>@FormatDate(Model.Status.QueuedAtUtc)</td></tr>
+        <tr><th scope="row">Accepted (UTC)</th><td>@FormatDate(Model.AcceptedAt)</td></tr>
+        <tr><th scope="row">Attempts</th><td>@Model.Status.AttemptCount</td></tr>
+        <tr><th scope="row">Next attempt (UTC)</th><td>@FormatDate(Model.Status.NextAttemptAtUtc)</td></tr>
+        <tr><th scope="row">Lease expiry (UTC)</th><td>@FormatDate(Model.Status.LeaseExpiresAtUtc)</td></tr>
+        <tr><th scope="row">Failure category</th><td>@(Model.Status.FailureCategory ?? "—")</td></tr>
+        <tr><th scope="row">Accepted recipients</th><td>@(Model.Status.AcceptedRecipients?.ToString(CultureInfo.InvariantCulture) ?? "—")</td></tr>
+        <tr><th scope="row">Rejected recipients</th><td>@(Model.Status.RejectedRecipients?.ToString(CultureInfo.InvariantCulture) ?? "—")</td></tr>
+        <tr><th scope="row">Last transport outcome</th><td>@(Model.LastDisposition?.ToString() ?? "—")</td></tr>
+        <tr><th scope="row">Resolution</th><td>@(Model.Resolution?.ToString() ?? "—")</td></tr>
+    </tbody>
+</table>
+@functions {
+    private static string FormatDate(DateTimeOffset? value) =>
+        value?.ToUniversalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? "—";
+}

@@ -1,0 +1,89 @@
+@using System.Globalization
+@inherits RazorSlice
+@{
+    var service = HttpContext.RequestServices.GetService<NotificationOutboxQueries>();
+    var path = NotificationDashboardEndpoints.GetPath(HttpContext.RequestServices.GetRequiredService<DashboardEndpointsOptions>());
+    var request = HttpContext.Request.Query;
+    var state = Enum.TryParse<NotificationDeliveryState>(request["state"], out var parsed) ? parsed : (NotificationDeliveryState?)null;
+    var from = ParseDate(request["from"]);
+    var through = ParseDate(request["until"]);
+    var take = int.TryParse(request["take"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var requested) ? requested : 50;
+    var boundary = request["boundary"].ToString();
+    var filter = new NotificationHistoryFilter(request["type"], state, request["archive"], from,
+        through?.AddDays(1), request["summary"], request["cursor"], Take: take);
+    var query = filter.ToQuery();
+    if (query is not null && boundary.Length > 0)
+    {
+        if (!DashboardHistoryCursor.TryDecode(boundary, out var timestamp, out var id))
+            query = null;
+        else if (query.Before is null)
+            query = query with { Before = timestamp.ToUniversalTime(), BeforeId = id, IncludeBefore = true };
+    }
+}
+@if (service is null)
+{
+    <div class="alert alert-secondary" role="status" data-dashboard-query-error>Notification storage is unavailable.</div>
+}
+else if (query is null)
+{
+    <div class="alert alert-warning" role="status" data-dashboard-query-error>Use a valid date range and a valid continuation. Summary search requires a date range of at most 31 days.</div>
+}
+else
+{
+    var result = await service.SearchAsync(query, HttpContext.RequestAborted);
+    if (result.IsFailure)
+    {
+        <div class="alert alert-warning" role="status" data-dashboard-query-error>The outbox could not be read.</div>
+    }
+    else
+    {
+        var page = result.Value;
+        var first = page.Items.FirstOrDefault()?.Status;
+        var last = page.Items.LastOrDefault()?.Status;
+        var next = page.HasMore ? DashboardHistoryCursor.Encode(last.QueuedAtUtc, last.MessageId) : null;
+        if (boundary.Length == 0 && first is not null)
+            boundary = DashboardHistoryCursor.Encode(first.QueuedAtUtc, first.MessageId);
+        var sizes = new[] { 10, 25, 50, 100 }.Select(service.GetPageSize).ToArray();
+        <section data-dashboard-list="notifications">
+            @if (page.Items.Count == 0)
+            {
+                <p class="text-muted">No notifications match these filters.</p>
+            }
+            else
+            {
+                <div class="table-responsive" data-dashboard-list-scroll>
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th scope="col">Type</th><th scope="col">Summary</th><th scope="col">Status</th><th scope="col">Queued (UTC)</th><th scope="col">Accepted (UTC)</th><th scope="col">Attempts</th><th scope="col">Archive</th><th scope="col" class="text-end">Details</th></tr></thead>
+                        <tbody data-dashboard-list-rows>
+                        @foreach (var item in page.Items)
+                        {
+                            <tr data-dashboard-row-id="@item.Status.MessageId">
+                                <td>@item.Status.TypeKey</td><td>@(item.Summary ?? "—")</td><td>@item.Status.State</td>
+                                <td>@FormatDate(item.Status.QueuedAtUtc)</td><td>@FormatDate(item.AcceptedAt)</td>
+                                <td>@item.Status.AttemptCount</td><td>@(item.Status.ArchivedAtUtc.HasValue ? "Archived" : "Active")</td>
+                                <td class="text-end">
+                                    <a class="btn btn-outline-secondary btn-sm" href="@($"{HttpContext.Request.PathBase}{path}/{item.Status.MessageId:D}/details")"
+                                       data-notification-delivery-link aria-haspopup="dialog" aria-controls="notification-delivery-dialog"
+                                       title="Show delivery status" aria-label="Show delivery status">
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @(await RenderPartialAsync<ListFooter, DashboardListFooterModel>(new("notifications", service.GetPageSize(take),
+                page.HasMore, next, Sizes: sizes, Boundary: boundary, LoadedCount: page.Items.Count, FormId: "notification-filters", SizeName: "take")))
+        </section>
+    }
+}
+@functions {
+    private static DateTimeOffset? ParseDate(string input) =>
+        DateTimeOffset.TryParseExact(input, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var date) &&
+        date.Year < 9999 ? date : null;
+
+    private static string FormatDate(DateTimeOffset? value) =>
+        value?.ToUniversalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? "—";
+}

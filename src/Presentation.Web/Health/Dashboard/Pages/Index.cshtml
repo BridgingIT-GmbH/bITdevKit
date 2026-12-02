@@ -2,6 +2,8 @@
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
 @using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using BridgingIT.DevKit.Presentation.Web.Health.Dashboard.Pages
+@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Routing
 @using Microsoft.Extensions.DependencyInjection
 @using RazorSlices
 @inherits RazorSlice
@@ -10,6 +12,17 @@
 @{
     var dashboardOptions = HttpContext.RequestServices.GetService<DashboardEndpointsOptions>() ?? new DashboardEndpointsOptions();
     var contentPath = BridgingIT.DevKit.Presentation.Web.Health.Dashboard.DashboardEndpoints.BuildHealthContentPath(dashboardOptions);
+    // MapHealthChecks identifies its endpoints by the default display name.
+    var healthPaths = HttpContext.RequestServices.GetService<EndpointDataSource>()?.Endpoints
+        .OfType<RouteEndpoint>()
+        .Where(endpoint => endpoint.DisplayName == "Health checks" && endpoint.RoutePattern.Parameters.Count == 0 &&
+            endpoint.Metadata.GetMetadata<ISuppressMatchingMetadata>()?.SuppressMatching != true)
+        .Select(endpoint => endpoint.RoutePattern.RawText)
+        .Where(path => path is not null)
+        .Select(path => HttpContext.Request.PathBase.Add(new PathString("/" + path.TrimStart('/'))).ToUriComponent())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .Order(StringComparer.OrdinalIgnoreCase)
+        .ToArray() ?? [];
 }
 
 <style>
@@ -111,6 +124,17 @@
         @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.RefreshControls, DashboardRefreshModel>(new("health", "Refresh health")))
     </div>
 </div>
+
+@if (healthPaths.Length > 0)
+{
+    <nav class="d-flex flex-wrap align-items-center gap-2 mb-2" aria-label="Health endpoints">
+        <span class="text-muted small">Health endpoints</span>
+        @foreach (var path in healthPaths)
+        {
+            <a class="btn btn-outline-secondary btn-sm font-monospace" href="@path">@path</a>
+        }
+    </nav>
+}
 
 <div id="dashboard-health-content">
     @(await RenderPartialAsync<Content>())

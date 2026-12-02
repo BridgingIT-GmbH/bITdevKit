@@ -14,7 +14,6 @@ using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using BridgingIT.DevKit.Common;
@@ -35,10 +34,9 @@ using MimeKit;
 /// </remarks>
 /// <param name="logger">The logger instance to use for logging activities.</param>
 #pragma warning disable SYSLIB0058 // Type or member is obsolete
-public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOptions options = null) : ISmtpClient
+public class FakeSmtpClient(ILogger<FakeSmtpClient> logger) : ISmtpClient
 {
     private readonly ILogger<FakeSmtpClient> logger = logger ?? throw new ArgumentNullException(nameof(logger));
-    private readonly FakeSmtpClientOptions options = options ?? new FakeSmtpClientOptions();
     private bool isConnected;
     private bool isAuthenticated;
     private string localDomain;
@@ -567,7 +565,7 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
     /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
     public void Authenticate(Encoding encoding, string userName, string password, CancellationToken cancellationToken = default)
     {
-        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials. Username: {Username}", Constants.LogKey, userName ?? "N/A");
+        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials.", Constants.LogKey);
         this.isAuthenticated = true;
         this.Authenticated?.Invoke(this, new AuthenticatedEventArgs("LOGIN"));
     }
@@ -582,7 +580,7 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
     /// <returns>A task that represents the asynchronous operation.</returns>
     public Task AuthenticateAsync(Encoding encoding, string userName, string password, CancellationToken cancellationToken = default)
     {
-        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials. Username: {Username}", Constants.LogKey, userName ?? "N/A");
+        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials.", Constants.LogKey);
         this.isAuthenticated = true;
         this.Authenticated?.Invoke(this, new AuthenticatedEventArgs("LOGIN"));
         return Task.CompletedTask;
@@ -596,7 +594,7 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
     /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
     public void Authenticate(string userName, string password, CancellationToken cancellationToken = default)
     {
-        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials. Username: {Username}", Constants.LogKey, userName ?? "N/A");
+        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials.", Constants.LogKey);
         this.isAuthenticated = true;
         this.Authenticated?.Invoke(this, new AuthenticatedEventArgs("LOGIN"));
     }
@@ -610,7 +608,7 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
     /// <returns>A task that represents the asynchronous operation.</returns>
     public Task AuthenticateAsync(string userName, string password, CancellationToken cancellationToken = default)
     {
-        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials. Username: {Username}", Constants.LogKey, userName ?? "N/A");
+        this.logger.LogDebug("[{LogKey}] fakesmtpclient - Authenticating with credentials.", Constants.LogKey);
         this.isAuthenticated = true;
         this.Authenticated?.Invoke(this, new AuthenticatedEventArgs("LOGIN"));
         return Task.CompletedTask;
@@ -750,45 +748,6 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
     }
 
     // IMailTransport methods
-    private void LogMessageDetails(MimeMessage message, MailboxAddress sender = null, IEnumerable<MailboxAddress> recipients = null)
-    {
-        var from = sender ?? message.From.Mailboxes.FirstOrDefault();
-        var to = recipients ?? message.To.Mailboxes;
-        var cc = message.Cc.Mailboxes;
-        var bcc = message.Bcc.Mailboxes;
-
-        var sb = new StringBuilder();
-        sb.AppendLine("--- email message ---");
-        sb.AppendLine($"  Message-ID: {message.MessageId}");
-        sb.AppendLine($"  From: {from}");
-        sb.AppendLine($"  To: {string.Join("; ", to.Select(r => r.ToString()))}");
-        if (cc.Any()) sb.AppendLine($"  Cc: {string.Join("; ", cc.Select(r => r.ToString()))}");
-        if (bcc.Any()) sb.AppendLine($"  Bcc: {string.Join("; ", bcc.Select(r => r.ToString()))}");
-        sb.AppendLine($"  Subject: {message.Subject}");
-        sb.AppendLine($"  Date: {message.Date}");
-        sb.AppendLine($"  IsHTML: {!string.IsNullOrEmpty(message.HtmlBody)}");
-        if (this.options.LogMessageBody)
-        {
-            sb.AppendLine($"  TextBody: {(message.TextBody?.Length > this.options.LogMessageBodyLength ? message.TextBody.Substring(0, this.options.LogMessageBodyLength) + "..." : message.TextBody)}");
-            sb.AppendLine($"  HtmlBody: {(message.HtmlBody?.Length > this.options.LogMessageBodyLength ? message.HtmlBody.Substring(0, this.options.LogMessageBodyLength) + "..." : message.HtmlBody)}");
-        }
-
-        if (message.Attachments.SafeAny())
-        {
-            sb.AppendLine($"  Attachments ({message.Attachments.Count()}):");
-            foreach (var attachment in message.Attachments.OfType<MimePart>())
-            {
-                sb.AppendLine($"    - {attachment.FileName ?? "N/A"} ({attachment.ContentType}, {attachment.Content?.Stream?.Length ?? 0} bytes)");
-            }
-        }
-        else
-        {
-            sb.AppendLine("  Attachments: none");
-        }
-
-        this.logger.LogInformation(sb.ToString());
-    }
-
     /// <summary>
     /// Executes the send operation.
     /// </summary>
@@ -920,14 +879,14 @@ public class FakeSmtpClient(ILogger<FakeSmtpClient> logger, FakeSmtpClientOption
         ArgumentNullException.ThrowIfNull(request);
         cancellationToken.ThrowIfCancellationRequested();
 
-        this.logger.LogInformation("[{LogKey}] fakesmtpclient - Send mail message. Subject: {Subject}", Constants.LogKey, request.Message.Subject);
         if (!this.isConnected) this.logger.LogWarning("[{LogKey}] fakesmtpclient - Attempted to send email while not connected.", Constants.LogKey);
         if (!this.isAuthenticated && this.AuthenticationMechanisms.Count != 0) this.logger.LogWarning("[{LogKey}] fakesmtpclient - Attempted to send email while not authenticated (and auth is available).", Constants.LogKey);
 
         var recipients = request.Recipients ?? request.Message.To.Mailboxes.Concat(request.Message.Cc.Mailboxes).Concat(request.Message.Bcc.Mailboxes);
         request.OnStarted(this);
-        this.LogMessageDetails(request.Message, request.Sender, recipients);
-        var result = new SendResult("250 2.0.0 OK: Logged", recipients.ToArray(), []);
+        var accepted = recipients.ToArray();
+        this.logger.LogInformation("[{LogKey}] fake SMTP accepted a message (recipientCount={RecipientCount})", Constants.LogKey, accepted.Length);
+        var result = new SendResult("250 2.0.0 OK: Logged", accepted, []);
         request.OnCompleted(this, result);
         this.MessageSent?.Invoke(this, new MessageSentEventArgs(request, result));
         return result;

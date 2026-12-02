@@ -40,6 +40,7 @@ public static partial class ServiceCollectionExtensions
         services.TryAddSingleton<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.OperationProfilingViewModelBuilder>();
         services.AddSingleton<IAuthorizationMiddlewareResultHandler, DashboardAuthorizationMiddlewareResultHandler>();
         services.AddSignalR();
+        services.AddAntiforgery();
         services.AddNdjsonStreaming();
         services.AddDashboardAuthentication(options);
 

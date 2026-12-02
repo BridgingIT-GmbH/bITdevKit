@@ -517,7 +517,7 @@ Runtime, Operations, Requests, Timeline and Insights share the Profiling page. I
 
 ### <img class="bdk-doc-icon" src="assets/features/health.svg" width="24" height="24" alt=""> Health
 
-The health page is server-rendered and invokes the registered ASP.NET Core health checks through `HealthCheckService` from `Microsoft.Extensions.Diagnostics.HealthChecks`. It does not call a `/healthz` endpoint.
+The health page is server-rendered and invokes the registered ASP.NET Core health checks through `HealthCheckService` from `Microsoft.Extensions.Diagnostics.HealthChecks`. **Health endpoints** links to the host's fixed paths registered through `MapHealthChecks`, such as `/healthz` and `/readyz`. Keep the default endpoint display name for automatic discovery. Each link opens the host's own probe response.
 
 The page shows the overall status, number of registered checks, unhealthy count, total duration, and individual check cards. It has its own content fragment endpoint and refresh controls for updating only the health body.
 

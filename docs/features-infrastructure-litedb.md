@@ -6,7 +6,7 @@
 
 ## Overview
 
-`Infrastructure.LiteDB` contains the LiteDB-specific implementations for DevKit persistence. This is the central guide for their configuration, behavior, examples, and support limits. It covers repositories, bulk insertion, ActiveEntity, the domain-event outbox, change history, Jobs, orchestrations, messaging, queueing, email notifications, document storage, Common Caching, virtual files, permalinks, file monitoring, auditing, profiling, Application Caching, entity permissions, and the broadcasting registry. Blob storage remains deferred. Sequence numbers, event sourcing, legacy JobScheduling, and log-entry persistence are excluded from this extension.
+`Infrastructure.LiteDB` contains the LiteDB-specific implementations for DevKit persistence. This is the central guide for their configuration, behavior, examples, and support limits. It covers repositories, bulk insertion, ActiveEntity, the domain-event outbox, change history, Jobs, orchestrations, messaging, queueing, notifications, document storage, Common Caching, virtual files, permalinks, file monitoring, auditing, profiling, Application Caching, entity permissions, and the broadcasting registry. Blob storage remains deferred. Sequence numbers, event sourcing, legacy JobScheduling, and log-entry persistence are excluded from this extension.
 
 The project name is `Infrastructure.LiteDB`. Its assembly and root namespace are `BridgingIT.DevKit.Infrastructure.LiteDb`.
 
@@ -30,7 +30,7 @@ Register an owned database with `AddLiteDbDatabase`, then select the providers n
 - orchestration snapshots, version checks, signals, timers, leases, history, and administration
 - durable messaging with independent handler progress and an optional outgoing-message outbox
 - durable queues with delayed eligibility, retry, dead letters, and operational controls
-- email notification storage, attachments, delivery claims, and outbox operations
+- shared notification storage, binary parts, delivery claims, and outbox operations
 - exact document keys, conditional writes, expiration, native counts, and key-only paging
 - Common Caching through the existing document-store cache adapters
 - Application Caching with publication fences, chunked payloads, protected readers, metadata queries, quotas, and tracked operations
@@ -398,21 +398,21 @@ Collection names use the `queueing` prefix by default. Queue-name prefixes and s
 
 ## Notifications
 
-```csharp
-using BridgingIT.DevKit.Application.Notifications;
+Register the LiteDB database first as shown in [Basic Usage](#basic-usage). Set `DatabaseName` to the registered name. Configure the shared outbox once and add the transports the host needs.
 
-services.AddNotificationService<EmailMessage>(configure: builder => builder
-	.WithSmtpClient()
-	.WithLiteDbStorageProvider(outbox: new OutboxNotificationEmailOptions()));
+```csharp
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+    .WithLiteDbOutbox(options => options.DatabaseName = "default",
+        configureOutbox: options => options.Immediate = true)
+    .AddEmail(email => email.WithSmtpClient())
+    .AddTransport<PrintMessage, PrintTransport>("print"));
 ```
 
-Configure the selected SMTP transport through the existing notification settings. `WithLiteDbStorageProvider` replaces `INotificationStorageProvider` and `INotificationEmailOutboxService`. Supplying `outbox` options selects `LiteDbNotificationEmailOutboxWorker` with the existing notification email queue and hosted service. Omit them to select persistence and operational APIs without starting that pipeline.
+If the host manages database initialization with `IDatabaseReadyService`, pass the signal name as `databaseReadyName` to `WithLiteDbOutbox`. The store waits for that database before worker startup and rejects operations while initialization is pending.
 
-The provider supports `EmailMessage`, including attachment bytes, content, properties, attempts, and delivery outcomes. Other notification message types return an invalid-input result. The selected `INotificationService<EmailMessage>` performs delivery and persists its resulting status through the storage contract.
+The default collections are `notification_outbox_metadata`, `notification_outbox_payloads`, and `notification_outbox_parts`. All registered types share them. Metadata includes the application correlation ID used for deferred delivery and retries. Native indexes select bounded batches of due notifications, expired leases, and retained history. Each claim and its updates are coordinated within the registered LiteDB database. Use one process per database file. Payloads and individual binary parts are subject to LiteDB's native document size limits.
 
-The worker selects a bounded snapshot of pending identities, then claims each email immediately before delivery. It renews ownership during the send and cancels transport work when renewal loses the claim. Updates and deletes from a claimed email require its current token and an unexpired lease. Expired claims remain recoverable. The worker preserves the existing notification operation behaviors and audit boundaries. A transport must tolerate redelivery after lease expiry or a process stop.
-
-Email outbox operations include filtered queries, body and attachment inspection, statistics, retry, lease release, archive, auto-archive, and purge. Automatic retention and purge skip live claims. Processed-only worker purge selects sent and failed emails directly. It preserves pending emails and live claims without acquiring new leases. Storage deletion archives the email, while explicit purge removes selected records. Attachments share the email's native record and remain subject to the engine's document-size limit. The default collection prefix is `notifications`.
+Use new notification collections when switching from the email-only store. See [Notifications](features-notifications.md) for transport configuration, operator authorization and retention.
 
 ## Documents
 
@@ -720,7 +720,7 @@ Capabilities report `IsShared = false` and `RequiresAdvertisedAddress = false`. 
 
 Unpaged queries and command-local collections default to a maximum of `10000` materialized records. The provider fails explicitly on overflow. Worker eligibility filtering and retention use native bounded selection before reading payloads. Diagnostic filters operate on bounded detached models. Increase the limit deliberately when the local dataset requires it.
 
-Messaging and queueing default to batches of `128`, five delivery attempts, a 30-second lease, 10-second renewal, a 15-second startup delay, and a 30-second polling and retry interval. Renewal must be positive and shorter than the lease. Outgoing application-message capture uses the same settings with no expiration by default. Notification batch and lease settings use `OutboxNotificationEmailOptions`.
+Messaging and queueing default to batches of `128`, five delivery attempts, a 30-second lease, 10-second renewal, a 15-second startup delay, and a 30-second polling and retry interval. Renewal must be positive and shorter than the lease. Outgoing application-message capture uses the same settings with no expiration by default. Notification batch and lease settings use `NotificationOutboxPolicy`.
 
 One application process owns each Direct-mode file. Concurrent workers within that process share the database owner and use separate sessions. A long entity transaction can delay background claims and renewals. Handlers and transports must tolerate retries when ownership expires.
 

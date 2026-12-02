@@ -2,41 +2,25 @@ namespace BridgingIT.DevKit.Application.Notifications;
 
 using BridgingIT.DevKit.Common;
 
-/// <summary>
-/// Sends or queues notification messages of the specified type.
-/// </summary>
-/// <typeparam name="TMessage">The notification message type.</typeparam>
-/// <example>
-/// <code>
-/// var result = await notificationService.SendAsync(
-///     new EmailMessage
-///     {
-///         Id = Guid.NewGuid(),
-///         To = ["alice@example.com"],
-///         Subject = "Todo created",
-///         Body = "Your todo item is ready."
-///     },
-///     new NotificationSendOptions { SendImmediately = true },
-///     cancellationToken);
-/// </code>
-/// </example>
-public interface INotificationService<TMessage>
-    where TMessage : class, INotificationMessage
+/// <summary>Submits one typed notification and reads its durable delivery state.</summary>
+/// <example><code>var result = await notifications.QueueAsync(message, cancellationToken);</code></example>
+public interface INotificationService<TMessage> where TMessage : class, INotificationMessage
 {
-    /// <summary>
-    /// Sends the message immediately or persists it to the outbox, depending on the supplied options and configuration.
-    /// </summary>
-    /// <param name="message">The notification message to process.</param>
-    /// <param name="options">The send options that control immediate delivery behavior.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The operation result.</returns>
-    Task<Result> SendAsync(TMessage message, NotificationSendOptions options, CancellationToken cancellationToken);
+    /// <summary>Commits a notification and its delivery window to the outbox.</summary>
+    /// <example><code>await notifications.QueueAsync(message, new(NotBeforeUtc: start), cancellationToken);</code></example>
+    Task<Result<NotificationReceipt>> QueueAsync(
+        TMessage message, NotificationQueueOptions options = null, CancellationToken cancellationToken = default);
 
-    /// <summary>
-    /// Persists the message to the configured notification outbox without forcing an immediate send.
-    /// </summary>
-    /// <param name="message">The notification message to queue.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The operation result.</returns>
-    Task<Result> QueueAsync(TMessage message, CancellationToken cancellationToken);
+    /// <summary>Commits a notification using the default delivery window.</summary>
+    /// <example><code>await notifications.QueueAsync(message, cancellationToken);</code></example>
+    Task<Result<NotificationReceipt>> QueueAsync(TMessage message, CancellationToken cancellationToken) =>
+        this.QueueAsync(message, null, cancellationToken);
+
+    /// <summary>Reads delivery metadata for an ID of this message type.</summary>
+    /// <example><code>await notifications.GetStatusAsync(messageId, cancellationToken);</code></example>
+    Task<Result<NotificationStatus>> GetStatusAsync(Guid messageId, CancellationToken cancellationToken = default);
+
+    /// <summary>Stops pending delivery of this type and preserves an unknown outcome that triggered an automatic retry.</summary>
+    /// <example><code>await notifications.CancelAsync(messageId, cancellationToken);</code></example>
+    Task<Result> CancelAsync(Guid messageId, CancellationToken cancellationToken = default);
 }

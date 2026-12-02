@@ -15,11 +15,13 @@ using DevKit.Infrastructure.Notifications;
 using Domain.Model;
 using Microsoft.EntityFrameworkCore;
 
+/// <summary>Exposes the core module's entities and shared DevKit stores.</summary>
+/// <example><code>var context = services.GetRequiredService&lt;CoreDbContext&gt;();</code></example>
 public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     ModuleDbContextBase(options),
     IOutboxDomainEventContext,
     IMessagingContext,
-    INotificationEmailContext,
+    INotificationOutboxContext,
     IQueueingContext,
     IOrchestrationContext,
     IEntityPermissionContext,
@@ -36,9 +38,9 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
 
     public DbSet<BrokerMessage> BrokerMessages { get; set; }
 
-    public DbSet<EmailMessageEntity> NotificationsEmails { get; set; }
-
-    public DbSet<EmailMessageAttachmentEntity> NotificationsEmailAttachments { get; set; }
+    /// <summary>Stores metadata and content for all queued notification types.</summary>
+    /// <example><code>var rows = context.NotificationOutbox;</code></example>
+    public DbSet<NotificationOutboxEntity> NotificationOutbox { get; set; }
 
     public DbSet<QueueMessage> QueueMessages { get; set; }
 

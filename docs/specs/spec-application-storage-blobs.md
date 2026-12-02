@@ -1472,17 +1472,16 @@ public sealed class StorageBlobChunk
 
 ## EF Core Indexes
 
-Recommended indexes:
+The annotated model declares the following keys and indexes.
 
 ```text
-StorageBlob(ContainerHash, NameHash) unique
-StorageBlob(Container, Name)
-StorageBlob(Container, Name) for prefix listing if supported by provider/database
-StorageBlobChunk(BlobId, Index) unique
-StorageBlob(LeaseAcquiredUntil)
+StorageBlob(ContainerHash, NameHash) unique index
+StorageBlob(Container, Name) prefix listing index
+StorageBlob(ExpiresAt) retention index
+StorageBlobChunk(BlobId, Index) primary key
 ```
 
-The exact index shape can follow existing Document Storage conventions where applicable.
+The two lookup hash properties hold hexadecimal SHA-256 strings in C#. The attached configuration stores them as full 32-byte digests in relational databases. Lease acquisition uses the blob's primary key and checks its version and lease timestamp on that row.
 
 ## EF Core Upload Strategy
 

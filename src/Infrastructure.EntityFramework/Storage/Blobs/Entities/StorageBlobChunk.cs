@@ -24,6 +24,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 /// </example>
 [Table("__Storage_BlobChunks")]
 [EntityTypeConfiguration(typeof(BlobRowIdConfiguration.Chunk))]
+// The composite key supports ordered reads by blob ID and the inline join on chunk zero.
 [PrimaryKey(nameof(BlobId), nameof(Index))]
 public sealed class StorageBlobChunk
 {

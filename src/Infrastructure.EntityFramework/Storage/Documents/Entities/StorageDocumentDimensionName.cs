@@ -10,6 +10,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 /// <summary>A scoped, database-generated identity for an immutable document dimension name.</summary>
 /// <example><code>var names = await context.Set&lt;StorageDocumentDimensionName&gt;().AsNoTracking().Take(10).ToListAsync();</code></example>
 [Table("__Storage_DocumentDimensionNames")]
+// Binary scope and name digests locate one dictionary entry. The original names verify identity.
 [Index(nameof(ScopeHash), nameof(NameHash), IsUnique = true)]
 public sealed class StorageDocumentDimensionName
 {

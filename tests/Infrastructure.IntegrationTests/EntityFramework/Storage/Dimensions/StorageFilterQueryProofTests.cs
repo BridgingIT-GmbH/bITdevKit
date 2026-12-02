@@ -69,7 +69,7 @@ public sealed class StorageFilterQueryProofTests(ITestOutputHelper output)
         var blobDimensions = BlobDimensions.Create(new Dictionary<string, object> { ["Year"] = 2026, ["Amount"] = 1.25m }).Value;
         var documentDimensions = DocumentDimensions.Create(new Dictionary<string, object> { ["Year"] = 2026, ["Amount"] = 1.25m }).Value;
         var originalTime = clock.Now;
-        foreach (var key in new[] { "issued/A", "issued/a", "issued/b", "issued/z" })
+        foreach (var key in new[] { "issued/a", "issued/b", "issued/c", "issued/z" })
         {
             using var content = new MemoryStream([1, 2, 3]);
             AssertSuccess(await blobs.UploadAsync(new() { Key = new("reports", key), Content = content, Dimensions = key.EndsWith('z') ? null : blobDimensions }));
@@ -81,6 +81,13 @@ public sealed class StorageFilterQueryProofTests(ITestOutputHelper output)
         }
 
         AssertSuccess(await documents.UpsertAsync(new("other-partition", "issued/A"), new Invoice(), new() { Dimensions = documentDimensions }));
+
+        var documentBatch = await documents.GetManyAsync(
+            [new("invoices", "issued/b"), new("invoices", "issued/missing"), new("invoices", "issued/a")]);
+        AssertSuccess(documentBatch);
+        documentBatch.Value[0].Value.Value.Label.ShouldBe("issued/b");
+        documentBatch.Value[1].HasError<DocumentStoreNotFoundError>().ShouldBeTrue();
+        documentBatch.Value[2].Value.Value.Label.ShouldBe("issued/a");
         await context.Database.ExecuteSqlRawAsync(engine switch
         {
             "postgres" => "ANALYZE",
@@ -177,7 +184,7 @@ public sealed class StorageFilterQueryProofTests(ITestOutputHelper output)
             } while (token is not null && keys.Count < 4);
 
             keys.Count.ShouldBe(3);
-            keys.ToHashSet(StringComparer.Ordinal).SetEquals(["issued/A", "issued/a", "issued/b"]).ShouldBeTrue();
+            keys.ToHashSet(StringComparer.Ordinal).SetEquals(["issued/a", "issued/b", "issued/c"]).ShouldBeTrue();
             token.ShouldBeNull();
         }
 

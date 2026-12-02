@@ -31,8 +31,11 @@ public sealed partial class StorageDimensionsDatabaseProofTests
         {
             for (var index = start; index < start + 1000; index++)
             {
-                var blob = new StorageBlob { Container = "archive", ContainerHash = "container", Name = "b" + index.ToString("D8"), NameHash = "b" + index };
-                var document = new StorageDocument { Id = Guid.CreateVersion7(), Type = "invoice", TypeHash = "type", PartitionKey = "p", PartitionKeyHash = "partition", RowKey = "d" + index.ToString("D8"), RowKeyHash = "d" + index };
+                var suffix = index.ToString("D8");
+                var blobName = "b" + suffix;
+                var rowKey = "d" + suffix;
+                var blob = new StorageBlob { Container = "archive", ContainerHash = HashHelper.ComputeSha256("archive"), Name = blobName, NameHash = HashHelper.ComputeSha256(blobName) };
+                var document = new StorageDocument { Id = Guid.CreateVersion7(), Type = "invoice", TypeHash = HashHelper.ComputeSha256("invoice"), PartitionKey = "p", PartitionKeyHash = HashHelper.ComputeSha256("p"), RowKey = rowKey, RowKeyHash = HashHelper.ComputeSha256(rowKey) };
                 sut.AddRange(blob, document);
                 for (var slot = 0; slot < 8; slot++)
                 {

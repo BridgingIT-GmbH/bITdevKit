@@ -53,8 +53,8 @@ public sealed partial class StorageDimensionsDatabaseProofTests
 
             var blobName = new StorageBlobDimensionName { Scope = "archive", ScopeHash = SHA256.HashData("archive"u8), Name = "amount", NameHash = SHA256.HashData("AMOUNT"u8) };
             var docName = new StorageDocumentDimensionName { Scope = "invoice", ScopeHash = SHA256.HashData("invoice"u8), Name = "amount", NameHash = SHA256.HashData("AMOUNT"u8) };
-            var blob = new StorageBlob { Container = "archive", ContainerHash = "container", Name = "invoice.pdf", NameHash = "name" };
-            var doc = new StorageDocument { Type = "invoice", TypeHash = "type", PartitionKey = "p", PartitionKeyHash = "partition", RowKey = "r", RowKeyHash = "row" };
+            var blob = new StorageBlob { Container = "archive", ContainerHash = HashHelper.ComputeSha256("archive"), Name = "invoice.pdf", NameHash = HashHelper.ComputeSha256("invoice.pdf") };
+            var doc = new StorageDocument { Type = "invoice", TypeHash = HashHelper.ComputeSha256("invoice"), PartitionKey = "p", PartitionKeyHash = HashHelper.ComputeSha256("p"), RowKey = "r", RowKeyHash = HashHelper.ComputeSha256("r") };
             var blobValue = new StorageBlobDimension { Owner = blob, Name = blobName, ValueType = BlobDimensionValueType.Decimal, DecimalValue = 1.000000m };
             var docValue = new StorageDocumentDimension { Owner = doc, Name = docName, ValueType = DocumentDimensionValueType.Decimal, DecimalValue = 1.000000m };
             sut.AddRange(blobValue, docValue);

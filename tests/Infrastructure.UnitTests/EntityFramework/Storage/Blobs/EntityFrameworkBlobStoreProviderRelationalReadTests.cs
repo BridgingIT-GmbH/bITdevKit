@@ -490,7 +490,8 @@ public sealed class EntityFrameworkBlobStoreProviderRelationalReadTests : IDispo
         this.counter.Reset();
 
         // Act
-        var result = await sut.DownloadBytesManyAsync(keys, new BlobBytesDownloadManyOptions { MaxDegreeOfParallelism = 3 });
+        // All test scopes share one SQLite connection. Execute the batches serially to count their queries.
+        var result = await sut.DownloadBytesManyAsync(keys, new BlobBytesDownloadManyOptions { MaxDegreeOfParallelism = 1 });
 
         // Assert
         result.IsSuccess.ShouldBeTrue();

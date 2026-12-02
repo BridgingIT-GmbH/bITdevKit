@@ -1,14 +1,18 @@
 namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework;
 
+using System.Data.Common;
 using Application.Storage;
 using Infrastructure.EntityFramework;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.Data.Sqlite;
 
 /// <summary>Verifies the relational Dimension schema and the Cosmos document model.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~StorageDimensionsSchemaProofTests</code></example>
 public class StorageDimensionsSchemaProofTests
 {
+    /// <summary>Checks that entity annotations discover the same storage schema on all relational providers.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~AnnotationsOnlyModels_CombinedFeatures_DiscoverKeysAndIndexes</code></example>
     [Theory]
     [InlineData("sqlite")]
     [InlineData("sqlserver")]
@@ -41,11 +45,77 @@ public class StorageDimensionsSchemaProofTests
 
         sut.Database.GenerateCreateScript().ShouldContain("__Storage_BlobDimensionNames");
         sut.Database.GenerateCreateScript().ShouldContain("__Storage_DocumentDimensions");
+        var blobOwner = sut.Model.FindEntityType(typeof(StorageBlob));
         var owner = sut.Model.FindEntityType(typeof(StorageDocument));
+        string[] blobHashes = [nameof(StorageBlob.ContainerHash), nameof(StorageBlob.NameHash)];
+        string[] documentHashes = [nameof(StorageDocument.TypeHash), nameof(StorageDocument.PartitionKeyHash), nameof(StorageDocument.RowKeyHash)];
+        var columnType = engine switch
+        {
+            "sqlserver" => "binary(32)",
+            "postgres" => "bytea",
+            _ => "BLOB"
+        };
+        var hash = HashHelper.ComputeSha256("lookup-54");
+        var schema = sut.Database.GenerateCreateScript();
+        VerifyLookupIndex(blobOwner, blobHashes, columnType, hash, schema);
+        VerifyLookupIndex(owner, documentHashes, columnType, hash, schema);
+        blobOwner.FindProperty(nameof(StorageBlob.LeaseAcquiredUntil)).ShouldNotBeNull();
+        blobOwner.GetIndexes().Any(index => index.Properties.Select(property => property.Name)
+            .SequenceEqual([nameof(StorageBlob.LeaseAcquiredUntil)])).ShouldBeFalse();
+        blobOwner.GetIndexes().Any(index => index.Properties.Select(property => property.Name)
+            .SequenceEqual([nameof(StorageBlob.ExpiresAt)])).ShouldBeTrue();
+        owner.GetIndexes().Any(index => index.Properties.Select(property => property.Name)
+            .SequenceEqual([nameof(StorageDocument.TypeHash), nameof(StorageDocument.ExpiresAtUnixMilliseconds)])).ShouldBeTrue();
+
+        var hashes = new[] { hash, HashHelper.ComputeSha256("another-key") };
+        using var blobQuery = sut.StorageBlobs
+            .Where(row => row.ContainerHash == hash && hashes.Contains(row.NameHash))
+            .Select(row => row.Id).CreateDbCommand();
+        using var documentQuery = sut.StorageDocuments
+            .Where(row => row.TypeHash == hash && row.PartitionKeyHash == hash && string.Compare(row.RowKeyHash, hash) > 0)
+            .Select(row => row.Id).CreateDbCommand();
+        foreach (var command in new[] { blobQuery, documentQuery })
+        {
+            command.Parameters.Count.ShouldBeGreaterThan(0);
+            foreach (DbParameter parameter in command.Parameters)
+            {
+                (parameter.Value is byte[] { Length: 32 } or byte[][] { Length: 2 }).ShouldBeTrue();
+            }
+        }
+
+        blobQuery.CommandText.ShouldContain(engine switch
+        {
+            "sqlserver" => "[NameHash] IN",
+            "postgres" => "\"NameHash\" = ANY",
+            _ => "\"NameHash\" IN"
+        });
+        documentQuery.CommandText.ShouldContain(engine == "sqlserver" ? "[RowKeyHash] >" : "\"RowKeyHash\" >");
         var visibility = owner.GetIndexes().Single(index => index.Properties.Select(property => property.Name).SequenceEqual(
             [nameof(StorageDocument.TypeHash), nameof(StorageDocument.Type), nameof(StorageDocument.Id), nameof(StorageDocument.ExpiresAtUnixMilliseconds)]));
         visibility.GetFilter().ShouldBeNull();
         sut.Database.GenerateCreateScript().ShouldContain(visibility.GetDatabaseName());
+    }
+
+    private static void VerifyLookupIndex(IEntityType entity, string[] properties, string columnType, string hash, string schema)
+    {
+        foreach (var name in properties)
+        {
+            var property = entity.FindProperty(name);
+            property.ClrType.ShouldBe(typeof(string));
+            property.GetColumnType().ShouldBe(columnType);
+            property.IsNullable.ShouldBeFalse();
+            var converter = property.GetValueConverter();
+            converter.ProviderClrType.ShouldBe(typeof(byte[]));
+            var digest = converter.ConvertToProvider(hash).ShouldBeOfType<byte[]>();
+            digest.Length.ShouldBe(32);
+            digest[0].ShouldBe((byte)0);
+            converter.ConvertFromProvider(digest).ShouldBe(hash);
+        }
+
+        var index = entity.GetIndexes().Single(candidate =>
+            candidate.Properties.Select(property => property.Name).SequenceEqual(properties));
+        index.IsUnique.ShouldBeTrue();
+        schema.ShouldContain(index.GetDatabaseName());
     }
 
     /// <summary>Checks that the Cosmos model keeps its conventional document key and excludes Dimension entities.</summary>
@@ -76,6 +146,14 @@ public class StorageDimensionsSchemaProofTests
         context.Model.FindEntityType(typeof(StorageDocumentDimensionName)).ShouldBeNull();
         key.ClrType.ShouldBe(expectedKey.ClrType);
         key.GetValueConverter().ShouldBeNull();
+        foreach (var name in new[] { nameof(StorageDocument.TypeHash), nameof(StorageDocument.PartitionKeyHash), nameof(StorageDocument.RowKeyHash) })
+        {
+            var hash = sut.FindProperty(name);
+            hash.GetValueConverter().ShouldBeNull();
+            hash.GetTypeMapping().Converter.ShouldBeNull();
+            hash.GetMaxLength().ShouldBe(64);
+        }
+
         CosmosPropertyExtensions.GetJsonPropertyName(key).ShouldBe(CosmosPropertyExtensions.GetJsonPropertyName(expectedKey));
         var converterType = key.GetTypeMapping().Converter?.GetType();
         converterType.ShouldBe(expectedKey.GetTypeMapping().Converter?.GetType());
@@ -94,7 +172,7 @@ public class StorageDimensionsSchemaProofTests
         await using var sut = new DocumentContext(options);
         await sut.Database.EnsureCreatedAsync();
         var name = new StorageDocumentDimensionName { Scope = "invoice", ScopeHash = new byte[32], Name = "amount", NameHash = new byte[32] };
-        var owner = new StorageDocument { Type = "invoice", TypeHash = "type", PartitionKey = "p", PartitionKeyHash = "p", RowKey = "r", RowKeyHash = "r" };
+        var owner = new StorageDocument { Type = "invoice", TypeHash = HashHelper.ComputeSha256("invoice"), PartitionKey = "p", PartitionKeyHash = HashHelper.ComputeSha256("p"), RowKey = "r", RowKeyHash = HashHelper.ComputeSha256("r") };
         var value = new StorageDocumentDimension { Owner = owner, Name = name, ValueType = DocumentDimensionValueType.Decimal, DecimalValue = 1.000000m };
         sut.Add(value);
         await sut.SaveChangesAsync();

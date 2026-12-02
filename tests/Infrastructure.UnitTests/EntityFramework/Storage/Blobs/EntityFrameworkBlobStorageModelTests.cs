@@ -125,7 +125,7 @@ public sealed class EntityFrameworkBlobStorageModelTests
         // Assert
         uniqueHashIndex.ShouldNotBeNull();
         prefixIndex.ShouldNotBeNull();
-        leaseIndex.ShouldNotBeNull();
+        leaseIndex.ShouldBeNull();
         expiresAtIndex.ShouldNotBeNull();
     }
 

@@ -12,15 +12,20 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 /// <example><code>modelBuilder.ApplyConfiguration(new BlobRowIdConfiguration.Owner());</code></example>
 public static class BlobRowIdConfiguration
 {
-    /// <summary>Maps the blob primary key to fixed-width UUID text and preserves application-generated IDs.</summary>
+    /// <summary>Maps blob row IDs and binary lookup hashes.</summary>
     /// <example><code>modelBuilder.ApplyConfiguration(new BlobRowIdConfiguration.Owner());</code></example>
     public sealed class Owner : IEntityTypeConfiguration<StorageBlob>
     {
-        /// <summary>Stores the blob ID as lowercase UUID text in a <c>char(32)</c> column.</summary>
+        /// <summary>Stores UUIDv7 IDs as lowercase hexadecimal text and lookup hashes as binary digests.</summary>
         /// <param name="builder">The builder for the blob owner entity.</param>
         /// <example><code>new BlobRowIdConfiguration.Owner().Configure(modelBuilder.Entity&lt;StorageBlob&gt;());</code></example>
         public void Configure(EntityTypeBuilder<StorageBlob> builder)
-            => StorageRowIdConfiguration.Configure(builder.Property(row => row.Id)).ValueGeneratedNever();
+        {
+            // The UUIDv7 timestamp leads the stored text. The optional bytewise collation fixes its sort order.
+            StorageRowIdConfiguration.Configure(builder.Property(row => row.Id)).ValueGeneratedNever();
+            StorageLookupHashConfiguration.Configure(builder.Property(row => row.ContainerHash));
+            StorageLookupHashConfiguration.Configure(builder.Property(row => row.NameHash));
+        }
     }
 
     /// <summary>Maps the chunk's blob foreign key to the same fixed-width UUID text as the owner key.</summary>

@@ -25,9 +25,11 @@ using System.Text.Json;
 /// </example>
 [Table("__Storage_Blobs")]
 [EntityTypeConfiguration(typeof(BlobRowIdConfiguration.Owner))]
+// Exact lookups use the compact binary digest pair.
 [Index(nameof(ContainerHash), nameof(NameHash), IsUnique = true)]
+// Container and name support prefix listing.
 [Index(nameof(Container), nameof(Name))]
-[Index(nameof(LeaseAcquiredUntil))]
+// Retention discovers due rows by expiration. Lease acquisition checks one row by primary key.
 [Index(nameof(ExpiresAt))]
 public sealed class StorageBlob
 {
@@ -49,7 +51,7 @@ public sealed class StorageBlob
     public const int MaximumNameLength = 2048;
 
     /// <summary>
-    /// Defines the fixed maximum length for SHA-256 lookup hashes without the algorithm prefix.
+    /// Defines the length of the CLR hexadecimal SHA-256 digest without the algorithm prefix.
     /// </summary>
     public const int MaximumLookupHashLength = 64;
 
@@ -120,7 +122,7 @@ public sealed class StorageBlob
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the SHA-256 lookup hash for <see cref="Container" />.
+    /// Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary, for <see cref="Container" />.
     /// </summary>
     /// <example>
     /// <code>
@@ -128,11 +130,10 @@ public sealed class StorageBlob
     /// </code>
     /// </example>
     [Required]
-    [MaxLength(MaximumLookupHashLength)]
     public string ContainerHash { get; set; }
 
     /// <summary>
-    /// Gets or sets the SHA-256 lookup hash for <see cref="Name" />.
+    /// Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary, for <see cref="Name" />.
     /// </summary>
     /// <example>
     /// <code>
@@ -140,7 +141,6 @@ public sealed class StorageBlob
     /// </code>
     /// </example>
     [Required]
-    [MaxLength(MaximumLookupHashLength)]
     public string NameHash { get; set; }
 
     /// <summary>

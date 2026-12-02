@@ -11,7 +11,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 /// <example><code>var page = await context.Set&lt;StorageBlobDimension&gt;().AsNoTracking().Where(row =&gt; row.NameId == nameId).Take(100).ToListAsync();</code></example>
 [Table("__Storage_BlobDimensions")]
 [EntityTypeConfiguration(typeof(BlobRowIdConfiguration.Dimension))]
+// One value per owner and Dimension name.
 [PrimaryKey(nameof(BlobId), nameof(NameId))]
+// Typed indexes support value predicates and return the owner ID for the membership query.
 [Index(nameof(NameId), nameof(ValueType), nameof(IntegralValue), nameof(BlobId))]
 [Index(nameof(NameId), nameof(ValueType), nameof(DecimalValue), nameof(BlobId))]
 [Index(nameof(NameId), nameof(ValueType), nameof(StringValue), nameof(BlobId))]

@@ -782,9 +782,9 @@ Both columns inherit the database default collation. To guarantee UUIDv7 timesta
 
 The model uses an index on `(TypeHash, PartitionKey, RowKey)` for keyset paging. To reduce expiration index storage, call `modelBuilder.ApplyDocumentStoreConfiguration()` in `OnModelCreating` when creating the schema. It filters the `(TypeHash, ExpiresAtUnixMilliseconds)` index to rows with an expiration. Either model can use the row ID collation independently.
 
-EF key paging follows the database collation. The provider uses the key hashes to order ties and seek past the last key without skipping a distinct key that compares equal. The existing schema and continuation token format support this ordering. Restart an in-progress traversal after upgrading if it needs to include every key in a group that compares equal.
+EF key paging follows the database collation. The provider uses the key hashes to order ties and seek past the last key without skipping a distinct key that compares equal. The continuation token carries the last logical key. Restart an in-progress traversal after upgrading if it needs to include every key in a group that compares equal.
 
-See the [Appendix A: Performance and scaling](#appendix-a-performance-and-scaling).
+See [Appendix A: Performance and scaling](#appendix-a-performance-and-scaling) for measurements and the [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) for the fresh schema and its indexes.
 
 ### <img class="bdk-doc-icon" src="assets/features/provider-azure-blob.svg" width="24" height="24" alt=""> Azure Blob
 
@@ -855,6 +855,8 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 <a id="appendix-a-read-performance-and-scaling"></a>
 
 ## Appendix A: Performance and scaling
+
+These measurements predate the binary lookup hash mapping. The [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) describes the current schema.
 
 **Selective Dimension reads remained in the tens of milliseconds at one million documents.** Their latency grew much more slowly than the number of stored records in these measurements. Native plans for selective indexed value filters located matching keys without scanning every parent record.
 
@@ -1046,3 +1048,18 @@ xychart-beta
 Native 100-item batches amortized the cost of individual calls. At one million records with three Dimensions, adds completed in 58.2 ms p95 on SQL Server and 36.0 ms on PostgreSQL; updates took 50.0 and 57.0 ms. PostgreSQL bulk-update p95 rose about 1.5 to 1.9 times as the collection grew 100 times. SQL Server's three-Dimension 100k point was slower than both other sizes. Its three slowest calls occurred in the final repetition. An independent 100k repeat gave 60.6 ms p95 for adds and 47.5 ms for updates; the original plotted results are retained. The cause of that slow phase was not established. Write latency varied at the same collection size, so treat these results as an observed range rather than a fixed curve.
 
 Write p95 uses 500 single calls or 50 complete groups across five repetitions after warm-up. Caches remain active. Group tails are indicative because they have fewer samples. Input preparation, persistent verification and insert cleanup are outside timing; rates cover provider/client call time, not full application capacity. The same resource budget described above applies. SQL Server used MAXDOP 1 and EF `MinBatchSize(1)`. Larger payloads, more Dimensions and competing work are outside this write study.
+
+## Appendix B: EF Core database schema and indexes
+
+EF discovers the storage mappings from the entity annotations. For a fresh relational database, use the normal schema creation flow for the context. `StorageDocument` keeps hexadecimal SHA-256 lookup hashes in C#. Its attached configuration stores each digest as 32 bytes. SQL Server uses `binary(32)`, PostgreSQL uses `bytea`, and SQLite uses `BLOB`. The unique `(TypeHash, PartitionKeyHash, RowKeyHash)` index supports exact and compiled batch reads. The hash portion of its SQL Server key takes 96 bytes instead of 384 bytes with Unicode hex text. These figures exclude row locators and page overhead.
+
+Four other owner indexes also use the compact `TypeHash` column.
+
+- `(TypeHash, PartitionKeyHash, RowKey)` supports partition-scoped listing by row key and prefix.
+- `(TypeHash, PartitionKey, RowKey)` supports type-wide keyset paging. The provider uses the hashes to break ties between raw keys that compare equal under the database collation.
+- `(TypeHash, ExpiresAtUnixMilliseconds)` supports type-scoped retention. The optional filter from `ApplyDocumentStoreConfiguration()` limits index entries to documents with an expiration.
+- `(TypeHash, Type, Id, ExpiresAtUnixMilliseconds)` covers owner scope and visibility checks for Dimension queries.
+
+Document IDs are UUIDv7 values with the timestamp at the start of the stored lowercase hexadecimal ID. The optional `UseDocumentRowIdCollation` mapping gives these IDs timestamp order across distinct milliseconds. The Dimension dictionary uses a unique index on its binary scope and name hashes. The value table stores one value per owner and Dimension name. Its typed indexes support filtering owners by numeric or text values.
+
+The hash-key widths follow from the column types. The effect on query latency and write throughput is pending a benchmark rerun.

@@ -15,9 +15,13 @@ using System.Text.Json;
 /// <example><code>var document = new StorageDocument { Type = "invoice", PartitionKey = "sales", RowKey = "1001" };</code></example>
 [Table("__Storage_Documents")]
 [EntityTypeConfiguration(typeof(DocumentRowIdConfiguration.Owner))]
+// Exact lookups and batch reads use the compact digest tuple.
 [Index(nameof(TypeHash), nameof(PartitionKeyHash), nameof(RowKeyHash), IsUnique = true)]
+// Partition-scoped listing uses the leading hashes and a range on the raw row key.
 [Index(nameof(TypeHash), nameof(PartitionKeyHash), nameof(RowKey))]
+// Type-wide paging seeks on raw keys. Hashes distinguish collation-equivalent keys in the query.
 [Index(nameof(TypeHash), nameof(PartitionKey), nameof(RowKey))]
+// Retention discovers expired documents within a type.
 [Index(nameof(TypeHash), nameof(ExpiresAtUnixMilliseconds))]
 // Cover scoped Dimension membership and visibility without fetching the content row.
 [Index(nameof(TypeHash), nameof(Type), nameof(Id), nameof(ExpiresAtUnixMilliseconds))]
@@ -52,10 +56,10 @@ public class StorageDocument
     public string Type { get; set; }
 
     /// <summary>
-    /// Gets or sets the SHA-256 lookup hash for <see cref="Type" />.
+    /// Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <see cref="Type" />.
     /// </summary>
+    /// <example><code>document.TypeHash = HashHelper.ComputeSha256(document.Type);</code></example>
     [Required]
-    [MaxLength(64)]
     public string TypeHash { get; set; }
 
     /// <summary>
@@ -66,10 +70,10 @@ public class StorageDocument
     public string PartitionKey { get; set; }
 
     /// <summary>
-    /// Gets or sets the SHA-256 lookup hash for <see cref="PartitionKey" />.
+    /// Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <see cref="PartitionKey" />.
     /// </summary>
+    /// <example><code>document.PartitionKeyHash = HashHelper.ComputeSha256(document.PartitionKey);</code></example>
     [Required]
-    [MaxLength(64)]
     public string PartitionKeyHash { get; set; }
 
     /// <summary>
@@ -80,10 +84,10 @@ public class StorageDocument
     public string RowKey { get; set; }
 
     /// <summary>
-    /// Gets or sets the SHA-256 lookup hash for <see cref="RowKey" />.
+    /// Gets or sets the hexadecimal SHA-256 lookup hash, stored as binary by relational providers, for <see cref="RowKey" />.
     /// </summary>
+    /// <example><code>document.RowKeyHash = HashHelper.ComputeSha256(document.RowKey);</code></example>
     [Required]
-    [MaxLength(64)]
     public string RowKeyHash { get; set; }
 
     /// <summary>

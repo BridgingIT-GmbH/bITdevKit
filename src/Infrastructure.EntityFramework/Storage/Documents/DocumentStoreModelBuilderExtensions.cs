@@ -71,7 +71,7 @@ public static class DocumentStoreModelBuilderExtensions
         return modelBuilder;
     }
 
-    /// <summary>Excludes relational Dimensions and restores the provider's GUID mapping in a Cosmos document model.</summary>
+    /// <summary>Excludes relational Dimensions and restores the Cosmos document ID and text lookup hashes.</summary>
     /// <param name="modelBuilder">The Cosmos context model builder.</param>
     /// <returns>The model builder for chaining.</returns>
     /// <remarks>Call only for Cosmos. SQL providers discover Dimensions through annotations.</remarks>
@@ -89,6 +89,14 @@ public static class DocumentStoreModelBuilderExtensions
         id.SetMaxLength(null);
         id.SetIsUnicode(null);
         id.SetIsFixedLength(null);
+
+        foreach (var name in new[] { nameof(StorageDocument.TypeHash), nameof(StorageDocument.PartitionKeyHash), nameof(StorageDocument.RowKeyHash) })
+        {
+            var hash = document.Property<string>(name).Metadata;
+            hash.SetValueConverter((ValueConverter)null);
+            hash.SetMaxLength(64);
+            hash.SetIsFixedLength(null);
+        }
 
         return modelBuilder;
     }

@@ -824,7 +824,7 @@ Keep chaos behavior opt-in. Do not enable it for normal production traffic unles
 
 ## Entity Framework context
 
-An EF Core context used for blob storage must implement `IBlobStoreContext`. Consuming applications own their migrations.
+An EF Core context used for blob storage must implement `IBlobStoreContext`. Consuming applications own their migrations. See the [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) for the fresh schema and its indexes.
 
 Entity annotations map `StorageBlob.Id`, `StorageBlobChunk.BlobId`, and `StorageBlobDimension.BlobId` from C# `Guid` values to `char(32)` columns with lowercase hexadecimal values. EF applies the mapping when it discovers the entities. New row IDs are UUIDv7, and the columns use the database's default collation.
 
@@ -1880,6 +1880,8 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 
 ## Appendix A: Performance and scaling
 
+These measurements predate the binary lookup hash mapping. The [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) describes the current schema.
+
 **Selective Dimension reads remained in the tens of milliseconds at one million blobs.** Their latency grew much more slowly than the number of stored records in these measurements. Native plans for selective indexed value filters located matching keys without scanning every parent record.
 
 ### Read by key
@@ -2074,3 +2076,17 @@ xychart-beta
 At one million blobs with three Dimensions, `UploadManyAsync` completed 100 adds in 306.5 ms p95 on SQL Server and 223.2 ms on PostgreSQL. Content-update groups took 342.6 and 225.1 ms. Across the million-record variants, four workers finished groups about three to four times faster than sequential uploads.
 
 Write p95 uses 500 single calls or 50 complete groups across five repetitions after warm-up. Caches remain active. Group tails are indicative because they have fewer samples. Input preparation, persistent verification and insert cleanup are outside timing; rates cover provider/client call time, not full application capacity. The same resource budget described above applies. SQL Server used MAXDOP 1 and EF `MinBatchSize(1)`. Larger payloads, more Dimensions and competing work are outside this write study.
+
+## Appendix B: EF Core database schema and indexes
+
+EF discovers the storage mappings from the entity annotations. For a fresh relational database, use the normal schema creation flow for the context. `StorageBlob` keeps hexadecimal SHA-256 lookup hashes in C#. Its attached configuration stores each digest as 32 bytes. SQL Server uses `binary(32)`, PostgreSQL uses `bytea`, and SQLite uses `BLOB`. The unique `(ContainerHash, NameHash)` index supports exact and batched lookups. The hash portion of its SQL Server key takes 64 bytes instead of 256 bytes with Unicode hex text. These figures exclude row locators and page overhead.
+
+The `(Container, Name)` index supports listing by container and name prefix. The provider also uses the name hash to break paging ties between names that compare equal under the database collation. The original container and name stay in their text columns for listing and identity checks.
+
+Blob IDs are UUIDv7 values with the timestamp at the start of the stored lowercase hexadecimal ID. The optional [bytewise collation](#optional-uuidv7-ordering) gives these IDs timestamp order across distinct milliseconds. The chunk primary key on `(BlobId, Index)` supports ordered chunk reads and the join to chunk zero. Small blobs can be read with one owner-and-chunk query. Compiled batch queries look up multiple names in one container per query.
+
+The `ExpiresAt` index lets retention find due blobs. Lease acquisition addresses one blob by primary key and checks its version and lease timestamp. The fresh schema omits a separate `LeaseAcquiredUntil` index, which saves index maintenance on lease acquisition and release.
+
+The Dimension dictionary uses a unique index on the binary scope and name digests. The value table stores one value per blob and Dimension name. Typed indexes on the Dimension name, value type, value, and blob ID support filtering owners by numeric or text values.
+
+The hash-key widths follow from the column types. The effect on query latency and write throughput is pending a benchmark rerun.

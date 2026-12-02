@@ -53,7 +53,8 @@ public sealed partial class StorageDimensionsDatabaseProofTests
 
         var documentResolver = new DocumentDimensionNameResolver<ProofContext>(scopes);
         var documentCapabilities = new DocumentDimensionCapabilities { SupportsDimensions = true, SupportsQueries = true, SupportsDecimalComparisons = engine != "sqlite" };
-        var documentOwners = context.Set<StorageDocument>().AsNoTracking().Where(owner => owner.TypeHash == "type" && owner.Type == "invoice");
+        var typeHash = HashHelper.ComputeSha256("invoice");
+        var documentOwners = context.Set<StorageDocument>().AsNoTracking().Where(owner => owner.TypeHash == typeHash && owner.Type == "invoice");
         DocumentDimensionFilter documentLeaf(string name, DocumentDimensionOperator operation, object value) => DocumentDimensionFilter.Where(DocumentDimensionPredicate.Create(name, operation, value).Value);
         DocumentDimensionFilter[] documentFilters = [
             documentLeaf("n1", DocumentDimensionOperator.Equal, 12345),

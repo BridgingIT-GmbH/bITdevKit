@@ -90,6 +90,10 @@ Fresh relational Document Storage schemas use the same UUIDv7 representation as 
 
 `UseDocumentRowIdCollation` sets both columns to the same bytewise collation as Blob Storage for each provider. The default remains the database collation. This replaces the provider-native ID generation described in [ADR-0034](0034-sequential-ef-document-row-ids.md). The measurements above are from the blob workload.
 
+## Follow-up (2026-12-02)
+
+Fresh relational schemas store the full binary SHA-256 lookup digests for blobs and documents. The SQL Server blob index key contains 64 bytes of hashes and the document index key contains 96 bytes of hashes. Both calculations exclude index overhead. The blob lease check addresses a row by primary key, so the fresh schema omits the standalone `LeaseAcquiredUntil` index. Retention uses the `ExpiresAt` index to find due blobs. The measurements above describe the schema used for the original row ID comparison.
+
 ## References
 
 - `benchmarks/Application.Benchmarks/BlobStorageEfSqlServerLargeTableReadBenchmarks.cs`

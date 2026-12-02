@@ -286,7 +286,7 @@ The name dictionary retains unused names and has no quota. Its per-provider posi
 
 Dimensions are plaintext metadata indexed for filtering. Payload encryption does not encrypt their snapshot or indexed values. Avoid placing secrets in Dimensions.
 
-Enabled read endpoints add POST `/{clientId}/documents/search`, `/documents/keys`, and `/documents/count` under their configured route group. Maintenance adds PATCH `/{clientId}/documents/dimensions`. Typed dimensions use envelopes such as `{"FiscalYear":{"type":"integer","value":2026},"Amount":{"type":"decimal","value":"125.5"}}`. A filter leaf is `{"name":"FiscalYear","operator":"Equal","operand":{"type":"integer","value":2026}}`; groups use `{"all":[...]}` or `{"any":[...]}`. CLI listing accepts this filter JSON through `--dimension-filter`.
+See [Write a document with dimensions](#write-a-document-with-dimensions) to set or replace dimensions over HTTP. Enabled read endpoints add POST `/{clientId}/documents/search`, `/documents/keys`, and `/documents/count` under their configured route group. A filter leaf is `{"name":"FiscalYear","operator":"Equal","operand":{"type":"integer","value":2026}}`; groups use `{"all":[...]}` or `{"any":[...]}`. CLI listing accepts this filter JSON through `--dimension-filter`.
 
 See [Read by Dimensions](#read-by-dimensions) for measurements as the collection grows. SQLite supports Dimension queries, with performance diagnostics reported separately from the SQL Server and PostgreSQL measurements. Server performance depends on data volume and filter selectivity.
 
@@ -570,7 +570,7 @@ Set `WorkOptions` on a delete request or pass `BackgroundWorkOptions` to `Enqueu
 
 The `Presentation.Web.Storage` package exposes registered typed Document Storage clients through two optional Minimal API groups:
 
-- `AddMaintenanceEndpoints(...)` enables create, update, and delete actions, property reads and updates, existence checks, discovery of registered clients, bounded key listing, and FilterModel queries.
+- `AddMaintenanceEndpoints(...)` enables create, update, and delete actions, property reads and updates, dimension updates, existence checks, discovery of registered clients, bounded key listing, and FilterModel queries.
 - `AddReadEndpoints(...)` enables exact-key document content reads with an ETag response header.
 
 Enable each group explicitly in the feature setup. Registering `AddDocumentStorage()` and its providers does not enable either group. Assembly discovery through `AddEndpoints()` also leaves them disabled until explicitly configured. `app.MapEndpoints()` maps the enabled registrations.
@@ -620,12 +620,15 @@ POST   /_bdk/api/storage/documents/{clientId}/search?partitionKey=invoices
 POST   /_bdk/api/storage/documents/{clientId}/documents?partitionKey=customers&rowKey=customer-42
 PUT    /_bdk/api/storage/documents/{clientId}/documents?partitionKey=customers&rowKey=customer-42
 PATCH  /_bdk/api/storage/documents/{clientId}/documents/properties?partitionKey=customers&rowKey=customer-42
+PATCH  /_bdk/api/storage/documents/{clientId}/documents/dimensions
 DELETE /_bdk/api/storage/documents/{clientId}/documents?partitionKey=customers&rowKey=customer-42
 ```
 
 See the [FilterModel request example](#filter-metadata-with-filtermodel) for the JSON request to `POST /{clientId}/search`.
 
 POST is atomic create-only and returns HTTP 201 with committed `DocumentInfo`, an `ETag` header, and a `Location` pointing to the maintenance properties route. An existing physical record, including an expired record, returns HTTP 409. PUT creates or replaces content and returns HTTP 200 with committed `DocumentInfo` and a fresh `ETag`. Both deserialize the `content` envelope field through the selected typed client's serializer and use its normal validation, behaviors, transforms, size limits, and provider pipeline.
+
+See [Write a document with dimensions](#write-a-document-with-dimensions) for the top-level `dimensions` field.
 
 ```http
 PUT /_bdk/api/storage/documents/{clientId}/documents?partitionKey=customers&rowKey=customer-42
@@ -639,7 +642,7 @@ If-Match: "bdk.<token-from-the-last-response>"
 }
 ```
 
-PUT, PATCH, and DELETE accept optional `If-Match`. Echo the complete `ETag` response header from an earlier read or successful write. The token covers content, custom properties, and expiration together. Any change invalidates the old token; stale content saves, property edits, and deletes return HTTP 409 without modifying the item. A stale PUT after deletion also conflicts and cannot recreate the document. Omit `If-Match` to permit unconditional creation or replacement. An already absent delete target is a successful HTTP 200 no-op. POST rejects `If-Match` with HTTP 400; wildcards and ETag lists are unsupported.
+PUT, PATCH, and DELETE accept optional `If-Match`. Echo the complete `ETag` response header from an earlier read or successful write. The token covers content, custom properties, dimensions, and expiration. A stale token returns HTTP 409 without modifying the item. A stale PUT after deletion also conflicts and cannot recreate the document. Omit `If-Match` to permit unconditional creation or replacement. An already absent delete target is a successful HTTP 200 no-op. POST rejects `If-Match` with HTTP 400; wildcards and ETag lists are unsupported.
 
 HTTP `ETag` headers are quoted opaque transport tokens (`"bdk.<base64url>"`) preserving each provider's exact native token. Copy them unchanged without stripping quotes or decoding. The metadata body's `ETag` remains the native provider token; legacy native conditions are also accepted. Content GET requires `AddReadEndpoints(...)` and returns the typed JSON payload and ETag from the same snapshot. It uses the selected typed client pipeline, including behaviors, transforms, integrity checks, and expiration visibility. Properties GET returns `DocumentInfo` with the corresponding header. Successful writes return metadata from the exact commit without rereading the document.
 
@@ -654,6 +657,46 @@ If-Match: "bdk.<token-from-the-last-response>"
 ```
 
 Unknown clients and missing reads return HTTP 404. Invalid requests return HTTP 400, and configured document size violations return HTTP 413. Key listing uses bounded paging and protected continuation tokens. Type-wide scans require client `AllowFullScans` approval plus `allowFullScan=true` on the request.
+
+### Write a document with dimensions
+
+Enable maintenance endpoints and use a typed client backed by EF Core with SQL Server, PostgreSQL, or SQLite. For the schema requirements and supported types, see [Queryable Dimensions](#queryable-dimensions).
+
+In a POST or PUT request, put `dimensions` next to `content` in the JSON body. Each dimension name maps to an object with `type` and `value` fields.
+
+Use `integer`, `boolean`, `decimal`, `string`, `datetime`, or `null` for `type`. Send decimal values and UTC timestamps as JSON strings. End UTC timestamps with `Z`.
+
+```http
+POST /_bdk/api/storage/documents/{clientId}/documents?partitionKey=customers&rowKey=customer-42
+Content-Type: application/json
+
+{
+  "content": { "name": "Ada" },
+  "dimensions": {
+    "Region": { "type": "string", "value": "West" },
+    "CreditLimit": { "type": "decimal", "value": "1250.00" }
+  }
+}
+```
+
+When replacing a document with PUT, omit `dimensions` or set it to `null` to keep the current dimensions. Send `{}` to clear them or a nonempty object to replace the full set.
+
+To replace dimensions without rewriting the document, send `partitionKey`, `rowKey`, and the full `dimensions` object in a PATCH request. Send `"dimensions": {}` to clear the set. For a conditional update, copy the document's latest `ETag` response header into `If-Match`.
+
+```http
+PATCH /_bdk/api/storage/documents/{clientId}/documents/dimensions
+Content-Type: application/json
+If-Match: "bdk.<token-from-the-last-response>"
+
+{
+  "partitionKey": "customers",
+  "rowKey": "customer-42",
+  "dimensions": {
+    "Region": { "type": "string", "value": "West" },
+    "CreditLimit": { "type": "decimal", "value": "1500.00" }
+  }
+}
+```
 
 ## Providers
 

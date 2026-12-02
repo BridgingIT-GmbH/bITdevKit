@@ -406,7 +406,7 @@ Cancellation throws `OperationCanceledException` after active work observes canc
 
 `Presentation.Web.Storage` provides optional Blob Storage Minimal API endpoints. Enable each group explicitly in the feature setup:
 
-- `AddMaintenanceEndpoints(...)` enables content creation and replacement, property updates, deletes, metadata reads, and FilterModel queries.
+- `AddMaintenanceEndpoints(...)` enables content creation and replacement, property and dimension updates, deletes, metadata reads, and FilterModel queries.
 - `AddReadEndpoints(...)` enables the separate content-download route.
 
 Registering `AddBlobStorage()` and its clients does not enable either group. Assembly discovery through `AddEndpoints()` also leaves them disabled until explicitly configured. `app.MapEndpoints()` maps the enabled registrations.
@@ -447,6 +447,7 @@ PUT    /_bdk/api/storage/blobs/{storeName}/blobs?container=reports&name=2026/rep
 GET    /_bdk/api/storage/blobs/{storeName}/blobs/exists?container=reports&name=2026/report.pdf
 GET    /_bdk/api/storage/blobs/{storeName}/blobs/properties?container=reports&name=2026/report.pdf
 PATCH  /_bdk/api/storage/blobs/{storeName}/blobs/properties
+PATCH  /_bdk/api/storage/blobs/{storeName}/blobs/dimensions
 GET    /_bdk/api/storage/blobs/{storeName}/blobs?container=reports&prefix=2026/&take=100
 POST   /_bdk/api/storage/blobs/{storeName}/search?container=invoices
 DELETE /_bdk/api/storage/blobs/{storeName}/blobs?container=reports&name=2026/report.pdf
@@ -456,7 +457,9 @@ See the [FilterModel request example](#filter-metadata-with-filtermodel) for the
 
 POST atomically creates a new key and returns HTTP 201 with a metadata body and `Location`. An existing physical key returns HTTP 409. PUT creates or replaces content and returns HTTP 200 with committed metadata. When you omit `payloadType`, both methods stream the raw request body. Set `Content-Type` to the payload MIME type; no multipart envelope is required. Both accept optional `expiresAt` in the query and `X-Storage-Properties` containing a JSON object of scalar values. Uploads replace the property bag and expiration: omitted properties produce an empty bag, and omitted expiration produces an unexpired blob. Nested property objects and arrays return HTTP 400. Numeric values that overflow or underflow the supported finite .NET numeric types also return HTTP 400.
 
-PUT, property PATCH, and DELETE accept an optional `If-Match` header. Copy the complete `ETag` header from a prior content download, properties GET, or successful write. It identifies the whole item: changing content, properties, or expiration invalidates the previous version. A stale condition returns HTTP 409 without changing the item, including a conditional PUT after deletion. Omitting the condition permits unconditional creation or replacement. Deleting an already absent target remains a successful no-op. POST rejects any `If-Match` header with HTTP 400 because creation is already guarded by create-only semantics.
+See [Upload a blob with dimensions](#upload-a-blob-with-dimensions) for the `X-Storage-Dimensions` header.
+
+PUT, both PATCH routes, and DELETE accept an optional `If-Match` header. Copy the complete `ETag` header from a prior content download, properties GET, or successful write. Changing content, properties, dimensions, or expiration invalidates the previous version. A stale condition returns HTTP 409 without changing the item, including a conditional PUT after deletion. Omitting the condition permits unconditional creation or replacement. Deleting an already absent target remains a successful no-op. POST rejects any `If-Match` header with HTTP 400 because creation is already guarded by create-only semantics.
 
 Response `ETag` headers use a quoted opaque transport token (`"bdk.<base64url>"`) that preserves the provider's exact native token. Echo the header unchanged; do not strip quotes, decode it, or generate a token from content. The metadata body's `ETag` remains the native provider value. Legacy native conditions remain accepted, and property PATCH still accepts `IfMatchETag` in its body. When header and body are both supplied, they must identify the same version or the API returns HTTP 400. Wildcards and ETag lists are unsupported.
 
@@ -478,6 +481,42 @@ GET /_bdk/api/storage/blobs/{storeName}/content?container=reports&name=2026/repo
 ```
 
 Full scans through the list endpoint still require both global client approval and `allowFullScan=true` on the query. The HTTP response models stay provider-neutral and use MIME strings at the presentation boundary while the Application models continue to use `ContentType?`.
+
+### Upload a blob with dimensions
+
+Enable maintenance endpoints and use a named EF Core store backed by SQL Server, PostgreSQL, or SQLite. For the schema requirements and supported types, see [Queryable Dimensions](#queryable-dimensions).
+
+Send the file bytes in the request body and the dimensions in the `X-Storage-Dimensions` header. Each dimension name maps to a JSON object with `type` and `value` fields. The header counts toward the host's request header limit.
+
+Use `integer`, `boolean`, `decimal`, `string`, `datetime`, or `null` for `type`. Send decimal values and UTC timestamps as JSON strings. End UTC timestamps with `Z`.
+
+```bash
+curl --fail-with-body --request POST \
+  'https://your-host/_bdk/api/storage/blobs/invoice-files/blobs?container=invoices&name=INV-42.pdf' \
+  --header "Authorization: Bearer $TOKEN" \
+  --header 'Content-Type: application/pdf' \
+  --header 'X-Storage-Dimensions: {"FiscalYear":{"type":"integer","value":2026},"Amount":{"type":"decimal","value":"125.50"}}' \
+  --data-binary '@INV-42.pdf'
+```
+
+Replace `invoice-files` with your store name and use your host's authorization settings. `PUT` accepts the same header. When replacing an existing blob, omit the header to keep its dimensions, send `{}` to clear them, or send a nonempty object to replace the full set.
+
+To replace dimensions without reuploading the file, send `container`, `name`, and the full `dimensions` object in a PATCH request. Send `"dimensions": {}` to clear the set. For a conditional update, copy the blob's latest `ETag` response header into `If-Match`.
+
+```http
+PATCH /_bdk/api/storage/blobs/{storeName}/blobs/dimensions
+Content-Type: application/json
+If-Match: "bdk.<token-from-the-last-response>"
+
+{
+  "container": "invoices",
+  "name": "INV-42.pdf",
+  "dimensions": {
+    "FiscalYear": { "type": "integer", "value": 2026 },
+    "Amount": { "type": "decimal", "value": "135.50" }
+  }
+}
+```
 
 ### List blobs and filter by Dimensions
 
@@ -1364,7 +1403,7 @@ Upload helpers forward Dimensions from their options. Copy and move inherit sour
 
 EF uses the canonical blob container as the dimension dictionary scope. Dimension names retain their case-insensitive identity and the snapshot preserves their supplied spelling. EF discovers the two annotated dimension tables from `StorageBlob`; the context interface needs no new sets. Existing Properties require no backfill. Generate the application's normal provider-specific migrations for the added snapshot and tables. Unused dictionary names remain retained without a quota. The per-provider positive cache holds at most 4,096 names. After external database recreation, quiesce operations and recreate the provider or call its `ClearDimensionNameCache()`.
 
-Enabled read endpoints add POST `/{storeName}/blobs/search` under their configured route group. Maintenance adds PATCH `/{storeName}/blobs/dimensions`. Raw uploads accept typed `X-Storage-Dimensions` JSON, subject to the host's header limit. An envelope is `{"FiscalYear":{"type":"integer","value":2026},"Amount":{"type":"decimal","value":"125.5"}}`. Filter leaves use `{"name":"FiscalYear","operator":"Equal","operand":{"type":"integer","value":2026}}`; groups use `{"all":[...]}` or `{"any":[...]}`. CLI listing accepts filter JSON through `--dimension-filter`.
+See [Upload a blob with dimensions](#upload-a-blob-with-dimensions) to set or replace dimensions over HTTP. Enabled read endpoints add POST `/{storeName}/blobs/search` under their configured route group. Filter leaves use `{"name":"FiscalYear","operator":"Equal","operand":{"type":"integer","value":2026}}`; groups use `{"all":[...]}` or `{"any":[...]}`. CLI listing accepts filter JSON through `--dimension-filter`.
 
 Diagnostics expose local cache and registration counters without scanning the dictionary. MCP `blobs.clients` and `blobs.probe` count dictionary entries only when `includeDimensionNameCounts` is explicitly true.
 

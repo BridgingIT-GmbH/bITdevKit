@@ -14771,6 +14771,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationContentProtection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationContentProtection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationContentProtection",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationContentProtection.yml\" sourcestartlinenumber=\"1\">Protects notification content independently of the outbox storage provider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.yml",
       "output": {
         ".html": {
@@ -29691,7 +29705,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.EncryptionHelper",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.EncryptionHelper.yml\" sourcestartlinenumber=\"1\">Provides AES encryption helpers for stream-first workflows.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.EncryptionHelper.yml\" sourcestartlinenumber=\"1\">Provides AES encryption helpers for streams and authenticated byte payloads.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.EncryptionKeyConfiguration",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.yml\" sourcestartlinenumber=\"1\">Reads the opt-in setting and active and historical keys for a content encryption feature.</p>\n"
     },
     {
       "type": "ManagedReference",

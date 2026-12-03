@@ -246,6 +246,41 @@ content arrays or use unprefixed persistence metadata keys.</p>
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_AppliesToWrites_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_AppliesToWrites" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites">
+  AppliesToWrites
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether new writes apply this transform. Registered transforms can always decode stored content.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool AppliesToWrites { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_AppliesToWrites_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (transform.AppliesToWrites) await transform.WriteAsync(bytes, metadata, cancellationToken);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_Identifier_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.Identifier*"></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_Identifier" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.Identifier">

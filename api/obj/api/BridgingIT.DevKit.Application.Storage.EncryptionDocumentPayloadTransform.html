@@ -265,7 +265,7 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Applies reversible AES encryption with active-write and historical-read key resolution.</p>
+  <div class="markdown level1 summary"><p>Creates a transform that encrypts new writes and decrypts existing payloads.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -276,8 +276,7 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
-    <dd><p>The key provider used to resolve the active key for writes and the persisted key identifier for reads.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -290,7 +289,46 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
   <pre><code class="lang-csharp">var transform = new EncryptionDocumentPayloadTransform(keyProvider);</code></pre>
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_BridgingIT_DevKit_Common_IEncryptionKeyProvider__remarks">Remarks</h4>
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_" data-uid="BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.#ctor*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_Boolean_" data-uid="BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.#ctor(BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.Boolean)">
+  EncryptionDocumentPayloadTransform(IEncryptionKeyProvider, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies reversible AES encryption with active-write and historical-read key resolution.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EncryptionDocumentPayloadTransform(IEncryptionKeyProvider keyProvider, bool appliesToWrites)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd><p>The key provider used to resolve the active key for writes and the persisted key identifier for reads.</p>
+</dd>
+    <dt><code>appliesToWrites</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether to encrypt new writes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var transform = new EncryptionDocumentPayloadTransform(keyProvider);</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_Boolean__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Encryption delegates cryptographic operations to <a class="xref" href="BridgingIT.DevKit.Common.EncryptionHelper.html">EncryptionHelper</a>. Key material is never persisted in
 transform metadata; only the non-secret key identifier is stored so rotated historical keys remain readable.</p>
 </div>
@@ -300,6 +338,43 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
 
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_AppliesToWrites_" data-uid="BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites*"></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_AppliesToWrites" data-uid="BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites">
+  AppliesToWrites
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether new writes apply this transform. Registered transforms can always decode stored content.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AppliesToWrites { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_AppliesToWrites_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (transform.AppliesToWrites) await transform.WriteAsync(bytes, metadata, cancellationToken);</code></pre>
+
+  <pre><code class="lang-csharp">var enabled = transform.AppliesToWrites;</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_Identifier_" data-uid="BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.Identifier*"></a>
@@ -331,6 +406,8 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_Identifier_examples">Examples</h4>
   <pre><code class="lang-csharp">var identifier = transform.Identifier;</code></pre>
+
+  <pre><code class="lang-csharp">var id = transform.Identifier;</code></pre>
 
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_Identifier_remarks">Remarks</h4>
@@ -387,6 +464,8 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_ReadAsync_System_Byte___BridgingIT_DevKit_Common_PropertyBag_System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var logicalBytes = await transform.ReadAsync(storedBytes, metadata, cancellationToken);</code></pre>
 
+  <pre><code class="lang-csharp">var plaintext = await transform.ReadAsync(bytes, metadata, cancellationToken);</code></pre>
+
 
 
 
@@ -434,6 +513,8 @@ transform metadata; only the non-secret key identifier is stored so rotated hist
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_WriteAsync_System_Byte___BridgingIT_DevKit_Common_PropertyBag_System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var storedBytes = await transform.WriteAsync(logicalBytes, metadata, cancellationToken);</code></pre>
+
+  <pre><code class="lang-csharp">var encrypted = await transform.WriteAsync(bytes, metadata, cancellationToken);</code></pre>
 
 
 

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class EncryptionHelper | bITdevKit API Reference ">
       
-      <meta name="description" content="Provides AES encryption helpers for stream-first workflows.">
+      <meta name="description" content="Provides AES encryption helpers for streams and authenticated byte payloads.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -93,7 +93,7 @@ Class EncryptionHelper
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Provides AES encryption helpers for stream-first workflows.</p>
+  <div class="markdown summary"><p>Provides AES encryption helpers for streams and authenticated byte payloads.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -338,6 +338,50 @@ await source.CopyToAsync(encryptor, cancellationToken);</code></pre>
 
 
 
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAesGcm_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})">
+  DecryptAesGcm(ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Authenticates and decrypts bytes produced by <a class="xref" href="BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__">EncryptAesGcm(ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;)</a> with the same context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] DecryptAesGcm(ReadOnlySpan&lt;byte&gt; encrypted, ReadOnlySpan&lt;byte&gt; key, ReadOnlySpan&lt;byte&gt; associatedData = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>encrypted</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>associatedData</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">byte</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte___examples">Examples</h4>
+  <pre><code class="lang-csharp">var plaintext = EncryptionHelper.DecryptAesGcm(ciphertext, key, context);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync*"></a>
 
   <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.Byte[],System.Byte[],System.Threading.CancellationToken)">
@@ -380,6 +424,178 @@ await source.CopyToAsync(encryptor, cancellationToken);</code></pre>
 
   <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var bytes = await EncryptionHelper.DecryptAsync(encrypted, key, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)">
+  DecryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Authenticates the entire envelope before writing plaintext and leaves both streams open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task DecryptAsync(Stream source, Stream destination, IEncryptionKeyProvider keyProvider, string purpose, int maxPayloadBytes = 16777216, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">Stream</span></dt>
+    <dd></dd>
+    <dt><code>destination</code> <span class="xref">Stream</span></dt>
+    <dd></dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd></dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>maxPayloadBytes</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt; { ["current"] = EncryptionHelper.GenerateAesKey() };
+var provider = new DictionaryEncryptionKeyProvider("current", keys);
+const string purpose = "report-export";
+using var source = new MemoryStream("Private report"u8.ToArray());
+using var encrypted = new MemoryStream();
+using var destination = new MemoryStream();
+await EncryptionHelper.EncryptAsync(source, encrypted, provider, purpose, cancellationToken: cancellationToken);
+encrypted.Position = 0;
+await EncryptionHelper.DecryptAsync(encrypted, destination, provider, purpose, cancellationToken: cancellationToken);
+var plaintext = destination.ToArray();</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Buffers the remaining input. The default plaintext limit is 16 MiB.</p>
+</div>
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)">
+  DecryptAsync(ReadOnlyMemory&lt;byte&gt;, IEncryptionKeyProvider, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Authenticates and decrypts a keyed envelope using its stored key ID and the original purpose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;byte[]&gt; DecryptAsync(ReadOnlyMemory&lt;byte&gt; source, IEncryptionKeyProvider keyProvider, string purpose, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">ReadOnlyMemory</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd><p>The complete envelope produced by the keyed overload.</p>
+</dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd><p>The provider that resolves the recorded 32-byte key.</p>
+</dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd><p>The same application-defined purpose used during encryption.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel key resolution.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">byte</span>[]&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt;
+{
+    ["previous"] = EncryptionHelper.GenerateAesKey(),
+    ["current"] = EncryptionHelper.GenerateAesKey()
+};
+var original = new DictionaryEncryptionKeyProvider("previous", keys);
+var rotated = new DictionaryEncryptionKeyProvider("current", keys);
+var encrypted = await EncryptionHelper.EncryptAsync("Private report"u8.ToArray(), original, "report-export", cancellationToken);
+var plaintext = await EncryptionHelper.DecryptAsync(encrypted, rotated, "report-export", cancellationToken);
+// The envelope identifies "previous", so the rotated provider reads the old key.</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)">
+  DecryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decrypts a Base64 envelope to a UTF-8 string, or returns null for a null string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;string&gt; DecryptAsync(string source, IEncryptionKeyProvider keyProvider, string purpose, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd></dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt; { ["current"] = EncryptionHelper.GenerateAesKey() };
+var provider = new DictionaryEncryptionKeyProvider("current", keys);
+const string purpose = "report-export";
+var encoded = await EncryptionHelper.EncryptAsync("Private report", provider, purpose, cancellationToken);
+var text = await EncryptionHelper.DecryptAsync(encoded, provider, purpose, cancellationToken);
+// text contains "Private report".</code></pre>
 
 
 
@@ -434,6 +650,92 @@ await source.CopyToAsync(encryptor, cancellationToken);</code></pre>
 
 
 
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_DeriveKey_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_DeriveKey_System_ReadOnlySpan_System_Byte__System_String_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey(System.ReadOnlySpan{System.Byte},System.String)">
+  DeriveKey(ReadOnlySpan&lt;byte&gt;, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Derives an independent 32-byte key from a randomly generated root key and a stable purpose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] DeriveKey(ReadOnlySpan&lt;byte&gt; rootKey, string purpose)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rootKey</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">byte</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_DeriveKey_System_ReadOnlySpan_System_Byte__System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = EncryptionHelper.DeriveKey(rootKey, "documents.encryption.v1");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})">
+  EncryptAesGcm(ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;, ReadOnlySpan&lt;byte&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encrypts bytes with AES-256-GCM and returns the random nonce, authentication tag, and ciphertext.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] EncryptAesGcm(ReadOnlySpan&lt;byte&gt; plaintext, ReadOnlySpan&lt;byte&gt; key, ReadOnlySpan&lt;byte&gt; associatedData = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>plaintext</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>associatedData</code> <span class="xref">ReadOnlySpan</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">byte</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte___examples">Examples</h4>
+  <pre><code class="lang-csharp">var ciphertext = EncryptionHelper.EncryptAesGcm(plaintext, key, context);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync*"></a>
 
   <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.Byte[],System.Byte[],System.Threading.CancellationToken)">
@@ -476,6 +778,170 @@ await source.CopyToAsync(encryptor, cancellationToken);</code></pre>
 
   <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">var encrypted = await EncryptionHelper.EncryptAsync(bytes, key, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)">
+  EncryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encrypts a stream into a single authenticated envelope and leaves both streams open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task EncryptAsync(Stream source, Stream destination, IEncryptionKeyProvider keyProvider, string purpose, int maxPayloadBytes = 16777216, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">Stream</span></dt>
+    <dd></dd>
+    <dt><code>destination</code> <span class="xref">Stream</span></dt>
+    <dd></dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd></dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>maxPayloadBytes</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt; { ["current"] = EncryptionHelper.GenerateAesKey() };
+var provider = new DictionaryEncryptionKeyProvider("current", keys);
+using var source = new MemoryStream("Private report"u8.ToArray());
+using var encrypted = new MemoryStream();
+await EncryptionHelper.EncryptAsync(source, encrypted, provider, "report-export",
+    maxPayloadBytes: 1024 * 1024, cancellationToken: cancellationToken);
+// Both streams remain open. Rewind encrypted.Position before reading the envelope.</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Buffers the remaining input. The default plaintext limit is 16 MiB.</p>
+</div>
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)">
+  EncryptAsync(ReadOnlyMemory&lt;byte&gt;, IEncryptionKeyProvider, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encrypts bytes with the provider's active key and records its ID in an authenticated envelope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;byte[]&gt; EncryptAsync(ReadOnlyMemory&lt;byte&gt; source, IEncryptionKeyProvider keyProvider, string purpose, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">ReadOnlyMemory</span>&lt;<span class="xref">byte</span>&gt;</dt>
+    <dd><p>The plaintext bytes.</p>
+</dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd><p>The provider that resolves the active 32-byte key.</p>
+</dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd><p>A stable, application-defined purpose required again when decrypting.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel key resolution.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">byte</span>[]&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt;
+{
+    ["current"] = EncryptionHelper.GenerateAesKey()
+};
+var provider = new DictionaryEncryptionKeyProvider("current", keys);
+var encrypted = await EncryptionHelper.EncryptAsync("Private report"u8.ToArray(), provider, "report-export", cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync*"></a>
+
+  <h3 id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)">
+  EncryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encrypts a UTF-8 string and returns its authenticated envelope as Base64, or null for a null string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;string&gt; EncryptAsync(string source, IEncryptionKeyProvider keyProvider, string purpose, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>keyProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IEncryptionKeyProvider.html">IEncryptionKeyProvider</a></dt>
+    <dd></dd>
+    <dt><code>purpose</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var keys = new Dictionary&lt;string, byte[]&gt; { ["current"] = EncryptionHelper.GenerateAesKey() };
+var provider = new DictionaryEncryptionKeyProvider("current", keys);
+const string purpose = "report-export";
+var encoded = await EncryptionHelper.EncryptAsync("Private report", provider, purpose, cancellationToken);
+// Store the Base64 string and retain the key for future reads.</code></pre>
 
 
 

@@ -6566,12 +6566,31 @@
 <p>Providers use <code>PropertyBagScalarCodec</code> where text persistence is required. Azure Blob enforces its 8 KiB encoded metadata limit with a typed size failure. Filesystem document records use format version 3; recreate development/test storage, with no old-format reader or data conversion.</p>
 <p>See <a href="../common-serialization/#propertybagserialization">scalar property bag persistence</a> for the shared <span class="bdk-feature-name" data-feature-name="format-json"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="format-json" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H8v9l-4 3 4 3v9h4M20 4h4v9l4 3-4 3v9h-4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12" r="1" /><circle cx="16" cy="20" r="1" /></g></svg></span>JSON</span> dictionary format.</p>
 <p><code>IDocumentPayloadTransform</code> runs in registration order on writes and reverse order on reads. <span class="bdk-feature-name" data-feature-name="compression"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="compression" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h26M3 27h26M8 3v5M24 24v5" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v8m-4-4 4 4 4-4M16 28V20m-4 4 4-4 4 4M8 16h16" /></g></svg></span>Compression</span> uses <code>CompressionHelper</code>; encryption uses <code>EncryptionHelper</code> and <code>IEncryptionKeyProvider</code>, so active-key writes and historical-key reads support key rotation. Transform metadata is stored in a versioned <code>bdk_</code> envelope and is not exposed as application properties.</p>
-<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddDocumentStorage</span><span class="p">()</span>
+<p>Set <code>DocumentStorage:Encryption:Enabled</code> to <code>true</code> and choose an <code>ActiveKeyId</code>. Supply a separate set of 32-byte Base64 secrets under <code>DocumentStorage:Encryption:Keys</code>, for example through <code>DocumentStorage__Encryption__Keys__2026-12</code>. Follow the same <a href="../features-notifications/#encrypt-message-content">key generation and rotation steps as <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>Notifications</span></a>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"DocumentStorage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Encryption"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ActiveKeyId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2026-12"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;Base64-encoded key&gt;"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Pass configuration to <code>AddDocumentStorage</code> and register the transform for each type that needs encryption.</p>
+<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddDocumentStorage</span><span class="p">(</span><span class="n">configuration</span><span class="p">:</span><span class="w"> </span><span class="n">configuration</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithCompressionTransform</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithEncryptionTransform</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithAzureTableClient</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">(</span><span class="n">tableServiceClient</span><span class="p">);</span>
 </code></pre></div>
-<p>The encryption transform requires a registered <code>IEncryptionKeyProvider</code>. Standard provider registrations resolve the configured <code>ISerializer</code>, <code>TimeProvider</code>, <code>IContinuationTokenProtector</code>, and transforms from dependency injection.</p>
+<p>For code-only setup, pass the write switch, active ID, and a dictionary of raw 32-byte keys to the fluent overload. It uses this key set ahead of appsettings and a host-wide provider. Keep historical keys in the dictionary when you change the active ID.</p>
+<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddDocumentStorage</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithEncryptionTransform</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">(</span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="s">"2026-12"</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithAzureTableClient</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">(</span><span class="n">tableServiceClient</span><span class="p">);</span>
+</code></pre></div>
+<p>Rotating the active key affects new writes after the host restarts. Reads use the key ID saved with each document. Keep historical keys available for as long as their documents or backups may be read. Set <code>DocumentStorage:Encryption:Enabled</code> to <code>false</code> to stop encrypting new writes while keeping the transform and historical keys for reads. Registering <code>WithEncryptionTransform&lt;T&gt;()</code> enables encryption when the setting is omitted. A host-registered <code>IEncryptionKeyProvider</code> takes precedence over appsettings keys.</p>
 <h2 id="expiration-and-retention"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="storage-retention" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M5 6v21h16M7 3h10" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="19" r="7" /><path d="M23 15v4l3 2" /></g></svg></span> Expiration and retention<a class="headerlink" href="#expiration-and-retention" title="Permanent link">&para;</a></h2>
 <p>Writes use <code>ExpirationChange</code>:</p>
 <ul>
@@ -6912,8 +6931,7 @@
 <p>The Diagnostics tab provides read/write throughput tests and live metric charts for the configured providers. See <a href="../storage-load-testing/"><span class="bdk-feature-name" data-feature-name="storage"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="storage" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4" /><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21h8" /></g></svg></span>Storage</span> <span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>dashboard</span> throughput tests</a> for controls, measurement semantics, and temporary-item cleanup.</p>
 <p><a id="appendix-a-read-performance-and-scaling"></a></p>
 <h2 id="appendix-a-performance-and-scaling">Appendix A: Performance and scaling<a class="headerlink" href="#appendix-a-performance-and-scaling" title="Permanent link">&para;</a></h2>
-<p>These measurements predate the binary lookup hash mapping. The <a href="#appendix-b-ef-core-database-schema-and-indexes">EF Core database appendix</a> describes the current schema.</p>
-<p><strong>Selective Dimension reads remained in the tens of milliseconds at one million documents.</strong> Their latency grew much more slowly than the number of stored records in these measurements. Native plans for selective indexed value filters located matching keys without scanning every parent record.</p>
+<p>The benchmarks below use fresh relational schemas with binary lookup hashes. See the <a href="#appendix-b-ef-core-database-schema-and-indexes">EF Core database appendix</a> for the schema.</p>
 <h3 id="read-by-key">Read by key<a class="headerlink" href="#read-by-key" title="Permanent link">&para;</a></h3>
 <p>Each timed EF provider operation fetches a document by exact key and materializes its complete content. Readers cycle through the four payload sizes with no writers or Dimensions. Each collection contains 70% 1-KiB, 20% 16-KiB, 9% 256-KiB, and 1% 1-MiB items. The charts show the 1-MiB reads.</p>
 <h4 id="single-reader">Single reader<a class="headerlink" href="#single-reader" title="Permanent link">&para;</a></h4>
@@ -6922,10 +6940,10 @@
 <pre class="mermaid"><code>%%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: single reader"
-    x-axis "Stored records" ["10k", "100k", "1m"]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
     y-axis "p95 latency (ms)" 0 --&gt; 30
-    line "SQL Server" [7.2, 7.9, 20.6]
-    line "PostgreSQL" [7.2, 7.4, 9.1]</code></pre>
+    line "SQL Server" [7.3, 7.5, 22.7, 22.8]
+    line "PostgreSQL" [7.3, 7.4, 8.4, 9.1]</code></pre>
 </figure>
 <div class="storage-performance-data">
 <table>
@@ -6939,17 +6957,22 @@ xychart-beta
 <tbody>
 <tr>
 <td style="text-align: right;">10,000</td>
-<td style="text-align: right;">7.2 ms</td>
-<td style="text-align: right;">7.2 ms</td>
+<td style="text-align: right;">7.3 ms</td>
+<td style="text-align: right;">7.3 ms</td>
 </tr>
 <tr>
 <td style="text-align: right;">100,000</td>
-<td style="text-align: right;">7.9 ms</td>
+<td style="text-align: right;">7.5 ms</td>
 <td style="text-align: right;">7.4 ms</td>
 </tr>
 <tr>
+<td style="text-align: right;">500,000</td>
+<td style="text-align: right;">22.7 ms</td>
+<td style="text-align: right;">8.4 ms</td>
+</tr>
+<tr>
 <td style="text-align: right;">1,000,000</td>
-<td style="text-align: right;">20.6 ms</td>
+<td style="text-align: right;">22.8 ms</td>
 <td style="text-align: right;">9.1 ms</td>
 </tr>
 </tbody>
@@ -6962,10 +6985,10 @@ xychart-beta
 <pre class="mermaid"><code>%%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: 16 readers"
-    x-axis "Stored records" ["10k", "100k", "1m"]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
     y-axis "p95 latency (ms)" 0 --&gt; 80
-    line "SQL Server" [66.2, 68.0, 70.7]
-    line "PostgreSQL" [60.4, 62.4, 63.8]</code></pre>
+    line "SQL Server" [70.0, 70.4, 74.0, 75.4]
+    line "PostgreSQL" [64.8, 64.6, 68.7, 62.9]</code></pre>
 </figure>
 <div class="storage-performance-data">
 <table>
@@ -6979,26 +7002,31 @@ xychart-beta
 <tbody>
 <tr>
 <td style="text-align: right;">10,000</td>
-<td style="text-align: right;">66.2 ms</td>
-<td style="text-align: right;">60.4 ms</td>
+<td style="text-align: right;">70.0 ms</td>
+<td style="text-align: right;">64.8 ms</td>
 </tr>
 <tr>
 <td style="text-align: right;">100,000</td>
-<td style="text-align: right;">68.0 ms</td>
-<td style="text-align: right;">62.4 ms</td>
+<td style="text-align: right;">70.4 ms</td>
+<td style="text-align: right;">64.6 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">500,000</td>
+<td style="text-align: right;">74.0 ms</td>
+<td style="text-align: right;">68.7 ms</td>
 </tr>
 <tr>
 <td style="text-align: right;">1,000,000</td>
-<td style="text-align: right;">70.7 ms</td>
-<td style="text-align: right;">63.8 ms</td>
+<td style="text-align: right;">75.4 ms</td>
+<td style="text-align: right;">62.9 ms</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>At one million records, 1-KiB reads took 1.8 ms p95 on SQL Server and 1.4 ms on PostgreSQL with one reader. With 16 readers, they took 9.1 ms on SQL Server and 8.1 ms on PostgreSQL.</p>
-<p>The 2026-11-30 figures are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification. They exclude HTTP and typed document deserialization. The million-record collection contains 10,000 1-MiB items.</p>
-<p>In a separate benchmark at one million documents, a warm-cache batch of 100 random 1-KiB documents took <strong>9.1–9.5 ms</strong> with <code>GetManyAsync</code>, versus 121–131 ms when read sequentially. The batch took 40–52 ms with cold database buffers and a warm operating-system cache.</p>
+<p>At one million records, 1-KiB reads took 2.0 ms p95 on SQL Server and 1.5 ms on PostgreSQL with one reader. With 16 readers, they took 9.2 ms on SQL Server and 8.0 ms on PostgreSQL.</p>
+<p>The 2026-12-02 exact-key figures use fresh schemas with binary lookup hashes. They are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification. They exclude HTTP and typed document deserialization. The million-record collection contains 10,000 1-MiB items.</p>
+<p>On SQL Server 2022, <code>GetManyAsync</code> read a random batch of 100 1-KiB documents. With 500,000 stored items, the mean was <strong>14.5 ms</strong> with warm caches and 42.3 ms after clearing the database buffers. At one million stored items, the corresponding means were <strong>13.6 ms</strong> and 46.8 ms. The host cache remained populated throughout.</p>
 <h3 id="read-by-dimensions">Read by Dimensions<a class="headerlink" href="#read-by-dimensions" title="Permanent link">&para;</a></h3>
 <p>The table shows a 100-item metadata page selected by an integer Dimension. Each record has eight Dimensions.</p>
 <div class="storage-performance-comparison">
@@ -7006,10 +7034,10 @@ xychart-beta
 <pre class="mermaid"><code>%%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "100-item Dimension metadata page"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --&gt; 100
-    line "SQL Server" [10.0, 23.7, 24.5]
-    line "PostgreSQL" [10.5, 42.7, 60.4]</code></pre>
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "p95 latency (ms)" 0 --&gt; 60
+    line "SQL Server" [15.7, 35.3, 35.2, 31.8]
+    line "PostgreSQL" [18.2, 41.5, 47.1, 43.9]</code></pre>
 </figure>
 <div class="storage-performance-data">
 <table>
@@ -7025,31 +7053,37 @@ xychart-beta
 <tr>
 <td style="text-align: right;">10,000</td>
 <td style="text-align: right;">80,000</td>
-<td style="text-align: right;">10.0 ms</td>
-<td style="text-align: right;">10.5 ms</td>
+<td style="text-align: right;">15.7 ms</td>
+<td style="text-align: right;">18.2 ms</td>
 </tr>
 <tr>
 <td style="text-align: right;">100,000</td>
 <td style="text-align: right;">800,000</td>
-<td style="text-align: right;">23.7 ms</td>
-<td style="text-align: right;">42.7 ms</td>
+<td style="text-align: right;">35.3 ms</td>
+<td style="text-align: right;">41.5 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">500,000</td>
+<td style="text-align: right;">4,000,000</td>
+<td style="text-align: right;">35.2 ms</td>
+<td style="text-align: right;">47.1 ms</td>
 </tr>
 <tr>
 <td style="text-align: right;">1,000,000</td>
 <td style="text-align: right;">8,000,000</td>
-<td style="text-align: right;">24.5 ms</td>
-<td style="text-align: right;">60.4 ms</td>
+<td style="text-align: right;">31.8 ms</td>
+<td style="text-align: right;">43.9 ms</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The 100k and million-record filters both selected 960 matches; the 10k filter selected 200. The million-record plans examined matching keys rather than work proportional to the whole collection. This supports efficient indexed selection at the tested sizes, not constant latency for every filter.</p>
+<p>The 10k filter selected 200 matches. The 100k, 500k, and million-record filters each selected 960 matches.</p>
 <p>Use exact keys when known, selective Dimensions for discovery, and batching to reduce round trips. Fetching content adds transfer cost. Common values, broad filters, counts and sorting can be much slower, so keep interactive queries selective and paged.</p>
-<p>Dimension figures are medians of three two-minute run-level p95 values, with 16 readers and four concurrent writers shared across both storage features. Both features ran together within the approved local eight-CPU/32-GiB resource budget on NVMe. These are mixed-load provider timings, not pure read-only capacity or service guarantees. Payloads, selectivity, cache residency, network latency and competing work affect results.</p>
+<p>The Dimension benchmarks ran from 2026-12-02 to 2026-12-03 UTC on fresh schemas with binary lookup hashes. Each figure is the median of three two-minute run-level p95 values. Sixteen readers and four writers shared both storage features within a local budget of eight CPUs and 32 GiB on NVMe. Payloads, selectivity, cache residency, network latency, and competing work affect these mixed-load timings.</p>
 <h3 id="add-and-content-update-performance">Add and content-update performance<a class="headerlink" href="#add-and-content-update-performance" title="Permanent link">&para;</a></h3>
-<p>Increasing the collection from 10k to one million documents kept single writes in a similar latency range. At one million records, adding with three Dimensions took 6.7 ms p95 on SQL Server and 4.7 ms on PostgreSQL; replacing content took 5.7 and 4.7 ms. Bulk updates grew more than single calls, so batch cost deserves separate attention.</p>
-<p>These writes use 1-KiB content and collections of 10k, 100k and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.</p>
+<p>The write benchmarks started on 2026-12-02 and use fresh schemas with binary lookup hashes. The 500k write runs use independently seeded collections.</p>
+<p>These writes use 1-KiB content and collections of 10k, 100k, 500k, and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.</p>
 <p>One writer coordinates each operation. The 100-item groups call <code>UpsertManyAsync</code>; the charts show completion of the whole group.</p>
 <p>Each cell shows <strong>SQL Server / PostgreSQL</strong>: p95 milliseconds first, then call-only items/second in small text. Chart legends use 0 or 3 for the Dimension count.</p>
 <h4 id="add-items">Add items<a class="headerlink" href="#add-items" title="Permanent link">&para;</a></h4>
@@ -7058,12 +7092,12 @@ xychart-beta
 <pre class="mermaid"><code>%%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Add 100 documents"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --&gt; 160
-    line "SQL 0" [34.2, 37.9, 33.6]
-    line "SQL 3" [57.3, 135.3, 58.2]
-    line "PG 0" [16.5, 17.0, 18.1]
-    line "PG 3" [36.2, 29.7, 36.0]</code></pre>
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --&gt; 80
+    line "SQL 0" [29.9, 38.5, 35.5, 37.5]
+    line "SQL 3" [48.1, 63.6, 57.0, 63.1]
+    line "PG 0" [19.4, 18.1, 19.5, 18.6]
+    line "PG 3" [35.4, 36.3, 35.5, 36.5]</code></pre>
 </figure>
 <div class="storage-performance-data">
 <table>
@@ -7073,6 +7107,7 @@ xychart-beta
 <th style="text-align: right;">Dims</th>
 <th style="text-align: right;">10k</th>
 <th style="text-align: right;">100k</th>
+<th style="text-align: right;">500k</th>
 <th style="text-align: right;">1m</th>
 </tr>
 </thead>
@@ -7080,30 +7115,34 @@ xychart-beta
 <tr>
 <td>Single</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3.5 / 3.6<br><small>371 / 387</small></td>
-<td style="text-align: right;">3.3 / 2.9<br><small>381 / 406</small></td>
-<td style="text-align: right;">3.4 / 3.3<br><small>363 / 420</small></td>
+<td style="text-align: right;">3.4 / 3.5<br><small>378 / 357</small></td>
+<td style="text-align: right;">5.0 / 2.9<br><small>263 / 400</small></td>
+<td style="text-align: right;">4.2 / 2.9<br><small>308 / 393</small></td>
+<td style="text-align: right;">5.0 / 3.4<br><small>281 / 378</small></td>
 </tr>
 <tr>
 <td>Single</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">6.4 / 4.9<br><small>204 / 235</small></td>
-<td style="text-align: right;">13.1 / 4.9<br><small>121 / 232</small></td>
-<td style="text-align: right;">6.7 / 4.7<br><small>201 / 250</small></td>
+<td style="text-align: right;">5.4 / 5.6<br><small>214 / 205</small></td>
+<td style="text-align: right;">8.7 / 6.1<br><small>149 / 200</small></td>
+<td style="text-align: right;">6.9 / 5.3<br><small>166 / 214</small></td>
+<td style="text-align: right;">8.4 / 5.5<br><small>149 / 210</small></td>
 </tr>
 <tr>
 <td>Bulk 100</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">34.2 / 16.5<br><small>3.5k / 7.0k</small></td>
-<td style="text-align: right;">37.9 / 17.0<br><small>3.0k / 6.9k</small></td>
-<td style="text-align: right;">33.6 / 18.1<br><small>3.4k / 6.6k</small></td>
+<td style="text-align: right;">29.9 / 19.4<br><small>3.7k / 6.3k</small></td>
+<td style="text-align: right;">38.5 / 18.1<br><small>2.7k / 6.7k</small></td>
+<td style="text-align: right;">35.5 / 19.5<br><small>3.1k / 6.5k</small></td>
+<td style="text-align: right;">37.5 / 18.6<br><small>3.0k / 6.4k</small></td>
 </tr>
 <tr>
 <td>Bulk 100</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">57.3 / 36.2<br><small>2.0k / 3.6k</small></td>
-<td style="text-align: right;">135.3 / 29.7<br><small>1.1k / 3.9k</small></td>
-<td style="text-align: right;">58.2 / 36.0<br><small>2.0k / 3.5k</small></td>
+<td style="text-align: right;">48.1 / 35.4<br><small>2.3k / 3.4k</small></td>
+<td style="text-align: right;">63.6 / 36.3<br><small>1.7k / 3.4k</small></td>
+<td style="text-align: right;">57.0 / 35.5<br><small>1.9k / 3.2k</small></td>
+<td style="text-align: right;">63.1 / 36.5<br><small>1.7k / 3.1k</small></td>
 </tr>
 </tbody>
 </table>
@@ -7115,12 +7154,12 @@ xychart-beta
 <pre class="mermaid"><code>%%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Replace 100 documents"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --&gt; 140
-    line "SQL 0" [20.2, 19.3, 20.4]
-    line "SQL 3" [43.9, 117.9, 50.0]
-    line "PG 0" [17.4, 20.6, 32.3]
-    line "PG 3" [37.0, 38.3, 57.0]</code></pre>
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --&gt; 80
+    line "SQL 0" [18.8, 24.1, 24.1, 24.5]
+    line "SQL 3" [39.6, 58.8, 50.8, 59.3]
+    line "PG 0" [22.1, 23.9, 25.2, 30.3]
+    line "PG 3" [40.1, 53.6, 63.2, 58.3]</code></pre>
 </figure>
 <div class="storage-performance-data">
 <table>
@@ -7130,6 +7169,7 @@ xychart-beta
 <th style="text-align: right;">Dims</th>
 <th style="text-align: right;">10k</th>
 <th style="text-align: right;">100k</th>
+<th style="text-align: right;">500k</th>
 <th style="text-align: right;">1m</th>
 </tr>
 </thead>
@@ -7137,36 +7177,40 @@ xychart-beta
 <tr>
 <td>Single</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3.3 / 3.2<br><small>374 / 400</small></td>
-<td style="text-align: right;">3.4 / 2.9<br><small>370 / 397</small></td>
-<td style="text-align: right;">3.5 / 4.2<br><small>353 / 416</small></td>
+<td style="text-align: right;">3.3 / 3.3<br><small>366 / 367</small></td>
+<td style="text-align: right;">5.0 / 4.3<br><small>266 / 360</small></td>
+<td style="text-align: right;">4.2 / 2.8<br><small>303 / 408</small></td>
+<td style="text-align: right;">4.9 / 3.4<br><small>271 / 369</small></td>
 </tr>
 <tr>
 <td>Single</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">6.7 / 5.0<br><small>192 / 234</small></td>
-<td style="text-align: right;">10.4 / 5.6<br><small>132 / 225</small></td>
-<td style="text-align: right;">5.7 / 4.7<br><small>200 / 242</small></td>
+<td style="text-align: right;">5.7 / 5.8<br><small>207 / 206</small></td>
+<td style="text-align: right;">8.2 / 5.7<br><small>149 / 208</small></td>
+<td style="text-align: right;">6.7 / 8.2<br><small>167 / 193</small></td>
+<td style="text-align: right;">8.0 / 5.3<br><small>149 / 205</small></td>
 </tr>
 <tr>
 <td>Bulk 100</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">20.2 / 17.4<br><small>6.2k / 6.8k</small></td>
-<td style="text-align: right;">19.3 / 20.6<br><small>6.1k / 5.6k</small></td>
-<td style="text-align: right;">20.4 / 32.3<br><small>5.8k / 3.7k</small></td>
+<td style="text-align: right;">18.8 / 22.1<br><small>6.1k / 5.5k</small></td>
+<td style="text-align: right;">24.1 / 23.9<br><small>4.7k / 5.2k</small></td>
+<td style="text-align: right;">24.1 / 25.2<br><small>4.9k / 4.6k</small></td>
+<td style="text-align: right;">24.5 / 30.3<br><small>4.7k / 4.2k</small></td>
 </tr>
 <tr>
 <td>Bulk 100</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">43.9 / 37.0<br><small>2.6k / 3.3k</small></td>
-<td style="text-align: right;">117.9 / 38.3<br><small>1.7k / 2.9k</small></td>
-<td style="text-align: right;">50.0 / 57.0<br><small>2.4k / 1.9k</small></td>
+<td style="text-align: right;">39.6 / 40.1<br><small>2.7k / 2.8k</small></td>
+<td style="text-align: right;">58.8 / 53.6<br><small>2.1k / 2.4k</small></td>
+<td style="text-align: right;">50.8 / 63.2<br><small>2.2k / 1.9k</small></td>
+<td style="text-align: right;">59.3 / 58.3<br><small>2.0k / 1.9k</small></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Native 100-item batches amortized the cost of individual calls. At one million records with three Dimensions, adds completed in 58.2 ms p95 on SQL Server and 36.0 ms on PostgreSQL; updates took 50.0 and 57.0 ms. PostgreSQL bulk-update p95 rose about 1.5 to 1.9 times as the collection grew 100 times. SQL Server's three-Dimension 100k point was slower than both other sizes. Its three slowest calls occurred in the final repetition. An independent 100k repeat gave 60.6 ms p95 for adds and 47.5 ms for updates; the original plotted results are retained. The cause of that slow phase was not established. Write latency varied at the same collection size, so treat these results as an observed range rather than a fixed curve.</p>
+<p>At one million documents with three Dimensions, <code>UpsertManyAsync</code> completed 100 adds in 63.1 ms p95 on SQL Server and 36.5 ms on PostgreSQL. Replacing the content of 100 items took 59.3 ms p95 on SQL Server and 58.3 ms on PostgreSQL.</p>
 <p>Write p95 uses 500 single calls or 50 complete groups across five repetitions after warm-up. Caches remain active. Group tails are indicative because they have fewer samples. Input preparation, persistent verification and insert cleanup are outside timing; rates cover provider/client call time, not full application capacity. The same resource budget described above applies. SQL Server used MAXDOP 1 and EF <code>MinBatchSize(1)</code>. Larger payloads, more Dimensions and competing work are outside this write study.</p>
 <h2 id="appendix-b-ef-core-database-schema-and-indexes">Appendix B: EF Core database schema and indexes<a class="headerlink" href="#appendix-b-ef-core-database-schema-and-indexes" title="Permanent link">&para;</a></h2>
 <p>EF discovers the storage mappings from the entity annotations. For a fresh relational database, use the normal schema creation flow for the context. <code>StorageDocument</code> keeps hexadecimal SHA-256 lookup hashes in C#. Its attached configuration stores each digest as 32 bytes. SQL Server uses <code>binary(32)</code>, PostgreSQL uses <code>bytea</code>, and SQLite uses <code>BLOB</code>. The unique <code>(TypeHash, PartitionKeyHash, RowKeyHash)</code> index supports exact and compiled batch reads. The hash portion of its SQL Server key takes 96 bytes instead of 384 bytes with Unicode hex text. These figures exclude row locators and page overhead.</p>
@@ -7178,7 +7222,7 @@ xychart-beta
 <li><code>(TypeHash, Type, Id, ExpiresAtUnixMilliseconds)</code> covers owner scope and visibility checks for Dimension queries.</li>
 </ul>
 <p>Document IDs are UUIDv7 values with the timestamp at the start of the stored lowercase hexadecimal ID. The optional <code>UseDocumentRowIdCollation</code> mapping gives these IDs timestamp order across distinct milliseconds. The Dimension dictionary uses a unique index on its binary scope and name hashes. The value table stores one value per owner and Dimension name. Its typed indexes support filtering owners by numeric or text values.</p>
-<p>The hash-key widths follow from the column types. The effect on query latency and write throughput is pending a benchmark rerun.</p>
+<p>See <a href="#appendix-a-performance-and-scaling">Performance and scaling</a> for measured workloads.</p>
 
 
 

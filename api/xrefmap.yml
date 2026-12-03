@@ -116121,6 +116121,12 @@ references:
   commentId: Overload:BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.StopAsync
   fullName: BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.StopAsync
   nameWithType: NotificationConfigurationWarnings.StopAsync
+- uid: BridgingIT.DevKit.Application.Notifications.NotificationContentProtection
+  name: NotificationContentProtection
+  href: obj/api/BridgingIT.DevKit.Application.Notifications.NotificationContentProtection.html
+  commentId: T:BridgingIT.DevKit.Application.Notifications.NotificationContentProtection
+  fullName: BridgingIT.DevKit.Application.Notifications.NotificationContentProtection
+  nameWithType: NotificationContentProtection
 - uid: BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage
   name: NotificationCountedHistoryPage
   href: obj/api/BridgingIT.DevKit.Application.Notifications.NotificationCountedHistoryPage.html
@@ -117351,6 +117357,18 @@ references:
   commentId: Overload:BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.BatchSize
   fullName: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.BatchSize
   nameWithType: NotificationOutboxPolicy.BatchSize
+- uid: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent
+  name: EncryptContent
+  href: obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.html#BridgingIT_DevKit_Application_Notifications_NotificationOutboxPolicy_EncryptContent
+  commentId: P:BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent
+  fullName: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent
+  nameWithType: NotificationOutboxPolicy.EncryptContent
+- uid: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent*
+  name: EncryptContent
+  href: obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.html#BridgingIT_DevKit_Application_Notifications_NotificationOutboxPolicy_EncryptContent_
+  commentId: Overload:BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent
+  fullName: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.EncryptContent
+  nameWithType: NotificationOutboxPolicy.EncryptContent
 - uid: BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.Immediate
   name: Immediate
   href: obj/api/BridgingIT.DevKit.Application.Notifications.NotificationOutboxPolicy.html#BridgingIT_DevKit_Application_Notifications_NotificationOutboxPolicy_Immediate
@@ -163305,6 +163323,15 @@ references:
   fullName.vb: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.New(BridgingIT.DevKit.Common.IEncryptionKeyProvider)
   nameWithType: EncryptionDocumentPayloadTransform.EncryptionDocumentPayloadTransform(IEncryptionKeyProvider)
   nameWithType.vb: EncryptionDocumentPayloadTransform.New(IEncryptionKeyProvider)
+- uid: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.#ctor(BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.Boolean)
+  name: EncryptionDocumentPayloadTransform(IEncryptionKeyProvider, bool)
+  href: obj/api/BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_Boolean_
+  commentId: M:BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.#ctor(BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.Boolean)
+  name.vb: New(IEncryptionKeyProvider, Boolean)
+  fullName: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.EncryptionDocumentPayloadTransform(BridgingIT.DevKit.Common.IEncryptionKeyProvider, bool)
+  fullName.vb: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.New(BridgingIT.DevKit.Common.IEncryptionKeyProvider, Boolean)
+  nameWithType: EncryptionDocumentPayloadTransform.EncryptionDocumentPayloadTransform(IEncryptionKeyProvider, bool)
+  nameWithType.vb: EncryptionDocumentPayloadTransform.New(IEncryptionKeyProvider, Boolean)
 - uid: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.#ctor*
   name: EncryptionDocumentPayloadTransform
   href: obj/api/BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform__ctor_
@@ -163314,6 +163341,18 @@ references:
   fullName.vb: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.New
   nameWithType: EncryptionDocumentPayloadTransform.EncryptionDocumentPayloadTransform
   nameWithType.vb: EncryptionDocumentPayloadTransform.New
+- uid: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites
+  name: AppliesToWrites
+  href: obj/api/BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_AppliesToWrites
+  commentId: P:BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites
+  fullName: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites
+  nameWithType: EncryptionDocumentPayloadTransform.AppliesToWrites
+- uid: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites*
+  name: AppliesToWrites
+  href: obj/api/BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_AppliesToWrites_
+  commentId: Overload:BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites
+  fullName: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.AppliesToWrites
+  nameWithType: EncryptionDocumentPayloadTransform.AppliesToWrites
 - uid: BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.Identifier
   name: Identifier
   href: obj/api/BridgingIT.DevKit.Application.Storage.EncryptionDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_EncryptionDocumentPayloadTransform_Identifier
@@ -167959,6 +167998,18 @@ references:
   commentId: T:BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform
   fullName: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform
   nameWithType: IDocumentPayloadTransform
+- uid: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites
+  name: AppliesToWrites
+  href: obj/api/BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_AppliesToWrites
+  commentId: P:BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites
+  fullName: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites
+  nameWithType: IDocumentPayloadTransform.AppliesToWrites
+- uid: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites*
+  name: AppliesToWrites
+  href: obj/api/BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_AppliesToWrites_
+  commentId: Overload:BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites
+  fullName: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.AppliesToWrites
+  nameWithType: IDocumentPayloadTransform.AppliesToWrites
 - uid: BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.Identifier
   name: Identifier
   href: obj/api/BridgingIT.DevKit.Application.Storage.IDocumentPayloadTransform.html#BridgingIT_DevKit_Application_Storage_IDocumentPayloadTransform_Identifier
@@ -225029,6 +225080,21 @@ references:
   commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.CreateAesCbcEncryptionStream
   fullName: BridgingIT.DevKit.Common.EncryptionHelper.CreateAesCbcEncryptionStream
   nameWithType: EncryptionHelper.CreateAesCbcEncryptionStream
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})
+  name: DecryptAesGcm(ReadOnlySpan<byte>, ReadOnlySpan<byte>, ReadOnlySpan<byte>)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})
+  name.vb: DecryptAesGcm(ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte))
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm(System.ReadOnlySpan<byte>, System.ReadOnlySpan<byte>, System.ReadOnlySpan<byte>)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm(System.ReadOnlySpan(Of Byte), System.ReadOnlySpan(Of Byte), System.ReadOnlySpan(Of Byte))
+  nameWithType: EncryptionHelper.DecryptAesGcm(ReadOnlySpan<byte>, ReadOnlySpan<byte>, ReadOnlySpan<byte>)
+  nameWithType.vb: EncryptionHelper.DecryptAesGcm(ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte))
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm*
+  name: DecryptAesGcm
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAesGcm_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAesGcm
+  nameWithType: EncryptionHelper.DecryptAesGcm
 - uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.Byte[],System.Byte[],System.Threading.CancellationToken)
   name: DecryptAsync(byte[], byte[], CancellationToken)
   href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken_
@@ -225038,6 +225104,33 @@ references:
   fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(Byte(), Byte(), System.Threading.CancellationToken)
   nameWithType: EncryptionHelper.DecryptAsync(byte[], byte[], CancellationToken)
   nameWithType.vb: EncryptionHelper.DecryptAsync(Byte(), Byte(), CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)
+  name: DecryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)
+  name.vb: DecryptAsync(Stream, Stream, IEncryptionKeyProvider, String, Integer, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.IO.Stream, System.IO.Stream, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, int, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.IO.Stream, System.IO.Stream, BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, Integer, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.DecryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  nameWithType.vb: EncryptionHelper.DecryptAsync(Stream, Stream, IEncryptionKeyProvider, String, Integer, CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name: DecryptAsync(ReadOnlyMemory<byte>, IEncryptionKeyProvider, string, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name.vb: DecryptAsync(ReadOnlyMemory(Of Byte), IEncryptionKeyProvider, String, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.ReadOnlyMemory<byte>, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.ReadOnlyMemory(Of Byte), BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.DecryptAsync(ReadOnlyMemory<byte>, IEncryptionKeyProvider, string, CancellationToken)
+  nameWithType.vb: EncryptionHelper.DecryptAsync(ReadOnlyMemory(Of Byte), IEncryptionKeyProvider, String, CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name: DecryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name.vb: DecryptAsync(String, IEncryptionKeyProvider, String, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(string, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(String, BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.DecryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  nameWithType.vb: EncryptionHelper.DecryptAsync(String, IEncryptionKeyProvider, String, CancellationToken)
 - uid: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync(System.String,System.Byte[],System.Threading.CancellationToken)
   name: DecryptAsync(string, byte[], CancellationToken)
   href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DecryptAsync_System_String_System_Byte___System_Threading_CancellationToken_
@@ -225053,6 +225146,36 @@ references:
   commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync
   fullName: BridgingIT.DevKit.Common.EncryptionHelper.DecryptAsync
   nameWithType: EncryptionHelper.DecryptAsync
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey(System.ReadOnlySpan{System.Byte},System.String)
+  name: DeriveKey(ReadOnlySpan<byte>, string)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DeriveKey_System_ReadOnlySpan_System_Byte__System_String_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey(System.ReadOnlySpan{System.Byte},System.String)
+  name.vb: DeriveKey(ReadOnlySpan(Of Byte), String)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey(System.ReadOnlySpan<byte>, string)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey(System.ReadOnlySpan(Of Byte), String)
+  nameWithType: EncryptionHelper.DeriveKey(ReadOnlySpan<byte>, string)
+  nameWithType.vb: EncryptionHelper.DeriveKey(ReadOnlySpan(Of Byte), String)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey*
+  name: DeriveKey
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_DeriveKey_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.DeriveKey
+  nameWithType: EncryptionHelper.DeriveKey
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})
+  name: EncryptAesGcm(ReadOnlySpan<byte>, ReadOnlySpan<byte>, ReadOnlySpan<byte>)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__System_ReadOnlySpan_System_Byte__
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte})
+  name.vb: EncryptAesGcm(ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte))
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm(System.ReadOnlySpan<byte>, System.ReadOnlySpan<byte>, System.ReadOnlySpan<byte>)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm(System.ReadOnlySpan(Of Byte), System.ReadOnlySpan(Of Byte), System.ReadOnlySpan(Of Byte))
+  nameWithType: EncryptionHelper.EncryptAesGcm(ReadOnlySpan<byte>, ReadOnlySpan<byte>, ReadOnlySpan<byte>)
+  nameWithType.vb: EncryptionHelper.EncryptAesGcm(ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte), ReadOnlySpan(Of Byte))
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm*
+  name: EncryptAesGcm
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAesGcm_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAesGcm
+  nameWithType: EncryptionHelper.EncryptAesGcm
 - uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.Byte[],System.Byte[],System.Threading.CancellationToken)
   name: EncryptAsync(byte[], byte[], CancellationToken)
   href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_Byte___System_Byte___System_Threading_CancellationToken_
@@ -225062,6 +225185,33 @@ references:
   fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(Byte(), Byte(), System.Threading.CancellationToken)
   nameWithType: EncryptionHelper.EncryptAsync(byte[], byte[], CancellationToken)
   nameWithType.vb: EncryptionHelper.EncryptAsync(Byte(), Byte(), CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)
+  name: EncryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_IO_Stream_System_IO_Stream_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Int32_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.IO.Stream,System.IO.Stream,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Int32,System.Threading.CancellationToken)
+  name.vb: EncryptAsync(Stream, Stream, IEncryptionKeyProvider, String, Integer, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.IO.Stream, System.IO.Stream, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, int, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.IO.Stream, System.IO.Stream, BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, Integer, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.EncryptAsync(Stream, Stream, IEncryptionKeyProvider, string, int, CancellationToken)
+  nameWithType.vb: EncryptionHelper.EncryptAsync(Stream, Stream, IEncryptionKeyProvider, String, Integer, CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name: EncryptAsync(ReadOnlyMemory<byte>, IEncryptionKeyProvider, string, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_ReadOnlyMemory_System_Byte__BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.ReadOnlyMemory{System.Byte},BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name.vb: EncryptAsync(ReadOnlyMemory(Of Byte), IEncryptionKeyProvider, String, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.ReadOnlyMemory<byte>, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.ReadOnlyMemory(Of Byte), BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.EncryptAsync(ReadOnlyMemory<byte>, IEncryptionKeyProvider, string, CancellationToken)
+  nameWithType.vb: EncryptionHelper.EncryptAsync(ReadOnlyMemory(Of Byte), IEncryptionKeyProvider, String, CancellationToken)
+- uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name: EncryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_String_BridgingIT_DevKit_Common_IEncryptionKeyProvider_System_String_System_Threading_CancellationToken_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.String,BridgingIT.DevKit.Common.IEncryptionKeyProvider,System.String,System.Threading.CancellationToken)
+  name.vb: EncryptAsync(String, IEncryptionKeyProvider, String, CancellationToken)
+  fullName: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(string, BridgingIT.DevKit.Common.IEncryptionKeyProvider, string, System.Threading.CancellationToken)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(String, BridgingIT.DevKit.Common.IEncryptionKeyProvider, String, System.Threading.CancellationToken)
+  nameWithType: EncryptionHelper.EncryptAsync(string, IEncryptionKeyProvider, string, CancellationToken)
+  nameWithType.vb: EncryptionHelper.EncryptAsync(String, IEncryptionKeyProvider, String, CancellationToken)
 - uid: BridgingIT.DevKit.Common.EncryptionHelper.EncryptAsync(System.String,System.Byte[],System.Threading.CancellationToken)
   name: EncryptAsync(string, byte[], CancellationToken)
   href: obj/api/BridgingIT.DevKit.Common.EncryptionHelper.html#BridgingIT_DevKit_Common_EncryptionHelper_EncryptAsync_System_String_System_Byte___System_Threading_CancellationToken_
@@ -225149,6 +225299,63 @@ references:
   commentId: Overload:BridgingIT.DevKit.Common.EncryptionHelper.IsValidAesKeySize
   fullName: BridgingIT.DevKit.Common.EncryptionHelper.IsValidAesKeySize
   nameWithType: EncryptionHelper.IsValidAesKeySize
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration
+  name: EncryptionKeyConfiguration
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html
+  commentId: T:BridgingIT.DevKit.Common.EncryptionKeyConfiguration
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration
+  nameWithType: EncryptionKeyConfiguration
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create(System.Boolean,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Byte[]})
+  name: Create(bool, string, IReadOnlyDictionary<string, byte[]>)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Create_System_Boolean_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_Byte____
+  commentId: M:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create(System.Boolean,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Byte[]})
+  name.vb: Create(Boolean, String, IReadOnlyDictionary(Of String, Byte()))
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create(bool, string, System.Collections.Generic.IReadOnlyDictionary<string, byte[]>)
+  fullName.vb: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create(Boolean, String, System.Collections.Generic.IReadOnlyDictionary(Of String, Byte()))
+  nameWithType: EncryptionKeyConfiguration.Create(bool, string, IReadOnlyDictionary<string, byte[]>)
+  nameWithType.vb: EncryptionKeyConfiguration.Create(Boolean, String, IReadOnlyDictionary(Of String, Byte()))
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create*
+  name: Create
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Create_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Create
+  nameWithType: EncryptionKeyConfiguration.Create
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled
+  name: Enabled
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Enabled
+  commentId: P:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled
+  nameWithType: EncryptionKeyConfiguration.Enabled
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled*
+  name: Enabled
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Enabled_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Enabled
+  nameWithType: EncryptionKeyConfiguration.Enabled
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider
+  name: KeyProvider
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_KeyProvider
+  commentId: P:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider
+  nameWithType: EncryptionKeyConfiguration.KeyProvider
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider*
+  name: KeyProvider
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_KeyProvider_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.KeyProvider
+  nameWithType: EncryptionKeyConfiguration.KeyProvider
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read(Microsoft.Extensions.Configuration.IConfigurationSection)
+  name: Read(IConfigurationSection)
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Read_Microsoft_Extensions_Configuration_IConfigurationSection_
+  commentId: M:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read(Microsoft.Extensions.Configuration.IConfigurationSection)
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read(Microsoft.Extensions.Configuration.IConfigurationSection)
+  nameWithType: EncryptionKeyConfiguration.Read(IConfigurationSection)
+- uid: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read*
+  name: Read
+  href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyConfiguration.html#BridgingIT_DevKit_Common_EncryptionKeyConfiguration_Read_
+  commentId: Overload:BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read
+  fullName: BridgingIT.DevKit.Common.EncryptionKeyConfiguration.Read
+  nameWithType: EncryptionKeyConfiguration.Read
 - uid: BridgingIT.DevKit.Common.EncryptionKeyMaterial
   name: EncryptionKeyMaterial
   href: obj/api/BridgingIT.DevKit.Common.EncryptionKeyMaterial.html

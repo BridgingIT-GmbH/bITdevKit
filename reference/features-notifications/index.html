@@ -2660,6 +2660,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encrypt-message-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypt message content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#in-memory-outbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5336,6 +5347,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encrypt-message-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypt message content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#in-memory-outbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5643,6 +5665,7 @@
 </ul>
 </li>
 <li><a href="#outbox-storage"><span class="bdk-feature-name" data-feature-name="outbox"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="outbox" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l2 4h6l2-4h8M3 19v8h26v-8M3 19l4-9h5M29 19l-4-9h-5" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V3m-4 4 4-4 4 4" /></g></svg></span>Outbox</span> <span class="bdk-feature-name" data-feature-name="storage"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="storage" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4" /><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21h8" /></g></svg></span>storage</span></a><ul>
+<li><a href="#encrypt-message-content">Encrypt message content</a></li>
 <li><a href="#in-memory-outbox">In-memory <span class="bdk-feature-name" data-feature-name="outbox"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="outbox" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l2 4h6l2-4h8M3 19v8h26v-8M3 19l4-9h5M29 19l-4-9h-5" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V3m-4 4 4-4 4 4" /></g></svg></span>outbox</span></a></li>
 <li><a href="#entity-framework-core">Entity Framework Core</a></li>
 </ul>
@@ -5682,6 +5705,7 @@
 <ul>
 <li>Queue receipts and typed status lookup through <code>Result&lt;T&gt;</code>.</li>
 <li>One shared store and worker for all registered message types.</li>
+<li>Optional encryption at rest for messages and attachments.</li>
 <li>Scheduled delivery, deadlines, cancellation, and repeat submission with a stable ID.</li>
 <li>SMTP with separate text and HTML bodies, attachments, inline resources, and partial recipient outcomes.</li>
 <li>Periodic polling and an optional post-commit wake-up through the same hosted worker.</li>
@@ -6006,6 +6030,30 @@
 <p>The outbox stores the ID with the notification. Every attempt runs with that ID in <code>CorrelationId.Current</code> and in its application log scope, including retries and, with a durable store, delivery after a restart. Duplicate submissions keep the original ID. This works independently of Auditing. SMTP uses the separate Internet <code>Message-ID</code> for the email itself.</p>
 <h2 id="outbox-storage"><span class="bdk-feature-name" data-feature-name="outbox"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="outbox" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l2 4h6l2-4h8M3 19v8h26v-8M3 19l4-9h5M29 19l-4-9h-5" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V3m-4 4 4-4 4 4" /></g></svg></span>Outbox</span> <span class="bdk-feature-name" data-feature-name="storage"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="storage" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4" /><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21h8" /></g></svg></span>storage</span><a class="headerlink" href="#outbox-storage" title="Permanent link">&para;</a></h2>
 <p>Register at least one transport per host. All registered message types share the same outbox.</p>
+<h3 id="encrypt-message-content">Encrypt message content<a class="headerlink" href="#encrypt-message-content" title="Permanent link">&para;</a></h3>
+<p>Generate a key with OpenSSL. This command generates 32 random bytes and prints them as Base64.</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span>
+</code></pre></div>
+<p>Choose a key ID such as <code>2026-12</code> and save the command output in your host's secret configuration. For example, use the environment variable <code>Notifications__Encryption__Keys__2026-12</code>. Set <code>Notifications:Encryption:Enabled</code> to <code>true</code> and set <code>ActiveKeyId</code> to the chosen ID. The value in the example is a placeholder for the secret.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Notifications"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Encryption"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ActiveKeyId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2026-12"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;Base64-encoded key&gt;"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Register <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>Notifications</span> with <code>AddNotifications(builder.Configuration, ...)</code> to load these settings. A host-registered <code>IEncryptionKeyProvider</code> takes precedence when resolving keys. Upgrade all hosts that share an outbox before enabling encryption. Use the same encryption setting and key set on all hosts that write to it. <code>Notifications:Encryption:Enabled</code> defaults to <code>false</code> and takes precedence over <code>Notifications:Outbox:EncryptContent</code> when both are set.</p>
+<p>For code-only setup, pass the write switch, active ID, and a dictionary of raw 32-byte keys to the fluent overload. It uses this key set ahead of appsettings and a host-wide provider. Keep historical keys in the dictionary when you change the active ID.</p>
+<div class="highlight"><pre><span></span><code><span class="n">notifications</span><span class="p">.</span><span class="n">WithEncryption</span><span class="p">(</span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="s">"2026-12"</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">);</span>
+</code></pre></div>
+<p><span class="bdk-feature-name" data-feature-name="encryption"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="encryption" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="22" height="16" rx="2" /><path d="M10 13V8a6 6 0 0 1 12 0v5" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="20" r="2" /><path d="M16 22v3" /></g></svg></span>Encryption</span> works with the in-memory, EF Core, and LiteDB outboxes. It covers every registered type. <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>Notifications</span> encrypts the serialized message, including addresses, bodies, headers, and filenames, and all binary parts. IDs, state, timestamps, counts, and safe summaries remain queryable. Keep personal data out of <code>SafeSummary</code> and other operational metadata.</p>
+<p>Use a separate key set for <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>Notifications</span>. Start with one key. To rotate it, generate a fresh secret with the same command, add it under a new ID in <code>Keys</code>, set <code>ActiveKeyId</code> to the new ID, and restart the host. New notifications use the active key. Existing notifications use the key ID saved with the message. Keep historical keys available on every worker and admission host for as long as their rows may be delivered or replayed, including after a backup restore. Matching submissions use the key referenced by the stored notification to verify the original input. Changing the encryption setting affects new admissions. Existing plaintext stays readable until purged, and existing encrypted content still requires its original key.</p>
+<p>If the active key is unavailable, new encrypted admissions fail. If a historical key is unavailable or its lookup times out during delivery, the worker records <code>encryption-key-unavailable</code> and tries again after <code>RetryDelay</code> without using a transport attempt. The lookup budget is the shorter of the transport attempt timeout and half the lease duration. If ciphertext fails authentication, the worker records <code>encrypted-content-invalid</code> and holds the notification for review. A prior uncertain provider outcome stays uncertain. <a href="../features-storage-blobs/#compression-and-encryption-behaviors"><span class="bdk-feature-name" data-feature-name="storage-blobs"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="storage-blobs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3s-10 11-10 17a10 10 0 0 0 20 0C26 14 16 3 16 3Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a5 5 0 0 0 5 3" /></g></svg></span>Blob</span> Storage key setup</a></p>
 <h3 id="in-memory-outbox">In-memory <span class="bdk-feature-name" data-feature-name="outbox"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="outbox" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h8l2 4h6l2-4h8M3 19v8h26v-8M3 19l4-9h5M29 19l-4-9h-5" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V3m-4 4 4-4 4 4" /></g></svg></span>outbox</span><a class="headerlink" href="#in-memory-outbox" title="Permanent link">&para;</a></h3>
 <p><code>AddNotifications</code> uses an in-memory outbox by default. The worker and application scopes share the same store within a host. Each new host starts with an empty outbox. Use the default for tests and local development, or call <code>WithInMemoryOutbox()</code> to make the default explicit in the registration.</p>
 <h3 id="entity-framework-core">Entity Framework Core<a class="headerlink" href="#entity-framework-core" title="Permanent link">&para;</a></h3>
@@ -6115,6 +6163,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>EncryptContent</code></td>
+<td><code>false</code></td>
+<td>Encrypt newly queued message content and attachments. Prefer <code>Notifications:Encryption:Enabled</code> in appsettings.</td>
+</tr>
 <tr>
 <td><code>Immediate</code></td>
 <td><code>false</code></td>

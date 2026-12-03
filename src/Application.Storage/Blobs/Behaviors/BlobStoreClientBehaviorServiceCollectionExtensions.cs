@@ -283,14 +283,34 @@ public static partial class ServiceCollectionExtensions
         Action<EncryptionBlobStoreClientBehaviorOptions> configure = null)
     {
         ArgumentNullException.ThrowIfNull(context);
+        return RegisterEncryptionBehavior(context,
+            EncryptionKeyConfiguration.Read(context.Configuration?.GetSection("BlobStorage:Encryption")), configure, false);
+    }
+
+    /// <summary>Configures encryption and active and historical keys for clients registered with this behavior.</summary>
+    /// <example><code>services.AddBlobStorage().WithEncryptionBehavior(true, "current", keys).WithInMemoryClient("media");</code></example>
+    public static BlobStorageBuilderContext WithEncryptionBehavior(
+        this BlobStorageBuilderContext context, bool enabled, string activeKeyId, IReadOnlyDictionary<string, byte[]> keys,
+        Action<EncryptionBlobStoreClientBehaviorOptions> configure = null)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return RegisterEncryptionBehavior(context, EncryptionKeyConfiguration.Create(enabled, activeKeyId, keys), configure, true);
+    }
+
+    private static BlobStorageBuilderContext RegisterEncryptionBehavior(
+        BlobStorageBuilderContext context, EncryptionKeyConfiguration encryption,
+        Action<EncryptionBlobStoreClientBehaviorOptions> configure, bool useFluentKeys)
+    {
         var options = new EncryptionBlobStoreClientBehaviorOptions();
         configure?.Invoke(options);
+        var encryptWrites = encryption.Enabled ?? true;
 
         return context.WithBehavior((inner, serviceProvider, name) => new EncryptionBlobStoreClientBehavior(
             inner,
-            serviceProvider.GetRequiredService<IEncryptionKeyProvider>(),
+            useFluentKeys ? encryption.KeyProvider : serviceProvider.GetService<IEncryptionKeyProvider>() ?? encryption.KeyProvider,
             options,
-            name));
+            name,
+            encryptWrites));
     }
 
     /// <summary>

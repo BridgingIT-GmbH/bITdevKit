@@ -673,17 +673,28 @@ Blob Storage can transparently transform content with provider-neutral client be
 
 Register compression before encryption when both are used. The first registered behavior is outermost, so upload content is compressed first and then encrypted; downloads are decrypted first and then decompressed.
 
+Set `BlobStorage:Encryption:Enabled` to `true` and choose an `ActiveKeyId`. Supply 32-byte Base64 secrets under `BlobStorage:Encryption:Keys`, for example through `BlobStorage__Encryption__Keys__2026-12`. Use a key set for Blob Storage and follow the same [key generation and rotation steps as Notifications](features-notifications.md#encrypt-message-content).
+
+```json
+{
+  "BlobStorage": {
+    "Encryption": {
+      "Enabled": true,
+      "ActiveKeyId": "2026-12",
+      "Keys": {
+        "2026-12": "<Base64-encoded key>"
+      }
+    }
+  }
+}
+```
+
+Pass configuration to `AddBlobStorage` and register the behavior for the clients that need it.
+
 ```csharp
 using System.IO.Compression;
 
-services.AddSingleton<IEncryptionKeyProvider>(new DictionaryEncryptionKeyProvider(
-    "primary",
-    new Dictionary<string, byte[]>
-    {
-        ["primary"] = Convert.FromBase64String(configuration["BlobStorage:EncryptionKey"])
-    }));
-
-services.AddBlobStorage()
+services.AddBlobStorage(configuration: configuration)
     .WithCompressionBehavior(compression =>
     {
         compression.Level = CompressionLevel.Optimal;
@@ -692,9 +703,27 @@ services.AddBlobStorage()
     .WithAzureBlobClient("media");
 ```
 
+For code-only setup, pass the write switch, active ID, and a dictionary of raw 32-byte keys to the fluent overload. It uses this key set ahead of appsettings and a host-wide provider. Keep historical keys in the dictionary when you change the active ID.
+
+```csharp
+const string activeKeyId = "2026-12";
+var keys = new Dictionary<string, byte[]>
+{
+    [activeKeyId] = Convert.FromBase64String(configuration["MediaBlobKeys:2026-12"])
+};
+
+services.AddBlobStorage()
+    .WithEncryptionBehavior(enabled: true, activeKeyId: activeKeyId, keys: keys)
+    .WithAzureBlobClient("media");
+```
+
+Supply the Base64 secret through your host's secret configuration, for example as `MediaBlobKeys__2026-12`.
+
 Compression uses GZip. Encryption uses AES with a random initialization vector per upload. Both behaviors write transformed bytes to the underlying provider and keep the logical blob shape visible to callers:
 
-`IEncryptionKeyProvider.GetActiveKeyAsync` selects the key used for new uploads. Downloads resolve the key id stored with the encrypted blob through `GetKeyAsync`, so providers can retain old keys while rotating the active write key. Encrypted clients fail when the active key or a referenced historical key is unavailable.
+To rotate a key, add a fresh secret under a new ID, make it active, and restart the host. New uploads use the active key. Downloads resolve the stored key ID, so keep historical keys available for as long as their blobs or backups may be read. An upload fails when its active key is unavailable. An encrypted download fails when its historical key is unavailable.
+
+Set `BlobStorage:Encryption:Enabled` to `false` to stop encrypting new uploads. Keep the behavior registered and retain historical keys to read encrypted blobs. Registering `WithEncryptionBehavior()` enables encryption when the setting is omitted. A host-registered `IEncryptionKeyProvider` takes precedence over appsettings keys.
 
 - `DownloadAsync` returns decompressed and decrypted content.
 - `BlobInfo.Length`, `ContentType`, and `ContentHash` describe the logical content, not the stored transformed bytes.

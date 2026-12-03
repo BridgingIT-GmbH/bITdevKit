@@ -124,6 +124,27 @@ public static partial class ServiceCollectionExtensions
     /// <returns>The current builder.</returns>
     /// <example><code>services.AddDocumentStorage().WithEncryptionTransform&lt;Person&gt;();</code></example>
     public static DocumentStorageBuilderContext WithEncryptionTransform<T>(this DocumentStorageBuilderContext context)
-        where T : class, new() => context.WithTransform<T>(serviceProvider =>
-            new EncryptionDocumentPayloadTransform(serviceProvider.GetRequiredService<IEncryptionKeyProvider>()), "aes-cbc-pkcs7");
+        where T : class, new()
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return RegisterEncryptionTransform<T>(context,
+            EncryptionKeyConfiguration.Read(context.Configuration?.GetSection("DocumentStorage:Encryption")), false);
+    }
+
+    /// <summary>Configures encryption and active and historical keys for one document type.</summary>
+    /// <example><code>services.AddDocumentStorage().WithEncryptionTransform&lt;Person&gt;(true, "current", keys);</code></example>
+    public static DocumentStorageBuilderContext WithEncryptionTransform<T>(
+        this DocumentStorageBuilderContext context, bool enabled, string activeKeyId, IReadOnlyDictionary<string, byte[]> keys)
+        where T : class, new()
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return RegisterEncryptionTransform<T>(context, EncryptionKeyConfiguration.Create(enabled, activeKeyId, keys), true);
+    }
+
+    private static DocumentStorageBuilderContext RegisterEncryptionTransform<T>(
+        DocumentStorageBuilderContext context, EncryptionKeyConfiguration encryption, bool useFluentKeys)
+        where T : class, new() =>
+        context.WithTransform<T>(serviceProvider => new EncryptionDocumentPayloadTransform(
+            useFluentKeys ? encryption.KeyProvider : serviceProvider.GetService<IEncryptionKeyProvider>() ?? encryption.KeyProvider,
+            encryption.Enabled ?? true), EncryptionHelper.AesCbcPkcs7Algorithm);
 }

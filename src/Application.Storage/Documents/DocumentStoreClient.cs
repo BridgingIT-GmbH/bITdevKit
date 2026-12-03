@@ -412,6 +412,7 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
             var transformDescriptors = new List<ContentTransformDescriptor>(this.transforms.Count);
             foreach (var transform in this.transforms)
             {
+                if (!transform.AppliesToWrites) continue;
                 var metadata = new PropertyBag();
                 storedContent = await transform.WriteAsync(storedContent, metadata, cancellationToken);
                 transformDescriptors.Add(new() { Id = transform.Identifier, Properties = metadata.Clone() });

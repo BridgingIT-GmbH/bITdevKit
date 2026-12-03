@@ -6,9 +6,10 @@
 namespace BridgingIT.DevKit.Common;
 
 using System.Security.Cryptography;
+using System.Text;
 
 /// <summary>
-/// Provides AES encryption helpers for stream-first workflows.
+/// Provides AES encryption helpers for streams and authenticated byte payloads.
 /// </summary>
 /// <example>
 /// <code>
@@ -18,8 +19,67 @@ using System.Security.Cryptography;
 /// await source.CopyToAsync(encryptor, cancellationToken);
 /// </code>
 /// </example>
-public static class EncryptionHelper
+public static partial class EncryptionHelper
 {
+    private const int GcmNonceSize = 12;
+    private const int GcmTagSize = 16;
+    private const int GcmOverhead = GcmNonceSize + GcmTagSize;
+
+    /// <summary>Derives an independent 32-byte key from a randomly generated root key and a stable purpose.</summary>
+    /// <example><code>var key = EncryptionHelper.DeriveKey(rootKey, "documents.encryption.v1");</code></example>
+    public static byte[] DeriveKey(ReadOnlySpan<byte> rootKey, string purpose)
+    {
+        if (rootKey.Length != Aes256KeySizeBytes)
+            throw new ArgumentException("The root key must contain 32 bytes.", nameof(rootKey));
+        ArgumentException.ThrowIfNullOrWhiteSpace(purpose);
+
+        var key = new byte[Aes256KeySizeBytes];
+        HKDF.DeriveKey(HashAlgorithmName.SHA256, rootKey, key, salt: default, info: Encoding.UTF8.GetBytes(purpose));
+        return key;
+    }
+
+    /// <summary>Encrypts bytes with AES-256-GCM and returns the random nonce, authentication tag, and ciphertext.</summary>
+    /// <example><code>var ciphertext = EncryptionHelper.EncryptAesGcm(plaintext, key, context);</code></example>
+    public static byte[] EncryptAesGcm(
+        ReadOnlySpan<byte> plaintext, ReadOnlySpan<byte> key, ReadOnlySpan<byte> associatedData = default)
+    {
+        ValidateGcmKey(key);
+        var encrypted = new byte[checked(GcmOverhead + plaintext.Length)];
+        EncryptAesGcm(plaintext, key, associatedData, encrypted);
+        return encrypted;
+    }
+
+    private static void EncryptAesGcm(
+        ReadOnlySpan<byte> plaintext, ReadOnlySpan<byte> key, ReadOnlySpan<byte> associatedData, Span<byte> encrypted)
+    {
+        var nonce = encrypted[..GcmNonceSize];
+        RandomNumberGenerator.Fill(nonce);
+        using var aes = new AesGcm(key, GcmTagSize);
+        aes.Encrypt(nonce, plaintext, encrypted[GcmOverhead..], encrypted.Slice(GcmNonceSize, GcmTagSize), associatedData);
+    }
+
+    /// <summary>Authenticates and decrypts bytes produced by <see cref="EncryptAesGcm"/> with the same context.</summary>
+    /// <example><code>var plaintext = EncryptionHelper.DecryptAesGcm(ciphertext, key, context);</code></example>
+    public static byte[] DecryptAesGcm(
+        ReadOnlySpan<byte> encrypted, ReadOnlySpan<byte> key, ReadOnlySpan<byte> associatedData = default)
+    {
+        ValidateGcmKey(key);
+        if (encrypted.Length < GcmOverhead)
+            throw new InvalidDataException("The encrypted payload is incomplete.");
+
+        var plaintext = new byte[encrypted.Length - GcmOverhead];
+        using var aes = new AesGcm(key, GcmTagSize);
+        aes.Decrypt(encrypted[..GcmNonceSize], encrypted[GcmOverhead..], encrypted.Slice(GcmNonceSize, GcmTagSize),
+            plaintext, associatedData);
+        return plaintext;
+    }
+
+    private static void ValidateGcmKey(ReadOnlySpan<byte> key)
+    {
+        if (key.Length != Aes256KeySizeBytes)
+            throw new ArgumentException("The AES-GCM key must contain 32 bytes.", nameof(key));
+    }
+
     /// <summary>
     /// Gets the algorithm label used by the AES-CBC helper methods.
     /// </summary>

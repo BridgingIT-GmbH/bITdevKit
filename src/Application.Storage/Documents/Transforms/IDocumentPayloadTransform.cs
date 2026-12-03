@@ -21,6 +21,10 @@ public interface IDocumentPayloadTransform
     /// <example><code>var identifier = transform.Identifier;</code></example>
     string Identifier { get; }
 
+    /// <summary>Gets whether new writes apply this transform. Registered transforms can always decode stored content.</summary>
+    /// <example><code>if (transform.AppliesToWrites) await transform.WriteAsync(bytes, metadata, cancellationToken);</code></example>
+    bool AppliesToWrites => true;
+
     /// <summary>Transforms serialized bytes before provider persistence.</summary>
     /// <param name="content">The input bytes owned by the caller.</param>
     /// <param name="metadata">The transform-scoped metadata bag to populate with reversible scalar values.</param>

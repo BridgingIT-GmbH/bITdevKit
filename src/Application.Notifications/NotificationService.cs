@@ -58,14 +58,14 @@ public sealed class NotificationService<TMessage>(
             var notBefore = options?.NotBeforeUtc?.ToUniversalTime();
             var expires = options?.ExpiresAtUtc?.ToUniversalTime();
             var bytes = JsonSerializer.SerializeToUtf8Bytes(message, JsonOptions);
-            var fingerprint = Fingerprint(bytes, notBefore, expires);
+            var submissionHash = Fingerprint(bytes, notBefore, expires);
             var prior = await store.FindAsync(row.Id, cancellationToken).ConfigureAwait(false);
             if (prior is not null)
-                return NotificationOutboxOperations.Duplicate(prior, registration.Key, fingerprint, row);
+                return await this.CheckReplayAsync(prior, row, submissionHash, cancellationToken).ConfigureAwait(false);
 
             row.PayloadVersion = registration.Version;
             row.DeliveryKey = FormattableString.Invariant($"{registration.Key}:{registration.Version}");
-            row.Fingerprint = fingerprint;
+            row.Fingerprint = Convert.ToHexString(submissionHash);
             row.ExpiresAt = expires;
             row.NextAttemptAt = notBefore ?? DateTimeOffset.MinValue;
             row.State = NotificationDeliveryState.Pending;
@@ -84,11 +84,36 @@ public sealed class NotificationService<TMessage>(
                 return RejectInvalid(row, [new ValidationError("Notification binary parts must contain data.")]);
 
             bytes = JsonSerializer.SerializeToUtf8Bytes(snapshot, JsonOptions);
-            return await store.AdmitAsync(row, new NotificationPayload(bytes, parts), cancellationToken).ConfigureAwait(false);
+            var payload = new NotificationPayload(bytes, parts);
+            if (services.GetService<NotificationOutboxPolicy>()?.EncryptContent == true)
+            {
+                var key = await NotificationContentProtection.ResolveKeyAsync(services, null, cancellationToken).ConfigureAwait(false);
+                row.Fingerprint = NotificationContentProtection.Fingerprint(row, key, submissionHash);
+                payload = NotificationContentProtection.Protect(row, key, payload);
+            }
+
+            var result = await store.AdmitAsync(row, payload, cancellationToken).ConfigureAwait(false);
+            if (result.IsFailure && result.Errors.OfType<ConflictError>().Any())
+            {
+                // A concurrent writer may have used a different key or protection setting.
+                var winner = await store.FindAsync(row.Id, cancellationToken).ConfigureAwait(false);
+                if (winner is not null)
+                {
+                    row.ClearAdmissionRejectionReason();
+                    return await this.CheckReplayAsync(winner, row, submissionHash, cancellationToken).ConfigureAwait(false);
+                }
+            }
+
+            return result;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             throw;
+        }
+        catch (NotificationContentProtection.NotificationEncryptionKeyUnavailableException)
+        {
+            logger.LogWarning("A notification encryption key is unavailable for {NotificationId}", row.Id);
+            return Result<NotificationReceipt>.Failure(new NotificationError("The notification encryption key is unavailable."));
         }
         catch (JsonException)
         {
@@ -101,13 +126,26 @@ public sealed class NotificationService<TMessage>(
         }
     }
 
+    private async Task<Result<NotificationReceipt>> CheckReplayAsync(
+        NotificationOutboxRecord stored, NotificationOutboxRecord submission, byte[] submissionHash, CancellationToken cancellationToken)
+    {
+        if (stored.TypeKey != submission.TypeKey || !NotificationContentProtection.IsProtected(stored))
+            return NotificationOutboxOperations.Duplicate(stored, submission.TypeKey, Convert.ToHexString(submissionHash), submission);
+
+        var payload = await store.LoadPayloadAsync(stored.Id, cancellationToken).ConfigureAwait(false);
+        var keyId = NotificationContentProtection.ReadKeyId(payload);
+        var key = await NotificationContentProtection.ResolveKeyAsync(services, keyId, cancellationToken).ConfigureAwait(false);
+        return NotificationOutboxOperations.Duplicate(stored, submission.TypeKey,
+            NotificationContentProtection.Fingerprint(stored, key, submissionHash), submission);
+    }
+
     private static Result<NotificationReceipt> RejectInvalid(NotificationOutboxRecord row, IEnumerable<IResultError> errors)
     {
         row.MarkInvalidAdmission();
         return Result<NotificationReceipt>.Failure().WithErrors(errors);
     }
 
-    private static string Fingerprint(byte[] bytes, DateTimeOffset? notBefore, DateTimeOffset? expires)
+    private static byte[] Fingerprint(byte[] bytes, DateTimeOffset? notBefore, DateTimeOffset? expires)
     {
         using var buffer = new MemoryStream();
         using var document = JsonDocument.Parse(bytes);
@@ -120,7 +158,7 @@ public sealed class NotificationService<TMessage>(
             writer.WriteEndArray();
         }
 
-        return Convert.ToHexString(SHA256.HashData(buffer.GetBuffer().AsSpan(0, (int)buffer.Length)));
+        return SHA256.HashData(buffer.GetBuffer().AsSpan(0, (int)buffer.Length));
     }
 
     private static void WriteCanonical(Utf8JsonWriter writer, JsonElement value)

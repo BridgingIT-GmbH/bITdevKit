@@ -390,14 +390,40 @@ See [scalar property bag persistence](common-serialization.md#propertybagseriali
 
 `IDocumentPayloadTransform` runs in registration order on writes and reverse order on reads. Compression uses `CompressionHelper`; encryption uses `EncryptionHelper` and `IEncryptionKeyProvider`, so active-key writes and historical-key reads support key rotation. Transform metadata is stored in a versioned `bdk_` envelope and is not exposed as application properties.
 
+Set `DocumentStorage:Encryption:Enabled` to `true` and choose an `ActiveKeyId`. Supply a separate set of 32-byte Base64 secrets under `DocumentStorage:Encryption:Keys`, for example through `DocumentStorage__Encryption__Keys__2026-12`. Follow the same [key generation and rotation steps as Notifications](features-notifications.md#encrypt-message-content).
+
+```json
+{
+  "DocumentStorage": {
+    "Encryption": {
+      "Enabled": true,
+      "ActiveKeyId": "2026-12",
+      "Keys": {
+        "2026-12": "<Base64-encoded key>"
+      }
+    }
+  }
+}
+```
+
+Pass configuration to `AddDocumentStorage` and register the transform for each type that needs encryption.
+
 ```csharp
-services.AddDocumentStorage()
+services.AddDocumentStorage(configuration: configuration)
     .WithCompressionTransform<Customer>()
     .WithEncryptionTransform<Customer>()
     .WithAzureTableClient<Customer>(tableServiceClient);
 ```
 
-The encryption transform requires a registered `IEncryptionKeyProvider`. Standard provider registrations resolve the configured `ISerializer`, `TimeProvider`, `IContinuationTokenProtector`, and transforms from dependency injection.
+For code-only setup, pass the write switch, active ID, and a dictionary of raw 32-byte keys to the fluent overload. It uses this key set ahead of appsettings and a host-wide provider. Keep historical keys in the dictionary when you change the active ID.
+
+```csharp
+services.AddDocumentStorage()
+    .WithEncryptionTransform<Customer>(true, "2026-12", keys)
+    .WithAzureTableClient<Customer>(tableServiceClient);
+```
+
+Rotating the active key affects new writes after the host restarts. Reads use the key ID saved with each document. Keep historical keys available for as long as their documents or backups may be read. Set `DocumentStorage:Encryption:Enabled` to `false` to stop encrypting new writes while keeping the transform and historical keys for reads. Registering `WithEncryptionTransform<T>()` enables encryption when the setting is omitted. A host-registered `IEncryptionKeyProvider` takes precedence over appsettings keys.
 
 ## <img class="bdk-doc-icon" src="assets/features/storage-retention.svg" width="24" height="24" alt=""> Expiration and retention
 

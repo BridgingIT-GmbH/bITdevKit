@@ -23,6 +23,7 @@ public sealed class NotificationOutboxService(
             await services.GetRequiredService<NotificationOutboxService>().SweepAsync(services, ct),
         result => result.Sent > 0 && result.Failed > 0);
     private readonly ConcurrentDictionary<string, byte> unfinishedAttempts = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, byte> unfinishedKeyLookups = new(StringComparer.Ordinal);
     private volatile bool startupCompleted;
     private readonly IServiceScopeFactory scopes = scopes;
 
@@ -179,6 +180,8 @@ public sealed class NotificationOutboxService(
         try
         {
             var stored = await store.LoadPayloadAsync(row.Id, ct);
+            stored = await NotificationContentProtection.UnprotectAsync(row, stored,
+                keyId => this.ResolveDeliveryKeyAsync(keyId, registration.AttemptTimeout ?? policy.AttemptTimeout, ct));
             var payload = stored is not null ? JsonSerializer.Deserialize(stored.Data, registration.MessageType, JsonOptions) : null;
             if (payload is null) throw new JsonException();
             registration.RestoreBinaryParts?.Invoke(payload, stored.Parts);
@@ -215,6 +218,37 @@ public sealed class NotificationOutboxService(
             });
             return committed?.LastDisposition ?? NotificationTransportDisposition.Unknown;
         }
+        catch (NotificationContentProtection.NotificationEncryptionKeyUnavailableException) when (!scopeTransferred)
+        {
+            now = await store.UtcNowAsync(ct);
+            row.FailureCategory = "encryption-key-unavailable";
+            var delay = TimeSpan.FromMilliseconds(Math.Min(TimeSpan.FromDays(365).TotalMilliseconds, policy.RetryDelay.TotalMilliseconds));
+            var retryAt = now + delay;
+            if (row.ExpiresAt <= now || (row.RequiredRetryScope is not null && row.ExpiresAt <= retryAt))
+            {
+                FinishExpired(row, now);
+            }
+            else
+            {
+                NotificationOutboxOperations.Release(row);
+                row.State = NotificationDeliveryState.Pending;
+                row.NextAttemptAt = retryAt;
+            }
+
+            await store.TryWriteAsync(row, row.Revision, token, ct);
+            return NotificationTransportDisposition.Retryable;
+        }
+        catch (Exception exception) when (!scopeTransferred && NotificationContentProtection.IsProtected(row) &&
+            (exception is CryptographicException or InvalidDataException))
+        {
+            now = await store.UtcNowAsync(ct);
+            row.FailureCategory = "encrypted-content-invalid";
+            var state = row.RequiredRetryScope is null ? NotificationDeliveryState.Failed : NotificationDeliveryState.Unknown;
+            row.RequiredRetryScope = null;
+            NotificationOutboxOperations.Finish(row, state, now);
+            await store.TryWriteAsync(row, row.Revision, token, ct);
+            return NotificationTransportDisposition.PermanentFailure;
+        }
         catch (Exception exception) when (!scopeTransferred && (exception is JsonException or InvalidDataException))
         {
             outcome = new(NotificationTransportDisposition.PermanentFailure, "payload-invalid");
@@ -228,6 +262,50 @@ public sealed class NotificationOutboxService(
         if (await this.CompleteAsync(store, row.Id, token, outcome, providerScope, ct) is null)
             return NotificationTransportDisposition.Unknown;
         return outcome.Disposition;
+    }
+
+    private async Task<EncryptionKeyMaterial> ResolveDeliveryKeyAsync(
+        string keyId, TimeSpan attemptTimeout, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!this.unfinishedKeyLookups.TryAdd(keyId, 0))
+            throw new NotificationContentProtection.NotificationEncryptionKeyUnavailableException();
+
+        // Leave time to release the claim and schedule a retry before the lease expires.
+        var budget = TimeSpan.FromTicks(Math.Min(attemptTimeout.Ticks, policy.LeaseDuration.Ticks / 2));
+        using var timeout = new CancellationTokenSource(budget, this.TimeProvider);
+        using var lookupCancellation = CancellationTokenSource.CreateLinkedTokenSource(timeout.Token, cancellationToken);
+        var lookupToken = lookupCancellation.Token;
+        var lookup = Task.Run(async () =>
+        {
+            try
+            {
+                // A provider that ignores cancellation keeps its own scope until it finishes.
+                await using var lookupScope = this.scopes.CreateAsyncScope();
+                return await NotificationContentProtection.ResolveKeyAsync(lookupScope.ServiceProvider, keyId, lookupToken);
+            }
+            catch (Exception exception)
+            {
+                if (exception is not (OperationCanceledException or NotificationContentProtection.NotificationEncryptionKeyUnavailableException))
+                    logger.LogWarning("Notification encryption key lookup failed ({ErrorType})", exception.GetType().Name);
+                return null;
+            }
+            finally
+            {
+                this.unfinishedKeyLookups.TryRemove(keyId, out _);
+            }
+        }, CancellationToken.None);
+
+        try
+        {
+            var key = await lookup.WaitAsync(lookupToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            return key ?? throw new NotificationContentProtection.NotificationEncryptionKeyUnavailableException();
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested && timeout.IsCancellationRequested)
+        {
+            throw new NotificationContentProtection.NotificationEncryptionKeyUnavailableException();
+        }
     }
 
     private async Task<NotificationDeliveryOutcome> InvokeTransportAsync(

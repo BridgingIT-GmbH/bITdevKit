@@ -63,6 +63,8 @@ public static class NotificationRegistrationExtensions
                 services.Remove(fallback);
         }
 
+        if (builder.GetEncryptionConfiguration().KeyProvider is { } keyProvider)
+            services.AddKeyedSingleton<IEncryptionKeyProvider>(builder.GetEncryptionProviderKey(), keyProvider);
         services.AddSingleton(new NotificationFeatureOptions(true));
         services.AddSingleton(builder.Registry);
         services.AddSingleton(policy);
@@ -97,6 +99,8 @@ public sealed class NotificationsBuilder
     private readonly IConfiguration configuration;
     private readonly int initialServiceCount;
     private NotificationOutboxPolicy policy;
+    private EncryptionKeyConfiguration encryption;
+    private bool fluentEncryption;
 
     /// <summary>Creates a builder that applies configuration before fluent overrides.</summary>
     /// <example><code>var builder = new NotificationsBuilder(services, configuration);</code></example>
@@ -114,8 +118,33 @@ public sealed class NotificationsBuilder
 
     /// <summary>The shared retry, scheduling and retention policy.</summary>
     /// <example><code>builder.Policy.Immediate = true;</code></example>
-    public NotificationOutboxPolicy Policy =>
-        this.policy ??= this.configuration?.GetSection("Notifications:Outbox").Get<NotificationOutboxPolicy>() ?? new();
+    public NotificationOutboxPolicy Policy => this.policy ??= this.ReadPolicy();
+
+    internal EncryptionKeyConfiguration GetEncryptionConfiguration() =>
+        this.encryption ??= EncryptionKeyConfiguration.Read(this.configuration?.GetSection("Notifications:Encryption"));
+
+    internal string GetEncryptionProviderKey() => this.fluentEncryption
+        ? NotificationContentProtection.FluentKeyProvider
+        : NotificationContentProtection.ConfiguredKeyProvider;
+
+    /// <summary>Configures notification writes and active and historical keys for this outbox.</summary>
+    /// <example><code>notifications.WithEncryption(true, "current", keys).AddEmail();</code></example>
+    public NotificationsBuilder WithEncryption(bool enabled, string activeKeyId, IReadOnlyDictionary<string, byte[]> keys)
+    {
+        if (!this.IsEnabled) return this;
+
+        this.encryption = EncryptionKeyConfiguration.Create(enabled, activeKeyId, keys);
+        this.fluentEncryption = true;
+        this.Policy.EncryptContent = enabled;
+        return this;
+    }
+
+    private NotificationOutboxPolicy ReadPolicy()
+    {
+        var policy = this.configuration?.GetSection("Notifications:Outbox").Get<NotificationOutboxPolicy>() ?? new();
+        policy.EncryptContent = this.GetEncryptionConfiguration().Enabled ?? policy.EncryptContent;
+        return policy;
+    }
 
     /// <summary>Indicates whether this builder registers notification services.</summary>
     /// <example><code>var enabled = builder.IsEnabled;</code></example>

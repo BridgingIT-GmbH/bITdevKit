@@ -4,6 +4,10 @@ namespace BridgingIT.DevKit.Application.Notifications;
 /// <example><code>var options = new NotificationOutboxPolicy { MaxAttempts = 3 };</code></example>
 public sealed class NotificationOutboxPolicy
 {
+    /// <summary>Encrypt newly queued messages and attachments with the host's active encryption key.</summary>
+    /// <example><code>options.EncryptContent = true;</code></example>
+    public bool EncryptContent { get; set; }
+
     /// <summary>Use the shared queue to signal work after a commit.</summary>
     /// <example><code>options.Immediate = true;</code></example>
     public bool Immediate { get; set; }

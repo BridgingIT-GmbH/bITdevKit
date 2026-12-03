@@ -141,6 +141,8 @@ public class NotificationOutboxRecord
 
     internal void MarkReplay() => this.replay = true;
 
+    internal void ClearAdmissionRejectionReason() => this.admissionRejectionReason = null;
+
     internal string GetAdmissionRejectionReason() => this.admissionRejectionReason;
 
     internal void MarkInvalidAdmission() => this.admissionRejectionReason = "validation-failed";

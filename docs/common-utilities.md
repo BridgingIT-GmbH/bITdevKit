@@ -1915,13 +1915,29 @@ await decompressor.CopyToAsync(target, cancellationToken);
 
 ### <img class="bdk-doc-icon" src="assets/features/encryption.svg" width="24" height="24" alt=""> EncryptionHelper
 
-`EncryptionHelper` encrypts and decrypts:
+Use the `IEncryptionKeyProvider` overloads for authenticated encryption with key rotation. They accept UTF-8 strings, bytes, or streams. They derive an AES-256-GCM key for the supplied purpose and save the active key ID with the ciphertext. Decryption resolves that ID and requires the original purpose. Keep historical keys available while their payloads may still be read.
 
-- strings
-- byte arrays
-- streams
+```csharp
+const string purpose = "report-export";
 
-It uses AES-CBC/PKCS7 and centralizes key-size validation, initialization-vector generation, and stream creation for features that need symmetric encryption. AES-CBC does not authenticate the ciphertext. Use an authenticated encryption scheme when an attacker can modify the stored or transported payload.
+var encryptedText = await EncryptionHelper.EncryptAsync("Private report", keyProvider, purpose, cancellationToken);
+var text = await EncryptionHelper.DecryptAsync(encryptedText, keyProvider, purpose, cancellationToken);
+
+var encryptedBytes = await EncryptionHelper.EncryptAsync(bytes, keyProvider, purpose, cancellationToken);
+var plaintext = await EncryptionHelper.DecryptAsync(encryptedBytes, keyProvider, purpose, cancellationToken);
+```
+
+The string overload returns Base64. Decoding it gives the same binary envelope used by the byte and stream overloads. For streams, pass separate source and destination streams. The helper leaves both streams open and authenticates the entire envelope before writing any plaintext. The default payload limit is 16 MiB. Set `maxPayloadBytes` to the largest payload you expect to buffer in memory.
+
+```csharp
+await EncryptionHelper.EncryptAsync(source, encrypted, keyProvider, purpose,
+    maxPayloadBytes: 4 * 1024 * 1024, cancellationToken: cancellationToken);
+// Reopen the encrypted stream for reading, or rewind it if it supports seeking.
+await EncryptionHelper.DecryptAsync(encryptedSource, destination, keyProvider, purpose,
+    maxPayloadBytes: 4 * 1024 * 1024, cancellationToken: cancellationToken);
+```
+
+The raw-key helpers below also support strings, bytes, and streams. They provide the existing AES-CBC/PKCS7 format for integrations that manage the key and initialization vector themselves. AES-CBC does not authenticate ciphertext.
 
 Use the string and byte-array helpers for small payloads that are already in memory. These helpers generate a new initialization vector per encryption operation. The byte-array payload format is `IV || ciphertext`; the string payload is Base64 for that same binary envelope.
 

@@ -30,6 +30,7 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
     private readonly IBlobStoreClient inner;
     private readonly EncryptionBlobStoreClientBehaviorOptions options;
     private readonly IEncryptionKeyProvider keyProvider;
+    private readonly bool encryptWrites;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EncryptionBlobStoreClientBehavior" /> class.
@@ -48,9 +49,15 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
         IEncryptionKeyProvider keyProvider,
         EncryptionBlobStoreClientBehaviorOptions options = null,
         string storeName = null)
+        : this(inner, keyProvider ?? throw new ArgumentNullException(nameof(keyProvider)), options, storeName, true) { }
+
+    internal EncryptionBlobStoreClientBehavior(
+        IBlobStoreClient inner, IEncryptionKeyProvider keyProvider, EncryptionBlobStoreClientBehaviorOptions options,
+        string storeName, bool encryptWrites)
     {
         this.inner = inner ?? throw new ArgumentNullException(nameof(inner));
-        this.keyProvider = keyProvider ?? throw new ArgumentNullException(nameof(keyProvider));
+        this.keyProvider = keyProvider;
+        this.encryptWrites = encryptWrites;
         this.options = options ?? new EncryptionBlobStoreClientBehaviorOptions();
         this.StoreName = string.IsNullOrWhiteSpace(storeName) ? "default" : storeName;
     }
@@ -73,6 +80,9 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
         BlobUpload upload,
         CancellationToken cancellationToken = default)
     {
+        if (!this.encryptWrites)
+            return await this.inner.UploadAsync(upload, cancellationToken).ConfigureAwait(false);
+
         upload = BlobStoredModelMapper.Snapshot(upload);
         var propertiesValidation = BlobPropertyValues.Validate(upload?.Properties);
         if (propertiesValidation.IsFailure)
@@ -80,7 +90,8 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
             return Result<BlobInfo>.Failure(propertiesValidation);
         }
 
-        var activeKey = await this.keyProvider.GetActiveKeyAsync(cancellationToken).ConfigureAwait(false);
+        var activeKey = this.keyProvider is null ? null :
+            await this.keyProvider.GetActiveKeyAsync(cancellationToken).ConfigureAwait(false);
         if (activeKey is null)
         {
             return Result<BlobInfo>.Failure(new BlobStoreValidationError("An active blob encryption key is required."));
@@ -196,7 +207,8 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
             return Result<BlobDownload>.Failure(new BlobStoreIntegrityError("Encrypted blob metadata does not contain a key identifier."));
         }
 
-        var resolvedKey = await this.keyProvider.GetKeyAsync(keyId, cancellationToken).ConfigureAwait(false);
+        var resolvedKey = this.keyProvider is null ? null :
+            await this.keyProvider.GetKeyAsync(keyId, cancellationToken).ConfigureAwait(false);
         if (resolvedKey is null || !EncryptionHelper.IsValidAesKey(resolvedKey.Key.ToArray()))
         {
             await result.Value.DisposeAsync().ConfigureAwait(false);

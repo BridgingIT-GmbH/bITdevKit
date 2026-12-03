@@ -27,6 +27,7 @@ DevKit supplies an SMTP adapter and a fake SMTP client. You can register additio
 
 - Queue receipts and typed status lookup through `Result<T>`.
 - One shared store and worker for all registered message types.
+- Optional encryption at rest for messages and attachments.
 - Scheduled delivery, deadlines, cancellation, and repeat submission with a stable ID.
 - SMTP with separate text and HTML bodies, attachments, inline resources, and partial recipient outcomes.
 - Periodic polling and an optional post-commit wake-up through the same hosted worker.
@@ -259,6 +260,44 @@ The outbox stores the ID with the notification. Every attempt runs with that ID 
 
 Register at least one transport per host. All registered message types share the same outbox.
 
+### Encrypt message content
+
+Generate a key with OpenSSL. This command generates 32 random bytes and prints them as Base64.
+
+```bash
+openssl rand -base64 32
+```
+
+Choose a key ID such as `2026-12` and save the command output in your host's secret configuration. For example, use the environment variable `Notifications__Encryption__Keys__2026-12`. Set `Notifications:Encryption:Enabled` to `true` and set `ActiveKeyId` to the chosen ID. The value in the example is a placeholder for the secret.
+
+```json
+{
+  "Notifications": {
+    "Encryption": {
+      "Enabled": true,
+      "ActiveKeyId": "2026-12",
+      "Keys": {
+        "2026-12": "<Base64-encoded key>"
+      }
+    }
+  }
+}
+```
+
+Register Notifications with `AddNotifications(builder.Configuration, ...)` to load these settings. A host-registered `IEncryptionKeyProvider` takes precedence when resolving keys. Upgrade all hosts that share an outbox before enabling encryption. Use the same encryption setting and key set on all hosts that write to it. `Notifications:Encryption:Enabled` defaults to `false` and takes precedence over `Notifications:Outbox:EncryptContent` when both are set.
+
+For code-only setup, pass the write switch, active ID, and a dictionary of raw 32-byte keys to the fluent overload. It uses this key set ahead of appsettings and a host-wide provider. Keep historical keys in the dictionary when you change the active ID.
+
+```csharp
+notifications.WithEncryption(true, "2026-12", keys);
+```
+
+Encryption works with the in-memory, EF Core, and LiteDB outboxes. It covers every registered type. Notifications encrypts the serialized message, including addresses, bodies, headers, and filenames, and all binary parts. IDs, state, timestamps, counts, and safe summaries remain queryable. Keep personal data out of `SafeSummary` and other operational metadata.
+
+Use a separate key set for Notifications. Start with one key. To rotate it, generate a fresh secret with the same command, add it under a new ID in `Keys`, set `ActiveKeyId` to the new ID, and restart the host. New notifications use the active key. Existing notifications use the key ID saved with the message. Keep historical keys available on every worker and admission host for as long as their rows may be delivered or replayed, including after a backup restore. Matching submissions use the key referenced by the stored notification to verify the original input. Changing the encryption setting affects new admissions. Existing plaintext stays readable until purged, and existing encrypted content still requires its original key.
+
+If the active key is unavailable, new encrypted admissions fail. If a historical key is unavailable or its lookup times out during delivery, the worker records `encryption-key-unavailable` and tries again after `RetryDelay` without using a transport attempt. The lookup budget is the shorter of the transport attempt timeout and half the lease duration. If ciphertext fails authentication, the worker records `encrypted-content-invalid` and holds the notification for review. A prior uncertain provider outcome stays uncertain. [Blob Storage key setup](features-storage-blobs.md#compression-and-encryption-behaviors)
+
 ### In-memory outbox
 
 `AddNotifications` uses an in-memory outbox by default. The worker and application scopes share the same store within a host. Each new host starts with an empty outbox. Use the default for tests and local development, or call `WithInMemoryOutbox()` to make the default explicit in the registration.
@@ -363,6 +402,7 @@ When the host registers database readiness, the EF Core outbox checks the signal
 
 | Setting | Default | Effect |
 | --- | --- | --- |
+| `EncryptContent` | `false` | Encrypt newly queued message content and attachments. Prefer `Notifications:Encryption:Enabled` in appsettings. |
 | `Immediate` | `false` | Signal a sweep after a successful commit. Polling still recovers missed signals and finds scheduled retries. |
 | `StartupDelay` | `00:00:00` | Time to wait after application startup before delivery or startup retention begins. Notifications queued during the delay remain pending until the first sweep. |
 | `Interval` | `00:00:30` | Polling interval. |

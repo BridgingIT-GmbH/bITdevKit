@@ -5,9 +5,83 @@
 
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities;
 
+/// <summary>Verifies raw-key and rotating-key encryption helpers.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~EncryptionHelperTests</code></example>
 [UnitTest("Common")]
 public sealed class EncryptionHelperTests
 {
+    /// <summary>Verifies that a new active key can read old strings, byte envelopes, and streams.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~KeyedEncryption_AfterRotation</code></example>
+    [Fact]
+    public async Task KeyedEncryption_AfterRotation_UsesRecordedKeys()
+    {
+        const string purpose = "reports";
+        const string text = "Private report 📨";
+        var oldKey = EncryptionHelper.GenerateAesKey();
+        var newKey = EncryptionHelper.GenerateAesKey();
+        var original = new DictionaryEncryptionKeyProvider("old", new Dictionary<string, byte[]> { ["old"] = oldKey });
+        var rotated = new DictionaryEncryptionKeyProvider("new", new Dictionary<string, byte[]> { ["old"] = oldKey, ["new"] = newKey });
+        var current = new DictionaryEncryptionKeyProvider("new", new Dictionary<string, byte[]> { ["new"] = newKey });
+        using var source = new MemoryStream(Encoding.UTF8.GetBytes(text));
+        using var encryptedStream = new MemoryStream();
+        using var destination = new MemoryStream();
+
+        var encryptedText = await EncryptionHelper.EncryptAsync(text, original, purpose);
+        await EncryptionHelper.EncryptAsync(source, encryptedStream, original, purpose, maxPayloadBytes: (int)source.Length);
+        var newBytes = await EncryptionHelper.EncryptAsync(source.ToArray(), rotated, purpose);
+        encryptedStream.Position = 0;
+        await EncryptionHelper.DecryptAsync(encryptedStream, destination, rotated, purpose,
+            maxPayloadBytes: (int)source.Length);
+
+        (await EncryptionHelper.DecryptAsync(encryptedText, rotated, purpose)).ShouldBe(text);
+        (await EncryptionHelper.DecryptAsync(Convert.FromBase64String(encryptedText), rotated, purpose)).ShouldBe(source.ToArray());
+        (await EncryptionHelper.DecryptAsync(encryptedStream.ToArray(), rotated, purpose)).ShouldBe(source.ToArray());
+        destination.ToArray().ShouldBe(source.ToArray());
+        (await EncryptionHelper.DecryptAsync(newBytes, current, purpose)).ShouldBe(source.ToArray());
+        await Should.ThrowAsync<InvalidOperationException>(() => EncryptionHelper.DecryptAsync(encryptedText, current, purpose));
+    }
+
+    /// <summary>Verifies that changing the stored key ID or the application purpose fails authentication.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~KeyedEncryption_TamperedEnvelope</code></example>
+    [Fact]
+    public async Task KeyedEncryption_TamperedEnvelope_DoesNotReleasePlaintext()
+    {
+        var key = EncryptionHelper.GenerateAesKey();
+        var provider = new DictionaryEncryptionKeyProvider("old", new Dictionary<string, byte[]> { ["old"] = key, ["new"] = key });
+        var envelope = await EncryptionHelper.EncryptAsync("private"u8.ToArray(), provider, "reports");
+
+        await Should.ThrowAsync<System.Security.Cryptography.CryptographicException>(() =>
+            EncryptionHelper.DecryptAsync(envelope, provider, "other-purpose"));
+
+        "new"u8.CopyTo(envelope.AsSpan(6));
+        using var source = new MemoryStream(envelope);
+        using var destination = new MemoryStream();
+        await Should.ThrowAsync<System.Security.Cryptography.CryptographicException>(() =>
+            EncryptionHelper.DecryptAsync(source, destination, provider, "reports"));
+
+        destination.Length.ShouldBe(0);
+    }
+
+    /// <summary>Verifies both stream overloads enforce the plaintext limit before writing output.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~KeyedEncryption_StreamLimit</code></example>
+    [Fact]
+    public async Task KeyedEncryption_StreamLimit_LeavesDestinationEmpty()
+    {
+        var provider = new DictionaryEncryptionKeyProvider("key",
+            new Dictionary<string, byte[]> { ["key"] = EncryptionHelper.GenerateAesKey() });
+        var bytes = "private"u8.ToArray();
+        using var source = new MemoryStream(bytes);
+        using var destination = new MemoryStream();
+
+        await Should.ThrowAsync<InvalidDataException>(() =>
+            EncryptionHelper.EncryptAsync(source, destination, provider, "reports", maxPayloadBytes: bytes.Length - 1));
+        using var encrypted = new MemoryStream(await EncryptionHelper.EncryptAsync(bytes, provider, "reports"));
+        await Should.ThrowAsync<InvalidDataException>(() =>
+            EncryptionHelper.DecryptAsync(encrypted, destination, provider, "reports", maxPayloadBytes: bytes.Length - 1));
+
+        destination.Length.ShouldBe(0);
+    }
+
     [Fact]
     public async Task EncryptAndDecryptAsync_WithString_ShouldRoundtrip()
     {

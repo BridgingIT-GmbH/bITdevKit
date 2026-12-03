@@ -304,10 +304,14 @@ public class SharedNotificationOutboxTests
         (await service.GetStatusAsync(future.Id, ct)).Value.State.ShouldBe(NotificationDeliveryState.Canceled);
     }
 
+    /// <summary>Verifies startup and immediate delivery with plaintext and encrypted durable outboxes.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Worker_ProcessesRecuperatedAndPostCommitWorkThroughSameHostedInstance</code></example>
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Worker_ProcessesRecuperatedAndPostCommitWorkThroughSameHostedInstance(bool liteDb)
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task Worker_ProcessesRecuperatedAndPostCommitWorkThroughSameHostedInstance(bool liteDb, bool encryptContent)
     {
         using var started = new CancellationTokenSource();
         using var budget = new CancellationTokenSource(TimeSpan.FromSeconds(15));
@@ -319,7 +323,9 @@ public class SharedNotificationOutboxTests
         {
             services.AddSingleton(lifetime);
             services.AddSingleton(script);
-        });
+            services.AddSingleton<IEncryptionKeyProvider>(new DictionaryEncryptionKeyProvider("active",
+                new Dictionary<string, byte[]> { ["active"] = EncryptionHelper.GenerateAesKey() }));
+        }, options => options.EncryptContent = encryptContent);
         await using var scope = environment.Services.CreateAsyncScope();
         var service = scope.ServiceProvider.GetRequiredService<INotificationService<PrintMessage>>();
         var store = scope.ServiceProvider.GetRequiredService<INotificationOutboxStore>();
@@ -329,7 +335,7 @@ public class SharedNotificationOutboxTests
         var emailReceipt = await smtp.QueueAsync(email, ct);
         emailReceipt.IsSuccess.ShouldBeTrue();
         var payload = await store.LoadPayloadAsync(emailReceipt.Value.MessageId, ct);
-        payload.Parts.ShouldHaveSingleItem().ShouldBe([1, 2]);
+        payload.Parts.ShouldHaveSingleItem().SequenceEqual(new byte[] { 1, 2 }).ShouldBe(!encryptContent);
         var print = new PrintMessage(Guid.NewGuid(), "before startup");
         (await service.QueueAsync(print, ct)).IsSuccess.ShouldBeTrue();
         script.Attempts.ShouldBeEmpty();

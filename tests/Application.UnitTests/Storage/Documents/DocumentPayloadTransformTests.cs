@@ -5,7 +5,11 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage.Documents;
 
 using System.Security.Cryptography;
 using Application.Storage;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Verifies Document Storage transforms and their configuration.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~DocumentPayloadTransformTests</code></example>
 public sealed class DocumentPayloadTransformTests
 {
     [Fact]
@@ -67,6 +71,66 @@ public sealed class DocumentPayloadTransformTests
         cancellation.Cancel();
 
         await Should.ThrowAsync<OperationCanceledException>(() => client.GetAsync(key, cancellation.Token));
+    }
+
+    /// <summary>Verifies rotation and the write switch with appsettings keys and a shared document provider.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~EncryptionTransform_ConfiguredRotation</code></example>
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(false, true)]
+    public async Task EncryptionTransform_ConfiguredRotation_PreservesHistoricalReads(bool enabled, bool fluent)
+    {
+        var provider = new InMemoryDocumentStoreProvider();
+        var oldKey = new DocumentKey("people", "old");
+        var newKey = new DocumentKey("people", "new");
+        var oldSecret = Convert.ToBase64String(EncryptionHelper.GenerateAesKey());
+        var newSecret = Convert.ToBase64String(EncryptionHelper.GenerateAesKey());
+        using var before = CreateServices("old", true);
+        var writer = before.GetRequiredService<IDocumentStoreClient<PersonStub>>();
+        (await writer.UpsertAsync(oldKey, new() { Name = "Ada" })).IsSuccess.ShouldBeTrue();
+
+        using var after = CreateServices("new", enabled);
+        var sut = after.GetRequiredService<IDocumentStoreClient<PersonStub>>();
+        (await sut.GetAsync(oldKey)).Value.Value.Name.ShouldBe("Ada");
+        (await sut.UpsertAsync(newKey, new() { Name = "Grace" })).IsSuccess.ShouldBeTrue();
+        (await sut.GetAsync(newKey)).Value.Value.Name.ShouldBe("Grace");
+
+        var raw = await provider.GetAsync(DocumentTypeIdentity.For<PersonStub>(), newKey, DateTimeOffset.UtcNow);
+        var envelope = ContentTransformEnvelopeCodec.Decode(raw.Value.TransformMetadata.Get<string>("bdk_transform_envelope"));
+        var encryption = envelope.Transforms.SingleOrDefault(transform => transform.Id == EncryptionHelper.AesCbcPkcs7Algorithm);
+        (encryption?.Properties.Get<string>("bdk_encryption_key_id")).ShouldBe(enabled ? "new" : null);
+
+        ServiceProvider CreateServices(string activeKeyId, bool encryptWrites)
+        {
+            var settings = new Dictionary<string, string>
+            {
+                ["DocumentStorage:Encryption:Enabled"] = (fluent ? !encryptWrites : encryptWrites).ToString(),
+                ["DocumentStorage:Encryption:ActiveKeyId"] = activeKeyId,
+                ["DocumentStorage:Encryption:Keys:old"] = oldSecret
+            };
+            if (activeKeyId == "new") settings["DocumentStorage:Encryption:Keys:new"] = newSecret;
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
+            var services = new ServiceCollection();
+            var storage = services.AddDocumentStorage(configuration: configuration);
+            storage.WithCompressionTransform<PersonStub>();
+            if (fluent)
+            {
+                services.AddSingleton<IEncryptionKeyProvider>(new DictionaryEncryptionKeyProvider(
+                    "other-feature", new Dictionary<string, byte[]> { ["other-feature"] = EncryptionHelper.GenerateAesKey() }));
+                var keys = new Dictionary<string, byte[]> { ["old"] = Convert.FromBase64String(oldSecret) };
+                if (activeKeyId == "new") keys["new"] = Convert.FromBase64String(newSecret);
+                storage.WithEncryptionTransform<PersonStub>(encryptWrites, activeKeyId, keys);
+            }
+            else
+            {
+                storage.WithEncryptionTransform<PersonStub>();
+            }
+
+            storage.WithProvider<PersonStub>(_ => provider);
+            return services.BuildServiceProvider();
+        }
     }
 
     public sealed class PersonStub

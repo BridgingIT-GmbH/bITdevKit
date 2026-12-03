@@ -7,8 +7,11 @@ namespace BridgingIT.DevKit.Application.UnitTests.Storage;
 
 using System.Text;
 using Application.Storage;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Verifies Blob Storage transforms and their configuration.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~BlobStoreTransformBehaviorTests</code></example>
 [UnitTest("Application")]
 public sealed class BlobStoreTransformBehaviorTests
 {
@@ -417,6 +420,68 @@ public sealed class BlobStoreTransformBehaviorTests
         System.Text.Json.JsonSerializer.Serialize(download.Info).ShouldNotContain("TransformMetadata");
         (await inner.UploadAsync(new() { Key = key, Content = new MemoryStream([7]) })).IsSuccess.ShouldBeTrue();
         (await provider.GetPropertiesAsync(key)).Value.TransformMetadata.Count.ShouldBe(0);
+    }
+
+    /// <summary>Verifies rotation and the write switch with appsettings keys and a shared blob provider.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~EncryptionBehavior_ConfiguredRotation</code></example>
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(false, true)]
+    public async Task EncryptionBehavior_ConfiguredRotation_PreservesHistoricalReads(bool enabled, bool fluent)
+    {
+        var provider = new InMemoryBlobStoreProvider();
+        var key = new BlobKey("reports", "old.txt");
+        var oldSecret = Convert.ToBase64String(EncryptionHelper.GenerateAesKey());
+        var newSecret = Convert.ToBase64String(EncryptionHelper.GenerateAesKey());
+        using var before = CreateServices("old", true);
+        var writer = before.GetRequiredService<IBlobStoreClientFactory>().CreateClient("reports");
+        using var original = new MemoryStream("before rotation"u8.ToArray());
+        (await writer.UploadAsync(new() { Key = key, Content = original })).IsSuccess.ShouldBeTrue();
+
+        using var after = CreateServices("new", enabled);
+        var sut = after.GetRequiredService<IBlobStoreClientFactory>().CreateClient("reports");
+        var downloaded = await sut.DownloadAsync(key);
+        downloaded.IsSuccess.ShouldBeTrue();
+        await using var blob = downloaded.Value;
+        using var reader = new StreamReader(blob.Content, leaveOpen: true);
+        (await reader.ReadToEndAsync()).ShouldBe("before rotation");
+
+        var newBlob = new BlobKey("reports", "new.txt");
+        using var next = new MemoryStream("after rotation"u8.ToArray());
+        (await sut.UploadAsync(new() { Key = newBlob, Content = next })).IsSuccess.ShouldBeTrue();
+        var raw = await provider.GetPropertiesAsync(newBlob);
+        (raw.Value.TransformMetadata?.Get<string>("bdk_encryption_key_id")).ShouldBe(enabled ? "new" : null);
+
+        ServiceProvider CreateServices(string activeKeyId, bool encryptWrites)
+        {
+            var settings = new Dictionary<string, string>
+            {
+                ["BlobStorage:Encryption:Enabled"] = (fluent ? !encryptWrites : encryptWrites).ToString(),
+                ["BlobStorage:Encryption:ActiveKeyId"] = activeKeyId,
+                ["BlobStorage:Encryption:Keys:old"] = oldSecret
+            };
+            if (activeKeyId == "new") settings["BlobStorage:Encryption:Keys:new"] = newSecret;
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
+            var services = new ServiceCollection();
+            var storage = services.AddBlobStorage(configuration: configuration);
+            if (fluent)
+            {
+                services.AddSingleton<IEncryptionKeyProvider>(new DictionaryEncryptionKeyProvider(
+                    "other-feature", new Dictionary<string, byte[]> { ["other-feature"] = EncryptionHelper.GenerateAesKey() }));
+                var keys = new Dictionary<string, byte[]> { ["old"] = Convert.FromBase64String(oldSecret) };
+                if (activeKeyId == "new") keys["new"] = Convert.FromBase64String(newSecret);
+                storage.WithEncryptionBehavior(encryptWrites, activeKeyId, keys);
+            }
+            else
+            {
+                storage.WithEncryptionBehavior();
+            }
+
+            storage.WithClient("reports", _ => provider);
+            return services.BuildServiceProvider();
+        }
     }
 
     private static byte[] CreateKey() =>

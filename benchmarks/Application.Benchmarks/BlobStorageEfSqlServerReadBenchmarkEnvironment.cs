@@ -104,7 +104,8 @@ internal static class BlobStorageEfSqlServerReadBenchmarkEnvironment
 /// <summary>
 /// A seeded blob database containing <c>id/day</c> keyed blobs of one payload size, plus the clients used to read it.
 /// </summary>
-internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
+/// <example><code>await store.ReadRequestSequentialAsync(rawSql: true);</code></example>
+public sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
 {
     private const string ContainerName = "telemetry";
     private const long SeedBudgetBytes = 256L * 1024 * 1024;
@@ -113,7 +114,7 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
 
     private readonly ServiceProvider serviceProvider;
     private readonly SqlQueryCounter counter;
-    private readonly (string ContainerHash, string NameHash)[] requestHashes;
+    private readonly (byte[] ContainerHash, byte[] NameHash)[] requestHashes;
 
     private BlobStorageEfSqlServerReadBenchmarkStore(
         string connectionString,
@@ -134,7 +135,7 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
                 new BlobStoreOptions(),
                 storeName: "benchmark"));
         this.requestHashes = request
-            .Select(key => (HashHelper.ComputeSha256(key.Container), HashHelper.ComputeSha256(key.Name)))
+            .Select(key => (Convert.FromHexString(HashHelper.ComputeSha256(key.Container)), Convert.FromHexString(HashHelper.ComputeSha256(key.Name))))
             .ToArray();
     }
 
@@ -215,6 +216,7 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
     /// Reads one blob with a hand-written single SQL query and returns its length. This is the lower bound
     /// that the DevKit read path is compared against.
     /// </summary>
+    /// <example><code>var length = await store.ReadRawSqlAsync(0);</code></example>
     public async Task<int> ReadRawSqlAsync(int requestIndex, CancellationToken cancellationToken = default)
     {
         var (containerHash, nameHash) = this.requestHashes[requestIndex];
@@ -225,8 +227,8 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
             "SELECT c.[Content] FROM [__Storage_Blobs] b " +
             "INNER JOIN [__Storage_BlobChunks] c ON c.[BlobId] = b.[Id] AND c.[Index] = 0 " +
             "WHERE b.[ContainerHash] = @containerHash AND b.[NameHash] = @nameHash";
-        command.Parameters.Add(new SqlParameter("@containerHash", SqlDbType.NVarChar, 64) { Value = containerHash });
-        command.Parameters.Add(new SqlParameter("@nameHash", SqlDbType.NVarChar, 64) { Value = nameHash });
+        command.Parameters.Add(new SqlParameter("@containerHash", SqlDbType.Binary, 32) { Value = containerHash });
+        command.Parameters.Add(new SqlParameter("@nameHash", SqlDbType.Binary, 32) { Value = nameHash });
 
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
@@ -311,6 +313,7 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
     /// Reads the request keys with hand-written multi-key SQL queries (one query per batch, batches run in
     /// parallel). This is the ceiling a provider level multi-get could reach.
     /// </summary>
+    /// <example><code>var totalBytes = await store.ReadRequestRawSqlBatchAsync(25, 4);</code></example>
     public async Task<long> ReadRequestRawSqlBatchAsync(int batchSize, int parallelism)
     {
         long total = 0;
@@ -330,10 +333,10 @@ internal sealed class BlobStorageEfSqlServerReadBenchmarkStore : IDisposable
                     "SELECT b.[NameHash], c.[Content] FROM [__Storage_Blobs] b " +
                     "INNER JOIN [__Storage_BlobChunks] c ON c.[BlobId] = b.[Id] AND c.[Index] = 0 " +
                     $"WHERE b.[ContainerHash] = @containerHash AND b.[NameHash] IN ({string.Join(", ", names.Select(n => n.Parameter))})";
-                command.Parameters.Add(new SqlParameter("@containerHash", SqlDbType.NVarChar, 64) { Value = this.requestHashes[batch[0]].ContainerHash });
+                command.Parameters.Add(new SqlParameter("@containerHash", SqlDbType.Binary, 32) { Value = this.requestHashes[batch[0]].ContainerHash });
                 foreach (var (parameter, hash) in names)
                 {
-                    command.Parameters.Add(new SqlParameter(parameter, SqlDbType.NVarChar, 64) { Value = hash });
+                    command.Parameters.Add(new SqlParameter(parameter, SqlDbType.Binary, 32) { Value = hash });
                 }
 
                 var rows = 0;

@@ -68,7 +68,9 @@ public class BlobStorageEfSqlServerLargeTableReadBenchmarks
     private BlobStorageEfSqlServerLargeTableStore store;
     private BlobKey[] request;
 
-    [Params(1_000, 1_000_000)]
+    /// <summary>Gets or sets the number of blobs seeded before the benchmark.</summary>
+    /// <example><code>benchmark.Rows = 500_000;</code></example>
+    [Params(1_000, 500_000, 1_000_000)]
     public int Rows { get; set; }
 
     [Params(BlobBenchmarkIdStrategy.Random, BlobBenchmarkIdStrategy.Sequential)]
@@ -335,7 +337,7 @@ internal sealed class BlobStorageEfSqlServerLargeTableStore : IDisposable
         var payload = new byte[PayloadBytes];
         new Random(7).NextBytes(payload);
         var contentHash = $"sha256:{Convert.ToHexStringLower(SHA256.HashData(payload))}";
-        var containerHash = HashHelper.ComputeSha256(ContainerName);
+        var containerHash = Convert.FromHexString(HashHelper.ComputeSha256(ContainerName));
         var origin = DateTimeOffset.UtcNow.AddDays(-30);
 
         for (var start = 0; start < rows; start += BulkBatchSize)
@@ -351,7 +353,7 @@ internal sealed class BlobStorageEfSqlServerLargeTableStore : IDisposable
                 var name = KeyName(row);
                 var createdAt = origin.AddMilliseconds(row);
                 blobs.Rows.Add(
-                    id, ContainerName, name, containerHash, HashHelper.ComputeSha256(name), (long)PayloadBytes,
+                    id, ContainerName, name, containerHash, Convert.FromHexString(HashHelper.ComputeSha256(name)), (long)PayloadBytes,
                     "application/octet-stream", contentHash, $"\"{id}\"", createdAt, createdAt, Guid.NewGuid());
                 chunks.Rows.Add(id, 0, payload, PayloadBytes);
             }
@@ -374,8 +376,8 @@ internal sealed class BlobStorageEfSqlServerLargeTableStore : IDisposable
         table.Columns.Add("Id", typeof(string));
         table.Columns.Add("Container", typeof(string));
         table.Columns.Add("Name", typeof(string));
-        table.Columns.Add("ContainerHash", typeof(string));
-        table.Columns.Add("NameHash", typeof(string));
+        table.Columns.Add("ContainerHash", typeof(byte[]));
+        table.Columns.Add("NameHash", typeof(byte[]));
         table.Columns.Add("Length", typeof(long));
         table.Columns.Add("ContentTypeMimeType", typeof(string));
         table.Columns.Add("ContentHash", typeof(string));

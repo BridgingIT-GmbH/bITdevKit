@@ -320,7 +320,7 @@ public sealed class DocumentBenchmarkTemplate
         return table;
     }
 
-    /// <summary>Adds a seed row with the ID represented in the database's column type.</summary>
+    /// <summary>Adds a seed row with the ID and lookup hashes represented in their database column types.</summary>
     /// <param name="table">The table prepared for bulk copy.</param>
     /// <param name="id">The seed row's assigned ID.</param>
     /// <param name="key">The logical document key.</param>
@@ -333,9 +333,11 @@ public sealed class DocumentBenchmarkTemplate
         var idIndex = this.Index("Id");
         row[idIndex] = this.types[idIndex] == typeof(string) ? id.ToString("N") : id;
         row[this.Index("PartitionKey")] = key.PartitionKey;
-        row[this.Index("PartitionKeyHash")] = HashHelper.ComputeSha256(key.PartitionKey);
+        var partitionHashIndex = this.Index("PartitionKeyHash");
+        row[partitionHashIndex] = this.GetLookupHash(partitionHashIndex, key.PartitionKey);
         row[this.Index("RowKey")] = key.RowKey;
-        row[this.Index("RowKeyHash")] = HashHelper.ComputeSha256(key.RowKey);
+        var rowHashIndex = this.Index("RowKeyHash");
+        row[rowHashIndex] = this.GetLookupHash(rowHashIndex, key.RowKey);
         row[this.Index("ConcurrencyVersion")] = Guid.NewGuid();
         row[this.Index("CreatedDate")] = createdAt;
         row[this.Index("ExpiresAtUnixMilliseconds")] = expiresAtUnixMilliseconds is null ? DBNull.Value : expiresAtUnixMilliseconds.Value;
@@ -343,6 +345,12 @@ public sealed class DocumentBenchmarkTemplate
     }
 
     private int Index(string name) => Array.IndexOf(this.names, name);
+
+    private object GetLookupHash(int index, string key)
+    {
+        var hash = HashHelper.ComputeSha256(key);
+        return this.types[index] == typeof(byte[]) ? Convert.FromHexString(hash) : hash;
+    }
 }
 
 /// <summary>
@@ -361,7 +369,9 @@ public class DocumentStorageEfSqlServerLargeTableReadBenchmarks
     private DocumentStorageEfSqlServerLargeTableStore store;
     private DocumentKey[] request;
 
-    [Params(1_000, 1_000_000)]
+    /// <summary>Gets or sets the number of documents seeded before the benchmark.</summary>
+    /// <example><code>benchmark.Rows = 500_000;</code></example>
+    [Params(1_000, 500_000, 1_000_000)]
     public int Rows { get; set; }
 
     /// <summary>Gets or sets the ID strategy for the seed dataset.</summary>

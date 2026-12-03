@@ -856,9 +856,7 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 
 ## Appendix A: Performance and scaling
 
-These measurements predate the binary lookup hash mapping. The [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) describes the current schema.
-
-**Selective Dimension reads remained in the tens of milliseconds at one million documents.** Their latency grew much more slowly than the number of stored records in these measurements. Native plans for selective indexed value filters located matching keys without scanning every parent record.
+The benchmarks below use fresh relational schemas with binary lookup hashes. See the [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) for the schema.
 
 ### Read by key
 
@@ -874,10 +872,10 @@ Each timed EF provider operation fetches a document by exact key and materialize
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: single reader"
-    x-axis "Stored records" ["10k", "100k", "1m"]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
     y-axis "p95 latency (ms)" 0 --> 30
-    line "SQL Server" [7.2, 7.9, 20.6]
-    line "PostgreSQL" [7.2, 7.4, 9.1]
+    line "SQL Server" [7.3, 7.5, 22.7, 22.8]
+    line "PostgreSQL" [7.3, 7.4, 8.4, 9.1]
 ```
 
 </figure>
@@ -886,9 +884,10 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 7.2 ms | 7.2 ms |
-| 100,000 | 7.9 ms | 7.4 ms |
-| 1,000,000 | 20.6 ms | 9.1 ms |
+| 10,000 | 7.3 ms | 7.3 ms |
+| 100,000 | 7.5 ms | 7.4 ms |
+| 500,000 | 22.7 ms | 8.4 ms |
+| 1,000,000 | 22.8 ms | 9.1 ms |
 
 </div>
 
@@ -904,10 +903,10 @@ xychart-beta
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: 16 readers"
-    x-axis "Stored records" ["10k", "100k", "1m"]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
     y-axis "p95 latency (ms)" 0 --> 80
-    line "SQL Server" [66.2, 68.0, 70.7]
-    line "PostgreSQL" [60.4, 62.4, 63.8]
+    line "SQL Server" [70.0, 70.4, 74.0, 75.4]
+    line "PostgreSQL" [64.8, 64.6, 68.7, 62.9]
 ```
 
 </figure>
@@ -916,19 +915,20 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 66.2 ms | 60.4 ms |
-| 100,000 | 68.0 ms | 62.4 ms |
-| 1,000,000 | 70.7 ms | 63.8 ms |
+| 10,000 | 70.0 ms | 64.8 ms |
+| 100,000 | 70.4 ms | 64.6 ms |
+| 500,000 | 74.0 ms | 68.7 ms |
+| 1,000,000 | 75.4 ms | 62.9 ms |
 
 </div>
 
 </div>
 
-At one million records, 1-KiB reads took 1.8 ms p95 on SQL Server and 1.4 ms on PostgreSQL with one reader. With 16 readers, they took 9.1 ms on SQL Server and 8.1 ms on PostgreSQL.
+At one million records, 1-KiB reads took 2.0 ms p95 on SQL Server and 1.5 ms on PostgreSQL with one reader. With 16 readers, they took 9.2 ms on SQL Server and 8.0 ms on PostgreSQL.
 
-The 2026-11-30 figures are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification. They exclude HTTP and typed document deserialization. The million-record collection contains 10,000 1-MiB items.
+The 2026-12-02 exact-key figures use fresh schemas with binary lookup hashes. They are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification. They exclude HTTP and typed document deserialization. The million-record collection contains 10,000 1-MiB items.
 
-In a separate benchmark at one million documents, a warm-cache batch of 100 random 1-KiB documents took **9.1–9.5 ms** with `GetManyAsync`, versus 121–131 ms when read sequentially. The batch took 40–52 ms with cold database buffers and a warm operating-system cache.
+On SQL Server 2022, `GetManyAsync` read a random batch of 100 1-KiB documents. With 500,000 stored items, the mean was **14.5 ms** with warm caches and 42.3 ms after clearing the database buffers. At one million stored items, the corresponding means were **13.6 ms** and 46.8 ms. The host cache remained populated throughout.
 
 ### Read by Dimensions
 
@@ -942,10 +942,10 @@ The table shows a 100-item metadata page selected by an integer Dimension. Each 
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "100-item Dimension metadata page"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --> 100
-    line "SQL Server" [10.0, 23.7, 24.5]
-    line "PostgreSQL" [10.5, 42.7, 60.4]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "p95 latency (ms)" 0 --> 60
+    line "SQL Server" [15.7, 35.3, 35.2, 31.8]
+    line "PostgreSQL" [18.2, 41.5, 47.1, 43.9]
 ```
 
 </figure>
@@ -954,26 +954,27 @@ xychart-beta
 
 | Documents | Dimension rows | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|---:|
-| 10,000 | 80,000 | 10.0 ms | 10.5 ms |
-| 100,000 | 800,000 | 23.7 ms | 42.7 ms |
-| 1,000,000 | 8,000,000 | 24.5 ms | 60.4 ms |
+| 10,000 | 80,000 | 15.7 ms | 18.2 ms |
+| 100,000 | 800,000 | 35.3 ms | 41.5 ms |
+| 500,000 | 4,000,000 | 35.2 ms | 47.1 ms |
+| 1,000,000 | 8,000,000 | 31.8 ms | 43.9 ms |
 
 </div>
 
 </div>
 
-The 100k and million-record filters both selected 960 matches; the 10k filter selected 200. The million-record plans examined matching keys rather than work proportional to the whole collection. This supports efficient indexed selection at the tested sizes, not constant latency for every filter.
+The 10k filter selected 200 matches. The 100k, 500k, and million-record filters each selected 960 matches.
 
 Use exact keys when known, selective Dimensions for discovery, and batching to reduce round trips. Fetching content adds transfer cost. Common values, broad filters, counts and sorting can be much slower, so keep interactive queries selective and paged.
 
-Dimension figures are medians of three two-minute run-level p95 values, with 16 readers and four concurrent writers shared across both storage features. Both features ran together within the approved local eight-CPU/32-GiB resource budget on NVMe. These are mixed-load provider timings, not pure read-only capacity or service guarantees. Payloads, selectivity, cache residency, network latency and competing work affect results.
+The Dimension benchmarks ran from 2026-12-02 to 2026-12-03 UTC on fresh schemas with binary lookup hashes. Each figure is the median of three two-minute run-level p95 values. Sixteen readers and four writers shared both storage features within a local budget of eight CPUs and 32 GiB on NVMe. Payloads, selectivity, cache residency, network latency, and competing work affect these mixed-load timings.
 
 
 ### Add and content-update performance
 
-Increasing the collection from 10k to one million documents kept single writes in a similar latency range. At one million records, adding with three Dimensions took 6.7 ms p95 on SQL Server and 4.7 ms on PostgreSQL; replacing content took 5.7 and 4.7 ms. Bulk updates grew more than single calls, so batch cost deserves separate attention.
+The write benchmarks started on 2026-12-02 and use fresh schemas with binary lookup hashes. The 500k write runs use independently seeded collections.
 
-These writes use 1-KiB content and collections of 10k, 100k and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.
+These writes use 1-KiB content and collections of 10k, 100k, 500k, and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.
 
 One writer coordinates each operation. The 100-item groups call `UpsertManyAsync`; the charts show completion of the whole group.
 
@@ -989,24 +990,24 @@ Each cell shows **SQL Server / PostgreSQL**: p95 milliseconds first, then call-o
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Add 100 documents"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --> 160
-    line "SQL 0" [34.2, 37.9, 33.6]
-    line "SQL 3" [57.3, 135.3, 58.2]
-    line "PG 0" [16.5, 17.0, 18.1]
-    line "PG 3" [36.2, 29.7, 36.0]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --> 80
+    line "SQL 0" [29.9, 38.5, 35.5, 37.5]
+    line "SQL 3" [48.1, 63.6, 57.0, 63.1]
+    line "PG 0" [19.4, 18.1, 19.5, 18.6]
+    line "PG 3" [35.4, 36.3, 35.5, 36.5]
 ```
 
 </figure>
 
 <div class="storage-performance-data" markdown="1">
 
-| Method | Dims | 10k | 100k | 1m |
-|---|---:|---:|---:|---:|
-| Single | 0 | 3.5 / 3.6<br><small>371 / 387</small> | 3.3 / 2.9<br><small>381 / 406</small> | 3.4 / 3.3<br><small>363 / 420</small> |
-| Single | 3 | 6.4 / 4.9<br><small>204 / 235</small> | 13.1 / 4.9<br><small>121 / 232</small> | 6.7 / 4.7<br><small>201 / 250</small> |
-| Bulk 100 | 0 | 34.2 / 16.5<br><small>3.5k / 7.0k</small> | 37.9 / 17.0<br><small>3.0k / 6.9k</small> | 33.6 / 18.1<br><small>3.4k / 6.6k</small> |
-| Bulk 100 | 3 | 57.3 / 36.2<br><small>2.0k / 3.6k</small> | 135.3 / 29.7<br><small>1.1k / 3.9k</small> | 58.2 / 36.0<br><small>2.0k / 3.5k</small> |
+| Method | Dims | 10k | 100k | 500k | 1m |
+|---|---:|---:|---:|---:|---:|
+| Single | 0 | 3.4 / 3.5<br><small>378 / 357</small> | 5.0 / 2.9<br><small>263 / 400</small> | 4.2 / 2.9<br><small>308 / 393</small> | 5.0 / 3.4<br><small>281 / 378</small> |
+| Single | 3 | 5.4 / 5.6<br><small>214 / 205</small> | 8.7 / 6.1<br><small>149 / 200</small> | 6.9 / 5.3<br><small>166 / 214</small> | 8.4 / 5.5<br><small>149 / 210</small> |
+| Bulk 100 | 0 | 29.9 / 19.4<br><small>3.7k / 6.3k</small> | 38.5 / 18.1<br><small>2.7k / 6.7k</small> | 35.5 / 19.5<br><small>3.1k / 6.5k</small> | 37.5 / 18.6<br><small>3.0k / 6.4k</small> |
+| Bulk 100 | 3 | 48.1 / 35.4<br><small>2.3k / 3.4k</small> | 63.6 / 36.3<br><small>1.7k / 3.4k</small> | 57.0 / 35.5<br><small>1.9k / 3.2k</small> | 63.1 / 36.5<br><small>1.7k / 3.1k</small> |
 
 </div>
 
@@ -1022,30 +1023,30 @@ xychart-beta
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Replace 100 documents"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --> 140
-    line "SQL 0" [20.2, 19.3, 20.4]
-    line "SQL 3" [43.9, 117.9, 50.0]
-    line "PG 0" [17.4, 20.6, 32.3]
-    line "PG 3" [37.0, 38.3, 57.0]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --> 80
+    line "SQL 0" [18.8, 24.1, 24.1, 24.5]
+    line "SQL 3" [39.6, 58.8, 50.8, 59.3]
+    line "PG 0" [22.1, 23.9, 25.2, 30.3]
+    line "PG 3" [40.1, 53.6, 63.2, 58.3]
 ```
 
 </figure>
 
 <div class="storage-performance-data" markdown="1">
 
-| Method | Dims | 10k | 100k | 1m |
-|---|---:|---:|---:|---:|
-| Single | 0 | 3.3 / 3.2<br><small>374 / 400</small> | 3.4 / 2.9<br><small>370 / 397</small> | 3.5 / 4.2<br><small>353 / 416</small> |
-| Single | 3 | 6.7 / 5.0<br><small>192 / 234</small> | 10.4 / 5.6<br><small>132 / 225</small> | 5.7 / 4.7<br><small>200 / 242</small> |
-| Bulk 100 | 0 | 20.2 / 17.4<br><small>6.2k / 6.8k</small> | 19.3 / 20.6<br><small>6.1k / 5.6k</small> | 20.4 / 32.3<br><small>5.8k / 3.7k</small> |
-| Bulk 100 | 3 | 43.9 / 37.0<br><small>2.6k / 3.3k</small> | 117.9 / 38.3<br><small>1.7k / 2.9k</small> | 50.0 / 57.0<br><small>2.4k / 1.9k</small> |
+| Method | Dims | 10k | 100k | 500k | 1m |
+|---|---:|---:|---:|---:|---:|
+| Single | 0 | 3.3 / 3.3<br><small>366 / 367</small> | 5.0 / 4.3<br><small>266 / 360</small> | 4.2 / 2.8<br><small>303 / 408</small> | 4.9 / 3.4<br><small>271 / 369</small> |
+| Single | 3 | 5.7 / 5.8<br><small>207 / 206</small> | 8.2 / 5.7<br><small>149 / 208</small> | 6.7 / 8.2<br><small>167 / 193</small> | 8.0 / 5.3<br><small>149 / 205</small> |
+| Bulk 100 | 0 | 18.8 / 22.1<br><small>6.1k / 5.5k</small> | 24.1 / 23.9<br><small>4.7k / 5.2k</small> | 24.1 / 25.2<br><small>4.9k / 4.6k</small> | 24.5 / 30.3<br><small>4.7k / 4.2k</small> |
+| Bulk 100 | 3 | 39.6 / 40.1<br><small>2.7k / 2.8k</small> | 58.8 / 53.6<br><small>2.1k / 2.4k</small> | 50.8 / 63.2<br><small>2.2k / 1.9k</small> | 59.3 / 58.3<br><small>2.0k / 1.9k</small> |
 
 </div>
 
 </div>
 
-Native 100-item batches amortized the cost of individual calls. At one million records with three Dimensions, adds completed in 58.2 ms p95 on SQL Server and 36.0 ms on PostgreSQL; updates took 50.0 and 57.0 ms. PostgreSQL bulk-update p95 rose about 1.5 to 1.9 times as the collection grew 100 times. SQL Server's three-Dimension 100k point was slower than both other sizes. Its three slowest calls occurred in the final repetition. An independent 100k repeat gave 60.6 ms p95 for adds and 47.5 ms for updates; the original plotted results are retained. The cause of that slow phase was not established. Write latency varied at the same collection size, so treat these results as an observed range rather than a fixed curve.
+At one million documents with three Dimensions, `UpsertManyAsync` completed 100 adds in 63.1 ms p95 on SQL Server and 36.5 ms on PostgreSQL. Replacing the content of 100 items took 59.3 ms p95 on SQL Server and 58.3 ms on PostgreSQL.
 
 Write p95 uses 500 single calls or 50 complete groups across five repetitions after warm-up. Caches remain active. Group tails are indicative because they have fewer samples. Input preparation, persistent verification and insert cleanup are outside timing; rates cover provider/client call time, not full application capacity. The same resource budget described above applies. SQL Server used MAXDOP 1 and EF `MinBatchSize(1)`. Larger payloads, more Dimensions and competing work are outside this write study.
 
@@ -1062,4 +1063,4 @@ Four other owner indexes also use the compact `TypeHash` column.
 
 Document IDs are UUIDv7 values with the timestamp at the start of the stored lowercase hexadecimal ID. The optional `UseDocumentRowIdCollation` mapping gives these IDs timestamp order across distinct milliseconds. The Dimension dictionary uses a unique index on its binary scope and name hashes. The value table stores one value per owner and Dimension name. Its typed indexes support filtering owners by numeric or text values.
 
-The hash-key widths follow from the column types. The effect on query latency and write throughput is pending a benchmark rerun.
+See [Performance and scaling](#appendix-a-performance-and-scaling) for measured workloads.

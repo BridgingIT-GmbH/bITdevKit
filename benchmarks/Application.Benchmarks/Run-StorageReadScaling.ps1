@@ -4,7 +4,8 @@ param(
     [switch] $Smoke,
     [switch] $RandomOnly,
     [switch] $UpdateOnly,
-    [switch] $Resume
+    [switch] $Resume,
+    [ValidateSet(10000, 100000, 500000, 1000000)][int[]] $Owners = @(10000, 100000, 1000000)
 )
 $ErrorActionPreference = 'Stop'
 if ($RandomOnly -and $UpdateOnly) { throw 'Choose one workload filter.' }
@@ -18,6 +19,7 @@ $binary = Join-Path $PSScriptRoot 'bin/Release/net10.0/Application.Benchmarks.dl
 $fingerprints = @($binary, (Join-Path (Split-Path $binary) 'BridgingIT.DevKit.Application.Storage.dll'), (Join-Path (Split-Path $binary) 'BridgingIT.DevKit.Infrastructure.EntityFramework.dll'), (Join-Path (Split-Path $binary) 'Application.Benchmarks.runtimeconfig.json'))
 function Get-Fingerprint { (@($fingerprints | ForEach-Object { (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash }) -join ':') }
 $identity = [ordered]@{ BinarySHA256 = Get-Fingerprint; Smoke = [bool]$Smoke; RandomOnly = [bool]$RandomOnly; UpdateOnly = [bool]$UpdateOnly; GCServer = $env:DOTNET_gcServer }
+if ($PSBoundParameters.ContainsKey('Owners')) { $identity.Owners = $Owners }
 $stateFile = Join-Path $outputPath 'progress.json'
 if ($Resume) {
     $state = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json -AsHashtable
@@ -35,10 +37,10 @@ if ($Resume) {
         }
     }
     if (-not $UpdateOnly) {
-        foreach ($owners in $(if ($Smoke) { @(10000) } else { @(10000, 100000, 1000000) })) {
+        foreach ($population in $(if ($Smoke) { @(10000) } else { $Owners })) {
             foreach ($engine in @('sqlserver', 'postgres')) {
                 foreach ($feature in @('blob', 'document')) {
-                    $cases += [ordered]@{ Key = "random-$engine-$feature-$owners"; Workload = 'random'; Engine = $engine; Feature = $feature; Owners = $owners; Status = 'Pending' }
+                    $cases += [ordered]@{ Key = "random-$engine-$feature-$population"; Workload = 'random'; Engine = $engine; Feature = $feature; Owners = $population; Status = 'Pending' }
                 }
             }
         }

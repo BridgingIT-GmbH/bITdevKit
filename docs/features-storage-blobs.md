@@ -1571,7 +1571,9 @@ Use prefix listing for bounded reads. Continuation tokens are opaque and query-b
 
 EF blob listing and prefix cleanup use the canonical container and prefix. Equivalent spellings can resume the same query. `ListPageAsync` returns metadata and uses a continuation token to resume after the last key on the previous page. Native pages follow the database collation and use the name hash to order distinct names that compare equal.
 
-In the paging benchmark, the first request started at the beginning of a prefix with 6,000 matches, and the deep request resumed after the first 5,400 matching keys. Both requested 50 items in a table of one million blobs. SQL Server 2019 took 31.3 ms p50 for the first page and 27.5 ms for the deep page. For either page, its plan made 6,000 clustered index lookups, recorded 24,709 logical reads, and sorted before applying the page limit. These timings cover listing metadata. The [Read by key](#read-by-key) benchmark measures fetching the content of one known key.
+The SQL Server 2019 paging benchmark used the binary lookup schema and requested 50 metadata items from a prefix with 6,000 matches. The deep page began after 5,400 matches.
+
+At 500,000 blobs, the first and deep pages took 31.4 and 28.5 ms p50. At one million blobs, the first page took 32.3 ms p50 and the deep page took 29.2 ms. Each million-record plan made 6,000 clustered key lookups and used 24,537 logical reads on the blob table. Both plans sorted before applying the page limit. See [Read by key](#read-by-key) for content reads.
 
 A neighbor check for non-ASCII names and case variants missed an ASCII tie under the SQL Server collation. Checking ties in the database increased the million-row SQL Server first-page p50 from 30.9 ms to 366.1 ms in a separate comparison and also missed the performance gate on PostgreSQL and SQLite. The provider keeps the name and hash order.
 
@@ -1880,9 +1882,7 @@ The Diagnostics tab provides read/write throughput tests and live metric charts 
 
 ## Appendix A: Performance and scaling
 
-These measurements predate the binary lookup hash mapping. The [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) describes the current schema.
-
-**Selective Dimension reads remained in the tens of milliseconds at one million blobs.** Their latency grew much more slowly than the number of stored records in these measurements. Native plans for selective indexed value filters located matching keys without scanning every parent record.
+The benchmarks below use fresh relational schemas with binary lookup hashes. See the [EF Core database appendix](#appendix-b-ef-core-database-schema-and-indexes) for the schema.
 
 ### Read by key
 
@@ -1898,10 +1898,10 @@ Each timed EF provider operation downloads a blob by exact key and consumes its 
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: single reader"
-    x-axis "Stored records" ["10k", "100k", "1m"]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
     y-axis "p95 latency (ms)" 0 --> 30
-    line "SQL Server" [8.6, 8.6, 22.6]
-    line "PostgreSQL" [7.4, 7.7, 9.3]
+    line "SQL Server" [8.8, 8.7, 24.3, 23.0]
+    line "PostgreSQL" [7.6, 7.7, 8.6, 9.7]
 ```
 
 </figure>
@@ -1910,9 +1910,10 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 8.6 ms | 7.4 ms |
-| 100,000 | 8.6 ms | 7.7 ms |
-| 1,000,000 | 22.6 ms | 9.3 ms |
+| 10,000 | 8.8 ms | 7.6 ms |
+| 100,000 | 8.7 ms | 7.7 ms |
+| 500,000 | 24.3 ms | 8.6 ms |
+| 1,000,000 | 23.0 ms | 9.7 ms |
 
 </div>
 
@@ -1928,10 +1929,10 @@ xychart-beta
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "1-MiB key read: 16 readers"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --> 80
-    line "SQL Server" [51.5, 50.5, 66.8]
-    line "PostgreSQL" [61.3, 61.8, 64.2]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "p95 latency (ms)" 0 --> 70
+    line "SQL Server" [54.4, 55.2, 58.2, 67.5]
+    line "PostgreSQL" [65.1, 65.4, 69.1, 67.8]
 ```
 
 </figure>
@@ -1940,19 +1941,20 @@ xychart-beta
 
 | Total records | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|
-| 10,000 | 51.5 ms | 61.3 ms |
-| 100,000 | 50.5 ms | 61.8 ms |
-| 1,000,000 | 66.8 ms | 64.2 ms |
+| 10,000 | 54.4 ms | 65.1 ms |
+| 100,000 | 55.2 ms | 65.4 ms |
+| 500,000 | 58.2 ms | 69.1 ms |
+| 1,000,000 | 67.5 ms | 67.8 ms |
 
 </div>
 
 </div>
 
-At one million records, 1-KiB reads took 3.4 ms p95 on SQL Server and 1.7 ms on PostgreSQL with one reader. With 16 readers, they took 17.2 ms on SQL Server and 8.3 ms on PostgreSQL.
+At one million records, 1-KiB reads took 3.5 ms p95 on SQL Server and 1.9 ms on PostgreSQL with one reader. With 16 readers, they took 18.1 ms on SQL Server and 8.5 ms on PostgreSQL.
 
-The 2026-11-30 figures are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification and exclude HTTP. Every payload fit in one blob chunk. The million-record collection contains 10,000 1-MiB items.
+The 2026-12-02 exact-key figures use fresh schemas with binary lookup hashes. They are medians of three 30-second run-level p95 values on SQL Server 2022 and PostgreSQL 16. Each database had a four-CPU and 24-GiB container limit. The runs retained ordinary database and host caches. Timings include complete content consumption and SHA-256 verification and exclude HTTP. Every payload fit in one blob chunk. The million-record collection contains 10,000 1-MiB items.
 
-In a separate benchmark at one million blobs, a warm-cache batch of 100 random 1-KiB blobs took **5.8 ms** with `DownloadBytesManyAsync`, versus 116.2 ms when read one key at a time. The batch took 31.4 ms with cold database buffers and a warm operating-system cache.
+On SQL Server 2022, `DownloadBytesManyAsync` read a random batch of 100 1-KiB blobs. With 500,000 stored items, the mean was **13.9 ms** with warm caches and 24.5 ms after clearing the database buffers. At one million stored items, the corresponding means were **15.0 ms** and 28.5 ms. The host cache remained populated throughout.
 
 ### Read by Dimensions
 
@@ -1966,10 +1968,10 @@ The table shows a 100-item metadata page selected by an integer Dimension. Each 
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-text)","plotColorPalette":"#397fc4, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "100-item Dimension metadata page"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "p95 latency (ms)" 0 --> 100
-    line "SQL Server" [11.5, 33.5, 32.8]
-    line "PostgreSQL" [15.6, 70.4, 89.5]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "p95 latency (ms)" 0 --> 60
+    line "SQL Server" [16.5, 36.4, 38.3, 35.8]
+    line "PostgreSQL" [21.2, 48.9, 52.6, 45.2]
 ```
 
 </figure>
@@ -1978,26 +1980,27 @@ xychart-beta
 
 | Blobs | Dimension rows | SQL Server p95 | PostgreSQL p95 |
 |---:|---:|---:|---:|
-| 10,000 | 80,000 | 11.5 ms | 15.6 ms |
-| 100,000 | 800,000 | 33.5 ms | 70.4 ms |
-| 1,000,000 | 8,000,000 | 32.8 ms | 89.5 ms |
+| 10,000 | 80,000 | 16.5 ms | 21.2 ms |
+| 100,000 | 800,000 | 36.4 ms | 48.9 ms |
+| 500,000 | 4,000,000 | 38.3 ms | 52.6 ms |
+| 1,000,000 | 8,000,000 | 35.8 ms | 45.2 ms |
 
 </div>
 
 </div>
 
-The 100k and million-record filters both selected 960 matches; the 10k filter selected 200. The million-record plans examined matching keys rather than work proportional to the whole collection. This supports efficient indexed selection at the tested sizes, not constant latency for every filter.
+The 10k filter selected 200 matches. The 100k, 500k, and million-record filters each selected 960 matches.
 
 Use exact keys when known, selective Dimensions for discovery, and batching to reduce round trips. Fetching content adds transfer cost. Common values, broad filters, counts and sorting can be much slower, so keep interactive queries selective and paged.
 
-Dimension figures are medians of three two-minute run-level p95 values, with 16 readers and four concurrent writers shared across both storage features. Both features ran together within the approved local eight-CPU/32-GiB resource budget on NVMe. These are mixed-load provider timings, not pure read-only capacity or service guarantees. Payloads, selectivity, cache residency, network latency and competing work affect results.
+The Dimension benchmarks ran from 2026-12-02 to 2026-12-03 UTC on fresh schemas with binary lookup hashes. Each figure is the median of three two-minute run-level p95 values. Sixteen readers and four writers shared both storage features within a local budget of eight CPUs and 32 GiB on NVMe. Payloads, selectivity, cache residency, network latency, and competing work affect these mixed-load timings.
 
 
 ### Add and content-update performance
 
-Increasing the collection from 10k to one million blobs did not produce an accelerating rise in write latency. Single add and content-update calls stayed between 8.9 and 13.0 ms p95 across both engines and Dimension variants. The operation method affected completion time much more than collection size.
+The write benchmarks started on 2026-12-02 and use fresh schemas with binary lookup hashes. The 500k write runs use independently seeded collections.
 
-These writes use 1-KiB content and collections of 10k, 100k and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.
+These writes use 1-KiB content and collections of 10k, 100k, 500k, and one million records. Every record has either no Dimensions or three: an integer, a Boolean and a short string. Updates replace content and change all three values. There are no competing readers.
 
 Single and sequential operations use one writer. The public `UploadManyAsync` groups use four bounded workers; their 100 uploads commit independently. The charts show this bulk API.
 
@@ -2013,26 +2016,26 @@ Each cell shows **SQL Server / PostgreSQL**: p95 milliseconds first, then call-o
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Add 100 blobs"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --> 360
-    line "SQL 0" [281.4, 281.7, 268.9]
-    line "SQL 3" [309.8, 302.6, 306.5]
-    line "PG 0" [236.8, 232.2, 217.0]
-    line "PG 3" [242.5, 236.1, 223.2]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --> 320
+    line "SQL 0" [222.4, 266.4, 258.9, 283.5]
+    line "SQL 3" [241.3, 303.5, 280.6, 311.4]
+    line "PG 0" [231.3, 238.8, 208.8, 226.5]
+    line "PG 3" [243.0, 244.1, 242.5, 232.3]
 ```
 
 </figure>
 
 <div class="storage-performance-data" markdown="1">
 
-| Method | Dims | 10k | 100k | 1m |
-|---|---:|---:|---:|---:|
-| Single | 0 | 9.2 / 9.9<br><small>123 / 116</small> | 9.8 / 9.1<br><small>120 / 126</small> | 11.4 / 9.8<br><small>113 / 128</small> |
-| Single | 3 | 10.5 / 10.5<br><small>115 / 114</small> | 10.0 / 9.4<br><small>117 / 119</small> | 10.7 / 9.0<br><small>111 / 126</small> |
-| 100 sequential | 0 | 842.4 / 1038.5<br><small>124 / 118</small> | 881.6 / 833.2<br><small>122 / 127</small> | 993.7 / 1002.4<br><small>116 / 128</small> |
-| 100 sequential | 3 | 998.9 / 910.7<br><small>115 / 118</small> | 1091.9 / 879.2<br><small>114 / 120</small> | 1091.1 / 864.6<br><small>110 / 125</small> |
-| UploadMany 100 | 0 | 281.4 / 236.8<br><small>387 / 465</small> | 281.7 / 232.2<br><small>385 / 462</small> | 268.9 / 217.0<br><small>391 / 483</small> |
-| UploadMany 100 | 3 | 309.8 / 242.5<br><small>364 / 447</small> | 302.6 / 236.1<br><small>365 / 449</small> | 306.5 / 223.2<br><small>360 / 469</small> |
+| Method | Dims | 10k | 100k | 500k | 1m |
+|---|---:|---:|---:|---:|---:|
+| Single | 0 | 8.9 / 10.1<br><small>133 / 117</small> | 15.8 / 10.0<br><small>108 / 122</small> | 10.0 / 8.4<br><small>112 / 130</small> | 11.5 / 9.4<br><small>104 / 121</small> |
+| Single | 3 | 8.5 / 10.3<br><small>131 / 111</small> | 11.5 / 10.3<br><small>101 / 111</small> | 10.5 / 9.2<br><small>105 / 119</small> | 11.9 / 9.5<br><small>98 / 117</small> |
+| 100 sequential | 0 | 840.4 / 936.6<br><small>132 / 120</small> | 1139.7 / 883.7<br><small>115 / 122</small> | 952.6 / 804.4<br><small>112 / 130</small> | 1045.9 / 886.7<br><small>105 / 120</small> |
+| 100 sequential | 3 | 801.3 / 972.6<br><small>132 / 113</small> | 1084.5 / 977.5<br><small>103 / 111</small> | 982.8 / 920.3<br><small>106 / 118</small> | 1095.9 / 898.4<br><small>98 / 118</small> |
+| UploadMany 100 | 0 | 222.4 / 231.3<br><small>482 / 468</small> | 266.4 / 238.8<br><small>443 / 456</small> | 258.9 / 208.8<br><small>412 / 494</small> | 283.5 / 226.5<br><small>380 / 463</small> |
+| UploadMany 100 | 3 | 241.3 / 243.0<br><small>461 / 443</small> | 303.5 / 244.1<br><small>372 / 422</small> | 280.6 / 242.5<br><small>383 / 453</small> | 311.4 / 232.3<br><small>364 / 456</small> |
 
 </div>
 
@@ -2048,32 +2051,32 @@ xychart-beta
 %%{init: {"theme":"base","xyChart":{"width":420,"height":310,"titleFontSize":17,"legendFontSize":16,"xAxis":{"labelFontSize":16,"titleFontSize":15},"yAxis":{"labelFontSize":16,"titleFontSize":15}},"themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"var(--bdk-text)","legendTextColor":"var(--bdk-muted)","plotColorPalette":"#7fb3df, #397fc4, #d8ad73, #c27a32","xAxisLabelColor":"var(--bdk-muted)","xAxisTitleColor":"var(--bdk-muted)","xAxisTickColor":"var(--bdk-muted)","xAxisLineColor":"var(--bdk-muted)","yAxisLabelColor":"var(--bdk-muted)","yAxisTitleColor":"var(--bdk-muted)","yAxisTickColor":"var(--bdk-muted)","yAxisLineColor":"var(--bdk-muted)"}}}}%%
 xychart-beta
     title "Replace 100 blobs"
-    x-axis "Stored records" ["10k", "100k", "1m"]
-    y-axis "Group p95 (ms)" 0 --> 400
-    line "SQL 0" [289.3, 298.6, 305.6]
-    line "SQL 3" [312.6, 313.1, 342.6]
-    line "PG 0" [237.4, 243.7, 226.2]
-    line "PG 3" [236.7, 243.3, 225.1]
+    x-axis "Stored records" ["10k", "100k", "500k", "1m"]
+    y-axis "Group p95 (ms)" 0 --> 360
+    line "SQL 0" [253.6, 330.1, 320.5, 327.8]
+    line "SQL 3" [255.5, 317.4, 308.5, 359.5]
+    line "PG 0" [247.6, 258.7, 228.8, 260.2]
+    line "PG 3" [257.5, 266.4, 269.6, 261.8]
 ```
 
 </figure>
 
 <div class="storage-performance-data" markdown="1">
 
-| Method | Dims | 10k | 100k | 1m |
-|---|---:|---:|---:|---:|
-| Single | 0 | 9.3 / 9.5<br><small>119 / 121</small> | 9.8 / 9.9<br><small>116 / 124</small> | 10.3 / 9.1<br><small>111 / 130</small> |
-| Single | 3 | 10.6 / 9.6<br><small>109 / 117</small> | 11.8 / 9.3<br><small>109 / 119</small> | 13.0 / 8.9<br><small>99 / 126</small> |
-| 100 sequential | 0 | 934.7 / 897.1<br><small>119 / 123</small> | 891.6 / 950.6<br><small>120 / 123</small> | 941.8 / 803.3<br><small>113 / 133</small> |
-| 100 sequential | 3 | 1009.0 / 888.7<br><small>112 / 122</small> | 1512.7 / 984.3<br><small>103 / 118</small> | 1007.0 / 839.5<br><small>108 / 124</small> |
-| UploadMany 100 | 0 | 289.3 / 237.4<br><small>369 / 458</small> | 298.6 / 243.7<br><small>366 / 460</small> | 305.6 / 226.2<br><small>366 / 477</small> |
-| UploadMany 100 | 3 | 312.6 / 236.7<br><small>359 / 451</small> | 313.1 / 243.3<br><small>354 / 443</small> | 342.6 / 225.1<br><small>341 / 463</small> |
+| Method | Dims | 10k | 100k | 500k | 1m |
+|---|---:|---:|---:|---:|---:|
+| Single | 0 | 10.1 / 10.6<br><small>115 / 111</small> | 15.9 / 10.0<br><small>100 / 115</small> | 11.3 / 9.3<br><small>98 / 117</small> | 13.3 / 11.8<br><small>90 / 107</small> |
+| Single | 3 | 9.6 / 10.7<br><small>115 / 106</small> | 12.3 / 11.2<br><small>91 / 102</small> | 11.7 / 10.3<br><small>93 / 108</small> | 13.4 / 10.3<br><small>86 / 108</small> |
+| 100 sequential | 0 | 899.7 / 1007.2<br><small>119 / 107</small> | 1290.5 / 1079.6<br><small>100 / 112</small> | 1050.2 / 910.2<br><small>98 / 117</small> | 1117.1 / 958.5<br><small>92 / 109</small> |
+| 100 sequential | 3 | 894.2 / 986.1<br><small>116 / 107</small> | 1252.7 / 1089.2<br><small>90 / 102</small> | 1107.8 / 983.2<br><small>93 / 107</small> | 1193.9 / 1024.9<br><small>87 / 108</small> |
+| UploadMany 100 | 0 | 253.6 / 247.6<br><small>421 / 427</small> | 330.1 / 258.7<br><small>369 / 429</small> | 320.5 / 228.8<br><small>356 / 450</small> | 327.8 / 260.2<br><small>334 / 407</small> |
+| UploadMany 100 | 3 | 255.5 / 257.5<br><small>411 / 410</small> | 317.4 / 266.4<br><small>340 / 399</small> | 308.5 / 269.6<br><small>344 / 406</small> | 359.5 / 261.8<br><small>325 / 407</small> |
 
 </div>
 
 </div>
 
-At one million blobs with three Dimensions, `UploadManyAsync` completed 100 adds in 306.5 ms p95 on SQL Server and 223.2 ms on PostgreSQL. Content-update groups took 342.6 and 225.1 ms. Across the million-record variants, four workers finished groups about three to four times faster than sequential uploads.
+At one million blobs with three Dimensions, `UploadManyAsync` completed 100 adds in 311.4 ms p95 on SQL Server and 232.3 ms on PostgreSQL. Replacing the content of 100 items took 359.5 ms p95 on SQL Server and 261.8 ms on PostgreSQL.
 
 Write p95 uses 500 single calls or 50 complete groups across five repetitions after warm-up. Caches remain active. Group tails are indicative because they have fewer samples. Input preparation, persistent verification and insert cleanup are outside timing; rates cover provider/client call time, not full application capacity. The same resource budget described above applies. SQL Server used MAXDOP 1 and EF `MinBatchSize(1)`. Larger payloads, more Dimensions and competing work are outside this write study.
 
@@ -2089,4 +2092,4 @@ The `ExpiresAt` index lets retention find due blobs. Lease acquisition addresses
 
 The Dimension dictionary uses a unique index on the binary scope and name digests. The value table stores one value per blob and Dimension name. Typed indexes on the Dimension name, value type, value, and blob ID support filtering owners by numeric or text values.
 
-The hash-key widths follow from the column types. The effect on query latency and write throughput is pending a benchmark rerun.
+See [Performance and scaling](#appendix-a-performance-and-scaling) for measured workloads.

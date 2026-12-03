@@ -20,7 +20,7 @@ public static partial class StorageDimensionsQualification
             throw new ArgumentException("Item-write measurements require a new output directory.");
         }
 
-        if (selectedOwners.HasValue && selectedOwners is not (10000 or 100000 or 1000000))
+        if (selectedOwners.HasValue && selectedOwners is not (10000 or 100000 or 500000 or 1000000))
         {
             throw new ArgumentOutOfRangeException(nameof(selectedOwners));
         }

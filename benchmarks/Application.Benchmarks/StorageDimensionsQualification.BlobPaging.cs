@@ -23,13 +23,14 @@ public static partial class StorageDimensionsQualification
     private const int PagingMatches = 6_000;
     private const string PagingContainer = "scope00";
 
-    /// <summary>Compares the baseline tuple sort against an ordered page with a database or neighbor tie check.</summary>
+    /// <summary>Measures the current tuple sort and optionally an ordered page with a database or neighbor tie check.</summary>
     /// <example><code>dotnet run -c Release --project benchmarks/Application.Benchmarks -- --blob-paging-qualification --output artifacts/blob-storage-hardening/paging</code></example>
     public static async Task RunBlobPagingAsync(string[] args)
     {
         var output = Argument(args, "--output", Path.Combine("artifacts", "blob-storage-hardening", "paging"));
         var engine = Argument(args, "--engine", "all");
         var tieCheck = Argument(args, "--tie-check", "database");
+        var variantCount = args.Contains("--tuple-only") ? 1 : 2;
         if (engine is not ("all" or "sqlserver" or "postgres" or "sqlite"))
             throw new ArgumentException($"Unsupported engine: {engine}");
         if (tieCheck is not ("database" or "neighbor"))
@@ -41,7 +42,7 @@ public static partial class StorageDimensionsQualification
             var sqliteFile = provider == "sqlite" ? Path.Combine(Path.GetTempPath(), $"bdk-blob-paging-{Guid.NewGuid():N}.db") : null;
             try
             {
-                await CompareBlobPagingAsync(provider, Path.Combine(output, provider), sqliteFile, tieCheck);
+                await MeasureBlobPagingAsync(provider, Path.Combine(output, provider), sqliteFile, tieCheck, variantCount);
             }
             finally
             {
@@ -54,7 +55,7 @@ public static partial class StorageDimensionsQualification
         }
     }
 
-    private static async Task CompareBlobPagingAsync(string engine, string output, string sqliteFile, string tieCheck)
+    private static async Task MeasureBlobPagingAsync(string engine, string output, string sqliteFile, string tieCheck, int variantCount)
     {
         Directory.CreateDirectory(output);
         const string database = "blob_paging_qualification";
@@ -109,7 +110,7 @@ public static partial class StorageDimensionsQualification
         var cutoff = DateTimeOffset.UtcNow;
         var previous = 0;
         var results = new List<PagingSample>();
-        foreach (var owners in new[] { 10_000, 100_000, 1_000_000 })
+        foreach (var owners in new[] { 10_000, 100_000, 500_000, 1_000_000 })
         {
             await SeedPagingOwnersAsync(connection, engine, previous, owners);
             previous = owners;
@@ -123,24 +124,28 @@ public static partial class StorageDimensionsQualification
                 ("first", null), ("deep", PagingName(PagingMatches * 9 / 10 - 1))
             })
             {
-                var baseline = await ReadAsync(false);
-                var candidate = await ReadAsync(true);
                 var firstExpected = position == "first" ? 0 : PagingMatches * 9 / 10;
                 var expected = Enumerable.Range(firstExpected, PagingTake + 1).Select(PagingName).ToArray();
-                if (!baseline.SequenceEqual(expected) || !candidate.SequenceEqual(expected))
-                    throw new InvalidOperationException("A paging variant returned an unexpected key or count.");
+                for (var variant = 0; variant < variantCount; variant++)
+                {
+                    if (!(await ReadAsync(variant == 1)).SequenceEqual(expected))
+                        throw new InvalidOperationException("A paging variant returned an unexpected key or count.");
+                }
+
                 var times = new[] { new List<double>(), new List<double>() };
                 for (var warmup = 0; warmup < 20; warmup++)
                 {
-                    await ReadAsync(false);
-                    await ReadAsync(true);
+                    for (var variant = 0; variant < variantCount; variant++)
+                    {
+                        await ReadAsync(variant == 1);
+                    }
                 }
 
                 for (var run = 0; run < 5; run++)
                 {
-                    for (var offset = 0; offset < 2; offset++)
+                    for (var offset = 0; offset < variantCount; offset++)
                     {
-                        var variant = (run + offset) % 2;
+                        var variant = (run + offset) % variantCount;
                         for (var iteration = 0; iteration < 100; iteration++)
                         {
                             var start = Stopwatch.GetTimestamp();
@@ -150,7 +155,7 @@ public static partial class StorageDimensionsQualification
                     }
                 }
 
-                for (var variant = 0; variant < 2; variant++)
+                for (var variant = 0; variant < variantCount; variant++)
                 {
                     var label = variant == 0 ? "tuple" : $"{tieCheck}-probe";
                     var tag = $"{owners}-{position}-{label}";
@@ -220,7 +225,11 @@ public static partial class StorageDimensionsQualification
 
     private static async Task SeedPagingOwnersAsync(DbConnection connection, string engine, int start, int end)
     {
-        if (connection is SqliteConnection sqlite) sqlite.CreateFunction<string, string>("bdk_sha256", HashHelper.ComputeSha256, isDeterministic: true);
+        if (connection is SqliteConnection sqlite)
+        {
+            sqlite.CreateFunction<string, byte[]>("bdk_sha256", value => Convert.FromHexString(HashHelper.ComputeSha256(value)), isDeterministic: true);
+        }
+
         await using var command = connection.CreateCommand();
         command.CommandTimeout = 180;
         command.CommandText = engine switch
@@ -233,16 +242,16 @@ public static partial class StorageDimensionsQualification
                                   CASE WHEN n < 6000 THEN 'scope00' ELSE 'scope01' END AS container,
                                   'page/' + RIGHT(REPLICATE('0',10) + CONVERT(varchar(20), n),10) AS name FROM s)
                 INSERT INTO dbo.__Storage_Blobs ([Id], [Container], [Name], [ContainerHash], [NameHash], [Length], [CreatedAt], [LastModifiedAt], [ConcurrencyVersion])
-                SELECT id, container, name, LOWER(CONVERT(varchar(64), HASHBYTES('SHA2_256', container), 2)),
-                       LOWER(CONVERT(varchar(64), HASHBYTES('SHA2_256', name), 2)), 0, SYSUTCDATETIME(), SYSUTCDATETIME(), NEWID() FROM k;
+                SELECT id, container, name, HASHBYTES('SHA2_256', container),
+                       HASHBYTES('SHA2_256', name), 0, SYSUTCDATETIME(), SYSUTCDATETIME(), NEWID() FROM k;
                 UPDATE STATISTICS dbo.__Storage_Blobs WITH FULLSCAN;
                 """,
             "postgres" => """
                 WITH k AS (SELECT lpad(n::text,32,'0') AS id, CASE WHEN n < 6000 THEN 'scope00' ELSE 'scope01' END AS container,
                                   'page/' || lpad(n::text,10,'0') AS name FROM generate_series(@start, @end - 1) AS n)
                 INSERT INTO "__Storage_Blobs" ("Id", "Container", "Name", "ContainerHash", "NameHash", "Length", "CreatedAt", "LastModifiedAt", "ConcurrencyVersion")
-                SELECT id, container, name, encode(sha256(convert_to(container,'UTF8')),'hex'),
-                       encode(sha256(convert_to(name,'UTF8')),'hex'), 0, now(), now(), gen_random_uuid() FROM k;
+                SELECT id, container, name, sha256(convert_to(container,'UTF8')),
+                       sha256(convert_to(name,'UTF8')), 0, now(), now(), gen_random_uuid() FROM k;
                 ANALYZE "__Storage_Blobs";
                 """,
             _ => """

@@ -3,7 +3,7 @@
 param(
     [ValidateSet('sqlite', 'postgres', 'sqlserver')][string[]] $Engines = @('sqlserver', 'postgres'),
     [ValidateSet('blob', 'document', 'combined')][string[]] $Features = @('blob', 'document', 'combined'),
-    [ValidateSet(10000, 100000, 1000000)][int[]] $Owners = @(10000, 100000, 1000000),
+    [ValidateSet(10000, 100000, 500000, 1000000)][int[]] $Owners = @(10000, 100000, 1000000),
     [ValidateSet('reference', 'sparse', 'skew')][string] $Profile = 'reference',
     [switch] $Stress,
     [switch] $Smoke,

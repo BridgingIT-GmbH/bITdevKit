@@ -51,9 +51,9 @@ public static partial class StorageDimensionsQualification
             return await RunItemWritesAsync(engine, Argument(args, "--output", null), args.Contains("--smoke"), args.Contains("--bulk-uploads-only"), args.Contains("--owners") ? owners : null);
         }
 
-        if (engine is not ("sqlserver" or "postgres" or "sqlite") || feature is not ("blob" or "document" or "combined") || owners is not (10000 or 100000 or 1000000) || seed != 17043 || profile is not ("reference" or "sparse" or "skew"))
+        if (engine is not ("sqlserver" or "postgres" or "sqlite") || feature is not ("blob" or "document" or "combined") || owners is not (10000 or 100000 or 500000 or 1000000) || seed != 17043 || profile is not ("reference" or "sparse" or "skew"))
         {
-            throw new ArgumentException("Use declared engine/feature profiles, 10000/100000/1000000 owners, and seed 17043.");
+            throw new ArgumentException("Use declared engine/feature profiles, 10000/100000/500000/1000000 owners, and seed 17043.");
         }
 
         var ownerIndexProbe = args.Contains("--probe-owner-visibility-index");

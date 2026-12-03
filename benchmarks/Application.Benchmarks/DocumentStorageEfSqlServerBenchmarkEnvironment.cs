@@ -384,12 +384,24 @@ public sealed class DocumentBenchmarkDatabase : IDisposable
         await command.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 
+    /// <summary>Deletes the benchmark documents for the specified type using its indexed lookup hash.</summary>
+    /// <typeparam name="T">The type whose documents to delete from the benchmark database.</typeparam>
+    /// <example><code>await database.DeleteDocumentsOfTypeAsync&lt;BenchmarkDocument&gt;();</code></example>
     public async Task DeleteDocumentsOfTypeAsync<T>()
     {
         var typeHash = HashHelper.ComputeSha256(DocumentTypeIdentity.For<T>().Value);
         await this.ExecuteAsync(
             "DELETE FROM [__Storage_Documents] WHERE [TypeHash] = @typeHash",
-            new SqlParameter("@typeHash", SqlDbType.NVarChar, 64) { Value = typeHash }).ConfigureAwait(false);
+            CreateLookupHashParameter("@typeHash", typeHash)).ConfigureAwait(false);
+    }
+
+    internal static SqlParameter CreateLookupHashParameter(string name, string hash)
+    {
+#if DOC_BASELINE
+        return new SqlParameter(name, SqlDbType.NVarChar, 64) { Value = hash };
+#else
+        return new SqlParameter(name, SqlDbType.Binary, 32) { Value = Convert.FromHexString(hash) };
+#endif
     }
 
     public async Task DeleteRowAsync(DocumentKey key) =>
@@ -496,7 +508,8 @@ public sealed class DocumentBenchmarkDatabase : IDisposable
 /// A small seeded document database (up to 2000 documents of one payload size over 20 partitions) plus the clients
 /// and raw SQL baselines used to read it.
 /// </summary>
-internal sealed class DocumentStorageEfSqlServerSmallTableStore
+/// <example><code>await store.ReadRawSqlBatchAsync(keys, 4);</code></example>
+public sealed class DocumentStorageEfSqlServerSmallTableStore
 {
     private const long SeedBudgetBytes = 256L * 1024 * 1024;
     private const int PartitionCount = 20;
@@ -614,6 +627,7 @@ internal sealed class DocumentStorageEfSqlServerSmallTableStore
 #endif
 
     /// <summary>Reads one document with a hand-written query, the lower bound for the single read path.</summary>
+    /// <example><code>var length = await store.ReadRawSqlAsync(new DocumentKey("records", "sample"));</code></example>
     public async Task<long> ReadRawSqlAsync(DocumentKey key, CancellationToken cancellationToken = default)
     {
         await using var connection = new SqlConnection(this.Database.ConnectionString);
@@ -622,9 +636,9 @@ internal sealed class DocumentStorageEfSqlServerSmallTableStore
         command.CommandText =
             "SELECT [Content] FROM [__Storage_Documents] " +
             "WHERE [TypeHash] = @typeHash AND [PartitionKeyHash] = @partitionHash AND [RowKeyHash] = @rowHash";
-        command.Parameters.Add(new SqlParameter("@typeHash", SqlDbType.NVarChar, 64) { Value = this.typeHash });
-        command.Parameters.Add(new SqlParameter("@partitionHash", SqlDbType.NVarChar, 64) { Value = HashHelper.ComputeSha256(key.PartitionKey) });
-        command.Parameters.Add(new SqlParameter("@rowHash", SqlDbType.NVarChar, 64) { Value = HashHelper.ComputeSha256(key.RowKey) });
+        command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter("@typeHash", this.typeHash));
+        command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter("@partitionHash", HashHelper.ComputeSha256(key.PartitionKey)));
+        command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter("@rowHash", HashHelper.ComputeSha256(key.RowKey)));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
@@ -646,6 +660,7 @@ internal sealed class DocumentStorageEfSqlServerSmallTableStore
     }
 
     /// <summary>Reads the keys with one multi-key query per partition, the ceiling for a provider level multi-get.</summary>
+    /// <example><code>var totalBytes = await store.ReadRawSqlBatchAsync(keys, 4);</code></example>
     public async Task<long> ReadRawSqlBatchAsync(DocumentKey[] keys, int parallelism)
     {
         long total = 0;
@@ -663,11 +678,11 @@ internal sealed class DocumentStorageEfSqlServerSmallTableStore
                     "SELECT [Content] FROM [__Storage_Documents] " +
                     "WHERE [TypeHash] = @typeHash AND [PartitionKeyHash] = @partitionHash " +
                     $"AND [RowKeyHash] IN ({string.Join(", ", rows.Select(row => row.Parameter))})";
-                command.Parameters.Add(new SqlParameter("@typeHash", SqlDbType.NVarChar, 64) { Value = this.typeHash });
-                command.Parameters.Add(new SqlParameter("@partitionHash", SqlDbType.NVarChar, 64) { Value = HashHelper.ComputeSha256(partition.Key) });
+                command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter("@typeHash", this.typeHash));
+                command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter("@partitionHash", HashHelper.ComputeSha256(partition.Key)));
                 foreach (var (parameter, hash) in rows)
                 {
-                    command.Parameters.Add(new SqlParameter(parameter, SqlDbType.NVarChar, 64) { Value = hash });
+                    command.Parameters.Add(DocumentBenchmarkDatabase.CreateLookupHashParameter(parameter, hash));
                 }
 
                 var count = 0;

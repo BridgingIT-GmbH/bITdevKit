@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string] $Output, [switch] $Smoke, [switch] $Resume,
     [ValidateSet('sqlserver','postgres')][string[]] $Engines = @('sqlserver','postgres'), [switch] $BulkUploadsOnly,
-    [ValidateSet(0,10000,100000,1000000)][int] $Owners = 0)
+    [ValidateSet(0,10000,100000,500000,1000000)][int] $Owners = 0)
 $ErrorActionPreference = 'Stop'
 $workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $root = [IO.Path]::GetFullPath($Output, $workspace)

@@ -76,7 +76,7 @@ sequenceDiagram
 - Send print jobs and email through separate transports while keeping one operational history.
 - Use [Jobs](features-jobs.md) to generate recurring notifications. Use [Queueing](features-queueing.md) for general background work and [Messaging](features-messaging.md) to publish events to independent subscribers.
 
-Keep recipient preferences and the decision to send in application code. Pass rendered text or HTML to the email builder. The [Templating specification](specs/spec-application-templating.md) describes the planned rendering feature.
+Keep recipient preferences and the decision to send in application code. Supply the email content directly or queue a [template request](#queue-an-email-with-templating) with the configured renderer.
 
 ## Basic Usage
 
@@ -166,6 +166,65 @@ var email = EmailMessage.Create()
 ```
 
 The outbox assigns an Internet `Message-ID` at admission and reuses it on each delivery attempt. When the SMTP relay accepts only some recipients, the outbox records `PartiallyAccepted` with the accepted and rejected counts. The worker holds the message for review. SMTP acceptance describes the handoff to the relay. Final mailbox delivery depends on the relay and recipient system.
+
+### Queue an email with supplied content
+
+Register email with `AddEmail()` and [configure SMTP](#configure-smtp). The built-in supplied-content strategy uses the subject and bodies on the message.
+
+```csharp
+services.AddNotifications(configuration, notifications => notifications
+    .AddEmail());
+```
+
+Inject `INotificationService<EmailMessage>` as `notifications` and queue the message.
+
+```csharp
+var email = EmailMessage.Create()
+    .To("guest@example.com")
+    .Subject("Reservation R-1042 confirmed")
+    .TextBody("Your reservation is confirmed for 12 December.")
+    .Build();
+
+var receipt = await notifications.QueueAsync(email, cancellationToken);
+```
+
+### Queue an email with templating
+
+Use `WithTemplating()` when a rendering integration has registered a default `IEmailTemplateContentStrategy` with the host. The application supplies the template name and model for each email. The default strategy renders the subject, plain-text body, and HTML when requested. Notifications preserves the email's recipients and attachments.
+
+```csharp
+services.AddNotifications(configuration, notifications => notifications
+    .AddEmail(email => email.WithTemplating()));
+```
+
+The email resolver chooses supplied content when no default strategy is registered. Ordinary SMTP validation applies in that case. Once the resolver selects a renderer, a missing template or rendering failure fails the submission. DevKit's template engine integration is planned. [Templating design](specs/spec-application-templating.md)
+
+Inject `ITemplatedEmailService` as `notifications` and queue the same `EmailMessage` type with a template request. Supply a subject and body if the submission should also work on hosts without an enabled renderer.
+
+```csharp
+var email = EmailMessage.Create()
+    .Id(confirmationId)
+    .To("guest@example.com")
+    .Subject("Your reservation is confirmed")
+    .TextBody("Your reservation is ready.")
+    .Build();
+email.Culture = "en-GB";
+
+var request = new EmailTemplateRequest<ReservationConfirmation>(
+    "reservation-confirmation",
+    new ReservationConfirmation("R-1042", new DateOnly(2026, 12, 12)),
+    IncludeHtml: true);
+
+var receipt = await notifications.QueueAsync(email, request, cancellationToken);
+
+public sealed record ReservationConfirmation(string Reference, DateOnly Arrival);
+```
+
+`CultureOverride` on the request takes precedence over `EmailMessage.Culture`. If both are omitted, the strategy can use its default. When an enabled strategy returns incomplete content or a rendering error, queueing fails.
+
+Use a concrete model type or configure JSON polymorphism on the declared base type. Queueing fails if the model's runtime type changes during serialization.
+
+A matching request with the same ID returns the original receipt before rendering. Notifications stores the prepared email, and delivery retries reuse that content. For a different output type, see [Queue a print notification with a PDF strategy](#queue-a-print-notification-with-a-pdf-strategy).
 
 ## Configure SMTP
 
@@ -345,36 +404,44 @@ The annotated `NotificationOutboxEntity` maps to the `__Notifications_Outbox` ta
 
 ## Register another transport
 
-Define a serializable message and an adapter. Use `NotificationDeliveryContext.MessageId` as the durable identifier when calling the provider. The example uses an application-owned `IPrintGateway` to translate the print provider response into a `NotificationDeliveryOutcome`.
+To post to a Microsoft Teams channel, supply a custom transport and a gateway that calls a Teams Workflows webhook. The gateway maps a channel key to a webhook URL from the host's secret configuration and translates the provider response into a `NotificationDeliveryOutcome`. Use `NotificationDeliveryContext.MessageId` to correlate attempts for the same notification. [Set up a Teams Workflows webhook](https://support.microsoft.com/en-us/workflows/send-messages-in-teams-using-incoming-webhooks)
 
 ```csharp
 using BridgingIT.DevKit.Application.Notifications;
 
-public sealed record PrintMessage(Guid Id, string JobLabel, string DocumentReference)
+public sealed record TeamsChannelMessage(Guid Id, string ChannelKey, string Text)
 	: INotificationMessage;
 
-public interface IPrintGateway
+public interface ITeamsChannelGateway
 {
-	Task<NotificationDeliveryOutcome> SendAsync(
-		Guid notificationId, string documentReference, CancellationToken cancellationToken);
+	Task<NotificationDeliveryOutcome> PostAsync(
+		Guid notificationId, string channelKey, string text, CancellationToken cancellationToken);
 }
 
-public sealed class PrintTransport(IPrintGateway gateway) : INotificationTransport<PrintMessage>
+public sealed class TeamsChannelTransport(ITeamsChannelGateway gateway) : INotificationTransport<TeamsChannelMessage>
 {
 	public Task<NotificationDeliveryOutcome> SendAsync(
-		PrintMessage message, NotificationDeliveryContext context, CancellationToken cancellationToken) =>
-		gateway.SendAsync(context.MessageId, message.DocumentReference, cancellationToken);
+		TeamsChannelMessage message, NotificationDeliveryContext context, CancellationToken cancellationToken) =>
+		gateway.PostAsync(context.MessageId, message.ChannelKey, message.Text, cancellationToken);
 }
 ```
 
-Register your gateway implementation with the host. Add the transport to the same `AddNotifications` registration as email. Inject `INotificationService<PrintMessage>` to submit jobs to that transport.
+Register your `ITeamsChannelGateway` implementation with the host. Add the transport in the `AddNotifications` callback.
 
 ```csharp
-notifications.AddTransport<PrintMessage, PrintTransport>("print", version: 1, configure: options =>
+notifications.AddTransport<TeamsChannelMessage, TeamsChannelTransport>("teams-channel", version: 1, configure: options =>
 {
-	options.SafeSummary = message => message.JobLabel;
+	options.SafeSummary = _ => "Teams channel post";
 	options.AttemptTimeout = TimeSpan.FromSeconds(15);
 });
+```
+
+Inject `INotificationService<TeamsChannelMessage>` as `notifications` and queue the channel post.
+
+```csharp
+var message = new TeamsChannelMessage(
+    notificationId, "reservations", "Reservation R-1042 is ready for check-in.");
+var receipt = await notifications.QueueAsync(message, cancellationToken);
 ```
 
 For the built-in email transport, set `Notifications:Email:Smtp:AttemptTimeout` to `"00:00:15"` in appsettings for the same per-attempt limit. Each transport uses the shared `Notifications:Outbox:AttemptTimeout` when its own timeout is unset. [SMTP appsettings example](#configure-smtp)
@@ -491,7 +558,7 @@ The API is off by default. To control registration with a host setting, pass its
 
 Open **Tools** in the Notifications toolbar and select **Send test notification**. Pick a channel, fill in its fields or JSON payload, and select **Queue notification**. After the outbox accepts the message, use the confirmation's info icon to check its delivery status. The worker uses the configured transport, including fake SMTP when the host selects it for local testing.
 
-Every registered notification type appears automatically. Email has recipient, subject, and message fields. Other types have a JSON payload editor. Supply the selected type's JSON fields. For example, the print message above accepts `{"jobLabel":"Test print","documentReference":"test-page.pdf"}`. The dashboard supplies the notification ID.
+Every registered notification type appears automatically. Email has recipient, subject, and message fields. Other types have a JSON payload editor. Supply the selected type's JSON fields. For example, the Teams message above accepts `{"channelKey":"reservations","text":"Test channel notification"}`. The dashboard supplies the notification ID.
 
 Use `AddNotificationAlive<TMessage>` to replace the JSON editor with channel-specific inputs or to construct a message whose JSON contract cannot accept the submission ID. Use the supplied ID in the factory so repeating the same submission returns the original receipt.
 
@@ -500,9 +567,9 @@ using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web.Notifications;
 using BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard;
 
-builder.Services.AddNotificationAlive<PrintMessage>("Print",
-	[new("document", "Test document reference", "test-page.pdf")],
-	(id, fields) => Result<PrintMessage>.Success(new(id, "Test print", fields["document"])));
+builder.Services.AddNotificationAlive<TeamsChannelMessage>("Teams",
+	[new("channel", "Channel key", "reservations"), new("text", "Message", "Test channel notification")],
+	(id, fields) => Result<TeamsChannelMessage>.Success(new(id, fields["channel"], fields["text"])));
 ```
 
 ### Call the operator API
@@ -578,3 +645,100 @@ When disabled, the host skips transport registration and omits the worker, dashb
 Initialize the fresh `__Notifications_Outbox` table through the host's schema setup. If you have outstanding mail, drain it through the previous deployment before switching. Keep a backup if you need the previous delivery history.
 
 See the [notifications specification](specs/spec-application-notifications.md) for the design and acceptance criteria.
+
+## Appendix
+
+### Queue a print notification with a PDF strategy
+
+Suppose your application needs to print a reservation ticket, but it only has the reservation data. Submit a print notification with the printer name and a template request. The print resolver selects a content strategy, and the worker later delivers the resulting PDF.
+
+1. **The resolver chooses how to prepare the message.** `WithContentResolver<PdfPrintContentResolver>()` registers that decision for `PdfPrintMessage`. `Resolve` runs synchronously and returns a strategy or a failed `Result` for an unsupported request. If selection fails, admission stops before preparation.
+2. **The strategy prepares the payload.** It uses the template name, reservation data, and culture to render a PDF, then returns the message with the PDF bytes. If the caller already supplied a PDF and queued the message without a template request, the strategy passes that message through.
+3. **Notifications stores the payload for delivery.** Admission checks that the message has PDF content before committing it. A rendering or validation failure returns an error to the caller. After commit, the worker invokes the print transport with the stored PDF. Delivery retries reuse those same bytes.
+
+The application supplies the PDF renderer and printer implementations. Register them with dependency injection and add the message type with its own content resolver.
+
+```csharp
+services.AddScoped<PdfPrintContent>();
+services.AddNotifications(configuration, notifications => notifications
+    .AddTransport<PdfPrintMessage, PdfPrintTransport>("pdf-print", configure: print =>
+    {
+        print.WithContentResolver<PdfPrintContentResolver>();
+        print.Prepare = (_, message) => message.Pdf is { Length: > 0 }
+            ? Result.Success()
+            : Result.Failure(new ValidationError("A PDF is required."));
+    }));
+```
+
+The resolver receives `PdfPrintContent` in its constructor. To give it more choices, register the additional strategies with dependency injection and add them as constructor parameters. The selected strategy does the rendering in `PrepareAsync` and accepts cancellation.
+
+```csharp
+using BridgingIT.DevKit.Application.Notifications;
+using BridgingIT.DevKit.Common;
+
+public sealed record PdfPrintMessage(Guid Id, string Printer, byte[] Pdf = null)
+    : INotificationMessage;
+
+public sealed record ReservationTicket(string Reference);
+
+public interface IReservationPdfRenderer
+{
+    Task<Result<byte[]>> RenderAsync(
+        string templateName, ReservationTicket model, string culture, CancellationToken cancellationToken);
+}
+
+public interface IPdfPrinter
+{
+    Task<NotificationDeliveryOutcome> SendAsync(
+        Guid notificationId, string printer, byte[] pdf, CancellationToken cancellationToken);
+}
+
+public sealed class PdfPrintContentResolver(PdfPrintContent content)
+    : INotificationContentStrategyResolver<PdfPrintMessage>
+{
+    public Result<INotificationContentStrategy<PdfPrintMessage>> Resolve<TModel>(
+        PdfPrintMessage message, NotificationTemplateRequest<TModel> request) =>
+        request is null || request.Model is ReservationTicket
+            ? Result<INotificationContentStrategy<PdfPrintMessage>>.Success(content)
+            : Result<INotificationContentStrategy<PdfPrintMessage>>.Failure(
+                new ValidationError("A reservation ticket is required."));
+}
+
+public sealed class PdfPrintContent(IReservationPdfRenderer renderer)
+    : INotificationContentStrategy<PdfPrintMessage>
+{
+    public async Task<Result<PdfPrintMessage>> PrepareAsync<TModel>(
+        PdfPrintMessage message, NotificationTemplateRequest<TModel> request,
+        string culture, CancellationToken cancellationToken)
+    {
+        if (request is null)
+            return Result<PdfPrintMessage>.Success(message);
+
+        if (request.Model is not ReservationTicket ticket)
+            return Result<PdfPrintMessage>.Failure(new ValidationError("A reservation ticket is required."));
+
+        var pdf = await renderer.RenderAsync(request.TemplateName, ticket, culture, cancellationToken);
+        return pdf.IsSuccess
+            ? Result<PdfPrintMessage>.Success(message with { Pdf = pdf.Value })
+            : Result<PdfPrintMessage>.Failure().WithErrors(pdf.Errors);
+    }
+}
+
+public sealed class PdfPrintTransport(IPdfPrinter printer) : INotificationTransport<PdfPrintMessage>
+{
+    public Task<NotificationDeliveryOutcome> SendAsync(
+        PdfPrintMessage message, NotificationDeliveryContext context, CancellationToken cancellationToken) =>
+        printer.SendAsync(context.MessageId, message.Printer, message.Pdf, cancellationToken);
+}
+```
+
+Inject `NotificationService<PdfPrintMessage>` to queue a template request for this custom transport. New template requests require a resolver for the message type.
+
+```csharp
+var message = new PdfPrintMessage(printJobId, "front-desk");
+var request = new NotificationTemplateRequest<ReservationTicket>(
+    "reservation-ticket", new ReservationTicket("R-1042"), CultureOverride: "en-GB");
+
+var receipt = await printNotifications.QueueTemplatedAsync(
+    message, request, cancellationToken: cancellationToken);
+```

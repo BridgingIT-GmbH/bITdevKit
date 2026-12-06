@@ -33,6 +33,8 @@ The platform is intended to support:
 
 The platform is not just a rendering helper. It is intended to be a shared infrastructure package for document generation.
 
+Notifications prepares email content before writing it to the outbox. The planned integration will use Templating's culture-aware lookup for the subject, plain-text body, and optional HTML body. [Notifications templating integration plan](../plan/pln-feature-notification-templating-1.md#implementation-phase-1)
+
 ---
 
 ## 2. Goals

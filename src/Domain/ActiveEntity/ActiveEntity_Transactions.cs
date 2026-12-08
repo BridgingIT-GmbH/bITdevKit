@@ -128,6 +128,46 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
     /// </example>
     public static Task<Result> WithTransactionAsync(
         Func<ActiveEntityContext<TEntity, TId>, Task<Result>> action,
+        CancellationToken cancellationToken = default) =>
+        WithTransactionAsync(null, action, cancellationToken);
+
+    /// <summary>Executes a two-entity transaction after checking that both contexts share the same transaction scope.</summary>
+    /// <typeparam name="TOtherEntity">The second entity type.</typeparam>
+    /// <typeparam name="TOtherId">The second entity's identifier type.</typeparam>
+    /// <param name="owner">The context responsible for transaction completion.</param>
+    /// <param name="participant">The other context resolved from the same transaction scope.</param>
+    /// <param name="action">The delegate to execute once after verifying both contexts.</param>
+    /// <param name="cancellationToken">The caller's cancellation token.</param>
+    /// <returns>The completed operation result, or a failure before any writes if ownership differs.</returns>
+    /// <example><code>await Ticket.WithTransactionAsync(ticketContext, noteContext, async (tickets, notes) =&gt; await note.InsertAsync(notes));</code></example>
+    public static Task<Result> WithTransactionAsync<TOtherEntity, TOtherId>(
+        ActiveEntityContext<TEntity, TId> owner,
+        ActiveEntityContext<TOtherEntity, TOtherId> participant,
+        Func<ActiveEntityContext<TEntity, TId>, ActiveEntityContext<TOtherEntity, TOtherId>, Task<Result>> action,
+        CancellationToken cancellationToken = default)
+        where TOtherEntity : ActiveEntity<TOtherEntity, TOtherId>
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        ArgumentNullException.ThrowIfNull(participant);
+        ArgumentNullException.ThrowIfNull(action);
+        var identity = owner.Provider.TransactionIdentity;
+        if (identity is null || !ReferenceEquals(identity, participant.Provider.TransactionIdentity))
+        {
+            return Task.FromResult(Result.Failure(new InvalidOperationError("Both ActiveEntity contexts must share a transaction scope.")));
+        }
+
+        return WithTransactionAsync(owner, context => action(context, participant), cancellationToken);
+    }
+
+    /// <summary>Runs a transaction through a caller-supplied ActiveEntity context.</summary>
+    /// <param name="context">The caller-owned context, or null to resolve a new scope.</param>
+    /// <param name="action">The operation to execute once inside the transaction.</param>
+    /// <param name="cancellationToken">The token observed before and during the transaction.</param>
+    /// <returns>The action result combined with the confirmed completion outcome.</returns>
+    /// <example><code>await Ticket.WithTransactionAsync(context, async scope =&gt; await ticket.InsertAsync(scope));</code></example>
+    public static Task<Result> WithTransactionAsync(
+        ActiveEntityContext<TEntity, TId> context,
+        Func<ActiveEntityContext<TEntity, TId>, Task<Result>> action,
         CancellationToken cancellationToken = default)
     {
         if (action == null)
@@ -136,7 +176,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
         }
 
         return ActiveEntityContextScope.UseAsync<TEntity, TId, Result>(
-            null, // always create a fresh context for a transaction
+            context,
             async ctx =>
             {
                 var provider = ctx.Provider;
@@ -168,7 +208,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
                     }
                     else
                     {
-                        var rollbackResult = await provider.RollbackAsync(cancellationToken).AnyContext();
+                        var rollbackResult = await provider.RollbackAsync(CancellationToken.None).AnyContext();
                         return !rollbackResult.IsSuccess
                             ? Result.Merge(Result.Failure("Transaction execution and rollback failed."),
                                 result, transactionResult, rollbackResult)
@@ -176,9 +216,9 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
                                 result, transactionResult, rollbackResult);
                     }
                 }
-                catch (Exception ex) when (!ex.IsTransientException())
+                catch (Exception ex)
                 {
-                    var rollbackResult = await provider.RollbackAsync(cancellationToken).AnyContext();
+                    var rollbackResult = await provider.RollbackAsync(CancellationToken.None).AnyContext();
                     return !rollbackResult.IsSuccess
                         ? Result.Merge(Result.Failure("Transaction execution and rollback failed.").WithError(ex),
                             result, transactionResult, rollbackResult)
@@ -219,6 +259,19 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
     /// </example>
     public static Task<Result<T>> WithTransactionAsync<T>(
         Func<ActiveEntityContext<TEntity, TId>, Task<Result<T>>> action,
+        CancellationToken cancellationToken = default) =>
+        WithTransactionAsync(null, action, cancellationToken);
+
+    /// <summary>Runs a transaction through a caller-supplied context and returns its typed result.</summary>
+    /// <typeparam name="T">The type of the committed result value.</typeparam>
+    /// <param name="context">The caller-owned context, or null to resolve a new scope.</param>
+    /// <param name="action">The operation to execute once inside the transaction.</param>
+    /// <param name="cancellationToken">The token observed before and during the transaction.</param>
+    /// <returns>The typed action result combined with the confirmed completion outcome.</returns>
+    /// <example><code>var result = await Ticket.WithTransactionAsync(context, scope =&gt; ticket.InsertAsync(scope));</code></example>
+    public static Task<Result<T>> WithTransactionAsync<T>(
+        ActiveEntityContext<TEntity, TId> context,
+        Func<ActiveEntityContext<TEntity, TId>, Task<Result<T>>> action,
         CancellationToken cancellationToken = default)
     {
         if (action == null)
@@ -227,7 +280,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
         }
 
         return ActiveEntityContextScope.UseAsync<TEntity, TId, Result<T>>(
-            null, // always create a fresh context for a transaction
+            context,
             async ctx =>
             {
                 var provider = ctx.Provider;
@@ -259,7 +312,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
                     }
                     else
                     {
-                        var rollbackResult = await provider.RollbackAsync(cancellationToken).AnyContext();
+                        var rollbackResult = await provider.RollbackAsync(CancellationToken.None).AnyContext();
                         return !rollbackResult.IsSuccess
                             ? Result<T>.Merge(Result<T>.Failure("Transaction execution and rollback failed."),
                                 result, transactionResult.Unwrap(), rollbackResult)
@@ -267,9 +320,9 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Transa
                                 result, transactionResult.Unwrap(), rollbackResult);
                     }
                 }
-                catch (Exception ex) when (!ex.IsTransientException())
+                catch (Exception ex)
                 {
-                    var rollbackResult = await provider.RollbackAsync(cancellationToken).AnyContext();
+                    var rollbackResult = await provider.RollbackAsync(CancellationToken.None).AnyContext();
                     return !rollbackResult.IsSuccess
                         ? Result<T>.Merge(Result<T>.Failure("Transaction execution and rollback failed.").WithError(ex),
                             result, transactionResult.Unwrap(), rollbackResult)

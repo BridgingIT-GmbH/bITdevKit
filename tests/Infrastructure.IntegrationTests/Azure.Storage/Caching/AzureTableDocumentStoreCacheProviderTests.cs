@@ -8,6 +8,8 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.Azure.Storage;
 using Application.Storage;
 using Infrastructure.Azure;
 
+/// <summary>Exercises the document-backed cache on Azure Table Storage.</summary>
+/// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
 [IntegrationTest("Infrastructure")]
 [Collection(nameof(TestEnvironmentCollection))] // https://xunit.net/docs/shared-context#collection-fixture
 public class AzureTableDocumentStoreCacheProviderTests
@@ -149,28 +151,36 @@ public class AzureTableDocumentStoreCacheProviderTests
             .ShouldBeFalse();
     }
 
+    /// <summary>Verifies that key enumeration returns the canonical key and lookups accept a different casing.</summary>
+    /// <example><code>tests.TryGetKeys_WithExistingEntries_ShouldReturnKeys();</code></example>
     [Fact]
     public void TryGetKeys_WithExistingEntries_ShouldReturnKeys()
     {
         // Arrange
         // Act
-        var result = this.sut.GetKeys();
+        var keys = this.sut.GetKeys();
+        var value = this.sut.Get<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
+    /// <summary>Verifies that async key enumeration returns the canonical key and async lookups accept a different casing.</summary>
+    /// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
     [Fact]
     public async Task TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys()
     {
         // Arrange
         // Act
-        var result = await this.sut.GetKeysAsync();
+        var keys = await this.sut.GetKeysAsync();
+        var value = await this.sut.GetAsync<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
     [Fact]

@@ -127,6 +127,12 @@ public class ActiveEntityDomainEventCollector // TODO: or publisher?
         this.ClearRecursive<TEntity, TId>(entity, visited);
     }
 
+    /// <summary>Clears the acknowledged events from the entity and its object graph.</summary>
+    /// <example><code>collector.ClearAll(entity, acknowledgedEventIds);</code></example>
+    public void ClearAll<TEntity, TId>(ActiveEntity<TEntity, TId> entity, IReadOnlySet<Guid> eventIds)
+        where TEntity : ActiveEntity<TEntity, TId> =>
+        this.ClearRecursive<TEntity, TId>(entity, new HashSet<object>(ReferenceEqualityComparer.Instance), eventIds);
+
     private void CollectRecursive<TEntity, TId>(
         object entity,
         List<IDomainEvent> events,
@@ -182,7 +188,7 @@ public class ActiveEntityDomainEventCollector // TODO: or publisher?
         }
     }
 
-    private void ClearRecursive<TEntity, TId>(object entity, HashSet<object> visited)
+    private void ClearRecursive<TEntity, TId>(object entity, HashSet<object> visited, IReadOnlySet<Guid> eventIds = null)
         where TEntity : ActiveEntity<TEntity, TId>
     {
         if (entity == null || visited.Contains(entity))
@@ -194,7 +200,14 @@ public class ActiveEntityDomainEventCollector // TODO: or publisher?
 
         if (entity is ActiveEntity<TEntity, TId> activeEntity)
         {
-            activeEntity.ClearDomainEvents();
+            if (eventIds is null)
+            {
+                activeEntity.ClearDomainEvents();
+            }
+            else
+            {
+                activeEntity.ClearDomainEvents(eventIds);
+            }
 
             // Process child entities
             foreach (var prop in ReflectionHelper.GetCachedProperties(entity.GetType()))
@@ -207,7 +220,7 @@ public class ActiveEntityDomainEventCollector // TODO: or publisher?
 
                 if (IsActiveEntityType(prop.PropertyType))
                 {
-                    this.ClearRecursive<TEntity, TId>(value, visited);
+                    this.ClearRecursive<TEntity, TId>(value, visited, eventIds);
                 }
                 else if (IsActiveEntityTypeCollection(prop.PropertyType))
                 {
@@ -215,7 +228,7 @@ public class ActiveEntityDomainEventCollector // TODO: or publisher?
                     {
                         foreach (var item in collection)
                         {
-                            this.ClearRecursive<TEntity, TId>(item, visited);
+                            this.ClearRecursive<TEntity, TId>(item, visited, eventIds);
                         }
                     }
                 }

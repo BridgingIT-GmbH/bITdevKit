@@ -20,8 +20,8 @@ using Xunit.Abstractions;
 
 // this test is not entity framework specific but placed here as it uses entity stubs in this project (_shared) that are also used in the active entity ef core tests (ActiveEntityEntityFrameworkTests)
 [IntegrationTest("Infrastructure")]
-[Collection(nameof(ActiveEntityTestEnvironmentCollection))] // https://xunit.net/docs/shared-context#collection-fixture
-public class ActiveEntityInMemoryTests(ITestOutputHelper output, TestEnvironmentFixture fixture) : TestsBase(output, services =>
+[Collection(nameof(IsolatedSqliteTestEnvironmentCollection))]
+public class ActiveEntityInMemoryTests(ITestOutputHelper output) : TestsBase(output, services =>
 {
     services.AddLogging();
     services.AddSingleton(provider => XunitLogger.Create(output));
@@ -71,7 +71,6 @@ public class ActiveEntityInMemoryTests(ITestOutputHelper output, TestEnvironment
     ActiveEntityConfigurator.SetGlobalServiceProvider(services.BuildServiceProvider()); // app.UseActiveEntity(app.Services);  // Sets global SP
 })
 {
-    private readonly TestEnvironmentFixture fixture = fixture.WithOutput(output);
     private readonly ITestOutputHelper output = output;
 
     [Fact]

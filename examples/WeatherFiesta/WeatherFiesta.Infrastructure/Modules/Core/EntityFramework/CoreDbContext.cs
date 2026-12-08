@@ -187,8 +187,7 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Soft-delete filtering is handled by specifications (e.g. UserCitiesByUserSpecification),
-        // not EF global query filters. This allows IncludingDeleted specs and admin queries to work.
+        // ActiveEntity filters soft-deleted rows. Reactivation uses repository queries that can read those rows.
         base.OnModelCreating(modelBuilder);
         if (!this.Database.IsRelational()) return;
 

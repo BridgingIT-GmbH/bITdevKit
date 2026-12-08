@@ -78,4 +78,22 @@ public class EntityFrameworkRepositoryOptionsBuilder
 
         return this;
     }
+
+    /// <summary>Controls whether the repository saves changes after each write.</summary>
+    /// <example><code>builder.Autosave(false);</code></example>
+    public EntityFrameworkRepositoryOptionsBuilder Autosave(bool value = true)
+    {
+        this.Target.Autosave = value;
+
+        return this;
+    }
+
+    /// <summary>Enables the generic graph merge for a directly mapped repository.</summary>
+    /// <example><code>builder.GenericMergeStrategy(new() { MaxDepth = 1 });</code></example>
+    public EntityFrameworkRepositoryOptionsBuilder GenericMergeStrategy(GenericEntityMergeStrategy.Options options = null)
+    {
+        this.Target.MergeOptions = options ?? new();
+
+        return this;
+    }
 }

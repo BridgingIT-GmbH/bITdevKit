@@ -21,6 +21,9 @@
     <ProjectReference Include="../../src/Infrastructure.FileSystem/Infrastructure.FileSystem.csproj" />
     <ProjectReference Include="..\..\src\Application.Orchestrations\Application.Orchestrations.csproj" />
     <ProjectReference Include="..\..\src\Infrastructure.EntityFramework\Infrastructure.EntityFramework.csproj" />
+    <ProjectReference Include="../../src/Infrastructure.EntityFramework.SqlServer/Infrastructure.EntityFramework.SqlServer.csproj" />
+    <ProjectReference Include="../../src/Domain.CodeGen/Domain.CodeGen.csproj" OutputItemType="Analyzer" />
+    <ProjectReference Include="../../src/Infrastructure.LiteDB/Infrastructure.LiteDB.csproj" />
     <ProjectReference Include="..\..\src\Application.Caching\Application.Caching.csproj" />
   </ItemGroup>
   <ItemGroup>

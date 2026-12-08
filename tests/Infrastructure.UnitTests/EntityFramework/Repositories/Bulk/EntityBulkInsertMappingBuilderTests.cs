@@ -173,6 +173,31 @@ public class EntityBulkInsertMappingBuilderTests
         entity.Id.Value.ShouldNotBe(Guid.Empty);
     }
 
+    /// <summary>Allows a missing typed GUID only when the bulk mapper will assign a client key.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Build_MissingTypedGuidKey_RespectsClientGeneration</code></example>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Build_MissingTypedGuidKey_RespectsClientGeneration(bool assignKey)
+    {
+        using var context = CreateContext();
+        var entity = new TypedIdEntity();
+        var sut = new EntityBulkInsertMappingBuilder<TypedIdEntity>();
+        var options = new EntityBulkInsertOptions { AssignSequentialGuidKeys = assignKey };
+
+        if (assignKey)
+        {
+            sut.Build(context, [entity], options);
+            entity.Id.ShouldNotBeNull();
+            entity.Id.Value.ShouldNotBe(Guid.Empty);
+        }
+        else
+        {
+            Should.Throw<InvalidOperationException>(() => sut.Build(context, [entity], options));
+            entity.Id.ShouldBeNull();
+        }
+    }
+
     [Fact]
     public void Build_EntityImplementingConcurrency_DoesNotAssignConcurrencyVersion()
     {

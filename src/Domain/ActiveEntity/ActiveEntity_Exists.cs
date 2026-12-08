@@ -73,9 +73,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Exists
                     if (result.IsFailure) return result;
                 }
 
-                // provider action (FindOneAsync to check existence)
-                var entityResult = await ctx.Provider.FindOneAsync(id, null, cancellationToken).AnyContext();
-                result = Result<bool>.Merge(result, entityResult.IsSuccess && entityResult.Value != null);
+                result = Result<bool>.Merge(result, await ctx.Provider.ExistsAsync(id, cancellationToken).AnyContext());
 
                 // after behaviors
                 foreach (var behavior in ctx.Behaviors)

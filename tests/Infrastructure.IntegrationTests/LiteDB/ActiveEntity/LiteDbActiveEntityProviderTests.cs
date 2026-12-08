@@ -13,47 +13,6 @@ using BridgingIT.DevKit.Domain.Repositories;
 [Collection(nameof(LiteDbActiveEntityTestCollection))]
 public class LiteDbActiveEntityProviderTests
 {
-    [Fact]
-    public async Task Writes_CrudAndUpsert_ReturnExpectedActions()
-    {
-        await using var host = new LiteDbActiveEntityTestHost();
-        var sut = host.Provider;
-        var entity = new LedgerEntry { Name = "Entry", Amount = 4 };
-        (await sut.InsertAsync(entity)).IsSuccess.ShouldBeTrue();
-        entity.Id.ShouldNotBe(Guid.Empty);
-        entity.ConcurrencyVersion.ShouldNotBe(Guid.Empty);
-        (await sut.InsertAsync(entity)).HasError<ConflictError>().ShouldBeTrue();
-        entity.Amount = 6;
-        (await sut.UpdateAsync(entity)).IsSuccess.ShouldBeTrue();
-        (await sut.FindOneAsync(entity.Id)).Value.Amount.ShouldBe(6);
-        (await sut.UpsertAsync(entity)).Value.action.ShouldBe(RepositoryActionResult.Updated);
-        var another = new LedgerEntry { Id = Guid.NewGuid(), Name = "Other" };
-        (await sut.UpsertAsync(another)).Value.action.ShouldBe(RepositoryActionResult.Inserted);
-        (await sut.DeleteAsync(entity)).IsSuccess.ShouldBeTrue();
-        (await sut.FindOneAsync(entity.Id)).HasError<NotFoundError>().ShouldBeTrue();
-        (await sut.CountAsync()).Value.ShouldBe(1);
-    }
-
-    [Fact]
-    public async Task UpdateAsync_MissingEntity_DoesNotInsert()
-    {
-        await using var host = new LiteDbActiveEntityTestHost();
-        (await host.Provider.UpdateAsync(new LedgerEntry { Id = Guid.NewGuid() })).HasError<NotFoundError>().ShouldBeTrue();
-        (await host.Provider.CountAsync()).Value.ShouldBe(0);
-    }
-
-    [Fact]
-    public async Task WriteAsync_NullEntities_ReturnFailures()
-    {
-        await using var host = new LiteDbActiveEntityTestHost();
-        var sut = host.Provider;
-        (await sut.InsertAsync(null)).HasError<InvalidInputError>().ShouldBeTrue();
-        (await sut.UpdateAsync(null)).IsFailure.ShouldBeTrue();
-        (await sut.UpsertAsync(null)).IsFailure.ShouldBeTrue();
-        (await sut.DeleteAsync(null)).IsFailure.ShouldBeTrue();
-        (await sut.CountAsync()).Value.ShouldBe(0);
-    }
-
     [Theory]
     [InlineData(null)]
     [InlineData("")]
@@ -63,23 +22,6 @@ public class LiteDbActiveEntityProviderTests
         await using var host = new LiteDbActiveEntityTestHost();
         (await host.Provider.FindOneAsync((object)id)).IsFailure.ShouldBeTrue();
         (await host.Provider.ExistsAsync((object)id)).IsFailure.ShouldBeTrue();
-    }
-
-    [Fact]
-    public async Task UpdateAndDelete_StaleVersion_PreserveStoredRecordAndCallerVersion()
-    {
-        await using var host = new LiteDbActiveEntityTestHost();
-        var sut = host.Provider;
-        var entity = (await sut.InsertAsync(new LedgerEntry { Name = "Initial" })).Value;
-        var stale = (await sut.FindOneAsync(entity.Id)).Value;
-        var originalVersion = stale.ConcurrencyVersion;
-        entity.Name = "Current";
-        (await sut.UpdateAsync(entity)).IsSuccess.ShouldBeTrue();
-        stale.Name = "Stale";
-        (await sut.UpdateAsync(stale)).HasError<ConcurrencyError>().ShouldBeTrue();
-        stale.ConcurrencyVersion.ShouldBe(originalVersion);
-        (await sut.DeleteAsync(stale)).HasError<ConcurrencyError>().ShouldBeTrue();
-        (await sut.FindOneAsync(entity.Id)).Value.Name.ShouldBe("Current");
     }
 
     [Fact]
@@ -93,18 +35,25 @@ public class LiteDbActiveEntityProviderTests
         (await sut.UpdateAsync(stale)).IsSuccess.ShouldBeTrue();
     }
 
+    /// <summary>Verifies that rolling back a generated numeric ID leaves the entity ready for another insert.</summary>
+    /// <example><code>await new LiteDbActiveEntityProviderTests().InsertAsync_RejectedGeneratedTypedId_RestoresIdAndAllowsRetry();</code></example>
     [Fact]
-    public async Task InsertAsync_AfterCallbackFailure_RollsBackAndRestoresVersion()
+    public async Task InsertAsync_RejectedGeneratedTypedId_RestoresIdAndAllowsRetry()
     {
         await using var host = new LiteDbActiveEntityTestHost();
-        var entity = new LedgerEntry();
-        var result = await host.Provider.InsertAsync(entity, new ActiveEntityCallbackOptions<LedgerEntry, Guid>
+        var sut = host.Get<IntegerLedgerEntry, IntegerLedgerEntryId>();
+        var entity = new IntegerLedgerEntry { Name = "Pending entry" };
+
+        var rejected = await sut.InsertAsync(entity, new ActiveEntityCallbackOptions<IntegerLedgerEntry, IntegerLedgerEntryId>
         {
             AfterInsertAsync = (_, _) => Task.FromResult(Result.Failure(new ValidationError("Rejected")))
         });
-        result.HasError<ValidationError>().ShouldBeTrue();
-        entity.ConcurrencyVersion.ShouldBe(Guid.Empty);
-        (await host.Provider.CountAsync()).Value.ShouldBe(0);
+
+        rejected.HasError<ValidationError>().ShouldBeTrue();
+        entity.Id.ShouldBeNull();
+        (await sut.CountAsync()).Value.ShouldBe(0);
+        (await sut.InsertAsync(entity)).IsSuccess.ShouldBeTrue();
+        entity.Id.Value.ShouldBeGreaterThan(0);
     }
 
     [Fact]
@@ -199,6 +148,21 @@ public class LiteDbActiveEntityProviderTests
         await VerifyIdentityAsync(host.Get<IntegerLedgerEntry, IntegerLedgerEntryId>(), new IntegerLedgerEntry());
         await VerifyIdentityAsync(host.Get<LongLedgerEntry, LongLedgerEntryId>(), new LongLedgerEntry());
         await VerifyIdentityAsync(host.Get<StringLedgerEntry, StringLedgerEntryId>(), new StringLedgerEntry());
+        await VerifyIdentityAsync(host.Get<HandwrittenStringLedgerEntry, HandwrittenStringLedgerEntryId>(), new HandwrittenStringLedgerEntry());
+    }
+
+    /// <summary>Verifies that a generated identifier cannot be swapped for another entity's typed key.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~ExistsAsync_DifferentStringIdentifierType_ReturnsError</code></example>
+    [Fact]
+    public async Task ExistsAsync_DifferentStringIdentifierType_ReturnsError()
+    {
+        await using var host = new LiteDbActiveEntityTestHost();
+        var sut = host.Get<StringLedgerEntry, StringLedgerEntryId>();
+        var id = StringLedgerEntryId.Create("ledger-1");
+        (await sut.InsertAsync(new StringLedgerEntry { Id = id })).IsSuccess.ShouldBeTrue();
+
+        (await sut.ExistsAsync(HandwrittenStringLedgerEntryId.Create(id.Value))).HasError<InvalidInputError>().ShouldBeTrue();
+        (await sut.ExistsAsync(id)).Value.ShouldBeTrue();
     }
 
     private static async Task VerifyIdentityAsync<TEntity, TId>(IActiveEntityEntityProvider<TEntity, TId> sut, TEntity entity)

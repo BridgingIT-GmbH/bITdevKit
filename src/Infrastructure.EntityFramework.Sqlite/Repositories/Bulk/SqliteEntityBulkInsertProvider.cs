@@ -5,14 +5,18 @@
 
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
 
+using System.Data;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 /// <summary>
-/// Placeholder for SQLite-native entity bulk insert support.
+/// Writes prepared entity rows through a reusable SQLite insert command.
 /// </summary>
 /// <remarks>
 /// This provider is registered automatically by <c>AddSqliteDbContext</c> so the shared bulk-insert dispatcher
-/// selects it for SQLite contexts. Native SQLite bulk insert support has not been implemented yet.
+/// selects it for SQLite contexts. Each command runs in the context's existing transaction.
 /// </remarks>
 /// <example>
 /// <code>
@@ -40,13 +44,12 @@ public sealed class SqliteEntityBulkInsertProvider : IEntityBulkInsertProvider
     public string ProviderName => EntityFrameworkProviderName;
 
     /// <inheritdoc />
-    public bool IsSupported => false;
+    public bool IsSupported => true;
 
     /// <inheritdoc />
-    public string UnsupportedReason => "SQLite entity bulk insert is not implemented yet.";
+    public string UnsupportedReason => null;
 
     /// <inheritdoc />
-    /// <exception cref="NotImplementedException">Always thrown until SQLite-native bulk insert support is implemented.</exception>
     public Task<long> InsertAsync<TEntity>(
         DbContext context,
         EntityBulkInsertBatch<TEntity> batch,
@@ -54,6 +57,43 @@ public sealed class SqliteEntityBulkInsertProvider : IEntityBulkInsertProvider
     )
         where TEntity : class
     {
-        throw new NotImplementedException("SQLite entity bulk insert is not implemented yet.");
+        EnsureArg.IsNotNull(context, nameof(context));
+        EnsureArg.IsNotNull(batch, nameof(batch));
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (context.Database.GetDbConnection() is not SqliteConnection { State: ConnectionState.Open } connection
+            || context.Database.CurrentTransaction?.GetDbTransaction() is not SqliteTransaction transaction
+            || !ReferenceEquals(transaction.Connection, connection))
+        {
+            throw new InvalidOperationException("SQLite bulk insert requires an open SQLite connection and its active EF transaction.");
+        }
+
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandTimeout = batch.Options.CommandTimeout;
+        var sql = context.GetService<ISqlGenerationHelper>();
+        var table = sql.DelimitIdentifier(batch.TableName);
+        var columns = string.Join(", ", batch.Columns.Select(c => sql.DelimitIdentifier(c.ColumnName)));
+        var parameters = batch.Columns.Select((c, i) => c.Property.GetRelationalTypeMapping()
+            .CreateParameter(command, sql.GenerateParameterName($"p{i}"), null)).ToArray();
+        command.Parameters.AddRange(parameters);
+        var names = string.Join(", ", parameters.Select(p => p.ParameterName));
+        command.CommandText = $"INSERT OR ABORT INTO {table} ({columns}) VALUES ({names})";
+        command.Prepare();
+
+        var inserted = 0L;
+        foreach (var entity in batch.Entities)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            for (var column = 0; column < batch.Columns.Count; column++)
+            {
+                parameters[column].Value = batch.Columns[column].GetProviderValue(entity) ?? DBNull.Value;
+            }
+
+            inserted += command.ExecuteNonQuery();
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(inserted);
     }
 }

@@ -10,6 +10,7 @@ using System.Text;
 /// <summary>
 /// Query to export current weather for all subscribed cities as CSV.
 /// </summary>
+/// <example><code>var result = await requester.SendAsync(new CityExportQuery());</code></example>
 [Query]
 [HandlerTimeout(10000)]
 public partial class CityExportQuery
@@ -18,13 +19,14 @@ public partial class CityExportQuery
     private async Task<Result<CityExportResponse>> HandleAsync(
         ICurrentUserAccessor currentUserAccessor,
         IOptions<CoreModuleConfiguration> moduleConfiguration,
+        UserSubscriptionService subscriptionService,
         CancellationToken cancellationToken)
     {
         var userId = currentUserAccessor.UserId;
         var staleThreshold = TimeSpan.FromMinutes(moduleConfiguration.Value.StaleThresholdMinutes);
 
         // Enforce subscription plan export limit
-        var subscriptionResult = await this.GetOrCreateSubscriptionAsync(userId, cancellationToken);
+        var subscriptionResult = await subscriptionService.GetOrCreateActiveAsync(userId, cancellationToken);
         if (subscriptionResult.IsFailure)
         {
             return subscriptionResult.Wrap<CityExportResponse>();
@@ -87,47 +89,6 @@ public partial class CityExportQuery
             FileName = $"weather-export-{DateTime.UtcNow:yyyy-MM-dd}.csv",
             ContentType = "text/csv"
         });
-    }
-
-    private async Task<Result<UserSubscription>> GetOrCreateSubscriptionAsync(string userId, CancellationToken cancellationToken)
-    {
-        var result = await UserSubscription.FindAllAsync(new SubscriptionByUserSpecification(userId), null, cancellationToken);
-        if (result.IsFailure)
-        {
-            return Result<UserSubscription>.Failure(result);
-        }
-
-        var subscriptions = result.Value;
-        if (subscriptions.Any())
-        {
-            var subscription = subscriptions
-                .OrderBy(s => s.AuditState.IsDeleted())
-                .ThenBy(s => s.StartDate)
-                .First();
-
-            if (subscription.AuditState.IsDeleted())
-            {
-                subscription.Reactivate();
-                var updateResult = await subscription.UpsertAsync(cancellationToken);
-                if (updateResult.IsFailure)
-                {
-                    return updateResult.Wrap<UserSubscription>();
-                }
-
-                subscription = updateResult.Value.entity;
-            }
-
-            if (!subscription.IsActive)
-            {
-                return Result<UserSubscription>.Failure(new DomainPolicyError(["Subscription is not active."]));
-            }
-
-            return Result<UserSubscription>.Success(subscription);
-        }
-
-        var newSubscription = UserSubscription.CreateFree(userId);
-        var insertResult = await newSubscription.InsertAsync(cancellationToken);
-        return insertResult;
     }
 }
 

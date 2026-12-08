@@ -15,12 +15,13 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 /// <summary>
-/// Behavior that stores domain events in an EF Core outbox for an ActiveRecord entity.
+/// Stores domain events from an ActiveEntity in the EF Core outbox.
 /// </summary>
-/// <typeparam name="TEntity">The entity type, inheriting from ActiveRecord.</typeparam>
+/// <typeparam name="TEntity">The ActiveEntity type.</typeparam>
 /// <typeparam name="TId">The entity identifier type.</typeparam>
 /// <typeparam name="TContext">The DbContext type, implementing IOutboxDomainEventContext.</typeparam>
-public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TId, TContext> : ActiveEntityBehaviorBase<TEntity>
+/// <example><code>configuration.For&lt;Ticket, TicketId&gt;().AddDomainEventOutboxPublishingBehavior&lt;Ticket, TicketId, TicketDbContext&gt;();</code></example>
+public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TId, TContext> : ActiveEntityBehaviorBase<TEntity>, IActiveEntityTransactionalBehavior<TEntity>
     where TEntity : ActiveEntity<TEntity, TId>
     where TContext : DbContext, IOutboxDomainEventContext
 {
@@ -182,9 +183,54 @@ public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TI
         return Result.Success();
     }
 
+    /// <inheritdoc />
+    public async Task<Result<Action>> StageAsync(TEntity entity, object persistenceContext, bool before, CancellationToken cancellationToken)
+    {
+        if (before != this.options.PublishBefore)
+        {
+            return Result<Action>.Success(null);
+        }
+
+        if (!ReferenceEquals(this.context, persistenceContext))
+        {
+            return Result<Action>.Failure(new InvalidOperationError("ActiveEntity and its outbox must share a DbContext."));
+        }
+
+        var events = this.collector.CollectAll(entity).DistinctBy(domainEvent => domainEvent.EventId).ToArray();
+        if (events.Length == 0)
+        {
+            return Result<Action>.Success(null);
+        }
+
+        var publisher = new OutboxDomainEventPublisher(this.logger, this.context);
+        var staged = new List<string>();
+        foreach (var domainEvent in events)
+        {
+            var id = domainEvent.EventId.ToString();
+            if (this.context.OutboxDomainEvents.Local.Any(row => row.EventId == id) ||
+                await this.context.OutboxDomainEvents.AnyAsync(row => row.EventId == id, cancellationToken))
+            {
+                continue;
+            }
+
+            publisher.Stage(domainEvent, domainEvent.EventId, this.outboxOptions.Serializer);
+            staged.Add(id);
+        }
+
+        var eventIds = events.Select(domainEvent => domainEvent.EventId).ToHashSet();
+        return Result<Action>.Success(() =>
+        {
+            this.collector.ClearAll(entity, eventIds);
+            if (this.outboxOptions.ProcessingMode == OutboxDomainEventProcessMode.Immediate)
+            {
+                foreach (var id in staged) { this.eventQueue?.Enqueue(id); }
+            }
+        });
+    }
+
     private async Task<Result> PublishEvents(TEntity entity, CancellationToken cancellationToken)
     {
-        this.logger.LogInformation("[{LogKey}] storing domain events to outbox for entity {EntityType} ({EntityId})", Constants.LogKey, typeof(TEntity).Name, entity.Id);
+        this.logger.LogInformation("[{LogKey}] storing domain events to outbox (entityType={EntityType})", Constants.LogKey, typeof(TEntity).Name);
 
         var outboxPublisher = new OutboxDomainEventPublisher(this.logger, this.context, this.eventQueue, this.outboxOptions);
 
@@ -196,7 +242,8 @@ public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TI
 
         if (!result.IsSuccess)
         {
-            this.logger.LogError("[{LogKey}] failed to store domain events for entity {EntityType} ({EntityId}): {Errors}", Constants.LogKey, typeof(TEntity).Name, entity.Id, string.Join("; ", result.Errors.Select(e => e.Message)));
+            this.logger.LogError("[{LogKey}] failed to store domain events to outbox (entityType={EntityType}, errorTypes={ErrorTypes})",
+                Constants.LogKey, typeof(TEntity).Name, string.Join(", ", result.Errors.Select(error => error.GetType().Name).Distinct()));
         }
 
         return result;

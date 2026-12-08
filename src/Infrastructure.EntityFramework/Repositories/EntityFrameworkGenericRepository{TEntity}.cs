@@ -15,17 +15,25 @@ using Microsoft.EntityFrameworkCore;
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity.</typeparam>
 /// <typeparam name="TContext">The type of the DbContext.</typeparam>
+/// <example><code>services.AddEntityFrameworkRepository&lt;Order, OrdersDbContext&gt;();</code></example>
 public class EntityFrameworkRepositoryWrapper<TEntity, TContext>(ILoggerFactory loggerFactory, TContext context)
     : EntityFrameworkGenericRepository<TEntity>(loggerFactory, context)
     where TEntity : class, IEntity
     where TContext : DbContext
-{ }
+{
+    internal EntityFrameworkRepositoryWrapper(ILoggerFactory loggerFactory, TContext context, GenericEntityMergeStrategy.Options mergeOptions)
+        : this(loggerFactory, context)
+    {
+        this.Options.MergeOptions = mergeOptions;
+    }
+}
 
 /// <summary>
 /// EntityFrameworkGenericRepository is a generic repository for Entity Framework,
 /// providing essential CRUD operations for entity types.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity.</typeparam>
+/// <example><code>var repository = new EntityFrameworkGenericRepository&lt;Order&gt;(o => o.DbContext(db).GenericMergeStrategy());</code></example>
 public partial class EntityFrameworkGenericRepository<TEntity>
     : // TODO: rename to EntityFrameworkRepository + Obsolete
         EntityFrameworkReadOnlyGenericRepository<TEntity>, IGenericRepository<TEntity>
@@ -105,9 +113,20 @@ public partial class EntityFrameworkGenericRepository<TEntity>
     /// </example>
     public virtual async Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        var result = await this.UpsertAsync(entity, cancellationToken).AnyContext();
+        if (this.Options.MergeOptions is null)
+        {
+            var result = await this.UpsertAsync(entity, cancellationToken).AnyContext();
+            return result.entity;
+        }
 
-        return result.entity;
+        cancellationToken.ThrowIfCancellationRequested();
+        if (entity is not null)
+        {
+            await this.StageInsertAsync(entity, cancellationToken).AnyContext();
+            await this.SaveIfEnabledAsync(cancellationToken).AnyContext();
+        }
+
+        return entity;
     }
 
     /// <inheritdoc />
@@ -142,7 +161,7 @@ public partial class EntityFrameworkGenericRepository<TEntity>
     }
 
     /// <summary>
-    /// Updates the provided entity.
+    /// Updates an existing entity. A missing row fails with a result containing a <see cref="NotFoundError"/>.
     /// </summary>
     /// <param name="entity">The entity to update.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -152,42 +171,69 @@ public partial class EntityFrameworkGenericRepository<TEntity>
     /// </example>
     public virtual async Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        var result = await this.UpsertAsync(entity, cancellationToken).AnyContext();
+        var result = await this.WriteAsync(entity, allowInsert: false, cancellationToken).AnyContext();
 
         return result.entity;
     }
 
     /// <summary>
-    /// Insert or updates the provided entity.
+    /// Inserts or updates the provided entity. With generic merge enabled, only an unset generated key starts an insert.
     /// </summary>
     /// <param name="entity">The entity to insert or update.</param>
     /// <param name="cancellationToken"></param>
     /// <returns>
     /// A tuple containing the entity and the result of the action (Inserted or Updated).
     /// </returns>
-    public virtual async Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(TEntity entity, CancellationToken cancellationToken = default)
+    public virtual Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(TEntity entity, CancellationToken cancellationToken = default) =>
+        this.WriteAsync(entity, allowInsert: true, cancellationToken);
+
+    private async Task<(TEntity entity, RepositoryActionResult action)> WriteAsync(TEntity entity, bool allowInsert, CancellationToken cancellationToken)
     {
+        var context = this.Options.DbContext;
+        if (this.Options.MergeOptions is { } mergeOptions)
+        {
+            var merged = await GenericEntityMergeStrategy.MergeAsync(context, entity, mergeOptions,
+                _ => this.Options.EnableOptimisticConcurrency ? this.Options.VersionGenerator() : null,
+                allowInsert, cancellationToken).AnyContext();
+            var saved = merged.ThrowIfFailed().Value;
+            var action = context.Entry(saved).State == EntityState.Added ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated;
+            await this.SaveIfEnabledAsync(cancellationToken).AnyContext();
+
+            return (saved, action);
+        }
+
         if (entity is null)
         {
             return (null, RepositoryActionResult.None);
         }
 
-        var isNew = IsDefaultId(entity.Id);
-        if (!isNew) // Check if the entity already exists in the database
+        cancellationToken.ThrowIfCancellationRequested();
+        var hasKey = allowInsert
+            ? !IsDefaultId(entity.Id)
+            : entity.Id is not null && context.Entry(entity) is { IsKeySet: true, State: not EntityState.Added and not EntityState.Deleted };
+        var existing = hasKey
+            ? await this.FindOneAsync(entity.Id, new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext()
+            : null;
+        if (existing is null)
         {
-            var existingEntity = await this.FindOneAsync(entity.Id, new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext();
-            isNew = existingEntity == null;
-        }
+            if (!allowInsert)
+            {
+                throw new ResultException(Result.Failure(new NotFoundError($"{typeof(TEntity).Name} was not found.")));
+            }
 
-        if (isNew)
-        {
-            HandleInsert();
+            await this.StageInsertAsync(entity, cancellationToken).AnyContext();
         }
         else
         {
-            HandleUpdate();
+            this.StageUpdate(entity);
         }
 
+        await this.SaveIfEnabledAsync(cancellationToken).AnyContext();
+        return (entity, existing is null ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated);
+    }
+
+    private async Task SaveIfEnabledAsync(CancellationToken cancellationToken)
+    {
         if (this.Options.Autosave)
         {
             foreach (var entry in this.Options.DbContext.ChangeTracker.Entries())
@@ -197,50 +243,43 @@ public partial class EntityFrameworkGenericRepository<TEntity>
 
             await this.Options.DbContext.SaveChangesAsync(cancellationToken).AnyContext();
         }
+    }
 
-        return isNew ? (entity, RepositoryActionResult.Inserted) : (entity, RepositoryActionResult.Updated);
+    private async Task StageInsertAsync(TEntity entity, CancellationToken cancellationToken)
+    {
+        var context = this.Options.DbContext;
+        TypedLogger.LogUpsert(this.Logger, Constants.LogKey, "insert", context.GetType().Name, context.ContextId.ToString(), typeof(TEntity).Name, entity.Id, false, context.Database.CurrentTransaction?.TransactionId);
 
-        void HandleInsert()
+        if (entity is IConcurrency concurrencyEntity)
         {
-            TypedLogger.LogUpsert(this.Logger, Constants.LogKey, "insert", this.Options.DbContext.GetType().Name, this.Options.DbContext.ContextId.ToString(), typeof(TEntity).Name, entity.Id, false, this.Options.DbContext.Database.CurrentTransaction?.TransactionId);
-
-            if (entity is IConcurrency concurrencyEntity) // Set initial version before attaching
-            {
-                concurrencyEntity.ConcurrencyVersion = this.Options.VersionGenerator();
-            }
-
-            this.Options.DbContext.Set<TEntity>().Add(entity);
+            concurrencyEntity.ConcurrencyVersion = this.Options.VersionGenerator();
         }
 
-        void HandleUpdate()
+        await context.Set<TEntity>().AddAsync(entity, cancellationToken).AnyContext();
+    }
+
+    private void StageUpdate(TEntity entity)
+    {
+        var context = this.Options.DbContext;
+        var isTracked = context.ChangeTracker.Entries<TEntity>().Any(e => Equals(e.Entity.Id, entity.Id));
+        TypedLogger.LogUpsert(this.Logger, Constants.LogKey, "update", context.GetType().Name, context.ContextId.ToString(), typeof(TEntity).Name, entity.Id, isTracked, context.Database.CurrentTransaction?.TransactionId);
+
+        if (entity is IConcurrency concurrencyEntity && this.Options.EnableOptimisticConcurrency)
         {
-            var isTracked = this.Options.DbContext.ChangeTracker.Entries<TEntity>().Any(e => e.Entity.Id.Equals(entity.Id));
-            TypedLogger.LogUpsert(this.Logger, Constants.LogKey, "update", this.Options.DbContext.GetType().Name, this.Options.DbContext.ContextId.ToString(), typeof(TEntity).Name, entity.Id, isTracked, this.Options.DbContext.Database.CurrentTransaction?.TransactionId);
+            var originalVersion = concurrencyEntity.ConcurrencyVersion;
+            concurrencyEntity.ConcurrencyVersion = this.Options.VersionGenerator();
+            this.Logger.LogDebug("[{LogKey}] update entity with optimistic concurrency (type={EntityType}, id={EntityId}, tracked={EntityTracked}, originalVersion={OriginalVersion}, newVersion={NewVersion})", Constants.LogKey, typeof(TEntity).Name, entity.Id, isTracked, originalVersion, concurrencyEntity.ConcurrencyVersion);
 
-            if (entity is IConcurrency concurrencyEntity && this.Options.EnableOptimisticConcurrency)
+            if (!isTracked)
             {
-                var originalVersion = concurrencyEntity.ConcurrencyVersion;
-                concurrencyEntity.ConcurrencyVersion = this.Options.VersionGenerator();
-                // TODO: what about child IConcurrency entities in the graph? do they need to be handled too?
-
-                this.Logger.LogDebug("[{LogKey}] update entity with optimistic concurrency (type={EntityType}, id={EntityId}, tracked={EntityTracked}, originalVersion={OriginalVersion}, newVersion={NewVersion})", Constants.LogKey, typeof(TEntity).Name, entity.Id, isTracked, originalVersion, concurrencyEntity.ConcurrencyVersion);
-
-                if (isTracked)
-                {
-                    // For tracked entities, get the entry and set original version
-                    this.Options.DbContext.Entry(entity).Property(nameof(IConcurrency.ConcurrencyVersion)).OriginalValue = originalVersion;
-                }
-                else
-                {
-                    // For untracked entities, attach and set original version
-                    this.Options.DbContext.Update(entity); // right way to update disconnected entities https://docs.microsoft.com/en-us/ef/core/saving/disconnected-entities#working-with-graphs
-                    this.Options.DbContext.Entry(entity).Property(nameof(IConcurrency.ConcurrencyVersion)).OriginalValue = originalVersion;
-                }
+                context.Update(entity);
             }
-            else if (!isTracked)
-            {
-                this.Options.DbContext.Update(entity); // right way to update disconnected entities https://docs.microsoft.com/en-us/ef/core/saving/disconnected-entities#working-with-graphs
-            }
+
+            context.Entry(entity).Property(nameof(IConcurrency.ConcurrencyVersion)).OriginalValue = originalVersion;
+        }
+        else if (!isTracked)
+        {
+            context.Update(entity);
         }
     }
 

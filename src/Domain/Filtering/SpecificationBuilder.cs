@@ -12,8 +12,12 @@ using System.Text.Json;
 /// <summary>
 /// A static utility class for building collections of entity specifications based on filtering criteria.
 /// </summary>
+/// <example><code>var specifications = SpecificationBuilder.Build&lt;Customer&gt;(filter);</code></example>
 public static class SpecificationBuilder
 {
+    private static readonly MethodInfo ValueObjectEquality = typeof(ValueObject).GetMethod("op_Equality", [typeof(ValueObject), typeof(ValueObject)]);
+    private static readonly MethodInfo ValueObjectInequality = typeof(ValueObject).GetMethod("op_Inequality", [typeof(ValueObject), typeof(ValueObject)]);
+
     /// <summary>
     /// Builds a collection of <see cref="ISpecification{TEntity}"/> based on the provided <see cref="FilterModel"/>.
     /// </summary>
@@ -121,6 +125,11 @@ public static class SpecificationBuilder
     private static Expression BuildSimpleExpression(ParameterExpression parameter, FilterCriteria filter)
     {
         var property = BuildPropertyExpression(parameter, filter.Field);
+        if (BuildEnumerationEquality(property, filter) is { } enumerationEquality)
+        {
+            return enumerationEquality;
+        }
+
         var value = ConvertValueType(filter.Value, property.Type);
         var constant = Expression.Constant(value);
         var underlyingType = Nullable.GetUnderlyingType(property.Type) ?? property.Type;
@@ -202,8 +211,8 @@ public static class SpecificationBuilder
         // For non-nullable properties, use the original logic
         return filter.Operator switch
         {
-            FilterOperator.Equal => Expression.Equal(property, constant),
-            FilterOperator.NotEqual => Expression.NotEqual(property, constant),
+            FilterOperator.Equal => BuildEqualityExpression(ExpressionType.Equal, property, constant),
+            FilterOperator.NotEqual => BuildEqualityExpression(ExpressionType.NotEqual, property, constant),
             FilterOperator.IsNull => Expression.Equal(property, Expression.Constant(null)),
             FilterOperator.IsNotNull => Expression.NotEqual(property, Expression.Constant(null)),
             FilterOperator.IsEmpty => Expression.OrElse(Expression.Equal(property, Expression.Constant(null)), Expression.Equal(property, Expression.Constant(string.Empty))),
@@ -233,6 +242,92 @@ public static class SpecificationBuilder
     private static Expression BuildPropertyExpression(ParameterExpression parameter, string field)
     {
         return field.Split('.').Aggregate((Expression)parameter, Expression.Property); // WARN: throws when propertyname not correct (ArgumentException)
+    }
+
+    private static BinaryExpression BuildEqualityExpression(ExpressionType comparisonType, Expression property, ConstantExpression constant)
+    {
+        var comparison = Expression.MakeBinary(comparisonType, property, constant);
+        if (comparison.Method is not null || constant.Value is null || !typeof(ValueObject).IsAssignableFrom(property.Type))
+        {
+            return comparison;
+        }
+
+        // Expression.MakeBinary can miss operators inherited by a derived value object.
+        var comparisonMethod = comparisonType == ExpressionType.Equal ? ValueObjectEquality : ValueObjectInequality;
+        return Expression.MakeBinary(comparisonType, property, constant, liftToNull: false, comparisonMethod);
+    }
+
+    private static BinaryExpression BuildEnumerationEquality(Expression property, FilterCriteria filter)
+    {
+        if (filter.Operator is not (FilterOperator.Equal or FilterOperator.NotEqual))
+        {
+            return null;
+        }
+
+        var type = property.Type;
+        var enumerationBase = type;
+        while (enumerationBase is not null &&
+            (!enumerationBase.IsGenericType || enumerationBase.GetGenericTypeDefinition() != typeof(Enumeration<,>)))
+        {
+            enumerationBase = enumerationBase.BaseType;
+        }
+
+        if (enumerationBase is null)
+        {
+            return null;
+        }
+
+        var value = filter.Value;
+        if (value is JsonElement { ValueKind: JsonValueKind.Null })
+        {
+            value = null;
+        }
+
+        if (value is not null && !type.IsInstanceOfType(value))
+        {
+            value = ResolveEnumerationValue(filter, type, enumerationBase);
+        }
+
+        var comparisonType = filter.Operator == FilterOperator.Equal ? ExpressionType.Equal : ExpressionType.NotEqual;
+        var constant = Expression.Constant(value, type);
+        var comparison = Expression.MakeBinary(comparisonType, property, constant);
+        if (comparison.Method is not null || value is null)
+        {
+            return comparison;
+        }
+
+        // Keep the entire mapped property in the comparison so providers can apply its converter.
+        var method = enumerationBase.GetMethod(comparisonType == ExpressionType.Equal ? "op_Equality" : "op_Inequality");
+        return Expression.MakeBinary(comparisonType, property, constant, liftToNull: false, method);
+    }
+
+    private static object ResolveEnumerationValue(FilterCriteria filter, Type type, Type enumerationBase)
+    {
+        var input = filter.Value is JsonElement { ValueKind: JsonValueKind.String } text ? text.GetString() : filter.Value;
+        var idType = enumerationBase.GenericTypeArguments[0];
+        try
+        {
+            try
+            {
+                var id = input switch
+                {
+                    _ when idType.IsInstanceOfType(input) => input,
+                    string => ConvertValueType(input, idType),
+                    JsonElement json => json.Deserialize(idType),
+                    _ => JsonSerializer.SerializeToElement(input).Deserialize(idType)
+                };
+                return enumerationBase.GetMethod(nameof(Enumeration.FromId)).MakeGenericMethod(type).Invoke(null, [id]);
+            }
+            catch (Exception exception) when (input is string && exception is FormatException or InvalidCastException or OverflowException or TargetInvocationException)
+            {
+                // Preserve enum types that explicitly accept text through an implicit conversion.
+                return ConvertValueType(input, type) ?? throw new InvalidCastException();
+            }
+        }
+        catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException or JsonException or NotSupportedException or TargetInvocationException)
+        {
+            throw new ArgumentException($"Filter for '{filter.Field}' requires a valid {type.Name} ID.", nameof(filter), exception);
+        }
     }
 
     private static Expression BuildAnyExpression(ParameterExpression parameter, string fieldPath, FilterCriteria innerFilter)
@@ -269,6 +364,11 @@ public static class SpecificationBuilder
     private static Expression BuildExpression(Type entityType, FilterCriteria filter, ParameterExpression parameter)
     {
         var property = BuildPropertyExpression(parameter, filter.Field);
+        if (BuildEnumerationEquality(property, filter) is { } enumerationEquality)
+        {
+            return enumerationEquality;
+        }
+
         var value = ConvertValueType(filter.Value, property.Type);
         var constant = Expression.Constant(value, property.Type);
 
@@ -314,8 +414,8 @@ public static class SpecificationBuilder
 
         return filter.Operator switch
         {
-            FilterOperator.Equal => Expression.Equal(property, constant),
-            FilterOperator.NotEqual => Expression.NotEqual(property, constant),
+            FilterOperator.Equal => BuildEqualityExpression(ExpressionType.Equal, property, constant),
+            FilterOperator.NotEqual => BuildEqualityExpression(ExpressionType.NotEqual, property, constant),
             FilterOperator.IsNull => Expression.Equal(property, Expression.Constant(null)),
             FilterOperator.IsNotNull => Expression.NotEqual(property, Expression.Constant(null)),
             FilterOperator.IsEmpty => Expression.OrElse(

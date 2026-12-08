@@ -8,6 +8,7 @@ namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 
 /// <summary>
@@ -82,6 +83,31 @@ public class EntityFrameworkEntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
     /// </summary>
     public IReadOnlyList<Assignment> Assignments => this.assignments;
 
+    /// <summary>Checks whether the update set assigns the specified root property.</summary>
+    /// <example><code>var changesId = updateSet.AssignsProperty(nameof(IEntity.Id));</code></example>
+    public bool AssignsProperty(string name) =>
+        this.assignments.Any(assignment => SelectsProperty(assignment.PropertySelector.Body, name));
+
+    /// <summary>Resolves EF property names once so validation and SQL translation use the same property.</summary>
+    internal void BindPropertyNames()
+    {
+        foreach (var assignment in this.assignments)
+        {
+            if (assignment.PropertySelector.Body is not MethodCallExpression
+                {
+                    Method: { DeclaringType: var type, Name: nameof(EF.Property) },
+                    Arguments: [var entity, var name and not ConstantExpression]
+                } property || type != typeof(EF))
+            {
+                continue;
+            }
+
+            var propertyName = Expression.Lambda<Func<string>>(name).Compile(preferInterpretation: true)();
+            var boundSelector = property.Update(null, [entity, Expression.Constant(propertyName, typeof(string))]);
+            assignment.PropertySelector = Expression.Lambda(boundSelector, assignment.PropertySelector.Parameters);
+        }
+    }
+
     /// <summary>
     /// Adds a property assignment to the update set with a constant value.
     /// </summary>
@@ -137,12 +163,18 @@ public class EntityFrameworkEntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
 
     /// <summary>
     /// Applies all collected assignments to the provided setters action.
-    /// This method is called internally by the EF Core provider.
     /// </summary>
-    internal void ApplyTo(UpdateSettersBuilder<TEntity> setters)
+    /// <param name="setters">The EF update setters.</param>
+    /// <param name="providerManagedProperty">An optional root property that the provider assigns separately.</param>
+    internal void ApplyTo(UpdateSettersBuilder<TEntity> setters, string providerManagedProperty = null)
     {
         foreach (var assignment in this.assignments)
         {
+            if (providerManagedProperty is not null && SelectsProperty(assignment.PropertySelector.Body, providerManagedProperty))
+            {
+                continue;
+            }
+
             if (assignment.IsComputed)
             {
 #pragma warning disable EF1001
@@ -159,4 +191,16 @@ public class EntityFrameworkEntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
             }
         }
     }
+
+    private static bool SelectsProperty(Expression selector, string name) => selector switch
+    {
+        MemberExpression { Member.Name: var member, Expression: ParameterExpression or UnaryExpression { Operand: ParameterExpression } } =>
+            member == name,
+        MethodCallExpression
+        {
+            Method: { DeclaringType: var type, Name: nameof(EF.Property) },
+            Arguments: [ParameterExpression or UnaryExpression { Operand: ParameterExpression }, ConstantExpression { Value: string property }]
+        } => type == typeof(EF) && property == name,
+        _ => false
+    };
 }

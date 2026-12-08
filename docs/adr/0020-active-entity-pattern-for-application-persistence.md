@@ -35,13 +35,13 @@ var insertResult = await city.InsertAsync(cancellationToken);
 The composition root must register each ActiveEntity and its persistence provider:
 
 ```csharp
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<City, CityId>()
-        .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
+    c.For<City, CityId>()
         .AddLoggingBehavior()
-        .AddAuditStateBehavior(o => o.SoftDeleteEnabled = true)
-        .AddDomainEventPublishingBehavior();
+        .AddAuditStateBehavior(o => o.EnableSoftDelete())
+        .AddDomainEventPublishingBehavior()
+        .UseEntityFrameworkProvider<CoreDbContext>();
 });
 ```
 
@@ -53,6 +53,16 @@ Domain entities still own business state and invariants through factories and ch
 - Public setters for aggregate invariants when change methods are appropriate.
 
 Repository abstractions remain valid for modules that need explicit persistence dependencies, custom repositories, or stronger test seams. ADR-0004 is not superseded; this ADR defines the preferred pattern for ActiveEntity-enabled modules.
+
+### Query composition and transaction ownership
+
+Named queries are typed extension methods over the generated query builder. Each composition call produces a branch with independent options and filters. Database execution starts at the terminal call, which uses the branch's supplied context. Entity reads honor the aggregate mapping. Child queries and projections can select the fields needed without loading the complete aggregate.
+
+The caller can supply a context it owns to a transaction helper. When a workflow writes two entity types, the two-context overload compares the providers' opaque transaction identities before it opens a transaction or calls the application delegate. Provider contexts may share a transaction when they resolve to the same native context or scoped database session. The caller remains responsible for disposing its scope.
+
+Run each transaction delegate once. Retry-enabled EF Core execution strategies reject the transaction before invoking it. A known pre-commit failure rolls back. A failure during commit that leaves the database outcome uncertain returns an explicit error and requires reconciliation by a known key before another write attempt.
+
+These contracts require query branches to copy their mutable options and providers to identify their page and transaction boundaries. The production-readiness plan records the measured costs and qualification results. [ActiveEntity production readiness](../specs/spec-activeentity-production-readiness.md)
 
 ## Alternatives Considered
 

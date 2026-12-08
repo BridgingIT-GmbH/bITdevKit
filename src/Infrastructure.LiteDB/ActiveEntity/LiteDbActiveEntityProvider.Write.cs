@@ -42,15 +42,24 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
             await this.session.NativeAsync(db =>
             {
                 var collection = db.GetCollection<BsonDocument>(this.settings.CollectionName, LiteDbActiveEntityMapping<TId>.AutoId);
+                BsonDocument stored = null;
                 if (!isNew)
                 {
-                    var stored = collection.FindById(LiteDbActiveEntityMapping<TId>.ToBson(entity.Id))
+                    stored = collection.FindById(LiteDbActiveEntityMapping<TId>.ToBson(entity.Id))
                         ?? throw new LiteDbProviderException(new NotFoundError());
                     this.CheckConcurrency(entity, stored);
+                    if (this.query.IsDeleted(db, stored))
+                    {
+                        throw new LiteDbProviderException(new NotFoundError());
+                    }
                 }
-                else if (this.settings.IdGenerator?.IsNew(entity.Id) == true)
+                else
                 {
-                    this.settings.IdGenerator.SetNew(entity);
+                    this.session.TrackIdentity(entity);
+                    if (this.settings.IdGenerator?.IsNew(entity.Id) == true)
+                    {
+                        this.settings.IdGenerator.SetNew(entity);
+                    }
                 }
 
                 this.AdvanceVersion(entity);
@@ -66,9 +75,14 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
                     var id = collection.Insert(document);
                     entity.Id = LiteDbActiveEntityMapping<TId>.FromBson(id);
                 }
-                else if (!collection.Update(document))
+                else
                 {
-                    throw new LiteDbProviderException(new NotFoundError());
+                    if (entity is IAuditable auditable)
+                    {
+                        this.PreserveCreationAudit(db, auditable.AuditState, stored, document, mode);
+                    }
+
+                    if (!collection.Update(document)) { throw new LiteDbProviderException(new NotFoundError()); }
                 }
 
                 return true;
@@ -83,6 +97,83 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
             }, cancellationToken).ConfigureAwait(false);
             return Result<(TEntity entity, RepositoryActionResult action)>.Success((entity, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated));
         }, true, cancellationToken));
+
+    private BsonDocument MarkDeleted(LiteDatabase database, TEntity entity, BsonDocument stored)
+    {
+        var mapping = database.GetCollection<TEntity>(this.settings.CollectionName).EntityMapper;
+        var persisted = database.Mapper.ToObject<TEntity>(stored);
+        var softDeletable = (ISoftDeletable)persisted;
+        softDeletable.SetDeleted();
+        if (softDeletable.Deleted != true)
+        {
+            throw new LiteDbProviderException(new InvalidOperationError("ISoftDeletable.SetDeleted() must set Deleted to true."));
+        }
+
+        // Patch the persisted state so a detached delete cannot overwrite fields or unloaded references.
+        var updated = new BsonDocument(stored.ToDictionary(field => field.Key, field => field.Value));
+        var deleted = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(ISoftDeletable.Deleted));
+        updated[deleted.FieldName] = true;
+
+        if (persisted is IAuditable auditable)
+        {
+            var requestedAudit = ((IAuditable)entity).AuditState;
+            auditable.AuditState ??= new AuditState();
+            auditable.AuditState.SetDeleted(requestedAudit?.DeletedBy, "Entity deleted");
+            var audit = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IAuditable.AuditState));
+            updated[audit.FieldName] = audit.Serialize?.Invoke(auditable.AuditState, database.Mapper)
+                ?? database.Mapper.Serialize(auditable.AuditState);
+        }
+
+        if (entity is IConcurrency concurrency)
+        {
+            this.AdvanceVersion(entity);
+            var version = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IConcurrency.ConcurrencyVersion));
+            updated[version.FieldName] = version.Serialize?.Invoke(concurrency.ConcurrencyVersion, database.Mapper)
+                ?? database.Mapper.Serialize(concurrency.ConcurrencyVersion);
+        }
+
+        return updated;
+    }
+
+    private void PreserveCreationAudit(LiteDatabase database, AuditState auditState, BsonDocument stored, BsonDocument updated, WriteMode mode)
+    {
+        var mapping = database.GetCollection<TEntity>(this.settings.CollectionName).EntityMapper;
+        var stateField = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IAuditable.AuditState)).FieldName;
+        if (stored[stateField] is not BsonDocument previous)
+        {
+            return;
+        }
+
+        if (updated[stateField] is not BsonDocument current)
+        {
+            updated[stateField] = previous;
+            return;
+        }
+
+        var auditMapping = database.GetCollection<AuditState>(this.settings.CollectionName).EntityMapper;
+        var createdBy = LiteDbActiveEntityMapping.GetMappedMember(auditMapping, nameof(AuditState.CreatedBy)).FieldName;
+        var createdDate = LiteDbActiveEntityMapping.GetMappedMember(auditMapping, nameof(AuditState.CreatedDate)).FieldName;
+        // The current upsert behavior stamps a detached entity with empty audit history as a creation.
+        if (mode == WriteMode.Upsert && auditState is { UpdatedBy: null } && auditState.UpdatedDate == auditState.CreatedDate &&
+            current.ContainsKey(createdBy) && (current[createdBy] != previous[createdBy] || current[createdDate] != previous[createdDate]))
+        {
+            var updatedBy = LiteDbActiveEntityMapping.GetMappedMember(auditMapping, nameof(AuditState.UpdatedBy)).FieldName;
+            current[updatedBy] = current[createdBy];
+        }
+
+        foreach (var name in new[] { nameof(AuditState.CreatedBy), nameof(AuditState.CreatedDate), nameof(AuditState.CreatedDescription) })
+        {
+            var field = LiteDbActiveEntityMapping.GetMappedMember(auditMapping, name).FieldName;
+            if (previous.ContainsKey(field))
+            {
+                current[field] = previous[field];
+            }
+            else
+            {
+                current.Remove(field);
+            }
+        }
+    }
 
     private async Task CallbackAsync(Func<IActiveEntityEntityProvider<TEntity, TId>, CancellationToken, Task<Result>> callback, CancellationToken cancellationToken)
     {

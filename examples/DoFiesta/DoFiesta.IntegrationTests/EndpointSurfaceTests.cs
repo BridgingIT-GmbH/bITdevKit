@@ -11,8 +11,10 @@ using Microsoft.AspNetCore.Routing;
 [Collection("DoFiesta")]
 public sealed class EndpointSurfaceTests(DoFiestaApplicationFactory factory)
 {
+    /// <summary>Verifies that DoFiesta exposes notification and Todo APIs while omitting the retired routes.</summary>
+    /// <example><code>tests.RegisteredEndpoints_ExposeNotificationsAndOmitRetiredApis();</code></example>
     [Fact]
-    public void RegisteredEndpoints_OperationsAndStreamingApis_AreAbsent()
+    public void RegisteredEndpoints_ExposeNotificationsAndOmitRetiredApis()
     {
         // Arrange
         using var client = factory.CreateClient();
@@ -28,8 +30,11 @@ public sealed class EndpointSurfaceTests(DoFiestaApplicationFactory factory)
         // Assert
         routes.Where(route => route.StartsWith("/_bdk/api/", StringComparison.OrdinalIgnoreCase)
             && !route.StartsWith("/_bdk/api/system", StringComparison.OrdinalIgnoreCase)
-            && !route.StartsWith("/_bdk/api/identity", StringComparison.OrdinalIgnoreCase))
+            && !route.StartsWith("/_bdk/api/identity", StringComparison.OrdinalIgnoreCase)
+            && !route.Equals("/_bdk/api/notifications", StringComparison.OrdinalIgnoreCase)
+            && !route.StartsWith("/_bdk/api/notifications/", StringComparison.OrdinalIgnoreCase))
             .ShouldBeEmpty();
+        routes.ShouldContain("/_bdk/api/notifications");
         routes.ShouldNotContain("/api/core/streaming/ticks");
         routes.ShouldNotContain("/api/core/todoitems/stream");
         routes.ShouldNotContain("/api/core/todoitems/stream/enveloped");

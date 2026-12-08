@@ -239,9 +239,9 @@ public partial class Customer : ActiveEntity<Customer, CustomerId>, IAuditable, 
 ```csharp
 var services = new ServiceCollection();
 services.AddLogging();
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
+    c.For<Customer, CustomerId>()
         .UseInMemoryProvider()
         .AddLoggingBehavior()
         .AddAuditStateBehavior(o => o.EnableSoftDelete());
@@ -252,6 +252,38 @@ ActiveEntityConfigurator.SetGlobalServiceProvider(serviceProvider);
 ```
 
 In ASP.NET Core, register ActiveEntity on `builder.Services`. After you build the application, call `app.UseActiveEntity()` instead of `ActiveEntityConfigurator.SetGlobalServiceProvider(...)`.
+
+### Configure ActiveEntity in multiple modules
+
+Each `AddActiveEntity` callback configures the entities it declares with `For<…>()`. Modules can use their own providers and behaviors on the same host service collection. Place the defaults before or after the entity declarations.
+
+```csharp
+// Customer module
+services.AddActiveEntity(c =>
+{
+    c.For<Customer, CustomerId>();
+
+    c.UseInMemoryProvider();
+    c.AddLoggingBehavior();
+    c.AddAuditStateBehavior(o => o.EnableSoftDelete());
+});
+
+// Order module, with OrdersDbContext registered in DI
+services.AddActiveEntity(c =>
+{
+    c.For<Order, OrderId>().AddDomainEventPublishingBehavior();
+
+    c.UseEntityFrameworkProvider<OrdersDbContext>();
+    c.AddLoggingBehavior();
+    c.AddBehavior<OrderMetricsBehavior>();
+});
+```
+
+A callback can specify one default provider. An explicit provider on `For<…>()` takes precedence for that entity. Register each entity type in one callback or through the standalone `AddActiveEntity<TEntity, TId>()` builder.
+
+Shared behaviors run in declaration order before entity-specific behaviors. If an entity declares the same behavior type, its configuration replaces the shared entry. Shared audit state applies to `IAuditable` entities and enables its soft-delete option for entities that also implement `ISoftDeletable`.
+
+Implement `IActiveEntityOperationBehavior` to add a shared operation wrapper such as `OrderMetricsBehavior`. The behavior receives the entity type, provider type, operation name, continuation, and cancellation token. DevKit resolves one instance per DI scope for that callback. Use the typed behavior API on `For<…>()` for entity-specific lifecycle hooks.
 
 ### Insert an entity
 
@@ -302,6 +334,42 @@ foreach (var result in results)
 }
 ```
 
+### Bulk insert root rows
+
+Use `BulkInsertAsync` for validated, detached root rows on SQL Server, PostgreSQL, or SQLite. Register the bulk inserter against the same scoped context as the ActiveEntity provider.
+
+```csharp
+services.AddSqlServerDbContext<ActiveEntityDbContext>(connectionString);
+services.AddActiveEntity(c => c.For<Customer, CustomerId>()
+    .UseEntityFrameworkProvider<ActiveEntityDbContext>());
+services.AddEntityFrameworkBulkInserter<Customer, ActiveEntityDbContext>()
+    .WithBehavior<EntityBulkInserterConcurrencyBehavior<Customer>>();
+```
+
+For PostgreSQL, register the context with `AddPostgresDbContext<ActiveEntityDbContext>(connectionString)`. For SQLite, use `AddSqliteDbContext<ActiveEntityDbContext>(connectionString)`.
+
+```csharp
+var imported = await Customer.WithTransactionAsync<long>(ctx,
+    c => Customer.BulkInsertAsync(c, validatedCustomers, ct), ct);
+
+if (imported.IsSuccess)
+{
+    Console.WriteLine($"Imported {imported.Value} customers.");
+}
+```
+
+`BulkInsertAsync` returns the inserted row count. The EF mapper accepts supported scalar columns and same-table owned references. A populated child collection fails mapping preflight. Use the ordinary `InsertAsync` operation for aggregate graphs or per-entity validation and callbacks. Configure bulk decorators explicitly for bulk validation, auditing, and concurrency.
+
+Supply typed keys on the inputs, or use the configured client-side GUID generation option. Server-generated values are not copied back to the inputs. A standalone call owns its transaction. A call inside an ActiveEntity-owned transaction uses a savepoint, and its count represents rows staged until the owner commits. Failed savepoint recovery requires disposing the context. A missing or mismatched native binding returns `ActiveEntityBulkInsertNotSupportedError`.
+
+The savepoint covers the native insert and its registered decorators. ActiveEntity releases it after success or after a confirmed rollback to the savepoint.
+
+After confirmed rollback, ActiveEntity restores the input IDs, concurrency versions, and audit state. Custom decorators own restoration of any other state they change. Dispose the context and reconcile by a known key before retrying an `ActiveEntityCommitOutcomeUnknownError`.
+
+Native bulk insert requires a standalone call or an ActiveEntity-owned transaction with savepoint support. An ambient or externally managed transaction, or a retry-enabled execution strategy, returns `EntityBulkInsertPreconditionError`.
+
+Use [the injected bulk inserter](./features-domain-repositories.md#explicit-provider-bulk-inserts) when the application service uses the bulk registration directly.
+
 ### Update an existing entity
 
 Load the entity, handle a lookup failure, and then call `UpdateAsync`.
@@ -326,6 +394,15 @@ if (updateResult.IsFailure)
 
 Console.WriteLine($"Updated customer ID: {updateResult.Value.Id}");
 ```
+
+For EF Core, save a loaded aggregate through the same context to use EF Core change tracking. A detached aggregate can update the root and existing children through the default provider. Use `WithGenericMergeStrategy()` to reconcile child collections from a detached aggregate.
+
+```csharp
+services.AddActiveEntity(c => c.For<Customer, CustomerId>()
+    .UseEntityFrameworkProvider<ActiveEntityDbContext>(p => p.WithGenericMergeStrategy(o => o.MaxDepth = 10)));
+```
+
+See [EF Core aggregate merge](./features-infrastructure-domain.md#ef-core-aggregate-merge) for collection replacement rules, depth limits, and direct `DbContext` usage. A successful ActiveEntity save updates the caller's concurrency token. A stale token produces a `ConcurrencyError`.
 
 ### Update multiple existing entities
 
@@ -379,6 +456,10 @@ if (updateResult.IsSuccess)
 ### Update a set of entities
 
 Use `UpdateSetAsync` to update multiple entities in one operation without loading them individually.
+
+Set updates preserve entity IDs. An assignment that targets an ID returns `InvalidInputError` and leaves the stored rows intact.
+
+With optimistic concurrency enabled, the provider assigns a new `ConcurrencyVersion` to each affected row. This includes rows whose version was supplied in the update set. Reload tracked entities after a set update. Saving a copy that still holds the old version returns `ConcurrencyError`.
 
 ```csharp
 // update set: deactivate all customers with LastName = "Doe"
@@ -465,7 +546,7 @@ if (deleteResult.IsSuccess)
 
 ### Find an entity by ID
 
-Find an entity by its ID.
+Pass the entity's ID to `FindOneAsync`. For an existence check, `ExistsAsync` returns successful `false` for a valid ID with no visible entity. An invalid ID returns a failed result.
 
 ```csharp
 var findResult = await Customer.FindOneAsync(customerId);
@@ -567,7 +648,13 @@ if (serviceResult.IsFailure)
 
 Use `WithTransactionAsync` when the configured provider returns an `IDatabaseTransaction` and several operations must succeed or fail together. The helper commits when the delegate returns success and rolls back when the delegate returns failure. Pass the supplied context to every ActiveEntity operation in the delegate.
 
-The following examples assume that `Customer` uses `UseEntityFrameworkProvider<ActiveEntityDbContext>()`. The in-memory provider does not provide transaction isolation.
+Use the overload that takes an existing context when the caller owns the scope. A second entity provider can join the transaction when it resolves from that same scope and shares the database transaction owner. The caller disposes its scope.
+
+Before committing an ActiveEntity-owned PostgreSQL transaction, the provider checks that it can still run a statement. If a failed statement left the transaction aborted, ActiveEntity rolls it back, preserves pending outbox events, and returns a failed result.
+
+The following examples use an EF Core provider backed by `ActiveEntityDbContext`. `UseInMemoryProvider()` also supports transactions within a process, including set updates and deletes. In-memory providers resolved from the owning scope can read the staged changes in that scope. Other scopes see the committed data until the owner commits.
+
+At commit, the in-memory provider checks the revision of each entity store the transaction has read or written. A competing change to any of those stores causes commit to return a `ConcurrencyError`. Rollback discards staged changes and restores caller IDs and concurrency versions. Disposing the owning scope also rolls back an unfinished transaction. Run external work that depends on a successful commit after the transaction returns success.
 
 ```csharp
 var customer = new Customer
@@ -670,14 +757,16 @@ ActiveEntity runs behaviors in registration order before and after supported ope
 
 ### Logging behavior
 
-`AddLoggingBehavior` registers `ActiveEntityLoggingBehavior<TEntity>` for the entity type.
+`AddLoggingBehavior` records the entity type, operation, provider, and outcome. Failure logs include the error type. Entity IDs, filter values, payloads, and raw exception messages are excluded.
+
+`UseEntityFrameworkProvider<ActiveEntityDbContext>()` selects the registered EF Core context with default provider options. Pass a callback to enable the generic merge strategy and set its options. Call type-specific methods such as `AddLoggingBehavior()` before the shorthand. Use the typed provider builder for options that depend on the entity type or to continue configuring the entity after selecting its provider.
 
 ```csharp
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
-        .AddLoggingBehavior();
+    c.For<Customer, CustomerId>()
+        .AddLoggingBehavior()
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
 
@@ -686,9 +775,9 @@ services.AddActiveEntity(cfg =>
 `AddProfilingBehavior()` registers `ActiveEntityProfilingBehavior<TEntity>` around complete operations, including their lifecycle hooks. Enable recording with `AddProfiling(options => options.Enabled()).WithOperationProfiling()`. If Profiling registration is omitted, the behavior executes business work without capture.
 
 ```csharp
-services.AddActiveEntity(configuration => configuration.For<Customer, CustomerId>()
-	.UseEntityFrameworkProvider<ActiveEntityDbContext>()
-	.AddProfilingBehavior());
+services.AddActiveEntity(c => c.For<Customer, CustomerId>()
+    .AddProfilingBehavior()
+    .UseEntityFrameworkProvider<ActiveEntityDbContext>());
 ```
 
 Each call joins the current operation as a segment or owns an independent `ActiveEntity` operation. Repeated calls aggregate by their complete segment path. Failed results, early returns, exceptions and caller cancellation close the recording scope. See [Profiling](./features-profiling.md#repository-and-active-entity-behaviors) for metadata, outcomes and nested repository capture.
@@ -699,13 +788,15 @@ Each call joins the current operation as a segment or owns an independent `Activ
 
 For the aggregate event model and the repository-based domain-event outbox, see [Domain Events](./features-domain-events.md).
 
+With `AddDomainEventOutboxPublishingBehavior`, the EF provider acknowledges events after the entity and outbox rows commit. Use `WithTransactionAsync` to group writes. The provider returns `InvalidOperationError` when an ambient `TransactionScope` or an external transaction owns the commit.
+
 ```csharp
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
+    c.For<Customer, CustomerId>()
         .AddDomainEventPublishingBehavior(
-            new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
+            new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false })
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
 
@@ -714,11 +805,11 @@ services.AddActiveEntity(cfg =>
 `AddAuditStateBehavior` updates the `AuditState` of an `IAuditable` entity. Soft delete records the deletion in `AuditState` instead of removing the entity.
 
 ```csharp
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
-        .AddAuditStateBehavior(o => o.EnableSoftDelete(false));
+    c.For<Customer, CustomerId>()
+        .AddAuditStateBehavior(o => o.EnableSoftDelete(false))
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
 
@@ -736,11 +827,11 @@ services.AddActiveEntity(cfg =>
 Register the behavior for an entity:
 
 ```csharp
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Supplier, Guid>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
-        .AddAnnotationsValidator();
+    c.For<Supplier, Guid>()
+        .AddAnnotationsValidator()
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
 
@@ -825,13 +916,13 @@ public class DeleteCustomerValidator : AbstractValidator<Customer>
     }
 }
 
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
+    c.For<Customer, CustomerId>()
         .AddValidatorBehavior<Customer, CustomerId, BasicCustomerValidator>(o => o.ApplyOnInsert())
         .AddValidatorBehavior<Customer, CustomerId, BusinessCustomerValidator>(o => o.ApplyOnUpdate())
-        .AddValidatorBehavior<Customer, CustomerId, DeleteCustomerValidator>(o => o.ApplyOnDelete());
+        .AddValidatorBehavior<Customer, CustomerId, DeleteCustomerValidator>(o => o.ApplyOnDelete())
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 
 var customer = new Customer
@@ -868,17 +959,13 @@ public sealed class CustomBehavior<TEntity> : ActiveEntityBehaviorBase<TEntity>
     }
 }
 
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For<Customer, CustomerId>()
-        .UseEntityFrameworkProvider<ActiveEntityDbContext>()
-        .AddBehaviorType(typeof(CustomBehavior<Customer>));
+    c.For<Customer, CustomerId>()
+        .AddBehaviorType(typeof(CustomBehavior<Customer>))
+        .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
-
-## Provider guides
-
-- [LiteDB Infrastructure](features-infrastructure-litedb.md#active-entities)
 
 ## Advanced usage
 
@@ -886,7 +973,8 @@ services.AddActiveEntity(cfg =>
 
 ### Enable generated features
 
-The available values are `Forwarders`, `ConventionFinders`, `Specifications`, and `QueryDsl`.
+The available values are `Forwarders`, `ConventionFinders`, `Specifications`, `QueryDsl`, and `ParentQueries`.
+Use `ActiveEntityFeatures.None` to opt out. The annotated model must be a non-generic, top-level partial class derived from `ActiveEntity<TEntity, TId>` with itself as `TEntity`.
 
 ```csharp
 [TypedEntityId<Guid>]
@@ -905,6 +993,57 @@ public partial class Customer : ActiveEntity<Customer, CustomerId>
 }
 ```
 
+### Exclude properties from generation
+
+Apply `[ActiveEntityIgnore]` to a property to skip all generated helpers for it. To skip specific features, pass one or more `ActiveEntityFeatures` flags.
+
+```csharp
+[ActiveEntityIgnore]
+public int LockVersion { get; set; }
+
+[ActiveEntityIgnore(ActiveEntityFeatures.ConventionFinders)]
+public DateTime? LastVisited { get; set; }
+
+[ActiveEntityIgnore(ActiveEntityFeatures.ConventionFinders | ActiveEntityFeatures.Specifications)]
+public int OrdersCount { get; set; }
+```
+
+`LastVisited` still gets specification helpers such as `LastVisitedGreaterThan(...)`. The other two properties skip both convention finders and specifications. `QueryDsl` and `Forwarders` generate entity-level members. Explicit queries can reference ignored properties.
+
+An overriding property inherits the exclusion from its base declaration. Apply `[ActiveEntityIgnore(ActiveEntityFeatures.None)]` to an override to allow generation for it again.
+
+### Generate a parent-scoped query
+
+Declare the relationship on the child's foreign key to generate an extension such as `ForCustomer`. Enable `ParentQueries` and `QueryDsl` on the child to use the extension with `Order.Query()`.
+
+```csharp
+[TypedEntityId<Guid>]
+public partial class Customer : ActiveEntity<Customer, CustomerId>
+{
+    public ICollection<Order> Orders { get; set; } = [];
+}
+
+[TypedEntityId<Guid>]
+[ActiveEntityFeatures(ActiveEntityFeatures.QueryDsl | ActiveEntityFeatures.ParentQueries)]
+public partial class Order : ActiveEntity<Order, OrderId>
+{
+    [ActiveEntityParentQuery(typeof(Customer), "ForCustomer")]
+    public CustomerId CustomerId { get; set; }
+}
+```
+
+Read `customer.Orders` to use the collection already loaded with the customer by your EF configuration. Query the orders directly when you only have the key or want a projection.
+
+```csharp
+var orderIds = await Order.Query(ctx)
+    .ForCustomer(customerId)
+    .OrderBy(o => o.Id)
+    .Take(25)
+    .ProjectAllPagedAsync(o => o.Id, ct);
+```
+
+`ForCustomer` takes a generated `CustomerId` and filters by `Order.CustomerId`. Apply `[ActiveEntityIgnore(ActiveEntityFeatures.ParentQueries)]` to suppress generation for a property. `BDKAE005` reports invalid declarations, including a key type mismatch. `BDKAE003` reports conflicts with another extension or with an instance method that would receive the call.
+
 ### Convention finders
 
 `ConventionFinders` generates two methods for each supported property:
@@ -912,7 +1051,9 @@ public partial class Customer : ActiveEntity<Customer, CustomerId>
 - `FindAllBy<PropertyName>Async(value)` returns all matching entities.
 - `FindOneBy<PropertyName>Async(value)` returns the first matching entity.
 
-The generator supports primitive values, value objects, enumerations, and typed IDs.
+The generator supports readable scalar properties on the model and its application base classes, including nullable values, value objects, enumerations, and typed IDs.
+
+Smart-enum finders and equality specifications support `Enumeration`, `Enumeration<TValue>`, and `Enumeration<TId, TValue>`. Pass the typed member to generated APIs. In a `FilterModel`, equality and inequality also accept the member's ID. [Smart-enum filters](./features-filtering.md#smart-enum-ids)
 
 ```csharp
 var customersResult = await Customer.FindAllByLastNameAsync("Doe");
@@ -942,6 +1083,8 @@ For the underlying specification model, see [Domain Specifications](./features-d
 
 `QueryDsl` generates `Query()` and a typed query builder. The builder supports filters, specifications, includes, ordering, paging, counts, existence checks, and projections.
 
+Each composition call returns a new query. Save the returned query or continue chaining it. Multiple `OrderBy` or `OrderByDescending` calls add sort keys in call order. Earlier keys remain primary.
+
 ```csharp
 var pagedResult = await Customer.Query()
     .Where(Customer.Specifications.IsActiveEquals(true))
@@ -961,6 +1104,51 @@ if (pagedResult.IsSuccess)
     Console.WriteLine($"Total customers: {pagedResult.TotalCount}");
 }
 ```
+
+Use a named extension method when several callers share the same selection. The method can accept a typed argument and returns a query that callers can extend before executing it.
+
+```csharp
+public static class CustomerQueries
+{
+    public static ActiveEntityQueryBase<Customer, CustomerId> VisitedSince(
+        this ActiveEntityQueryBase<Customer, CustomerId> query, DateTime since) =>
+        query.Where(customer => customer.LastVisited >= since);
+}
+```
+
+```csharp
+var recent = Customer.Query(context).VisitedSince(since);
+var count = await recent.CountAsync(cancellationToken);
+var page = await recent
+    .OrderByDescending(customer => customer.LastVisited)
+    .OrderBy(customer => customer.Id)
+    .Take(25)
+    .ProjectAllPagedAsync(customer => customer.FirstName, cancellationToken);
+```
+
+The count and projected page share the filter and context. Ordering and paging belong to the page branch. A projected page reports the total selection before paging. EF Core translates mapped scalar projections to database columns when the selector can be translated.
+
+### Apply a filter model to a query
+
+Use `Apply(filter)` when a grid or API supplies a `FilterModel` and the application adds its own criteria. Reuse the query to request the same page as full entities, typed IDs, or a projection.
+
+```csharp
+var query = Customer.Query(ctx)
+    .Where(c => c.IsActive)
+    .Apply(filter);
+
+var customers = await query.ToPagedListAsync(ct);
+var customerIds = await query.ToPagedIdsAsync(ct);
+var lastNames = await query.ProjectAllPagedAsync(c => c.LastName, ct);
+```
+
+`Apply` adds the model's criteria with `AND` and preserves grouping within the model. The model's sort keys and includes follow those already on the query. The model supplies the tracking setting and replaces an earlier hierarchy when it specifies one.
+
+The model replaces earlier `Skip` and `Take` settings. Later `Skip` or `Take` calls override that part of the window. A positive `PageSize` limits both ordinary and paged results. With `PageSize` zero or less, `ToListAsync`, `ToIdsAsync`, and `ProjectAllAsync` have no model-derived limit. The paged methods use size 10 and honor the requested page. Page totals count matching rows before paging.
+
+If the model's page and size produce an offset that overflows, the terminal returns an `ExceptionError` containing an `OverflowException` before invoking read hooks or the provider.
+
+If `BDKAE001` points to `[ActiveEntityFeatures]`, check the class declaration against the requirements above. `BDKAE003` identifies a declaration that collides with a generated signature, including two properties that generate the same specification method. Rename the declaration or adjust the enabled features. To resolve a specification conflict for one property, use `[ActiveEntityIgnore(ActiveEntityFeatures.Specifications)]`.
 
 ### Static query forwarders
 
@@ -989,7 +1177,9 @@ var customersResult = await Customer.FindAllRecentlyVisitedAsync();
 
 ### Lifecycle callbacks
 
-`ActiveEntity<TEntity, TId>` defines callbacks such as `OnBeforeInsertAsync` and `OnAfterUpdateAsync`. Each callback receives the configured `IActiveEntityEntityProvider<TEntity, TId>` and a cancellation token. A failed result from a `Before` callback stops the operation.
+`ActiveEntity<TEntity, TId>` defines callbacks such as `OnBeforeInsertAsync` and `OnAfterUpdateAsync`. Each callback receives the configured `IActiveEntityEntityProvider<TEntity, TId>` and a cancellation token. A failed result from a lifecycle callback vetoes the operation.
+
+With EF Core, callbacks can read through the supplied provider. A nested ActiveEntity write or transaction completion on the same `DbContext` returns `InvalidOperationError`. To coordinate several writes, call them from a `WithTransactionAsync` delegate.
 
 ```csharp
 [TypedEntityId<Guid>]
@@ -1056,3 +1246,117 @@ public static Task<TResult> UseAsync<TEntity, TId, TResult>(
 ```
 
 If `context` is not null, `UseAsync` passes it to the action and does not create or dispose a scope. If `context` is null, `UseAsync` creates an asynchronous dependency injection scope, resolves the provider and behaviors, invokes the action, and disposes the scope in a `finally` block.
+
+## Appendix D: Maintain a ticket with ActiveEntity
+
+Run the walkthrough from the checkout root. It creates a temporary SQLite database, verifies both handlers, and deletes the file when it finishes.
+
+```bash
+dotnet run -c Release --project benchmarks/Application.Benchmarks -- --activeentity-walkthrough
+```
+
+The output reports two open tickets, one committed note, two batch updates, and the typed errors from a rejected transaction and a missing ticket.
+
+### Register the entities
+
+The domain model uses a generated GUID-backed ID and the query DSL.
+
+```csharp
+[TypedEntityId<Guid>]
+[ActiveEntityFeatures(ActiveEntityFeatures.QueryDsl)]
+public partial class MaintenanceTicket : ActiveEntity<MaintenanceTicket, MaintenanceTicketId>, IConcurrency
+{
+    public string Subject { get; set; }
+    public int Status { get; set; }
+    public DateTime OpenedAt { get; set; }
+    public Guid ConcurrencyVersion { get; set; }
+    public ICollection<TicketNote> Notes { get; } = new List<TicketNote>();
+}
+```
+
+Register EF Core in the host and use the same scoped context for both entity providers.
+
+```csharp
+services.AddDbContext<MaintenanceDbContext>(options => options.UseSqlite(connectionString));
+services.AddActiveEntity(c =>
+{
+    c.For<MaintenanceTicket, MaintenanceTicketId>()
+        .AddLoggingBehavior()
+        .UseEntityFrameworkProvider<MaintenanceDbContext>();
+    c.For<TicketNote, TicketNoteId>()
+        .UseEntityFrameworkProvider<MaintenanceDbContext>();
+});
+```
+
+Map the typed ID through a GUID converter. The relationship uses a required typed parent ID. `AutoInclude()` loads notes when EF Core materializes a ticket aggregate. Accessing `ticket.Notes` then uses the data already loaded.
+
+```csharp
+ticket.Property(row => row.Id)
+    .HasConversion(id => id.Value, value => MaintenanceTicketId.Create(value))
+    .ValueGeneratedOnAdd();
+ticket.Property(row => row.ConcurrencyVersion).IsConcurrencyToken();
+ticket.HasMany(row => row.Notes).WithOne().HasForeignKey(note => note.TicketId);
+ticket.Navigation(row => row.Notes).AutoInclude();
+```
+
+### Compose the open-ticket query
+
+Use extension methods for named filters. Keep execution at the call site so count, entity, and projection branches can start from the same selection.
+
+```csharp
+var open = MaintenanceTicket.Query(ticketContext).Open().OpenedBefore(cutoff);
+var count = await open.CountAsync(cancellationToken);
+var escalations = await open.Where(ticket => ticket.Subject.StartsWith("Urgent"))
+    .OrderBy(ticket => ticket.OpenedAt).OrderBy(ticket => ticket.Id)
+    .Take(10).ToListAsync(cancellationToken);
+var subjects = await open.OrderBy(ticket => ticket.Id).Take(25)
+    .ProjectAllPagedAsync(ticket => ticket.Subject, cancellationToken);
+```
+
+The page's `TotalCount` counts the open selection before paging. The initial query remains reusable after either branch runs. To page notes directly, use their parent ID without requesting the parent aggregate.
+
+```csharp
+var notes = await TicketNote.Query(noteContext).ForTicket(ticketId).NewestFirst()
+    .Take(25).ProjectAllPagedAsync(note => note.Text, cancellationToken);
+```
+
+### Make a two-entity change
+
+Resolve both contexts through a single caller-owned scope and pass them to `WithTransactionAsync`. The helper checks that both providers share the same transaction scope before opening the transaction or invoking the delegate.
+
+```csharp
+var saved = await MaintenanceTicket.WithTransactionAsync(ticketContext, noteContext, async (tickets, notes) =>
+{
+    ticket.Subject = "Valve inspected";
+    var changed = await ticket.UpdateAsync(tickets, cancellationToken);
+    if (changed.IsFailure)
+    {
+        return changed;
+    }
+
+    return await new TicketNote
+    {
+        TicketId = ticket.Id,
+        Text = "No leak detected",
+        RecordedAt = DateTime.UtcNow
+    }.InsertAsync(notes, cancellationToken);
+}, cancellationToken);
+```
+
+A failed result rolls back the transaction. The walkthrough stages a second note and returns `ValidationError`. A fresh scope reads the changed ticket and the single committed note.
+
+For a per-entity batch, inspect each returned result. For a database set update, supply a specification and an update expression, then read the affected count. A set update bypasses per-entity callbacks. Open a fresh context or reload any previously tracked ticket before editing it. [ActiveEntity set operations](#update-a-set-of-entities)
+
+### Compare the repository form
+
+Both creation handlers in the walkthrough accept a subject, persist a ticket, and return a `Result<MaintenanceTicket>`. The ActiveEntity handler uses one expression-bodied call and relies on host registration to resolve the provider. The repository handler adds an `IGenericRepository<MaintenanceTicket>` parameter and uses three statements to create the entity with its initial concurrency token, await insertion, and wrap the result. Both paths use the same EF mapping. The subsequent two-entity write passes the caller's context explicitly.
+
+The repository query builds a specification, calls `CountAsync(specification)` for the total, and calls `ProjectAllAsync` with that specification, the selected field, and the page options. The generated query composes the selection once and returns page metadata with the projection.
+
+### Read diagnostics
+
+If a handwritten `Query()` collides with the generated method, `BDKAE003` points to the handwritten declaration. Rename the handwritten member or omit `QueryDsl` from that model's feature flags.
+
+A well-formed missing ticket ID returns `NotFoundError`. When logging is registered, ActiveEntity records the entity type, operation, provider, and outcome. Logs omit the ID, filter values, entity data, and exception messages.
+
+[Runnable walkthrough source](https://github.com/bridgingIT/bITdevKit/blob/main/benchmarks/Application.Benchmarks/ActiveEntity/ActiveEntityWalkthrough.cs) · [Benchmark commands and results](https://github.com/bridgingIT/bITdevKit/blob/main/benchmarks/Application.Benchmarks/ActiveEntity/README.md)

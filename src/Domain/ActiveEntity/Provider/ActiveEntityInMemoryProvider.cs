@@ -20,27 +20,41 @@ using Microsoft.Extensions.Logging;
 /// </summary>
 /// <typeparam name="TEntity">The entity type.</typeparam>
 /// <typeparam name="TId">The type of the entity's identifier.</typeparam>
+/// <example><code>configuration.For&lt;Customer, Guid&gt;().UseInMemoryProvider();</code></example>
 public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityProvider<TEntity, TId>
     where TEntity : class, IEntity
 {
     private readonly ILoggerFactory loggerFactory;
     private readonly ActiveEntityInMemoryProviderOptions<TEntity> options;
     private readonly InMemoryContext<TEntity> context;
-    private readonly ReaderWriterLockSlim @lock = new();
+    private readonly ActiveEntityInMemorySession session;
+
+    private InMemoryContext<TEntity> CurrentContext => this.session.GetContext(this.context);
+
+    private enum WriteIntent { Insert, Update, Upsert }
+
+    /// <inheritdoc />
+    public object TransactionIdentity => ActiveEntityContextScope.GetTransactionIdentity(this.session);
 
     /// <summary>
     /// Initializes a new instance of the InMemoryProvider class.
     /// </summary>
     /// <param name="loggerFactory">The logger.</param>
     /// <param name="options">Configuration options for the in-memory provider.</param>
+    /// <example><code>var provider = new ActiveEntityInMemoryProvider&lt;Customer, Guid&gt;(loggerFactory, options);</code></example>
     public ActiveEntityInMemoryProvider(ILoggerFactory loggerFactory, ActiveEntityInMemoryProviderOptions<TEntity> options = null)
-    {
-        EnsureArg.IsNotNull(options, nameof(options));
+        : this(loggerFactory, options, new ActiveEntityInMemorySession()) { }
 
+    /// <summary>Creates a provider that participates in the in-memory transaction of the supplied scope.</summary>
+    /// <example><code>var provider = new ActiveEntityInMemoryProvider&lt;Customer, Guid&gt;(loggerFactory, options, session);</code></example>
+    public ActiveEntityInMemoryProvider(ILoggerFactory loggerFactory, ActiveEntityInMemoryProviderOptions<TEntity> options, ActiveEntityInMemorySession session)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(session);
         this.loggerFactory = loggerFactory;
         this.options = options;
         this.context = options.Context ?? new InMemoryContext<TEntity>();
-        this.options.IdGenerator ??= new InMemoryEntityIdGenerator<TEntity>(this.context);
+        this.session = session;
     }
 
     /// <summary>
@@ -78,7 +92,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
             return Result.Failure("Entity cannot be null.");
         }
 
-        var result = await this.UpsertAsync(entity, callbacks, cancellationToken).AnyContext();
+        var result = await this.WriteAsync(entity, callbacks, WriteIntent.Insert, cancellationToken).AnyContext();
 
         return result.IsSuccess
             ? Result<TEntity>.Success(result.Value.entity)
@@ -108,12 +122,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         ActiveEntityCallbackOptions<TEntity, TId> callbacks = null,
         CancellationToken cancellationToken = default)
     {
-        if (entity?.Id == null)
-        {
-            return Result.Failure("Entity or Id cannot be null.");
-        }
-
-        var result = await this.UpsertAsync(entity, callbacks, cancellationToken).AnyContext();
+        var result = await this.WriteAsync(entity, callbacks, WriteIntent.Update, cancellationToken).AnyContext();
 
         return result.IsSuccess
             ? Result<TEntity>.Success(result.Value.entity)
@@ -176,37 +185,37 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
             return Task.FromResult(Result<long>.Failure("Update set cannot be null."));
         }
 
-        try
+        var updateBuilder = new EntityUpdateSet<TEntity>();
+        return this.MutateSetAsync(specifications, options, snapshot =>
         {
-            var updateBuilder = new EntityUpdateSet<TEntity>();
             set(updateBuilder);
-
-            this.@lock.EnterWriteLock();
-            try
+            if (updateBuilder.AssignsProperty(nameof(IEntity.Id)))
             {
-                var query = this.context.Entities.AsEnumerable();
-                foreach (var spec in specifications.SafeNull())
+                return Result.Failure(new InvalidInputError("Set updates cannot change entity identities."));
+            }
+
+            foreach (var entity in snapshot.Selection)
+            {
+                var id = entity.Id;
+                updateBuilder.Apply(entity);
+                if (!Equals(entity.Id, id))
                 {
-                    query = query.Where(spec.ToPredicate());
+                    return Result.Failure(new InvalidInputError("Set updates cannot change entity identities."));
                 }
 
-                var entities = query.ToList();
-                foreach (var entity in entities)
+                if (entity is IConcurrency versioned)
                 {
-                    updateBuilder.Apply(entity);
+                    versioned.ConcurrencyVersion = GuidGenerator.CreateSequential();
                 }
 
-                return Task.FromResult(Result<long>.Success(entities.Count));
+                if (!snapshot.Context.TryUpdate(entity))
+                {
+                    return Result.Failure(new ConcurrencyError());
+                }
             }
-            finally
-            {
-                this.@lock.ExitWriteLock();
-            }
-        }
-        catch (Exception ex)
-        {
-            return Task.FromResult(Result<long>.Failure(ex.GetFullMessage(), new ExceptionError(ex)));
-        }
+
+            return Result.Success();
+        }, cancellationToken);
     }
 
     /// <summary>
@@ -226,106 +235,134 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// ]]>
     /// </code>
     /// </example>
-    public async Task<Result<(TEntity entity, RepositoryActionResult action)>> UpsertAsync(
-        TEntity entity,
-        ActiveEntityCallbackOptions<TEntity, TId> callbacks = null,
-        CancellationToken cancellationToken = default)
+    public Task<Result<(TEntity entity, RepositoryActionResult action)>> UpsertAsync(
+        TEntity entity, ActiveEntityCallbackOptions<TEntity, TId> callbacks = null, CancellationToken cancellationToken = default) =>
+        this.WriteAsync(entity, callbacks, WriteIntent.Upsert, cancellationToken);
+
+    private async Task<Result<(TEntity entity, RepositoryActionResult action)>> WriteAsync(
+        TEntity entity, ActiveEntityCallbackOptions<TEntity, TId> callbacks, WriteIntent intent, CancellationToken cancellationToken)
     {
-        if (entity == null)
+        if (entity is null)
         {
             return Result<(TEntity, RepositoryActionResult)>.Failure("Entity cannot be null.");
         }
 
-        bool isNew;
-        if (this.options.IdGenerator.IsNew(entity.Id))
+        cancellationToken.ThrowIfCancellationRequested();
+        using var operation = this.session.EnterWrite();
+        var context = this.CurrentContext;
+        var idGenerator = this.options.IdGenerator ?? new InMemoryEntityIdGenerator<TEntity>(context);
+        var id = entity.Id;
+        var unset = idGenerator.IsNew(id);
+        TEntity existing = null;
+        if (!unset) { context.TryGet(id, out existing); }
+
+        var isNew = existing is null;
+        if (!isNew && intent == WriteIntent.Insert)
         {
-            this.options.IdGenerator.SetNew(entity);
-            isNew = true;
-        }
-        else
-        {
-            isNew = !await this.ExistsAsync(entity.Id, cancellationToken).AnyContext();
+            return Result<(TEntity, RepositoryActionResult)>.Failure(new ConflictError("The entity already exists."));
         }
 
-        this.@lock.EnterWriteLock();
+        if (isNew && intent == WriteIntent.Update || IsDeleted(existing))
+        {
+            return Result<(TEntity, RepositoryActionResult)>.Failure(new NotFoundError("The entity was not found."));
+        }
+
+        if (this.IsStale(existing, entity))
+        {
+            return Result<(TEntity, RepositoryActionResult)>.Failure(new ConcurrencyError());
+        }
+
+        var concurrency = entity as IConcurrency;
+        var originalVersion = concurrency?.ConcurrencyVersion;
+        var saved = false;
         try
         {
-            if (!isNew)
-            {
-                this.context.TryGet(entity.Id, out var existingEntity);
+            var result = await this.InvokeCallbackAsync(callbacks?.BeforeUpsertAsync, cancellationToken);
+            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
 
-                if (existingEntity is IConcurrency existingConcurrency && entity is IConcurrency entityConcurrency && this.options.EnableOptimisticConcurrency)
+            result = await this.InvokeCallbackAsync(isNew ? callbacks?.BeforeInsertAsync : callbacks?.BeforeUpdateAsync, cancellationToken);
+            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
+
+            if (unset) { idGenerator.SetNew(entity); }
+
+            if (concurrency is not null) { concurrency.ConcurrencyVersion = GuidGenerator.CreateSequential(); }
+
+            if (existing is IAuditable { AuditState: { } audit } && entity is IAuditable target)
+            {
+                if (target.AuditState is null)
                 {
-                    if (!existingConcurrency.ConcurrencyVersion.IsEmpty() && existingConcurrency.ConcurrencyVersion != entityConcurrency.ConcurrencyVersion)
+                    target.AuditState = audit.Clone();
+                }
+                else
+                {
+                    var current = target.AuditState;
+                    if (intent == WriteIntent.Upsert && current.UpdatedDate == current.CreatedDate && current.UpdatedBy is null &&
+                        current.CreatedBy is { } actor)
                     {
-                        return Result<(TEntity, RepositoryActionResult)>.Failure($"Concurrency conflict detected for entity {typeof(TEntity).Name} with Id {entity.Id}", new ConcurrencyError());
-                        //.WithValue((default, RepositoryActionResult.None));
+                        current.SetUpdated(actor, "Entity updated");
                     }
+
+                    current.PreserveCreationFrom(audit);
                 }
-
-                this.context.TryRemove(entity.Id, out _);
             }
 
-            if (entity is IConcurrency concurrencyEntity)
-            {
-                concurrencyEntity.ConcurrencyVersion = GuidGenerator.CreateSequential();
-            }
+            var staged = entity.Clone();
+            result = await this.InvokeCallbackAsync(isNew ? callbacks?.AfterInsertAsync : callbacks?.AfterUpdateAsync, cancellationToken);
+            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
 
-            if (callbacks?.BeforeUpsertAsync != null)
-            {
-                var cbResult = await callbacks.BeforeUpsertAsync(this, cancellationToken).AnyContext();
-                if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-            }
+            result = await this.InvokeCallbackAsync(callbacks?.AfterUpsertAsync, cancellationToken);
+            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
 
-            if (!isNew)
+            cancellationToken.ThrowIfCancellationRequested();
+            lock (context.GetGate())
             {
-                if (callbacks?.BeforeUpdateAsync != null)
+                context.TryGet(entity.Id, out var current);
+                if (!ReferenceEquals(current, existing))
                 {
-                    var cbResult = await callbacks.BeforeUpdateAsync(this, cancellationToken).AnyContext();
-                    if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
+                    return Result<(TEntity, RepositoryActionResult)>.Failure(isNew ? new ConflictError() : new ConcurrencyError());
                 }
-            }
-            else
-            {
-                if (callbacks?.BeforeInsertAsync != null)
-                {
-                    var cbResult = await callbacks.BeforeInsertAsync(this, cancellationToken).AnyContext();
-                    if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-                }
+
+                saved = isNew ? context.TryAdd(staged) : context.TryUpdate(staged);
             }
 
-            this.context.TryAdd(entity.Clone()); // add a clone to avoid external modifications
-
-            if (!isNew)
+            if (saved)
             {
-                if (callbacks?.AfterUpdateAsync != null)
-                {
-                    var cbResult = await callbacks.AfterUpdateAsync(this, cancellationToken).AnyContext();
-                    if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-                }
-            }
-            else
-            {
-                if (callbacks?.AfterInsertAsync != null)
-                {
-                    var cbResult = await callbacks.AfterInsertAsync(this, cancellationToken).AnyContext();
-                    if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-                }
+                this.session.OnRollback(() => RestoreIdentity(entity, id, originalVersion));
             }
 
-            if (callbacks?.AfterUpsertAsync != null)
-            {
-                var cbResult = await callbacks.AfterUpsertAsync(this, cancellationToken).AnyContext();
-                if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-            }
+            return saved
+                ? Result<(TEntity entity, RepositoryActionResult action)>.Success((entity, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated))
+                : Result<(TEntity entity, RepositoryActionResult action)>.Failure(new ConflictError());
         }
         finally
         {
-            this.@lock.ExitWriteLock();
+            if (!saved)
+            {
+                RestoreIdentity(entity, id, originalVersion);
+            }
         }
-
-        return Result<(TEntity, RepositoryActionResult)>.Success((entity, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated));
     }
+
+    private static void RestoreIdentity(TEntity entity, object id, Guid? version)
+    {
+        entity.Id = id;
+        if (entity is IConcurrency concurrency && version is { } original)
+        {
+            concurrency.ConcurrencyVersion = original;
+        }
+    }
+
+    private bool IsStale(TEntity stored, TEntity caller) =>
+        this.options.EnableOptimisticConcurrency && stored is IConcurrency previous && caller is IConcurrency current &&
+        !previous.ConcurrencyVersion.IsEmpty() && previous.ConcurrencyVersion != current.ConcurrencyVersion;
+
+    private static bool IsDeleted(TEntity entity) => entity is ISoftDeletable { Deleted: true };
+
+    private IEnumerable<TEntity> VisibleEntities() => this.CurrentContext.Entities.Where(entity => !IsDeleted(entity)).Select(entity => entity.Clone());
+
+    private Task<Result> InvokeCallbackAsync(
+        Func<IActiveEntityEntityProvider<TEntity, TId>, CancellationToken, Task<Result>> callback, CancellationToken cancellationToken) =>
+        callback?.Invoke(this, cancellationToken) ?? Task.FromResult(Result.Success());
 
     /// <summary>
     /// Deletes an entity from the in-memory store.
@@ -349,35 +386,62 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         ActiveEntityCallbackOptions<TEntity, TId> callbacks = null,
         CancellationToken cancellationToken = default)
     {
-        if (entity == null)
+        using var operation = this.session.EnterWrite();
+        var context = this.CurrentContext;
+        if (entity?.Id is null || !context.TryGet(entity.Id, out var stored) || IsDeleted(stored))
         {
-            return Result.Failure("Entity cannot be null.");
+            return Result.Failure(new NotFoundError("The entity was not found."));
         }
 
-        this.@lock.EnterWriteLock();
-        try
+        if (this.IsStale(stored, entity))
         {
-            if (callbacks?.BeforeDeleteAsync != null)
-            {
-                var cbResult = await callbacks.BeforeDeleteAsync(this, cancellationToken).AnyContext();
-                if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-            }
-
-            var result = await (this.context.TryRemove(entity.Id, out _)
-                ? Task.FromResult(Result<RepositoryActionResult>.Success(RepositoryActionResult.Deleted))
-                : Task.FromResult(Result<RepositoryActionResult>.Success(RepositoryActionResult.NotFound)));
-
-            if (callbacks?.AfterDeleteAsync != null)
-            {
-                var cbResult = await callbacks.AfterDeleteAsync(this, cancellationToken).AnyContext();
-                if (cbResult.IsFailure) return Result.Failure().WithErrors(cbResult.Errors);
-            }
-
-            return result;
+            return Result.Failure(new ConcurrencyError());
         }
-        finally
+
+        var result = await this.InvokeCallbackAsync(callbacks?.BeforeDeleteAsync, cancellationToken);
+        if (result.IsFailure) { return result; }
+
+        TEntity staged = null;
+        if (stored is ISoftDeletable)
         {
-            this.@lock.ExitWriteLock();
+            staged = stored.Clone();
+            var deleted = (ISoftDeletable)staged;
+            deleted.SetDeleted();
+            if (deleted.Deleted != true)
+            {
+                return Result.Failure(new InvalidOperationError("ISoftDeletable.SetDeleted() must set Deleted to true."));
+            }
+
+            if (staged is IAuditable audited)
+            {
+                audited.AuditState ??= new AuditState();
+                audited.AuditState.SetDeleted((entity as IAuditable)?.AuditState?.DeletedBy, "Entity deleted");
+            }
+
+            if (staged is IConcurrency concurrency)
+            {
+                concurrency.ConcurrencyVersion = GuidGenerator.CreateSequential();
+            }
+        }
+        else if (entity is IAuditable { AuditState: { } audit } && audit.IsDeleted())
+        {
+            return Result.Failure(new InvalidOperationError("Audit soft delete requires ISoftDeletable."));
+        }
+
+        result = await this.InvokeCallbackAsync(callbacks?.AfterDeleteAsync, cancellationToken);
+        if (result.IsFailure) { return result; }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (context.GetGate())
+        {
+            context.TryGet(entity.Id, out var current);
+            if (!ReferenceEquals(current, stored))
+            {
+                return Result.Failure(new ConcurrencyError());
+            }
+
+            var saved = staged is null ? context.TryRemove(entity.Id, out _) : context.TryUpdate(staged);
+            return saved ? Result<RepositoryActionResult>.Success(RepositoryActionResult.Deleted) : Result.Failure(new ConflictError());
         }
     }
 
@@ -475,31 +539,63 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
+        return this.MutateSetAsync(specifications, options, snapshot =>
+        {
+            foreach (var entity in snapshot.Selection)
+            {
+                snapshot.Context.TryRemove(entity.Id, out _);
+            }
+
+            return Result.Success();
+        }, cancellationToken);
+    }
+
+    private Task<Result<long>> MutateSetAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options,
+        Func<(InMemoryContext<TEntity> Context, List<TEntity> Selection), Result> mutate, CancellationToken cancellationToken)
+    {
+        using var operation = this.session.EnterWrite();
+        var context = this.CurrentContext;
         try
         {
-            this.@lock.EnterWriteLock();
-            try
+            cancellationToken.ThrowIfCancellationRequested();
+            InMemoryContext<TEntity> snapshot;
+            long revision;
+            lock (context.GetGate())
             {
-                var query = this.context.Entities.AsEnumerable();
-                foreach (var spec in specifications.SafeNull())
+                revision = context.GetRevision();
+                snapshot = context.CreateSnapshot();
+            }
+
+            var matches = snapshot.Entities.Where(entity => !IsDeleted(entity)).Select(entity => entity.Clone());
+            foreach (var specification in specifications.SafeNull())
+            {
+                matches = matches.Where(specification.ToPredicate());
+            }
+
+            var selection = this.FindAll(matches, options, cancellationToken).ToList();
+            var result = mutate((snapshot, selection));
+            if (result.IsFailure)
+            {
+                return Task.FromResult(Result<long>.Failure(result));
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            lock (context.GetGate())
+            {
+                if (context.GetRevision() != revision)
                 {
-                    query = query.Where(spec.ToPredicate());
+                    return Task.FromResult(Result<long>.Failure(new ConcurrencyError()));
                 }
 
-                var entities = query.ToList();
-                foreach (var entity in entities)
+                if (selection.Count > 0)
                 {
-                    this.context.TryRemove(entity.Id, out _);
+                    context.Publish(snapshot);
                 }
+            }
 
-                return Task.FromResult(Result<long>.Success(entities.Count));
-            }
-            finally
-            {
-                this.@lock.ExitWriteLock();
-            }
+            return Task.FromResult(Result<long>.Success(selection.Count));
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             return Task.FromResult(Result<long>.Failure(ex.GetFullMessage(), new ExceptionError(ex)));
         }
@@ -523,23 +619,25 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// </example>
     public Task<Result<TEntity>> FindOneAsync(object id, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        if (id == null)
+        cancellationToken.ThrowIfCancellationRequested();
+        if (NormalizeLookupId(id) is not { } key)
         {
-            return Task.FromResult(Result<TEntity>.Failure("Id cannot be null."));
+            return Task.FromResult(Result<TEntity>.Failure(new InvalidInputError("The entity ID is invalid.")));
         }
 
-        //this.@lock.EnterReadLock();
-        //try
-        //{
-        this.context.TryGet(id, out var entity);
+        this.CurrentContext.TryGet(key, out var entity);
 
-        return Task.FromResult(Result<TEntity>.SuccessIf(entity != null, entity, new NotFoundError()));
-        //}
-        //finally
-        //{
-        //    this.@lock.ExitReadLock();
-        //}
+        return Task.FromResult(Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError()));
     }
+
+    private static object NormalizeLookupId(object id) => id switch
+    {
+        TId => id,
+        string value when typeof(TId) == typeof(Guid) && Guid.TryParse(value, out var key) => key,
+        string value when typeof(TId) == typeof(int) && int.TryParse(value, out var key) => key,
+        string value when typeof(TId) == typeof(long) && long.TryParse(value, out var key) => key,
+        _ => null
+    };
 
     /// <summary>
     /// Finds a single entity matching the given specification.
@@ -562,7 +660,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     {
         var entity = (await this.FindAllAsync([specification], options, cancellationToken).AnyContext()).Value.FirstOrDefault();
 
-        return Result<TEntity>.SuccessIf(entity != null, entity, new NotFoundError());
+        return Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError());
     }
 
     /// <summary>
@@ -586,7 +684,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     {
         var entity = (await this.FindAllAsync(specifications, options, cancellationToken).AnyContext()).Value.FirstOrDefault();
 
-        return Result<TEntity>.SuccessIf(entity != null, entity, new NotFoundError());
+        return Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError());
     }
 
     /// <summary>
@@ -885,9 +983,15 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// ]]>
     /// </code>
     /// </example>
-    public async Task<Result<bool>> ExistsAsync(object id, CancellationToken cancellationToken = default)
+    public Task<Result<bool>> ExistsAsync(object id, CancellationToken cancellationToken = default)
     {
-        return await this.ExistsAsync(new Specification<TEntity>(e => e.Id.Equals(id)), null, cancellationToken).AnyContext();
+        cancellationToken.ThrowIfCancellationRequested();
+        if (NormalizeLookupId(id) is not { } key)
+        {
+            return Task.FromResult(Result<bool>.Failure(new InvalidInputError("The entity ID is invalid.")));
+        }
+
+        return Task.FromResult(Result<bool>.Success(this.CurrentContext.TryGet(key, out var entity) && !IsDeleted(entity)));
     }
 
     /// <summary>
@@ -978,7 +1082,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         //this.@lock.EnterReadLock();
         //try
         //{
-        var result = this.context.Entities.AsEnumerable();
+        var result = this.VisibleEntities();
         result = this.FindAll(result, null, cancellationToken);
 
         return Task.FromResult(Result<long>.Success(result.Count()));
@@ -1183,16 +1287,13 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// <example>
     /// <code>
     /// <![CDATA[
-    /// var provider = new InMemoryProvider<Customer, Guid>(loggerFactory, new InMemoryContext<Customer>());
     /// var result = await provider.BeginTransactionAsync();
-    /// if (result.IsSuccess) { var transaction = result.Value; /* Use transaction */ }
+    /// if (result.IsSuccess) { await provider.InsertAsync(customer); }
     /// ]]>
     /// </code>
     /// </example>
     public Task<Result<IDatabaseTransaction>> BeginTransactionAsync(CancellationToken cancellationToken = default)
-    {
-        return Task.FromResult(Result<IDatabaseTransaction>.Success());
-    }
+        => Task.FromResult(this.session.Begin(this, this.context, cancellationToken));
 
     /// <summary>
     /// Commits a transaction in the in-memory store.
@@ -1202,17 +1303,12 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// <example>
     /// <code>
     /// <![CDATA[
-    /// var provider = new InMemoryProvider<Customer, Guid>(loggerFactory, new InMemoryContext<Customer>());
-    /// var transactionResult = await provider.BeginTransactionAsync();
-    /// if (transactionResult.IsSuccess) { await provider.CommitAsync(); }
+    /// var result = await provider.CommitTransactionAsync();
     /// ]]>
     /// </code>
     /// </example>
     public Task<Result> CommitTransactionAsync(CancellationToken cancellationToken = default)
-    {
-        // In-memory provider does not require actual commit logic; transactions are simulated.
-        return Task.FromResult(Result.Success());
-    }
+        => Task.FromResult(this.session.Complete(this, commit: true, cancellationToken));
 
     /// <summary>
     /// Rolls back a transaction in the in-memory store.
@@ -1222,17 +1318,12 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     /// <example>
     /// <code>
     /// <![CDATA[
-    /// var provider = new InMemoryProvider<Customer, Guid>(loggerFactory, new InMemoryContext<Customer>());
-    /// var transactionResult = await provider.BeginTransactionAsync();
-    /// if (transactionResult.IsSuccess) { await provider.RollbackAsync(); }
+    /// var result = await provider.RollbackAsync();
     /// ]]>
     /// </code>
     /// </example>
     public Task<Result> RollbackAsync(CancellationToken cancellationToken = default)
-    {
-        // In-memory provider does not require actual rollback logic; transactions are simulated.
-        return Task.FromResult(Result.Success());
-    }
+        => Task.FromResult(this.session.Complete(this, commit: false, cancellationToken));
 
     private ResultPaged<TValue> FindPage<TValue>(
         IEnumerable<ISpecification<TEntity>> specifications,
@@ -1265,7 +1356,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
 
     private IEnumerable<TEntity> FindMatches(IEnumerable<ISpecification<TEntity>> specifications)
     {
-        var entities = this.context.Entities.AsEnumerable();
+        var entities = this.VisibleEntities();
         foreach (var specification in specifications.SafeNull())
         {
             entities = entities.Where(specification.ToPredicate());
@@ -1280,6 +1371,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         CancellationToken cancellationToken = default,
         bool applyPaging = true)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         //this.@lock.EnterReadLock();
         //try
         //{
@@ -1288,16 +1380,6 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         if (applyPaging && options?.Distinct?.Expression != null)
         {
             result = result.GroupBy(options.Distinct.Expression.Compile()).Select(g => g.FirstOrDefault());
-        }
-
-        if (applyPaging && options?.Skip.HasValue == true && options.Skip.Value > 0)
-        {
-            result = result.Skip(options.Skip.Value);
-        }
-
-        if (applyPaging && options?.Take.HasValue == true && options.Take.Value > 0)
-        {
-            result = result.Take(options.Take.Value);
         }
 
         if (options?.Distinct != null && options.Distinct.Expression == null)
@@ -1312,18 +1394,38 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         IOrderedEnumerable<TEntity> orderedResult = null;
         foreach (var order in (options?.Orders ?? []).Insert(options?.Order))
         {
+            var selector = order.Expression.Compile();
+            object Key(TEntity entity) => selector(entity) switch
+            {
+                EntityId<Guid> id => id.Value,
+                EntityId<int> id => id.Value,
+                EntityId<long> id => id.Value,
+                EntityId<string> id => id.Value,
+                var value => value
+            };
+
             orderedResult = orderedResult == null
                 ? order.Direction == OrderDirection.Ascending
-                    ? result.OrderBy(order.Expression.Compile())
-                    : result.OrderByDescending(order.Expression.Compile())
+                    ? result.OrderBy(Key)
+                    : result.OrderByDescending(Key)
                 : order.Direction == OrderDirection.Ascending
-                    ? orderedResult.ThenBy(order.Expression.Compile())
-                    : orderedResult.ThenByDescending(order.Expression.Compile());
+                    ? orderedResult.ThenBy(Key)
+                    : orderedResult.ThenByDescending(Key);
         }
 
         if (orderedResult != null)
         {
             result = orderedResult;
+        }
+
+        if (applyPaging && options?.Skip is > 0)
+        {
+            result = result.Skip(options.Skip.Value);
+        }
+
+        if (applyPaging && options?.Take is > 0)
+        {
+            result = result.Take(options.Take.Value);
         }
 
         return result;

@@ -14,6 +14,22 @@ using BridgingIT.DevKit.Domain.Model;
 /// <summary>Identifies ActiveEntity types when configuring BSON mappings without modifying Domain code.</summary>
 public static class LiteDbActiveEntityMapping
 {
+    /// <summary>Finds the BSON mapping for a CLR member by its case-sensitive name.</summary>
+    /// <param name="mapper">The entity mapper for the collection being queried or written.</param>
+    /// <param name="memberName">The CLR member name before any BSON field renaming.</param>
+    /// <returns>The member mapping, including its configured BSON field name.</returns>
+    /// <exception cref="LiteDbProviderException">The member has no mapping or is configured to be ignored.</exception>
+    /// <example>
+    /// <code>
+    /// var collection = database.GetCollection&lt;LedgerEntry&gt;("ledger_entries");
+    /// var mapping = LiteDbActiveEntityMapping.GetMappedMember(collection.EntityMapper, nameof(LedgerEntry.Deleted));
+    /// var deletionField = mapping.FieldName;
+    /// </code>
+    /// </example>
+    public static MemberMapper GetMappedMember(EntityMapper mapper, string memberName) =>
+        mapper.Members.FirstOrDefault(member => member.MemberName == memberName && !member.IsIgnore)
+        ?? throw new LiteDbProviderException(new InvalidOperationError($"LiteDB requires a mapping for '{memberName}'."));
+
     /// <summary>Checks whether the type inherits from ActiveEntity.</summary>
     /// <param name="type">The type to inspect.</param>
     /// <returns>True for an ActiveEntity type or subclass.</returns>
@@ -76,6 +92,11 @@ public static class LiteDbActiveEntityMapping<TId>
         if (id is null)
         {
             throw new LiteDbProviderException(new InvalidInputError("An identifier is required."));
+        }
+
+        if (id is not TId && id is EntityId<Guid> or EntityId<int> or EntityId<long> or EntityId<string>)
+        {
+            throw new LiteDbProviderException(new InvalidInputError($"Expected an identifier of type '{typeof(TId).Name}'."));
         }
 
         var value = id is TId && Value is not null ? Value.GetValue(id) : id;

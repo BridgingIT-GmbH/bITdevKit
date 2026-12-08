@@ -63,10 +63,19 @@ public class LedgerAddress
     public string City { get; set; }
 }
 
+/// <summary>Exercises generated GUID keys and query ordering across providers.</summary>
+/// <example><code>var entry = new TypedLedgerEntry { Id = TypedLedgerEntryId.Create() };</code></example>
+[ActiveEntityFeatures(ActiveEntityFeatures.QueryDsl)]
 [TypedEntityId<Guid>]
 public partial class TypedLedgerEntry : ActiveEntity<TypedLedgerEntry, TypedLedgerEntryId>
 {
+    /// <summary>Gets or sets the entry's selection group.</summary>
+    /// <example><code>entry.Name = "open";</code></example>
     public string Name { get; set; }
+
+    /// <summary>Gets or sets the sort key within a group.</summary>
+    /// <example><code>entry.Rank = 20;</code></example>
+    public int Rank { get; set; }
 }
 
 [TypedEntityId<int>]
@@ -81,18 +90,28 @@ public partial class LongLedgerEntry : ActiveEntity<LongLedgerEntry, LongLedgerE
     public string Name { get; set; }
 }
 
+[TypedEntityId<string>]
 public partial class StringLedgerEntry : ActiveEntity<StringLedgerEntry, StringLedgerEntryId>
 {
     public string Name { get; set; }
 }
 
-// The current string-ID generator emits duplicate conversions. Exercise its public ID shape without changing it.
-public class StringLedgerEntryId : EntityId<string>
+/// <summary>Exercises handwritten string identities alongside the source-generated model.</summary>
+/// <example><code>var entry = new HandwrittenStringLedgerEntry();</code></example>
+public class HandwrittenStringLedgerEntry : ActiveEntity<HandwrittenStringLedgerEntry, HandwrittenStringLedgerEntryId>;
+
+/// <summary>A handwritten string identity with the provider's required factory shape.</summary>
+/// <example><code>var id = HandwrittenStringLedgerEntryId.Create("ledger-1");</code></example>
+public class HandwrittenStringLedgerEntryId : EntityId<string>
 {
+    /// <inheritdoc />
     public override string Value { get; protected set; }
 
-    public static StringLedgerEntryId Create(string value) => new() { Value = value };
+    /// <summary>Wraps the supplied string identity.</summary>
+    /// <example><code>var id = HandwrittenStringLedgerEntryId.Create("ledger-1");</code></example>
+    public static HandwrittenStringLedgerEntryId Create(string value) => new() { Value = value };
 
+    /// <inheritdoc />
     protected override IEnumerable<object> GetAtomicValues() => [this.Value];
 }
 

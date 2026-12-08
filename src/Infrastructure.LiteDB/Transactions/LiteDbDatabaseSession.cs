@@ -20,6 +20,7 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
     private readonly SemaphoreSlim operation = new(1, 1);
     private readonly AsyncLocal<object> operationToken = new();
     private readonly Dictionary<IConcurrency, Guid> versions = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<IEntity, object> identities = new(ReferenceEqualityComparer.Instance);
     private readonly List<Action> committed = [];
     private object activeToken;
     private bool reserved;
@@ -98,6 +99,16 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
         }
 
         this.versions.TryAdd(entity, entity.ConcurrencyVersion);
+    }
+
+    internal void TrackIdentity(IEntity entity)
+    {
+        if (!this.nativeTransaction)
+        {
+            throw new LiteDbProviderException(new InvalidOperationError("Identity tracking requires a native write transaction."));
+        }
+
+        this.identities.TryAdd(entity, entity.Id);
     }
 
     /// <summary>Executes a result-producing provider operation under session ownership and commits a standalone write on success.</summary>
@@ -284,7 +295,7 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
             this.explicitTransaction = false;
             this.failed = false;
         }
-        catch (Exception exception)
+        catch (Exception exception) when (this.explicitTransaction)
         {
             this.failed = true;
             try { await this.AbortNativeAsync().ConfigureAwait(false); }
@@ -348,6 +359,7 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
 
         this.nativeTransaction = false;
         this.versions.Clear();
+        this.identities.Clear();
         var acknowledgements = this.committed.ToArray();
         this.committed.Clear();
         this.Release();
@@ -366,14 +378,25 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
         finally
         {
             this.nativeTransaction = false;
-            foreach (var entry in this.versions)
+            try
             {
-                entry.Key.ConcurrencyVersion = entry.Value;
-            }
+                foreach (var entry in this.versions)
+                {
+                    entry.Key.ConcurrencyVersion = entry.Value;
+                }
 
-            this.versions.Clear();
-            this.committed.Clear();
-            this.Release();
+                foreach (var entry in this.identities)
+                {
+                    entry.Key.Id = entry.Value;
+                }
+            }
+            finally
+            {
+                this.versions.Clear();
+                this.identities.Clear();
+                this.committed.Clear();
+                this.Release();
+            }
         }
     }
 

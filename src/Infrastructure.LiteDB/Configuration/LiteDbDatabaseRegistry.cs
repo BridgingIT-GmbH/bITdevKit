@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Records database ownership and entity mappings while the service collection is being configured.</summary>
 /// <remarks>Registration is a single-threaded startup operation. Each database freezes its mappings when an owner is first resolved.</remarks>
+/// <example><code>var registration = LiteDbDatabaseRegistry.GetOrAdd(services).Get("default");</code></example>
 public sealed class LiteDbDatabaseRegistry
 {
     private readonly Dictionary<string, Registration> registrations = new(StringComparer.Ordinal);
@@ -70,13 +71,21 @@ public sealed class LiteDbDatabaseRegistry
         ? registration
         : throw new InvalidOperationException($"LiteDB database '{name}' is not registered.");
 
+    /// <summary>Checks whether the registry created a mapper using only the built-in ActiveEntity mappings.</summary>
+    /// <example><code>var usesDefaults = LiteDbDatabaseRegistry.UsesDefaultMapping(database.Mapper);</code></example>
+    public static bool UsesDefaultMapping(BsonMapper mapper) =>
+        mapper is DefaultDatabaseMapper && mapper.OnDeserialization is null;
+
+    private sealed class DefaultDatabaseMapper : BsonMapper;
+
     /// <summary>Holds a connection snapshot and the mappings for one named database.</summary>
     /// <param name="connection">The parsed connection settings to snapshot.</param>
     /// <param name="configure">Optional application mappings applied after provider mappings.</param>
+    /// <example><code>var registration = new LiteDbDatabaseRegistry.Registration(new ConnectionString(":memory:"), null);</code></example>
     public sealed class Registration(ConnectionString connection, Action<BsonMapper> configure)
     {
         private readonly string connectionString = connection?.ToStringWithPassword() ?? throw new ArgumentNullException(nameof(connection));
-        private readonly Dictionary<(Type Type, string Feature), (string Collection, Action<BsonMapper> Configure)> entities = [];
+        private readonly Dictionary<(Type Type, string Feature), (string Collection, Action<BsonMapper> Configure, bool UsesDefaultMapping)> entities = [];
         private bool frozen;
 
         /// <summary>Gets an independent copy of the connection settings, including its password. Its diagnostic ToString redacts the password.</summary>
@@ -89,7 +98,19 @@ public sealed class LiteDbDatabaseRegistry
         /// <exception cref="InvalidOperationException">The registration has already frozen its mappings.</exception>
         /// <exception cref="ArgumentException">The type or collection conflicts with another mapping.</exception>
         /// <param name="feature">The feature owning this entity collection.</param>
-        public void AddEntity(Type type, string collection, Action<BsonMapper> mapping, string feature = "ActiveEntity")
+        public void AddEntity(Type type, string collection, Action<BsonMapper> mapping, string feature = "ActiveEntity") =>
+            this.AddEntity(type, collection, mapping, feature, usesDefaultMapping: false);
+
+        /// <summary>Registers an ActiveEntity collection with the provider's standard identifier mapping.</summary>
+        /// <typeparam name="TEntity">The stored entity type.</typeparam>
+        /// <typeparam name="TId">The primitive or typed entity identifier.</typeparam>
+        /// <param name="collection">The unique collection name.</param>
+        /// <example><code>registration.AddActiveEntity&lt;LedgerEntry, LedgerEntryId&gt;("ledger");</code></example>
+        public void AddActiveEntity<TEntity, TId>(string collection)
+            where TEntity : class, BridgingIT.DevKit.Domain.Model.IEntity =>
+            this.AddEntity(typeof(TEntity), collection, LiteDbActiveEntityMapping<TId>.Configure, "ActiveEntity", usesDefaultMapping: true);
+
+        private void AddEntity(Type type, string collection, Action<BsonMapper> mapping, string feature, bool usesDefaultMapping)
         {
             ArgumentNullException.ThrowIfNull(type);
             ArgumentException.ThrowIfNullOrWhiteSpace(collection);
@@ -110,7 +131,7 @@ public sealed class LiteDbDatabaseRegistry
                 throw new ArgumentException("An entity type cannot have two LiteDB collection mappings in one database.", nameof(type));
             }
 
-            this.entities[key] = (collection, mapping);
+            this.entities[key] = (collection, mapping, usesDefaultMapping);
         }
 
         /// <summary>Finds the entity collection registered by a persistence feature.</summary>
@@ -128,10 +149,13 @@ public sealed class LiteDbDatabaseRegistry
         /// <summary>Freezes mapping registration and creates a private mapper with provider and application mappings.</summary>
         /// <returns>A new mapper that excludes ActiveEntity pending events.</returns>
         /// <remarks>A configuration failure does not cache a partial mapper. A later owner construction can retry.</remarks>
+        /// <example><code>var mapper = registration.CreateMapper();</code></example>
         public BsonMapper CreateMapper()
         {
             this.frozen = true;
-            var mapper = new BsonMapper();
+            var mapper = configure is null && this.entities.Values.All(entity => entity.UsesDefaultMapping)
+                ? new DefaultDatabaseMapper()
+                : new BsonMapper();
             mapper.ResolveMember += (type, member, mapped) =>
             {
                 if (member.Name == "DomainEvents" && (LiteDbActiveEntityMapping.IsActiveEntity(type) || typeof(BridgingIT.DevKit.Domain.Model.IAggregateRoot).IsAssignableFrom(type)))

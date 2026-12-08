@@ -37,6 +37,11 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
 
             var updates = new EntityUpdateSet<TEntity>();
             set?.Invoke(updates);
+            if (updates.AssignsProperty(nameof(IEntity.Id)))
+            {
+                throw new LiteDbProviderException(new InvalidInputError("Set updates cannot change entity identities."));
+            }
+
             var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, options, false, cancellationToken), cancellationToken).ConfigureAwait(false);
             var operationId = Guid.NewGuid();
             long affected = 0;

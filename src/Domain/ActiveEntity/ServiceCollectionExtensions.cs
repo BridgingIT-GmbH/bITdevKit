@@ -8,6 +8,8 @@ namespace Microsoft.Extensions.DependencyInjection;
 using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Domain.Model;
 
+/// <summary>Registers Active Entity types for dependency injection.</summary>
+/// <example><code>services.AddActiveEntity(c => c.For&lt;Order, Guid&gt;().UseInMemoryProvider());</code></example>
 public static partial class ServiceCollectionExtensions
 {
     /// <summary>
@@ -16,16 +18,14 @@ public static partial class ServiceCollectionExtensions
     /// <param name="services">The service collection to configure.</param>
     /// <param name="configure">The configuration action for Active Entities.</param>
     /// <returns>The service collection for further configuration.</returns>
+    /// <remarks>Defaults on the builder apply to the entities declared in that callback.</remarks>
     /// <example>
     /// <code>
-    /// services.AddActiveEntity(cfg =>
+    /// services.AddActiveEntity(c =>
     /// {
-    ///     cfg.For&lt;Customer, CustomerId&gt;()
-    ///         .UseEntityFrameworkProvider&lt;AppDbContext&gt;()
-    ///         .AddLoggingBehavior();
-    ///     cfg.For&lt;Order, OrderId&gt;()
-    ///         .UseInMemoryProvider()
-    ///         .AddDomainEventPublishingBehavior();
+    ///     c.For&lt;Customer, CustomerId&gt;();
+    ///     c.For&lt;Order, OrderId&gt;().AddDomainEventPublishingBehavior();
+    ///     c.UseInMemoryProvider().AddLoggingBehavior();
     /// });
     /// </code>
     /// </example>
@@ -52,10 +52,9 @@ public static partial class ServiceCollectionExtensions
     /// </remarks>
     /// <example>
     /// <code>
-    /// services.AddActiveEntity&lt;Customer, CustomerId&gt;()
-    ///     .WithInMemoryProvider()
-    ///     .WithBehavior&lt;ActiveEntityEntityLoggingBehavior&lt;Customer&gt;&gt;()
-    ///     .Build();
+    /// var builder = services.AddActiveEntity&lt;Customer, CustomerId&gt;();
+    /// builder.Configurator.UseInMemoryProvider().AddLoggingBehavior();
+    /// builder.Build();
     /// </code>
     /// </example>
     public static ActiveEntityBuilder<TEntity, TId> AddActiveEntity<TEntity, TId>(this IServiceCollection services)

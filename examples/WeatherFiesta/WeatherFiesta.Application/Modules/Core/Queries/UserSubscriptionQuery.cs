@@ -8,6 +8,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 /// <summary>
 /// Query to retrieve the current user's subscription, auto-creating a Free plan on first access.
 /// </summary>
+/// <example><code>var result = await requester.SendAsync(new UserSubscriptionQuery());</code></example>
 [Query]
 [HandlerTimeout(5000)]
 public partial class UserSubscriptionQuery
@@ -16,11 +17,12 @@ public partial class UserSubscriptionQuery
     private async Task<Result<UserSubscriptionModel>> HandleAsync(
         IMapper mapper,
         ICurrentUserAccessor currentUserAccessor,
+        UserSubscriptionService subscriptionService,
         CancellationToken cancellationToken)
     {
         var userId = currentUserAccessor.UserId;
 
-        var subscriptionResult = await this.GetOrCreateSubscriptionAsync(userId, cancellationToken);
+        var subscriptionResult = await subscriptionService.GetOrCreateActiveAsync(userId, cancellationToken);
         if (subscriptionResult.IsFailure)
         {
             return subscriptionResult.Wrap<UserSubscriptionModel>();
@@ -29,46 +31,5 @@ public partial class UserSubscriptionQuery
         var subscription = subscriptionResult.Value;
         var model = mapper.Map<UserSubscription, UserSubscriptionModel>(subscription);
         return Result<UserSubscriptionModel>.Success(model);
-    }
-
-    private async Task<Result<UserSubscription>> GetOrCreateSubscriptionAsync(string userId, CancellationToken cancellationToken)
-    {
-        var result = await UserSubscription.FindAllAsync(new SubscriptionByUserSpecification(userId), null, cancellationToken);
-        if (result.IsFailure)
-        {
-            return Result<UserSubscription>.Failure(result);
-        }
-
-        var subscriptions = result.Value;
-        if (subscriptions.Any())
-        {
-            var subscription = subscriptions
-                .OrderBy(s => s.AuditState.IsDeleted())
-                .ThenBy(s => s.StartDate)
-                .First();
-
-            if (subscription.AuditState.IsDeleted())
-            {
-                subscription.Reactivate();
-                var updateResult = await subscription.UpsertAsync(cancellationToken);
-                if (updateResult.IsFailure)
-                {
-                    return updateResult.Wrap<UserSubscription>();
-                }
-
-                subscription = updateResult.Value.entity;
-            }
-
-            if (!subscription.IsActive)
-            {
-                return Result<UserSubscription>.Failure(new DomainPolicyError(["Subscription is not active."]));
-            }
-
-            return Result<UserSubscription>.Success(subscription);
-        }
-
-        var newSubscription = UserSubscription.CreateFree(userId);
-        var insertResult = await newSubscription.InsertAsync(cancellationToken);
-        return insertResult;
     }
 }

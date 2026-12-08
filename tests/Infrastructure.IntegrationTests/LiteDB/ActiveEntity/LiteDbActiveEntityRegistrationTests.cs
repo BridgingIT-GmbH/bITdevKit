@@ -10,8 +10,48 @@ using BridgingIT.DevKit.Infrastructure.LiteDb;
 using Microsoft.Extensions.DependencyInjection;
 
 [Collection(nameof(LiteDbActiveEntityTestCollection))]
+/// <summary>Verifies LiteDB database and Active Entity registration rules.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~LiteDbActiveEntityRegistrationTests</code></example>
 public class LiteDbActiveEntityRegistrationTests
 {
+    /// <summary>Uses the callback's named database and honors an explicit provider override.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~UseLiteDbProvider_CallbackDefault_UsesNamedDatabase</code></example>
+    [Fact]
+    public async Task UseLiteDbProvider_CallbackDefault_UsesNamedDatabase()
+    {
+        global::LiteDB.LiteDBPragmas.I_AM_AWARE_MY_DATABASE_BREAKS_WHEN_I_USE_THIS();
+        var services = new ServiceCollection().AddLogging();
+        services.AddLiteDbDatabase(o => o.ConnectionString = ":memory:");
+        services.AddLiteDbDatabase("archive", o => o.ConnectionString = ":memory:");
+        services.AddActiveEntity(c =>
+        {
+            c.For<LedgerEntry, Guid>();
+            c.UseLiteDbProvider();
+        });
+        services.AddActiveEntity(c =>
+        {
+            c.For<LedgerItem<Guid>, Guid>();
+            c.For<LedgerItem<int>, int>().UseInMemoryProvider();
+            c.UseLiteDbProvider("archive");
+        });
+        await using var root = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+        await using var scope = root.CreateAsyncScope();
+        var sut = scope.ServiceProvider;
+        var current = sut.GetRequiredService<IActiveEntityEntityProvider<LedgerEntry, Guid>>();
+        var archive = sut.GetRequiredService<IActiveEntityEntityProvider<LedgerItem<Guid>, Guid>>();
+        var archived = new LedgerItem<Guid> { Name = "Archived" };
+
+        (await archive.InsertAsync(archived)).IsSuccess.ShouldBeTrue();
+
+        current.TransactionIdentity.ShouldBeSameAs(ActiveEntityContextScope.GetTransactionIdentity(
+            sut.GetRequiredKeyedService<LiteDbDatabaseSession>("default")));
+        archive.TransactionIdentity.ShouldBeSameAs(ActiveEntityContextScope.GetTransactionIdentity(
+            sut.GetRequiredKeyedService<LiteDbDatabaseSession>("archive")));
+        (await archive.FindOneAsync(archived.Id)).Value.Name.ShouldBe("Archived");
+        sut.GetRequiredService<IActiveEntityEntityProvider<LedgerItem<int>, int>>()
+            .ShouldBeOfType<ActiveEntityInMemoryProvider<LedgerItem<int>, int>>();
+    }
+
     [Fact]
     public void Registration_DuplicateNamesFilesAndSharedMode_AreRejected()
     {

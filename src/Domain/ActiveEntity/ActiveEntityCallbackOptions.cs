@@ -17,6 +17,10 @@ using BridgingIT.DevKit.Domain.Model;
 public class ActiveEntityCallbackOptions<TEntity, TId>
     where TEntity : class, IEntity
 {
+    /// <summary>Gets or sets the behaviors that stage changes together with this write.</summary>
+    /// <example><code>callbacks.TransactionalBehaviors = [outboxBehavior];</code></example>
+    public IReadOnlyList<IActiveEntityTransactionalBehavior<TEntity>> TransactionalBehaviors { get; set; } = [];
+
     /// <summary>
     /// Gets or sets the callback invoked before the insert operation.
     /// </summary>

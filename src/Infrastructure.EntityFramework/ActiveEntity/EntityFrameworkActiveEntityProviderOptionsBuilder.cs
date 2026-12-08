@@ -12,6 +12,7 @@ using static BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMerge
 /// </summary>
 /// <typeparam name="TContext">The context type.</typeparam>
 /// <typeparam name="TEntity">The entity type.</typeparam>
+/// <example><code>var options = new EntityFrameworkActiveEntityProviderOptionsBuilder&lt;OrdersDbContext, Order&gt;().GenericMergeStrategy().Build();</code></example>
 public class EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity>
     : OptionsBuilderBase<EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>, EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity>>
     where TEntity : class, IEntity
@@ -54,25 +55,28 @@ public class EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity
     }
 
     /// <summary>
-    /// Executes the options) operation.
+    /// Enables the generic graph merge for updates to this entity.
     /// </summary>
-    /// <param name="options">The options controlling the operation.</param>
-    /// <returns>The result of the operation.</returns>
+    /// <param name="options">Merge depth, navigation exclusions, and logging options.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>builder.GenericMergeStrategy(new() { MaxDepth = 1 });</code></example>
     public EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity> GenericMergeStrategy(Options options = null)
     {
-        this.Target.MergeStrategy = (ctx, entity, ct) =>
-            MergeAsync(ctx, entity, options ?? new(), ct);
+        // The provider applies its concurrency policy to the root after the merge.
+        this.Target.MergeStrategy = (ctx, entity, ct) => MergeAsync(ctx, entity, options ?? new(),
+            depth => depth > 0 && this.Target.EnableOptimisticConcurrency ? this.Target.VersionGenerator() : null, allowInsert: false, ct);
 
         return this;
     }
 
     /// <summary>
-    /// Executes the merge strategy operation.
+    /// Configures a custom strategy for merging updates into the tracked graph.
     /// </summary>
-    /// <param name="strategy">The strategy used by the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <param name="strategy">An asynchronous strategy that returns the merged entity or a failure that rejects the update.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>builder.MergeStrategy(MergeOrderAsync);</code></example>
     public EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity> MergeStrategy(
-        Func<TContext, TEntity, CancellationToken, Task<TEntity>> strategy)
+        Func<TContext, TEntity, CancellationToken, Task<Result<TEntity>>> strategy)
     {
         this.Target.MergeStrategy = strategy;
 

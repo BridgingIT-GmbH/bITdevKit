@@ -11,8 +11,19 @@ using System.Globalization;
 ///     Represents an audit state which captures the creation, update, deactivation, and deletion details
 ///     of an entity. This includes timestamps, user information, descriptions, and reasons for changes.
 /// </summary>
+/// <example><code>var before = customer.AuditState.Copy();</code></example>
 public class AuditState
 {
+    /// <summary>Copies the audit values so an operation can restore them after a rollback.</summary>
+    /// <example><code>var before = customer.AuditState.Copy();</code></example>
+    public AuditState Copy()
+    {
+        var copy = (AuditState)this.MemberwiseClone();
+        copy.UpdatedReasons = this.UpdatedReasons?.ToArray();
+        copy.DeactivatedReasons = this.DeactivatedReasons?.ToArray();
+        return copy;
+    }
+
     /// <summary>
     ///     Gets the identity of the user who created this entity.
     /// </summary>
@@ -168,6 +179,16 @@ public class AuditState
         {
             this.CreatedDescription = description;
         }
+    }
+
+    /// <summary>Copies the creation metadata from the stored audit state before an update.</summary>
+    /// <example><code>entry.AuditState.PreserveCreationFrom(storedEntry.AuditState);</code></example>
+    public void PreserveCreationFrom(AuditState stored)
+    {
+        ArgumentNullException.ThrowIfNull(stored);
+        this.CreatedDate = stored.CreatedDate;
+        this.CreatedBy = stored.CreatedBy;
+        this.CreatedDescription = stored.CreatedDescription;
     }
 
     /// <summary>

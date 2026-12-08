@@ -51,6 +51,7 @@ public class UserSubscriptionEntityTypeConfiguration : IEntityTypeConfiguration<
         builder.HasIndex(x => x.UserId)
             .IsUnique();
 
+        builder.Ignore(entity => entity.Deleted);
         builder.OwnsOneAuditState();
     }
 }

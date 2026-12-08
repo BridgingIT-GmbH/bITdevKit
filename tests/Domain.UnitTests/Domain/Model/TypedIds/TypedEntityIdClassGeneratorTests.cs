@@ -8,39 +8,32 @@ namespace BridgingIT.DevKit.Domain.UnitTests.Domain.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
+/// <summary>Verifies that annotated DevKit models compile with their generated entity IDs.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~TypedEntityIdClassGeneratorTests</code></example>
 [UnitTest("Domain")]
 public class TypedEntityIdClassGeneratorTests
 {
+    /// <summary>Verifies the factories and conversions for a generated GUID ID.</summary>
+    /// <example><code>[TypedEntityId&lt;Guid&gt;] public class User : Entity&lt;UserId&gt; { }</code></example>
     [Fact]
     public void GenerateIdClass_ForValidEntityWithGuid_ShouldGenerateCorrectCode()
     {
         // Arrange
-        const string source = @"
-using System;
-using BridgingIT.DevKit.Domain;
+        const string source = """
+            using System;
+            using BridgingIT.DevKit.Domain.Model;
 
-[AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
-public class TypedEntityIdAttribute<TId> : Attribute { }
-
-public interface IEntity { }
-
-[TypedEntityId<Guid>]
-public class User : IEntity
-{
-    public string Name { get; set; }
-}
-";
-        var (compilation, generator) = this.GetGeneratorAndCompilation(source);
+            [TypedEntityId<Guid>]
+            public class User : Entity<UserId>
+            {
+                public string Name { get; set; }
+            }
+            """;
 
         // Act
-        GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-        driver = driver.RunGenerators(compilation);
+        var generatedCode = CompileAndGetGeneratedCode(source);
 
         // Assert
-        var result = driver.GetRunResult().Results.Single();
-        var generatedCode = result.GeneratedSources.Single().SourceText.ToString();
-        Assert.NotEmpty(result.GeneratedSources);
-
         Assert.Contains("public partial class UserId : EntityId<Guid>", generatedCode);
         Assert.Contains("public static UserId Create()", generatedCode);
         Assert.Contains("public static UserId Create(Guid id)", generatedCode);
@@ -50,36 +43,26 @@ public class User : IEntity
         Assert.Contains("public static implicit operator UserId(Guid id) => Create(id);", generatedCode);
     }
 
+    /// <summary>Verifies the factories and conversions for a generated integer ID.</summary>
+    /// <example><code>[TypedEntityId&lt;int&gt;] public class Order : Entity&lt;OrderId&gt; { }</code></example>
     [Fact]
     public void GenerateIdClass_ForValidEntityWithInt_ShouldGenerateCorrectCode()
     {
         // Arrange
-        const string source = @"
-using System;
-using BridgingIT.DevKit.Domain;
+        const string source = """
+            using BridgingIT.DevKit.Domain.Model;
 
-[AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
-public class TypedEntityIdAttribute<TId> : Attribute { }
-
-public interface IEntity { }
-
-[TypedEntityId<int>]
-public class Order : IEntity
-{
-    public decimal Amount { get; set; }
-}
-";
-        var (compilation, generator) = this.GetGeneratorAndCompilation(source);
+            [TypedEntityId<int>]
+            public class Order : Entity<OrderId>
+            {
+                public decimal Amount { get; set; }
+            }
+            """;
 
         // Act
-        GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-        driver = driver.RunGenerators(compilation);
+        var generatedCode = CompileAndGetGeneratedCode(source);
 
         // Assert
-        var result = driver.GetRunResult().Results.Single();
-        var generatedCode = result.GeneratedSources.Single().SourceText.ToString();
-
-        Assert.NotEmpty(result.GeneratedSources);
         Assert.Contains("public partial class OrderId : EntityId<Int32>", generatedCode);
         Assert.Contains("public static OrderId Create(Int32 id)", generatedCode);
         Assert.Contains("public static OrderId Create(string id)", generatedCode);
@@ -88,87 +71,75 @@ public class Order : IEntity
         Assert.Contains("public static implicit operator OrderId(Int32 id) => Create(id);", generatedCode);
     }
 
+    /// <summary>Verifies that the generator can extend a partial ID declaration.</summary>
+    /// <example><code>[TypedEntityId&lt;Guid&gt;] public partial class ProductId { }</code></example>
     [Fact]
     public void GenerateIdClass_ForNonEntityClass_ShouldGenerateId()
     {
         // Arrange
-        const string source = @"
-using System;
-using BridgingIT.DevKit.Domain;
+        const string source = """
+            using System;
+            using BridgingIT.DevKit.Domain.Model;
 
-[TypedEntityId<Guid>]
-public partial class ProductId
-{
-}
-";
-        var (compilation, generator) = this.GetGeneratorAndCompilation(source);
+            [TypedEntityId<Guid>]
+            public partial class ProductId
+            {
+            }
+            """;
 
         // Act
-        GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-        driver = driver.RunGenerators(compilation);
+        var generatedCode = CompileAndGetGeneratedCode(source);
 
         // Assert
-        var result = driver.GetRunResult()
-            .Results.Single();
-        var generatedCode = result.GeneratedSources.Single()
-            .SourceText.ToString();
-
-        Assert.NotEmpty(result.GeneratedSources);
         Assert.Contains("public partial class ProductId : EntityId<Guid>", generatedCode);
     }
 
+    /// <summary>Verifies ID generation for a model that inherits through a DevKit entity base class.</summary>
+    /// <example><code>[TypedEntityId&lt;Guid&gt;] public class Product : BaseEntity { }</code></example>
     [Fact]
     public void GenerateIdClass_ForIndirectEntityImplementation_ShouldGenerateCorrectCode()
     {
         // Arrange
-        const string source = @"
-using System;
-using BridgingIT.DevKit.Domain;
+        const string source = """
+            using System;
+            using BridgingIT.DevKit.Domain.Model;
 
-[AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
-public class TypedEntityIdAttribute<TId> : Attribute { }
+            public abstract class BaseEntity : Entity<ProductId> { }
 
-public interface IEntity { }
-public abstract class BaseEntity : IEntity { }
-
-[TypedEntityId<Guid>]
-public class Product : BaseEntity
-{
-    public string Name { get; set; }
-}
-";
-        var (compilation, generator) = this.GetGeneratorAndCompilation(source);
+            [TypedEntityId<Guid>]
+            public class Product : BaseEntity
+            {
+                public string Name { get; set; }
+            }
+            """;
 
         // Act
-        GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-        driver = driver.RunGenerators(compilation);
+        var generatedCode = CompileAndGetGeneratedCode(source);
 
         // Assert
-        var result = driver.GetRunResult().Results.Single();
-        var generatedCode = result.GeneratedSources.Single().SourceText.ToString();
-
         Assert.Contains("public partial class ProductId : EntityId<Guid>", generatedCode);
         Assert.Contains("public static ProductId Create()", generatedCode);
         Assert.Contains("public static ProductId Create(Guid id)", generatedCode);
         Assert.Contains("public static ProductId Create(string id)", generatedCode);
     }
 
-    private (Compilation, ISourceGenerator) GetGeneratorAndCompilation(string source)
+    private static string CompileAndGetGeneratedCode(string source)
     {
-        var syntaxTree = CSharpSyntaxTree.ParseText(source);
-        var references = new[]
-        {
-            MetadataReference.CreateFromFile(typeof(object).Assembly.Location), MetadataReference.CreateFromFile(typeof(Attribute).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(TypedEntityIdClassGenerator).Assembly.Location)
-        };
-
-        var compilation = CSharpCompilation.Create("TestAssembly",
-            [syntaxTree],
-            references,
+        var trustedAssemblies = (string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES");
+        var references = trustedAssemblies.Split(Path.PathSeparator).Distinct()
+            .Select(path => MetadataReference.CreateFromFile(path));
+        var input = CSharpCompilation.Create("TypedEntityIdConsumer", [CSharpSyntaxTree.ParseText(source)], references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
-        var generator = new TypedEntityIdClassGenerator();
+        var driver = CSharpGeneratorDriver.Create(new TypedEntityIdClassGenerator())
+            .RunGeneratorsAndUpdateCompilation(input, out var output, out var diagnostics);
 
-        return (compilation, generator);
+        using var assembly = new MemoryStream();
+        var result = output.Emit(assembly);
+        var errors = diagnostics.Concat(result.Diagnostics).Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
+        Assert.Empty(errors);
+
+        var generatorResult = Assert.Single(driver.GetRunResult().Results);
+        return Assert.Single(generatorResult.GeneratedSources).SourceText.ToString();
     }
 }

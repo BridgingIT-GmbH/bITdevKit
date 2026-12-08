@@ -8,7 +8,11 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.LiteDB.ActiveEntity;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using NSubstitute;
 
+/// <summary>Verifies the public ActiveEntity behavior pipeline against LiteDB.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~LiteDbActiveEntityPipelineTests</code></example>
 [Collection(nameof(LiteDbActiveEntityTestCollection))]
 public class LiteDbActiveEntityPipelineTests
 {
@@ -41,18 +45,29 @@ public class LiteDbActiveEntityPipelineTests
         finally { LedgerEntry.CallbackStages.Value = null; }
     }
 
+    /// <summary>Verifies event publication, removal of pending events, and redacted diagnostics.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~InsertAsync_ExistingDomainEventBehavior</code></example>
     [Fact]
     public async Task InsertAsync_ExistingDomainEventBehavior_PublishesWithoutStorageOfPendingEvents()
     {
+        var logger = Substitute.For<ILogger>();
+        var loggerFactory = Substitute.For<ILoggerFactory>();
+        loggerFactory.CreateLogger(Arg.Any<string>()).Returns(logger);
         await using var host = new LiteDbActiveEntityTestHost(configureServices: services =>
             services.AddSingleton<IActiveEntityBehavior<LedgerEntry>>(new ActiveEntityDomainEventPublishingBehavior<LedgerEntry, Guid>(
+                loggerFactory: loggerFactory,
                 options: new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false })));
         using var global = host.ActivateGlobal();
-        var entry = new LedgerEntry();
+        var entry = new LedgerEntry { Id = Guid.NewGuid() };
         entry.RegisterDomainEvent(new LedgerEvent());
         (await entry.InsertAsync()).IsSuccess.ShouldBeTrue();
         entry.DomainEvents.ShouldBeEmpty();
         (await LedgerEntry.FindOneAsync(entry.Id)).Value.DomainEvents.ShouldBeEmpty();
+
+        var messages = logger.ReceivedCalls().Where(call => call.GetMethodInfo().Name == nameof(ILogger.Log))
+            .Select(call => call.GetArguments()[2].ToString()).ToArray();
+        messages.ShouldContain(message => message.Contains("publishing domain events") && message.Contains(nameof(LedgerEntry)));
+        messages.ShouldAllBe(message => !message.Contains(entry.Id.ToString()));
     }
 
     private sealed class Recorder(List<string> stages, bool reject) : ActiveEntityBehaviorBase<LedgerEntry>

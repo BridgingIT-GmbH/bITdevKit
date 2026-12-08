@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests;
 
 using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 using BridgingIT.DevKit.Application.Caching;
+using Microsoft.Extensions.Configuration;
 
 /// <summary>
 /// SQL Server-backed application test host for direct requester tests.
@@ -45,13 +46,7 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
 
         services.AddOptions();
         services.AddNoOpAuditContext();
-        services.Configure<CoreModuleConfiguration>(options =>
-        {
-            options.ConnectionStrings = new Dictionary<string, string> { ["Default"] = connectionString };
-        });
-
-        services.AddDbContext<CoreDbContext>(options => options.UseSqlServer(connectionString));
-        services.AddScoped<IDbContextResolver, DbContextResolver>();
+        RegisterCoreModule(services, connectionString);
 
         services.AddMapping().WithMapster<CoreModuleMapperRegister>();
         services.AddRequester()
@@ -75,20 +70,24 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
             .WithBehavior(typeof(RetryPipelineBehavior<,>))
             .WithBehavior(typeof(TimeoutPipelineBehavior<,>));
 
-        services.AddActiveEntities();
-
-        services.AddApplicationCaching()
-            .WithValueContract<CitySuggestionModel[]>(CitySuggestionService.CollectionName)
-            .WithCollection<CitySuggestionModel[]>(CitySuggestionService.CollectionName, collection => collection
-                .UseContract(CitySuggestionService.CollectionName));
-        services.AddScoped<CitySuggestionService>();
-
         services.AddSingleton(this.WeatherAgent);
         services.AddSingleton(this.GeocodingClient);
         services.AddScoped(_ => CreateFakeCurrentUserAccessor());
 
         this.serviceProvider = services.BuildServiceProvider();
         ActiveEntityConfigurator.SetGlobalServiceProvider(this.serviceProvider);
+    }
+
+    internal static void RegisterCoreModule(IServiceCollection services, string connectionString)
+    {
+        var configuration = new ConfigurationManager
+        {
+            ["Modules:Core:ConnectionStrings:Default"] = connectionString,
+            ["Caching:Application:Providers:core:Kind"] = "InMemory",
+            ["Caching:Application:Collections:city-suggestions:Loading:CoordinationScope"] = "NodeLocal"
+        };
+        services.AddSingleton<IConfiguration>(configuration);
+        new CoreModule().Register(services, configuration);
     }
 
     /// <summary>Resets and seeds the SQL Server database.</summary>
@@ -99,6 +98,7 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
         var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
         await dbContext.Database.EnsureDeletedAsync();
         await dbContext.Database.EnsureCreatedAsync();
+        this.Services.GetService<IDatabaseReadyService>()?.SetReady(nameof(CoreDbContext));
         await TestData.SeedAsync(dbContext);
         var cleared = await this.Services.GetRequiredService<IApplicationCache>()
             .GetCollection<CitySuggestionModel[]>(CitySuggestionService.CollectionName).ClearAsync();

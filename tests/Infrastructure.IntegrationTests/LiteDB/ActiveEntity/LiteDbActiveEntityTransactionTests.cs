@@ -5,14 +5,151 @@
 
 namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.LiteDB.ActiveEntity;
 
+using System.Diagnostics;
+using BridgingIT.DevKit.Application.Entities;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Infrastructure.LiteDb;
+using BridgingIT.DevKit.Infrastructure.LiteDb.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Qualifies LiteDB transaction ownership, cancellation, and independent file recovery.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~LiteDbActiveEntityTransactionTests</code></example>
 [Collection(nameof(LiteDbActiveEntityTestCollection))]
 public class LiteDbActiveEntityTransactionTests
 {
+    /// <summary>Verifies that a reopened file retains only the committed entity, outbox event, and history.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Recovery_InterruptedWriter_PreservesOnlyCommittedRecords</code></example>
+    [Fact]
+    public async Task Recovery_InterruptedWriter_PreservesOnlyCommittedRecords()
+    {
+        var directory = Directory.CreateTempSubdirectory("bdk-activeentity-recovery-");
+        try
+        {
+            var file = Path.Combine(directory.FullName, "recovery.db");
+            var committed = await RunRecoveryProbeAsync(file, interrupt: false);
+            var interrupted = await RunRecoveryProbeAsync(file, interrupt: true);
+
+            await using var services = ActiveEntityRecoveryProbe.CreateServices(file);
+            await using var scope = services.CreateAsyncScope();
+            var provider = scope.ServiceProvider
+                .GetRequiredService<IActiveEntityEntityProvider<ActiveEntityRecoveryProbe.RecoveryEntry, Guid>>();
+            (await provider.FindOneAsync(committed.EntryId)).Value.Label.ShouldBe("commit");
+            (await provider.FindOneAsync(interrupted.EntryId)).HasError<NotFoundError>().ShouldBeTrue();
+            (await provider.CountAsync()).Value.ShouldBe(1);
+
+            var session = scope.ServiceProvider.GetRequiredKeyedService<LiteDbDatabaseSession>("default");
+            var outbox = await session.ExecuteAsync(async () => Result<Guid[]>.Success(await session.NativeAsync(database =>
+                database.GetCollection<LiteDbOutboxDomainEvent>("domain_event_outbox").FindAll().Select(item => item.Id).ToArray())), false);
+            outbox.Value.ShouldBe([committed.EventId]);
+            outbox.Value.ShouldNotContain(interrupted.EventId);
+
+            var history = scope.ServiceProvider
+                .GetRequiredService<IChangeHistoryService<ActiveEntityRecoveryProbe.RecoveryEntry, LiteDbContext>>();
+            (await history.FindAllAsync(new() { EntityId = committed.EntryId.ToString() })).Value.TotalCount.ShouldBeGreaterThan(0);
+            (await history.FindAllAsync(new() { EntityId = interrupted.EntryId.ToString() })).Value.TotalCount.ShouldBe(0);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    /// <summary>Verifies that names pointing at one file are rejected while different files own independent transactions.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Owners_NamedFiles_AreIndependent</code></example>
+    [Fact]
+    public async Task Owners_NamedFiles_AreIndependent()
+    {
+        var directory = Directory.CreateTempSubdirectory("bdk-activeentity-owners-");
+        try
+        {
+            global::LiteDB.LiteDBPragmas.I_AM_AWARE_MY_DATABASE_BREAKS_WHEN_I_USE_THIS();
+            var registrations = new ServiceCollection();
+            var firstPath = Path.Combine(directory.FullName, "first.db");
+            registrations.AddLogging();
+            registrations.AddLiteDbDatabase("first", options => options.ConnectionString = firstPath);
+            Should.Throw<ArgumentException>(() => registrations.AddLiteDbDatabase("duplicate", options =>
+                options.ConnectionString = Path.Combine(directory.FullName, ".", "first.db")));
+            registrations.AddLiteDbDatabase("second", options => options.ConnectionString = Path.Combine(directory.FullName, "second.db"));
+
+            await using var services = registrations.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+            await using var scope = services.CreateAsyncScope();
+            var first = scope.ServiceProvider.GetRequiredKeyedService<LiteDbDatabaseSession>("first");
+            var second = scope.ServiceProvider.GetRequiredKeyedService<LiteDbDatabaseSession>("second");
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            await first.BeginAsync(timeout.Token);
+            var firstInserted = await first.ExecuteAsync(async () => Result<bool>.Success(await first.NativeAsync(database =>
+                database.GetCollection<LedgerEntry>("entries").Insert(new LedgerEntry { Id = Guid.NewGuid(), Name = "first" }).IsGuid,
+                timeout.Token)), true, timeout.Token);
+            firstInserted.Value.ShouldBeTrue();
+
+            var secondInserted = await second.ExecuteAsync(async () => Result<bool>.Success(await second.NativeAsync(database =>
+                database.GetCollection<LedgerEntry>("entries").Insert(new LedgerEntry { Id = Guid.NewGuid(), Name = "second" }).IsGuid,
+                timeout.Token)), true, timeout.Token);
+            secondInserted.Value.ShouldBeTrue();
+            await first.CompleteAsync(commit: false);
+            (await first.ExecuteAsync(async () => Result<int>.Success(await first.NativeAsync(database =>
+                database.GetCollection<LedgerEntry>("entries").Count(), timeout.Token)), false, timeout.Token)).Value.ShouldBe(0);
+            (await second.ExecuteAsync(async () => Result<int>.Success(await second.NativeAsync(database =>
+                database.GetCollection<LedgerEntry>("entries").Count(), timeout.Token)), false, timeout.Token)).Value.ShouldBe(1);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    private static async Task<(Guid EntryId, Guid EventId)> RunRecoveryProbeAsync(string file, bool interrupt)
+    {
+        var testAssembly = typeof(LiteDbActiveEntityTransactionTests).Assembly.Location;
+        var info = new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet")
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        foreach (var argument in new[] { testAssembly, "--activeentity-recovery-probe", file, interrupt ? "interrupt" : "commit" })
+        {
+            info.ArgumentList.Add(argument);
+        }
+
+        using var child = Process.Start(info);
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        try
+        {
+            var ready = await child.StandardOutput.ReadLineAsync(timeout.Token);
+            if (ready is null)
+            {
+                var error = await child.StandardError.ReadToEndAsync(timeout.Token);
+                throw new InvalidOperationException($"LiteDB recovery probe exited before staging the write. {error}");
+            }
+
+            var parts = ready.Split(' ');
+            parts.Length.ShouldBe(3);
+            parts[0].ShouldBe("ready");
+            if (interrupt)
+            {
+                child.Kill();
+            }
+
+            await child.WaitForExitAsync(timeout.Token);
+            if (!interrupt)
+            {
+                child.ExitCode.ShouldBe(0);
+            }
+
+            return (Guid.Parse(parts[1]), Guid.Parse(parts[2]));
+        }
+        finally
+        {
+            if (!child.HasExited)
+            {
+                child.Kill();
+                await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5));
+            }
+        }
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -124,9 +261,11 @@ public class LiteDbActiveEntityTransactionTests
         await using var host = new LiteDbActiveEntityTestHost();
         var scope = host.Services.CreateAsyncScope();
         var sut = scope.ServiceProvider.GetRequiredService<IActiveEntityEntityProvider<LedgerEntry, Guid>>();
+        var entry = new LedgerEntry();
         await sut.BeginTransactionAsync();
-        await sut.InsertAsync(new LedgerEntry());
+        (await sut.InsertAsync(entry)).IsSuccess.ShouldBeTrue();
         await scope.DisposeAsync();
+        entry.Id.ShouldBe(Guid.Empty);
         (await host.Provider.CountAsync()).Value.ShouldBe(0);
         (await host.Provider.InsertAsync(new LedgerEntry())).IsSuccess.ShouldBeTrue();
     }
@@ -157,6 +296,7 @@ public class LiteDbActiveEntityTransactionTests
             {
                 AfterInsertAsync = (_, _) => { cancellation.Cancel(); return Task.FromResult(Result.Success()); }
             }, cancellation.Token));
+        entity.Id.ShouldBe(Guid.Empty);
         entity.ConcurrencyVersion.ShouldBe(Guid.Empty);
         (await host.Provider.CountAsync()).Value.ShouldBe(0);
     }

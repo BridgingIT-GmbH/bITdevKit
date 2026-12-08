@@ -105,6 +105,17 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId>
         }
     }
 
+    /// <summary>Removes the domain events whose identifiers were acknowledged.</summary>
+    /// <example><code>entity.ClearDomainEvents(acknowledgedEventIds);</code></example>
+    public void ClearDomainEvents(IReadOnlySet<Guid> eventIds)
+    {
+        ArgumentNullException.ThrowIfNull(eventIds);
+        lock (this.domainEventsLock)
+        {
+            this.domainEvents.RemoveAll(domainEvent => eventIds.Contains(domainEvent.EventId));
+        }
+    }
+
     /// <summary>
     /// Checks if any domain events are registered. This operation is thread-safe.
     /// </summary>

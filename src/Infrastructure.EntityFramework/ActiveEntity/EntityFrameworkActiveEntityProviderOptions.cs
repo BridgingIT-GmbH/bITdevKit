@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 /// </summary>
 /// <typeparam name="TContext">The context type.</typeparam>
 /// <typeparam name="TEntity">The entity type.</typeparam>
+/// <example><code>var options = new EntityFrameworkActiveEntityProviderOptions&lt;OrdersDbContext, Order&gt; { MergeStrategy = MergeOrderAsync };</code></example>
 public class EntityFrameworkActiveEntityProviderOptions<TContext, TEntity> : OptionsBase
     where TEntity : class, IEntity
     where TContext : DbContext
@@ -48,7 +49,8 @@ public class EntityFrameworkActiveEntityProviderOptions<TContext, TEntity> : Opt
     public Func<Guid> VersionGenerator { get; set; } = GuidGenerator.CreateSequential;
 
     /// <summary>
-    /// Gets or sets the merge strategy for handling updates.
+    /// Gets or sets the strategy that returns the merged entity or rejects the update with a failure result.
     /// </summary>
-    public Func<TContext, TEntity, CancellationToken, Task<TEntity>> MergeStrategy { get; set; }
+    /// <example><code>options.MergeStrategy = MergeOrderAsync;</code></example>
+    public Func<TContext, TEntity, CancellationToken, Task<Result<TEntity>>> MergeStrategy { get; set; }
 }

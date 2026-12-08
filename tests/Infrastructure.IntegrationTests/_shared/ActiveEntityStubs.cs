@@ -120,6 +120,18 @@ public partial class Customer : ActiveEntity<Customer, CustomerId>, IAuditable, 
     public AuditState AuditState { get; set; } = new AuditState();
     public Guid ConcurrencyVersion { get; set; }
 
+    /// <summary>Observes ordinary inserts in tests that compare them with the native bulk path.</summary>
+    /// <example><code>customer.BeforeInsert = () => observed++;</code></example>
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped, global::LiteDB.BsonIgnore]
+    public Action BeforeInsert { get; set; }
+
+    /// <inheritdoc />
+    protected override Task<Result> OnBeforeInsertAsync(IActiveEntityEntityProvider<Customer, CustomerId> provider, CancellationToken ct)
+    {
+        this.BeforeInsert?.Invoke();
+        return Task.FromResult(Result.Success());
+    }
+
     // Inline static query extension -> implemented directly in the entity using WithProviderAsync.
     /// <summary>
     /// Finds the customers by last name.
@@ -213,7 +225,7 @@ public class CustomerTotals
 
 [DebuggerDisplay("Id={Id}, CustomerId={CustomerId}, Status={Status}")]
 [TypedEntityId<Guid>]
-[ActiveEntityFeatures(ActiveEntityFeatures.Forwarders | ActiveEntityFeatures.Specifications | ActiveEntityFeatures.QueryDsl | ActiveEntityFeatures.ConventionFinders)] // methods in OrderQueryExtensions
+[ActiveEntityFeatures(ActiveEntityFeatures.Forwarders | ActiveEntityFeatures.Specifications | ActiveEntityFeatures.QueryDsl | ActiveEntityFeatures.ConventionFinders | ActiveEntityFeatures.ParentQueries)]
 public partial class Order : ActiveEntity<Order, OrderId>, IAuditable, IConcurrency
 {
     public DateTimeOffset DateSubmitted { get; set; }
@@ -224,6 +236,7 @@ public partial class Order : ActiveEntity<Order, OrderId>, IAuditable, IConcurre
     public decimal Tax { get; set; } = 0.00m;
     public decimal Total => this.Subtotal + this.Shipping + this.Tax;
 
+    [ActiveEntityParentQuery(typeof(Customer), "ForCustomer")]
     public CustomerId CustomerId { get; set; }
     public Customer Customer { get; set; }
 
@@ -286,7 +299,7 @@ public static class OrderQueryExtensions
     }
 }
 
-public class Review : ActiveEntity<Review, Guid>, IAuditable, IConcurrency
+public class Review : ActiveEntity<Review, Guid>, IAuditable, IConcurrency, ISoftDeletable
 {
     public string Title { get; set; }
     public string Body { get; set; }
@@ -303,6 +316,12 @@ public class Review : ActiveEntity<Review, Guid>, IAuditable, IConcurrency
 
     public AuditState AuditState { get; set; } = new AuditState();
     public Guid ConcurrencyVersion { get; set; }
+
+    /// <inheritdoc />
+    public bool? Deleted { get; private set; }
+
+    /// <inheritdoc />
+    public void SetDeleted(bool value = true) => this.Deleted = value;
 }
 
 public class Book : ActiveEntity<Book, Guid>, IAuditable, IConcurrency
@@ -337,7 +356,7 @@ public class OrderBook
     public decimal UnitPrice { get; set; }
 }
 
-public class Supplier : ActiveEntity<Supplier, Guid>, IAuditable, IConcurrency
+public class Supplier : ActiveEntity<Supplier, Guid>, IAuditable, IConcurrency, ISoftDeletable
 {
     [Required]
     [MinLength(3)]
@@ -353,6 +372,12 @@ public class Supplier : ActiveEntity<Supplier, Guid>, IAuditable, IConcurrency
     public ICollection<Book> Books { get; set; } = [];
     public AuditState AuditState { get; set; } = new AuditState();
     public Guid ConcurrencyVersion { get; set; }
+
+    /// <inheritdoc />
+    public bool? Deleted { get; private set; }
+
+    /// <inheritdoc />
+    public void SetDeleted(bool value = true) => this.Deleted = value;
 }
 
 public class Author : ActiveEntity<Author, Guid>, IAuditable, IConcurrency
@@ -383,6 +408,46 @@ public class OrderStatus(int id, string value, string code, string description) 
     public static IEnumerable<OrderStatus> GetAll() => GetAll<OrderStatus>();
 
     public static OrderStatus GetByCode(string code) => GetAll<OrderStatus>().FirstOrDefault(e => e.Code == code);
+}
+
+/// <summary>Represents a detached entity with smart enums using string and integer IDs.</summary>
+/// <example><code>var entry = new EnumContractEntry { Lane = ContractLane.Express, Priority = ContractPriority.High };</code></example>
+[ActiveEntityFeatures(ActiveEntityFeatures.Specifications | ActiveEntityFeatures.QueryDsl | ActiveEntityFeatures.ConventionFinders)]
+public partial class EnumContractEntry : ActiveEntity<EnumContractEntry, Guid>
+{
+    /// <summary>Gets or sets the entry's named lane.</summary>
+    /// <example><code>entry.Lane = ContractLane.Standard;</code></example>
+    public ContractLane Lane { get; set; }
+
+    /// <summary>Gets or sets the entry's priority.</summary>
+    /// <example><code>entry.Priority = ContractPriority.High;</code></example>
+    public ContractPriority Priority { get; set; }
+}
+
+/// <summary>Defines lanes with stable string IDs and display values.</summary>
+/// <example><code>var lane = ContractLane.FromId&lt;ContractLane&gt;("express");</code></example>
+public sealed class ContractLane(string id, string value) : Enumeration<string, string>(id, value)
+{
+    /// <summary>Represents the standard lane.</summary>
+    /// <example><code>var lane = ContractLane.Standard;</code></example>
+    public static readonly ContractLane Standard = new("standard", "Standard lane");
+
+    /// <summary>Represents the express lane.</summary>
+    /// <example><code>var lane = ContractLane.Express;</code></example>
+    public static readonly ContractLane Express = new("express", "Express lane");
+}
+
+/// <summary>Defines priorities with integer IDs and string display values.</summary>
+/// <example><code>var priority = ContractPriority.FromId&lt;ContractPriority&gt;(2);</code></example>
+public sealed class ContractPriority(int id, string value) : Enumeration<string>(id, value)
+{
+    /// <summary>Represents the low priority.</summary>
+    /// <example><code>var priority = ContractPriority.Low;</code></example>
+    public static readonly ContractPriority Low = new(1, "Low priority");
+
+    /// <summary>Represents the high priority.</summary>
+    /// <example><code>var priority = ContractPriority.High;</code></example>
+    public static readonly ContractPriority High = new(2, "High priority");
 }
 
 public class ActiveEntityDbContext : DbContext, IOutboxDomainEventContext

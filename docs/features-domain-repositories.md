@@ -12,6 +12,8 @@ The Domain Repositories feature provides generic read and write contracts with s
 ordering, paging, projection, and eager-loading options. Infrastructure packages implement those
 contracts for different stores.
 
+EF Core persistence code that saves detached aggregates can use the [EF Core aggregate merge strategy](./features-infrastructure-domain.md#ef-core-aggregate-merge) with its own `DbContext`.
+
 ## Challenges
 
 When working with data access layers in domain-driven applications, developers face several challenges:
@@ -113,6 +115,26 @@ public sealed class CustomerService(IGenericRepository<Customer> repository)
     }
 }
 ```
+
+### Save detached aggregates with EF Core
+
+Use `WithGenericMergeStrategy` on a repository registration when EF Core maps the repository entity directly. The repository merges the detached graph inside its normal write pipeline, so configured decorators and transactions apply. The merge matches children by key and removes children omitted from a submitted replacement collection. [EF Core aggregate merge](./features-infrastructure-domain.md#ef-core-aggregate-merge)
+
+```csharp
+services.AddEntityFrameworkRepository<PurchaseOrder, PurchasingContext>()
+    .WithGenericMergeStrategy(o => o.MaxDepth = 1)
+    .WithBehavior<RepositoryLoggingBehavior<PurchaseOrder>>();
+```
+
+Inject `IGenericRepository<PurchaseOrder>` and submit the order with the client's original concurrency version.
+
+```csharp
+var saved = await repository.UpdateResultAsync(incoming, ct);
+```
+
+`UpdateResultAsync` returns `NotFoundError` when the root does not exist. With merge enabled, `UpsertResultAsync` inserts only when EF Core reports an unset generated root key and returns `NotFoundError` for a missing assigned key. Call `InsertResultAsync` to create an order with an application-assigned key.
+
+Map `ConcurrencyVersion` as an EF Core concurrency token and let the repository generate replacement versions. With `Autosave` enabled, update and upsert report a stale version as `ConcurrencyError`. With `Autosave` disabled, the result contains the tracked graph and the caller saves the staged changes.
 
 ### Profiling behavior
 
@@ -354,6 +376,8 @@ var deleted = await repository.DeleteSetAsync(filter, cancellationToken: cancell
 
 `IEntityBulkInserter<TEntity>` is a Domain-owned, infrastructure-implemented preview capability for high-volume root-row ingestion. It is deliberately independent of `IGenericRepository<TEntity>.InsertSetAsync`: normal repository insertion remains the right choice when callers need EF tracking, graph cascades, or database-generated values returned to input objects.
 
+With a matching scoped SQL Server, PostgreSQL, or SQLite context, an ActiveEntity can also call [`BulkInsertAsync`](./features-domain-activeentity.md#bulk-insert-root-rows) through its selected provider. Both entry points use the configured EF bulk inserter and its decorators.
+
 For a compatible native operation, bulk insert guarantees:
 
 - mapping preflight before database work;
@@ -365,7 +389,7 @@ For a compatible native operation, bulk insert guarantees:
 
 Register the repository and bulk inserter independently:
 
-- `AddSqlServerDbContext<TContext>()` registers the stateless SQL Server native strategy automatically.
+- `AddSqlServerDbContext<TContext>()`, `AddPostgresDbContext<TContext>()`, and `AddSqliteDbContext<TContext>()` register their bulk strategy automatically.
 - `AddEntityFrameworkBulkInserter<TEntity, TContext>()` registers the typed terminal operation and its explicitly selected decorators.
 
 ```csharp
@@ -470,19 +494,21 @@ services.AddDbContext<CoreDbContext>(options => options.UseSqlServer(connectionS
 services.AddEntityFrameworkBulkInserter<TodoItem, CoreDbContext>();
 ```
 
-When `IEntityBulkInserter<TodoItem>.InsertAsync(...)` runs, it returns a failed `Result<long>` with a typed provider error naming the entity, active EF provider, and registered providers. PostgreSQL and SQLite provider packages currently register typed unsupported inserters, which return `EntityBulkInsertPreconditionError` instead of silently falling back to row-by-row insertion.
+When `IEntityBulkInserter<TodoItem>.InsertAsync(...)` runs without a matching strategy, it returns a failed `Result<long>` with a typed provider error naming the entity, active EF provider, and registered providers.
 
 Native mapping rejects populated owned or non-owned navigations, owned collections with rows, separate-table or JSON ownership, multi-table inheritance, tracked inputs, duplicate object references, and required shadow properties without an explicit shadow-value provider. Null or empty navigations are allowed because they preserve the root-only contract.
 
 #### Transactions, cancellation, and outbox
 
-The terminal opens an EF transaction when no caller transaction exists. All native batches commit or roll back together. The outbox decorator follows the same rule and encloses its root write plus outbox persistence in one transaction. If `DbContext.Database.CurrentTransaction` is already active, both participate without committing or rolling it back; the caller owns the final outcome.
+The terminal starts an EF transaction when the caller has none. When `DbContext.Database.CurrentTransaction` is active, the terminal creates a savepoint before writing. If a batch fails, it rolls back to that savepoint. The caller still controls the outer transaction. A caller-owned transaction without savepoint support returns `EntityBulkInsertPreconditionError` before writing. The outbox decorator uses one transaction for the root write and outbox persistence.
 
 Cancellation is rethrown as `OperationCanceledException` and an owned transaction is rolled back. In immediate outbox mode, events are queued only after an outbox-owned commit. With a caller-owned transaction, use interval polling because the decorator cannot know when the caller commits; aggregate events are not cleared early.
 
 #### Key points for explicit bulk inserts
 
-- The current SQL Server strategy uses `Microsoft.Data.SqlClient.SqlBulkCopy`; no commercial bulk-insert package is required.
+- SQL Server uses `Microsoft.Data.SqlClient.SqlBulkCopy`.
+- PostgreSQL streams binary `COPY FROM STDIN` through Npgsql, including native enums configured through EF. A positive `CommandTimeout` bounds COPY startup and respects a stricter PostgreSQL statement timeout. Tables protected by row-level security may require ordinary `INSERT` operations.
+- SQLite reuses one prepared insert statement in the active transaction. Each execution binds one row. The provider checks cancellation between synchronous executions.
 - Bulk insert is opt-in and provider-native. It does not replace `IGenericRepository<TEntity>.InsertSetAsync`.
 - Only explicitly registered decorators execute; repository decorators and EF interceptors are not inspected or copied.
 - The shared mapper writes aggregate-root table columns, flattens same-table owned reference values, and generates primitive or typed GUID ids when needed.
@@ -492,7 +518,7 @@ Cancellation is rethrown as `OperationCanceledException` and an owned transactio
 
 #### Create a new provider
 
-To add PostgreSQL, SQLite, or another relational provider without modifying the shared orchestrator:
+To add another relational provider through the shared orchestrator:
 
 1. Create or update the provider assembly so it references `Infrastructure.EntityFramework` and its EF Core/ADO.NET provider packages.
 2. Implement the stateless non-generic `IEntityBulkInsertProvider`. Set `ProviderName` to the provider's exact `DbContext.Database.ProviderName` value and implement native writing from `EntityBulkInsertBatch<TEntity>`.

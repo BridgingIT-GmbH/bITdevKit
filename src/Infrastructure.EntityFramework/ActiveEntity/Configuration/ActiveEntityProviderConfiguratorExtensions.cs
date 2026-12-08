@@ -5,29 +5,99 @@
 
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework;
 
+using System.Reflection;
 using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Domain.Model;
+using BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// Represents active entity provider configurator extensions.
+/// Configures EF Core persistence for ActiveEntity types.
 /// </summary>
+/// <example><code>cfg.For&lt;Customer, CustomerId&gt;().UseEntityFrameworkProvider&lt;ActiveEntityDbContext&gt;();</code></example>
 public static class ActiveEntityProviderConfiguratorExtensions
 {
+    private static readonly MethodInfo RegisterShorthandProviderMethod = typeof(ActiveEntityProviderConfiguratorExtensions)
+        .GetMethod(nameof(RegisterShorthandProvider), BindingFlags.Static | BindingFlags.NonPublic);
+
+    /// <summary>Uses the registered EF Core context for entities declared in this callback without an explicit provider.</summary>
+    /// <typeparam name="TContext">The registered DbContext type.</typeparam>
+    /// <param name="builder">The builder for the current callback.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>services.AddActiveEntity(c => { c.For&lt;Order, Guid&gt;(); c.UseEntityFrameworkProvider&lt;OrdersDbContext&gt;(); });</code></example>
+    public static ActiveEntityConfigurationBuilder UseEntityFrameworkProvider<TContext>(this ActiveEntityConfigurationBuilder builder)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        return builder.UseProvider(c => c.UseEntityFrameworkProvider<TContext>());
+    }
+
+    /// <summary>Uses the registered EF Core context and default provider options for the configured entity.</summary>
+    /// <typeparam name="TContext">The registered DbContext type.</typeparam>
+    /// <param name="configurator">The configurator for the entity.</param>
+    /// <returns>The configurator through its provider-independent interface.</returns>
+    /// <remarks>Call type-specific configuration methods before this shorthand.</remarks>
+    /// <exception cref="ArgumentException">The configurator does not describe its entity and ID types.</exception>
+    /// <example>
+    /// <code>
+    /// cfg.For&lt;Customer, CustomerId&gt;()
+    ///     .AddLoggingBehavior()
+    ///     .UseEntityFrameworkProvider&lt;ActiveEntityDbContext&gt;();
+    /// </code>
+    /// </example>
+    public static IActiveEntityConfigurator UseEntityFrameworkProvider<TContext>(this IActiveEntityConfigurator configurator)
+        where TContext : DbContext =>
+        configurator.UseEntityFrameworkProvider<TContext>(null);
+
+    /// <summary>Uses the registered EF Core context and configures provider options for this entity.</summary>
+    /// <typeparam name="TContext">The registered DbContext type.</typeparam>
+    /// <param name="configurator">The configurator for the entity.</param>
+    /// <param name="configure">The callback that sets provider options. Null uses the default options.</param>
+    /// <returns>The configurator through its provider-independent interface.</returns>
+    /// <remarks>Call type-specific configuration methods before this shorthand.</remarks>
+    /// <exception cref="ArgumentException">The configurator does not describe its entity and ID types.</exception>
+    /// <example>
+    /// <code>
+    /// c.For&lt;Order, OrderId&gt;()
+    ///     .UseEntityFrameworkProvider&lt;OrdersDbContext&gt;(p => p.WithGenericMergeStrategy(o => o.MaxDepth = 10));
+    /// </code>
+    /// </example>
+    public static IActiveEntityConfigurator UseEntityFrameworkProvider<TContext>(
+        this IActiveEntityConfigurator configurator, Action<EntityFrameworkActiveEntityProviderOptionsBuilder> configure)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(configurator);
+
+        var descriptor = configurator.Descriptor
+            ?? throw new ArgumentException("The configurator must describe its entity and ID types.", nameof(configurator));
+        var register = RegisterShorthandProviderMethod
+            .MakeGenericMethod(descriptor.EntityType, descriptor.IdType, typeof(TContext))
+            .CreateDelegate<Func<IActiveEntityConfigurator, GenericEntityMergeStrategy.Options, IActiveEntityConfigurator>>();
+
+        if (configure is null)
+        {
+            return register(configurator, null);
+        }
+
+        var builder = new EntityFrameworkActiveEntityProviderOptionsBuilder();
+        configure(builder);
+        return register(configurator, builder.GetMergeOptions());
+    }
+
     /// <summary>
-    /// Configures the Entity Framework provider for the entity using default options, inferring entity and ID types from the configurator.
+    /// Configures the Entity Framework provider for the entity using default options.
     /// </summary>
-    /// <typeparam name="TEntity">The entity type inferred from the configurator.</typeparam>
-    /// <typeparam name="TId">The entity identifier type inferred from the configurator.</typeparam>
+    /// <typeparam name="TEntity">The configured entity type.</typeparam>
+    /// <typeparam name="TId">The entity identifier type.</typeparam>
     /// <typeparam name="TContext">The DbContext type.</typeparam>
     /// <param name="configurator">The entity configurator.</param>
     /// <returns>The configurator instance for fluent chaining.</returns>
     /// <example>
     /// <code>
     /// cfg.For&lt;Customer, CustomerId&gt;()
-    ///     .UseEntityFrameworkProvider&lt;ActiveRecordDbContext&gt;()
-    ///     .AddLoggingBehavior&lt;Customer, CustomerId&gt;();
+    ///     .UseEntityFrameworkProvider&lt;Customer, CustomerId, ActiveEntityDbContext&gt;()
+    ///     .AddLoggingBehavior();
     /// </code>
     /// </example>
     public static ActiveEntityConfigurator<TEntity, TId> UseEntityFrameworkProvider<TEntity, TId, TContext>(
@@ -37,17 +107,16 @@ public static class ActiveEntityProviderConfiguratorExtensions
     {
         ArgumentNullException.ThrowIfNull(configurator);
 
-        configurator.Services.AddSingleton(sp => new EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>(sp.GetRequiredService<ILoggerFactory>()));
-        return configurator.UseProviderFactory(sp => new EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>(
-            sp.GetRequiredService<TContext>(),
-            sp.GetRequiredService<EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>>()));
+        RegisterShorthandProvider<TEntity, TId, TContext>(configurator, null);
+
+        return configurator;
     }
 
     /// <summary>
-    /// Configures the Entity Framework provider for the entity with custom options, inferring entity and ID types from the configurator.
+    /// Configures the Entity Framework provider for the entity with custom options.
     /// </summary>
-    /// <typeparam name="TEntity">The entity type inferred from the configurator.</typeparam>
-    /// <typeparam name="TId">The entity identifier type inferred from the configurator.</typeparam>
+    /// <typeparam name="TEntity">The configured entity type.</typeparam>
+    /// <typeparam name="TId">The entity identifier type.</typeparam>
     /// <typeparam name="TContext">The DbContext type.</typeparam>
     /// <param name="configurator">The entity configurator.</param>
     /// <param name="optionsBuilder">The builder for Entity Framework provider options.</param>
@@ -55,10 +124,10 @@ public static class ActiveEntityProviderConfiguratorExtensions
     /// <example>
     /// <code>
     /// cfg.For&lt;Order, OrderId&gt;()
-    ///     .UseEntityFrameworkProvider&lt;ActiveRecordDbContext&gt;(o => o
+    ///     .UseEntityFrameworkProvider&lt;Order, OrderId, ActiveEntityDbContext&gt;(o => o
     ///         .EnableOptimisticConcurrency()
     ///         .MergeStrategy(OrderMergeStrategy))
-    ///     .AddDomainEventPublishingBehavior&lt;Order, OrderId&gt;();
+    ///     .AddDomainEventPublishingBehavior();
     /// </code>
     /// </example>
     public static ActiveEntityConfigurator<TEntity, TId> UseEntityFrameworkProvider<TEntity, TId, TContext>(
@@ -71,10 +140,8 @@ public static class ActiveEntityProviderConfiguratorExtensions
         ArgumentNullException.ThrowIfNull(optionsBuilder);
 
         var options = optionsBuilder(new EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity>()).Build();
-        configurator.Services.AddSingleton(sp => options);
-        return configurator.UseProviderFactory(sp => new EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>(
-            sp.GetRequiredService<TContext>(),
-            sp.GetRequiredService<EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>>()));
+        RegisterProvider<TEntity, TId, TContext>(configurator, _ => options);
+        return configurator;
     }
 
     /// <summary>
@@ -88,12 +155,12 @@ public static class ActiveEntityProviderConfiguratorExtensions
     /// <returns>The configurator instance for fluent chaining.</returns>
     /// <example>
     /// <code>
-    /// services.AddDbContext&lt;ActiveRecordDbContext&gt;(options => options.UseSqlServer(connectionString));
-    /// services.AddActiveRecord(cfg =>
+    /// services.AddDbContext&lt;ActiveEntityDbContext&gt;(options => options.UseSqlServer(connectionString));
+    /// services.AddActiveEntity(cfg =>
     /// {
     ///     cfg.For&lt;Customer, CustomerId&gt;()
-    ///         .UseEntityFrameworkProvider(o => o.UseContext&lt;ActiveRecordDbContext&gt;())
-    ///         .AddLoggingBehavior&lt;Customer, CustomerId&gt;();
+    ///         .UseEntityFrameworkProvider(builder => builder.Context&lt;ActiveEntityDbContext&gt;())
+    ///         .AddLoggingBehavior();
     /// });
     /// </code>
     /// </example>
@@ -110,6 +177,34 @@ public static class ActiveEntityProviderConfiguratorExtensions
         providerBuilder.Build(configurator);
 
         return configurator;
+    }
+
+    private static IActiveEntityConfigurator RegisterShorthandProvider<TEntity, TId, TContext>(
+        IActiveEntityConfigurator configurator, GenericEntityMergeStrategy.Options mergeOptions)
+        where TEntity : class, IEntity
+        where TContext : DbContext =>
+        RegisterProvider<TEntity, TId, TContext>(configurator, sp =>
+        {
+            var builder = new EntityFrameworkActiveEntityProviderOptionsBuilder<TContext, TEntity>()
+                .LoggerFactory(sp.GetRequiredService<ILoggerFactory>());
+            if (mergeOptions != null)
+            {
+                builder.GenericMergeStrategy(mergeOptions);
+            }
+
+            return builder.Build();
+        });
+
+    private static IActiveEntityConfigurator RegisterProvider<TEntity, TId, TContext>(
+        IActiveEntityConfigurator configurator, Func<IServiceProvider, EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>> optionsFactory)
+        where TEntity : class, IEntity
+        where TContext : DbContext
+    {
+        configurator.Services.AddSingleton(optionsFactory);
+        return configurator.UseProviderFactory(sp => new EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>(
+            sp.GetRequiredService<TContext>(),
+            sp.GetRequiredService<EntityFrameworkActiveEntityProviderOptions<TContext, TEntity>>(),
+            sp.GetService<EntityFrameworkBulkInsertBinding<TEntity, TContext>>()));
     }
 }
 
@@ -223,9 +318,9 @@ public class ActiveEntityFrameworkProviderBuilder<TEntity, TId>(IServiceCollecti
                 throw new InvalidOperationException($"DbContext of type {this.contextType.Name} is not registered in the service collection.");
             }
 
-            return (IActiveEntityEntityProvider<TEntity, TId>)ActivatorUtilities.CreateInstance(
-                sp, typeof(EntityFrameworkActiveEntityProvider<,,>).MakeGenericType(typeof(TEntity), typeof(TId), this.contextType),
-                [context, options]);
+            var binding = sp.GetService(typeof(EntityFrameworkBulkInsertBinding<,>).MakeGenericType(typeof(TEntity), this.contextType));
+            var providerType = typeof(EntityFrameworkActiveEntityProvider<,,>).MakeGenericType(typeof(TEntity), typeof(TId), this.contextType);
+            return (IActiveEntityEntityProvider<TEntity, TId>)Activator.CreateInstance(providerType, context, options, binding);
         });
     }
 

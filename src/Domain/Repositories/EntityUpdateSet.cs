@@ -34,7 +34,12 @@ using System.Reflection;
 public class EntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
     where TEntity : class, IEntity
 {
-    private readonly List<Action<TEntity>> assignments = [];
+    private readonly List<(string PropertyName, Action<TEntity> Apply)> assignments = [];
+
+    /// <summary>Checks whether the update set assigns the specified property.</summary>
+    /// <example><code>var changesId = updateSet.AssignsProperty(nameof(IEntity.Id));</code></example>
+    public bool AssignsProperty(string name) =>
+        this.assignments.Any(assignment => assignment.PropertyName == name);
 
     /// <summary>
     /// Adds a property assignment with a constant value.
@@ -57,7 +62,7 @@ public class EntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
             throw new ArgumentException("Property expression must point to a valid property.", nameof(property));
         }
 
-        this.assignments.Add(entity => propInfo.SetValue(entity, value));
+        this.assignments.Add((propInfo.Name, entity => propInfo.SetValue(entity, value)));
         return this;
     }
 
@@ -83,11 +88,11 @@ public class EntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
         }
 
         var compiledValueFactory = valueFactory.Compile();
-        this.assignments.Add(entity =>
+        this.assignments.Add((propInfo.Name, entity =>
         {
             var newValue = compiledValueFactory(entity);
             propInfo.SetValue(entity, newValue);
-        });
+        }));
 
         return this;
     }
@@ -98,9 +103,9 @@ public class EntityUpdateSet<TEntity> : IEntityUpdateSet<TEntity>
     /// <param name="entity">The entity to update.</param>
     public void Apply(TEntity entity)
     {
-        foreach (var assignment in this.assignments)
+        foreach (var (_, apply) in this.assignments)
         {
-            assignment(entity);
+            apply(entity);
         }
     }
 }

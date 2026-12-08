@@ -40,6 +40,15 @@ public abstract class Enumeration<TId, TValue>(TId id, TValue value) : IEnumerat
     /// </summary>
     public TValue Value { get; protected set; } = value;
 
+    /// <summary>Compares enumeration members by their concrete type and identifier.</summary>
+    /// <example><code>var matches = actualStatus == expectedStatus;</code></example>
+    public static bool operator ==(Enumeration<TId, TValue> left, Enumeration<TId, TValue> right) =>
+        left is null ? right is null : left.Equals(right);
+
+    /// <summary>Checks whether enumeration members differ by type or identifier.</summary>
+    /// <example><code>var changed = previousStatus != currentStatus;</code></example>
+    public static bool operator !=(Enumeration<TId, TValue> left, Enumeration<TId, TValue> right) => !(left == right);
+
     /// <summary>
     ///     Retrieves all instances of the enumeration type.
     /// </summary>

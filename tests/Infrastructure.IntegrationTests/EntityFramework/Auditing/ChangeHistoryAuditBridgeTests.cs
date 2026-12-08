@@ -19,6 +19,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework.Auditing.Fixtures;
 using BridgingIT.DevKit.Application.IntegrationTests.Auditing.Fixtures;
 
+/// <summary>Exercises the relational bridge from entity change history to audit records.</summary>
+/// <example><code>await tests.NativeBulk_RecordsSummaryWithoutPropertyDeltas("Postgres");</code></example>
 [Collection(nameof(AuditRelationalCollection))]
 public sealed class ChangeHistoryAuditBridgeTests(AuditRelationalFixture fixture)
 {
@@ -236,11 +238,13 @@ public sealed class ChangeHistoryAuditBridgeTests(AuditRelationalFixture fixture
         (await source.History.CountAsync()).ShouldBe(2);
     }
 
+    /// <summary>Verifies that native bulk inserts persist the rows and record an audit summary without property values.</summary>
+    /// <example><code>await tests.NativeBulk_RecordsSummaryWithoutPropertyDeltas("Sqlite");</code></example>
     [Theory]
     [InlineData("SqlServer")]
     [InlineData("Postgres")]
     [InlineData("Sqlite")]
-    public async Task NativeBulk_HonorsProviderSupportAndDoesNotInventPropertyDeltas(string backend)
+    public async Task NativeBulk_RecordsSummaryWithoutPropertyDeltas(string backend)
     {
         await using var host = await this.CreateAsync(backend);
         await using var services = host.CreateAsyncScope();
@@ -248,19 +252,6 @@ public sealed class ChangeHistoryAuditBridgeTests(AuditRelationalFixture fixture
         var root = services.ServiceProvider.GetRequiredService<IAuditContext>().BeginScope(builder => builder.Key("customers.bulk"));
         var input = new[] { new HistoryCustomer { Id = Guid.NewGuid(), Name = "first private", Code = "first" }, new HistoryCustomer { Id = Guid.NewGuid(), Name = "second private", Code = "second" } };
         var inserted = await services.ServiceProvider.GetRequiredService<IEntityBulkInserter<HistoryCustomer>>().InsertAsync(input);
-        if (backend != "SqlServer")
-        {
-            // Existing PostgreSQL and SQLite native bulk providers are explicit placeholders.
-            inserted.IsFailure.ShouldBeTrue();
-            root.Complete(AuditOutcome.Rejected);
-            await root.DisposeAsync();
-            (await source.Customers.CountAsync()).ShouldBe(0);
-            var rejected = await Read(host, root.AuditId);
-            rejected.EntityChanges.ShouldBeEmpty();
-            rejected.Actions.Single().Outcome.ShouldBe(AuditOutcome.Rejected);
-            return;
-        }
-
         inserted.IsSuccess.ShouldBeTrue(string.Join(";", inserted.Errors));
         inserted.Value.ShouldBe(2);
         root.Complete();

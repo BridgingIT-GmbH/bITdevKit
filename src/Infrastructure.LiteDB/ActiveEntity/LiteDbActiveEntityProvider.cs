@@ -25,6 +25,9 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     private readonly LiteDbActiveEntityQuery<TEntity> query;
     private readonly ILogger logger;
 
+    /// <inheritdoc />
+    public object TransactionIdentity => ActiveEntityContextScope.GetTransactionIdentity(this.session);
+
     /// <summary>Creates an entity provider using an existing scoped database session and configured mappings.</summary>
     /// <param name="session">The scoped session, shared by entity providers selecting the same named database.</param>
     /// <param name="settings">Provider settings with an explicit collection name. The caller must keep them unchanged during use.</param>
@@ -65,20 +68,35 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
             if (entity is null) { return Result<bool>.Failure(new InvalidInputError("An entity is required.")); }
 
             await this.CallbackAsync(callbacks?.BeforeDeleteAsync, cancellationToken).ConfigureAwait(false);
-            var before = await this.session.NativeAsync(db =>
+            var mutation = await this.session.NativeAsync(db =>
             {
                 var id = LiteDbActiveEntityMapping<TId>.ToBson(entity.Id);
                 var collection = db.GetCollection<BsonDocument>(this.settings.CollectionName);
                 var stored = collection.FindById(id) ?? throw new LiteDbProviderException(new NotFoundError());
+                if (this.query.IsDeleted(db, stored)) { throw new LiteDbProviderException(new NotFoundError()); }
+
                 this.CheckConcurrency(entity, stored);
+                if (LiteDbActiveEntityQuery<TEntity>.SupportsSoftDelete)
+                {
+                    var deleted = this.MarkDeleted(db, entity, stored);
+                    if (!collection.Update(deleted)) { throw new LiteDbProviderException(new NotFoundError()); }
+
+                    return (Before: stored, After: deleted);
+                }
+
+                if (entity is IAuditable { AuditState: { } audit } && audit.IsDeleted())
+                {
+                    throw new LiteDbProviderException(new InvalidOperationError("An audit-marked delete requires ISoftDeletable. Disable audit soft delete for hard deletion."));
+                }
+
                 if (!collection.Delete(id)) { throw new LiteDbProviderException(new NotFoundError()); }
 
-                return stored;
+                return (Before: stored, After: (BsonDocument)null);
             }, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(callbacks?.AfterDeleteAsync, cancellationToken).ConfigureAwait(false);
             await this.session.NativeAsync(db =>
             {
-                this.session.CaptureMutation(db, entity, before, null, this.settings.CollectionName, "Delete", "ActiveEntity");
+                this.session.CaptureMutation(db, entity, mutation.Before, mutation.After, this.settings.CollectionName, "Delete", "ActiveEntity");
                 return true;
             }, cancellationToken).ConfigureAwait(false);
             return Result<bool>.Success(true);
@@ -106,7 +124,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     public Task<Result<TEntity>> FindOneAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
         this.GuardAsync(() => this.session.ExecuteAsync(async () =>
         {
-            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, FirstOptions(options), false, cancellationToken), cancellationToken).ConfigureAwait(false);
+            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, FirstOptions(options), false, cancellationToken, countTotal: false), cancellationToken).ConfigureAwait(false);
             var value = selection.Items.FirstOrDefault();
             return value is null ? Result<TEntity>.Failure(new NotFoundError()) : Result<TEntity>.Success(value);
         }, false, cancellationToken));
@@ -147,9 +165,8 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     public Task<Result<IEnumerable<TProjection>>> ProjectAllAsync<TProjection>(IEnumerable<ISpecification<TEntity>> specifications, Expression<Func<TEntity, TProjection>> projection, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
         this.GuardAsync(() => this.session.ExecuteAsync(async () =>
         {
-            ArgumentNullException.ThrowIfNull(projection);
-            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, options, false, cancellationToken), cancellationToken).ConfigureAwait(false);
-            return Result<IEnumerable<TProjection>>.Success(selection.Items.Select(projection.Compile()).ToArray());
+            var selection = await this.ProjectAsync(specifications, projection, options, false, cancellationToken).ConfigureAwait(false);
+            return Result<IEnumerable<TProjection>>.Success(selection.Items);
         }, false, cancellationToken));
 
     /// <inheritdoc />
@@ -165,19 +182,44 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     {
         var result = await this.GuardAsync(() => this.session.ExecuteAsync(async () =>
         {
-            ArgumentNullException.ThrowIfNull(projection);
-            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, options, true, cancellationToken), cancellationToken).ConfigureAwait(false);
-            return Result<(IEnumerable<TProjection> Items, long Total, int Page, int PageSize)>.Success(
-                (selection.Items.Select(projection.Compile()).ToArray(), selection.Total, selection.Page, selection.PageSize));
+            var selection = await this.ProjectAsync(specifications, projection, options, true, cancellationToken).ConfigureAwait(false);
+            return Result<(IReadOnlyList<TProjection> Items, long Total, int Page, int PageSize)>.Success(selection);
         }, false, cancellationToken)).ConfigureAwait(false);
         return result.IsSuccess
             ? ResultPaged<TProjection>.Success(result.Value.Items, result.Value.Total, result.Value.Page, result.Value.PageSize)
             : ResultPaged<TProjection>.Failure().WithErrors(result.Errors).WithMessages(result.Messages);
     }
 
+    private async Task<(IReadOnlyList<TProjection> Items, long Total, int Page, int PageSize)> ProjectAsync<TProjection>(
+        IEnumerable<ISpecification<TEntity>> specifications, Expression<Func<TEntity, TProjection>> projection,
+        IFindOptions<TEntity> options, bool paged, CancellationToken cancellationToken)
+    {
+        var specs = specifications?.ToArray();
+        var selection = await this.session.NativeAsync(db =>
+        {
+            var projected = this.query.TryProject(db, specs, projection, options, paged, cancellationToken);
+            var entities = projected.HasValue ? null : this.query.Select(db, specs, options, paged, cancellationToken, countTotal: paged);
+            return (Projected: projected, Entities: entities);
+        }, cancellationToken).ConfigureAwait(false);
+
+        if (selection.Projected is { } nativeProjection)
+        {
+            return nativeProjection;
+        }
+
+        var selectedEntities = selection.Entities;
+        var values = selectedEntities.Items.Select(projection.Compile()).ToArray();
+        cancellationToken.ThrowIfCancellationRequested();
+        return (values, selectedEntities.Total, selectedEntities.Page, selectedEntities.PageSize);
+    }
+
     /// <inheritdoc />
     public Task<Result<bool>> ExistsAsync(object id, CancellationToken cancellationToken = default) =>
-        this.ReadAsync(db => db.GetCollection<BsonDocument>(this.settings.CollectionName).FindById(LiteDbActiveEntityMapping<TId>.ToBson(id)) is not null, cancellationToken);
+        this.ReadAsync(db =>
+        {
+            var stored = db.GetCollection<BsonDocument>(this.settings.CollectionName).FindById(LiteDbActiveEntityMapping<TId>.ToBson(id));
+            return stored is not null && !this.query.IsDeleted(db, stored);
+        }, cancellationToken);
 
     /// <inheritdoc />
     public Task<Result<bool>> ExistsAsync(CancellationToken cancellationToken = default) =>
@@ -242,6 +284,11 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
 
     private async Task<Result> CompleteAsync(bool commit, CancellationToken cancellationToken)
     {
+        if (!this.session.HasTransaction)
+        {
+            return Result.Failure(new InvalidOperationError("There is no active transaction."));
+        }
+
         var result = await this.GuardAsync(async () =>
         {
             await this.session.CompleteAsync(commit, cancellationToken).ConfigureAwait(false);

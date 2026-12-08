@@ -9,11 +9,14 @@ using System.Transactions;
 using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Domain.Repositories;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Qualifies dispatch and transaction handling in the EF bulk inserter.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~EntityFrameworkEntityBulkInserterTests</code></example>
 public class EntityFrameworkEntityBulkInserterTests
 {
     [Fact]
@@ -129,6 +132,39 @@ public class EntityFrameworkEntityBulkInserterTests
         await Should.ThrowAsync<OperationCanceledException>(() => sut.InsertAsync([new DispatchEntity()]));
 
         context.Database.CurrentTransaction.ShouldBeNull();
+    }
+
+    /// <summary>Checks that cancellation after a write rolls back the operation inside a borrowed transaction.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~InsertAsync_CanceledAfterWrite_RollsBackToCallerSavepoint</code></example>
+    [Fact]
+    public async Task InsertAsync_CanceledAfterWrite_RollsBackToCallerSavepoint()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var context = new DispatchDbContext(new DbContextOptionsBuilder<DispatchDbContext>().UseSqlite(connection).Options);
+        await context.Database.EnsureCreatedAsync();
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        context.Add(new DispatchEntity { Name = "Earlier" });
+        await context.SaveChangesAsync();
+        using var cancellation = new CancellationTokenSource();
+        var provider = new TestEntityBulkInsertProvider(context.Database.ProviderName, 1)
+        {
+            OnInsert = db =>
+            {
+                db.Add(new DispatchEntity { Name = "Canceled" });
+                db.SaveChanges();
+                cancellation.Cancel();
+            },
+        };
+        using var services = CreateServiceProvider(context, [provider]);
+        using var scope = services.CreateScope();
+        var sut = scope.ServiceProvider.GetRequiredService<IEntityBulkInserter<DispatchEntity>>();
+
+        await Should.ThrowAsync<OperationCanceledException>(() => sut.InsertAsync([new DispatchEntity()], cancellation.Token));
+
+        context.Database.CurrentTransaction.ShouldBeSameAs(transaction);
+        await transaction.CommitAsync();
+        (await context.Set<DispatchEntity>().Select(e => e.Name).ToListAsync()).ShouldBe(["Earlier"]);
     }
 
     [Fact]

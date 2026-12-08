@@ -10,27 +10,49 @@ using BridgingIT.DevKit.Application.Storage;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Verifies the document storage and document-backed cache contracts over LiteDB.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~LiteDbDocumentAndCacheTests</code></example>
 [IntegrationTest("Infrastructure")]
 public class LiteDbDocumentAndCacheTests
 {
+    /// <summary>Verifies that normalized aliases address one document and share its ETag.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~Documents_NormalizedKeyAliases_DetachPayloadsAndShareWriteFences</code></example>
     [Fact]
-    public async Task Documents_PreserveExactKeys_DetachPayloads_AndFenceMutations()
+    public async Task Documents_NormalizedKeyAliases_DetachPayloadsAndShareWriteFences()
     {
         await using var host = new LiteDbStorageTestHost();
         var sut = host.Documents;
         var type = new DocumentTypeIdentity("ledger");
-        var source = Write("A", "a", "one");
+        var source = Write(" A ", "a", "one");
+        var alias = Write("a", " A ", "two");
+        var distinct = Write("a", "b", "other");
+
         var initial = await sut.UpsertAsync(type, source);
         initial.IsSuccess.ShouldBeTrue();
-        await sut.UpsertAsync(type, Write("a", "A", "two"));
-        var read = (await sut.GetAsync(type, source.Key, host.Clock.Now)).Value;
-        Encoding.UTF8.GetString(read.Content).ShouldBe("one");
-        (await sut.GetAsync(type, new("A", "A"), host.Clock.Now)).IsFailure.ShouldBeTrue();
-        var changed = await sut.UpsertAsync(type, source with { Options = new() { IfMatchETag = initial.Value.ETag }, Content = Encoding.UTF8.GetBytes("next") });
+        (await sut.UpsertAsync(type, distinct)).IsSuccess.ShouldBeTrue();
+        source.Content[0] = (byte)'x';
+
+        var read = await sut.GetAsync(type, alias.Key, host.Clock.Now);
+        read.IsSuccess.ShouldBeTrue();
+        read.Value.Key.PartitionKey.ShouldBe("a");
+        read.Value.Key.RowKey.ShouldBe("a");
+        read.Value.ETag.ShouldBe(initial.Value.ETag);
+        Encoding.UTF8.GetString(read.Value.Content).ShouldBe("one");
+        read.Value.Content[0] = (byte)'x';
+        Encoding.UTF8.GetString((await sut.GetAsync(type, source.Key, host.Clock.Now)).Value.Content).ShouldBe("one");
+
+        (await sut.UpsertAsync(type, alias with { Options = new() { CreateOnly = true } }))
+            .HasError<DocumentStoreConflictError>().ShouldBeTrue();
+        var changed = await sut.UpsertAsync(type, alias with { Options = new() { IfMatchETag = initial.Value.ETag } });
         changed.IsSuccess.ShouldBeTrue();
-        (await sut.UpsertAsync(type, source with { Options = new() { IfMatchETag = initial.Value.ETag } })).IsFailure.ShouldBeTrue();
-        (await sut.DeleteAsync(type, source.Key, new() { IfMatchETag = initial.Value.ETag })).IsFailure.ShouldBeTrue();
-        (await sut.UpsertAsync(type, source with { Options = new() { CreateOnly = true } })).IsFailure.ShouldBeTrue();
+        Encoding.UTF8.GetString((await sut.GetAsync(type, source.Key, host.Clock.Now)).Value.Content).ShouldBe("two");
+        (await sut.UpsertAsync(type, source with { Options = new() { IfMatchETag = initial.Value.ETag } }))
+            .HasError<DocumentStoreConflictError>().ShouldBeTrue();
+        (await sut.DeleteAsync(type, source.Key, new() { IfMatchETag = initial.Value.ETag }))
+            .HasError<DocumentStoreConflictError>().ShouldBeTrue();
+        (await sut.DeleteAsync(type, alias.Key, new() { IfMatchETag = changed.Value.ETag })).IsSuccess.ShouldBeTrue();
+        (await sut.GetAsync(type, source.Key, host.Clock.Now)).HasError<DocumentStoreNotFoundError>().ShouldBeTrue();
+        Encoding.UTF8.GetString((await sut.GetAsync(type, distinct.Key, host.Clock.Now)).Value.Content).ShouldBe("other");
     }
 
     [Fact]

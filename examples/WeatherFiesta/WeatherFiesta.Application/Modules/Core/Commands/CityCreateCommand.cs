@@ -5,11 +5,14 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 
+using BridgingIT.DevKit.Domain.Repositories;
+
 /// <summary>
 /// Command to create a city and subscribe the current user to it.
 /// Geocodes the city name via the geocoding client, deduplicates by ExternalId,
 /// and creates or reactivates the user's subscription.
 /// </summary>
+/// <example><code>await requester.SendAsync(new CityCreateCommand { Model = new() { Name = "London", CountryCode = "GB" } });</code></example>
 [Command]
 [HandlerRetry(2, 300)]
 [HandlerTimeout(10000)]
@@ -31,6 +34,8 @@ public partial class CityCreateCommand
         IWeatherGeocodingClient geocodingClient,
         ICurrentUserAccessor currentUserAccessor,
         IAuditContext audit,
+        UserSubscriptionService subscriptionService,
+        IGenericRepository<UserCity> userCities,
         CancellationToken cancellationToken)
     {
         var userId = currentUserAccessor.UserId;
@@ -94,24 +99,22 @@ public partial class CityCreateCommand
         audit.Current?.AddResource<City>(city.Id);
         audit.Current?.SetDetail("city.reused", AuditValue.From(existingCities.Any()));
 
-        // Step 4: Check if user already has a subscription (including soft-deleted)
+        // The repository includes deleted rows so the existing city subscription can be reactivated.
         var userCitySpec = new UserCityByUserAndCityIncludingDeletedSpecification(userId, city.Id);
-        var existingUserCitiesResult = await UserCity.FindAllAsync(userCitySpec, null, cancellationToken);
-        if (existingUserCitiesResult.IsFailure)
+        var existingUserCity = await userCities.FindOneResultAsync(userCitySpec, cancellationToken: cancellationToken);
+        if (existingUserCity.IsFailure && !existingUserCity.HasError<NotFoundError>())
         {
-            return existingUserCitiesResult.Wrap<CityModel>();
+            return existingUserCity.Wrap<CityModel>();
         }
 
-        var existingUserCities = existingUserCitiesResult.Value;
-        var userCityExists = existingUserCities.Any();
-        var userCity = userCityExists ? existingUserCities.First() : null;
-        var needsCitySlot = userCity is null || userCity.AuditState.IsDeleted();
+        var userCity = existingUserCity.Value;
+        var reactivating = userCity?.Deleted is true;
 
         long existingActiveCount = 0;
-        if (needsCitySlot)
+        if (userCity is null || reactivating)
         {
             // Step 5: Enforce subscription plan city limit
-            var subscriptionResult = await this.GetOrCreateSubscriptionAsync(userId, cancellationToken);
+            var subscriptionResult = await subscriptionService.GetOrCreateActiveAsync(userId, cancellationToken);
             if (subscriptionResult.IsFailure)
             {
                 return subscriptionResult.Wrap<CityModel>();
@@ -124,76 +127,31 @@ public partial class CityCreateCommand
                 return existingCountResult.Wrap<CityModel>();
             }
 
-            var cityLimitResult = Rule.Check(new SubscriptionCityLimitRule(subscriptionResult.Value, existingCountResult.Value));
+            existingActiveCount = existingCountResult.Value;
+            var cityLimitResult = Rule.Check(new SubscriptionCityLimitRule(subscriptionResult.Value, existingActiveCount));
             if (cityLimitResult.IsFailure)
             {
                 return Result<CityModel>.Failure(cityLimitResult);
             }
         }
 
-        if (userCityExists)
+        Result<UserCity> userCityResult;
+        if (userCity is null)
         {
-            // Reactivate soft-deleted subscription
-            if (userCity.AuditState.IsDeleted())
-            {
-                userCity.Reactivate();
-            }
+            userCity = UserCity.Create(userId, city.Id, isPrimary: existingActiveCount == 0);
+            userCityResult = await userCity.InsertAsync(cancellationToken);
+        }
+        else if (reactivating)
+        {
+            userCity.Reactivate();
+            userCityResult = await userCities.UpdateResultAsync(userCity, cancellationToken);
         }
         else
         {
-            // Create new subscription (first city becomes primary)
-            var isPrimary = existingActiveCount == 0;
-            userCity = UserCity.Create(userId, city.Id, isPrimary);
+            userCityResult = await userCity.UpdateAsync(cancellationToken);
         }
 
-        var userCityResult = await userCity.UpsertAsync(cancellationToken);
-        if (userCityResult.IsFailure)
-        {
-            return userCityResult.Wrap<CityModel>();
-        }
-
-        return userCityResult.Wrap(mapper.Map<City, CityModel>(city));
-    }
-
-    private async Task<Result<UserSubscription>> GetOrCreateSubscriptionAsync(string userId, CancellationToken cancellationToken)
-    {
-        var result = await UserSubscription.FindAllAsync(new SubscriptionByUserSpecification(userId), null, cancellationToken);
-        if (result.IsFailure)
-        {
-            return Result<UserSubscription>.Failure(result);
-        }
-
-        var subscriptions = result.Value;
-        if (subscriptions.Any())
-        {
-            var subscription = subscriptions
-                .OrderBy(s => s.AuditState.IsDeleted())
-                .ThenBy(s => s.StartDate)
-                .First();
-
-            if (subscription.AuditState.IsDeleted())
-            {
-                subscription.Reactivate();
-                var updateResult = await subscription.UpsertAsync(cancellationToken);
-                if (updateResult.IsFailure)
-                {
-                    return updateResult.Wrap<UserSubscription>();
-                }
-
-                subscription = updateResult.Value.entity;
-            }
-
-            if (!subscription.IsActive)
-            {
-                return Result<UserSubscription>.Failure(new DomainPolicyError(["Subscription is not active."]));
-            }
-
-            return Result<UserSubscription>.Success(subscription);
-        }
-
-        var newSubscription = UserSubscription.CreateFree(userId);
-        var insertResult = await newSubscription.InsertAsync(cancellationToken);
-        return insertResult;
+        return userCityResult.Map(_ => mapper.Map<City, CityModel>(city));
     }
 }
 

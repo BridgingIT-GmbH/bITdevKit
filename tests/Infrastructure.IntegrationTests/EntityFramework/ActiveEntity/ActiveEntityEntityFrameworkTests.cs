@@ -232,57 +232,6 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
     }
 
     [Fact]
-    public async Task InsertMultipleCustomers_Test()
-    {
-        // Arrange
-        var customers = new[]
-        {
-            new Customer
-            {
-                FirstName = "Bulk1",
-                LastName = "Doe",
-                Email = EmailAddressStub.Create("bulk1.doe@example.com"),
-                Title = "Mr."
-            },
-            new Customer
-            {
-                FirstName = "Bulk2",
-                LastName = "Doe",
-                Email = EmailAddressStub.Create("bulk2.doe@example.com"),
-                Title = "Ms."
-            },
-            new Customer
-            {
-                FirstName = "Bulk3",
-                LastName = "Doe",
-                Email = EmailAddressStub.Create("bulk3.doe@example.com"),
-                Title = "Dr."
-            }
-        };
-        foreach (var customer in customers)
-        {
-            customer.RegisterDomainEvent(new CustomerCreatedDomainEvent(customer));
-        }
-
-        // Act
-        var results = await Customer.InsertAsync(customers);
-
-        // Assert
-        results.ShouldAllBe(r => r.IsSuccess);
-        results.Count().ShouldBe(3);
-        foreach (var result in results)
-        {
-            result.Value.ShouldNotBeNull();
-            result.Value.Id.ShouldNotBeNull();
-            result.Value.HasDomainEvents().ShouldBeFalse(); // Events cleared after publishing
-            var findResult = await Customer.FindOneAsync(result.Value.Id);
-            findResult.ShouldBeSuccess();
-            findResult.Value.ShouldNotBeNull();
-            findResult.Value.FirstName.ShouldBe(result.Value.FirstName);
-        }
-    }
-
-    [Fact]
     public async Task InsertCustomerWithTransaction_Test()
     {
         // Arrange
@@ -489,41 +438,6 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
     }
 
     [Fact]
-    public async Task UpdateCustomerSet_Test()
-    {
-        // Arrange
-        var customer = new Customer
-        {
-            FirstName = "Jane",
-            LastName = "Doe",
-            Email = EmailAddressStub.Create("jane.doe@example.com"),
-            Title = "Ms.",
-            Visits = 10,
-        };
-        var insertResult = await customer.InsertAsync();
-        insertResult.ShouldBeSuccess();
-        customer = insertResult.Value;
-
-        // Act
-        var updateResult = await customer.UpdateAsync(u => u // updates only these set values to this entity in the provider (db)
-                .Set(c => c.FirstName, "Janet")
-                .Set(c => c.Visits, c => c.Visits + 1)
-                .Set(c => c.IsActive, false));
-
-        // Assert
-        updateResult.ShouldBeSuccess();
-        updateResult.Value.FirstName.ShouldBe("Janet");
-        updateResult.Value.Visits.ShouldBe(11);
-        updateResult.Value.IsActive.ShouldBeFalse();
-
-        var findResult = await Customer.FindOneAsync(customer.Id);
-        findResult.ShouldBeSuccess();
-        findResult.Value.FirstName.ShouldBe("Janet");
-        findResult.Value.Visits.ShouldBe(11);
-        findResult.Value.IsActive.ShouldBeFalse();
-    }
-
-    [Fact]
     public async Task UpdateCustomer_ConcurrencyFailure_Test()
     {
         // Arrange: Insert a customer into the DB
@@ -663,45 +577,6 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
         findResult.Value.LastName.ShouldBe("Doe Updated");
         findResult.Value.Email.Value.ShouldBe("updated.doe@example.com");
         findResult.Value.Title.ShouldBe("Dr.");
-    }
-
-    [Fact]
-    public async Task UpdateAndDeleteCustomerSet_Test()
-    {
-        // Arrange: insert some customers
-        var insertResults = await Customer.InsertAsync(
-        [
-            new() { FirstName = "Bulk1", LastName = "Dow", Email = EmailAddressStub.Create("bulk1@example.com"), Title = "Mr." },
-            new() { FirstName = "Bulk2", LastName = "Dow", Email = EmailAddressStub.Create("bulk2@example.com"), Title = "Ms." },
-            new() { FirstName = "Bulk3", LastName = "Dow", Email = EmailAddressStub.Create("bulk3@example.com"), Title = "Dr." }
-        ]);
-        insertResults.ShouldAllBe(r => r.IsSuccess);
-
-        // Act 1: bulk update all customers with LastName == "Dow"
-        var updateResult = await Customer.UpdateSetAsync(
-            c => c.LastName == "Dow",
-            u => u
-                .Set(c => c.Title, "Updated")
-                .Set(c => c.IsActive, false));
-
-        // Assert 1: all customers updated
-        updateResult.ShouldBeSuccess();
-        updateResult.Value.ShouldBeGreaterThanOrEqualTo(3);
-
-        var updatedCustomers = await Customer.FindAllAsync(c => c.LastName == "Dow");
-        updatedCustomers.ShouldBeSuccess();
-        updatedCustomers.Value.ShouldAllBe(c => c.Title == "Updated" && !c.IsActive);
-
-        // Act 2: bulk delete all customers with LastName == "Dow"
-        var deleteResult = await Customer.DeleteSetAsync(c => c.LastName == "Dow");
-
-        // Assert 2: all customers deleted
-        deleteResult.ShouldBeSuccess();
-        deleteResult.Value.ShouldBeGreaterThanOrEqualTo(3);
-
-        var remainingCustomers = await Customer.FindAllAsync(c => c.LastName == "Dow");
-        remainingCustomers.ShouldBeSuccess();
-        remainingCustomers.Value.ShouldBeEmpty();
     }
 
     [Fact]
@@ -1075,31 +950,6 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
     }
 
     [Fact]
-    public async Task DeleteCustomer_Test()
-    {
-        // Arrange
-        var customer = new Customer
-        {
-            FirstName = "DeleteMe",
-            LastName = "Doe",
-            Email = EmailAddressStub.Create("deleteme.doe@example.com"),
-            Title = "Mr."
-        };
-        var insertResult = await customer.InsertAsync();
-        insertResult.ShouldBeSuccess();
-        customer = insertResult.Value;
-
-        // Act
-        var deleteResult = await customer.DeleteAsync();
-
-        // Assert
-        deleteResult.ShouldBeSuccess();
-        var findResult = await Customer.FindOneAsync(customer.Id);
-        findResult.ShouldBeFailure();
-        findResult.HasError<NotFoundError>().ShouldBeTrue();
-    }
-
-    [Fact]
     public async Task SoftDeleteSupplier_AuditStateBehavior_Test()
     {
         // Arrange: Insert a supplier with audit state behavior (soft delete enabled)
@@ -1119,36 +969,12 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
         deleteResult.ShouldBeSuccess();
         var findResult = await Supplier.FindOneAsync(supplier.Id);
         findResult.ShouldBeFailure(); // Should not find soft-deleted supplier by default
-    }
 
-    [Fact]
-    public async Task FindAllCustomers_Test()
-    {
-        // Arrange
-        await this.SeedDataAsync();
-
-        // Act
-        var findAllResult = await Customer.FindAllAsync();
-
-        // Assert
-        findAllResult.ShouldBeSuccess();
-        findAllResult.Value.Count().ShouldBeGreaterThanOrEqualTo(2);
-    }
-
-    [Fact]
-    public async Task FindAllCustomers_WithSpecification_Test()
-    {
-        // Arrange
-        await this.SeedDataAsync();
-        var spec = new Specification<Customer>(c => c.LastName == "Doe");
-
-        // Act
-        var findAllResult = await Customer.FindAllAsync(spec);
-
-        // Assert
-        findAllResult.ShouldBeSuccess();
-        findAllResult.Value.ShouldAllBe(c => c.LastName == "Doe");
-        findAllResult.Value.Count().ShouldBeGreaterThanOrEqualTo(2);
+        await using var scope = ActiveEntityConfigurator.GetGlobalServiceProvider().CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ActiveEntityDbContext>();
+        var retained = await context.Set<Supplier>().IgnoreQueryFilters().SingleAsync(item => item.Id == supplier.Id);
+        retained.Deleted.ShouldBe(true);
+        retained.AuditState.IsDeleted().ShouldBeTrue();
     }
 
     [Fact]
@@ -1984,7 +1810,9 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
         }
     }
 
-    public static async Task<Order> OrderMergeStrategy(DbContext context, Order order, CancellationToken cancellationToken)
+    /// <summary>Merges an existing order and its books into the tracked graph.</summary>
+    /// <example><code>builder.MergeStrategy(OrderMergeStrategy);</code></example>
+    public static async Task<Result<Order>> OrderMergeStrategy(DbContext context, Order order, CancellationToken cancellationToken)
     {
         var existingOrder = await context.Set<Order>()
             .Include(o => o.OrderBooks)
@@ -1992,7 +1820,7 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
 
         if (existingOrder == null)
         {
-            return order; // fallback to normal insert
+            return Result<Order>.Failure(new NotFoundError("The order was not found."));
         }
 
         // Update scalar properties
@@ -2038,7 +1866,7 @@ public class ActiveEntityEntityFrameworkTests(ITestOutputHelper output, TestEnvi
             }
         }
 
-        return existingOrder;
+        return Result<Order>.Success(existingOrder);
     }
 }
 

@@ -23,6 +23,15 @@ public interface IActiveEntityEntityProvider<TEntity, TId>
     //where TEntity : ActiveEntity<TEntity, TId>
     where TEntity : class, IEntity
 {
+    /// <summary>Gets whether the provider runs transactional behaviors as part of entity writes.</summary>
+    /// <example><code>var canStage = provider.SupportsTransactionalBehaviors;</code></example>
+    bool SupportsTransactionalBehaviors => false;
+
+    /// <summary>Gets the opaque identity shared by providers enlisted in the same caller-owned transaction scope.</summary>
+    /// <returns>The scope identity, or null when the provider cannot prove shared ownership.</returns>
+    /// <example><code>var owner = provider.TransactionIdentity;</code></example>
+    object TransactionIdentity => null;
+
     /// <summary>
     /// Inserts an entity into the underlying storage.
     /// </summary>

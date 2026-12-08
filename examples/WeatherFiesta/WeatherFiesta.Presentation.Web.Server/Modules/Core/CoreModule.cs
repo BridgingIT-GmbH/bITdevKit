@@ -8,20 +8,24 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modul
 using BridgingIT.DevKit.Application.Jobs;
 using BridgingIT.DevKit.Application.Caching;
 using BridgingIT.DevKit.Application.Orchestrations;
+using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core.Orchestrations;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core.Tasks;
+using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Caching;
 using BridgingIT.DevKit.Presentation;
 using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
-/// Core module for WeatherFiesta registering DbContext, repositories, jobs, and endpoints.
+/// Registers the WeatherFiesta Core module's DbContext, ActiveEntity types, jobs, and endpoints.
 /// </summary>
+/// <example><code>services.AddModules(optionsAction: m => m.WithModule&lt;CoreModule&gt;());</code></example>
 public class CoreModule : WebModuleBase
 {
     /// <inheritdoc />
+    /// <example><code>new CoreModule().Register(services, configuration, environment);</code></example>
     public override IServiceCollection Register(
         IServiceCollection services,
         IConfiguration configuration = null,
@@ -114,7 +118,32 @@ public class CoreModule : WebModuleBase
                 .StartupDelay("00:00:15"));
                 //.PurgeOnStartup());
 
-        services.AddActiveEntities();
+        services.AddEntityFrameworkRepository<UserCity, CoreDbContext>().WithAuditing();
+        services.AddEntityFrameworkRepository<UserSubscription, CoreDbContext>().WithAuditing();
+        services.AddScoped<UserSubscriptionService>();
+
+        services.AddActiveEntity(c =>
+        {
+            c.For<City, CityId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior()
+                .AddDomainEventPublishingBehavior(new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
+
+            c.For<UserCity, UserCityId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
+            c.For<CurrentWeather, CurrentWeatherId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
+
+            c.For<WeatherForecast, WeatherForecastId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior()
+                .UseEntityFrameworkProvider<CoreDbContext>(p => p.WithGenericMergeStrategy(o => o.MaxDepth = 10));
+
+            c.For<WeatherReport, WeatherReportId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
+            c.For<UserProfile, UserProfileId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
+
+            c.For<UserSubscription, UserSubscriptionId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior()
+                .AddDomainEventPublishingBehavior(new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
+
+            c.UseEntityFrameworkProvider<CoreDbContext>();
+
+            c.AddLoggingBehavior();
+            c.AddAuditStateBehavior(o => o.EnableSoftDelete());
+        });
 
         // application caching
         services.AddApplicationCaching(c => c

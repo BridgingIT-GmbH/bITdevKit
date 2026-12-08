@@ -68,6 +68,8 @@ The Filtering feature provides one model for query criteria and a set of builder
 
 ### Query controls
 
+For ActiveEntity, use `Apply(filter)` to combine a `FilterModel` with a typed query and return entities, IDs, or projections. [Apply a filter model to a query](./features-domain-activeentity.md#apply-a-filter-model-to-a-query)
+
 - Paging and multiple orderings
 - Selective eager-loading includes
 - No-tracking queries by default
@@ -927,6 +929,20 @@ Exclude specific numeric values
 ```
 
 ### Enum filters
+
+#### Smart-enum IDs
+
+For `Equal` and `NotEqual`, pass the smart enumeration instance or its declared ID. A JSON filter can pass the ID as a scalar. Unknown IDs raise an argument error when the filter builds its specification.
+
+```json
+{
+  "field": "Status",
+  "operator": "eq",
+  "value": 2
+}
+```
+
+For an `OrderStatus` that declares `Pending` with ID `2`, this filter compares `Status` with `OrderStatus.Pending`. The same rule applies to string and GUID IDs declared by generic smart enums.
 
 #### Enum values
 

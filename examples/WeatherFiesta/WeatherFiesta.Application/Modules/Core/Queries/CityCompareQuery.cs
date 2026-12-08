@@ -9,6 +9,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 /// Query to compare current weather across multiple subscribed cities.
 /// Returns weather data for each city with comparative highlights.
 /// </summary>
+/// <example><code>var result = await requester.SendAsync(new CityCompareQuery { CityIds = [firstCityId, secondCityId] });</code></example>
 [Query]
 [HandlerTimeout(5000)]
 public partial class CityCompareQuery
@@ -29,13 +30,14 @@ public partial class CityCompareQuery
         IMapper mapper,
         ICurrentUserAccessor currentUserAccessor,
         IOptions<CoreModuleConfiguration> moduleConfiguration,
+        UserSubscriptionService subscriptionService,
         CancellationToken cancellationToken)
     {
         var userId = currentUserAccessor.UserId;
         var staleThreshold = TimeSpan.FromMinutes(moduleConfiguration.Value.StaleThresholdMinutes);
 
         // Enforce subscription plan comparison limit
-        var subscriptionResult = await this.GetOrCreateSubscriptionAsync(userId, cancellationToken);
+        var subscriptionResult = await subscriptionService.GetOrCreateActiveAsync(userId, cancellationToken);
         if (subscriptionResult.IsFailure)
         {
             return subscriptionResult.Wrap<CityCompareResponse>();
@@ -154,47 +156,6 @@ public partial class CityCompareQuery
         }
 
         return Result<CityCompareResponse>.Success(result);
-    }
-
-    private async Task<Result<UserSubscription>> GetOrCreateSubscriptionAsync(string userId, CancellationToken cancellationToken)
-    {
-        var result = await UserSubscription.FindAllAsync(new SubscriptionByUserSpecification(userId), null, cancellationToken);
-        if (result.IsFailure)
-        {
-            return Result<UserSubscription>.Failure(result);
-        }
-
-        var subscriptions = result.Value;
-        if (subscriptions.Any())
-        {
-            var subscription = subscriptions
-                .OrderBy(s => s.AuditState.IsDeleted())
-                .ThenBy(s => s.StartDate)
-                .First();
-
-            if (subscription.AuditState.IsDeleted())
-            {
-                subscription.Reactivate();
-                var updateResult = await subscription.UpsertAsync(cancellationToken);
-                if (updateResult.IsFailure)
-                {
-                    return updateResult.Wrap<UserSubscription>();
-                }
-
-                subscription = updateResult.Value.entity;
-            }
-
-            if (!subscription.IsActive)
-            {
-                return Result<UserSubscription>.Failure(new DomainPolicyError(["Subscription is not active."]));
-            }
-
-            return Result<UserSubscription>.Success(subscription);
-        }
-
-        var newSubscription = UserSubscription.CreateFree(userId);
-        var insertResult = await newSubscription.InsertAsync(cancellationToken);
-        return insertResult;
     }
 }
 

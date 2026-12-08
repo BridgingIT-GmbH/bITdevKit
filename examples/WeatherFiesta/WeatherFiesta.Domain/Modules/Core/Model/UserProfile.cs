@@ -10,7 +10,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 /// </summary>
 [DebuggerDisplay("Id={Id}, UserId={UserId}, Email={Email}, Name={Name}")]
 [TypedEntityId<Guid>]
-public class UserProfile : ActiveEntity<UserProfile, UserProfileId>, IAuditable, IConcurrency
+public class UserProfile : ActiveEntity<UserProfile, UserProfileId>, IAuditable, IConcurrency, ISoftDeletable
 {
     /// <summary>Gets or sets the user identifier.</summary>
     public string UserId { get; set; }
@@ -29,6 +29,23 @@ public class UserProfile : ActiveEntity<UserProfile, UserProfileId>, IAuditable,
 
     /// <summary>Gets or sets the audit state tracking creation, updates, and soft deletes.</summary>
     public AuditState AuditState { get; set; } = new();
+
+    /// <inheritdoc />
+    public bool? Deleted => this.AuditState?.Deleted;
+
+    /// <inheritdoc />
+    public void SetDeleted(bool value = true)
+    {
+        this.AuditState ??= new AuditState();
+        if (value)
+        {
+            this.AuditState.SetDeleted();
+        }
+        else
+        {
+            this.AuditState.SetUndeleted();
+        }
+    }
 
     /// <summary>Gets or sets the concurrency version for optimistic concurrency control.</summary>
     public Guid ConcurrencyVersion { get; set; }

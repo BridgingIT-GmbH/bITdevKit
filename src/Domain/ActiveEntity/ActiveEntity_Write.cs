@@ -13,6 +13,46 @@ using BridgingIT.DevKit.Domain.Repositories;
 public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write support
     where TEntity : ActiveEntity<TEntity, TId>
 {
+    /// <summary>Inserts a batch using the configured native bulk capability and returns its root-row count.</summary>
+    /// <example><code>var result = await Customer.BulkInsertAsync(customers, ct);</code></example>
+    public static Task<Result<long>> BulkInsertAsync(IEnumerable<TEntity> entities, CancellationToken ct = default) =>
+        BulkInsertAsync(null, entities, ct);
+
+    /// <summary>Inserts a batch through the supplied context's native bulk capability.</summary>
+    /// <example><code>var result = await Customer.BulkInsertAsync(context, customers, ct);</code></example>
+    public static async Task<Result<long>> BulkInsertAsync(
+        ActiveEntityContext<TEntity, TId> context, IEnumerable<TEntity> entities, CancellationToken ct = default)
+    {
+        ct.ThrowIfCancellationRequested();
+        if (entities is null)
+        {
+            return Result<long>.Failure(new InvalidInputError("A bulk insert requires a sequence of entities."));
+        }
+
+        var items = new List<TEntity>();
+        foreach (var entity in entities)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (entity is null)
+            {
+                return Result<long>.Failure(new InvalidInputError("A bulk insert cannot contain a null entity."));
+            }
+
+            items.Add(entity);
+        }
+
+        ct.ThrowIfCancellationRequested();
+        if (items.Count == 0)
+        {
+            return Result<long>.Success(0);
+        }
+
+        return await ActiveEntityContextScope.UseAsync(context, c =>
+            c.Provider is IActiveEntityBulkInsertProvider<TEntity> bulk
+                ? bulk.BulkInsertAsync(items, ct)
+                : Task.FromResult(Result<long>.Failure(new ActiveEntityBulkInsertNotSupportedError())), ct).AnyContext();
+    }
+
     /// <summary>
     /// Inserts the current entity into the underlying storage.
     /// </summary>
@@ -55,7 +95,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 var result = Result<TEntity>.Success(this.Self);
 
                 // before behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<TEntity>.Merge(result, await behavior.BeforeInsertAsync(this.Self, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -64,6 +104,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 // create callbacks
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeInsertAsync = this.OnBeforeInsertAsync,
                     AfterInsertAsync = this.OnAfterInsertAsync,
                     BeforeUpsertAsync = this.OnBeforeUpsertAsync,
@@ -75,7 +116,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 if (result.IsFailure) return result;
 
                 // after behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<TEntity>.Merge(result, await behavior.AfterInsertAsync(this.Self, result.IsSuccess, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -238,7 +279,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 var result = Result<TEntity>.Success(this.Self);
 
                 // before behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<TEntity>.Merge(result, await behavior.BeforeUpdateAsync(this.Self, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -247,6 +288,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 // create callbacks
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeUpdateAsync = this.OnBeforeUpdateAsync,
                     AfterUpdateAsync = this.OnAfterUpdateAsync,
                     BeforeUpsertAsync = this.OnBeforeUpsertAsync,
@@ -258,7 +300,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 if (result.IsFailure) return result;
 
                 // after behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<TEntity>.Merge(result, await behavior.AfterUpdateAsync(this.Self, result.IsSuccess, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -770,7 +812,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 var result = Result<(TEntity, RepositoryActionResult)>.Success((this.Self, RepositoryActionResult.None));
 
                 // before behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<(TEntity, RepositoryActionResult)>.Merge(result, await behavior.BeforeUpsertAsync(this.Self, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -778,6 +820,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeInsertAsync = this.OnBeforeInsertAsync,
                     AfterInsertAsync = this.OnAfterInsertAsync,
                     BeforeUpdateAsync = this.OnBeforeUpdateAsync,
@@ -790,7 +833,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 result = Result<(TEntity, RepositoryActionResult)>.Merge(result, await ctx.Provider.UpsertAsync(this.Self, callbacks, cancellationToken).AnyContext());
 
                 // after behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result<(TEntity, RepositoryActionResult)>.Merge(result, await behavior.AfterUpsertAsync(this.Self, result.IsSuccess ? result.Value.Item2 : RepositoryActionResult.None, result.IsSuccess, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -903,7 +946,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 var result = Result.Success();
 
                 // before behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result.Merge(result, await behavior.BeforeDeleteAsync(this.Self, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -911,6 +954,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeDeleteAsync = this.OnBeforeDeleteAsync,
                     AfterDeleteAsync = this.OnAfterDeleteAsync,
                 };
@@ -919,7 +963,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 result = Result.Merge(result, await ctx.Provider.DeleteAsync(this.Self, callbacks, cancellationToken).AnyContext());
 
                 // after behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result.Merge(result, await behavior.AfterDeleteAsync(this.Self, result.IsSuccess, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -986,7 +1030,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 var result = Result.Success();
 
                 // before behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result.Merge(result, await behavior.BeforeDeleteAsync(entityResult.Value, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -994,6 +1038,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeDeleteAsync = entityResult.Value.OnBeforeDeleteAsync,
                     AfterDeleteAsync = entityResult.Value.OnAfterDeleteAsync,
                 };
@@ -1002,7 +1047,7 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 result = Result.Merge(result, await ctx.Provider.DeleteAsync(entityResult.Value, callbacks, cancellationToken).AnyContext());
 
                 // after behaviors
-                foreach (var behavior in ctx.Behaviors)
+                foreach (var behavior in WriteBehaviors(ctx))
                 {
                     result = Result.Merge(result, await behavior.AfterDeleteAsync(entityResult.Value, result.IsSuccess, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
@@ -1439,4 +1484,15 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
         return await DeleteSetAsync(context, specifications, options, cancellationToken).AnyContext();
     }
+
+    private static IReadOnlyList<IActiveEntityTransactionalBehavior<TEntity>> TransactionalBehaviors(
+        ActiveEntityContext<TEntity, TId> context) =>
+        context.Provider.SupportsTransactionalBehaviors
+            ? context.Behaviors.OfType<IActiveEntityTransactionalBehavior<TEntity>>().ToArray()
+            : [];
+
+    private static IEnumerable<IActiveEntityBehavior<TEntity>> WriteBehaviors(ActiveEntityContext<TEntity, TId> context) =>
+        context.Provider.SupportsTransactionalBehaviors
+            ? context.Behaviors.Where(behavior => behavior is not IActiveEntityTransactionalBehavior<TEntity>)
+            : context.Behaviors;
 }

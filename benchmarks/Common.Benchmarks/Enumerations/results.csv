@@ -1,0 +1,43 @@
+kind,base,size,operation,baseline-1_median_ns,baseline-1_bytes_per_op,candidate-1_median_ns,candidate-1_bytes_per_op,baseline-2_median_ns,baseline-2_bytes_per_op,candidate-2_median_ns,candidate-2_bytes_per_op
+warm,Enumeration,4,GetAll,614.711,160,311.479,48,586.586,160,294.944,48
+warm,Enumeration,4,FromFirstId,765.817,272,195.330,0,456.926,272,122.687,0
+warm,Enumeration,4,FromLastId,558.793,344,129.725,0,623.817,344,129.844,0
+warm,Enumeration,4,FromFirstValue,435.507,248,78.760,0,433.386,248,78.116,0
+warm,Enumeration,4,FromLastValue,560.986,248,238.865,0,609.072,248,239.853,0
+warm,Enumeration,4,JsonRoundTrip,1102.562,400,611.570,56,1281.315,400,609.965,56
+warm,Enumeration,128,GetAll,7388.367,1154,5411.015,48,8130.301,1154,5223.912,48
+warm,Enumeration,128,FromFirstId,1757.930,1264,138.246,0,1952.835,1265,130.777,0
+warm,Enumeration,128,FromLastId,6062.963,4314,158.029,0,6939.050,4314,131.802,0
+warm,Enumeration,128,FromFirstValue,1756.898,1240,84.576,0,1950.301,1240,74.656,0
+warm,Enumeration,128,FromLastValue,6879.746,1244,5341.340,0,6964.738,1244,5352.559,0
+warm,Enumeration,128,JsonRoundTrip,7748.145,4370,623.094,56,7487.791,4370,670.775,56
+warm,Enumeration<TValue>,4,GetAll,625.082,160,300.261,48,605.167,160,305.172,48
+warm,Enumeration<TValue>,4,FromFirstId,483.202,272,112.879,0,454.403,272,114.383,0
+warm,Enumeration<TValue>,4,FromLastId,610.262,344,108.722,0,558.559,344,111.231,0
+warm,Enumeration<TValue>,4,FromFirstValue,506.470,288,83.193,0,653.598,288,83.639,0
+warm,Enumeration<TValue>,4,FromLastValue,659.160,384,211.789,0,881.361,384,209.758,0
+warm,Enumeration<TValue>,4,JsonRoundTrip,1226.967,400,545.558,56,1341.683,400,555.746,56
+warm,Enumeration<TValue>,128,GetAll,8040.950,1154,5692.584,48,8374.863,1155,5320.803,48
+warm,Enumeration<TValue>,128,FromFirstId,2245.260,1264,112.454,0,1960.733,1264,112.992,0
+warm,Enumeration<TValue>,128,FromLastId,6943.193,4314,114.634,0,30526.457,4314,115.564,0
+warm,Enumeration<TValue>,128,FromFirstValue,1974.519,1280,83.036,0,2212.493,1280,86.349,0
+warm,Enumeration<TValue>,128,FromLastValue,11598.482,5347,4642.368,0,9105.981,5346,5159.355,0
+warm,Enumeration<TValue>,128,JsonRoundTrip,7684.597,4370,605.489,56,8158.442,4370,564.941,56
+warm,"Enumeration<TId, TValue>",4,GetAll,632.902,160,289.809,48,902.896,160,285.020,48
+warm,"Enumeration<TId, TValue>",4,FromFirstId,425.556,248,162.185,0,488.824,248,155.044,0
+warm,"Enumeration<TId, TValue>",4,FromLastId,581.056,248,149.058,0,579.850,248,158.776,0
+warm,"Enumeration<TId, TValue>",4,FromFirstValue,442.165,248,85.371,0,434.010,248,86.166,0
+warm,"Enumeration<TId, TValue>",4,FromLastValue,591.320,248,234.735,0,609.016,248,210.719,0
+warm,"Enumeration<TId, TValue>",4,JsonRoundTrip,1816.484,320,846.938,72,2059.809,320,821.434,72
+warm,"Enumeration<TId, TValue>",128,GetAll,7889.559,1154,5206.676,48,9621.727,1155,5312.423,48
+warm,"Enumeration<TId, TValue>",128,FromFirstId,1872.188,1240,173.749,0,2270.307,1240,149.916,0
+warm,"Enumeration<TId, TValue>",128,FromLastId,6146.827,1243,163.981,0,5981.417,1243,155.674,0
+warm,"Enumeration<TId, TValue>",128,FromFirstValue,1870.110,1240,84.880,0,1886.608,1240,87.210,0
+warm,"Enumeration<TId, TValue>",128,FromLastValue,6130.131,1244,4535.227,0,6129.071,1244,4408.754,0
+warm,"Enumeration<TId, TValue>",128,JsonRoundTrip,6990.730,1314,844.891,72,6820.422,1314,797.454,72
+cold,Enumeration,4,FirstLookup,1738019.000,1528,8929405.500,5880,1667867.500,1528,9219964.500,5880
+cold,Enumeration,128,FirstLookup,2491998.500,19104,10266364.000,53800,2516528.500,19104,11471572.500,53800
+cold,Enumeration<TValue>,4,FirstLookup,1787309.000,1568,8388904.500,5584,1671519.000,1568,9083571.500,5584
+cold,Enumeration<TValue>,128,FirstLookup,3763907.000,20136,10812895.000,54496,3509994.500,20136,11427611.000,54496
+cold,"Enumeration<TId, TValue>",4,FirstLookup,1925428.000,1496,8941361.500,5816,1572963.000,1496,8892858.000,5816
+cold,"Enumeration<TId, TValue>",128,FirstLookup,2760851.500,19072,10475628.500,53736,2542898.500,19072,10341655.000,53736

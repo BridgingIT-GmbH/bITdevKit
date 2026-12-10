@@ -7,11 +7,14 @@ namespace BridgingIT.DevKit.Examples.DoFiesta.Application.Modules.Core;
 using BridgingIT.DevKit.Application.Identity;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain;
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Domain.Repositories;
 using BridgingIT.DevKit.Examples.DoFiesta.Domain.Model;
 using BridgingIT.DevKit.Examples.DoFiesta.Domain.Modules.Core;
 using FluentValidation;
 
+/// <summary>Creates a todo item using validated input and the shared assignee email value object.</summary>
+/// <example><code>var command = new TodoItemCreateCommand { Model = model };</code></example>
 [Command]
 [HandlerRetry(2, 300)]
 [HandlerTimeout(5000)]
@@ -25,6 +28,9 @@ public partial class TodoItemCreateCommand
     {
         validator.RuleFor(c => c.Model.Id).MustBeDefaultOrEmptyGuid();
         validator.RuleFor(c => c.Model.Title).NotNull().NotEmpty();
+        validator.RuleFor(c => c.Model.Assignee)
+            .Must(value => string.IsNullOrWhiteSpace(value) || EmailAddress.Create(value).IsSuccess)
+            .WithMessage("Enter a valid assignee email address.");
     }
 
     [Handle]

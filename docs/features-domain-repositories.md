@@ -136,6 +136,38 @@ var saved = await repository.UpdateResultAsync(incoming, ct);
 
 Map `ConcurrencyVersion` as an EF Core concurrency token and let the repository generate replacement versions. With `Autosave` enabled, update and upsert report a stale version as `ConcurrencyError`. With `Autosave` disabled, the result contains the tracked graph and the caller saves the staged changes.
 
+### Audit-state behavior
+
+`RepositoryAuditStateBehavior<TEntity>` stamps creation metadata on inserts and update metadata on
+updates. For upserts, it looks up the stored entity, preserves existing creation metadata, and stamps
+the corresponding action before persistence. If the inner write throws, the behavior restores the
+input audit values in place, including the original null state when applicable. The constructor that
+accepts only a repository uses default audit options, a null logger, and `NullCurrentUserAccessor`.
+
+Repository audit options retain their existing `SoftDeleteEnabled = true` default. An entity needs
+only `IAuditable`; the behavior stores deletion in `AuditState`. For an entity with only
+`ISoftDeletable`, use `RepositorySoftDeleteBehavior` instead. Its existing `excludeDeleted`
+constructor argument controls read visibility and does not change deletion into a physical remove.
+With `excludeDeleted: false`, ID and specification lookups, existence checks, lists, projections,
+and counts include retained rows. Caller specifications and provider query filters still apply.
+Choose one interface and its corresponding behavior; registering either interface alone does not
+configure a repository decorator.
+
+Entity-based marker deletion preserves the caller's `ConcurrencyVersion`. The behavior stages the
+marker on a copy of the stored row and acknowledges deletion on the caller after a successful
+update. A failed write leaves the caller and retained row unchanged. EF Core also restores tracked
+values and versions after a rejected write, so a later save cannot commit that rejected deletion.
+
+Both audit and marker soft deletion update existing rows. They cannot insert a tombstone for a
+missing entity. Native `UpdateAsync` requires an existing row on EF Core, LiteDB, and in-memory
+repositories; use `InsertAsync` or `UpsertAsync` when creation is intended.
+
+The audit behavior rejects `UpdateSetAsync` with `NotSupportedException`, because provider-native
+updates bypass per-entity audit changes. With `SoftDeleteEnabled = true`, it also rejects every
+`DeleteSetAsync` overload before any rows are removed. Load the matching entities and call
+`UpdateAsync` or `DeleteAsync` for audited changes. Setting `SoftDeleteEnabled = false` explicitly
+allows physical set deletion.
+
 ### Profiling behavior
 
 Register `RepositoryProfilingBehavior<TEntity>` through the repository's existing decorator setup:
@@ -371,6 +403,7 @@ var deleted = await repository.DeleteSetAsync(filter, cancellationToken: cancell
 - `EntityFrameworkGenericRepository<TEntity>` and `InMemoryRepository<TEntity>` provide implementations for repository bulk updates and deletes.
 - Other repository implementations expose the same API for consistency but currently throw `NotImplementedException`.
 - With Entity Framework, set-based operations execute directly in the database and do not synchronize already tracked entities in the current `DbContext`. If you need the updated database state immediately afterwards, re-query using `NoTracking` or use a fresh context/repository instance.
+- `RepositoryAuditStateBehavior` rejects set updates and, when soft deletion is enabled, set deletes. Use ordinary writes for audited entities.
 
 ### <img class="bdk-doc-icon" src="assets/features/repository-bulk.svg" width="24" height="24" alt=""> Explicit provider bulk inserts
 

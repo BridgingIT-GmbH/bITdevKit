@@ -14,12 +14,18 @@ using BridgingIT.DevKit.Domain.Model;
 /// <summary>
 /// Options class to hold all before/after callback functions
 /// </summary>
+/// <example><code>var callbacks = new ActiveEntityCallbackOptions&lt;Customer, Guid&gt;();</code></example>
 public class ActiveEntityCallbackOptions<TEntity, TId>
     where TEntity : class, IEntity
 {
     /// <summary>Gets or sets the behaviors that stage changes together with this write.</summary>
     /// <example><code>callbacks.TransactionalBehaviors = [outboxBehavior];</code></example>
     public IReadOnlyList<IActiveEntityTransactionalBehavior<TEntity>> TransactionalBehaviors { get; set; } = [];
+
+    /// <summary>Gets or sets the behavior callback executed inside the provider's write rollback boundary.</summary>
+    /// <remarks>Providers advertising SupportsWriteBehaviorCallbacks invoke this once before lifecycle callbacks.</remarks>
+    /// <example><code>callbacks.BeforeWriteAsync = RunBehaviorsAsync;</code></example>
+    public Func<IActiveEntityEntityProvider<TEntity, TId>, CancellationToken, Task<Result>> BeforeWriteAsync { get; set; }
 
     /// <summary>
     /// Gets or sets the callback invoked before the insert operation.

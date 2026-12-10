@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 /// and reconstructs the enumeration from the stored Id when materializing.
 /// </summary>
 /// <typeparam name="TEnumeration">The concrete enumeration type implementing <see cref="IEnumeration"/>.</typeparam>
+/// <example><code>property.HasConversion(new EnumerationConverter&lt;PurchaseOrderStatus&gt;());</code></example>
 public class EnumerationConverter<TEnumeration> : ValueConverter<TEnumeration, int>
     where TEnumeration : IEnumeration
 {
@@ -21,6 +22,7 @@ public class EnumerationConverter<TEnumeration> : ValueConverter<TEnumeration, i
     /// Initializes a new instance of the <see cref="EnumerationConverter{TEnumeration}"/> class
     /// configuring conversion between the enumeration instance and its <see cref="int"/> identifier.
     /// </summary>
+    /// <example><code>new EnumerationConverter&lt;PurchaseOrderStatus&gt;();</code></example>
     public EnumerationConverter()
         : base(
             enumeration => enumeration.Id, // Enumeration -> int
@@ -34,14 +36,15 @@ public class EnumerationConverter<TEnumeration> : ValueConverter<TEnumeration, i
 /// </summary>
 /// <typeparam name="TValue">The underlying value type stored inside the enumeration.</typeparam>
 /// <typeparam name="TEnumeration">The concrete enumeration type.</typeparam>
+/// <example><code>property.HasConversion(new EnumerationConverter&lt;SupplierTerms, ApprovalTier&gt;());</code></example>
 public class EnumerationConverter<TValue, TEnumeration> : ValueConverter<TEnumeration, int>
     where TEnumeration : IEnumeration<int, TValue>
-    where TValue : IComparable
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="EnumerationConverter{TValue,TEnumeration}"/> class
     /// configuring conversion between the enumeration instance and its <see cref="int"/> identifier.
     /// </summary>
+    /// <example><code>new EnumerationConverter&lt;SupplierTerms, ApprovalTier&gt;();</code></example>
     public EnumerationConverter()
         : base(
             enumeration => enumeration.Id, // Enumeration -> int
@@ -56,15 +59,16 @@ public class EnumerationConverter<TValue, TEnumeration> : ValueConverter<TEnumer
 /// <typeparam name="TId">The identifier type used by the enumeration (e.g. int, string, Guid).</typeparam>
 /// <typeparam name="TValue">The value payload type inside the enumeration.</typeparam>
 /// <typeparam name="TEnumeration">The concrete enumeration type.</typeparam>
+/// <example><code>property.HasConversion(new EnumerationConverter&lt;Guid, SupplierTerms, ApprovalTier&gt;());</code></example>
 public class EnumerationConverter<TId, TValue, TEnumeration> : ValueConverter<TEnumeration, TId>
     where TEnumeration : IEnumeration<TId, TValue>
     where TId : IComparable
-    where TValue : IComparable
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="EnumerationConverter{TId,TValue,TEnumeration}"/> class
     /// configuring conversion between the enumeration instance and its identifier of type <typeparamref name="TId"/>.
     /// </summary>
+    /// <example><code>new EnumerationConverter&lt;Guid, SupplierTerms, ApprovalTier&gt;();</code></example>
     public EnumerationConverter()
         : base(
             enumeration => enumeration.Id, // Enumeration -> TId

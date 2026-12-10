@@ -189,8 +189,78 @@ public partial class EntityFrameworkGenericRepository<TEntity>
 
     private async Task<(TEntity entity, RepositoryActionResult action)> WriteAsync(TEntity entity, bool allowInsert, CancellationToken cancellationToken)
     {
+        var restore = this.CaptureWriteState(entity);
+        try
+        {
+            return await this.WriteCoreAsync(entity, allowInsert, cancellationToken).AnyContext();
+        }
+        catch
+        {
+            restore();
+            throw;
+        }
+    }
+
+    private Action CaptureWriteState(TEntity entity)
+    {
         var context = this.Options.DbContext;
-        if (this.Options.MergeOptions is { } mergeOptions)
+        var id = entity?.Id;
+        var version = (entity as IConcurrency)?.ConcurrencyVersion;
+        var entries = context.ChangeTracker.Entries().ToDictionary(entry => entry.Entity, entry =>
+            (State: entry.State, Current: entry.CurrentValues.Clone(), Original: entry.OriginalValues.Clone(),
+                Modified: entry.Properties.Where(property => property.IsModified).Select(property => property.Metadata.Name).ToArray(),
+                Temporary: entry.Properties.Where(property => property.IsTemporary).Select(property => property.Metadata.Name).ToArray()),
+            ReferenceEqualityComparer.Instance);
+        return () =>
+        {
+            var detectChanges = context.ChangeTracker.AutoDetectChangesEnabled;
+            context.ChangeTracker.AutoDetectChangesEnabled = false;
+            try
+            {
+                foreach (var entry in context.ChangeTracker.Entries().ToArray())
+                {
+                    if (!entries.ContainsKey(entry.Entity)) entry.State = EntityState.Detached;
+                }
+
+                foreach (var (tracked, snapshot) in entries)
+                {
+                    var entry = context.Entry(tracked);
+                    entry.CurrentValues.SetValues(snapshot.Current);
+                    entry.OriginalValues.SetValues(snapshot.Original);
+                    entry.State = snapshot.State;
+                    foreach (var name in snapshot.Temporary) entry.Property(name).IsTemporary = true;
+                    if (snapshot.State == EntityState.Modified)
+                    {
+                        foreach (var property in entry.Properties) property.IsModified = snapshot.Modified.Contains(property.Metadata.Name);
+                    }
+                }
+
+                if (entity is not null)
+                {
+                    entity.Id = id;
+                    if (entity is IConcurrency source && version.HasValue) source.ConcurrencyVersion = version.Value;
+                }
+            }
+            finally
+            {
+                context.ChangeTracker.AutoDetectChangesEnabled = detectChanges;
+            }
+        };
+    }
+
+    private async Task<(TEntity entity, RepositoryActionResult action)> WriteCoreAsync(TEntity entity, bool allowInsert, CancellationToken cancellationToken)
+    {
+        var context = this.Options.DbContext;
+        // A staged copy may name an already tracked root. Merge into that instance rather than
+        // attaching a second instance with the same key, preserving aggregate identity and ownership.
+        var mergeOptions = this.Options.MergeOptions;
+        if (mergeOptions is null && entity is not null && context.ChangeTracker.Entries<TEntity>()
+            .Any(entry => Equals(entry.Entity.Id, entity.Id) && !ReferenceEquals(entry.Entity, entity)))
+        {
+            mergeOptions = new GenericEntityMergeStrategy.Options();
+        }
+
+        if (mergeOptions is not null)
         {
             var merged = await GenericEntityMergeStrategy.MergeAsync(context, entity, mergeOptions,
                 _ => this.Options.EnableOptimisticConcurrency ? this.Options.VersionGenerator() : null,

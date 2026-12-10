@@ -17,19 +17,42 @@ using BridgingIT.DevKit.Domain.Repositories;
 /// <summary>Applies ActiveEntity selection, projection inputs, paging, and scalar-count semantics over LiteDB.</summary>
 /// <typeparam name="TEntity">The stored entity type.</typeparam>
 /// <param name="settings">The provider's frozen collection and materialization settings.</param>
+/// <param name="deletionPolicy">The operation's deletion and visibility policy, captured before native dispatch.</param>
 /// <remarks>Invoke query methods on the owning database thread. Returned selections are fully materialized and contain no live cursors.</remarks>
 /// <example><code>var query = new LiteDbActiveEntityQuery&lt;LedgerEntry&gt;(settings);</code></example>
-public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderOptions<TEntity> settings)
+public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderOptions<TEntity> settings, ActiveEntityDeletionPolicy deletionPolicy = null)
     where TEntity : class, IEntity
 {
     private static readonly bool UsesPropertyPopulation = typeof(TEntity).GetConstructor(Type.EmptyTypes) is not null
         && !typeof(TEntity).GetConstructors().Any(c => c.IsDefined(typeof(BsonCtorAttribute), inherit: false));
 
-    internal static readonly bool SupportsSoftDelete = typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity));
+    /// <summary>Gets the operation policy captured before dispatching to the native database thread.</summary>
+    /// <example><code>var enabled = query.DeletionPolicy.SoftDeleteEnabled;</code></example>
+    public ActiveEntityDeletionPolicy DeletionPolicy { get; } = deletionPolicy ?? ActiveEntityDeletionPolicy.Unconfigured;
 
-    internal bool IsDeleted(LiteDatabase database, BsonDocument document) =>
-        SupportsSoftDelete && document is not null &&
-        document[LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<TEntity>(settings.CollectionName).EntityMapper, nameof(ISoftDeletable.Deleted)).FieldName] == true;
+    internal bool IsDeleted(LiteDatabase database, BsonDocument document)
+    {
+        if (!this.DeletionPolicy.SoftDeleteEnabled || document is null) return false;
+        if (this.DeletionPolicy.Kind == ActiveEntityDeletionKind.DeletedFlag)
+        {
+            var member = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<TEntity>(settings.CollectionName).EntityMapper, nameof(ISoftDeletable.Deleted));
+            return document[member.FieldName] == true;
+        }
+
+        var audit = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<TEntity>(settings.CollectionName).EntityMapper, nameof(IAuditable.AuditState));
+        var deleted = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<AuditState>(settings.CollectionName).EntityMapper, nameof(AuditState.Deleted));
+        return document[audit.FieldName].IsDocument && document[audit.FieldName].AsDocument[deleted.FieldName] == true;
+    }
+
+    private string DeletedField(LiteDatabase database)
+    {
+        var mapping = database.GetCollection<TEntity>(settings.CollectionName).EntityMapper;
+        if (this.DeletionPolicy.Kind == ActiveEntityDeletionKind.DeletedFlag)
+            return LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(ISoftDeletable.Deleted)).FieldName;
+        var audit = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IAuditable.AuditState));
+        var deleted = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<AuditState>(settings.CollectionName).EntityMapper, nameof(AuditState.Deleted));
+        return audit.FieldName + "." + deleted.FieldName;
+    }
 
     /// <summary>Contains the detached selected rows and paging metadata.</summary>
     /// <param name="Items">Rows selected after ordering and paging.</param>
@@ -194,10 +217,9 @@ public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderO
         Validate(options);
         var collection = database.GetCollection<TEntity>(settings.CollectionName);
         var query = collection.Query();
-        if (SupportsSoftDelete)
+        if (this.DeletionPolicy.SoftDeleteEnabled && this.DeletionPolicy.ExcludeDeleted)
         {
-            var deleted = LiteDbActiveEntityMapping.GetMappedMember(collection.EntityMapper, nameof(ISoftDeletable.Deleted));
-            query = query.Where(global::LiteDB.Query.Not(deleted.FieldName, true));
+            query = query.Where(global::LiteDB.Query.Not(this.DeletedField(database), true));
         }
 
         foreach (var specification in specifications ?? [])

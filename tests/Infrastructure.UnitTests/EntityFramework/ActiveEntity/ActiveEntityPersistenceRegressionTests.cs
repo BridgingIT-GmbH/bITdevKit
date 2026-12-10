@@ -259,7 +259,7 @@ public class ActiveEntityPersistenceRegressionTests(ITestOutputHelper output)
         await using var context = new LedgerContext(database);
         var sut = new ActiveEntityContext<AuditEntry, int>(
             new EntityFrameworkActiveEntityProvider<AuditEntry, int, LedgerContext>(context),
-            [new ActiveEntityAuditStateBehavior<AuditEntry>(new() { AuditUserIdentity = "operator" })]);
+            [new ActiveEntityAuditStateBehavior<AuditEntry>(new() { AuditUserIdentity = "operator", SoftDeleteEnabled = true })]);
         var entry = await context.Audited.SingleAsync();
         var result = byId ? await AuditEntry.DeleteAsync(sut, entry.Id) : await entry.DeleteAsync(sut);
 
@@ -267,7 +267,7 @@ public class ActiveEntityPersistenceRegressionTests(ITestOutputHelper output)
         (await AuditEntry.ExistsAsync(sut, entry.Id)).Value.ShouldBeFalse();
         await using var verification = new LedgerContext(database);
         var persisted = await verification.Audited.IgnoreQueryFilters().SingleAsync();
-        persisted.Deleted.ShouldBe(true);
+        persisted.AuditState.Deleted.ShouldBe(true);
         persisted.AuditState.DeletedBy.ShouldBe("operator");
         persisted.AuditState.CreatedBy.ShouldBe("creator");
     }
@@ -755,16 +755,11 @@ public class ActiveEntityPersistenceRegressionTests(ITestOutputHelper output)
 
     /// <summary>An entry with persisted audit state and soft deletion.</summary>
     /// <example><code>var entry = new AuditEntry();</code></example>
-    public class AuditEntry : ActiveEntity<AuditEntry, int>, IAuditable, ISoftDeletable
+    public class AuditEntry : ActiveEntity<AuditEntry, int>, IAuditable
     {
         /// <inheritdoc />
         public AuditState AuditState { get; set; } = new();
 
-        /// <inheritdoc />
-        public bool? Deleted { get; private set; }
-
-        /// <inheritdoc />
-        public void SetDeleted(bool value = true) => this.Deleted = value;
     }
 
     /// <summary>Represents an entity whose domain identifier has a persistence alias.</summary>
@@ -817,7 +812,7 @@ public class ActiveEntityPersistenceRegressionTests(ITestOutputHelper output)
                 audit.Ignore(state => state.UpdatedReasons);
                 audit.Ignore(state => state.DeactivatedReasons);
             });
-            builder.Entity<AuditEntry>().HasQueryFilter(entry => entry.Deleted != true);
+            builder.Entity<AuditEntry>().HasQueryFilter(entry => entry.AuditState.Deleted != true);
         }
     }
 }

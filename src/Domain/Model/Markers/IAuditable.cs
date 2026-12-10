@@ -6,8 +6,14 @@
 namespace BridgingIT.DevKit.Domain.Model;
 
 /// <summary>
-///     Represents an entity that can be audited.
+/// Represents an entity whose audit state tracks creation, updates, deactivation, and deletion.
 /// </summary>
+/// <remarks>
+/// The corresponding audit behavior controls persistence and optional soft deletion. Audited soft
+/// deletion uses <see cref="AuditState.Deleted"/> directly and does not require <see cref="ISoftDeletable"/>.
+/// Repository audit behavior enables retention by default; ActiveEntity audit behavior requires explicit opt-in.
+/// </remarks>
+/// <example><code>entity.AuditState.SetUndeleted();</code></example>
 public interface IAuditable
 {
     /// <summary>
@@ -15,5 +21,6 @@ public interface IAuditable
     ///     Provides properties to track who made changes, when changes were made, and descriptions/reasons for changes.
     ///     Exposes methods to determine the current state of the entity (created, updated, deactivated, or deleted).
     /// </summary>
+    /// <example><code>var creator = entity.AuditState.CreatedBy;</code></example>
     AuditState AuditState { get; set; }
 }

@@ -7,12 +7,17 @@ namespace BridgingIT.DevKit.Examples.DoFiesta.Presentation.Web.Server.Modules.Co
 
 using System.Globalization;
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Examples.DoFiesta.Application.Modules.Core;
 using BridgingIT.DevKit.Examples.DoFiesta.Domain.Model;
 using Mapster;
 
+/// <summary>Maps core module models, including validated assignee addresses and their string representation.</summary>
+/// <example><code>new CoreModuleMapperRegister().Register(config);</code></example>
 public class CoreModuleMapperRegister : IRegister
 {
+    /// <summary>Registers core conversions with the supplied Mapster configuration.</summary>
+    /// <example><code>register.Register(config);</code></example>
     public void Register(TypeAdapterConfig config)
     {
         // Generic type conversions
@@ -38,9 +43,9 @@ public class CoreModuleMapperRegister : IRegister
 
         // Register type converter for EmailAddress
         config.NewConfig<EmailAddress, string>()
-            .MapWith(src => src.Value);
+            .MapWith(src => src == null ? null : src.Value);
         config.NewConfig<string, EmailAddress>()
-            .MapWith(src => EmailAddress.Create(src));
+            .MapWith(src => string.IsNullOrWhiteSpace(src) ? null : EmailAddress.Create(src).ThrowIfFailed().Value);
 
         config.NewConfig<PropertyBag, Dictionary<string, string>>()
             .MapWith(src => src == null

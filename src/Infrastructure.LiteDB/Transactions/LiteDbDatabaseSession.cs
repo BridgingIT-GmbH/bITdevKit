@@ -22,6 +22,8 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
     private readonly Dictionary<IConcurrency, Guid> versions = new(ReferenceEqualityComparer.Instance);
     private readonly Dictionary<IEntity, object> identities = new(ReferenceEqualityComparer.Instance);
     private readonly List<Action> committed = [];
+
+    private readonly Dictionary<IAuditable, (AuditState Original, AuditState Snapshot)> audits = new(ReferenceEqualityComparer.Instance);
     private object activeToken;
     private bool reserved;
     private bool nativeTransaction;
@@ -109,6 +111,12 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
         }
 
         this.identities.TryAdd(entity, entity.Id);
+    }
+
+    internal void TrackAuditState(IAuditable entity)
+    {
+        if (!this.nativeTransaction) throw new InvalidOperationException("Audit tracking requires a native write transaction.");
+        if (!this.audits.ContainsKey(entity)) this.audits.Add(entity, (entity.AuditState, entity.AuditState?.Copy()));
     }
 
     /// <summary>Executes a result-producing provider operation under session ownership and commits a standalone write on success.</summary>
@@ -360,6 +368,7 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
         this.nativeTransaction = false;
         this.versions.Clear();
         this.identities.Clear();
+        this.audits.Clear();
         var acknowledgements = this.committed.ToArray();
         this.committed.Clear();
         this.Release();
@@ -389,11 +398,18 @@ public sealed class LiteDbDatabaseSession(LiteDbDatabaseOwner owner, Func<IEnume
                 {
                     entry.Key.Id = entry.Value;
                 }
+
+                foreach (var (entity, audit) in this.audits)
+                {
+                    audit.Original?.RestoreFrom(audit.Snapshot);
+                    entity.AuditState = audit.Original;
+                }
             }
             finally
             {
                 this.versions.Clear();
                 this.identities.Clear();
+                this.audits.Clear();
                 this.committed.Clear();
                 this.Release();
             }

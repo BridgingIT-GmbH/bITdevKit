@@ -11,7 +11,9 @@ namespace BridgingIT.DevKit.Domain.Model;
 /// <remarks>
 ///     A value object is immutable and distinguishable only by the state of its properties.
 ///     ComparableValueObject extends this concept by incorporating comparison capabilities.
+///     Apply <see cref="JsonFactoryAttribute"/> to a concrete type to reconstruct it through its validating factory.
 /// </remarks>
+/// <example><code>[JsonFactory(nameof(Days))] public sealed class TransitDays : ComparableValueObject { /* Create(int days) */ }</code></example>
 public abstract class ComparableValueObject : ValueObject, IComparable
 {
     /// <summary>

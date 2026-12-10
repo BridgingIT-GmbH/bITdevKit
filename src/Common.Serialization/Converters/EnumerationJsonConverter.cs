@@ -11,6 +11,7 @@ using System.Text.Json.Serialization;
 /// <summary>
 ///     Base converter for enumerations with default int id and string value.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationJsonConverter&lt;PurchaseOrderStatus&gt;());</code></example>
 public class EnumerationJsonConverter<TEnumeration>
     : EnumerationJsonConverter<TEnumeration, int, string>
     where TEnumeration : IEnumeration;
@@ -18,20 +19,21 @@ public class EnumerationJsonConverter<TEnumeration>
 /// <summary>
 ///     Converter for enumerations with default int id and custom value type.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationJsonConverter&lt;ApprovalTier, SupplierTerms&gt;());</code></example>
 public class EnumerationJsonConverter<TEnumeration, TValue>
     : EnumerationJsonConverter<TEnumeration, int, TValue>
-    where TEnumeration : IEnumeration<TValue>
-    where TValue : IComparable;
+    where TEnumeration : IEnumeration<TValue>;
 
 /// <summary>
 ///     Converter for enumerations with custom id and value types.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationJsonConverter&lt;ApprovalTier, int, SupplierTerms&gt;());</code></example>
 public class EnumerationJsonConverter<TEnumeration, TId, TValue> : JsonConverter<TEnumeration>
     where TEnumeration : IEnumeration<TId, TValue>
     where TId : IComparable
-    where TValue : IComparable
 {
     /// <inheritdoc/>
+    /// <example><code>JsonSerializer.Deserialize&lt;PurchaseOrderStatus&gt;("2", options);</code></example>
     public override TEnumeration Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.Null)
@@ -44,6 +46,7 @@ public class EnumerationJsonConverter<TEnumeration, TId, TValue> : JsonConverter
     }
 
     /// <inheritdoc/>
+    /// <example><code>JsonSerializer.Serialize(PurchaseOrderStatus.Submitted, options);</code></example>
     public override void Write(Utf8JsonWriter writer, TEnumeration value, JsonSerializerOptions options)
     {
         if (value == null)
@@ -52,7 +55,13 @@ public class EnumerationJsonConverter<TEnumeration, TId, TValue> : JsonConverter
             return;
         }
 
-        this.WriteValue(writer, value.Id);
+        var id = value.Id;
+        if (id is null)
+        {
+            throw new JsonException("An enumeration with a null ID cannot be written as a scalar.");
+        }
+
+        this.WriteValue(writer, id);
     }
 
     private static object ReadValue(ref Utf8JsonReader reader, Type type)
@@ -209,6 +218,7 @@ public class EnumerationJsonConverter<TEnumeration, TId, TValue> : JsonConverter
 /// <summary>
 ///     Base converter for ICollection of enumerations with default int id and string value.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationCollectionJsonConverter&lt;PurchaseOrderStatus&gt;());</code></example>
 public class EnumerationCollectionJsonConverter<TEnumeration>
     : EnumerationCollectionJsonConverter<TEnumeration, int, string>
     where TEnumeration : IEnumeration;
@@ -216,19 +226,19 @@ public class EnumerationCollectionJsonConverter<TEnumeration>
 /// <summary>
 ///     Converter for ICollection of enumerations with default int id and custom value type.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationCollectionJsonConverter&lt;ApprovalTier, SupplierTerms&gt;());</code></example>
 public class EnumerationCollectionJsonConverter<TEnumeration, TValue>
     : EnumerationCollectionJsonConverter<TEnumeration, int, TValue>
-    where TEnumeration : IEnumeration<TValue>
-    where TValue : IComparable;
+    where TEnumeration : IEnumeration<TValue>;
 
 /// <summary>
 ///     Converter for ICollection of enumerations with custom id and value types.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationCollectionJsonConverter&lt;ApprovalTier, int, SupplierTerms&gt;());</code></example>
 public class EnumerationCollectionJsonConverter<TEnumeration, TId, TValue>
     : JsonConverter<ICollection<TEnumeration>>
     where TEnumeration : IEnumeration<TId, TValue>
     where TId : IComparable
-    where TValue : IComparable
 {
     private readonly EnumerationJsonConverter<TEnumeration, TId, TValue> itemConverter;
 
@@ -241,6 +251,7 @@ public class EnumerationCollectionJsonConverter<TEnumeration, TId, TValue>
     }
 
     /// <inheritdoc/>
+    /// <example><code>JsonSerializer.Deserialize&lt;ICollection&lt;PurchaseOrderStatus&gt;&gt;("[1,null,2]", options);</code></example>
     public override ICollection<TEnumeration> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -261,10 +272,7 @@ public class EnumerationCollectionJsonConverter<TEnumeration, TId, TValue>
             }
 
             var item = this.itemConverter.Read(ref reader, typeof(TEnumeration), options);
-            if (item != null)
-            {
-                items.Add(item);
-            }
+            items.Add(item);
         }
 
         return items;
@@ -296,6 +304,7 @@ public class EnumerationCollectionJsonConverter<TEnumeration, TId, TValue>
 /// <summary>
 ///     Base converter for List of enumerations with default int id and string value.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationListJsonConverter&lt;PurchaseOrderStatus&gt;());</code></example>
 public class EnumerationListJsonConverter<TEnumeration>
     : EnumerationListJsonConverter<TEnumeration, int, string>
     where TEnumeration : IEnumeration;
@@ -303,19 +312,19 @@ public class EnumerationListJsonConverter<TEnumeration>
 /// <summary>
 ///     Converter for List of enumerations with default int id and custom value type.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationListJsonConverter&lt;ApprovalTier, SupplierTerms&gt;());</code></example>
 public class EnumerationListJsonConverter<TEnumeration, TValue>
     : EnumerationListJsonConverter<TEnumeration, int, TValue>
-    where TEnumeration : IEnumeration<TValue>
-    where TValue : IComparable;
+    where TEnumeration : IEnumeration<TValue>;
 
 /// <summary>
 ///     Converter for List of enumerations with custom id and value types.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationListJsonConverter&lt;ApprovalTier, int, SupplierTerms&gt;());</code></example>
 public class EnumerationListJsonConverter<TEnumeration, TId, TValue>
     : JsonConverter<List<TEnumeration>>
     where TEnumeration : IEnumeration<TId, TValue>
     where TId : IComparable
-    where TValue : IComparable
 {
     private readonly EnumerationJsonConverter<TEnumeration, TId, TValue> itemConverter;
 
@@ -328,6 +337,7 @@ public class EnumerationListJsonConverter<TEnumeration, TId, TValue>
     }
 
     /// <inheritdoc/>
+    /// <example><code>JsonSerializer.Deserialize&lt;List&lt;PurchaseOrderStatus&gt;&gt;("[1,null,2]", options);</code></example>
     public override List<TEnumeration> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -348,10 +358,7 @@ public class EnumerationListJsonConverter<TEnumeration, TId, TValue>
             }
 
             var item = this.itemConverter.Read(ref reader, typeof(TEnumeration), options);
-            if (item != null)
-            {
-                items.Add(item);
-            }
+            items.Add(item);
         }
 
         return items;
@@ -383,6 +390,7 @@ public class EnumerationListJsonConverter<TEnumeration, TId, TValue>
 /// <summary>
 ///     Base converter for HashSet of enumerations with default int id and string value.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationSetJsonConverter&lt;PurchaseOrderStatus&gt;());</code></example>
 public class EnumerationSetJsonConverter<TEnumeration>
     : EnumerationSetJsonConverter<TEnumeration, int, string>
     where TEnumeration : IEnumeration;
@@ -390,19 +398,19 @@ public class EnumerationSetJsonConverter<TEnumeration>
 /// <summary>
 ///     Converter for HashSet of enumerations with default int id and custom value type.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationSetJsonConverter&lt;ApprovalTier, SupplierTerms&gt;());</code></example>
 public class EnumerationSetJsonConverter<TEnumeration, TValue>
     : EnumerationSetJsonConverter<TEnumeration, int, TValue>
-    where TEnumeration : IEnumeration<TValue>
-    where TValue : IComparable;
+    where TEnumeration : IEnumeration<TValue>;
 
 /// <summary>
 ///     Converter for HashSet of enumerations with custom id and value types.
 /// </summary>
+/// <example><code>options.Converters.Add(new EnumerationSetJsonConverter&lt;ApprovalTier, int, SupplierTerms&gt;());</code></example>
 public class EnumerationSetJsonConverter<TEnumeration, TId, TValue>
     : JsonConverter<HashSet<TEnumeration>>
     where TEnumeration : IEnumeration<TId, TValue>
     where TId : IComparable
-    where TValue : IComparable
 {
     private readonly EnumerationJsonConverter<TEnumeration, TId, TValue> itemConverter;
 
@@ -415,6 +423,7 @@ public class EnumerationSetJsonConverter<TEnumeration, TId, TValue>
     }
 
     /// <inheritdoc/>
+    /// <example><code>JsonSerializer.Deserialize&lt;HashSet&lt;PurchaseOrderStatus&gt;&gt;("[1,null,2]", options);</code></example>
     public override HashSet<TEnumeration> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -435,10 +444,7 @@ public class EnumerationSetJsonConverter<TEnumeration, TId, TValue>
             }
 
             var item = this.itemConverter.Read(ref reader, typeof(TEnumeration), options);
-            if (item != null)
-            {
-                items.Add(item);
-            }
+            items.Add(item);
         }
 
         return items;

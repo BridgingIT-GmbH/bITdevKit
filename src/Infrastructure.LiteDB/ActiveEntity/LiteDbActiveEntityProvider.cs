@@ -22,8 +22,12 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
 {
     private readonly LiteDbDatabaseSession session;
     private readonly LiteDbActiveEntityProviderOptions<TEntity> settings;
-    private readonly LiteDbActiveEntityQuery<TEntity> query;
     private readonly ILogger logger;
+
+    private ActiveEntityDeletionPolicy DeletionPolicy => ActiveEntityDeletionScope.GetPolicy(this);
+
+    /// <inheritdoc />
+    public bool SupportsWriteBehaviorCallbacks => true;
 
     /// <inheritdoc />
     public object TransactionIdentity => ActiveEntityContextScope.GetTransactionIdentity(this.session);
@@ -44,7 +48,6 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(settings.MaxMaterializedRows, int.MaxValue);
         this.session = session;
         this.settings = settings;
-        this.query = new LiteDbActiveEntityQuery<TEntity>(settings);
         this.logger = logger;
     }
 
@@ -67,26 +70,25 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
         {
             if (entity is null) { return Result<bool>.Failure(new InvalidInputError("An entity is required.")); }
 
+            var configured = this.DeletionPolicy.ValidateDeletion(entity);
+            if (configured.IsFailure) return Result<bool>.Failure((IResult)configured);
+            if (entity is IAuditable audited) this.session.TrackAuditState(audited);
+            await this.CallbackAsync(callbacks?.BeforeWriteAsync, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(callbacks?.BeforeDeleteAsync, cancellationToken).ConfigureAwait(false);
-            var mutation = await this.session.NativeAsync(db =>
+            var mutation = await this.NativeAsync((db, query) =>
             {
                 var id = LiteDbActiveEntityMapping<TId>.ToBson(entity.Id);
                 var collection = db.GetCollection<BsonDocument>(this.settings.CollectionName);
                 var stored = collection.FindById(id) ?? throw new LiteDbProviderException(new NotFoundError());
-                if (this.query.IsDeleted(db, stored)) { throw new LiteDbProviderException(new NotFoundError()); }
+                if (query.IsDeleted(db, stored)) { throw new LiteDbProviderException(new NotFoundError()); }
 
                 this.CheckConcurrency(entity, stored);
-                if (LiteDbActiveEntityQuery<TEntity>.SupportsSoftDelete)
+                if (query.DeletionPolicy.SoftDeleteEnabled)
                 {
-                    var deleted = this.MarkDeleted(db, entity, stored);
+                    var deleted = this.MarkDeleted(db, entity, stored, query.DeletionPolicy);
                     if (!collection.Update(deleted)) { throw new LiteDbProviderException(new NotFoundError()); }
 
                     return (Before: stored, After: deleted);
-                }
-
-                if (entity is IAuditable { AuditState: { } audit } && audit.IsDeleted())
-                {
-                    throw new LiteDbProviderException(new InvalidOperationError("An audit-marked delete requires ISoftDeletable. Disable audit soft delete for hard deletion."));
                 }
 
                 if (!collection.Delete(id)) { throw new LiteDbProviderException(new NotFoundError()); }
@@ -94,7 +96,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
                 return (Before: stored, After: (BsonDocument)null);
             }, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(callbacks?.AfterDeleteAsync, cancellationToken).ConfigureAwait(false);
-            await this.session.NativeAsync(db =>
+            await this.NativeAsync((db, query) =>
             {
                 this.session.CaptureMutation(db, entity, mutation.Before, mutation.After, this.settings.CollectionName, "Delete", "ActiveEntity");
                 return true;
@@ -108,10 +110,10 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     public Task<Result<TEntity>> FindOneAsync(object id, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
         this.GuardAsync(() => this.session.ExecuteAsync(async () =>
         {
-            var value = await this.session.NativeAsync(db =>
+            var value = await this.NativeAsync((db, query) =>
             {
                 var key = LiteDbActiveEntityMapping<TId>.ToBson(id);
-                return this.query.Build(db, [], options).Where(BsonExpression.Create("$._id = @0", key)).FirstOrDefault();
+                return query.Build(db, [], options).Where(BsonExpression.Create("$._id = @0", key)).FirstOrDefault();
             }, cancellationToken).ConfigureAwait(false);
             return value is null ? Result<TEntity>.Failure(new NotFoundError()) : Result<TEntity>.Success(value);
         }, false, cancellationToken));
@@ -124,7 +126,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     public Task<Result<TEntity>> FindOneAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
         this.GuardAsync(() => this.session.ExecuteAsync(async () =>
         {
-            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, FirstOptions(options), false, cancellationToken, countTotal: false), cancellationToken).ConfigureAwait(false);
+            var selection = await this.NativeAsync((db, query) => query.Select(db, specifications, FirstOptions(options), false, cancellationToken, countTotal: false), cancellationToken).ConfigureAwait(false);
             var value = selection.Items.FirstOrDefault();
             return value is null ? Result<TEntity>.Failure(new NotFoundError()) : Result<TEntity>.Success(value);
         }, false, cancellationToken));
@@ -195,10 +197,10 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
         IFindOptions<TEntity> options, bool paged, CancellationToken cancellationToken)
     {
         var specs = specifications?.ToArray();
-        var selection = await this.session.NativeAsync(db =>
+        var selection = await this.NativeAsync((db, query) =>
         {
-            var projected = this.query.TryProject(db, specs, projection, options, paged, cancellationToken);
-            var entities = projected.HasValue ? null : this.query.Select(db, specs, options, paged, cancellationToken, countTotal: paged);
+            var projected = query.TryProject(db, specs, projection, options, paged, cancellationToken);
+            var entities = projected.HasValue ? null : query.Select(db, specs, options, paged, cancellationToken, countTotal: paged);
             return (Projected: projected, Entities: entities);
         }, cancellationToken).ConfigureAwait(false);
 
@@ -215,10 +217,10 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
 
     /// <inheritdoc />
     public Task<Result<bool>> ExistsAsync(object id, CancellationToken cancellationToken = default) =>
-        this.ReadAsync(db =>
+        this.ReadAsync((db, query) =>
         {
             var stored = db.GetCollection<BsonDocument>(this.settings.CollectionName).FindById(LiteDbActiveEntityMapping<TId>.ToBson(id));
-            return stored is not null && !this.query.IsDeleted(db, stored);
+            return stored is not null && (!query.DeletionPolicy.ExcludeDeleted || !query.IsDeleted(db, stored));
         }, cancellationToken);
 
     /// <inheritdoc />
@@ -231,7 +233,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
 
     /// <inheritdoc />
     public Task<Result<bool>> ExistsAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
-        this.ReadAsync(db => this.query.Count(db, specifications, options, cancellationToken) > 0, cancellationToken);
+        this.ReadAsync((db, query) => query.Count(db, specifications, options, cancellationToken) > 0, cancellationToken);
 
     /// <inheritdoc />
     public Task<Result<long>> CountAsync(CancellationToken cancellationToken = default) => this.CountAsync([], cancellationToken: cancellationToken);
@@ -242,7 +244,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
 
     /// <inheritdoc />
     public Task<Result<long>> CountAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
-        this.ReadAsync(db => this.query.Count(db, specifications, options, cancellationToken), cancellationToken);
+        this.ReadAsync((db, query) => query.Count(db, specifications, options, cancellationToken), cancellationToken);
 
     /// <inheritdoc />
     public Task<Result<IEnumerable<TId>>> FindAllIdsAsync(IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default) =>
@@ -278,9 +280,16 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId> : IActiveEn
     /// <inheritdoc />
     public Task<Result> RollbackAsync(CancellationToken cancellationToken = default) => this.CompleteAsync(false, cancellationToken);
 
-    private Task<Result<T>> ReadAsync<T>(Func<LiteDatabase, T> action, CancellationToken cancellationToken) =>
+    private Task<T> NativeAsync<T>(Func<LiteDatabase, LiteDbActiveEntityQuery<TEntity>, T> action, CancellationToken cancellationToken)
+    {
+        // Native work runs on a dedicated thread, so capture the async-flow policy before dispatch.
+        var query = new LiteDbActiveEntityQuery<TEntity>(this.settings, this.DeletionPolicy);
+        return this.session.NativeAsync(database => action(database, query), cancellationToken);
+    }
+
+    private Task<Result<T>> ReadAsync<T>(Func<LiteDatabase, LiteDbActiveEntityQuery<TEntity>, T> action, CancellationToken cancellationToken) =>
         this.GuardAsync(() => this.session.ExecuteAsync(async () => Result<T>.Success(
-            await this.session.NativeAsync(action, cancellationToken).ConfigureAwait(false)), false, cancellationToken));
+            await this.NativeAsync(action, cancellationToken).ConfigureAwait(false)), false, cancellationToken));
 
     private async Task<Result> CompleteAsync(bool commit, CancellationToken cancellationToken)
     {

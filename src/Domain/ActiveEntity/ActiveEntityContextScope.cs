@@ -71,6 +71,7 @@ public static class ActiveEntityContextScope
                     GetBehaviors<TEntity, TId>(createdScope.ServiceProvider));
             }
 
+            using var deletion = ActiveEntityDeletionScope.Enter(context.Provider, context.DeletionPolicy);
             if (!context.Behaviors.Any(static behavior => behavior is IActiveEntityOperationBehavior<TEntity>))
             {
                 return await action(context).ConfigureAwait(false);

@@ -8,6 +8,8 @@ namespace BridgingIT.DevKit.Domain.Model;
 /// <summary>
 ///     Represents a currency with various predefined currency instances.
 /// </summary>
+/// <example><code>var currency = Currency.Create("EUR");</code></example>
+[JsonFactory(nameof(Code))]
 public class Currency : ValueObject
 {
     private static readonly Dictionary<string, string> Currencies;
@@ -741,11 +743,13 @@ public class Currency : ValueObject
     public string Symbol => Currencies.First(c => c.Key == this.Code).Value;
 
     /// <summary>
-    ///     Provides implementations for various operators.
+    ///     Converts a supported uppercase currency code through the validating factory.
     /// </summary>
+    /// <exception cref="ArgumentException">The value is not a supported currency code.</exception>
+    /// <example><code>Currency currency = "EUR";</code></example>
     public static implicit operator Currency(string value)
     {
-        return new Currency(value);
+        return Create(value);
     }
 
     /// <summary>

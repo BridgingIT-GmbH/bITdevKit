@@ -281,7 +281,14 @@ services.AddActiveEntity(c =>
 
 A callback can specify one default provider. An explicit provider on `For<…>()` takes precedence for that entity. Register each entity type in one callback or through the standalone `AddActiveEntity<TEntity, TId>()` builder.
 
-Shared behaviors run in declaration order before entity-specific behaviors. If an entity declares the same behavior type, its configuration replaces the shared entry. Shared audit state applies to `IAuditable` entities and enables its soft-delete option for entities that also implement `ISoftDeletable`.
+Shared behaviors run in declaration order before entity-specific behaviors. If an entity declares the same behavior type, its configuration replaces the shared entry. Shared audit behavior applies to `IAuditable` entities and honors explicit soft-delete opt-in without requiring `ISoftDeletable`. Shared `AddSoftDeleteBehavior` applies to marker-only entities. Choose one deletion behavior for each entity.
+
+Restoration is an explicit update of a retained entity. Load its current
+version through an authorized administrative read, call `AuditState.SetUndeleted()` on an audited
+entity or `SetDeleted(false)` on a marker-only entity, and call
+`UpdateAsync`. The provider keeps configured query filters and optimistic concurrency checks,
+and the audit behavior records the update while preserving original creation metadata.
+Ordinary updates with an untouched deletion flag and upserts do not restore hidden rows.
 
 Implement `IActiveEntityOperationBehavior` to add a shared operation wrapper such as `OrderMetricsBehavior`. The behavior receives the entity type, provider type, operation name, continuation, and cancellation token. DevKit resolves one instance per DI scope for that callback. Use the typed behavior API on `For<…>()` for entity-specific lifecycle hooks.
 
@@ -457,6 +464,9 @@ if (updateResult.IsSuccess)
 
 Use `UpdateSetAsync` to update multiple entities in one operation without loading them individually.
 
+`ActiveEntityAuditStateBehavior` rejects this operation with `InvalidOperationError`, because a
+provider-native set update bypasses per-entity auditing. Use `UpdateAsync` for audited changes.
+
 Set updates preserve entity IDs. An assignment that targets an ID returns `InvalidInputError` and leaves the stored rows intact.
 
 With optimistic concurrency enabled, the provider assigns a new `ConcurrencyVersion` to each affected row. This includes rows whose version was supplied in the update set. Reload tracked entities after a set update. Saving a copy that still holds the old version returns `ConcurrencyError`.
@@ -532,6 +542,10 @@ foreach (var failure in deleteResults.Where(r => r.IsFailure))
 ### Delete a set of entities
 
 Use `DeleteSetAsync` to delete multiple entities in one operation.
+
+With audit soft deletion enabled, the operation returns `InvalidOperationError` before reaching the
+provider. Use the ordinary `DeleteAsync` overloads to retain each entity and its deletion metadata.
+Disabling audit soft deletion explicitly allows physical set deletion.
 
 ```csharp
 // delete set: remove all customers with LastName = "Doe"
@@ -802,16 +816,66 @@ services.AddActiveEntity(c =>
 
 ### Audit-state behavior
 
-`AddAuditStateBehavior` updates the `AuditState` of an `IAuditable` entity. Soft delete records the deletion in `AuditState` instead of removing the entity.
+`AddAuditStateBehavior` updates the `AuditState` of an `IAuditable` entity. Soft deletion is disabled
+by default for ActiveEntity auditing. Enable it with `AddAuditStateBehavior(o => o.EnableSoftDelete())`
+to retain the entity and record deletion through `AuditState`. Implement only `IAuditable`; no
+standalone deletion marker or forwarding members are required. Repository audit behavior keeps
+its existing soft-delete-enabled default.
+
+The built-in providers run before-write behaviors inside their rollback boundary. Rejected validation,
+failed lifecycle callbacks, stale versions, and confirmed transaction rollback restore the original
+audit values and reference. A later write on the same context therefore cannot persist audit changes
+from a rejected operation. Set updates are rejected, and set deletion is rejected while audit soft
+deletion is enabled.
+
+Custom providers leave `SupportsWriteBehaviorCallbacks` at its default `false` to run before-write
+behaviors in the outer pipeline. A provider can return `true` when it invokes
+`ActiveEntityCallbackOptions.BeforeWriteAsync` once inside its rollback boundary, before lifecycle
+callbacks. The EF, DevKit in-memory, and LiteDB providers implement that contract.
 
 ```csharp
 services.AddActiveEntity(c =>
 {
     c.For<Customer, CustomerId>()
-        .AddAuditStateBehavior(o => o.EnableSoftDelete(false))
+        .AddAuditStateBehavior(o => o.EnableSoftDelete())
         .UseEntityFrameworkProvider<ActiveEntityDbContext>();
 });
 ```
+
+### Standalone soft-delete behavior
+
+Use `ISoftDeletable` with `AddSoftDeleteBehavior` for entities that need retention without audit
+metadata. The behavior enables soft deletion by default. Normal reads hide retained rows;
+`ExcludeDeleted = false` includes them without changing how deletion works. Set
+`SoftDeleteEnabled = false` explicitly to select physical deletion.
+
+```csharp
+public sealed class InventoryNotice : ActiveEntity<InventoryNotice, Guid>, ISoftDeletable
+{
+    public string Message { get; set; }
+
+    public bool? Deleted { get; private set; }
+
+    public void SetDeleted(bool value = true) => this.Deleted = value;
+}
+
+services.AddActiveEntity(configuration =>
+{
+    configuration.For<InventoryNotice, Guid>()
+        .AddSoftDeleteBehavior()
+        .UseEntityFrameworkProvider<InventoryContext>();
+});
+```
+
+Map `Deleted` as a nullable Boolean column for this variant. Audited entities instead map their
+`AuditState` and register the audit behavior. Configuring both deletion behaviors for one entity
+is rejected. Deleting a marked ActiveEntity without a deletion behavior also fails before a write;
+register the intended behavior instead of relying on the provider to infer retention from the type.
+
+The operation's policy applies to all read families, including counts, existence, projections,
+ID selection, and paging. The provider applies deletion filtering before computing page totals.
+Enabled soft deletion rejects `DeleteSetAsync`; use the ordinary entity deletion overloads.
+Marker-only set updates cannot assign deletion state directly.
 
 ### Data-annotation validation behavior
 

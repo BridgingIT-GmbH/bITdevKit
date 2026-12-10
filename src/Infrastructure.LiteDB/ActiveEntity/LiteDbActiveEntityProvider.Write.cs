@@ -30,16 +30,18 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
                 return Result<(TEntity entity, RepositoryActionResult action)>.Failure(new InvalidInputError("An entity is required."));
             }
 
-            var existing = await this.session.NativeAsync(db => LiteDbActiveEntityMapping<TId>.IsDefault(entity.Id)
+            var existing = await this.NativeAsync((db, query) => LiteDbActiveEntityMapping<TId>.IsDefault(entity.Id)
                 ? null : db.GetCollection<BsonDocument>(this.settings.CollectionName).FindById(LiteDbActiveEntityMapping<TId>.ToBson(entity.Id)), cancellationToken).ConfigureAwait(false);
             var isNew = existing is null;
             if (mode == WriteMode.Insert && !isNew) { throw new LiteDbProviderException(new ConflictError("The entity already exists.")); }
 
             if (mode == WriteMode.Update && isNew) { throw new LiteDbProviderException(new NotFoundError()); }
 
+            if (entity is IAuditable audited) this.session.TrackAuditState(audited);
+            await this.CallbackAsync(callbacks?.BeforeWriteAsync, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(callbacks?.BeforeUpsertAsync, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(isNew ? callbacks?.BeforeInsertAsync : callbacks?.BeforeUpdateAsync, cancellationToken).ConfigureAwait(false);
-            await this.session.NativeAsync(db =>
+            await this.NativeAsync((db, query) =>
             {
                 var collection = db.GetCollection<BsonDocument>(this.settings.CollectionName, LiteDbActiveEntityMapping<TId>.AutoId);
                 BsonDocument stored = null;
@@ -48,7 +50,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
                     stored = collection.FindById(LiteDbActiveEntityMapping<TId>.ToBson(entity.Id))
                         ?? throw new LiteDbProviderException(new NotFoundError());
                     this.CheckConcurrency(entity, stored);
-                    if (this.query.IsDeleted(db, stored))
+                    if (query.IsDeleted(db, stored) && !(mode == WriteMode.Update && query.DeletionPolicy.GetDeletedState(entity) == false))
                     {
                         throw new LiteDbProviderException(new NotFoundError());
                     }
@@ -89,7 +91,7 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
             }, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(isNew ? callbacks?.AfterInsertAsync : callbacks?.AfterUpdateAsync, cancellationToken).ConfigureAwait(false);
             await this.CallbackAsync(callbacks?.AfterUpsertAsync, cancellationToken).ConfigureAwait(false);
-            await this.session.NativeAsync(db =>
+            await this.NativeAsync((db, query) =>
             {
                 var persisted = db.GetCollection<BsonDocument>(this.settings.CollectionName).FindById(LiteDbActiveEntityMapping<TId>.ToBson(entity.Id));
                 this.session.CaptureMutation(db, entity, existing, persisted, this.settings.CollectionName, isNew ? "Insert" : "Update", "ActiveEntity");
@@ -98,27 +100,23 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
             return Result<(TEntity entity, RepositoryActionResult action)>.Success((entity, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated));
         }, true, cancellationToken));
 
-    private BsonDocument MarkDeleted(LiteDatabase database, TEntity entity, BsonDocument stored)
+    private BsonDocument MarkDeleted(LiteDatabase database, TEntity entity, BsonDocument stored, ActiveEntityDeletionPolicy policy)
     {
         var mapping = database.GetCollection<TEntity>(this.settings.CollectionName).EntityMapper;
         var persisted = database.Mapper.ToObject<TEntity>(stored);
-        var softDeletable = (ISoftDeletable)persisted;
-        softDeletable.SetDeleted();
-        if (softDeletable.Deleted != true)
-        {
-            throw new LiteDbProviderException(new InvalidOperationError("ISoftDeletable.SetDeleted() must set Deleted to true."));
-        }
+        var result = policy.MarkDeleted(persisted);
+        if (result.IsFailure) throw new LiteDbProviderException(result.Errors.First());
 
-        // Patch the persisted state so a detached delete cannot overwrite fields or unloaded references.
+        // Patch stored state so a detached delete cannot overwrite fields or unloaded references.
         var updated = new BsonDocument(stored.ToDictionary(field => field.Key, field => field.Value));
-        var deleted = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(ISoftDeletable.Deleted));
-        updated[deleted.FieldName] = true;
-
-        if (persisted is IAuditable auditable)
+        if (policy.Kind == ActiveEntityDeletionKind.DeletedFlag)
         {
-            var requestedAudit = ((IAuditable)entity).AuditState;
-            auditable.AuditState ??= new AuditState();
-            auditable.AuditState.SetDeleted(requestedAudit?.DeletedBy, "Entity deleted");
+            var deleted = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(ISoftDeletable.Deleted));
+            updated[deleted.FieldName] = true;
+            this.session.OnCommitted(() => ((ISoftDeletable)entity).SetDeleted());
+        }
+        else if (persisted is IAuditable auditable)
+        {
             var audit = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IAuditable.AuditState));
             updated[audit.FieldName] = audit.Serialize?.Invoke(auditable.AuditState, database.Mapper)
                 ?? database.Mapper.Serialize(auditable.AuditState);

@@ -29,6 +29,11 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     private readonly InMemoryContext<TEntity> context;
     private readonly ActiveEntityInMemorySession session;
 
+    private ActiveEntityDeletionPolicy DeletionPolicy => ActiveEntityDeletionScope.GetPolicy(this);
+
+    /// <inheritdoc />
+    public bool SupportsWriteBehaviorCallbacks => true;
+
     private InMemoryContext<TEntity> CurrentContext => this.session.GetContext(this.context);
 
     private enum WriteIntent { Insert, Update, Upsert }
@@ -189,6 +194,12 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         return this.MutateSetAsync(specifications, options, snapshot =>
         {
             set(updateBuilder);
+            if (this.DeletionPolicy.SoftDeleteEnabled &&
+                (updateBuilder.AssignsProperty(nameof(ISoftDeletable.Deleted)) || updateBuilder.AssignsProperty(nameof(IAuditable.AuditState))))
+            {
+                return Result.Failure(new InvalidOperationError("Set updates cannot change deletion state. Use an explicit entity update."));
+            }
+
             if (updateBuilder.AssignsProperty(nameof(IEntity.Id)))
             {
                 return Result.Failure(new InvalidInputError("Set updates cannot change entity identities."));
@@ -262,7 +273,8 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
             return Result<(TEntity, RepositoryActionResult)>.Failure(new ConflictError("The entity already exists."));
         }
 
-        if (isNew && intent == WriteIntent.Update || IsDeleted(existing))
+        var restoring = intent == WriteIntent.Update && this.DeletionPolicy.GetDeletedState(entity) == false;
+        if (isNew && intent == WriteIntent.Update || this.IsDeleted(existing) && !restoring)
         {
             return Result<(TEntity, RepositoryActionResult)>.Failure(new NotFoundError("The entity was not found."));
         }
@@ -274,9 +286,25 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
 
         var concurrency = entity as IConcurrency;
         var originalVersion = concurrency?.ConcurrencyVersion;
+        var audited = entity as IAuditable;
+        var originalAudit = audited?.AuditState;
+        var auditSnapshot = originalAudit?.Copy();
+        void Restore()
+        {
+            RestoreIdentity(entity, id, originalVersion);
+            if (audited is not null)
+            {
+                originalAudit?.RestoreFrom(auditSnapshot);
+                audited.AuditState = originalAudit;
+            }
+        }
+
+        var policy = this.DeletionPolicy;
         var saved = false;
         try
         {
+            var beforeWrite = await this.InvokeCallbackAsync(callbacks?.BeforeWriteAsync, cancellationToken);
+            if (beforeWrite.IsFailure) return Result<(TEntity, RepositoryActionResult)>.Failure(beforeWrite);
             var result = await this.InvokeCallbackAsync(callbacks?.BeforeUpsertAsync, cancellationToken);
             if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
 
@@ -327,7 +355,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
 
             if (saved)
             {
-                this.session.OnRollback(() => RestoreIdentity(entity, id, originalVersion));
+                this.session.OnRollback(Restore);
             }
 
             return saved
@@ -338,7 +366,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         {
             if (!saved)
             {
-                RestoreIdentity(entity, id, originalVersion);
+                Restore();
             }
         }
     }
@@ -356,9 +384,11 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         this.options.EnableOptimisticConcurrency && stored is IConcurrency previous && caller is IConcurrency current &&
         !previous.ConcurrencyVersion.IsEmpty() && previous.ConcurrencyVersion != current.ConcurrencyVersion;
 
-    private static bool IsDeleted(TEntity entity) => entity is ISoftDeletable { Deleted: true };
+    private bool IsDeleted(TEntity entity) => this.DeletionPolicy.IsDeleted(entity);
 
-    private IEnumerable<TEntity> VisibleEntities() => this.CurrentContext.Entities.Where(entity => !IsDeleted(entity)).Select(entity => entity.Clone());
+    private bool IsHidden(TEntity entity) => this.DeletionPolicy.ExcludeDeleted && this.IsDeleted(entity);
+
+    private IEnumerable<TEntity> VisibleEntities() => this.CurrentContext.Entities.Where(entity => !this.IsHidden(entity)).Select(entity => entity.Clone());
 
     private Task<Result> InvokeCallbackAsync(
         Func<IActiveEntityEntityProvider<TEntity, TId>, CancellationToken, Task<Result>> callback, CancellationToken cancellationToken) =>
@@ -386,62 +416,76 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         ActiveEntityCallbackOptions<TEntity, TId> callbacks = null,
         CancellationToken cancellationToken = default)
     {
+        if (entity?.Id is null) return Result.Failure(new NotFoundError());
+        var configured = this.DeletionPolicy.ValidateDeletion(entity);
+        if (configured.IsFailure) return configured;
         using var operation = this.session.EnterWrite();
         var context = this.CurrentContext;
-        if (entity?.Id is null || !context.TryGet(entity.Id, out var stored) || IsDeleted(stored))
+        if (!context.TryGet(entity.Id, out var stored) || this.IsDeleted(stored))
         {
             return Result.Failure(new NotFoundError("The entity was not found."));
         }
 
-        if (this.IsStale(stored, entity))
+        if (this.IsStale(stored, entity)) return Result.Failure(new ConcurrencyError());
+        var audited = entity as IAuditable;
+        var originalAudit = audited?.AuditState;
+        var auditSnapshot = originalAudit?.Copy();
+        void Restore()
         {
-            return Result.Failure(new ConcurrencyError());
-        }
-
-        var result = await this.InvokeCallbackAsync(callbacks?.BeforeDeleteAsync, cancellationToken);
-        if (result.IsFailure) { return result; }
-
-        TEntity staged = null;
-        if (stored is ISoftDeletable)
-        {
-            staged = stored.Clone();
-            var deleted = (ISoftDeletable)staged;
-            deleted.SetDeleted();
-            if (deleted.Deleted != true)
+            if (audited is not null)
             {
-                return Result.Failure(new InvalidOperationError("ISoftDeletable.SetDeleted() must set Deleted to true."));
-            }
-
-            if (staged is IAuditable audited)
-            {
-                audited.AuditState ??= new AuditState();
-                audited.AuditState.SetDeleted((entity as IAuditable)?.AuditState?.DeletedBy, "Entity deleted");
-            }
-
-            if (staged is IConcurrency concurrency)
-            {
-                concurrency.ConcurrencyVersion = GuidGenerator.CreateSequential();
+                originalAudit?.RestoreFrom(auditSnapshot);
+                audited.AuditState = originalAudit;
             }
         }
-        else if (entity is IAuditable { AuditState: { } audit } && audit.IsDeleted())
-        {
-            return Result.Failure(new InvalidOperationError("Audit soft delete requires ISoftDeletable."));
-        }
 
-        result = await this.InvokeCallbackAsync(callbacks?.AfterDeleteAsync, cancellationToken);
-        if (result.IsFailure) { return result; }
-
-        cancellationToken.ThrowIfCancellationRequested();
-        lock (context.GetGate())
+        var policy = this.DeletionPolicy;
+        var saved = false;
+        try
         {
-            context.TryGet(entity.Id, out var current);
-            if (!ReferenceEquals(current, stored))
+            var beforeWrite = await this.InvokeCallbackAsync(callbacks?.BeforeWriteAsync, cancellationToken);
+            if (beforeWrite.IsFailure) return beforeWrite;
+            var result = await this.InvokeCallbackAsync(callbacks?.BeforeDeleteAsync, cancellationToken);
+            if (result.IsFailure) return result;
+
+            TEntity staged = null;
+            if (this.DeletionPolicy.SoftDeleteEnabled)
             {
-                return Result.Failure(new ConcurrencyError());
+                staged = stored.Clone();
+                result = this.DeletionPolicy.MarkDeleted(staged);
+                if (result.IsFailure) return result;
+                if (staged is IConcurrency concurrency) concurrency.ConcurrencyVersion = GuidGenerator.CreateSequential();
             }
 
-            var saved = staged is null ? context.TryRemove(entity.Id, out _) : context.TryUpdate(staged);
-            return saved ? Result<RepositoryActionResult>.Success(RepositoryActionResult.Deleted) : Result.Failure(new ConflictError());
+            result = await this.InvokeCallbackAsync(callbacks?.AfterDeleteAsync, cancellationToken);
+            if (result.IsFailure) return result;
+            cancellationToken.ThrowIfCancellationRequested();
+            lock (context.GetGate())
+            {
+                context.TryGet(entity.Id, out var current);
+                if (!ReferenceEquals(current, stored)) return Result.Failure(new ConcurrencyError());
+                saved = staged is null ? context.TryRemove(entity.Id, out _) : context.TryUpdate(staged);
+            }
+
+            if (!saved) return Result.Failure(new ConflictError());
+            this.session.OnRollback(Restore);
+            if (staged is not null)
+            {
+                this.session.OnCommitted(() =>
+                {
+                    if (policy.Kind == ActiveEntityDeletionKind.DeletedFlag) ((ISoftDeletable)entity).SetDeleted();
+                    if (entity is IConcurrency targetVersion && staged is IConcurrency storedVersion)
+                    {
+                        targetVersion.ConcurrencyVersion = storedVersion.ConcurrencyVersion;
+                    }
+                });
+            }
+
+            return Result.Merge(Result.Success(), beforeWrite);
+        }
+        finally
+        {
+            if (!saved) Restore();
         }
     }
 
@@ -539,6 +583,13 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
+        if (this.DeletionPolicy.SoftDeleteEnabled ||
+            this.DeletionPolicy.Kind == ActiveEntityDeletionKind.Unconfigured &&
+            (typeof(IAuditable).IsAssignableFrom(typeof(TEntity)) || typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity))))
+        {
+            return Task.FromResult(Result<long>.Failure(new InvalidOperationError("Set deletion requires an explicitly configured physical-delete policy.")));
+        }
+
         return this.MutateSetAsync(specifications, options, snapshot =>
         {
             foreach (var entity in snapshot.Selection)
@@ -566,7 +617,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
                 snapshot = context.CreateSnapshot();
             }
 
-            var matches = snapshot.Entities.Where(entity => !IsDeleted(entity)).Select(entity => entity.Clone());
+            var matches = snapshot.Entities.Where(entity => !this.IsHidden(entity)).Select(entity => entity.Clone());
             foreach (var specification in specifications.SafeNull())
             {
                 matches = matches.Where(specification.ToPredicate());
@@ -627,7 +678,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
 
         this.CurrentContext.TryGet(key, out var entity);
 
-        return Task.FromResult(Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError()));
+        return Task.FromResult(Result<TEntity>.SuccessIf(entity != null && !this.IsHidden(entity), entity?.Clone(), new NotFoundError()));
     }
 
     private static object NormalizeLookupId(object id) => id switch
@@ -660,7 +711,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     {
         var entity = (await this.FindAllAsync([specification], options, cancellationToken).AnyContext()).Value.FirstOrDefault();
 
-        return Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError());
+        return Result<TEntity>.SuccessIf(entity != null && !this.IsHidden(entity), entity?.Clone(), new NotFoundError());
     }
 
     /// <summary>
@@ -684,7 +735,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
     {
         var entity = (await this.FindAllAsync(specifications, options, cancellationToken).AnyContext()).Value.FirstOrDefault();
 
-        return Result<TEntity>.SuccessIf(entity != null && !IsDeleted(entity), entity?.Clone(), new NotFoundError());
+        return Result<TEntity>.SuccessIf(entity != null && !this.IsHidden(entity), entity?.Clone(), new NotFoundError());
     }
 
     /// <summary>
@@ -991,7 +1042,7 @@ public class ActiveEntityInMemoryProvider<TEntity, TId> : IActiveEntityEntityPro
             return Task.FromResult(Result<bool>.Failure(new InvalidInputError("The entity ID is invalid.")));
         }
 
-        return Task.FromResult(Result<bool>.Success(this.CurrentContext.TryGet(key, out var entity) && !IsDeleted(entity)));
+        return Task.FromResult(Result<bool>.Success(this.CurrentContext.TryGet(key, out var entity) && !this.IsHidden(entity)));
     }
 
     /// <summary>

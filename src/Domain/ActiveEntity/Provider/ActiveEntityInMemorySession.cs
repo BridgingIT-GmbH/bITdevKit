@@ -64,6 +64,15 @@ public sealed class ActiveEntityInMemorySession : IDisposable
         }
     }
 
+    internal void OnCommitted(Action complete)
+    {
+        lock (this.gate)
+        {
+            if (this.transaction is { } active) active.Complete.Add(complete);
+            else complete();
+        }
+    }
+
     internal Result Complete(object owner, bool commit, CancellationToken cancellationToken)
     {
         lock (this.gate)
@@ -84,6 +93,7 @@ public sealed class ActiveEntityInMemorySession : IDisposable
                 if (active.TryPublish(cancellationToken))
                 {
                     this.transaction = null;
+                    foreach (var complete in active.Complete) complete();
                     return Result.Success();
                 }
             }
@@ -144,6 +154,8 @@ public sealed class ActiveEntityInMemorySession : IDisposable
         public object Owner { get; } = owner;
 
         public List<Action> Restore { get; } = [];
+
+        public List<Action> Complete { get; } = [];
 
         public InMemoryContext<TEntity> GetSnapshot<TEntity>(InMemoryContext<TEntity> storage)
             where TEntity : class, IEntity

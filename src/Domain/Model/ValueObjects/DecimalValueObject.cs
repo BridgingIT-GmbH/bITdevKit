@@ -10,6 +10,9 @@ using System.Globalization;
 /// <summary>
 /// Represents decimal value object.
 /// </summary>
+/// <remarks>DevKit JSON options use a concrete subclass's Create(decimal) factory when available.</remarks>
+/// <example><code>public sealed class Price : DecimalValueObject { /* Create(decimal amount) */ }</code></example>
+[JsonFactory(nameof(Amount))]
 public abstract class DecimalValueObject : ComparableValueObject
 {
     private int? cachedHashCode;
@@ -17,9 +20,7 @@ public abstract class DecimalValueObject : ComparableValueObject
     /// <summary>
     /// Initializes a new instance of the <c>DecimalValueObject</c> class.
     /// </summary>
-    protected
-        DecimalValueObject() // TODO: make private again when System.Text.Json can deserialize objects with a non-public ctor
-    { }
+    protected DecimalValueObject() { }
 
     /// <summary>
     /// Initializes a new instance of the <c>DecimalValueObject</c> class.

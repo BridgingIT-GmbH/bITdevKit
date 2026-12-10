@@ -12,6 +12,8 @@ using BridgingIT.DevKit.Examples.DoFiesta.Domain.Model;
 using BridgingIT.DevKit.Examples.DoFiesta.Domain.Modules.Core;
 using FluentValidation;
 
+/// <summary>Updates an existing todo item after permission, concurrency, and input validation.</summary>
+/// <example><code>var command = new TodoItemUpdateCommand { Model = model };</code></example>
 [Command]
 [HandlerRetry(2, 300)]
 [HandlerTimeout(5000)]
@@ -25,6 +27,9 @@ public partial class TodoItemUpdateCommand
     {
         validator.RuleFor(c => c.Model.Id).MustBeValidGuid().WithMessage("Invalid guid.");
         validator.RuleFor(c => c.Model.Title).NotNull().NotEmpty();
+        validator.RuleFor(c => c.Model.Assignee)
+            .Must(value => string.IsNullOrWhiteSpace(value) || EmailAddress.Create(value).IsSuccess)
+            .WithMessage("Enter a valid assignee email address.");
         validator.RuleFor(c => c.Model.ConcurrencyVersion)
             .Must(value => string.IsNullOrWhiteSpace(value) || Guid.TryParse(value, out _))
             .WithMessage("Invalid concurrency version.");
@@ -117,5 +122,5 @@ public partial class TodoItemUpdateCommand
         => Enumeration.GetAll<TodoPriority>().FirstOrDefault(e => e.Id == priority) ?? TodoPriority.Low;
 
     private static EmailAddress ResolveAssignee(string assignee)
-        => string.IsNullOrWhiteSpace(assignee) ? null : EmailAddress.Create(assignee);
+        => string.IsNullOrWhiteSpace(assignee) ? null : EmailAddress.Create(assignee).ThrowIfFailed().Value;
 }

@@ -72,7 +72,7 @@ public class ActiveEntityConfigurationBuilder(IServiceCollection services)
     }
 
     /// <summary>Adds audit state to auditable entities declared in this callback.</summary>
-    /// <param name="configure">Optional settings. Soft delete applies to entities that also implement <see cref="ISoftDeletable"/>.</param>
+    /// <param name="configure">Optional settings. Enable soft deletion explicitly to retain auditable entities.</param>
     /// <returns>The builder for further configuration.</returns>
     /// <example><code>builder.AddAuditStateBehavior(o => o.EnableSoftDelete().AuditUser("sales"));</code></example>
     public ActiveEntityConfigurationBuilder AddAuditStateBehavior(Action<ActiveEntityAuditStateBehaviorOptions> configure = null)
@@ -91,8 +91,29 @@ public class ActiveEntityConfigurationBuilder(IServiceCollection services)
             var type = typeof(ActiveEntityAuditStateBehavior<>).MakeGenericType(d.EntityType);
             return (type, type, new ActiveEntityAuditStateBehaviorOptions
             {
-                SoftDeleteEnabled = softDelete && d.IsSoftDeletable,
+                SoftDeleteEnabled = softDelete,
                 AuditUserIdentity = auditUser
+            });
+        });
+        return this;
+    }
+
+    /// <summary>Adds standalone soft deletion to marker-only entities declared in this callback.</summary>
+    /// <param name="configure">Optional retention and visibility settings.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>builder.AddSoftDeleteBehavior();</code></example>
+    public ActiveEntityConfigurationBuilder AddSoftDeleteBehavior(Action<ActiveEntitySoftDeleteBehaviorOptions> configure = null)
+    {
+        var options = new ActiveEntitySoftDeleteBehaviorOptions();
+        configure?.Invoke(options);
+        this.behaviors.Add(d =>
+        {
+            if (!d.IsSoftDeletable || typeof(IAuditable).IsAssignableFrom(d.EntityType)) return default;
+            var type = typeof(ActiveEntitySoftDeleteBehavior<>).MakeGenericType(d.EntityType);
+            return (type, type, new ActiveEntitySoftDeleteBehaviorOptions
+            {
+                SoftDeleteEnabled = options.SoftDeleteEnabled,
+                ExcludeDeleted = options.ExcludeDeleted
             });
         });
         return this;

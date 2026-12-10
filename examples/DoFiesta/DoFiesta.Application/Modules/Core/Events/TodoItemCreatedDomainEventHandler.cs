@@ -69,7 +69,7 @@ public class TodoItemCreatedDomainEventHandler(
             await orchestrationCoordinator.EnsureStartedAsync(notification.Model, cancellationToken);
         }
 
-        if (string.IsNullOrWhiteSpace(notification.Model?.Assignee))
+        if (notification.Model?.Assignee is null)
         {
             this.Logger.LogWarning(
                 "DoFiesta - Skipping notification email for todo item {TodoItemId} because no assignee is present",
@@ -82,7 +82,7 @@ public class TodoItemCreatedDomainEventHandler(
             new EmailMessage
             {
                 Id = Guid.NewGuid(),
-                To = [notification.Model.Assignee],
+                To = [notification.Model.Assignee.Value],
                 Subject = $"DoFiesta Todo #{notification.Model?.Number}: {notification.Model?.Title}",
                 TextBody = BuildBody(notification)
             },

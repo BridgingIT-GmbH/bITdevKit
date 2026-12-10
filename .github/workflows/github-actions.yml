@@ -89,14 +89,19 @@ jobs:
         with:
           global-json-file: global.json
 
-      - run: dotnet --info
+      - name: Inspect .NET SDK
+        id: dotnet-sdk
+        run: |
+          dotnet --info
+          echo "version=$(dotnet --version)" >> "$GITHUB_OUTPUT"
 
       - name: Cache nuget packages
         uses: actions/cache@v5.0.5
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.lock.json') }}
+          key: ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
           restore-keys: |
+            ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-
             ${{ runner.os }}-nuget-
 
       # TODO: signing requires .snk file which cannot be stored in the repository
@@ -159,15 +164,25 @@ jobs:
         with:
           global-json-file: global.json
 
-      - run: dotnet --info
+      - name: Inspect .NET SDK
+        id: dotnet-sdk
+        run: |
+          dotnet --info
+          echo "version=$(dotnet --version)" >> "$GITHUB_OUTPUT"
 
       - name: Cache nuget packages
         uses: actions/cache@v5.0.5
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.lock.json') }}
+          key: ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
           restore-keys: |
+            ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-
             ${{ runner.os }}-nuget-
+
+      # Downloaded binaries contain static-web-assets manifests pointing into the NuGet cache.
+      # Restore implicit SDK packages as well, even when the cache was restored successfully.
+      - name: Restore test dependencies
+        run: dotnet restore --verbosity minimal
 
       - name: Run unit tests
         run: |
@@ -248,14 +263,19 @@ jobs:
         with:
           global-json-file: global.json
 
-      - run: dotnet --info
+      - name: Inspect .NET SDK
+        id: dotnet-sdk
+        run: |
+          dotnet --info
+          echo "version=$(dotnet --version)" >> "$GITHUB_OUTPUT"
 
       - name: Cache nuget packages
         uses: actions/cache@v5.0.5
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.lock.json') }}
+          key: ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
           restore-keys: |
+            ${{ runner.os }}-nuget-${{ steps.dotnet-sdk.outputs.version }}-
             ${{ runner.os }}-nuget-
 
       - name: Package evaluation (nuget)

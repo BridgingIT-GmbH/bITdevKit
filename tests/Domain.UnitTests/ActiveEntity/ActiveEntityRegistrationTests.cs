@@ -48,7 +48,7 @@ public class ActiveEntityRegistrationTests
         (await SoftDelete.ExistsAsync(sut, softDelete.Id)).Value.ShouldBeFalse();
         root.GetRequiredService<ActiveEntityInMemoryProviderOptions<SoftDelete>>().Context
             .TryGet(softDelete.Id, out var retained).ShouldBeTrue();
-        retained.Deleted.ShouldBe(true);
+        retained.AuditState.Deleted.ShouldBe(true);
         retained.AuditState.DeletedBy.ShouldBe("module");
     }
 
@@ -60,7 +60,7 @@ public class ActiveEntityRegistrationTests
         var services = new ServiceCollection().AddLogging();
         services.AddActiveEntity(c =>
         {
-            c.UseInMemoryProvider().AddAuditStateBehavior(o => o.EnableSoftDelete().AuditUser("module"));
+            c.UseInMemoryProvider().AddAuditStateBehavior(o => o.AuditUser("module"));
             c.For<AuditOnly>();
         });
         await using var root = services.BuildServiceProvider();
@@ -208,12 +208,9 @@ public class ActiveEntityRegistrationTests
         public AuditState AuditState { get; set; } = new();
     }
 
-    private sealed class SoftDelete : ActiveEntity<SoftDelete, Guid>, IAuditable, ISoftDeletable
+    private sealed class SoftDelete : ActiveEntity<SoftDelete, Guid>, IAuditable
     {
         public AuditState AuditState { get; set; } = new();
 
-        public bool? Deleted { get; private set; }
-
-        public void SetDeleted(bool value = true) => this.Deleted = value;
     }
 }

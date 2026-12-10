@@ -21,6 +21,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity.</typeparam>
 /// <seealso cref="IGenericRepository{TEntity}" />
+/// <example><code>var audited = new RepositoryAuditStateBehavior&lt;Customer&gt;(repository);</code></example>
 public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<TEntity>
     where TEntity : class, IEntity, IAuditable
 {
@@ -35,13 +36,15 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     /// <param name="ínner">The repository being decorated.</param>
     /// <param name="options">The options controlling the operation.</param>
     /// <param name="currentUserAccessor">The current user accessor used by the operation.</param>
+    /// <example><code>var audited = new RepositoryAuditStateBehavior&lt;Customer&gt;(loggerFactory, repository, currentUserAccessor: user);</code></example>
     public RepositoryAuditStateBehavior(
         ILoggerFactory loggerFactory,
         IGenericRepository<TEntity> ínner,
         RepositoryAuditStateBehaviorOptions options = null,
         ICurrentUserAccessor currentUserAccessor = null)
-        : this(ínner)
     {
+        EnsureArg.IsNotNull(ínner, nameof(ínner));
+        this.Inner = ínner;
         this.Logger = loggerFactory?.CreateLogger<IGenericRepository<TEntity>>() ??
             NullLoggerFactory.Instance.CreateLogger<IGenericRepository<TEntity>>();
         this.options = options ?? new RepositoryAuditStateBehaviorOptions();
@@ -52,12 +55,9 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     /// Initializes a new instance of the <c>RepositoryAuditStateBehavior</c> class.
     /// </summary>
     /// <param name="ínner">The repository being decorated.</param>
+    /// <example><code>var audited = new RepositoryAuditStateBehavior&lt;Customer&gt;(repository);</code></example>
     public RepositoryAuditStateBehavior(IGenericRepository<TEntity> ínner)
-    {
-        EnsureArg.IsNotNull(ínner, nameof(ínner));
-
-        this.Inner = ínner;
-    }
+        : this(NullLoggerFactory.Instance, ínner) { }
 
     /// <summary>
     /// Gets the logger.
@@ -70,12 +70,13 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     protected IGenericRepository<TEntity> Inner { get; }
 
     /// <inheritdoc />
-    public async Task<long> UpdateSetAsync(
+    public Task<long> UpdateSetAsync(
         Action<IEntityUpdateSet<TEntity>> set,
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
-        return await this.Inner.UpdateSetAsync(set, options, cancellationToken).AnyContext();
+        cancellationToken.ThrowIfCancellationRequested();
+        throw new NotSupportedException("Audited set updates are not supported. Use UpdateAsync to preserve per-entity audit state.");
     }
 
     /// <inheritdoc />
@@ -85,7 +86,7 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
-        return await this.Inner.UpdateSetAsync(specification, set, options, cancellationToken).AnyContext();
+        return await this.UpdateSetAsync(set, options, cancellationToken).AnyContext();
     }
 
     /// <inheritdoc />
@@ -95,7 +96,7 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
-        return await this.Inner.UpdateSetAsync(specifications, set, options, cancellationToken).AnyContext();
+        return await this.UpdateSetAsync(set, options, cancellationToken).AnyContext();
     }
 
     /// <summary>
@@ -116,8 +117,9 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     }
 
     /// <summary>
-    /// Deletes .
+    /// Updates an existing entity's deletion audit when retention is enabled, or delegates physical deletion when disabled.
     /// </summary>
+    /// <example><code>var result = await repository.DeleteAsync(order, cancellationToken);</code></example>
     /// <param name="entity">The entity involved in the operation.</param>
     /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
@@ -125,18 +127,19 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     {
         if (entity is not null && this.options.SoftDeleteEnabled)
         {
-            entity.AuditState ??= new AuditState();
-            entity.AuditState.SetDeleted(this.GetByValue());
-
-            TypedLogger.LogSoftDelete(this.Logger, Constants.LogKey, this.type, entity.Id);
-
-            var result = (await this.UpsertAsync(entity, cancellationToken).AnyContext()).action;
-            if (result == RepositoryActionResult.Updated)
+            var stored = await this.FindOneAsync(entity.Id, new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext();
+            if (stored is null) return RepositoryActionResult.None;
+            return await this.WithAuditStateAsync(entity, audit =>
             {
+                if (stored.AuditState is { } creation) audit.PreserveCreationFrom(creation);
+                audit.SetDeleted(this.GetByValue());
+                TypedLogger.LogSoftDelete(this.Logger, Constants.LogKey, this.type, entity.Id);
+                audit.SetUpdated(this.GetByValue());
+            }, async () =>
+            {
+                await this.Inner.UpdateAsync(entity, cancellationToken).AnyContext();
                 return RepositoryActionResult.Deleted;
-            }
-
-            return result;
+            }).AnyContext();
         }
 
         return await this.Inner.DeleteAsync(entity, cancellationToken).AnyContext();
@@ -147,6 +150,7 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
+        this.EnsureSetDeletionSupported(cancellationToken);
         return await this.Inner.DeleteSetAsync(options, cancellationToken).AnyContext();
     }
 
@@ -156,6 +160,7 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
+        this.EnsureSetDeletionSupported(cancellationToken);
         return await this.Inner.DeleteSetAsync(specification, options, cancellationToken).AnyContext();
     }
 
@@ -165,6 +170,7 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         IFindOptions<TEntity> options = null,
         CancellationToken cancellationToken = default)
     {
+        this.EnsureSetDeletionSupported(cancellationToken);
         return await this.Inner.DeleteSetAsync(specifications, options, cancellationToken).AnyContext();
     }
 
@@ -363,10 +369,8 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        entity.AuditState ??= new AuditState();
-        entity.AuditState.SetCreated(this.GetByValue());
-
-        return await this.Inner.InsertAsync(entity, cancellationToken).AnyContext();
+        return await this.WithAuditStateAsync(entity, audit => audit.SetCreated(this.GetByValue()),
+            () => this.Inner.InsertAsync(entity, cancellationToken)).AnyContext();
     }
 
     /// <summary>
@@ -381,14 +385,26 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         CancellationToken cancellationToken = default)
     {
         var items = entities.SafeNull().Where(e => e is not null).ToList();
-
-        foreach (var entity in items)
+        var snapshots = items.Select(entity => (Entity: entity, Original: entity.AuditState, Snapshot: entity.AuditState?.Copy())).ToArray();
+        try
         {
-            entity.AuditState ??= new AuditState();
-            entity.AuditState.SetCreated(this.GetByValue());
-        }
+            foreach (var entity in items)
+            {
+                entity.AuditState ??= new AuditState();
+                entity.AuditState.SetCreated(this.GetByValue());
+            }
 
-        return await this.Inner.InsertSetAsync(items, cancellationToken).AnyContext();
+            return await this.Inner.InsertSetAsync(items, cancellationToken).AnyContext();
+        }
+        catch
+        {
+            foreach (var (entity, original, snapshot) in snapshots)
+            {
+                RestoreAuditState(entity, original, snapshot);
+            }
+
+            throw;
+        }
     }
 
     /// <summary>
@@ -399,10 +415,8 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        entity.AuditState ??= new AuditState();
-        entity.AuditState.SetUpdated(this.GetByValue());
-
-        return await this.Inner.UpdateAsync(entity, cancellationToken).AnyContext();
+        return await this.WithAuditStateAsync(entity, audit => audit.SetUpdated(this.GetByValue()),
+            () => this.Inner.UpdateAsync(entity, cancellationToken)).AnyContext();
     }
 
     /// <summary>
@@ -415,10 +429,21 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         TEntity entity,
         CancellationToken cancellationToken = default)
     {
-        entity.AuditState ??= new AuditState();
-        entity.AuditState.SetUpdated(this.GetByValue());
-
-        return await this.Inner.UpsertAsync(entity, cancellationToken).AnyContext();
+        ArgumentNullException.ThrowIfNull(entity);
+        var stored = entity.Id is null ? null : await this.Inner.FindOneAsync(entity.Id,
+            new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext();
+        return await this.WithAuditStateAsync(entity, audit =>
+        {
+            if (stored is null)
+            {
+                audit.SetCreated(this.GetByValue());
+            }
+            else
+            {
+                if (stored.AuditState is { } creation) audit.PreserveCreationFrom(creation);
+                audit.SetUpdated(this.GetByValue());
+            }
+        }, () => this.Inner.UpsertAsync(entity, cancellationToken)).AnyContext();
     }
 
     /// <summary>
@@ -461,6 +486,39 @@ public partial class RepositoryAuditStateBehavior<TEntity> : IGenericRepository<
         }
 
         return await this.Inner.CountAsync(specifications, cancellationToken).AnyContext();
+    }
+
+    private static void RestoreAuditState(TEntity entity, AuditState original, AuditState snapshot)
+    {
+        original?.RestoreFrom(snapshot);
+        entity.AuditState = original;
+    }
+
+    private async Task<T> WithAuditStateAsync<T>(TEntity entity, Action<AuditState> update, Func<Task<T>> write)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        var original = entity.AuditState;
+        var snapshot = original?.Copy();
+        try
+        {
+            entity.AuditState ??= new AuditState();
+            update(entity.AuditState);
+            return await write().AnyContext();
+        }
+        catch
+        {
+            RestoreAuditState(entity, original, snapshot);
+            throw;
+        }
+    }
+
+    private void EnsureSetDeletionSupported(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (this.options.SoftDeleteEnabled)
+        {
+            throw new NotSupportedException("Audited set deletion does not support soft delete. Use DeleteAsync to retain each entity and its audit state.");
+        }
     }
 
     private string GetByValue()

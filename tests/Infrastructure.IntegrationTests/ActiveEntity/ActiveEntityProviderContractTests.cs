@@ -12,6 +12,7 @@ using BridgingIT.DevKit.Domain.Repositories;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
 using BridgingIT.DevKit.Infrastructure.IntegrationTests.LiteDB.ActiveEntity;
+using BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework.DomainModel;
 using BridgingIT.DevKit.Infrastructure.LiteDb;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -22,7 +23,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>Runs the same public ActiveEntity persistence contract against every supported database.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~ActiveEntityProviderContractTests</code></example>
 [IntegrationTest("Infrastructure")]
-public abstract class ActiveEntityProviderContractTests(string provider, TestEnvironmentFixture fixture = null)
+public abstract class ActiveEntityProviderContractTests(string provider, DomainModelPersistenceFixture fixture = null)
 {
     private const string InMemory = "InMemory";
 
@@ -1248,7 +1249,7 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
         await using var database = await ContractDatabase.CreateAsync(provider, fixture);
         await SeedAsync(database, 1, 2, 3);
         await using var writer = database.Open();
-        var sut = writer.Get<ContractEntry, Guid>().Provider;
+        var sut = writer.Get<ContractEntry, Guid>(new ActiveEntitySoftDeleteBehavior<ContractEntry>(new() { SoftDeleteEnabled = false })).Provider;
         var selection = new Specification<ContractEntry>(entry => entry.Amount >= 2);
         var absent = new Specification<ContractEntry>(entry => entry.Amount > 20);
 
@@ -1347,7 +1348,7 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
         await using var database = await ContractDatabase.CreateAsync(provider, fixture);
         await SeedAsync(database, 1, 2);
         await using var writer = database.Open();
-        var sut = writer.Get<ContractEntry, Guid>().Provider;
+        var sut = writer.Get<ContractEntry, Guid>(new ActiveEntitySoftDeleteBehavior<ContractEntry>(new() { SoftDeleteEnabled = false })).Provider;
 
         (await sut.BeginTransactionAsync()).IsSuccess.ShouldBeTrue();
         (await sut.UpdateSetAsync(new Specification<ContractEntry>(entry => entry.Amount == 1),
@@ -1491,6 +1492,62 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
         (await read.Provider.FindAllIdsAsync()).Value.ShouldBe([ids[1]]);
         (await read.Provider.CountAsync()).Value.ShouldBe(1);
         (await new ContractEntry { Id = ids[0] }.InsertAsync(read)).HasError<ConflictError>().ShouldBeTrue();
+    }
+
+    /// <summary>Applies marker visibility before every read shape and supports explicit restoration.</summary>
+    /// <example><code>await suite.MarkerPolicy_OptionsControlRetentionAndReadVisibility(true, true);</code></example>
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public async Task MarkerPolicy_OptionsControlRetentionAndReadVisibility(bool enabled, bool excludeDeleted)
+    {
+        await using var database = await ContractDatabase.CreateAsync(provider, fixture);
+        var first = new ContractEntry { Amount = 1 };
+        var second = new ContractEntry { Amount = 2 };
+        await using (var writer = database.Open())
+        {
+            var context = writer.Get<ContractEntry, Guid>(Behavior());
+            (await first.InsertAsync(context)).IsSuccess.ShouldBeTrue();
+            (await second.InsertAsync(context)).IsSuccess.ShouldBeTrue();
+            (await first.DeleteAsync(context)).IsSuccess.ShouldBeTrue();
+        }
+
+        await using var reader = database.Open();
+        var sut = reader.Get<ContractEntry, Guid>(Behavior());
+        var expected = enabled && !excludeDeleted ? new[] { 1, 2 } : [2];
+        var options = new FindOptions<ContractEntry> { Order = new(entry => entry.Amount), Take = 1 };
+        (await ContractEntry.CountAsync(sut)).Value.ShouldBe(expected.Length);
+        (await ContractEntry.ExistsAsync(sut, first.Id)).Value.ShouldBe(enabled && !excludeDeleted);
+        (await sut.Provider.ProjectAllAsync(entry => entry.Amount)).Value.Order().ShouldBe(expected);
+        (await sut.Provider.FindAllIdsAsync()).Value.Count().ShouldBe(expected.Length);
+        (await sut.Provider.FindAllAsync(new Specification<ContractEntry>(entry => entry.Amount > 0))).Value.Count().ShouldBe(expected.Length);
+        var page = await sut.Provider.ProjectAllPagedAsync(entry => entry.Amount, options);
+        page.TotalCount.ShouldBe(expected.Length);
+        page.Value.ShouldBe([expected[0]]);
+        (await sut.Provider.FindAllPagedAsync(options)).TotalCount.ShouldBe(expected.Length);
+        (await sut.Provider.FindAllIdsPagedAsync(options)).TotalCount.ShouldBe(expected.Length);
+
+        if (enabled)
+        {
+            var administrative = reader.Get<ContractEntry, Guid>(new ActiveEntitySoftDeleteBehavior<ContractEntry>(new() { ExcludeDeleted = false }));
+            var retained = (await ContractEntry.FindOneAsync(administrative, first.Id)).Value;
+            retained.Deleted.ShouldBe(true);
+            retained.SetDeleted(false);
+            (await retained.UpdateAsync(sut)).IsSuccess.ShouldBeTrue();
+            (await ContractEntry.CountAsync(sut)).Value.ShouldBe(2);
+        }
+        else
+        {
+            (await new ContractEntry { Id = first.Id }.InsertAsync(sut)).IsSuccess.ShouldBeTrue();
+        }
+
+        ActiveEntitySoftDeleteBehavior<ContractEntry> Behavior() => new(new()
+        {
+            SoftDeleteEnabled = enabled,
+            ExcludeDeleted = excludeDeleted
+        });
     }
 
     /// <summary>Checks that a generated query's first read leaves its subsequent list intact.</summary>
@@ -1748,18 +1805,32 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
         }
 
         await using var reader = database.Open();
-        var verification = reader.Get<AuditSoftDeleteEntry, Guid>();
+        var verification = reader.Get<AuditSoftDeleteEntry, Guid>(AuditActor("reader"));
         (await AuditSoftDeleteEntry.ExistsAsync(verification, id)).Value.ShouldBeFalse();
         var retained = await reader.ReadAuditEntryAsync(id);
         retained.ShouldNotBeNull();
-        retained.Deleted.ShouldBe(true);
+        retained.AuditState.Deleted.ShouldBe(true);
         retained.AuditState.CreatedBy.ShouldBe("creator");
         retained.AuditState.CreatedDate.ShouldBe(created);
         retained.AuditState.DeletedBy.ShouldBe("operator");
         retained.AuditState.DeletedDate.ShouldNotBeNull();
 
+        (await new AuditSoftDeleteEntry().InsertAsync(verification)).IsSuccess.ShouldBeTrue();
+        (await AuditSoftDeleteEntry.CountAsync(verification)).Value.ShouldBe(1);
+        (await verification.Provider.FindAllAsync()).Value.Count().ShouldBe(1);
+        (await verification.Provider.FindAllIdsAsync()).Value.ShouldNotContain(id);
+        (await verification.Provider.ProjectAllAsync(entry => entry.Id)).Value.ShouldNotContain(id);
+        var page = await verification.Provider.ProjectAllPagedAsync(entry => entry.Id, new FindOptions<AuditSoftDeleteEntry> { Take = 1 });
+        page.TotalCount.ShouldBe(1);
+        page.Value.ShouldNotContain(id);
+        (await new AuditSoftDeleteEntry { Id = id }.UpsertAsync(verification)).HasError<NotFoundError>().ShouldBeTrue();
+
+        retained.AuditState.SetUndeleted();
+        (await retained.UpdateAsync(verification)).IsSuccess.ShouldBeTrue();
+        (await AuditSoftDeleteEntry.ExistsAsync(verification, id)).Value.ShouldBeTrue();
+
         static ActiveEntityAuditStateBehavior<AuditSoftDeleteEntry> AuditActor(string actor) =>
-            new(new() { AuditUserIdentity = actor });
+            new(new() { AuditUserIdentity = actor, SoftDeleteEnabled = true });
     }
 
     /// <summary>Checks null inputs and malformed IDs without changing stored data.</summary>
@@ -1955,16 +2026,11 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
 
     /// <summary>Combines independent audit and soft-delete markers for persistence qualification.</summary>
     /// <example><code>var entry = new AuditSoftDeleteEntry { Id = Guid.NewGuid() };</code></example>
-    public class AuditSoftDeleteEntry : ActiveEntity<AuditSoftDeleteEntry, Guid>, IAuditable, ISoftDeletable
+    public class AuditSoftDeleteEntry : ActiveEntity<AuditSoftDeleteEntry, Guid>, IAuditable
     {
         /// <inheritdoc />
         public AuditState AuditState { get; set; } = new();
 
-        /// <inheritdoc />
-        public bool? Deleted { get; private set; }
-
-        /// <inheritdoc />
-        public void SetDeleted(bool value = true) => this.Deleted = value;
     }
 
     private sealed class ContractCommandRecorder : DbCommandInterceptor
@@ -2012,7 +2078,7 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
     private sealed class ContractDatabase(DbContextOptions<ContractContext> options, LiteDbActiveEntityTestHost liteDb,
         DirectoryInfo directory, ServiceProvider memory = null) : IAsyncDisposable
     {
-        public static async Task<ContractDatabase> CreateAsync(string provider, TestEnvironmentFixture fixture, IInterceptor interceptor = null)
+        public static async Task<ContractDatabase> CreateAsync(string provider, DomainModelPersistenceFixture fixture, IInterceptor interceptor = null)
         {
             if (provider == InMemory)
             {
@@ -2043,6 +2109,8 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
                     configureDatabase: options => options.ConfigureMapper = mapper =>
                     {
                         mapper.Entity<ContractEntry>().DbRef(entry => entry.Reference, "references");
+                        mapper.Entity<AuditSoftDeleteEntry>().Field(entry => entry.AuditState, "audit");
+                        mapper.Entity<AuditState>().Field(audit => audit.Deleted, "is_deleted");
                         mapper.RegisterType<Currency>(currency => currency.Code, value => Currency.Create(value.AsString));
                         mapper.RegisterType<OrderStatus>(status => status.Id, value => OrderStatus.FromId(value.AsInt32));
                         mapper.RegisterType<ContractLane>(lane => lane.Id, value => ContractLane.FromId<ContractLane>(value.AsString));
@@ -2064,21 +2132,15 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
                     })), null);
             }
 
-            var name = $"ActiveEntityContract_{Guid.NewGuid():N}";
             var builder = new DbContextOptionsBuilder<ContractContext>();
-            if (interceptor is not null)
-            {
-                builder.AddInterceptors(interceptor);
-            }
-
             DirectoryInfo directory = null;
             switch (provider)
             {
                 case "SqlServer":
-                    builder.UseSqlServer(fixture.CreateSqlConnectionString(name));
+                    builder = new DbContextOptionsBuilder<ContractContext>(fixture.CreateOptions<ContractContext>(DomainModelProvider.SqlServer));
                     break;
                 case "PostgreSql":
-                    builder.UseNpgsql(fixture.CreatePostgresConnectionString(name));
+                    builder = new DbContextOptionsBuilder<ContractContext>(fixture.CreateOptions<ContractContext>(DomainModelProvider.PostgreSql));
                     break;
                 case "Sqlite":
                     directory = Directory.CreateTempSubdirectory("activeentity-contract-");
@@ -2086,6 +2148,11 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(provider), provider, "Unknown provider.");
+            }
+
+            if (interceptor is not null)
+            {
+                builder.AddInterceptors(interceptor);
             }
 
             var database = new ContractDatabase(builder.Options, null, directory);
@@ -2138,17 +2205,40 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
         /// <example><code>var orders = session.EntityFrameworkContext.Set&lt;Order&gt;();</code></example>
         public ContractContext EntityFrameworkContext => context;
 
+        private readonly List<IDisposable> deletionScopes = [];
+
         public ActiveEntityContext<TEntity, TId> Get<TEntity, TId>(params IActiveEntityBehavior<TEntity>[] behaviors)
             where TEntity : ActiveEntity<TEntity, TId> =>
-            new(context is not null
+            this.Configure(context is not null
                 ? new EntityFrameworkActiveEntityProvider<TEntity, TId, ContractContext>(context)
                 : scope.Value.ServiceProvider.GetRequiredService<IActiveEntityEntityProvider<TEntity, TId>>(), behaviors);
+
+        private ActiveEntityContext<TEntity, TId> Configure<TEntity, TId>(IActiveEntityEntityProvider<TEntity, TId> provider,
+            IActiveEntityBehavior<TEntity>[] behaviors) where TEntity : ActiveEntity<TEntity, TId>
+        {
+            var selected = behaviors.ToList();
+            if (!selected.OfType<IActiveEntityDeletionPolicySource>().Any())
+            {
+                var behaviorType = typeof(IAuditable).IsAssignableFrom(typeof(TEntity))
+                    ? typeof(ActiveEntityAuditStateBehavior<>)
+                    : typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity)) ? typeof(ActiveEntitySoftDeleteBehavior<>) : null;
+                if (behaviorType is not null)
+                {
+                    selected.Add((IActiveEntityBehavior<TEntity>)Activator.CreateInstance(behaviorType.MakeGenericType(typeof(TEntity)), [null]));
+                }
+            }
+
+            var result = new ActiveEntityContext<TEntity, TId>(provider, selected);
+            // Direct provider assertions intentionally run beneath this explicit test-owned policy.
+            this.deletionScopes.Add(ActiveEntityDeletionScope.Enter(provider, result.DeletionPolicy));
+            return result;
+        }
 
         /// <summary>Gets the customer provider with collection merging when using a detached EF Core graph.</summary>
         /// <example><code>var customer = session.GetCustomer(mergeDetachedCollections: true);</code></example>
         public ActiveEntityContext<Customer, CustomerId> GetCustomer(bool mergeDetachedCollections, params IActiveEntityBehavior<Customer>[] behaviors) =>
             context is not null && mergeDetachedCollections
-                ? new(new EntityFrameworkActiveEntityProvider<Customer, CustomerId, ContractContext>(context, options => options.GenericMergeStrategy()), behaviors)
+                ? this.Configure(new EntityFrameworkActiveEntityProvider<Customer, CustomerId, ContractContext>(context, options => options.GenericMergeStrategy()), behaviors)
                 : this.Get<Customer, CustomerId>(behaviors);
 
         public async Task<AuditSoftDeleteEntry> ReadAuditEntryAsync(Guid id)
@@ -2170,7 +2260,11 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
             return options.Context.TryGet(id, out var entry) ? entry : null;
         }
 
-        public ValueTask DisposeAsync() => context is not null ? context.DisposeAsync() : scope.Value.DisposeAsync();
+        public ValueTask DisposeAsync()
+        {
+            for (var index = this.deletionScopes.Count - 1; index >= 0; index--) this.deletionScopes[index].Dispose();
+            return context is not null ? context.DisposeAsync() : scope.Value.DisposeAsync();
+        }
     }
 
     /// <summary>Maps the shared test entities for the three EF Core providers.</summary>
@@ -2188,7 +2282,6 @@ public abstract class ActiveEntityProviderContractTests(string provider, TestEnv
             Configure<AuditedContractEntry, Guid>(builder).OwnsOneAuditState();
             var audited = Configure<AuditSoftDeleteEntry, Guid>(builder);
             audited.OwnsOneAuditState();
-            audited.HasQueryFilter(entry => entry.Deleted != true);
             Configure<TypedLedgerEntry, TypedLedgerEntryId>(builder).Property(entry => entry.Id)
                 .HasConversion(id => id.Value, value => TypedLedgerEntryId.Create(value));
             Configure<IntegerLedgerEntry, IntegerLedgerEntryId>(builder).Property(entry => entry.Id)
@@ -2284,14 +2377,14 @@ public static class ContractNamedQueries
 
 /// <summary>Runs the shared ActiveEntity contract on SQL Server.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~SqlServerActiveEntityProviderContractTests</code></example>
-[Collection(nameof(ActiveEntityTestEnvironmentCollection))]
-public sealed class SqlServerActiveEntityProviderContractTests(TestEnvironmentFixture fixture)
+[Collection(nameof(DomainModelPersistenceCollection))]
+public sealed class SqlServerActiveEntityProviderContractTests(DomainModelPersistenceFixture fixture)
     : ActiveEntityProviderContractTests("SqlServer", fixture);
 
 /// <summary>Runs the shared ActiveEntity contract on PostgreSQL.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~PostgreSqlActiveEntityProviderContractTests</code></example>
-[Collection(nameof(ActiveEntityTestEnvironmentCollection))]
-public sealed class PostgreSqlActiveEntityProviderContractTests(TestEnvironmentFixture fixture)
+[Collection(nameof(DomainModelPersistenceCollection))]
+public sealed class PostgreSqlActiveEntityProviderContractTests(DomainModelPersistenceFixture fixture)
     : ActiveEntityProviderContractTests("PostgreSql", fixture);
 
 /// <summary>Runs the shared ActiveEntity contract on SQLite.</summary>

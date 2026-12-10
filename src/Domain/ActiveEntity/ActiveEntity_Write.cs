@@ -94,16 +94,17 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
             {
                 var result = Result<TEntity>.Success(this.Self);
 
-                // before behaviors
-                foreach (var behavior in WriteBehaviors(ctx))
+                var beforeWrite = this.CreateBeforeWriteCallback(ctx, (behavior, token) => behavior.BeforeInsertAsync(this.Self, token));
+                if (!ctx.Provider.SupportsWriteBehaviorCallbacks)
                 {
-                    result = Result<TEntity>.Merge(result, await behavior.BeforeInsertAsync(this.Self, cancellationToken).AnyContext());
+                    result = Result<TEntity>.Merge(result, await beforeWrite(ctx.Provider, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
                 }
 
                 // create callbacks
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    BeforeWriteAsync = ctx.Provider.SupportsWriteBehaviorCallbacks ? beforeWrite : null,
                     TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeInsertAsync = this.OnBeforeInsertAsync,
                     AfterInsertAsync = this.OnAfterInsertAsync,
@@ -278,16 +279,17 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
             {
                 var result = Result<TEntity>.Success(this.Self);
 
-                // before behaviors
-                foreach (var behavior in WriteBehaviors(ctx))
+                var beforeWrite = this.CreateBeforeWriteCallback(ctx, (behavior, token) => behavior.BeforeUpdateAsync(this.Self, token));
+                if (!ctx.Provider.SupportsWriteBehaviorCallbacks)
                 {
-                    result = Result<TEntity>.Merge(result, await behavior.BeforeUpdateAsync(this.Self, cancellationToken).AnyContext());
+                    result = Result<TEntity>.Merge(result, await beforeWrite(ctx.Provider, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
                 }
 
                 // create callbacks
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    BeforeWriteAsync = ctx.Provider.SupportsWriteBehaviorCallbacks ? beforeWrite : null,
                     TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeUpdateAsync = this.OnBeforeUpdateAsync,
                     AfterUpdateAsync = this.OnAfterUpdateAsync,
@@ -811,15 +813,16 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
             {
                 var result = Result<(TEntity, RepositoryActionResult)>.Success((this.Self, RepositoryActionResult.None));
 
-                // before behaviors
-                foreach (var behavior in WriteBehaviors(ctx))
+                var beforeWrite = this.CreateBeforeWriteCallback(ctx, (behavior, token) => behavior.BeforeUpsertAsync(this.Self, token));
+                if (!ctx.Provider.SupportsWriteBehaviorCallbacks)
                 {
-                    result = Result<(TEntity, RepositoryActionResult)>.Merge(result, await behavior.BeforeUpsertAsync(this.Self, cancellationToken).AnyContext());
+                    result = Result<(TEntity, RepositoryActionResult)>.Merge(result, await beforeWrite(ctx.Provider, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
                 }
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    BeforeWriteAsync = ctx.Provider.SupportsWriteBehaviorCallbacks ? beforeWrite : null,
                     TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeInsertAsync = this.OnBeforeInsertAsync,
                     AfterInsertAsync = this.OnAfterInsertAsync,
@@ -945,15 +948,16 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
             {
                 var result = Result.Success();
 
-                // before behaviors
-                foreach (var behavior in WriteBehaviors(ctx))
+                var beforeWrite = this.CreateBeforeWriteCallback(ctx, (behavior, token) => behavior.BeforeDeleteAsync(this.Self, token));
+                if (!ctx.Provider.SupportsWriteBehaviorCallbacks)
                 {
-                    result = Result.Merge(result, await behavior.BeforeDeleteAsync(this.Self, cancellationToken).AnyContext());
+                    result = Result.Merge(result, await beforeWrite(ctx.Provider, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
                 }
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    BeforeWriteAsync = ctx.Provider.SupportsWriteBehaviorCallbacks ? beforeWrite : null,
                     TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeDeleteAsync = this.OnBeforeDeleteAsync,
                     AfterDeleteAsync = this.OnAfterDeleteAsync,
@@ -1029,15 +1033,16 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
                 var result = Result.Success();
 
-                // before behaviors
-                foreach (var behavior in WriteBehaviors(ctx))
+                var beforeWrite = entityResult.Value.CreateBeforeWriteCallback(ctx, (behavior, token) => behavior.BeforeDeleteAsync(entityResult.Value, token));
+                if (!ctx.Provider.SupportsWriteBehaviorCallbacks)
                 {
-                    result = Result.Merge(result, await behavior.BeforeDeleteAsync(entityResult.Value, cancellationToken).AnyContext());
+                    result = Result.Merge(result, await beforeWrite(ctx.Provider, cancellationToken).AnyContext());
                     if (result.IsFailure) return result;
                 }
 
                 var callbacks = new ActiveEntityCallbackOptions<TEntity, TId>
                 {
+                    BeforeWriteAsync = ctx.Provider.SupportsWriteBehaviorCallbacks ? beforeWrite : null,
                     TransactionalBehaviors = TransactionalBehaviors(ctx),
                     BeforeDeleteAsync = entityResult.Value.OnBeforeDeleteAsync,
                     AfterDeleteAsync = entityResult.Value.OnAfterDeleteAsync,
@@ -1484,6 +1489,36 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
 
         return await DeleteSetAsync(context, specifications, options, cancellationToken).AnyContext();
     }
+
+    private Func<IActiveEntityEntityProvider<TEntity, TId>, CancellationToken, Task<Result>> CreateBeforeWriteCallback(
+        ActiveEntityContext<TEntity, TId> context, Func<IActiveEntityBehavior<TEntity>, CancellationToken, Task<Result>> invoke) =>
+        async (_, token) =>
+        {
+            var auditable = this.Self as IAuditable;
+            var original = auditable?.AuditState;
+            var snapshot = original?.Copy();
+            var successful = false;
+            try
+            {
+                var result = Result.Success();
+                foreach (var behavior in WriteBehaviors(context))
+                {
+                    result = Result.Merge(result, await invoke(behavior, token).AnyContext());
+                    if (result.IsFailure) return result;
+                }
+
+                successful = true;
+                return result;
+            }
+            finally
+            {
+                if (!successful && auditable is not null)
+                {
+                    original?.RestoreFrom(snapshot);
+                    auditable.AuditState = original;
+                }
+            }
+        };
 
     private static IReadOnlyList<IActiveEntityTransactionalBehavior<TEntity>> TransactionalBehaviors(
         ActiveEntityContext<TEntity, TId> context) =>

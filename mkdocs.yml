@@ -25,6 +25,7 @@ nav:
           - Common Infrastructure:
               - Common Extensions: reference/common-extensions.md
               - Common Utilities: reference/common-utilities.md
+              - Smart Enumerations: reference/common-smart-enumerations.md
               - Common Serialization: reference/common-serialization.md
               - Common Options Builders: reference/common-options-builders.md
               - Common Mapping: reference/common-mapping.md
@@ -36,6 +37,9 @@ nav:
           - Core Domain and Application:
               - Application Caching: reference/features-application-caching.md
               - Domain: reference/features-domain.md
+              - Domain Aggregates: reference/features-domain-aggregates.md
+              - Domain Value Objects: reference/features-domain-valueobjects.md
+              - Strongly Typed Entity IDs: reference/features-domain-typedids.md
               - Domain Events: reference/features-domain-events.md
               - Domain Change History: reference/features-domain-change-history.md
               - Domain Repositories: reference/features-domain-repositories.md

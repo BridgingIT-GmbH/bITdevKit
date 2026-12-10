@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -12,206 +12,265 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-#pragma warning disable RS1035 // Do not use APIs banned for analyzers
-#pragma warning disable RS1036 // Specify analyzer banned API enforcement setting
-#pragma warning disable RS1042 // Implementations of this interface are not allowed
-#pragma warning disable RS1038 // Compiler extensions should be implemented in assemblies with compiler-provided references
-/// <summary>
-/// Represents enumeration partial generator.
-/// </summary>
+#pragma warning disable RS1035, RS1036, RS1042, RS1038, RS2008 // The existing generator uses the classic source-generator API.
+/// <summary>Supplies constructors and lookup helpers for direct partial subclasses of Enumeration.</summary>
+/// <example><code>public partial class OrderStatus : Enumeration { }</code></example>
 [Generator]
 public class EnumerationPartialGenerator : ISourceGenerator
 {
-    /// <summary>
-    /// Executes the initialize operation.
-    /// </summary>
-    /// <param name="context">The context for the operation.</param>
-    public void Initialize(GeneratorInitializationContext context)
-    {
-        // Register a syntax receiver to find classes deriving from Enumeration
-        context.RegisterForSyntaxNotifications(() => new EnumerationSyntaxReceiver());
-    }
+    private const string BaseTypeName = "BridgingIT.DevKit.Common.Enumeration";
 
-    /// <summary>
-    /// Executes the execute operation.
-    /// </summary>
-    /// <param name="context">The context for the operation.</param>
+    private static readonly DiagnosticDescriptor UnsupportedTarget = new(
+        "BDKENUM001",
+        "Unsupported enumeration declaration",
+        "Enumeration '{0}' must be a non-generic, non-file-local top-level class to generate helpers",
+        "Usage",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    private static readonly SymbolDisplayFormat QualifiedType = SymbolDisplayFormat.FullyQualifiedFormat
+        .AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+
+    /// <summary>Collects partial class declarations that specify a base type.</summary>
+    /// <example><code>var driver = CSharpGeneratorDriver.Create(new EnumerationPartialGenerator());</code></example>
+    public void Initialize(GeneratorInitializationContext context) =>
+        context.RegisterForSyntaxNotifications(() => new EnumerationSyntaxReceiver());
+
+    /// <summary>Emits one source file for each supported enumeration type.</summary>
+    /// <example><code>driver.RunGenerators(compilation);</code></example>
     public void Execute(GeneratorExecutionContext context)
     {
-        if (context.SyntaxReceiver is not EnumerationSyntaxReceiver receiver)
+        if (context.SyntaxReceiver is not EnumerationSyntaxReceiver receiver ||
+            context.Compilation.GetTypeByMetadataName(BaseTypeName) is not { } enumerationType)
         {
             return;
         }
 
-        var enumerationType = context.Compilation.GetTypeByMetadataName("BridgingIT.DevKit.Common.Enumeration");
-        //var genericEnumerationType = context.Compilation.GetTypeByMetadataName("BridgingIT.DevKit.Common.Enumeration`2");
-        if (enumerationType == null/* && genericEnumerationType == null*/)
-        {
-            return;
-        }
-
-        foreach (var candidate in receiver.CandidateClasses)
+        var generated = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+        foreach (var candidate in receiver.Candidates)
         {
             var model = context.Compilation.GetSemanticModel(candidate.SyntaxTree);
-            var symbol = model.GetDeclaredSymbol(candidate);
-            if (symbol == null)
+            if (model.GetDeclaredSymbol(candidate, context.CancellationToken) is not { } symbol ||
+                !SymbolEqualityComparer.Default.Equals(symbol.BaseType, enumerationType) ||
+                !generated.Add(symbol))
             {
                 continue;
             }
 
-            // Check if the class derives from Enumeration or Enumeration<TId, TValue>
-            var isEnumeration = symbol.BaseType?.Equals(enumerationType, SymbolEqualityComparer.Default) == true; //||
-                                                                                                                  //symbol.BaseType?.ConstructedFrom.Equals(genericEnumerationType, SymbolEqualityComparer.Default) == true;
-            if (!isEnumeration)
+            if (symbol.IsGenericType || symbol.ContainingType is not null || symbol.IsFileLocal)
             {
+                context.ReportDiagnostic(Diagnostic.Create(UnsupportedTarget, candidate.Identifier.GetLocation(), symbol.Name));
                 continue;
             }
 
-            // Check if the class is already partial
-            var isPartial = candidate.Modifiers.Any(m => m.IsKind(SyntaxKind.PartialKeyword));
-            if (!isPartial)
-            {
-                //context.ReportDiagnostic(Diagnostic.Create(
-                //    new DiagnosticDescriptor(
-                //        "EPG001",
-                //        "Partial Keyword Missing",
-                //        $"Class {symbol.Name} derives from Enumeration but is not marked as partial. Add 'partial' keyword to allow partial class generation.",
-                //        "EnumerationPartialGenerator",
-                //        DiagnosticSeverity.Warning,
-                //        isEnabledByDefault: true),
-                //    candidate.GetLocation()));
-                continue;
-            }
-
-            var source = this.GenerateEnumerationPartial(symbol);
-            context.AddSource($"{symbol.Name}_PartialGenerated.cs", SourceText.From(source, Encoding.UTF8));
+            context.AddSource($"{symbol.ToDisplayString()}.Enumeration.g.cs",
+                SourceText.From(GenerateEnumerationPartial(symbol, context.Compilation), Encoding.UTF8));
         }
     }
 
-    private string GenerateEnumerationPartial(INamedTypeSymbol symbol)
+    private static string GenerateEnumerationPartial(INamedTypeSymbol symbol, Compilation compilation)
     {
-        var namespaceName = symbol.ContainingNamespace.ToDisplayString();
-        var className = symbol.Name;
+        var name = Escape(symbol.Name);
+        var baseType = $"global::{BaseTypeName}";
+        var builder = new StringBuilder().AppendLine("// <auto-generated/>").AppendLine("#nullable enable");
 
-        var builder = new StringBuilder();
-        builder.AppendLine("// <auto-generated/>");
-        builder.AppendLine("#nullable enable");
-        builder.AppendLine($"namespace {namespaceName};");
-        builder.AppendLine();
-        builder.AppendLine($"public partial class {className}");
-        builder.AppendLine("{");
-
-        // Generate parameterized constructor based on properties
-        var localProperties = symbol.GetMembers()
-            .OfType<IPropertySymbol>()
-            .Where(p => p.DeclaredAccessibility != Accessibility.Private && !p.IsStatic) // Exclude private and static properties
-            .OrderBy(p => p.Name != "Id" && p.Name != "Value" ? 1 : 0) // Prioritize Id and Value first
-            .ThenBy(p => p.DeclaringSyntaxReferences.First().GetSyntax().GetLocation().SourceSpan.Start); // Order by declaration order
-
-        var paramList = new List<string> { "int id", "string value" }; // Start with Id and Value
-        var assignmentList = new List<string>();
-        foreach (var prop in localProperties)
+        if (!symbol.ContainingNamespace.IsGlobalNamespace)
         {
-            var paramType = prop.Type.ToDisplayString();
-            var paramName = char.ToLower(prop.Name[0]) + prop.Name.Substring(1); // CamelCase parameter name
-            var isNullable = prop.NullableAnnotation == NullableAnnotation.Annotated || prop.Type.IsReferenceType;
-            paramList.Add($"{paramType}{(isNullable ? "?" : "")} {paramName} = {(isNullable ? "null" : "default")}");
-            assignmentList.Add($"this.{prop.Name} = {paramName};");
+            builder.AppendLine($"namespace {symbol.ContainingNamespace.ToDisplayString()};");
         }
 
-        builder.AppendLine($"    private {className}({string.Join(", ", paramList)}) : base(id, value)");
-        builder.AppendLine("    {");
-        builder.AppendLine(string.Join("\n        ", assignmentList));
-        builder.AppendLine("    }");
-        builder.AppendLine();
+        var accessibility = symbol.DeclaredAccessibility == Accessibility.Public ? "public" : "internal";
+        builder.AppendLine($"{accessibility} partial class {name}").AppendLine("{");
+        AppendConstructors(builder, symbol, name, compilation);
 
-        // Generate private parameterless constructor for JSON deserialization
-        builder.AppendLine($"    private {className}() // Added for JSON deserialization");
-        builder.AppendLine("    {");
-        builder.AppendLine("    }");
-        builder.AppendLine();
+        if (!HasMethod(symbol, "GetAll"))
+        {
+            builder.AppendLine();
+            builder.AppendLine("    /// <summary>Enumerates the declared members.</summary>");
+            builder.AppendLine($"    /// <example><code>{name}.GetAll();</code></example>");
+            builder.AppendLine($"    public static global::System.Collections.Generic.IEnumerable<{name}> GetAll() => {baseType}.GetAll<{name}>();");
+        }
 
-        // Generate GetAll method
-        builder.AppendLine("    /// <summary>");
-        builder.AppendLine($"    /// Retrieves all defined <see cref=\"{className}\"/> instances.");
-        builder.AppendLine("    /// </summary>");
-        builder.AppendLine($"    /// <returns>All defined <see cref=\"{className}\"/> instances.</returns>");
-        builder.AppendLine($"    public static IEnumerable<{className}> GetAll()");
-        builder.AppendLine("    {");
-        builder.AppendLine($"        return GetAll<{className}>();");
-        builder.AppendLine("    }");
-        builder.AppendLine();
+        var getById = symbol.GetMembers("GetById").OfType<IMethodSymbol>()
+            .FirstOrDefault(method => HasSignature(method, SpecialType.System_Int32));
+        var lookup = $"{baseType}.TryFromId<{name}>(id, out var member) ? member : null";
+        if (getById is null)
+        {
+            builder.AppendLine();
+            builder.AppendLine("    /// <summary>Returns the declared member with the ID, or null on a miss.</summary>");
+            builder.AppendLine($"    /// <example><code>{name}.GetById(1);</code></example>");
+            builder.AppendLine($"    public static {name}? GetById(int id) => {lookup};");
+        }
 
-        // Generate GetById method
-        builder.AppendLine("    /// <summary>");
-        builder.AppendLine($"    /// Retrieves a <see cref=\"{className}\"/> instance by its unique identifier.");
-        builder.AppendLine("    /// </summary>");
-        builder.AppendLine("    /// <param name=\"id\">The unique identifier of the status.</param>");
-        builder.AppendLine($"    /// <returns>The <see cref=\"{className}\"/> instance associated with the given <paramref name=\"id\"/> or default when not found.");
-        builder.AppendLine("    /// </returns>");
-        //builder.AppendLine("    /// <exception cref=\"ArgumentException\">");
-        //builder.AppendLine($"    /// Thrown if no <see cref=\"{className}\"/> instance exists with the specified <paramref name=\"id\"/>.");
-        //builder.AppendLine("    /// </exception>");
-        builder.AppendLine($"    public static {className}? GetById(int id)");
-        builder.AppendLine("    {");
-        builder.AppendLine($"        return GetAll<{className}>().FirstOrDefault(e => e.Id == id);");
-        //builder.AppendLine($"            ?? throw new ArgumentException($\"No {className} exists with Id {{id}}\", nameof(id));");
-        builder.AppendLine("    }");
-        builder.AppendLine();
+        if (!HasConversion(symbol, SpecialType.System_Int32))
+        {
+            builder.AppendLine();
+            builder.AppendLine("    /// <summary>Returns the member with the supplied ID, or null on a miss.</summary>");
+            builder.AppendLine($"    /// <example><code>{name}? status = 1;</code></example>");
+            builder.AppendLine($"    public static implicit operator {name}?(int id) => {lookup};");
+        }
 
-        // Generate implicit operator
-        builder.AppendLine("    /// <summary>");
-        builder.AppendLine($"    /// Implicitly converts an <see cref=\"int\"/> identifier into a corresponding");
-        builder.AppendLine($"    /// <see cref=\"{className}\"/> if one exists.");
-        builder.AppendLine("    /// </summary>");
-        builder.AppendLine("    /// <param name=\"id\">The identifier of the enumeration.</param>");
-        //builder.AppendLine("    /// <exception cref=\"ArgumentException\">");
-        //builder.AppendLine($"    /// Thrown if no enumeration item is defined with the specified <paramref name=\"id\"/>.");
-        //builder.AppendLine("    /// </exception>");
-        builder.AppendLine($"    /// <returns>The <see cref=\"{className}\"/> instance associated with the given <paramref name=\"id\"/> or default when not found.");
-        builder.AppendLine("    /// </returns>");
-        builder.AppendLine($"    public static implicit operator {className}?(int id)");
-        builder.AppendLine("    {");
-        builder.AppendLine($"        return GetAll<{className}>().FirstOrDefault(e => e.Id == id);");
-        //builder.AppendLine($"            ?? throw new ArgumentException($\"No {className} exists with Id {{id}}\", nameof(id));");
-        builder.AppendLine("    }");
+        if (!HasConversion(symbol, SpecialType.System_String))
+        {
+            builder.AppendLine();
+            builder.AppendLine("    /// <summary>Looks up the value using ordinal, case-sensitive equality.</summary>");
+            builder.AppendLine($"    /// <example><code>{name}? status = \"Draft\";</code></example>");
+            builder.AppendLine($"    public static implicit operator {name}?(string? value) =>");
+            builder.AppendLine($"        {baseType}<int, string>.TryFromValue<{name}>(value!, out var member) ? member : null;");
+        }
 
-        builder.AppendLine("    /// <summary>");
-        builder.AppendLine($"    /// Implicitly converts an <see cref=\"string\"/> value into a corresponding");
-        builder.AppendLine($"    /// <see cref=\"{className}\"/> if one exists.");
-        builder.AppendLine("    /// </summary>");
-        builder.AppendLine("    /// <param name=\"value\">The value of the enumeration.</param>");
-        //builder.AppendLine("    /// <exception cref=\"ArgumentException\">");
-        //builder.AppendLine($"    /// Thrown if no enumeration item is defined with the specified <paramref name=\"value\"/>.");
-        //builder.AppendLine("    /// </exception>");
-        builder.AppendLine($"    /// <returns>The <see cref=\"{className}\"/> instance associated with the given <paramref name=\"value\"/> or default when not found.");
-        builder.AppendLine("    /// </returns>");
-        builder.AppendLine($"    public static implicit operator {className}?(string value)");
-        builder.AppendLine("    {");
-        builder.AppendLine($"        return GetAll<{className}>().FirstOrDefault(e => e.Value == value);");
-        //builder.AppendLine($"            ?? throw new ArgumentException($\"No {className} exists with Value {{value}}\", nameof(value));");
-        builder.AppendLine("    }");
-        builder.AppendLine("}");
-
-        return builder.ToString();
+        return builder.AppendLine("}").ToString();
     }
 
-    private class EnumerationSyntaxReceiver : ISyntaxReceiver
+    private static void AppendConstructors(StringBuilder builder, INamedTypeSymbol symbol, string name, Compilation compilation)
     {
-        public List<ClassDeclarationSyntax> CandidateClasses { get; } = [];
+        if (symbol.DeclaringSyntaxReferences.Any(reference => reference.GetSyntax() is ClassDeclarationSyntax { ParameterList: not null }))
+        {
+            return;
+        }
+
+        var properties = symbol.GetMembers().OfType<IPropertySymbol>().Where(IsAssignableProperty).ToArray();
+        if (!symbol.InstanceConstructors.Any(constructor => HasConstructorSignature(constructor, properties)))
+        {
+            var parameters = new List<string> { "int id", "string value" };
+            var assignments = new List<string>();
+            var parameterNames = new HashSet<string>(StringComparer.Ordinal) { "id", "value" };
+            foreach (var property in properties)
+            {
+                var propertyType = property.Type;
+                var type = propertyType.IsReferenceType
+                    ? propertyType.WithNullableAnnotation(NullableAnnotation.Annotated).ToDisplayString(QualifiedType)
+                    : propertyType.ToDisplayString(QualifiedType);
+                var parameter = char.ToLowerInvariant(property.Name[0]) + property.Name.Substring(1);
+                while (!parameterNames.Add(parameter))
+                {
+                    parameter += "_";
+                }
+
+                var defaultValue = "default";
+                var suppression = propertyType.IsReferenceType ? "!" : string.Empty;
+                var assignment = $"{Escape(parameter)}{suppression}";
+                var declaration = (PropertyDeclarationSyntax)property.DeclaringSyntaxReferences[0].GetSyntax();
+                if (declaration.Initializer is { } initializer)
+                {
+                    var constant = compilation.GetSemanticModel(initializer.SyntaxTree).GetConstantValue(initializer.Value);
+                    if (constant.HasValue)
+                    {
+                        defaultValue = constant.Value switch
+                        {
+                            decimal amount => SyntaxFactory.Literal(amount).Text,
+                            float number when float.IsNaN(number) => "global::System.Single.NaN",
+                            float number when float.IsPositiveInfinity(number) => "global::System.Single.PositiveInfinity",
+                            float number when float.IsNegativeInfinity(number) => "global::System.Single.NegativeInfinity",
+                            float number => SyntaxFactory.Literal(number).Text,
+                            double number when double.IsNaN(number) => "global::System.Double.NaN",
+                            double number when double.IsPositiveInfinity(number) => "global::System.Double.PositiveInfinity",
+                            double number when double.IsNegativeInfinity(number) => "global::System.Double.NegativeInfinity",
+                            double number => SyntaxFactory.Literal(number).Text,
+                            _ => Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatPrimitive(
+                                constant.Value, quoteStrings: true, useHexadecimalNumbers: false)
+                        };
+                        var defaultType = propertyType is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable
+                            ? nullable.TypeArguments[0]
+                            : propertyType;
+                        if (defaultType.TypeKind == TypeKind.Enum && constant.Value is not null)
+                        {
+                            defaultValue = $"({defaultType.ToDisplayString(QualifiedType)}){defaultValue}";
+                        }
+                    }
+                    else
+                    {
+                        if (propertyType.IsValueType &&
+                            propertyType is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T })
+                        {
+                            type += "?";
+                        }
+
+                        defaultValue = "null";
+                        assignment = $"{Escape(parameter)} ?? this.{Escape(property.Name)}";
+                    }
+                }
+
+                parameters.Add($"{type} {Escape(parameter)} = {defaultValue}");
+                assignments.Add($"        this.{Escape(property.Name)} = {assignment};");
+            }
+
+            if (properties.Any(property => property.IsRequired))
+            {
+                builder.AppendLine("    [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]");
+            }
+
+            builder.AppendLine($"    private {name}({string.Join(", ", parameters)}) : base(id, value)");
+            builder.AppendLine("    {");
+            foreach (var assignment in assignments)
+            {
+                builder.AppendLine(assignment);
+            }
+
+            builder.AppendLine("    }");
+        }
+
+        if (!symbol.InstanceConstructors.Any(constructor => !constructor.IsImplicitlyDeclared && constructor.Parameters.IsEmpty))
+        {
+            builder.AppendLine($"    private {name}()");
+            builder.AppendLine("    {");
+            // The object resolver supplies metadata after construction. Preserve user initializers.
+            foreach (var property in properties.Where(property => property.Type.IsReferenceType &&
+                property.NullableAnnotation == NullableAnnotation.NotAnnotated &&
+                property.DeclaringSyntaxReferences.Any(reference =>
+                    reference.GetSyntax() is PropertyDeclarationSyntax { Initializer: null })))
+            {
+                builder.AppendLine($"        this.{Escape(property.Name)} = default!;");
+            }
+
+            builder.AppendLine("    }");
+        }
+    }
+
+    private static bool IsAssignableProperty(IPropertySymbol property) =>
+        !property.IsStatic && !property.IsAbstract && !property.IsIndexer && property.DeclaredAccessibility != Accessibility.Private &&
+        property.Name is not ("Id" or "Value") &&
+        property.DeclaringSyntaxReferences.Any(reference =>
+            reference.GetSyntax() is PropertyDeclarationSyntax { ExpressionBody: null, AccessorList: { } accessors } declaration &&
+            !declaration.Modifiers.Any(SyntaxKind.ExternKeyword) &&
+            accessors.Accessors.All(accessor => accessor.Body is null && accessor.ExpressionBody is null));
+
+    private static bool HasConstructorSignature(IMethodSymbol constructor, IPropertySymbol[] properties) =>
+        constructor.Parameters.Length == properties.Length + 2 &&
+        constructor.Parameters[0].RefKind == RefKind.None &&
+        constructor.Parameters[0].Type.SpecialType == SpecialType.System_Int32 &&
+        constructor.Parameters[1].RefKind == RefKind.None &&
+        constructor.Parameters[1].Type.SpecialType == SpecialType.System_String &&
+        constructor.Parameters.Skip(2).Zip(properties, (parameter, property) =>
+            parameter.RefKind == RefKind.None && SymbolEqualityComparer.Default.Equals(parameter.Type, property.Type)).All(matches => matches);
+
+    private static bool HasMethod(INamedTypeSymbol symbol, string name) =>
+        symbol.GetMembers(name).OfType<IMethodSymbol>().Any(method => HasSignature(method));
+
+    private static bool HasConversion(INamedTypeSymbol symbol, SpecialType type) =>
+        symbol.GetMembers().OfType<IMethodSymbol>().Any(method => method.MethodKind == MethodKind.Conversion &&
+            SymbolEqualityComparer.Default.Equals(method.ReturnType, symbol) && HasSignature(method, type));
+
+    private static bool HasSignature(IMethodSymbol method, params SpecialType[] parameterTypes) =>
+        method.Arity == 0 && method.Parameters.Length == parameterTypes.Length &&
+        method.Parameters.Zip(parameterTypes, (parameter, type) =>
+            parameter.RefKind == RefKind.None && parameter.Type.SpecialType == type).All(matches => matches);
+
+    private static string Escape(string identifier) =>
+        SyntaxFacts.GetKeywordKind(identifier) == SyntaxKind.None ? identifier : "@" + identifier;
+
+    private sealed class EnumerationSyntaxReceiver : ISyntaxReceiver
+    {
+        public List<ClassDeclarationSyntax> Candidates { get; } = [];
 
         public void OnVisitSyntaxNode(SyntaxNode syntaxNode)
         {
-            if (syntaxNode is ClassDeclarationSyntax classDeclaration &&
-                classDeclaration.BaseList?.Types.Any(b => b.Type is GenericNameSyntax gns && gns.Identifier.Text == "Enumeration" ||
-                                                        b.Type.ToString().Contains("Enumeration")) == true)
+            if (syntaxNode is ClassDeclarationSyntax { BaseList: not null } candidate &&
+                candidate.Modifiers.Any(SyntaxKind.PartialKeyword))
             {
-                this.CandidateClasses.Add(classDeclaration);
+                this.Candidates.Add(candidate);
             }
         }
     }
 }
-#pragma warning restore RS1042
-#pragma warning restore RS1036
-#pragma warning restore RS1035
-#pragma warning restore RS1038
+#pragma warning restore RS1035, RS1036, RS1042, RS1038, RS2008

@@ -27,6 +27,10 @@ public interface IActiveEntityEntityProvider<TEntity, TId>
     /// <example><code>var canStage = provider.SupportsTransactionalBehaviors;</code></example>
     bool SupportsTransactionalBehaviors => false;
 
+    /// <summary>Gets whether the provider executes BeforeWriteAsync inside its write rollback boundary.</summary>
+    /// <example><code>var handlesBehaviors = provider.SupportsWriteBehaviorCallbacks;</code></example>
+    bool SupportsWriteBehaviorCallbacks => false;
+
     /// <summary>Gets the opaque identity shared by providers enlisted in the same caller-owned transaction scope.</summary>
     /// <returns>The scope identity, or null when the provider cannot prove shared ownership.</returns>
     /// <example><code>var owner = provider.TransactionIdentity;</code></example>

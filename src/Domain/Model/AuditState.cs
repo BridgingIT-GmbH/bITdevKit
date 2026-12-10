@@ -24,6 +24,31 @@ public class AuditState
         return copy;
     }
 
+    /// <summary>Restores all audit values in place, preserving the reference tracked by persistence.</summary>
+    /// <param name="snapshot">The audit state captured before the failed operation.</param>
+    /// <example><code>customer.AuditState.RestoreFrom(before);</code></example>
+    public void RestoreFrom(AuditState snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        this.CreatedBy = snapshot.CreatedBy;
+        this.CreatedDate = snapshot.CreatedDate;
+        this.CreatedDescription = snapshot.CreatedDescription;
+        this.UpdatedBy = snapshot.UpdatedBy;
+        this.UpdatedDate = snapshot.UpdatedDate;
+        this.UpdatedDescription = snapshot.UpdatedDescription;
+        this.UpdatedReasons = snapshot.UpdatedReasons?.ToArray();
+        this.Deactivated = snapshot.Deactivated;
+        this.DeactivatedBy = snapshot.DeactivatedBy;
+        this.DeactivatedDate = snapshot.DeactivatedDate;
+        this.DeactivatedDescription = snapshot.DeactivatedDescription;
+        this.DeactivatedReasons = snapshot.DeactivatedReasons?.ToArray();
+        this.Deleted = snapshot.Deleted;
+        this.DeletedBy = snapshot.DeletedBy;
+        this.DeletedDate = snapshot.DeletedDate;
+        this.DeletedDescription = snapshot.DeletedDescription;
+        this.DeletedReason = snapshot.DeletedReason;
+    }
+
     /// <summary>
     ///     Gets the identity of the user who created this entity.
     /// </summary>

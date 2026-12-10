@@ -330,15 +330,143 @@ Key defaults include:
 - converters for filtering models
 - converters for `PropertyBag`
 - converters for `Result`, `Result<T>`, and paged results
+- factory-based reconstruction for immutable value objects marked with `JsonFactory`
 - enum serialization support
 
 Those defaults are important because they make common devkit types work consistently without each feature having to register custom converters on its own.
 
 ## Important converters and resolvers
 
+### Factory-backed value objects
+
+`FactoryJsonConverterFactory` reconstructs immutable types through their public static factories.
+It is registered by `DefaultJsonSerializerOptions.Create()` and therefore by the default
+`SystemTextJsonSerializer`. Factory validation and normalization run on every non-null JSON read.
+A failed `Result<T>` or a factory exception becomes a `JsonException`.
+
+The domain building blocks declare their factory contracts automatically. Their JSON shapes are:
+
+| Type | JSON shape | Reconstruction |
+| --- | --- | --- |
+| `SingleValueObject<TValue>` subclass | `{"value":2}` | Concrete `Create(TValue)` factory |
+| `ComparableSingleValueObject<TValue>` subclass | `{"value":3}` | Concrete `Create(TValue)` factory |
+| `EmailAddress` | `{"value":"Buyer@example.com"}` | `Create(value)` validates one mailbox and normalizes its domain |
+| `NonBlankString` | `{"value":"Packing tape"}` | `Create(value)` trims input and rejects blank text |
+| `WebAddress` | `{"value":"https://supplier.example/Orders#details"}` | `Create(value)` validates and canonicalizes an absolute web link |
+| `Percentage` | `{"value":15}` | `Create(value)` uses percent units, including negative values and values above 100 |
+| `TimeInterval` | `{"start":"2026-12-09T08:00:00+00:00","end":"2026-12-09T10:00:00+00:00"}` | `Create(start, end)` normalizes to UTC and requires a positive duration |
+| `ExchangeRate` | `{"fromCurrency":{"code":"EUR","symbol":"€"},"toCurrency":{"code":"USD","symbol":"$"},"rate":1.08}` | `Create(fromCurrency, toCurrency, rate)` validates the pair and multiplier |
+| `GeoCoordinate` | `{"latitude":52.52,"longitude":13.405}` | `Create(latitude, longitude)` validates finite degree values |
+| `CountryCode` | `{"value":"DE","name":"Germany"}` | `Create(value)` validates the code and derives its English name; supplied names are ignored |
+| `InclusiveRange<T>` | `{"min":0,"max":250}` | `Create(min, max)` rejects missing, null, or reversed bounds |
+| `NonEmptyList<T>` | `[1,2]` | `Create(items)` rejects an empty array |
+| `DecimalValueObject` subclass | `{"amount":12.5}` | Concrete `Create(decimal)` factory |
+| `Currency` | `{"code":"EUR","symbol":"€"}` | `Create(code)` validates the currency code and derives its symbol |
+| `Money` | `{"currency":{"code":"EUR","symbol":"€"},"amount":12.5}` | `Create(amount, currency)` requires a valid currency |
+| `EnumerationValueObject<TEnumeration>` | `{"key":"Submitted"}` | `FromKey(key)` resolves a declared member |
+| `EnumerationValueObject<TEnumeration, TKey>` | `{"key":2,"name":"Submitted"}` | `Create(key)` resolves a declared member |
+
+The single-value bases inherit their factory contract into concrete types. The factory must
+return that concrete type or `Result<TConcrete>`. If no matching factory exists, the normal JSON
+constructor and resolver rules apply.
+If a subclass's factory needs more components, declare its full `JsonFactory` contract on that
+subclass, as `Money` does for its amount and currency.
+
+Currency and money reads validate the same inputs as their factories. Money retains its decimal
+precision and permits negative amounts because its factory permits them. Legacy enumeration
+value objects return the declared instance and reject unknown keys. Their names and other
+computed metadata come from the declaration.
+`Percentage.Fraction` and `TimeInterval.Duration` are computed helpers excluded from JSON.
+Their stored percent value and endpoints are the reconstruction inputs. See
+[Domain Value Objects](features-domain-valueobjects.md) for all seven general-purpose value contracts.
+
+For the [purchasing model's value objects](features-domain.md#value-objects-and-status), the same
+options restore a positive quantity and a supplier limit:
+
+<!-- factory-source: ValueObjectSerialization.cs -->
+```csharp
+var options = DefaultJsonSerializerOptions.Create();
+var quantity = OrderedQuantity.Create(2);
+if (quantity.IsSuccess)
+{
+    var json = JsonSerializer.Serialize(quantity.Value, options); // {"value":2}, indented
+    var restored = JsonSerializer.Deserialize<OrderedQuantity>(json, options);
+}
+
+var limits = JsonSerializer.Deserialize<InclusiveRange<decimal>>(
+    "{\"min\":0,\"max\":250}", options);
+
+var email = EmailAddress.Create(" Buyer@EXAMPLE.COM ");
+if (email.IsSuccess)
+{
+    var emailJson = JsonSerializer.Serialize(email.Value, options);
+    var restoredEmail = JsonSerializer.Deserialize<EmailAddress>(emailJson, options);
+}
+```
+
+Nested value objects, array elements, and dictionary values use the same factories.
+Types with a single string factory argument also work as dictionary keys. Keys use the
+canonical string, such as `DE` for `CountryCode` or `EUR` for `Currency`. Reads pass each JSON
+property name through the validating factory. Computed metadata and member aliases do not
+form part of a key. `DictionaryKeyPolicy` does not alter these typed keys. Multi-component,
+numeric, and collection factory contracts do not support dictionary keys.
+
+JSON `null` represents an absent reference. A value object that contains a nullable
+scalar retains an explicit `"value":null` member, even with the default null-ignore setting.
+Required factory members must be present. Naming policies, `JsonPropertyName`, case sensitivity,
+member-specific converters and number handling, and unknown-member settings apply. Writes also
+retain the type's other serializable properties, including computed metadata. Those properties
+do not replace factory-owned state on reads. `JsonIgnore` still excludes marked properties.
+
+With plain `JsonSerializerOptions`, register `new FactoryJsonConverterFactory()` explicitly.
+For other immutable classes, `[JsonFactory(nameof(First), nameof(Second))]` names the public
+properties whose types match the factory parameters in the same order. Set `MethodName` to
+select a factory other than `Create`. An empty member list denotes an array-shaped collection
+factory with one enumerable parameter. A concrete type's `JsonConverter` attribute retains its
+explicitly selected format.
+
+`ValueObject` and `ComparableValueObject` do not define a common property or factory signature.
+For their custom subclasses, declare the concrete contract explicitly. The
+[multi-component address example](features-domain-valueobjects.md#model-a-value-with-several-components)
+keeps both components required and normalizes them through its factory. See
+[Domain Value Objects](features-domain-valueobjects.md) for modeling guidance and the built-in types.
+
 ### Smart enumerations
 
-The generic `EnumerationJsonConverter` types support the devkit's smart-enum pattern. `DefaultJsonSerializerOptions.Create()` does not register them because each converter requires the concrete enumeration type. Add the required converter through a `Create(...)` overload.
+`DefaultJsonSerializerOptions.Create()` uses the object form for smart enumerations. With the
+default camel-case property names, a Submitted status can appear as
+`{"id":2,"value":"Submitted"}`. The resolver creates a detached instance from the supplied data, even when the ID is unknown.
+
+Register an ID-only converter when the schema calls for a scalar. For the
+[Domain Model purchasing example](features-domain.md#model-the-domain), this produces
+the number `2` and resolves it back to the declared Submitted status. This example uses
+`System.Text.Json`, `BridgingIT.DevKit.Common`, and `Fictional.Purchasing`.
+
+<!-- enumeration-source: Serialization.cs -->
+```csharp
+var options = DefaultJsonSerializerOptions.Create(
+    new EnumerationJsonConverter<PurchaseOrderStatus>(),
+    new EnumerationListJsonConverter<PurchaseOrderStatus>());
+
+var json = JsonSerializer.Serialize(PurchaseOrderStatus.Submitted, options); // 2
+var status = JsonSerializer.Deserialize<PurchaseOrderStatus>(json, options);
+var statuses = JsonSerializer.Deserialize<List<PurchaseOrderStatus>>("[2,null,1]", options);
+```
+
+Each converter needs the concrete enumeration type. Use the two-type-parameter variant for
+a custom value with integer IDs, or the three-type-parameter variant for a custom ID. Scalars
+support integer and floating-point numeric types, `decimal`, `bool`, numeric `char` codes,
+`string`, `Guid`, `DateTime`, and `DateTimeOffset` as IDs. The payload itself can be any type.
+An unknown scalar ID throws `InvalidOperationException`. An unsupported ID type or an attempt
+to write a member with a null ID throws `JsonException`. A scalar JSON `null` represents an absent
+reference member.
+
+Register the matching list, collection, or set converter if you serialize
+`List<TEnumeration>`, `ICollection<TEnumeration>`, or `HashSet<TEnumeration>` directly.
+Lists and collections preserve null reference positions. A set retains a single null entry.
+A null container remains distinct from an empty array.
+
+See [Smart Enumerations](common-smart-enumerations.md) for lookup and declaration rules.
 
 ### Filtering
 
@@ -346,7 +474,10 @@ The generic `EnumerationJsonConverter` types support the devkit's smart-enum pat
 
 ### Results
 
-Result converters make `Result`, `Result<T>`, and paged results serialize in a stable way for APIs and internal workflows.
+Result converters write `Result`, `Result<T>`, and paged results for outbound API responses and
+logging. The default converters deliberately do not deserialize these wrappers and throw
+`NotSupportedException` on reads. A successful result's value uses the configured payload
+converters, so consumers can deserialize that value into its declared model type.
 
 ### `PropertyBag`
 

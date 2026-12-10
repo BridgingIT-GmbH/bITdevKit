@@ -30,17 +30,13 @@ public class GenericRepositorySoftDeleteDecorator<TEntity> : RepositorySoftDelet
 }
 
 /// <summary>
-///     <para>Decorates an <see cref="IGenericRepository{TEntity}" />.</para>
-///     <para>
-///         .-----------.
-///         | Decorator |
-///         .-----------.        .------------.
-///         `------------> | decoratee  |
-///         (forward)    .------------.
-///     </para>
+/// Retains deleted entities through <see cref="ISoftDeletable"/> and optionally hides them from reads.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity.</typeparam>
+/// <param name="Ã­nner">The repository that stores the entities.</param>
+/// <param name="excludeDeleted">Whether reads exclude deleted entities. This option does not change deletion into physical removal.</param>
 /// <seealso cref="IGenericRepository{TEntity}" />
+/// <example><code>var repository = new RepositorySoftDeleteBehavior&lt;Order&gt;(inner, excludeDeleted: false);</code></example>
 public class RepositorySoftDeleteBehavior<TEntity>(IGenericRepository<TEntity> Ã­nner, bool excludeDeleted)
     : IGenericRepository<TEntity>
     where TEntity : class, IEntity, ISoftDeletable
@@ -58,10 +54,11 @@ public class RepositorySoftDeleteBehavior<TEntity>(IGenericRepository<TEntity> Ã
     protected IGenericRepository<TEntity> Inner { get; } = Ã­nner;
 
     /// <summary>
-    /// Gets the specification.
+    /// Gets the read visibility predicate, accepting every entity when deleted rows are included.
     /// </summary>
+    /// <example><code>var visible = this.Specification.IsSatisfiedBy(entity);</code></example>
     protected ISpecification<TEntity> Specification { get; } =
-        excludeDeleted ? new Specification<TEntity>(e => e.Deleted != true) : null;
+        excludeDeleted ? new Specification<TEntity>(e => e.Deleted != true) : new Specification<TEntity>(e => true);
 
     /// <inheritdoc />
     public async Task<long> UpdateSetAsync(
@@ -93,8 +90,9 @@ public class RepositorySoftDeleteBehavior<TEntity>(IGenericRepository<TEntity> Ã
     }
 
     /// <summary>
-    /// Deletes .
+    /// Retains the visible row with the supplied identifier instead of physically removing it.
     /// </summary>
+    /// <example><code>var result = await repository.DeleteAsync(orderId, cancellationToken);</code></example>
     /// <param name="id">The entity identifier.</param>
     /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
@@ -105,31 +103,36 @@ public class RepositorySoftDeleteBehavior<TEntity>(IGenericRepository<TEntity> Ã
             return RepositoryActionResult.None;
         }
 
-        var entity = await this.FindOneAsync(id, new FindOptions<TEntity> { NoTracking = false }, cancellationToken)
-            .AnyContext();
-        if (entity is not null)
-        {
-            entity.SetDeleted();
-
-            var result = (await this.UpsertAsync(entity, cancellationToken).AnyContext()).action;
-            if (result == RepositoryActionResult.Updated)
-            {
-                return RepositoryActionResult.Deleted;
-            }
-        }
-
-        return RepositoryActionResult.None;
+        var entity = await this.FindOneAsync(id, new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext();
+        return await this.DeleteAsync(entity, cancellationToken).AnyContext();
     }
 
-    /// <summary>
-    /// Deletes .
-    /// </summary>
-    /// <param name="entity">The entity involved in the operation.</param>
-    /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <summary>Retains an existing row using the caller's concurrency version, without mutating it before persistence succeeds.</summary>
+    /// <param name="entity">The entity carrying the expected concurrency version.</param>
+    /// <param name="cancellationToken">Cancels the asynchronous operation.</param>
+    /// <returns>Deleted when the retained row was updated, or None when no visible row exists.</returns>
+    /// <example><code>var result = await repository.DeleteAsync(order, cancellationToken);</code></example>
     public async Task<RepositoryActionResult> DeleteAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        return await this.DeleteAsync(entity?.Id, cancellationToken).AnyContext();
+        if (entity?.Id is null) return RepositoryActionResult.None;
+        var stored = await this.FindOneAsync(entity.Id, new FindOptions<TEntity> { NoTracking = true }, cancellationToken).AnyContext();
+        if (stored is null) return RepositoryActionResult.None;
+
+        var staged = stored.Clone();
+        if (staged is IConcurrency stagedVersion && entity is IConcurrency expected)
+        {
+            stagedVersion.ConcurrencyVersion = expected.ConcurrencyVersion;
+        }
+
+        staged.SetDeleted();
+        var saved = await this.Inner.UpdateAsync(staged, cancellationToken).AnyContext();
+        entity.SetDeleted();
+        if (saved is IConcurrency savedVersion && entity is IConcurrency acknowledged)
+        {
+            acknowledged.ConcurrencyVersion = savedVersion.ConcurrencyVersion;
+        }
+
+        return RepositoryActionResult.Deleted;
     }
 
     /// <inheritdoc />

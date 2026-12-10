@@ -122,6 +122,24 @@ public static class ActiveEntityConfiguratorExtensions
         return configurator;
     }
 
+    /// <summary>Adds standalone soft deletion to an entity exposing ISoftDeletable.</summary>
+    /// <typeparam name="TEntity">The entity exposing the marker.</typeparam>
+    /// <typeparam name="TId">The entity identifier type.</typeparam>
+    /// <param name="configurator">The entity registration.</param>
+    /// <param name="configureOptions">Optional retention and visibility settings.</param>
+    /// <returns>The configurator for further registration.</returns>
+    /// <example><code>configurator.AddSoftDeleteBehavior();</code></example>
+    public static ActiveEntityConfigurator<TEntity, TId> AddSoftDeleteBehavior<TEntity, TId>(
+        this ActiveEntityConfigurator<TEntity, TId> configurator,
+        Action<ActiveEntitySoftDeleteBehaviorOptions> configureOptions = null)
+        where TEntity : class, IEntity, ISoftDeletable
+    {
+        var options = new ActiveEntitySoftDeleteBehaviorOptions();
+        configureOptions?.Invoke(options);
+        configurator.AddBehaviorType(typeof(ActiveEntitySoftDeleteBehavior<TEntity>), options);
+        return configurator;
+    }
+
     /// <summary>
     /// Registers a FluentValidation validator for the specified entity type.
     /// </summary>

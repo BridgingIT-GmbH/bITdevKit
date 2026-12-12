@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger" class="text-break">
-Class JobService.TypedLogger  
+    <span dir="auto">Class JobService.TypedLogger</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,10 +131,10 @@ Class JobService.TypedLogger
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJob*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJob*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJob_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJob(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogGetJob(ILogger, string, string, string)
+    <span dir="auto">LogGetJob(ILogger, string, string, string)</span>
   
   </h3>
 
@@ -167,53 +174,10 @@ public static void LogGetJob(ILogger logger, string logKey, string jobName, stri
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRunStats_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRunStats*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRunStats_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRunStats(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogGetJobRunStats(ILogger, string, string, string)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Writes a log entry for the get job run stats operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[LoggerMessage(3, LogLevel.Debug, &quot;[{LogKey}] jobservice: get job run stats (name={JobName}, group={JobGroup})&quot;)]
-public static void LogGetJobRunStats(ILogger logger, string logKey, string jobName, string jobGroup)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
-    <dd><p>The logger that receives diagnostic events.</p>
-</dd>
-    <dt><code>logKey</code> <span class="xref">string</span></dt>
-    <dd><p>The structured logging key.</p>
-</dd>
-    <dt><code>jobName</code> <span class="xref">string</span></dt>
-    <dd><p>The job name used by the operation.</p>
-</dd>
-    <dt><code>jobGroup</code> <span class="xref">string</span></dt>
-    <dd><p>The job group used by the operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRuns_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRuns*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRuns_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRuns*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRuns_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRuns(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogGetJobRuns(ILogger, string, string, string)
+    <span dir="auto">LogGetJobRuns(ILogger, string, string, string)</span>
   
   </h3>
 
@@ -253,10 +217,53 @@ public static void LogGetJobRuns(ILogger logger, string logKey, string jobName, 
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobs_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobs*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRunStats_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRunStats*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobRunStats_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobRunStats(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
+    <span dir="auto">LogGetJobRunStats(ILogger, string, string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes a log entry for the get job run stats operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[LoggerMessage(3, LogLevel.Debug, &quot;[{LogKey}] jobservice: get job run stats (name={JobName}, group={JobGroup})&quot;)]
+public static void LogGetJobRunStats(ILogger logger, string logKey, string jobName, string jobGroup)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
+    <dd><p>The logger that receives diagnostic events.</p>
+</dd>
+    <dt><code>logKey</code> <span class="xref">string</span></dt>
+    <dd><p>The structured logging key.</p>
+</dd>
+    <dt><code>jobName</code> <span class="xref">string</span></dt>
+    <dd><p>The job name used by the operation.</p>
+</dd>
+    <dt><code>jobGroup</code> <span class="xref">string</span></dt>
+    <dd><p>The job group used by the operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobs_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobs*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetJobs_Microsoft_Extensions_Logging_ILogger_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetJobs(Microsoft.Extensions.Logging.ILogger,System.String)">
-  LogGetJobs(ILogger, string)
+    <span dir="auto">LogGetJobs(ILogger, string)</span>
   
   </h3>
 
@@ -290,10 +297,10 @@ public static void LogGetJobs(ILogger logger, string logKey)</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetTriggers_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetTriggers*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetTriggers_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetTriggers*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogGetTriggers_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogGetTriggers(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogGetTriggers(ILogger, string, string, string)
+    <span dir="auto">LogGetTriggers(ILogger, string, string, string)</span>
   
   </h3>
 
@@ -333,10 +340,10 @@ public static void LogGetTriggers(ILogger logger, string logKey, string jobName,
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPauseJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPauseJob*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPauseJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPauseJob*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPauseJob_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPauseJob(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogPauseJob(ILogger, string, string, string)
+    <span dir="auto">LogPauseJob(ILogger, string, string, string)</span>
   
   </h3>
 
@@ -376,10 +383,10 @@ public static void LogPauseJob(ILogger logger, string logKey, string jobName, st
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPurgeJobRuns_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPurgeJobRuns*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPurgeJobRuns_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPurgeJobRuns*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogPurgeJobRuns_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogPurgeJobRuns(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String,System.DateTimeOffset)">
-  LogPurgeJobRuns(ILogger, string, string, string, DateTimeOffset)
+    <span dir="auto">LogPurgeJobRuns(ILogger, string, string, string, DateTimeOffset)</span>
   
   </h3>
 
@@ -422,10 +429,10 @@ public static void LogPurgeJobRuns(ILogger logger, string logKey, string jobName
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogResumeJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogResumeJob*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogResumeJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogResumeJob*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogResumeJob_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogResumeJob(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogResumeJob(ILogger, string, string, string)
+    <span dir="auto">LogResumeJob(ILogger, string, string, string)</span>
   
   </h3>
 
@@ -465,10 +472,10 @@ public static void LogResumeJob(ILogger logger, string logKey, string jobName, s
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogSaveJobRun_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogSaveJobRun*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogSaveJobRun_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogSaveJobRun*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogSaveJobRun_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogSaveJobRun(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String,System.String)">
-  LogSaveJobRun(ILogger, string, string, string, string)
+    <span dir="auto">LogSaveJobRun(ILogger, string, string, string, string)</span>
   
   </h3>
 
@@ -511,10 +518,10 @@ public static void LogSaveJobRun(ILogger logger, string logKey, string jobName, 
 
 
 
-  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogTriggerJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogTriggerJob*"></a>
+  <a id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogTriggerJob_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogTriggerJob*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_JobScheduling_JobService_TypedLogger_LogTriggerJob_Microsoft_Extensions_Logging_ILogger_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Application.JobScheduling.JobService.TypedLogger.LogTriggerJob(Microsoft.Extensions.Logging.ILogger,System.String,System.String,System.String)">
-  LogTriggerJob(ILogger, string, string, string)
+    <span dir="auto">LogTriggerJob(ILogger, string, string, string)</span>
   
   </h3>
 

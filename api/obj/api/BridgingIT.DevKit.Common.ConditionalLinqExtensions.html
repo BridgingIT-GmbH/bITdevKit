@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions" class="text-break">
-Class ConditionalLinqExtensions  
+    <span dir="auto">Class ConditionalLinqExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -128,10 +135,56 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIf*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">AllIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests all items against a predicate when enabled; otherwise returns <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> without enumeration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool AllIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>condition</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  AllIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">AllIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -176,19 +229,19 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AllIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AllIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  AllIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">AnyIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Tests all items against a predicate when enabled; otherwise returns <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> without enumeration.</p>
+  <div class="markdown level1 summary"><p>Tests for a matching item when enabled, or for any item without filtering otherwise.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool AllIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool AnyIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -222,10 +275,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  AnyIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">AnyIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -270,26 +323,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AnyIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AnyIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  AnyIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Boolean)">
+    <span dir="auto">AverageIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Tests for a matching item when enabled, or for any item without filtering otherwise.</p>
+  <div class="markdown level1 summary"><p>Averages projected values when enabled; otherwise returns zero without enumerating the source.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool AnyIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static double AverageIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, double&gt; selector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">double</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -297,7 +350,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">bool</span></dt>
+    <dt><span class="xref">double</span></dt>
     <dd></dd>
   </dl>
 
@@ -316,10 +369,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Func{``0,System.Double},System.Boolean)">
-  AverageIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, Func&lt;TSource, double&gt;, bool)
+    <span dir="auto">AverageIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, Func&lt;TSource, double&gt;, bool)</span>
   
   </h3>
 
@@ -364,26 +417,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_AverageIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.AverageIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Boolean)">
-  AverageIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+    <span dir="auto">ConcatIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Averages projected values when enabled; otherwise returns zero without enumerating the source.</p>
+  <div class="markdown level1 summary"><p>Appends a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static double AverageIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, double&gt; selector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; ConcatIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">double</span>&gt;</dt>
+    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -391,7 +444,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">double</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -410,10 +463,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIfElse__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ConcatIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">ConcatIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -458,26 +511,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ConcatIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ConcatIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ConcatIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">CountIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Appends a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
+  <div class="markdown level1 summary"><p>Counts matching items when enabled, or all source items otherwise.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; ConcatIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int CountIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -485,7 +538,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">int</span></dt>
     <dd></dd>
   </dl>
 
@@ -504,10 +557,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  CountIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">CountIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -552,26 +605,24 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_CountIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.CountIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  CountIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIf__1_System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIf``1(System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+    <span dir="auto">DistinctIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Counts matching items when enabled, or all source items otherwise.</p>
+  <div class="markdown level1 summary"><p>Removes duplicate values when enabled; otherwise returns the source unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int CountIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; DistinctIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -579,7 +630,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">int</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -598,10 +649,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIfElse__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEqualityComparer___0__System_Collections_Generic_IEqualityComparer___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0},System.Collections.Generic.IEqualityComparer{``0},System.Boolean)">
-  DistinctIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEqualityComparer&lt;TSource&gt;, IEqualityComparer&lt;TSource&gt;, bool)
+    <span dir="auto">DistinctIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEqualityComparer&lt;TSource&gt;, IEqualityComparer&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -646,24 +697,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_DistinctIf__1_System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.DistinctIf``1(System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  DistinctIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
+    <span dir="auto">ElementAtOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Removes duplicate values when enabled; otherwise returns the source unchanged.</p>
+  <div class="markdown level1 summary"><p>Returns the item at the requested index when enabled; otherwise returns the default value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; DistinctIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TSource ElementAtOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int index, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+    <dt><code>index</code> <span class="xref">int</span></dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -671,7 +724,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">TSource</span></dt>
     <dd></dd>
   </dl>
 
@@ -690,10 +743,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIfElse__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32,System.Boolean)">
-  ElementAtOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)
+    <span dir="auto">ElementAtOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)</span>
   
   </h3>
 
@@ -738,26 +791,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ElementAtOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ElementAtOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
-  ElementAtOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+    <span dir="auto">ExceptIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the item at the requested index when enabled; otherwise returns the default value.</p>
+  <div class="markdown level1 summary"><p>Removes values found in a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TSource ElementAtOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int index, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; ExceptIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>index</code> <span class="xref">int</span></dt>
+    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -765,7 +818,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TSource</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -784,10 +837,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIfElse__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ExceptIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">ExceptIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -832,26 +885,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ExceptIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ExceptIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ExceptIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">FirstOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Removes values found in a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
+  <div class="markdown level1 summary"><p>Returns the first matching item when enabled, or the first item without filtering otherwise.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; ExceptIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TSource FirstOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -859,7 +912,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">TSource</span></dt>
     <dd></dd>
   </dl>
 
@@ -878,10 +931,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  FirstOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">FirstOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -926,26 +979,32 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_FirstOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.FirstOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  FirstOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIf__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___1___2__System_Func___0_System_Collections_Generic_IEnumerable___1____3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIf``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``1,``2},System.Func{``0,System.Collections.Generic.IEnumerable{``1},``3},System.Boolean)">
+    <span dir="auto">GroupJoinIf&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the first matching item when enabled, or the first item without filtering otherwise.</p>
+  <div class="markdown level1 summary"><p>Group-joins matching keys from two sequences when enabled; otherwise returns an empty result sequence.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TSource FirstOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; GroupJoinIf&lt;TSource, TInner, TKey, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TInner&gt; inner, Func&lt;TSource, TKey&gt; outerKeySelector, Func&lt;TInner, TKey&gt; innerKeySelector, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt; resultSelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dt><code>inner</code> <span class="xref">IEnumerable</span>&lt;TInner&gt;</dt>
+    <dd></dd>
+    <dt><code>outerKeySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>innerKeySelector</code> <span class="xref">Func</span>&lt;TInner, TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">IEnumerable</span>&lt;TInner&gt;, TResult&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -953,7 +1012,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TSource</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -961,6 +1020,12 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
+    <dt><code>TInner</code></dt>
+    <dd></dd>
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TResult</code></dt>
+    <dd></dd>
   </dl>
 
 
@@ -972,10 +1037,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIfElse__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___0___2__System_Func___1___2__System_Func___1___2__System_Func___0_System_Collections_Generic_IEnumerable___1____3__System_Func___0_System_Collections_Generic_IEnumerable___1____3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIfElse``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``0,``2},System.Func{``1,``2},System.Func{``1,``2},System.Func{``0,System.Collections.Generic.IEnumerable{``1},``3},System.Func{``0,System.Collections.Generic.IEnumerable{``1},``3},System.Boolean)">
-  GroupJoinIfElse&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, bool)
+    <span dir="auto">GroupJoinIfElse&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, bool)</span>
   
   </h3>
 
@@ -1038,32 +1103,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_GroupJoinIf__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___1___2__System_Func___0_System_Collections_Generic_IEnumerable___1____3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.GroupJoinIf``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``1,``2},System.Func{``0,System.Collections.Generic.IEnumerable{``1},``3},System.Boolean)">
-  GroupJoinIf&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+    <span dir="auto">IntersectIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Group-joins matching keys from two sequences when enabled; otherwise returns an empty result sequence.</p>
+  <div class="markdown level1 summary"><p>Returns the set intersection with a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; GroupJoinIf&lt;TSource, TInner, TKey, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TInner&gt; inner, Func&lt;TSource, TKey&gt; outerKeySelector, Func&lt;TInner, TKey&gt; innerKeySelector, Func&lt;TSource, IEnumerable&lt;TInner&gt;, TResult&gt; resultSelector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; IntersectIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>inner</code> <span class="xref">IEnumerable</span>&lt;TInner&gt;</dt>
-    <dd></dd>
-    <dt><code>outerKeySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>innerKeySelector</code> <span class="xref">Func</span>&lt;TInner, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">IEnumerable</span>&lt;TInner&gt;, TResult&gt;</dt>
+    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1071,7 +1130,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -1079,12 +1138,6 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
-    <dt><code>TInner</code></dt>
-    <dd></dd>
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TResult</code></dt>
-    <dd></dd>
   </dl>
 
 
@@ -1096,10 +1149,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIfElse__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  IntersectIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">IntersectIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -1144,26 +1197,32 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_IntersectIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.IntersectIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  IntersectIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIf__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___1___2__System_Func___0___1___3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIf``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``1,``2},System.Func{``0,``1,``3},System.Boolean)">
+    <span dir="auto">JoinIf&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, TInner, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the set intersection with a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
+  <div class="markdown level1 summary"><p>Joins matching keys from two sequences when enabled; otherwise returns an empty result sequence.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; IntersectIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; JoinIf&lt;TSource, TInner, TKey, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TInner&gt; inner, Func&lt;TSource, TKey&gt; outerKeySelector, Func&lt;TInner, TKey&gt; innerKeySelector, Func&lt;TSource, TInner, TResult&gt; resultSelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><code>inner</code> <span class="xref">IEnumerable</span>&lt;TInner&gt;</dt>
+    <dd></dd>
+    <dt><code>outerKeySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>innerKeySelector</code> <span class="xref">Func</span>&lt;TInner, TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, TInner, TResult&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1171,7 +1230,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -1179,6 +1238,12 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
+    <dt><code>TInner</code></dt>
+    <dd></dd>
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TResult</code></dt>
+    <dd></dd>
   </dl>
 
 
@@ -1190,10 +1255,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIfElse__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___0___2__System_Func___1___2__System_Func___1___2__System_Func___0___1___3__System_Func___0___1___3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIfElse``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``0,``2},System.Func{``1,``2},System.Func{``1,``2},System.Func{``0,``1,``3},System.Func{``0,``1,``3},System.Boolean)">
-  JoinIfElse&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, TInner, TResult&gt;, Func&lt;TSource, TInner, TResult&gt;, bool)
+    <span dir="auto">JoinIfElse&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, TInner, TResult&gt;, Func&lt;TSource, TInner, TResult&gt;, bool)</span>
   
   </h3>
 
@@ -1256,32 +1321,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_JoinIf__4_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___2__System_Func___1___2__System_Func___0___1___3__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.JoinIf``4(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``2},System.Func{``1,``2},System.Func{``0,``1,``3},System.Boolean)">
-  JoinIf&lt;TSource, TInner, TKey, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TInner&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TInner, TKey&gt;, Func&lt;TSource, TInner, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">LastOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Joins matching keys from two sequences when enabled; otherwise returns an empty result sequence.</p>
+  <div class="markdown level1 summary"><p>Returns the last matching item when enabled, or the last item without filtering otherwise.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; JoinIf&lt;TSource, TInner, TKey, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TInner&gt; inner, Func&lt;TSource, TKey&gt; outerKeySelector, Func&lt;TInner, TKey&gt; innerKeySelector, Func&lt;TSource, TInner, TResult&gt; resultSelector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TSource LastOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>inner</code> <span class="xref">IEnumerable</span>&lt;TInner&gt;</dt>
-    <dd></dd>
-    <dt><code>outerKeySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>innerKeySelector</code> <span class="xref">Func</span>&lt;TInner, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, TInner, TResult&gt;</dt>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1289,7 +1348,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
+    <dt><span class="xref">TSource</span></dt>
     <dd></dd>
   </dl>
 
@@ -1297,12 +1356,6 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
-    <dt><code>TInner</code></dt>
-    <dd></dd>
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TResult</code></dt>
-    <dd></dd>
   </dl>
 
 
@@ -1314,10 +1367,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  LastOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">LastOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -1362,26 +1415,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_LastOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.LastOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  LastOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">MaxIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the last matching item when enabled, or the last item without filtering otherwise.</p>
+  <div class="markdown level1 summary"><p>Returns the maximum projected value when enabled; otherwise returns the default result value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TSource LastOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TResult MaxIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1389,7 +1442,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TSource</span></dt>
+    <dt><span class="xref">TResult</span></dt>
     <dd></dd>
   </dl>
 
@@ -1397,6 +1450,8 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
+    <dt><code>TResult</code></dt>
+    <dd></dd>
   </dl>
 
 
@@ -1408,10 +1463,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIfElse__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIfElse``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  MaxIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)
+    <span dir="auto">MaxIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
   
   </h3>
 
@@ -1458,19 +1513,19 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MaxIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MaxIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  MaxIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">MinIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the maximum projected value when enabled; otherwise returns the default result value.</p>
+  <div class="markdown level1 summary"><p>Returns the minimum projected value when enabled; otherwise returns the default result value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TResult MaxIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TResult MinIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1506,10 +1561,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIfElse__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIfElse``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  MinIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)
+    <span dir="auto">MinIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
   
   </h3>
 
@@ -1556,26 +1611,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_MinIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.MinIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  MinIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">OrderByDescendingIf&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the minimum projected value when enabled; otherwise returns the default result value.</p>
+  <div class="markdown level1 summary"><p>Orders by the supplied key in descending order when enabled; otherwise uses a constant-key ordering.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TResult MinIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; OrderByDescendingIf&lt;TSource, TKey&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1583,7 +1638,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TResult</span></dt>
+    <dt><span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -1591,7 +1646,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
-    <dt><code>TResult</code></dt>
+    <dt><code>TKey</code></dt>
     <dd></dd>
   </dl>
 
@@ -1604,10 +1659,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIfElse__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIfElse``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  OrderByDescendingIfElse&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)
+    <span dir="auto">OrderByDescendingIfElse&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
@@ -1654,19 +1709,19 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByDescendingIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByDescendingIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  OrderByDescendingIf&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">OrderByIf&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Orders by the supplied key in descending order when enabled; otherwise uses a constant-key ordering.</p>
+  <div class="markdown level1 summary"><p>Orders by the supplied key when enabled; otherwise creates a stable ordering with a constant key.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; OrderByDescendingIf&lt;TSource, TKey&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; OrderByIf&lt;TSource, TKey&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1702,10 +1757,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIfElse__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIfElse``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  OrderByIfElse&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)
+    <span dir="auto">OrderByIfElse&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
@@ -1752,58 +1807,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIf*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_OrderByIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.OrderByIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  OrderByIf&lt;TSource, TKey&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Orders by the supplied key when enabled; otherwise creates a stable ordering with a constant key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; OrderByIf&lt;TSource, TKey&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>condition</code> <span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd></dd>
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ReverseIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ReverseIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ReverseIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ReverseIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ReverseIf__1_System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ReverseIf``1(System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ReverseIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">ReverseIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -1844,10 +1851,58 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIf*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">SelectIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects the source when the condition is true; otherwise casts each source item to the result type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; SelectIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dd></dd>
+    <dt><code>condition</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd></dd>
+    <dt><code>TResult</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIfElse__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIfElse``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  SelectIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)
+    <span dir="auto">SelectIfElse&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TSource, TResult&gt;, bool)</span>
   
   </h3>
 
@@ -1894,26 +1949,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SelectIf__2_System_Collections_Generic_IEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SelectIf``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  SelectIf&lt;TSource, TResult&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">SingleOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Projects the source when the condition is true; otherwise casts each source item to the result type.</p>
+  <div class="markdown level1 summary"><p>Returns the single matching item when enabled, or the unfiltered single item otherwise.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; SelectIf&lt;TSource, TResult&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, TResult&gt; selector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TSource SingleOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -1921,7 +1976,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TResult&gt;</dt>
+    <dt><span class="xref">TSource</span></dt>
     <dd></dd>
   </dl>
 
@@ -1929,8 +1984,6 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
-    <dt><code>TResult</code></dt>
-    <dd></dd>
   </dl>
 
 
@@ -1942,10 +1995,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  SingleOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">SingleOrDefaultIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -1990,26 +2043,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SingleOrDefaultIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SingleOrDefaultIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  SingleOrDefaultIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
+    <span dir="auto">SkipIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the single matching item when enabled, or the unfiltered single item otherwise.</p>
+  <div class="markdown level1 summary"><p>Skips the requested leading items when enabled; otherwise returns the source unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TSource SingleOrDefaultIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; SkipIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int count, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dt><code>count</code> <span class="xref">int</span></dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2017,7 +2070,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">TSource</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -2036,10 +2089,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIfElse__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32,System.Boolean)">
-  SkipIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)
+    <span dir="auto">SkipIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)</span>
   
   </h3>
 
@@ -2084,26 +2137,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SkipIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SkipIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
-  SkipIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Boolean)">
+    <span dir="auto">SumIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Skips the requested leading items when enabled; otherwise returns the source unchanged.</p>
+  <div class="markdown level1 summary"><p>Sums projected values when enabled; otherwise returns zero without enumerating the source.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; SkipIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int count, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static double SumIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, double&gt; selector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>count</code> <span class="xref">int</span></dt>
+    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">double</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2111,7 +2164,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">double</span></dt>
     <dd></dd>
   </dl>
 
@@ -2130,10 +2183,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Func{``0,System.Double},System.Boolean)">
-  SumIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, Func&lt;TSource, double&gt;, bool)
+    <span dir="auto">SumIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, Func&lt;TSource, double&gt;, bool)</span>
   
   </h3>
 
@@ -2178,26 +2231,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_SumIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Double__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.SumIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Double},System.Boolean)">
-  SumIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, double&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
+    <span dir="auto">TakeIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Sums projected values when enabled; otherwise returns zero without enumerating the source.</p>
+  <div class="markdown level1 summary"><p>Takes the requested number of leading items when enabled; otherwise returns the source unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static double SumIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, double&gt; selector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; TakeIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int count, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>selector</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">double</span>&gt;</dt>
+    <dt><code>count</code> <span class="xref">int</span></dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2205,7 +2258,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">double</span></dt>
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -2224,10 +2277,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIfElse__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32,System.Boolean)">
-  TakeIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)
+    <span dir="auto">TakeIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, int, bool)</span>
   
   </h3>
 
@@ -2272,26 +2325,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_TakeIf__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.TakeIf``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean)">
-  TakeIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, int, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIf__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIf``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">ThenByDescendingIf&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Takes the requested number of leading items when enabled; otherwise returns the source unchanged.</p>
+  <div class="markdown level1 summary"><p>Adds a descending secondary ordering when the condition is true.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; TakeIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int count, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; ThenByDescendingIf&lt;TSource, TKey&gt;(this IOrderedEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><code>source</code> <span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>count</code> <span class="xref">int</span></dt>
+    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2299,7 +2352,7 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -2307,6 +2360,8 @@ operation only when the condition is true; an <code>IfElse</code> method selects
   <dl class="parameters">
     <dt><code>TSource</code></dt>
     <dd></dd>
+    <dt><code>TKey</code></dt>
+    <dd></dd>
   </dl>
 
 
@@ -2318,10 +2373,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIfElse__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIfElse``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  ThenByDescendingIfElse&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)
+    <span dir="auto">ThenByDescendingIfElse&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
@@ -2368,19 +2423,19 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByDescendingIf__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByDescendingIf``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  ThenByDescendingIf&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIf__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIf``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Boolean)">
+    <span dir="auto">ThenByIf&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Adds a descending secondary ordering when the condition is true.</p>
+  <div class="markdown level1 summary"><p>Adds an ascending secondary ordering when the condition is true.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; ThenByDescendingIf&lt;TSource, TKey&gt;(this IOrderedEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; ThenByIf&lt;TSource, TKey&gt;(this IOrderedEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -2416,10 +2471,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIfElse__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIfElse``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Func{``0,``1},System.Boolean)">
-  ThenByIfElse&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)
+    <span dir="auto">ThenByIfElse&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, Func&lt;TSource, TKey&gt;, bool)</span>
   
   </h3>
 
@@ -2466,58 +2521,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIf*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ThenByIf__2_System_Linq_IOrderedEnumerable___0__System_Func___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ThenByIf``2(System.Linq.IOrderedEnumerable{``0},System.Func{``0,``1},System.Boolean)">
-  ThenByIf&lt;TSource, TKey&gt;(IOrderedEnumerable&lt;TSource&gt;, Func&lt;TSource, TKey&gt;, bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds an ascending secondary ordering when the condition is true.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IOrderedEnumerable&lt;TSource&gt; ThenByIf&lt;TSource, TKey&gt;(this IOrderedEnumerable&lt;TSource&gt; source, Func&lt;TSource, TKey&gt; keySelector, bool condition)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;TSource, TKey&gt;</dt>
-    <dd></dd>
-    <dt><code>condition</code> <span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IOrderedEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd></dd>
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToArrayIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToArrayIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToArrayIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToArrayIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToArrayIf__1_System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToArrayIf``1(System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ToArrayIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">ToArrayIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -2558,10 +2565,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToListIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToListIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToListIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToListIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ToListIf__1_System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ToListIf``1(System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  ToListIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">ToListIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -2602,10 +2609,56 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIf*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+    <span dir="auto">UnionIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the set union with a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; UnionIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+    <dt><code>condition</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIfElse__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  UnionIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+    <span dir="auto">UnionIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)</span>
   
   </h3>
 
@@ -2650,26 +2703,26 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_UnionIf__1_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___0__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.UnionIf``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Boolean)">
-  UnionIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSource&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
+    <span dir="auto">WhereIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the set union with a second sequence when enabled; otherwise returns the first sequence unchanged.</p>
+  <div class="markdown level1 summary"><p>Applies a predicate when the condition is true; otherwise returns the source unchanged.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; UnionIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSource&gt; second, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; WhereIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2696,10 +2749,10 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIfElse*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIfElse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIfElse__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIfElse``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Func{``0,System.Boolean},System.Boolean)">
-  WhereIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)
+    <span dir="auto">WhereIfElse&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, Func&lt;TSource, bool&gt;, bool)</span>
   
   </h3>
 
@@ -2744,78 +2797,28 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIf*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_WhereIf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.WhereIf``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.Boolean)">
-  WhereIf&lt;TSource&gt;(IEnumerable&lt;TSource&gt;, Func&lt;TSource, bool&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIf__3_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___1___2__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIf``3(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``1,``2},System.Boolean)">
+    <span dir="auto">ZipIf&lt;TSource, TSecond, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSecond&gt;, Func&lt;TSource, TSecond, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Applies a predicate when the condition is true; otherwise returns the source unchanged.</p>
+  <div class="markdown level1 summary"><p>Zips two sequences when enabled; otherwise returns an empty result sequence.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TSource&gt; WhereIf&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, Func&lt;TSource, bool&gt; predicate, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; ZipIf&lt;TSource, TSecond, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSecond&gt; second, Func&lt;TSource, TSecond, TResult&gt; resultSelector, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;TSource, <span class="xref">bool</span>&gt;</dt>
+    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
     <dd></dd>
-    <dt><code>condition</code> <span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIfElse*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIfElse__3_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Collections_Generic_IEnumerable___1__System_Func___0___1___2__System_Func___0___1___2__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIfElse``3(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``1,``2},System.Func{``0,``1,``2},System.Boolean)">
-  ZipIfElse&lt;TSource, TSecond, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSecond&gt;, IEnumerable&lt;TSecond&gt;, Func&lt;TSource, TSecond, TResult&gt;, Func&lt;TSource, TSecond, TResult&gt;, bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Zips the first sequence with the second sequence and result selector selected by the condition.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; ZipIfElse&lt;TSource, TSecond, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSecond&gt; secondIf, IEnumerable&lt;TSecond&gt; secondElse, Func&lt;TSource, TSecond, TResult&gt; resultSelectorIf, Func&lt;TSource, TSecond, TResult&gt; resultSelectorElse, bool condition)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
-    <dd></dd>
-    <dt><code>secondIf</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
-    <dd></dd>
-    <dt><code>secondElse</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
-    <dd></dd>
-    <dt><code>resultSelectorIf</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
-    <dd></dd>
-    <dt><code>resultSelectorElse</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
+    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>
@@ -2846,28 +2849,32 @@ operation only when the condition is true; an <code>IfElse</code> method selects
 
 
 
-  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIf_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIf*"></a>
+  <a id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIfElse_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIfElse*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIf__3_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Func___0___1___2__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIf``3(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``1,``2},System.Boolean)">
-  ZipIf&lt;TSource, TSecond, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSecond&gt;, Func&lt;TSource, TSecond, TResult&gt;, bool)
+  <h3 id="BridgingIT_DevKit_Common_ConditionalLinqExtensions_ZipIfElse__3_System_Collections_Generic_IEnumerable___0__System_Collections_Generic_IEnumerable___1__System_Collections_Generic_IEnumerable___1__System_Func___0___1___2__System_Func___0___1___2__System_Boolean_" data-uid="BridgingIT.DevKit.Common.ConditionalLinqExtensions.ZipIfElse``3(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1},System.Collections.Generic.IEnumerable{``1},System.Func{``0,``1,``2},System.Func{``0,``1,``2},System.Boolean)">
+    <span dir="auto">ZipIfElse&lt;TSource, TSecond, TResult&gt;(IEnumerable&lt;TSource&gt;, IEnumerable&lt;TSecond&gt;, IEnumerable&lt;TSecond&gt;, Func&lt;TSource, TSecond, TResult&gt;, Func&lt;TSource, TSecond, TResult&gt;, bool)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Zips two sequences when enabled; otherwise returns an empty result sequence.</p>
+  <div class="markdown level1 summary"><p>Zips the first sequence with the second sequence and result selector selected by the condition.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; ZipIf&lt;TSource, TSecond, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSecond&gt; second, Func&lt;TSource, TSecond, TResult&gt; resultSelector, bool condition)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TResult&gt; ZipIfElse&lt;TSource, TSecond, TResult&gt;(this IEnumerable&lt;TSource&gt; source, IEnumerable&lt;TSecond&gt; secondIf, IEnumerable&lt;TSecond&gt; secondElse, Func&lt;TSource, TSecond, TResult&gt; resultSelectorIf, Func&lt;TSource, TSecond, TResult&gt; resultSelectorElse, bool condition)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
     <dd></dd>
-    <dt><code>second</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
+    <dt><code>secondIf</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
     <dd></dd>
-    <dt><code>resultSelector</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
+    <dt><code>secondElse</code> <span class="xref">IEnumerable</span>&lt;TSecond&gt;</dt>
+    <dd></dd>
+    <dt><code>resultSelectorIf</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
+    <dd></dd>
+    <dt><code>resultSelectorElse</code> <span class="xref">Func</span>&lt;TSource, TSecond, TResult&gt;</dt>
     <dd></dd>
     <dt><code>condition</code> <span class="xref">bool</span></dt>
     <dd></dd>

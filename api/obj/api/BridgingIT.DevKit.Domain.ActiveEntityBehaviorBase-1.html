@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1" class="text-break">
-Class ActiveEntityBehaviorBase&lt;TEntity&gt;  
+    <span dir="auto">Class ActiveEntityBehaviorBase&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -135,6 +142,7 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
       <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.html">ActiveEntityLoggingBehavior&lt;TEntity&gt;</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityMetricsBehavior-1.html">ActiveEntityMetricsBehavior&lt;TEntity&gt;</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityProfilingBehavior-1.html">ActiveEntityProfilingBehavior&lt;TEntity&gt;</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior-1.html">ActiveEntitySoftDeleteBehavior&lt;TEntity&gt;</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityValidationBehavior-2.html">ActiveEntityValidationBehavior&lt;TEntity, TId&gt;</a></div>
     </dd>
   </dl>
@@ -149,10 +157,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1__ctor" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.#ctor">
-  ActiveEntityBehaviorBase()
+    <span dir="auto">ActiveEntityBehaviorBase()</span>
   
   </h3>
 
@@ -179,10 +187,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Int64_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Int64,System.Boolean,System.Threading.CancellationToken)">
-  AfterCountAsync(ISpecification&lt;TEntity&gt;, long, bool, CancellationToken)
+    <span dir="auto">AfterCountAsync(ISpecification&lt;TEntity&gt;, long, bool, CancellationToken)</span>
   
   </h3>
 
@@ -227,10 +235,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_System_Int64_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterCountAsync(System.Int64,System.Boolean,System.Threading.CancellationToken)">
-  AfterCountAsync(long, bool, CancellationToken)
+    <span dir="auto">AfterCountAsync(long, bool, CancellationToken)</span>
   
   </h3>
 
@@ -272,55 +280,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync(System.Object,System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteAsync(object, bool, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes after an entity is deleted by its ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public virtual Task&lt;Result&gt; AfterDeleteAsync(object id, bool success, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the deleted entity.</p>
-</dd>
-    <dt><code>success</code> <span class="xref">bool</span></dt>
-    <dd><p>Indicates if the delete was successful.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterDeleteAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -362,10 +325,55 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteAsync(System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">AfterDeleteAsync(object, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes after an entity is deleted by its ID. No-op by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual Task&lt;Result&gt; AfterDeleteAsync(object id, bool success, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd><p>The ID of the deleted entity.</p>
+</dd>
+    <dt><code>success</code> <span class="xref">bool</span></dt>
+    <dd><p>Indicates if the delete was successful.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>A task representing the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteSetAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterDeleteSetAsync(System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteSetAsync(bool, CancellationToken)
+    <span dir="auto">AfterDeleteSetAsync(bool, CancellationToken)</span>
   
   </h3>
 
@@ -404,10 +412,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Boolean_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync(BridgingIT.DevKit.Common.FilterModel,System.Boolean,System.Boolean,System.Threading.CancellationToken)">
-  AfterExistsAsync(FilterModel, bool, bool, CancellationToken)
+    <span dir="auto">AfterExistsAsync(FilterModel, bool, bool, CancellationToken)</span>
   
   </h3>
 
@@ -452,10 +460,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Boolean_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Boolean,System.Boolean,System.Threading.CancellationToken)">
-  AfterExistsAsync(ISpecification&lt;TEntity&gt;, bool, bool, CancellationToken)
+    <span dir="auto">AfterExistsAsync(ISpecification&lt;TEntity&gt;, bool, bool, CancellationToken)</span>
   
   </h3>
 
@@ -500,10 +508,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Boolean_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync(System.Boolean,System.Boolean,System.Threading.CancellationToken)">
-  AfterExistsAsync(bool, bool, CancellationToken)
+    <span dir="auto">AfterExistsAsync(bool, bool, CancellationToken)</span>
   
   </h3>
 
@@ -545,10 +553,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Boolean_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Boolean,System.Boolean,System.Threading.CancellationToken)">
-  AfterExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, bool, bool, CancellationToken)
+    <span dir="auto">AfterExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, bool, bool, CancellationToken)</span>
   
   </h3>
 
@@ -593,10 +601,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Object_System_Boolean_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterExistsAsync(System.Object,System.Boolean,System.Boolean,System.Threading.CancellationToken)">
-  AfterExistsAsync(object, bool, bool, CancellationToken)
+    <span dir="auto">AfterExistsAsync(object, bool, bool, CancellationToken)</span>
   
   </h3>
 
@@ -641,10 +649,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{`0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllAsync(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllAsync(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -689,10 +697,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync``1(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -745,10 +753,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -801,10 +809,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync``1(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -854,10 +862,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -910,10 +918,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync``1(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsPagedAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsPagedAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -966,10 +974,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsPagedAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsPagedAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1022,10 +1030,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync``1(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsPagedAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsPagedAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1075,10 +1083,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllIdsPagedAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllIdsPagedAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllIdsPagedAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1131,10 +1139,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged__0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAllPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{`0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TEntity&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TEntity&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1179,10 +1187,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{`0},System.Boolean,System.Threading.CancellationToken)">
-  AfterFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)
+    <span dir="auto">AfterFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1230,10 +1238,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1281,10 +1289,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1332,10 +1340,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1383,10 +1391,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterFindOneAsync(System.Object,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1434,10 +1442,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterInsertAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterInsertAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterInsertAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterInsertAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1479,10 +1487,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)
+    <span dir="auto">AfterProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1539,10 +1547,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)
+    <span dir="auto">AfterProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1599,10 +1607,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IEnumerable{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)
+    <span dir="auto">AfterProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1656,10 +1664,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterProjectAllPagedAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},BridgingIT.DevKit.Common.ResultPaged{``0},System.Boolean,System.Threading.CancellationToken)">
-  AfterProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TProjection&gt;, bool, CancellationToken)
+    <span dir="auto">AfterProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TProjection&gt;, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1713,10 +1721,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterTransactionAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterTransactionAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterTransactionAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterTransactionAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterTransactionAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterTransactionAsync(System.Boolean,System.Threading.CancellationToken)">
-  AfterTransactionAsync(bool, CancellationToken)
+    <span dir="auto">AfterTransactionAsync(bool, CancellationToken)</span>
   
   </h3>
 
@@ -1755,10 +1763,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpdateAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterUpdateAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1800,10 +1808,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateSetAsync_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpdateSetAsync(System.Boolean,System.Threading.CancellationToken)">
-  AfterUpdateSetAsync(bool, CancellationToken)
+    <span dir="auto">AfterUpdateSetAsync(bool, CancellationToken)</span>
   
   </h3>
 
@@ -1842,10 +1850,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpsertAsync__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.AfterUpsertAsync(`0,BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)
+    <span dir="auto">AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)</span>
   
   </h3>
 
@@ -1890,10 +1898,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Threading.CancellationToken)">
-  BeforeCountAsync(ISpecification&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeCountAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1932,10 +1940,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeCountAsync(System.Threading.CancellationToken)">
-  BeforeCountAsync(CancellationToken)
+    <span dir="auto">BeforeCountAsync(CancellationToken)</span>
   
   </h3>
 
@@ -1971,52 +1979,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync(System.Object,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(object, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is deleted by its ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public virtual Task&lt;Result&gt; BeforeDeleteAsync(object id, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the entity to be deleted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync(`0,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeDeleteAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -2055,10 +2021,52 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteAsync(System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">BeforeDeleteAsync(object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes before an entity is deleted by its ID. No-op by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual Task&lt;Result&gt; BeforeDeleteAsync(object id, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd><p>The ID of the entity to be deleted.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>A task representing the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteSetAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeDeleteSetAsync(System.Threading.CancellationToken)">
-  BeforeDeleteSetAsync(CancellationToken)
+    <span dir="auto">BeforeDeleteSetAsync(CancellationToken)</span>
   
   </h3>
 
@@ -2094,10 +2102,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync(BridgingIT.DevKit.Common.FilterModel,System.Threading.CancellationToken)">
-  BeforeExistsAsync(FilterModel, CancellationToken)
+    <span dir="auto">BeforeExistsAsync(FilterModel, CancellationToken)</span>
   
   </h3>
 
@@ -2136,10 +2144,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Threading.CancellationToken)">
-  BeforeExistsAsync(ISpecification&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeExistsAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2178,10 +2186,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Threading.CancellationToken)">
-  BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, CancellationToken)
+    <span dir="auto">BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2220,10 +2228,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync(System.Object,System.Threading.CancellationToken)">
-  BeforeExistsAsync(object, CancellationToken)
+    <span dir="auto">BeforeExistsAsync(object, CancellationToken)</span>
   
   </h3>
 
@@ -2262,10 +2270,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeExistsAsync(System.Threading.CancellationToken)">
-  BeforeExistsAsync(CancellationToken)
+    <span dir="auto">BeforeExistsAsync(CancellationToken)</span>
   
   </h3>
 
@@ -2301,10 +2309,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2343,10 +2351,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2388,10 +2396,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2433,10 +2441,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2475,10 +2483,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2520,10 +2528,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsPagedAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2565,10 +2573,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2610,10 +2618,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2652,10 +2660,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllIdsPagedAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2697,10 +2705,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAllPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2739,10 +2747,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2784,10 +2792,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2829,10 +2837,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2874,10 +2882,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2919,10 +2927,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeFindOneAsync(System.Object,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeFindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2964,10 +2972,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeInsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeInsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeInsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeInsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -3006,10 +3014,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -3060,10 +3068,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -3114,10 +3122,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -3165,10 +3173,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeProjectAllPagedAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -3216,10 +3224,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeTransactionAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeTransactionAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeTransactionAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeTransactionAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeTransactionAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeTransactionAsync(System.Threading.CancellationToken)">
-  BeforeTransactionAsync(CancellationToken)
+    <span dir="auto">BeforeTransactionAsync(CancellationToken)</span>
   
   </h3>
 
@@ -3255,10 +3263,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpdateAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpdateAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -3297,10 +3305,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateSetAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateSetAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpdateSetAsync(System.Threading.CancellationToken)">
-  BeforeUpdateSetAsync(CancellationToken)
+    <span dir="auto">BeforeUpdateSetAsync(CancellationToken)</span>
   
   </h3>
 
@@ -3336,10 +3344,10 @@ Class ActiveEntityBehaviorBase&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase`1.BeforeUpsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 

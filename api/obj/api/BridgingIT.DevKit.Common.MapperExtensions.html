@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_MapperExtensions" data-uid="BridgingIT.DevKit.Common.MapperExtensions" class="text-break">
-Class MapperExtensions  
+    <span dir="auto">Class MapperExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,61 +131,10 @@ Class MapperExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper_System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper,System.Collections.Generic.IEnumerable{``0})">
-  Map&lt;TSource, TTarget&gt;(IMapper, IEnumerable&lt;TSource&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Maps the collection of <code class="typeparamref">TSource</code> into a IEnumerable of /// <code class="typeparamref">TTarget</code>.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TTarget&gt; Map&lt;TSource, TTarget&gt;(this IMapper mapper, IEnumerable&lt;TSource&gt; sources) where TTarget : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper instance.</p>
-</dd>
-    <dt><code>sources</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
-    <dd><p>The source collection.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IEnumerable</span>&lt;TTarget&gt;</dt>
-    <dd><p>An array of <code class="typeparamref">TTarget</code>.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source objects.</p>
-</dd>
-    <dt><code>TTarget</code></dt>
-    <dd><p>The type of the target objects.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper,``0[])">
-  Map&lt;TSource, TTarget&gt;(IMapper, TSource[])
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper, TSource[])</span>
   
   </h3>
 
@@ -226,10 +182,10 @@ Class MapperExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___1__System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper{``0,``1},System.Collections.Generic.IEnumerable{``0})">
-  Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, IEnumerable&lt;TSource&gt;)
+  <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper_System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper,System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper, IEnumerable&lt;TSource&gt;)</span>
   
   </h3>
 
@@ -238,12 +194,12 @@ Class MapperExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TTarget&gt; Map&lt;TSource, TTarget&gt;(this IMapper&lt;TSource, TTarget&gt; mapper, IEnumerable&lt;TSource&gt; sources) where TTarget : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TTarget&gt; Map&lt;TSource, TTarget&gt;(this IMapper mapper, IEnumerable&lt;TSource&gt; sources) where TTarget : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper-2.html">IMapper</a>&lt;TSource, TTarget&gt;</dt>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
     <dd><p>The mapper instance.</p>
 </dd>
     <dt><code>sources</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
@@ -277,10 +233,10 @@ Class MapperExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___1____0_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper{``0,``1},``0)">
-  Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource)
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource)</span>
   
   </h3>
 
@@ -328,10 +284,10 @@ Class MapperExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___1____0_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper{``0,``1},``0,System.Boolean)">
-  Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource, bool)
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource, bool)</span>
   
   </h3>
 
@@ -382,10 +338,10 @@ Class MapperExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*"></a>
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___1____0___" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper{``0,``1},``0[])">
-  Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource[])
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, TSource[])</span>
   
   </h3>
 
@@ -404,6 +360,57 @@ Class MapperExtensions
 </dd>
     <dt><code>sources</code> TSource[]</dt>
     <dd><p>The source objects.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;TTarget&gt;</dt>
+    <dd><p>An array of <code class="typeparamref">TTarget</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source objects.</p>
+</dd>
+    <dt><code>TTarget</code></dt>
+    <dd><p>The type of the target objects.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MapperExtensions_Map_" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MapperExtensions_Map__2_BridgingIT_DevKit_Common_IMapper___0___1__System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Common.MapperExtensions.Map``2(BridgingIT.DevKit.Common.IMapper{``0,``1},System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">Map&lt;TSource, TTarget&gt;(IMapper&lt;TSource, TTarget&gt;, IEnumerable&lt;TSource&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps the collection of <code class="typeparamref">TSource</code> into a IEnumerable of /// <code class="typeparamref">TTarget</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TTarget&gt; Map&lt;TSource, TTarget&gt;(this IMapper&lt;TSource, TTarget&gt; mapper, IEnumerable&lt;TSource&gt; sources) where TTarget : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper-2.html">IMapper</a>&lt;TSource, TTarget&gt;</dt>
+    <dd><p>The mapper instance.</p>
+</dd>
+    <dt><code>sources</code> <span class="xref">IEnumerable</span>&lt;TSource&gt;</dt>
+    <dd><p>The source collection.</p>
 </dd>
   </dl>
 

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_Utilities_Throttler" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler" class="text-break">
-Class Throttler  
+    <span dir="auto">Class Throttler</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -148,10 +155,10 @@ await throttler.ThrottleAsync(CancellationToken.None); // Skips if within 1 seco
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_System_TimeSpan_System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task__System_Boolean_Microsoft_Extensions_Logging_ILogger_System_IProgress_BridgingIT_DevKit_Common_Resiliancy_ThrottlerProgress__" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor(System.TimeSpan,System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Boolean,Microsoft.Extensions.Logging.ILogger,System.IProgress{BridgingIT.DevKit.Common.Resiliancy.ThrottlerProgress})">
-  Throttler(TimeSpan, Func&lt;CancellationToken, Task&gt;, bool, ILogger, IProgress&lt;ThrottlerProgress&gt;)
+    <span dir="auto">Throttler(TimeSpan, Func&lt;CancellationToken, Task&gt;, bool, ILogger, IProgress&lt;ThrottlerProgress&gt;)</span>
   
   </h3>
 
@@ -201,10 +208,10 @@ await throttler.ThrottleAsync(CancellationToken.None); // Skips if within 1 seco
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Throttler__ctor_System_TimeSpan_System_Func_System_Threading_Tasks_Task__System_Boolean_Microsoft_Extensions_Logging_ILogger_System_IProgress_BridgingIT_DevKit_Common_Resiliancy_ThrottlerProgress__" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.#ctor(System.TimeSpan,System.Func{System.Threading.Tasks.Task},System.Boolean,Microsoft.Extensions.Logging.ILogger,System.IProgress{BridgingIT.DevKit.Common.Resiliancy.ThrottlerProgress})">
-  Throttler(TimeSpan, Func&lt;Task&gt;, bool, ILogger, IProgress&lt;ThrottlerProgress&gt;)
+    <span dir="auto">Throttler(TimeSpan, Func&lt;Task&gt;, bool, ILogger, IProgress&lt;ThrottlerProgress&gt;)</span>
   
   </h3>
 
@@ -255,10 +262,10 @@ await throttler.ThrottleAsync(CancellationToken.None); // Skips if within 1 seco
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_Cancel_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Cancel*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_Cancel_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Cancel*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Throttler_Cancel" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Cancel">
-  Cancel()
+    <span dir="auto">Cancel()</span>
   
   </h3>
 
@@ -287,10 +294,10 @@ throttler.Cancel(); // Cancels any pending action</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_Dispose_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Dispose*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_Dispose_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Dispose*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Throttler_Dispose" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.Dispose">
-  Dispose()
+    <span dir="auto">Dispose()</span>
   
   </h3>
 
@@ -318,10 +325,10 @@ throttler.Dispose(); // Cancels any pending actions and cleans up</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_ThrottleAsync_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.ThrottleAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Throttler_ThrottleAsync_" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.ThrottleAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Throttler_ThrottleAsync_System_Threading_CancellationToken_System_IProgress_BridgingIT_DevKit_Common_Resiliancy_ThrottlerProgress__" data-uid="BridgingIT.DevKit.Common.Utilities.Throttler.ThrottleAsync(System.Threading.CancellationToken,System.IProgress{BridgingIT.DevKit.Common.Resiliancy.ThrottlerProgress})">
-  ThrottleAsync(CancellationToken, IProgress&lt;ThrottlerProgress&gt;)
+    <span dir="auto">ThrottleAsync(CancellationToken, IProgress&lt;ThrottlerProgress&gt;)</span>
   
   </h3>
 

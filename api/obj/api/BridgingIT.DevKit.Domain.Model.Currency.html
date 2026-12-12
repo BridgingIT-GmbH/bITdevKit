@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_Currency" data-uid="BridgingIT.DevKit.Domain.Model.Currency" class="text-break">
-Class Currency  
+    <span dir="auto">Class Currency</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -98,7 +105,8 @@ Class Currency
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Currency : ValueObject</code></pre>
+    <pre><code class="lang-csharp hljs">[JsonFactory(new string[] { &quot;Code&quot; })]
+public class Currency : ValueObject</code></pre>
   </div>
 
 
@@ -140,6 +148,9 @@ Class Currency
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_Model_Currency_examples">Examples</h2>
+  <pre><code class="lang-csharp">var currency = Currency.Create("EUR");</code></pre>
+
 
 
 
@@ -147,10 +158,10 @@ Class Currency
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_AfghanistanAfghani_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AfghanistanAfghani*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_AfghanistanAfghani_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AfghanistanAfghani*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_AfghanistanAfghani" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AfghanistanAfghani">
-  AfghanistanAfghani
+    <span dir="auto">AfghanistanAfghani</span>
   
   </h3>
 
@@ -179,10 +190,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_AlbaniaLek_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AlbaniaLek*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_AlbaniaLek_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AlbaniaLek*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_AlbaniaLek" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AlbaniaLek">
-  AlbaniaLek
+    <span dir="auto">AlbaniaLek</span>
   
   </h3>
 
@@ -211,10 +222,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ArgentinaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArgentinaPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ArgentinaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArgentinaPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ArgentinaPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArgentinaPeso">
-  ArgentinaPeso
+    <span dir="auto">ArgentinaPeso</span>
   
   </h3>
 
@@ -243,10 +254,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ArubaGuilder_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArubaGuilder*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ArubaGuilder_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArubaGuilder*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ArubaGuilder" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ArubaGuilder">
-  ArubaGuilder
+    <span dir="auto">ArubaGuilder</span>
   
   </h3>
 
@@ -275,10 +286,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_AustraliaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AustraliaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_AustraliaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AustraliaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_AustraliaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AustraliaDollar">
-  AustraliaDollar
+    <span dir="auto">AustraliaDollar</span>
   
   </h3>
 
@@ -307,10 +318,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_AzerbaijanManat_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AzerbaijanManat*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_AzerbaijanManat_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AzerbaijanManat*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_AzerbaijanManat" data-uid="BridgingIT.DevKit.Domain.Model.Currency.AzerbaijanManat">
-  AzerbaijanManat
+    <span dir="auto">AzerbaijanManat</span>
   
   </h3>
 
@@ -340,10 +351,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BahamasDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BahamasDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BahamasDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BahamasDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BahamasDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BahamasDollar">
-  BahamasDollar
+    <span dir="auto">BahamasDollar</span>
   
   </h3>
 
@@ -373,10 +384,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BarbadosDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BarbadosDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BarbadosDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BarbadosDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BarbadosDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BarbadosDollar">
-  BarbadosDollar
+    <span dir="auto">BarbadosDollar</span>
   
   </h3>
 
@@ -405,10 +416,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BelarusRuble_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelarusRuble*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BelarusRuble_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelarusRuble*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BelarusRuble" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelarusRuble">
-  BelarusRuble
+    <span dir="auto">BelarusRuble</span>
   
   </h3>
 
@@ -437,10 +448,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BelizeDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelizeDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BelizeDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelizeDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BelizeDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BelizeDollar">
-  BelizeDollar
+    <span dir="auto">BelizeDollar</span>
   
   </h3>
 
@@ -472,10 +483,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BermudaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BermudaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BermudaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BermudaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BermudaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BermudaDollar">
-  BermudaDollar
+    <span dir="auto">BermudaDollar</span>
   
   </h3>
 
@@ -507,10 +518,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BoliviaBol_viano_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BoliviaBol&#237;viano*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BoliviaBol_viano_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BoliviaBol&#237;viano*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BoliviaBol_viano" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BoliviaBol&#237;viano">
-  BoliviaBol&#237;viano
+    <span dir="auto">BoliviaBol&#237;viano</span>
   
   </h3>
 
@@ -539,10 +550,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BosniaandHerzegovinaMark_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BosniaandHerzegovinaMark*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BosniaandHerzegovinaMark_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BosniaandHerzegovinaMark*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BosniaandHerzegovinaMark" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BosniaandHerzegovinaMark">
-  BosniaandHerzegovinaMark
+    <span dir="auto">BosniaandHerzegovinaMark</span>
   
   </h3>
 
@@ -571,10 +582,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BotswanaPula_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BotswanaPula*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BotswanaPula_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BotswanaPula*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BotswanaPula" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BotswanaPula">
-  BotswanaPula
+    <span dir="auto">BotswanaPula</span>
   
   </h3>
 
@@ -603,10 +614,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BrazilReal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BrazilReal*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BrazilReal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BrazilReal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BrazilReal" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BrazilReal">
-  BrazilReal
+    <span dir="auto">BrazilReal</span>
   
   </h3>
 
@@ -636,10 +647,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BruneiDarussalamDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BruneiDarussalamDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BruneiDarussalamDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BruneiDarussalamDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BruneiDarussalamDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BruneiDarussalamDollar">
-  BruneiDarussalamDollar
+    <span dir="auto">BruneiDarussalamDollar</span>
   
   </h3>
 
@@ -668,10 +679,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_BulgariaLev_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BulgariaLev*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_BulgariaLev_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BulgariaLev*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_BulgariaLev" data-uid="BridgingIT.DevKit.Domain.Model.Currency.BulgariaLev">
-  BulgariaLev
+    <span dir="auto">BulgariaLev</span>
   
   </h3>
 
@@ -700,10 +711,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CambodiaRiel_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CambodiaRiel*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CambodiaRiel_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CambodiaRiel*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CambodiaRiel" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CambodiaRiel">
-  CambodiaRiel
+    <span dir="auto">CambodiaRiel</span>
   
   </h3>
 
@@ -732,10 +743,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CanadaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CanadaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CanadaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CanadaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CanadaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CanadaDollar">
-  CanadaDollar
+    <span dir="auto">CanadaDollar</span>
   
   </h3>
 
@@ -764,10 +775,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CaymanIslandsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CaymanIslandsDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CaymanIslandsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CaymanIslandsDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CaymanIslandsDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CaymanIslandsDollar">
-  CaymanIslandsDollar
+    <span dir="auto">CaymanIslandsDollar</span>
   
   </h3>
 
@@ -796,10 +807,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ChilePeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChilePeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ChilePeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChilePeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ChilePeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChilePeso">
-  ChilePeso
+    <span dir="auto">ChilePeso</span>
   
   </h3>
 
@@ -828,10 +839,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ChinaYuanRenminbi_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChinaYuanRenminbi*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ChinaYuanRenminbi_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChinaYuanRenminbi*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ChinaYuanRenminbi" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ChinaYuanRenminbi">
-  ChinaYuanRenminbi
+    <span dir="auto">ChinaYuanRenminbi</span>
   
   </h3>
 
@@ -860,10 +871,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_Code_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Code*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_Code_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Code*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_Code" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Code">
-  Code
+    <span dir="auto">Code</span>
   
   </h3>
 
@@ -892,10 +903,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ColombiaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ColombiaPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ColombiaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ColombiaPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ColombiaPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ColombiaPeso">
-  ColombiaPeso
+    <span dir="auto">ColombiaPeso</span>
   
   </h3>
 
@@ -924,10 +935,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CostaRicaColon_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CostaRicaColon*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CostaRicaColon_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CostaRicaColon*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CostaRicaColon" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CostaRicaColon">
-  CostaRicaColon
+    <span dir="auto">CostaRicaColon</span>
   
   </h3>
 
@@ -956,10 +967,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CroatiaKuna_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CroatiaKuna*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CroatiaKuna_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CroatiaKuna*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CroatiaKuna" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CroatiaKuna">
-  CroatiaKuna
+    <span dir="auto">CroatiaKuna</span>
   
   </h3>
 
@@ -988,10 +999,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CubaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CubaPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CubaPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CubaPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CubaPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CubaPeso">
-  CubaPeso
+    <span dir="auto">CubaPeso</span>
   
   </h3>
 
@@ -1020,10 +1031,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_CzechRepublicKoruna_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CzechRepublicKoruna*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_CzechRepublicKoruna_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CzechRepublicKoruna*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_CzechRepublicKoruna" data-uid="BridgingIT.DevKit.Domain.Model.Currency.CzechRepublicKoruna">
-  CzechRepublicKoruna
+    <span dir="auto">CzechRepublicKoruna</span>
   
   </h3>
 
@@ -1052,10 +1063,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_DenmarkKrone_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DenmarkKrone*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_DenmarkKrone_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DenmarkKrone*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_DenmarkKrone" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DenmarkKrone">
-  DenmarkKrone
+    <span dir="auto">DenmarkKrone</span>
   
   </h3>
 
@@ -1084,10 +1095,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_DominicanRepublicPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DominicanRepublicPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_DominicanRepublicPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DominicanRepublicPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_DominicanRepublicPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.DominicanRepublicPeso">
-  DominicanRepublicPeso
+    <span dir="auto">DominicanRepublicPeso</span>
   
   </h3>
 
@@ -1116,10 +1127,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_EastCaribbeanDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EastCaribbeanDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_EastCaribbeanDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EastCaribbeanDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_EastCaribbeanDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EastCaribbeanDollar">
-  EastCaribbeanDollar
+    <span dir="auto">EastCaribbeanDollar</span>
   
   </h3>
 
@@ -1148,10 +1159,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_EgyptPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EgyptPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_EgyptPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EgyptPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_EgyptPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.EgyptPound">
-  EgyptPound
+    <span dir="auto">EgyptPound</span>
   
   </h3>
 
@@ -1180,10 +1191,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ElSalvadorColon_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ElSalvadorColon*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ElSalvadorColon_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ElSalvadorColon*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ElSalvadorColon" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ElSalvadorColon">
-  ElSalvadorColon
+    <span dir="auto">ElSalvadorColon</span>
   
   </h3>
 
@@ -1212,10 +1223,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_Euro_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Euro*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_Euro_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Euro*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_Euro" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Euro">
-  Euro
+    <span dir="auto">Euro</span>
   
   </h3>
 
@@ -1245,10 +1256,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_FalklandIslands_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FalklandIslands*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_FalklandIslands_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FalklandIslands*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_FalklandIslands" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FalklandIslands">
-  FalklandIslands
+    <span dir="auto">FalklandIslands</span>
   
   </h3>
 
@@ -1277,10 +1288,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_FijiDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FijiDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_FijiDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FijiDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_FijiDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.FijiDollar">
-  FijiDollar
+    <span dir="auto">FijiDollar</span>
   
   </h3>
 
@@ -1309,10 +1320,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GbPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GbPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GbPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GbPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GbPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GbPound">
-  GbPound
+    <span dir="auto">GbPound</span>
   
   </h3>
 
@@ -1342,10 +1353,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GhanaCedi_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GhanaCedi*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GhanaCedi_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GhanaCedi*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GhanaCedi" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GhanaCedi">
-  GhanaCedi
+    <span dir="auto">GhanaCedi</span>
   
   </h3>
 
@@ -1374,10 +1385,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GibraltarPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GibraltarPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GibraltarPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GibraltarPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GibraltarPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GibraltarPound">
-  GibraltarPound
+    <span dir="auto">GibraltarPound</span>
   
   </h3>
 
@@ -1406,10 +1417,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuatemalaQuetzal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuatemalaQuetzal*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuatemalaQuetzal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuatemalaQuetzal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GuatemalaQuetzal" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuatemalaQuetzal">
-  GuatemalaQuetzal
+    <span dir="auto">GuatemalaQuetzal</span>
   
   </h3>
 
@@ -1438,10 +1449,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuernseyPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuernseyPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuernseyPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuernseyPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GuernseyPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuernseyPound">
-  GuernseyPound
+    <span dir="auto">GuernseyPound</span>
   
   </h3>
 
@@ -1470,10 +1481,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuyanaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuyanaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GuyanaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuyanaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GuyanaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GuyanaDollar">
-  GuyanaDollar
+    <span dir="auto">GuyanaDollar</span>
   
   </h3>
 
@@ -1502,10 +1513,10 @@ Class Currency
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_HondurasLempira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HondurasLempira*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_HondurasLempira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HondurasLempira*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_HondurasLempira" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HondurasLempira">
-  HondurasLempira
+    <span dir="auto">HondurasLempira</span>
   
   </h3>
 
@@ -1535,10 +1546,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_HongKongDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HongKongDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_HongKongDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HongKongDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_HongKongDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HongKongDollar">
-  HongKongDollar
+    <span dir="auto">HongKongDollar</span>
   
   </h3>
 
@@ -1567,10 +1578,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_HungaryForint_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HungaryForint*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_HungaryForint_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HungaryForint*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_HungaryForint" data-uid="BridgingIT.DevKit.Domain.Model.Currency.HungaryForint">
-  HungaryForint
+    <span dir="auto">HungaryForint</span>
   
   </h3>
 
@@ -1599,10 +1610,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IcelandKrona_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IcelandKrona*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IcelandKrona_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IcelandKrona*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IcelandKrona" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IcelandKrona">
-  IcelandKrona
+    <span dir="auto">IcelandKrona</span>
   
   </h3>
 
@@ -1634,10 +1645,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IndiaRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndiaRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IndiaRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndiaRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IndiaRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndiaRupee">
-  IndiaRupee
+    <span dir="auto">IndiaRupee</span>
   
   </h3>
 
@@ -1666,10 +1677,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IndonesiaRupiah_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndonesiaRupiah*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IndonesiaRupiah_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndonesiaRupiah*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IndonesiaRupiah" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IndonesiaRupiah">
-  IndonesiaRupiah
+    <span dir="auto">IndonesiaRupiah</span>
   
   </h3>
 
@@ -1698,10 +1709,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IranRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IranRial*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IranRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IranRial*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IranRial" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IranRial">
-  IranRial
+    <span dir="auto">IranRial</span>
   
   </h3>
 
@@ -1730,10 +1741,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IsleofManPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsleofManPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IsleofManPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsleofManPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IsleofManPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsleofManPound">
-  IsleofManPound
+    <span dir="auto">IsleofManPound</span>
   
   </h3>
 
@@ -1762,10 +1773,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_IsraelShekel_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsraelShekel*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_IsraelShekel_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsraelShekel*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_IsraelShekel" data-uid="BridgingIT.DevKit.Domain.Model.Currency.IsraelShekel">
-  IsraelShekel
+    <span dir="auto">IsraelShekel</span>
   
   </h3>
 
@@ -1794,10 +1805,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_JamaicaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JamaicaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_JamaicaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JamaicaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_JamaicaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JamaicaDollar">
-  JamaicaDollar
+    <span dir="auto">JamaicaDollar</span>
   
   </h3>
 
@@ -1826,10 +1837,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_JapanYen_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JapanYen*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_JapanYen_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JapanYen*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_JapanYen" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JapanYen">
-  JapanYen
+    <span dir="auto">JapanYen</span>
   
   </h3>
 
@@ -1858,10 +1869,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_JerseyPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JerseyPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_JerseyPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JerseyPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_JerseyPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.JerseyPound">
-  JerseyPound
+    <span dir="auto">JerseyPound</span>
   
   </h3>
 
@@ -1890,10 +1901,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_KazakhstanTenge_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KazakhstanTenge*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_KazakhstanTenge_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KazakhstanTenge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_KazakhstanTenge" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KazakhstanTenge">
-  KazakhstanTenge
+    <span dir="auto">KazakhstanTenge</span>
   
   </h3>
 
@@ -1922,10 +1933,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_KoreaNorth_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaNorth*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_KoreaNorth_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaNorth*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_KoreaNorth" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaNorth">
-  KoreaNorth
+    <span dir="auto">KoreaNorth</span>
   
   </h3>
 
@@ -1954,10 +1965,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_KoreaSouth_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaSouth*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_KoreaSouth_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaSouth*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_KoreaSouth" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KoreaSouth">
-  KoreaSouth
+    <span dir="auto">KoreaSouth</span>
   
   </h3>
 
@@ -1986,10 +1997,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_KyrgyzstanSom_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KyrgyzstanSom*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_KyrgyzstanSom_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KyrgyzstanSom*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_KyrgyzstanSom" data-uid="BridgingIT.DevKit.Domain.Model.Currency.KyrgyzstanSom">
-  KyrgyzstanSom
+    <span dir="auto">KyrgyzstanSom</span>
   
   </h3>
 
@@ -2018,10 +2029,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_LaosKip_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LaosKip*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_LaosKip_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LaosKip*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_LaosKip" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LaosKip">
-  LaosKip
+    <span dir="auto">LaosKip</span>
   
   </h3>
 
@@ -2050,10 +2061,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_LebanonPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LebanonPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_LebanonPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LebanonPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_LebanonPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LebanonPound">
-  LebanonPound
+    <span dir="auto">LebanonPound</span>
   
   </h3>
 
@@ -2082,10 +2093,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_LiberiaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LiberiaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_LiberiaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LiberiaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_LiberiaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.LiberiaDollar">
-  LiberiaDollar
+    <span dir="auto">LiberiaDollar</span>
   
   </h3>
 
@@ -2114,10 +2125,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MacedoniaDenar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MacedoniaDenar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MacedoniaDenar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MacedoniaDenar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MacedoniaDenar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MacedoniaDenar">
-  MacedoniaDenar
+    <span dir="auto">MacedoniaDenar</span>
   
   </h3>
 
@@ -2146,10 +2157,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MalaysiaRinggit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MalaysiaRinggit*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MalaysiaRinggit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MalaysiaRinggit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MalaysiaRinggit" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MalaysiaRinggit">
-  MalaysiaRinggit
+    <span dir="auto">MalaysiaRinggit</span>
   
   </h3>
 
@@ -2178,10 +2189,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MauritiusRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MauritiusRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MauritiusRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MauritiusRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MauritiusRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MauritiusRupee">
-  MauritiusRupee
+    <span dir="auto">MauritiusRupee</span>
   
   </h3>
 
@@ -2210,10 +2221,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MexicoPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MexicoPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MexicoPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MexicoPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MexicoPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MexicoPeso">
-  MexicoPeso
+    <span dir="auto">MexicoPeso</span>
   
   </h3>
 
@@ -2242,10 +2253,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MongoliaTughrik_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MongoliaTughrik*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MongoliaTughrik_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MongoliaTughrik*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MongoliaTughrik" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MongoliaTughrik">
-  MongoliaTughrik
+    <span dir="auto">MongoliaTughrik</span>
   
   </h3>
 
@@ -2277,10 +2288,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_MozambiqueMetical_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MozambiqueMetical*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_MozambiqueMetical_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MozambiqueMetical*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_MozambiqueMetical" data-uid="BridgingIT.DevKit.Domain.Model.Currency.MozambiqueMetical">
-  MozambiqueMetical
+    <span dir="auto">MozambiqueMetical</span>
   
   </h3>
 
@@ -2309,10 +2320,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NamibiaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NamibiaDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NamibiaDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NamibiaDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NamibiaDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NamibiaDollar">
-  NamibiaDollar
+    <span dir="auto">NamibiaDollar</span>
   
   </h3>
 
@@ -2341,10 +2352,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NepalRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NepalRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NepalRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NepalRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NepalRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NepalRupee">
-  NepalRupee
+    <span dir="auto">NepalRupee</span>
   
   </h3>
 
@@ -2373,10 +2384,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NetherlandsAntillesGuilder_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NetherlandsAntillesGuilder*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NetherlandsAntillesGuilder_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NetherlandsAntillesGuilder*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NetherlandsAntillesGuilder" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NetherlandsAntillesGuilder">
-  NetherlandsAntillesGuilder
+    <span dir="auto">NetherlandsAntillesGuilder</span>
   
   </h3>
 
@@ -2405,10 +2416,10 @@ Its ISO 4217 currency code is &quot;HNL&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NewZealandDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NewZealandDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NewZealandDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NewZealandDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NewZealandDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NewZealandDollar">
-  NewZealandDollar
+    <span dir="auto">NewZealandDollar</span>
   
   </h3>
 
@@ -2438,10 +2449,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NicaraguaCordoba_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NicaraguaCordoba*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NicaraguaCordoba_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NicaraguaCordoba*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NicaraguaCordoba" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NicaraguaCordoba">
-  NicaraguaCordoba
+    <span dir="auto">NicaraguaCordoba</span>
   
   </h3>
 
@@ -2470,10 +2481,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NigeriaNaira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NigeriaNaira*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NigeriaNaira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NigeriaNaira*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NigeriaNaira" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NigeriaNaira">
-  NigeriaNaira
+    <span dir="auto">NigeriaNaira</span>
   
   </h3>
 
@@ -2502,10 +2513,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_NorwayKrone_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NorwayKrone*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_NorwayKrone_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NorwayKrone*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_NorwayKrone" data-uid="BridgingIT.DevKit.Domain.Model.Currency.NorwayKrone">
-  NorwayKrone
+    <span dir="auto">NorwayKrone</span>
   
   </h3>
 
@@ -2534,10 +2545,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_OmanRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.OmanRial*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_OmanRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.OmanRial*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_OmanRial" data-uid="BridgingIT.DevKit.Domain.Model.Currency.OmanRial">
-  OmanRial
+    <span dir="auto">OmanRial</span>
   
   </h3>
 
@@ -2566,10 +2577,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_PakistanRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PakistanRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_PakistanRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PakistanRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_PakistanRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PakistanRupee">
-  PakistanRupee
+    <span dir="auto">PakistanRupee</span>
   
   </h3>
 
@@ -2598,10 +2609,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_PanamaBalboa_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PanamaBalboa*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_PanamaBalboa_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PanamaBalboa*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_PanamaBalboa" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PanamaBalboa">
-  PanamaBalboa
+    <span dir="auto">PanamaBalboa</span>
   
   </h3>
 
@@ -2630,10 +2641,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ParaguayGuarani_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ParaguayGuarani*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ParaguayGuarani_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ParaguayGuarani*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ParaguayGuarani" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ParaguayGuarani">
-  ParaguayGuarani
+    <span dir="auto">ParaguayGuarani</span>
   
   </h3>
 
@@ -2662,10 +2673,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_PeruSol_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PeruSol*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_PeruSol_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PeruSol*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_PeruSol" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PeruSol">
-  PeruSol
+    <span dir="auto">PeruSol</span>
   
   </h3>
 
@@ -2694,10 +2705,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_PhilippinesPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PhilippinesPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_PhilippinesPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PhilippinesPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_PhilippinesPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PhilippinesPeso">
-  PhilippinesPeso
+    <span dir="auto">PhilippinesPeso</span>
   
   </h3>
 
@@ -2726,10 +2737,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_PolandZloty_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PolandZloty*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_PolandZloty_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PolandZloty*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_PolandZloty" data-uid="BridgingIT.DevKit.Domain.Model.Currency.PolandZloty">
-  PolandZloty
+    <span dir="auto">PolandZloty</span>
   
   </h3>
 
@@ -2758,10 +2769,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_QatarRiyal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.QatarRiyal*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_QatarRiyal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.QatarRiyal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_QatarRiyal" data-uid="BridgingIT.DevKit.Domain.Model.Currency.QatarRiyal">
-  QatarRiyal
+    <span dir="auto">QatarRiyal</span>
   
   </h3>
 
@@ -2790,10 +2801,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_RomaniaLeu_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RomaniaLeu*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_RomaniaLeu_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RomaniaLeu*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_RomaniaLeu" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RomaniaLeu">
-  RomaniaLeu
+    <span dir="auto">RomaniaLeu</span>
   
   </h3>
 
@@ -2822,10 +2833,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_RussiaRuble_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RussiaRuble*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_RussiaRuble_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RussiaRuble*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_RussiaRuble" data-uid="BridgingIT.DevKit.Domain.Model.Currency.RussiaRuble">
-  RussiaRuble
+    <span dir="auto">RussiaRuble</span>
   
   </h3>
 
@@ -2857,10 +2868,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SaintHelenaPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaintHelenaPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SaintHelenaPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaintHelenaPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SaintHelenaPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaintHelenaPound">
-  SaintHelenaPound
+    <span dir="auto">SaintHelenaPound</span>
   
   </h3>
 
@@ -2889,10 +2900,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SaudiArabiaRiyal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaudiArabiaRiyal*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SaudiArabiaRiyal_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaudiArabiaRiyal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SaudiArabiaRiyal" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SaudiArabiaRiyal">
-  SaudiArabiaRiyal
+    <span dir="auto">SaudiArabiaRiyal</span>
   
   </h3>
 
@@ -2922,10 +2933,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SerbiaDinar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SerbiaDinar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SerbiaDinar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SerbiaDinar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SerbiaDinar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SerbiaDinar">
-  SerbiaDinar
+    <span dir="auto">SerbiaDinar</span>
   
   </h3>
 
@@ -2954,10 +2965,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SeychellesRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SeychellesRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SeychellesRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SeychellesRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SeychellesRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SeychellesRupee">
-  SeychellesRupee
+    <span dir="auto">SeychellesRupee</span>
   
   </h3>
 
@@ -2986,10 +2997,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SingaporeDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SingaporeDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SingaporeDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SingaporeDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SingaporeDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SingaporeDollar">
-  SingaporeDollar
+    <span dir="auto">SingaporeDollar</span>
   
   </h3>
 
@@ -3018,10 +3029,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SolomonIslandsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SolomonIslandsDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SolomonIslandsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SolomonIslandsDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SolomonIslandsDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SolomonIslandsDollar">
-  SolomonIslandsDollar
+    <span dir="auto">SolomonIslandsDollar</span>
   
   </h3>
 
@@ -3050,10 +3061,10 @@ Currency code: NZD.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SomaliaShilling_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SomaliaShilling*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SomaliaShilling_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SomaliaShilling*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SomaliaShilling" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SomaliaShilling">
-  SomaliaShilling
+    <span dir="auto">SomaliaShilling</span>
   
   </h3>
 
@@ -3083,10 +3094,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SouthAfricaRand_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SouthAfricaRand*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SouthAfricaRand_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SouthAfricaRand*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SouthAfricaRand" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SouthAfricaRand">
-  SouthAfricaRand
+    <span dir="auto">SouthAfricaRand</span>
   
   </h3>
 
@@ -3115,10 +3126,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SriLankaRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SriLankaRupee*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SriLankaRupee_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SriLankaRupee*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SriLankaRupee" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SriLankaRupee">
-  SriLankaRupee
+    <span dir="auto">SriLankaRupee</span>
   
   </h3>
 
@@ -3147,10 +3158,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SurinameDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SurinameDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SurinameDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SurinameDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SurinameDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SurinameDollar">
-  SurinameDollar
+    <span dir="auto">SurinameDollar</span>
   
   </h3>
 
@@ -3179,10 +3190,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SwedenKrona_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwedenKrona*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SwedenKrona_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwedenKrona*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SwedenKrona" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwedenKrona">
-  SwedenKrona
+    <span dir="auto">SwedenKrona</span>
   
   </h3>
 
@@ -3211,10 +3222,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SwitzerlandFranc_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwitzerlandFranc*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SwitzerlandFranc_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwitzerlandFranc*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SwitzerlandFranc" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SwitzerlandFranc">
-  SwitzerlandFranc
+    <span dir="auto">SwitzerlandFranc</span>
   
   </h3>
 
@@ -3243,10 +3254,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_Symbol_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Symbol*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_Symbol_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Symbol*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_Symbol" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Symbol">
-  Symbol
+    <span dir="auto">Symbol</span>
   
   </h3>
 
@@ -3278,10 +3289,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_SyriaPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SyriaPound*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_SyriaPound_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SyriaPound*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_SyriaPound" data-uid="BridgingIT.DevKit.Domain.Model.Currency.SyriaPound">
-  SyriaPound
+    <span dir="auto">SyriaPound</span>
   
   </h3>
 
@@ -3310,10 +3321,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_TaiwanNewDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TaiwanNewDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_TaiwanNewDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TaiwanNewDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_TaiwanNewDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TaiwanNewDollar">
-  TaiwanNewDollar
+    <span dir="auto">TaiwanNewDollar</span>
   
   </h3>
 
@@ -3342,10 +3353,10 @@ The currency code for Somalia Shilling is &quot;SOS&quot;.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ThailandBaht_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ThailandBaht*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ThailandBaht_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ThailandBaht*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ThailandBaht" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ThailandBaht">
-  ThailandBaht
+    <span dir="auto">ThailandBaht</span>
   
   </h3>
 
@@ -3375,10 +3386,10 @@ The ISO 4217 currency code for Thailand Baht is THB.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_TrinidadandTobagoDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TrinidadandTobagoDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_TrinidadandTobagoDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TrinidadandTobagoDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_TrinidadandTobagoDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TrinidadandTobagoDollar">
-  TrinidadandTobagoDollar
+    <span dir="auto">TrinidadandTobagoDollar</span>
   
   </h3>
 
@@ -3407,10 +3418,10 @@ The ISO 4217 currency code for Thailand Baht is THB.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_TurkeyLira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TurkeyLira*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_TurkeyLira_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TurkeyLira*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_TurkeyLira" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TurkeyLira">
-  TurkeyLira
+    <span dir="auto">TurkeyLira</span>
   
   </h3>
 
@@ -3440,10 +3451,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_TuvaluDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TuvaluDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_TuvaluDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TuvaluDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_TuvaluDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.TuvaluDollar">
-  TuvaluDollar
+    <span dir="auto">TuvaluDollar</span>
   
   </h3>
 
@@ -3472,10 +3483,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_UkraineHryvnia_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UkraineHryvnia*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_UkraineHryvnia_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UkraineHryvnia*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_UkraineHryvnia" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UkraineHryvnia">
-  UkraineHryvnia
+    <span dir="auto">UkraineHryvnia</span>
   
   </h3>
 
@@ -3504,10 +3515,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_UruguayPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UruguayPeso*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_UruguayPeso_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UruguayPeso*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_UruguayPeso" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UruguayPeso">
-  UruguayPeso
+    <span dir="auto">UruguayPeso</span>
   
   </h3>
 
@@ -3536,10 +3547,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_UsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UsDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_UsDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UsDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_UsDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UsDollar">
-  UsDollar
+    <span dir="auto">UsDollar</span>
   
   </h3>
 
@@ -3568,10 +3579,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_UzbekistanSom_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UzbekistanSom*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_UzbekistanSom_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UzbekistanSom*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_UzbekistanSom" data-uid="BridgingIT.DevKit.Domain.Model.Currency.UzbekistanSom">
-  UzbekistanSom
+    <span dir="auto">UzbekistanSom</span>
   
   </h3>
 
@@ -3600,10 +3611,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_VenezuelaBolivar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VenezuelaBolivar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_VenezuelaBolivar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VenezuelaBolivar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_VenezuelaBolivar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VenezuelaBolivar">
-  VenezuelaBolivar
+    <span dir="auto">VenezuelaBolivar</span>
   
   </h3>
 
@@ -3632,10 +3643,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_VietNamDong_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VietNamDong*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_VietNamDong_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VietNamDong*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_VietNamDong" data-uid="BridgingIT.DevKit.Domain.Model.Currency.VietNamDong">
-  VietNamDong
+    <span dir="auto">VietNamDong</span>
   
   </h3>
 
@@ -3664,10 +3675,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_YemenRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.YemenRial*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_YemenRial_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.YemenRial*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_YemenRial" data-uid="BridgingIT.DevKit.Domain.Model.Currency.YemenRial">
-  YemenRial
+    <span dir="auto">YemenRial</span>
   
   </h3>
 
@@ -3696,10 +3707,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ZimbabweDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ZimbabweDollar*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ZimbabweDollar_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ZimbabweDollar*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ZimbabweDollar" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ZimbabweDollar">
-  ZimbabweDollar
+    <span dir="auto">ZimbabweDollar</span>
   
   </h3>
 
@@ -3732,10 +3743,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Create*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_Create_System_String_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.Create(System.String)">
-  Create(string)
+    <span dir="auto">Create(string)</span>
   
   </h3>
 
@@ -3770,10 +3781,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GetAtomicValues*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GetAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.Currency.GetAtomicValues">
-  GetAtomicValues()
+    <span dir="auto">GetAtomicValues()</span>
   
   </h3>
 
@@ -3803,10 +3814,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ToString*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_ToString" data-uid="BridgingIT.DevKit.Domain.Model.Currency.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -3840,10 +3851,10 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_BridgingIT_DevKit_Domain_Model_Currency__System_String" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit(BridgingIT.DevKit.Domain.Model.Currency)~System.String">
-  implicit operator string(Currency)
+    <span dir="auto">implicit operator string(Currency)</span>
   
   </h3>
 
@@ -3877,14 +3888,14 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_System_String__BridgingIT_DevKit_Domain_Model_Currency" data-uid="BridgingIT.DevKit.Domain.Model.Currency.op_Implicit(System.String)~BridgingIT.DevKit.Domain.Model.Currency">
-  implicit operator Currency(string)
+    <span dir="auto">implicit operator Currency(string)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Provides implementations for various operators.</p>
+  <div class="markdown level1 summary"><p>Converts a supported uppercase currency code through the validating factory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -3909,8 +3920,17 @@ This property returns the Turkish Lira currency represented by the ISO 4217 curr
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_Currency_op_Implicit_System_String__BridgingIT_DevKit_Domain_Model_Currency_examples">Examples</h4>
+  <pre><code class="lang-csharp">Currency currency = "EUR";</code></pre>
 
 
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p>The value is not a supported currency code.</p>
+</dd>
+  </dl>
 
 
 

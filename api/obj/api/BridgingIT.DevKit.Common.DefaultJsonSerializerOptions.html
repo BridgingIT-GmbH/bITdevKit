@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions" class="text-break">
-Class DefaultJsonSerializerOptions  
+    <span dir="auto">Class DefaultJsonSerializerOptions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -117,6 +124,9 @@ Class DefaultJsonSerializerOptions
 
 
 
+  <h2 id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_examples">Examples</h2>
+  <pre><code class="lang-csharp">var options = DefaultJsonSerializerOptions.Create();</code></pre>
+
 
 
 
@@ -124,10 +134,10 @@ Class DefaultJsonSerializerOptions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*"></a>
+  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create">
-  Create()
+    <span dir="auto">Create()</span>
   
   </h3>
 
@@ -152,20 +162,23 @@ Class DefaultJsonSerializerOptions
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = DefaultJsonSerializerOptions.Create();</code></pre>
+
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Defaults applied:</p>
-<ul><li><span class="xref">System.Text.Json.JsonSerializerOptions.WriteIndented</span> = true</li><li><span class="xref">System.Text.Json.JsonSerializerOptions.PropertyNameCaseInsensitive</span> = true</li><li><span class="xref">System.Text.Json.JsonSerializerOptions.PropertyNamingPolicy</span> = <span class="xref">System.Text.Json.JsonNamingPolicy.CamelCase</span></li><li><span class="xref">System.Text.Json.JsonSerializerOptions.DefaultIgnoreCondition</span> = <span class="xref">System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull</span></li><li><span class="xref">System.Text.Json.JsonSerializerOptions.TypeInfoResolver</span> = <a class="xref" href="BridgingIT.DevKit.Common.UniversalContractResolver.html">UniversalContractResolver</a> (supports private constructors)</li><li>Enum converters using <a class="xref" href="BridgingIT.DevKit.Common.EnumMemberConverter-1.html">EnumMemberConverter&lt;T&gt;</a> for several internal enums</li><li>Result converters (<a class="xref" href="BridgingIT.DevKit.Common.ResultJsonConverter.html">ResultJsonConverter</a>, value &amp; paged result factories)</li><li><span class="xref">System.Text.Json.Serialization.JsonStringEnumConverter</span> for string enum serialization</li></ul>
+<ul><li><span class="xref">System.Text.Json.JsonSerializerOptions.WriteIndented</span> = true</li><li><span class="xref">System.Text.Json.JsonSerializerOptions.PropertyNameCaseInsensitive</span> = true</li><li><span class="xref">System.Text.Json.JsonSerializerOptions.PropertyNamingPolicy</span> = <span class="xref">System.Text.Json.JsonNamingPolicy.CamelCase</span></li><li><span class="xref">System.Text.Json.JsonSerializerOptions.DefaultIgnoreCondition</span> = <span class="xref">System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull</span></li><li><span class="xref">System.Text.Json.JsonSerializerOptions.TypeInfoResolver</span> = <a class="xref" href="BridgingIT.DevKit.Common.UniversalContractResolver.html">UniversalContractResolver</a> (supports private constructors)</li><li>Enum converters using <a class="xref" href="BridgingIT.DevKit.Common.EnumMemberConverter-1.html">EnumMemberConverter&lt;T&gt;</a> for several internal enums</li><li>Result converters (<a class="xref" href="BridgingIT.DevKit.Common.ResultJsonConverter.html">ResultJsonConverter</a>, value &amp; paged result factories)</li><li><a class="xref" href="BridgingIT.DevKit.Common.FactoryJsonConverterFactory.html">FactoryJsonConverterFactory</a> for immutable types with a <a class="xref" href="BridgingIT.DevKit.Common.JsonFactoryAttribute.html">JsonFactoryAttribute</a> contract</li><li><span class="xref">System.Text.Json.Serialization.JsonStringEnumConverter</span> for string enum serialization</li></ul>
 <p>Use one of the overloads with parameters to append converters or override settings after creation.</p>
 </div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*"></a>
+  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_System_Action_System_Text_Json_JsonSerializerOptions__" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create(System.Action{System.Text.Json.JsonSerializerOptions})">
-  Create(Action&lt;JsonSerializerOptions&gt;)
+    <span dir="auto">Create(Action&lt;JsonSerializerOptions&gt;)</span>
   
   </h3>
 
@@ -204,10 +217,10 @@ Class DefaultJsonSerializerOptions
 
 
 
-  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*"></a>
+  <a id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DefaultJsonSerializerOptions_Create_System_Text_Json_Serialization_JsonConverter___" data-uid="BridgingIT.DevKit.Common.DefaultJsonSerializerOptions.Create(System.Text.Json.Serialization.JsonConverter[])">
-  Create(params JsonConverter[])
+    <span dir="auto">Create(params JsonConverter[])</span>
   
   </h3>
 

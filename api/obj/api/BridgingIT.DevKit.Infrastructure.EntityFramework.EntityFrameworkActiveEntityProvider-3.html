@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3" class="text-break">
-Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;  
+    <span dir="auto">Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -98,7 +105,7 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt; : IActiveEntityEntityProvider&lt;TEntity, TId&gt; where TEntity : class, IEntity where TContext : DbContext</code></pre>
+    <pre><code class="lang-csharp hljs">public class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt; : IActiveEntityEntityProvider&lt;TEntity, TId&gt;, IActiveEntityBulkInsertProvider&lt;TEntity&gt; where TEntity : class, IEntity where TContext : DbContext</code></pre>
   </div>
 
 
@@ -128,12 +135,16 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
     <dt>Implements</dt>
     <dd>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityEntityProvider-2.html">IActiveEntityEntityProvider</a>&lt;TEntity, TId&gt;</div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.html">IActiveEntityBulkInsertProvider</a>&lt;TEntity&gt;</div>
     </dd>
   </dl>
 
 
 
 
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_examples">Examples</h2>
+  <pre><code class="lang-csharp">var provider = new EntityFrameworkActiveEntityProvider&lt;Ticket, TicketId, TicketDbContext&gt;(dbContext);</code></pre>
 
 
 
@@ -142,10 +153,10 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor__2_BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder__2__0__BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptions__2__0___" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor(`2,BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder{`2,`0},BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptions{`2,`0}})">
-  EntityFrameworkActiveEntityProvider(TContext, Builder&lt;EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt;&gt;)
+    <span dir="auto">EntityFrameworkActiveEntityProvider(TContext, Builder&lt;EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt;&gt;)</span>
   
   </h3>
 
@@ -178,10 +189,10 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor__2_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptions__2__0__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor(`2,BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptions{`2,`0})">
-  EntityFrameworkActiveEntityProvider(TContext, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt;)
+    <span dir="auto">EntityFrameworkActiveEntityProvider(TContext, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt;)</span>
   
   </h3>
 
@@ -214,14 +225,53 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
 
 
 
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor__2_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptions__2__0__BridgingIT_DevKit_Infrastructure_EntityFramework_Repositories_EntityFrameworkBulkInsertBinding__0__2__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.#ctor(`2,BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptions{`2,`0},BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding{`0,`2})">
+    <span dir="auto">EntityFrameworkActiveEntityProvider(TContext, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt;, EntityFrameworkBulkInsertBinding&lt;TEntity, TContext&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a provider with an optional native bulk inserter bound to the same context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityFrameworkActiveEntityProvider(TContext context, EntityFrameworkActiveEntityProviderOptions&lt;TContext, TEntity&gt; options, EntityFrameworkBulkInsertBinding&lt;TEntity, TContext&gt; bulkInsertBinding)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">TContext</span></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptions-2.html">EntityFrameworkActiveEntityProviderOptions</a>&lt;TContext, TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>bulkInsertBinding</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding-2.html">EntityFrameworkBulkInsertBinding</a>&lt;TEntity, TContext&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3__ctor__2_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptions__2__0__BridgingIT_DevKit_Infrastructure_EntityFramework_Repositories_EntityFrameworkBulkInsertBinding__0__2___examples">Examples</h4>
+  <pre><code class="lang-csharp">var provider = new EntityFrameworkActiveEntityProvider&lt;Customer, CustomerId, AppDbContext&gt;(db, options, bulk);</code></pre>
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_Logger_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.Logger*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_Logger_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.Logger*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_Logger" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.Logger">
-  Logger
+    <span dir="auto">Logger</span>
   
   </h3>
 
@@ -250,14 +300,120 @@ Class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt;
 
 
 
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsTransactionalBehaviors_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.SupportsTransactionalBehaviors*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsTransactionalBehaviors" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.SupportsTransactionalBehaviors">
+    <span dir="auto">SupportsTransactionalBehaviors</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the provider runs transactional behaviors as part of entity writes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SupportsTransactionalBehaviors { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsTransactionalBehaviors_examples">Examples</h4>
+  <pre><code class="lang-csharp">var canStage = provider.SupportsTransactionalBehaviors;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsWriteBehaviorCallbacks_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.SupportsWriteBehaviorCallbacks*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsWriteBehaviorCallbacks" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.SupportsWriteBehaviorCallbacks">
+    <span dir="auto">SupportsWriteBehaviorCallbacks</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the provider executes BeforeWriteAsync inside its write rollback boundary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SupportsWriteBehaviorCallbacks { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_SupportsWriteBehaviorCallbacks_examples">Examples</h4>
+  <pre><code class="lang-csharp">var handlesBehaviors = provider.SupportsWriteBehaviorCallbacks;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_TransactionIdentity_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.TransactionIdentity*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_TransactionIdentity" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.TransactionIdentity">
+    <span dir="auto">TransactionIdentity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the opaque identity shared by providers enlisted in the same caller-owned transaction scope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public object TransactionIdentity { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">object</span></dt>
+    <dd><p>The scope identity, or null when the provider cannot prove shared ownership.</p>
+</dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_TransactionIdentity_examples">Examples</h4>
+  <pre><code class="lang-csharp">var owner = provider.TransactionIdentity;</code></pre>
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BeginTransactionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.BeginTransactionAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BeginTransactionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.BeginTransactionAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BeginTransactionAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.BeginTransactionAsync(System.Threading.CancellationToken)">
-  BeginTransactionAsync(CancellationToken)
+    <span dir="auto">BeginTransactionAsync(CancellationToken)</span>
   
   </h3>
 
@@ -298,10 +454,52 @@ if (result.IsSuccess) { var transaction = result.Value; /* Use transaction */ }<
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CommitTransactionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CommitTransactionAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BulkInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.BulkInsertAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BulkInsertAsync_System_Collections_Generic_IReadOnlyList__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.BulkInsertAsync(System.Collections.Generic.IReadOnlyList{`0},System.Threading.CancellationToken)">
+    <span dir="auto">BulkInsertAsync(IReadOnlyList&lt;TEntity&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts root rows through the decorated native bulk inserter associated with this context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;long&gt;&gt; BulkInsertAsync(IReadOnlyList&lt;TEntity&gt; entities, CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entities</code> <span class="xref">IReadOnlyList</span>&lt;TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>ct</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">long</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_BulkInsertAsync_System_Collections_Generic_IReadOnlyList__0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await provider.BulkInsertAsync(customers, ct);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CommitTransactionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CommitTransactionAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CommitTransactionAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CommitTransactionAsync(System.Threading.CancellationToken)">
-  CommitTransactionAsync(CancellationToken)
+    <span dir="auto">CommitTransactionAsync(CancellationToken)</span>
   
   </h3>
 
@@ -342,10 +540,10 @@ if (transactionResult.IsSuccess) { await provider.CommitAsync(); }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  CountAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">CountAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -393,10 +591,10 @@ if (result.IsSuccess) { Console.WriteLine($"Matching entities: {result.Value}");
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  CountAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">CountAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -444,10 +642,10 @@ if (result.IsSuccess) { Console.WriteLine($"Matching entities: {result.Value}");
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_CountAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.CountAsync(System.Threading.CancellationToken)">
-  CountAsync(CancellationToken)
+    <span dir="auto">CountAsync(CancellationToken)</span>
   
   </h3>
 
@@ -488,50 +686,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total entities: {result.Value}"); }<
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_System_Object_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync(System.Object,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
-  DeleteAsync(object, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;RepositoryActionResult&gt;&gt; DeleteAsync(object id, ActiveEntityCallbackOptions&lt;TEntity, TId&gt; callbacks = null, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd></dd>
-    <dt><code>callbacks</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions-2.html">ActiveEntityCallbackOptions</a>&lt;TEntity, TId&gt;</dt>
-    <dd></dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a>&gt;&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync__0_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync(`0,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
-  DeleteAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)
+    <span dir="auto">DeleteAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -579,10 +737,50 @@ if (result.IsSuccess) { Console.WriteLine("Customer deleted"); }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteAsync_System_Object_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteAsync(System.Object,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
+    <span dir="auto">DeleteAsync(object, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;RepositoryActionResult&gt;&gt; DeleteAsync(object id, ActiveEntityCallbackOptions&lt;TEntity, TId&gt; callbacks = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd></dd>
+    <dt><code>callbacks</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions-2.html">ActiveEntityCallbackOptions</a>&lt;TEntity, TId&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  DeleteSetAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">DeleteSetAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -629,10 +827,10 @@ if (result.IsSuccess) { Console.WriteLine($"Deleted {result.Value} users"); }</c
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_DeleteSetAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.DeleteSetAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  DeleteSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">DeleteSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -682,10 +880,10 @@ if (result.IsSuccess) { Console.WriteLine($"Deleted {result.Value} users"); }</c
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ExistsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ExistsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -732,10 +930,10 @@ if (result.IsSuccess &amp;&amp; result.Value) { Console.WriteLine("Matching enti
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -782,10 +980,10 @@ if (result.IsSuccess &amp;&amp; result.Value) { Console.WriteLine("Matching enti
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync(System.Object,System.Threading.CancellationToken)">
-  ExistsAsync(object, CancellationToken)
+    <span dir="auto">ExistsAsync(object, CancellationToken)</span>
   
   </h3>
 
@@ -820,10 +1018,10 @@ if (result.IsSuccess &amp;&amp; result.Value) { Console.WriteLine("Matching enti
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ExistsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ExistsAsync(System.Threading.CancellationToken)">
-  ExistsAsync(CancellationToken)
+    <span dir="auto">ExistsAsync(CancellationToken)</span>
   
   </h3>
 
@@ -856,10 +1054,10 @@ if (result.IsSuccess &amp;&amp; result.Value) { Console.WriteLine("Matching enti
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -907,10 +1105,10 @@ if (result.IsSuccess) { foreach (var customer in result.Value) { Console.WriteLi
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -955,10 +1153,10 @@ if (result.IsSuccess) { foreach (var customer in result.Value) { Console.WriteLi
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1006,10 +1204,10 @@ if (result.IsSuccess) { foreach (var customer in result.Value) { Console.WriteLi
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1057,10 +1255,10 @@ if (result.IsSuccess) { foreach (var id in result.Value) { Console.WriteLine(id)
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1104,10 +1302,10 @@ if (result.IsSuccess) { foreach (var id in result.Value) { Console.WriteLine(id)
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1155,10 +1353,10 @@ if (result.IsSuccess) { foreach (var id in result.Value) { Console.WriteLine(id)
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1206,10 +1404,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total IDs: {result.Value.TotalCount}
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1254,10 +1452,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total IDs: {result.Value.TotalCount}
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllIdsPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllIdsPagedAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1305,10 +1503,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total IDs: {result.Value.TotalCount}
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1356,10 +1554,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1404,10 +1602,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindAllPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindAllPagedAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindAllPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1455,10 +1653,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1505,10 +1703,10 @@ if (result.IsSuccess &amp;&amp; result.Value != null) { Console.WriteLine(result
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1555,10 +1753,10 @@ if (result.IsSuccess &amp;&amp; result.Value != null) { Console.WriteLine(result
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_FindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.FindOneAsync(System.Object,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  FindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1595,10 +1793,10 @@ if (result.IsSuccess &amp;&amp; result.Value != null) { Console.WriteLine(result
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_InsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.InsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_InsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.InsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_InsertAsync__0_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.InsertAsync(`0,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
-  InsertAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)
+    <span dir="auto">InsertAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1646,10 +1844,10 @@ if (result.IsSuccess) { Console.WriteLine($"Inserted customer with ID: {result.V
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1706,10 +1904,10 @@ if (result.IsSuccess) { foreach (var name in result.Value) { Console.WriteLine(n
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1766,10 +1964,10 @@ if (result.IsSuccess) { foreach (var name in result.Value) { Console.WriteLine(n
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1822,10 +2020,10 @@ if (result.IsSuccess) { foreach (var name in result.Value) { Console.WriteLine(n
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllPagedAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllPagedAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1882,10 +2080,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllPagedAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllPagedAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1942,10 +2140,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_ProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.ProjectAllPagedAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1999,10 +2197,10 @@ if (result.IsSuccess) { Console.WriteLine($"Total: {result.Value.TotalCount}"); 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_RollbackAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.RollbackAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_RollbackAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.RollbackAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_RollbackAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.RollbackAsync(System.Threading.CancellationToken)">
-  RollbackAsync(CancellationToken)
+    <span dir="auto">RollbackAsync(CancellationToken)</span>
   
   </h3>
 
@@ -2043,10 +2241,10 @@ if (transactionResult.IsSuccess) { await provider.RollbackAsync(); }</code></pre
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateAsync__0_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateAsync(`0,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
-  UpdateAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)
+    <span dir="auto">UpdateAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2074,7 +2272,7 @@ if (transactionResult.IsSuccess) { await provider.RollbackAsync(); }</code></pre
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>A task with a Result containing the updated entity.</p>
+    <dd><p>A task with a Result containing the updated entity, including the saved graph when a merge strategy is configured.</p>
 </dd>
   </dl>
 
@@ -2095,10 +2293,10 @@ if (result.IsSuccess) { Console.WriteLine("Customer updated"); }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Action_BridgingIT_DevKit_Domain_Repositories_IEntityUpdateSet__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Action{BridgingIT.DevKit.Domain.Repositories.IEntityUpdateSet{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  UpdateSetAsync(ISpecification&lt;TEntity&gt;, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">UpdateSetAsync(ISpecification&lt;TEntity&gt;, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2151,10 +2349,10 @@ if (result.IsSuccess) { Console.WriteLine($"Updated {result.Value} users"); }</c
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Action_BridgingIT_DevKit_Domain_Repositories_IEntityUpdateSet__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Action{BridgingIT.DevKit.Domain.Repositories.IEntityUpdateSet{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  UpdateSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">UpdateSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2209,10 +2407,10 @@ if (result.IsSuccess) { Console.WriteLine($"Archived {result.Value} users"); }</
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpsertAsync__0_BridgingIT_DevKit_Domain_ActiveEntityCallbackOptions__0__1__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpsertAsync(`0,BridgingIT.DevKit.Domain.ActiveEntityCallbackOptions{`0,`1},System.Threading.CancellationToken)">
-  UpsertAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)
+    <span dir="auto">UpsertAsync(TEntity, ActiveEntityCallbackOptions&lt;TEntity, TId&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2240,7 +2438,7 @@ if (result.IsSuccess) { Console.WriteLine($"Archived {result.Value} users"); }</
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;(TEntity <span class="xref">entity</span>, <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a> <span class="xref">action</span>)&gt;&gt;</dt>
-    <dd><p>A task with a Result containing the entity and the action performed.</p>
+    <dd><p>A task with a Result containing the saved entity and the action performed.</p>
 </dd>
   </dl>
 

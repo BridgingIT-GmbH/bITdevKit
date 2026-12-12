@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1" class="text-break">
-Class ActiveEntityAuditingBehavior&lt;TEntity&gt;  
+    <span dir="auto">Class ActiveEntityAuditingBehavior&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -309,10 +316,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1__ctor_BridgingIT_DevKit_Common_IAuditContext_BridgingIT_DevKit_Domain_Repositories_RepositoryAuditOptions_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.#ctor(BridgingIT.DevKit.Common.IAuditContext,BridgingIT.DevKit.Domain.Repositories.RepositoryAuditOptions)">
-  ActiveEntityAuditingBehavior(IAuditContext, RepositoryAuditOptions)
+    <span dir="auto">ActiveEntityAuditingBehavior(IAuditContext, RepositoryAuditOptions)</span>
   
   </h3>
 
@@ -350,55 +357,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync(System.Object,System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteAsync(object, bool, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes after an entity is deleted by its ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; AfterDeleteAsync(object id, bool success, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the deleted entity.</p>
-</dd>
-    <dt><code>success</code> <span class="xref">bool</span></dt>
-    <dd><p>Indicates if the delete was successful.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterDeleteAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -440,10 +402,55 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterDeleteAsync(System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">AfterDeleteAsync(object, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes after an entity is deleted by its ID. No-op by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; AfterDeleteAsync(object id, bool success, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd><p>The ID of the deleted entity.</p>
+</dd>
+    <dt><code>success</code> <span class="xref">bool</span></dt>
+    <dd><p>Indicates if the delete was successful.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>A task representing the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -491,10 +498,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -542,10 +549,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterFindOneAsync(System.Object,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)
+    <span dir="auto">AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -593,10 +600,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterInsertAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterInsertAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterInsertAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterInsertAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -638,10 +645,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpdateAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpdateAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpdateAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterUpdateAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -683,10 +690,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_AfterUpsertAsync__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.AfterUpsertAsync(`0,BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)
+    <span dir="auto">AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)</span>
   
   </h3>
 
@@ -731,52 +738,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync(System.Object,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(object, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is deleted by its ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeDeleteAsync(object id, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the entity to be deleted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync(`0,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeDeleteAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -815,10 +780,52 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeDeleteAsync(System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">BeforeDeleteAsync(object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes before an entity is deleted by its ID. No-op by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeDeleteAsync(object id, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd><p>The ID of the entity to be deleted.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>A task representing the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeInsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeInsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeInsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeInsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -857,10 +864,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpdateAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpdateAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpdateAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpdateAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -899,10 +906,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_BeforeUpsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.BeforeUpsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -941,10 +948,10 @@ Class ActiveEntityAuditingBehavior&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_ExecuteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.ExecuteAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_ExecuteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.ExecuteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityAuditingBehavior_1_ExecuteAsync__1_System_String_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior`1.ExecuteAsync``1(System.String,System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
-  ExecuteAsync&lt;TResult&gt;(string, Func&lt;Task&lt;TResult&gt;&gt;, CancellationToken)
+    <span dir="auto">ExecuteAsync&lt;TResult&gt;(string, Func&lt;Task&lt;TResult&gt;&gt;, CancellationToken)</span>
   
   </h3>
 

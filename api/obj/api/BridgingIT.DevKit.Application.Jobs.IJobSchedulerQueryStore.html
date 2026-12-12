@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore" class="text-break">
-Interface IJobSchedulerQueryStore  
+    <span dir="auto">Interface IJobSchedulerQueryStore</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -117,88 +124,10 @@ Interface IJobSchedulerQueryStore
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchHistoryAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchHistoryAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchHistoryAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchHistoryAsync(System.Threading.CancellationToken)">
-  ListBatchHistoryAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the list batch history operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;JobBatchHistoryEntry&gt;&gt; ListBatchHistoryAsync(CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The token used to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Jobs.JobBatchHistoryEntry.html">JobBatchHistoryEntry</a>&gt;&gt;</dt>
-    <dd><p>A task that represents the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchOccurrencesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchOccurrencesAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchOccurrencesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchOccurrencesAsync(System.Threading.CancellationToken)">
-  ListBatchOccurrencesAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the list batch occurrences operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;JobBatchOccurrence&gt;&gt; ListBatchOccurrencesAsync(CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The token used to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Jobs.JobBatchOccurrence.html">JobBatchOccurrence</a>&gt;&gt;</dt>
-    <dd><p>A task that represents the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchesAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchesAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchesAsync(System.Threading.CancellationToken)">
-  ListBatchesAsync(CancellationToken)
+    <span dir="auto">ListBatchesAsync(CancellationToken)</span>
   
   </h3>
 
@@ -234,10 +163,88 @@ Interface IJobSchedulerQueryStore
 
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListDependenciesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListDependenciesAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchHistoryAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchHistoryAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchHistoryAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchHistoryAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ListBatchHistoryAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the list batch history operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;JobBatchHistoryEntry&gt;&gt; ListBatchHistoryAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Jobs.JobBatchHistoryEntry.html">JobBatchHistoryEntry</a>&gt;&gt;</dt>
+    <dd><p>A task that represents the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchOccurrencesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchOccurrencesAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListBatchOccurrencesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListBatchOccurrencesAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ListBatchOccurrencesAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the list batch occurrences operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;IReadOnlyList&lt;JobBatchOccurrence&gt;&gt; ListBatchOccurrencesAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Jobs.JobBatchOccurrence.html">JobBatchOccurrence</a>&gt;&gt;</dt>
+    <dd><p>A task that represents the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListDependenciesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListDependenciesAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListDependenciesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListDependenciesAsync(System.Threading.CancellationToken)">
-  ListDependenciesAsync(CancellationToken)
+    <span dir="auto">ListDependenciesAsync(CancellationToken)</span>
   
   </h3>
 
@@ -273,10 +280,10 @@ Interface IJobSchedulerQueryStore
 
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionHistoryAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionHistoryAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionHistoryAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionHistoryAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionHistoryAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionHistoryAsync(System.Threading.CancellationToken)">
-  ListExecutionHistoryAsync(CancellationToken)
+    <span dir="auto">ListExecutionHistoryAsync(CancellationToken)</span>
   
   </h3>
 
@@ -312,10 +319,10 @@ Interface IJobSchedulerQueryStore
 
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionsAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionsAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionsAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListExecutionsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListExecutionsAsync(System.Threading.CancellationToken)">
-  ListExecutionsAsync(CancellationToken)
+    <span dir="auto">ListExecutionsAsync(CancellationToken)</span>
   
   </h3>
 
@@ -351,10 +358,10 @@ Interface IJobSchedulerQueryStore
 
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListLeasesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListLeasesAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListLeasesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListLeasesAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListLeasesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListLeasesAsync(System.Threading.CancellationToken)">
-  ListLeasesAsync(CancellationToken)
+    <span dir="auto">ListLeasesAsync(CancellationToken)</span>
   
   </h3>
 
@@ -390,10 +397,10 @@ Interface IJobSchedulerQueryStore
 
 
 
-  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListOccurrencesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListOccurrencesAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListOccurrencesAsync_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListOccurrencesAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Jobs_IJobSchedulerQueryStore_ListOccurrencesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Jobs.IJobSchedulerQueryStore.ListOccurrencesAsync(System.Threading.CancellationToken)">
-  ListOccurrencesAsync(CancellationToken)
+    <span dir="auto">ListOccurrencesAsync(CancellationToken)</span>
   
   </h3>
 

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Behavior that stores domain events in an EF Core outbox for an ActiveRecord entity.">
+      <meta name="description" content="Stores domain events from an ActiveEntity in the EF Core outbox.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3" class="text-break">
-Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt;  
+    <span dir="auto">Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,12 +100,12 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Behavior that stores domain events in an EF Core outbox for an ActiveRecord entity.</p>
+  <div class="markdown summary"><p>Stores domain events from an ActiveEntity in the EF Core outbox.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt; : ActiveEntityBehaviorBase&lt;TEntity&gt;, IActiveEntityBehavior&lt;TEntity&gt; where TEntity : ActiveEntity&lt;TEntity, TId&gt; where TContext : DbContext, IOutboxDomainEventContext</code></pre>
+    <pre><code class="lang-csharp hljs">public class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt; : ActiveEntityBehaviorBase&lt;TEntity&gt;, IActiveEntityBehavior&lt;TEntity&gt;, IActiveEntityTransactionalBehavior&lt;TEntity&gt; where TEntity : ActiveEntity&lt;TEntity, TId&gt; where TContext : DbContext, IOutboxDomainEventContext</code></pre>
   </div>
 
 
@@ -106,7 +113,7 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TEntity</code></dt>
-    <dd><p>The entity type, inheriting from ActiveRecord.</p>
+    <dd><p>The ActiveEntity type.</p>
 </dd>
     <dt><code>TId</code></dt>
     <dd><p>The entity identifier type.</p>
@@ -129,6 +136,7 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
     <dt>Implements</dt>
     <dd>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBehavior-1.html">IActiveEntityBehavior</a>&lt;TEntity&gt;</div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.html">IActiveEntityTransactionalBehavior</a>&lt;TEntity&gt;</div>
     </dd>
   </dl>
 
@@ -320,6 +328,9 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_examples">Examples</h2>
+  <pre><code class="lang-csharp">configuration.For&lt;Ticket, TicketId&gt;().AddDomainEventOutboxPublishingBehavior&lt;Ticket, TicketId, TicketDbContext&gt;();</code></pre>
+
 
 
 
@@ -327,10 +338,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3__ctor__2_Microsoft_Extensions_Logging_ILoggerFactory_BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_BridgingIT_DevKit_Infrastructure_EntityFramework_IOutboxDomainEventQueue_BridgingIT_DevKit_Domain_Outbox_OutboxDomainEventOptions_BridgingIT_DevKit_Domain_ActiveEntityDomainEventPublishingBehaviorOptions_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.#ctor(`2,Microsoft.Extensions.Logging.ILoggerFactory,BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector,BridgingIT.DevKit.Infrastructure.EntityFramework.IOutboxDomainEventQueue,BridgingIT.DevKit.Domain.Outbox.OutboxDomainEventOptions,BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishingBehaviorOptions)">
-  ActiveEntityDomainEventOutboxPublishingBehavior(TContext, ILoggerFactory, ActiveEntityDomainEventCollector, IOutboxDomainEventQueue, OutboxDomainEventOptions, ActiveEntityDomainEventPublishingBehaviorOptions)
+    <span dir="auto">ActiveEntityDomainEventOutboxPublishingBehavior(TContext, ILoggerFactory, ActiveEntityDomainEventCollector, IOutboxDomainEventQueue, OutboxDomainEventOptions, ActiveEntityDomainEventPublishingBehaviorOptions)</span>
   
   </h3>
 
@@ -379,10 +390,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterDeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterDeleteAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterDeleteAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterDeleteAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterDeleteAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -423,10 +434,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterInsertAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterInsertAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterInsertAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterInsertAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -467,10 +478,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpdateAsync__0_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpdateAsync(`0,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpdateAsync(TEntity, bool, CancellationToken)
+    <span dir="auto">AfterUpdateAsync(TEntity, bool, CancellationToken)</span>
   
   </h3>
 
@@ -511,10 +522,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_AfterUpsertAsync__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.AfterUpsertAsync(`0,BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult,System.Boolean,System.Threading.CancellationToken)">
-  AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)
+    <span dir="auto">AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)</span>
   
   </h3>
 
@@ -558,10 +569,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeDeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeDeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeDeleteAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeDeleteAsync(`0,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeDeleteAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -599,10 +610,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeInsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeInsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeInsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeInsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeInsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeInsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -640,10 +651,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpdateAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpdateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpdateAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpdateAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpdateAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpdateAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -681,10 +692,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_BeforeUpsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.BeforeUpsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpsertAsync(TEntity, CancellationToken)
+    <span dir="auto">BeforeUpsertAsync(TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -716,6 +727,57 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_StageAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.StageAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_StageAsync__0_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.StageAsync(`0,System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">StageAsync(TEntity, object, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stages changes and returns an optional action to run after confirmed commit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;Action&gt;&gt; StageAsync(TEntity entity, object persistenceContext, bool before, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
+    <dd><p>The entity being written.</p>
+</dd>
+    <dt><code>persistenceContext</code> <span class="xref">object</span></dt>
+    <dd><p>The context performing the write.</p>
+</dd>
+    <dt><code>before</code> <span class="xref">bool</span></dt>
+    <dd><p>True to stage before the mutation, false to stage after its callbacks.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token for the current operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">Action</span>&gt;&gt;</dt>
+    <dd><p>The staging outcome and optional commit acknowledgement.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_StageAsync__0_System_Object_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await behavior.StageAsync(entity, persistenceContext, false, cancellationToken);</code></pre>
 
 
 

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject" class="text-break">
-Class DecimalValueObject  
+    <span dir="auto">Class DecimalValueObject</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -98,7 +105,8 @@ Class DecimalValueObject
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public abstract class DecimalValueObject : ComparableValueObject</code></pre>
+    <pre><code class="lang-csharp hljs">[JsonFactory(new string[] { &quot;Amount&quot; })]
+public abstract class DecimalValueObject : ComparableValueObject</code></pre>
   </div>
 
 
@@ -144,17 +152,23 @@ Class DecimalValueObject
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_examples">Examples</h2>
+  <pre><code class="lang-csharp">public sealed class Price : DecimalValueObject { /* Create(decimal amount) */ }</code></pre>
 
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>DevKit JSON options use a concrete subclass's Create(decimal) factory when available.</p>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor">
-  DecimalValueObject()
+    <span dir="auto">DecimalValueObject()</span>
   
   </h3>
 
@@ -178,10 +192,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject__ctor_System_Decimal_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.#ctor(System.Decimal)">
-  DecimalValueObject(decimal)
+    <span dir="auto">DecimalValueObject(decimal)</span>
   
   </h3>
 
@@ -215,10 +229,10 @@ Class DecimalValueObject
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Amount_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Amount*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Amount_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Amount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Amount" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Amount">
-  Amount
+    <span dir="auto">Amount</span>
   
   </h3>
 
@@ -251,10 +265,10 @@ Class DecimalValueObject
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Equals*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Equals_System_Object_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.Equals(System.Object)">
-  Equals(object)
+    <span dir="auto">Equals(object)</span>
   
   </h3>
 
@@ -285,15 +299,18 @@ Class DecimalValueObject
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_Equals_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var equal = object.Equals(quantity, otherQuantity);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetAtomicValues*"></a>
+
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetAtomicValues">
-  GetAtomicValues()
+    <span dir="auto">GetAtomicValues()</span>
   
   </h3>
 
@@ -323,10 +340,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetComparableAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetComparableAtomicValues*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetComparableAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetComparableAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetComparableAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetComparableAtomicValues">
-  GetComparableAtomicValues()
+    <span dir="auto">GetComparableAtomicValues()</span>
   
   </h3>
 
@@ -356,10 +373,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetHashCode*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_GetHashCode" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
@@ -389,10 +406,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_HasDecimals_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.HasDecimals*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_HasDecimals_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.HasDecimals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_HasDecimals" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.HasDecimals">
-  HasDecimals()
+    <span dir="auto">HasDecimals()</span>
   
   </h3>
 
@@ -422,10 +439,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.ToString*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_ToString" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -457,10 +474,10 @@ Class DecimalValueObject
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Equality_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Equality(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator ==(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator ==(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 
@@ -499,10 +516,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThan_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThan*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThan_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThan*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThan_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThan(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator &gt;(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator &gt;(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 
@@ -541,10 +558,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThanOrEqual_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThanOrEqual*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThanOrEqual_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThanOrEqual*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_GreaterThanOrEqual_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_GreaterThanOrEqual(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator &gt;=(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator &gt;=(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 
@@ -583,10 +600,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Implicit_BridgingIT_DevKit_Domain_Model_DecimalValueObject__System_Decimal" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Implicit(BridgingIT.DevKit.Domain.Model.DecimalValueObject)~System.Decimal">
-  implicit operator decimal(DecimalValueObject)
+    <span dir="auto">implicit operator decimal(DecimalValueObject)</span>
   
   </h3>
 
@@ -622,10 +639,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Inequality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_Inequality_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_Inequality(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator !=(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator !=(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 
@@ -664,10 +681,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThan_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThan*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThan_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThan*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThan_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThan(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator &lt;(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator &lt;(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 
@@ -706,10 +723,10 @@ Class DecimalValueObject
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThanOrEqual_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThanOrEqual*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThanOrEqual_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThanOrEqual*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_DecimalValueObject_op_LessThanOrEqual_BridgingIT_DevKit_Domain_Model_DecimalValueObject_BridgingIT_DevKit_Domain_Model_DecimalValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.DecimalValueObject.op_LessThanOrEqual(BridgingIT.DevKit.Domain.Model.DecimalValueObject,BridgingIT.DevKit.Domain.Model.DecimalValueObject)">
-  operator &lt;=(DecimalValueObject, DecimalValueObject)
+    <span dir="auto">operator &lt;=(DecimalValueObject, DecimalValueObject)</span>
   
   </h3>
 

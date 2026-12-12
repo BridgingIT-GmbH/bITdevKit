@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_CalculatedHoliday" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday" class="text-break">
-Class CalculatedHoliday  
+    <span dir="auto">Class CalculatedHoliday</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -136,21 +143,19 @@ Class CalculatedHoliday
 
   <h2 id="BridgingIT_DevKit_Common_CalculatedHoliday_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var goodFriday = new CalculatedHoliday(&quot;Good Friday&quot;, year =&gt; HolidayCalculations.GregorianEasterSunday(year).AddDays(-2));&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var goodFriday = new CalculatedHoliday("Good Friday", year =&gt; HolidayCalculations.GregorianEasterSunday(year).AddDays(-2));</code></pre>
+</example>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday__ctor_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday__ctor_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday__ctor_System_String_System_Func_System_Int32_System_DateOnly__" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.#ctor(System.String,System.Func{System.Int32,System.DateOnly})">
-  CalculatedHoliday(string, Func&lt;int, DateOnly&gt;)
+    <span dir="auto">CalculatedHoliday(string, Func&lt;int, DateOnly&gt;)</span>
   
   </h3>
 
@@ -181,11 +186,9 @@ Class CalculatedHoliday
 
   <h4 class="section" id="BridgingIT_DevKit_Common_CalculatedHoliday__ctor_System_String_System_Func_System_Int32_System_DateOnly___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var goodFriday = new CalculatedHoliday(&quot;Good Friday&quot;, year =&gt; HolidayCalculations.GregorianEasterSunday(year).AddDays(-2));&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var goodFriday = new CalculatedHoliday("Good Friday", year =&gt; HolidayCalculations.GregorianEasterSunday(year).AddDays(-2));</code></pre>
+</example>
+</div>
 
 
 
@@ -194,10 +197,10 @@ Class CalculatedHoliday
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_DateFactory_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.DateFactory*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_DateFactory_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.DateFactory*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_DateFactory" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.DateFactory">
-  DateFactory
+    <span dir="auto">DateFactory</span>
   
   </h3>
 
@@ -226,10 +229,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Name_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Name*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Name_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Name*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_Name" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Name">
-  Name
+    <span dir="auto">Name</span>
   
   </h3>
 
@@ -262,10 +265,10 @@ Class CalculatedHoliday
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Deconstruct_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Deconstruct*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Deconstruct_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Deconstruct*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_Deconstruct_System_String__System_Func_System_Int32_System_DateOnly___" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Deconstruct(System.String@,System.Func{System.Int32,System.DateOnly}@)">
-  Deconstruct(out string, out Func&lt;int, DateOnly&gt;)
+    <span dir="auto">Deconstruct(out string, out Func&lt;int, DateOnly&gt;)</span>
   
   </h3>
 
@@ -295,10 +298,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_BridgingIT_DevKit_Common_CalculatedHoliday_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals(BridgingIT.DevKit.Common.CalculatedHoliday)">
-  Equals(CalculatedHoliday?)
+    <span dir="auto">Equals(CalculatedHoliday?)</span>
   
   </h3>
 
@@ -331,10 +334,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.Equals(System.Object)">
-  Equals(object?)
+    <span dir="auto">Equals(object?)</span>
   
   </h3>
 
@@ -367,10 +370,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_GetHashCode_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.GetHashCode*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_GetHashCode_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_GetHashCode" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
@@ -398,10 +401,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_ToString_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.ToString*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_ToString_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_ToString" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -433,10 +436,10 @@ Class CalculatedHoliday
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Equality_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Equality_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Equality_BridgingIT_DevKit_Common_CalculatedHoliday_BridgingIT_DevKit_Common_CalculatedHoliday_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Equality(BridgingIT.DevKit.Common.CalculatedHoliday,BridgingIT.DevKit.Common.CalculatedHoliday)">
-  operator ==(CalculatedHoliday?, CalculatedHoliday?)
+    <span dir="auto">operator ==(CalculatedHoliday?, CalculatedHoliday?)</span>
   
   </h3>
 
@@ -471,10 +474,10 @@ Class CalculatedHoliday
 
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Inequality_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Inequality*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Inequality_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHoliday_op_Inequality_BridgingIT_DevKit_Common_CalculatedHoliday_BridgingIT_DevKit_Common_CalculatedHoliday_" data-uid="BridgingIT.DevKit.Common.CalculatedHoliday.op_Inequality(BridgingIT.DevKit.Common.CalculatedHoliday,BridgingIT.DevKit.Common.CalculatedHoliday)">
-  operator !=(CalculatedHoliday?, CalculatedHoliday?)
+    <span dir="auto">operator !=(CalculatedHoliday?, CalculatedHoliday?)</span>
   
   </h3>
 

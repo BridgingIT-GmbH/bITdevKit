@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityConfigurator&lt;TEntity, TId&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Initializes a new instance of the ActiveEntityEntityConfigurator class.">
+      <meta name="description" content="Configures the provider and behaviors for one Active Entity type.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2" class="text-break">
-Class ActiveEntityConfigurator&lt;TEntity, TId&gt;  
+    <span dir="auto">Class ActiveEntityConfigurator&lt;TEntity, TId&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +100,7 @@ Class ActiveEntityConfigurator&lt;TEntity, TId&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Initializes a new instance of the ActiveEntityEntityConfigurator class.</p>
+  <div class="markdown summary"><p>Configures the provider and behaviors for one Active Entity type.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -149,7 +156,7 @@ Class ActiveEntityConfigurator&lt;TEntity, TId&gt;
   <h2 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_examples">Examples</h2>
   <pre><code class="lang-csharp">var services = new ServiceCollection();
 var registrations = new List&lt;Action&lt;IServiceCollection&gt;&gt;();
-var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);</code></pre>
+var configurator = new ActiveEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);</code></pre>
 
 
 
@@ -158,14 +165,14 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2__ctor_Microsoft_Extensions_DependencyInjection_IServiceCollection_System_Collections_Generic_List_System_Action_Microsoft_Extensions_DependencyInjection_IServiceCollection___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.#ctor(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Collections.Generic.List{System.Action{Microsoft.Extensions.DependencyInjection.IServiceCollection}})">
-  ActiveEntityConfigurator(IServiceCollection, List&lt;Action&lt;IServiceCollection&gt;&gt;)
+    <span dir="auto">ActiveEntityConfigurator(IServiceCollection, List&lt;Action&lt;IServiceCollection&gt;&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Initializes a new instance of the ActiveEntityEntityConfigurator class.</p>
+  <div class="markdown level1 summary"><p>Creates a configurator and records the entity for discovery.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -176,10 +183,10 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>services</code> <span class="xref">IServiceCollection</span></dt>
-    <dd><p>The service collection for dependency injection.</p>
+    <dd><p>The service collection to configure.</p>
 </dd>
     <dt><code>registrations</code> <span class="xref">List</span>&lt;<span class="xref">Action</span>&lt;<span class="xref">IServiceCollection</span>&gt;&gt;</dt>
-    <dd><p>Optional list to collect service registrations.</p>
+    <dd><p>An optional list that receives the action to apply the provider and behaviors.</p>
 </dd>
   </dl>
 
@@ -190,9 +197,7 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
   <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2__ctor_Microsoft_Extensions_DependencyInjection_IServiceCollection_System_Collections_Generic_List_System_Action_Microsoft_Extensions_DependencyInjection_IServiceCollection____examples">Examples</h4>
-  <pre><code class="lang-csharp">var services = new ServiceCollection();
-var registrations = new List&lt;Action&lt;IServiceCollection&gt;&gt;();
-var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);</code></pre>
+  <pre><code class="lang-csharp">var configurator = new ActiveEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);</code></pre>
 
 
 
@@ -209,10 +214,51 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Services_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.Services*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Descriptor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.Descriptor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Descriptor" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.Descriptor">
+    <span dir="auto">Descriptor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the entity metadata used for provider registration and discovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ActiveEntityDescriptor Descriptor { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDescriptor.html">ActiveEntityDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Descriptor_examples">Examples</h4>
+  <pre><code class="lang-csharp">var idType = configurator.Descriptor.IdType;</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p>Thrown when services is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Services_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.Services*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Services" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.Services">
-  Services
+    <span dir="auto">Services</span>
   
   </h3>
 
@@ -236,6 +282,9 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_Services_examples">Examples</h4>
+  <pre><code class="lang-csharp">configurator.Services.AddLogging();</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -251,10 +300,10 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_AddBehaviorType_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.AddBehaviorType*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_AddBehaviorType_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.AddBehaviorType*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_AddBehaviorType_System_Type_System_Object_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.AddBehaviorType(System.Type,System.Object)">
-  AddBehaviorType(Type, object)
+    <span dir="auto">AddBehaviorType(Type, object)</span>
   
   </h3>
 
@@ -279,7 +328,7 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityConfigurator.html">IActiveEntityConfigurator</a></dt>
-    <dd><p>The result of the operation.</p>
+    <dd><p>The configurator for further configuration.</p>
 </dd>
   </dl>
 
@@ -287,6 +336,9 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_AddBehaviorType_System_Type_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">configurator.AddBehaviorType(typeof(ActiveEntityLoggingBehavior&lt;Customer&gt;));</code></pre>
 
 
 
@@ -299,14 +351,14 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_HasBehaviorType_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.HasBehaviorType*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_HasBehaviorType_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.HasBehaviorType*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_HasBehaviorType_System_Type_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.HasBehaviorType(System.Type)">
-  HasBehaviorType(Type)
+    <span dir="auto">HasBehaviorType(Type)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Checks if a behavior of the specified type has already been added.</p>
+  <div class="markdown level1 summary"><p>Checks whether a behavior type has been configured for this entity.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -331,6 +383,9 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_HasBehaviorType_System_Type__examples">Examples</h4>
+  <pre><code class="lang-csharp">var logs = configurator.HasBehaviorType(typeof(ActiveEntityLoggingBehavior&lt;Customer&gt;));</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -342,10 +397,10 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_System_Func_System_IServiceProvider_BridgingIT_DevKit_Domain_IActiveEntityEntityProvider__0__1___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory(System.Func{System.IServiceProvider,BridgingIT.DevKit.Domain.IActiveEntityEntityProvider{`0,`1}})">
-  UseProviderFactory(Func&lt;IServiceProvider, IActiveEntityEntityProvider&lt;TEntity, TId&gt;&gt;)
+    <span dir="auto">UseProviderFactory(Func&lt;IServiceProvider, IActiveEntityEntityProvider&lt;TEntity, TId&gt;&gt;)</span>
   
   </h3>
 
@@ -393,10 +448,10 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_UseProviderFactory_System_Func_System_IServiceProvider_System_Object__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.UseProviderFactory(System.Func{System.IServiceProvider,System.Object})">
-  UseProviderFactory(Func&lt;IServiceProvider, object&gt;)
+    <span dir="auto">UseProviderFactory(Func&lt;IServiceProvider, object&gt;)</span>
   
   </h3>
 
@@ -443,10 +498,10 @@ var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_WithAuditing_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.WithAuditing*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_WithAuditing_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.WithAuditing*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityConfigurator_2_WithAuditing_BridgingIT_DevKit_Domain_Repositories_RepositoryAuditOptions_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityConfigurator`2.WithAuditing(BridgingIT.DevKit.Domain.Repositories.RepositoryAuditOptions)">
-  WithAuditing(RepositoryAuditOptions)
+    <span dir="auto">WithAuditing(RepositoryAuditOptions)</span>
   
   </h3>
 

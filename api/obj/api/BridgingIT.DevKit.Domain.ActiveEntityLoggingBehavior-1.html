@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityLoggingBehavior&lt;TEntity&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Provides active entity logging behavior.">
+      <meta name="description" content="Logs ActiveEntity operation outcomes without recording entity values, filters, or exception messages.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1" class="text-break">
-Class ActiveEntityLoggingBehavior&lt;TEntity&gt;  
+    <span dir="auto">Class ActiveEntityLoggingBehavior&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,12 +100,12 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Provides active entity logging behavior.</p>
+  <div class="markdown summary"><p>Logs ActiveEntity operation outcomes without recording entity values, filters, or exception messages.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class ActiveEntityLoggingBehavior&lt;TEntity&gt; : ActiveEntityBehaviorBase&lt;TEntity&gt;, IActiveEntityBehavior&lt;TEntity&gt; where TEntity : class, IEntity</code></pre>
+    <pre><code class="lang-csharp hljs">public class ActiveEntityLoggingBehavior&lt;TEntity&gt; : ActiveEntityBehaviorBase&lt;TEntity&gt;, IActiveEntityOperationBehavior&lt;TEntity&gt;, IActiveEntityBehavior&lt;TEntity&gt; where TEntity : class, IEntity</code></pre>
   </div>
 
 
@@ -122,6 +129,7 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
   <dl class="typelist implements">
     <dt>Implements</dt>
     <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior-1.html">IActiveEntityOperationBehavior</a>&lt;TEntity&gt;</div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBehavior-1.html">IActiveEntityBehavior</a>&lt;TEntity&gt;</div>
     </dd>
   </dl>
@@ -131,7 +139,13 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
     <dt>Inherited Members</dt>
     <dd>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeInsertAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeInsertAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterInsertAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterInsertAsync(TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeUpdateAsync(TEntity, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpdateAsync(TEntity, bool, CancellationToken)</a>
@@ -143,10 +157,19 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateSetAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpdateSetAsync(bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpsertAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeUpsertAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpsertAsync__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeDeleteAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteAsync(TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeDeleteAsync(object, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteAsync(object, bool, CancellationToken)</a>
@@ -158,82 +181,163 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteSetAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteSetAsync(bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllAsync(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TEntity&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(bool, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Object_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(object, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Object_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(object, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(ISpecification&lt;TEntity&gt;, bool, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(FilterModel, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(FilterModel, bool, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeCountAsync(CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_System_Int64_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterCountAsync(long, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeCountAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Int64_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterCountAsync(ISpecification&lt;TEntity&gt;, long, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeTransactionAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeTransactionAsync(CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterTransactionAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterTransactionAsync(bool, CancellationToken)</a>
@@ -242,6 +346,9 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">configuration.For&lt;Ticket, TicketId&gt;().AddLoggingBehavior();</code></pre>
+
 
 
 
@@ -249,14 +356,14 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1__ctor_Microsoft_Extensions_Logging_ILoggerFactory_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.#ctor(Microsoft.Extensions.Logging.ILoggerFactory)">
-  ActiveEntityLoggingBehavior(ILoggerFactory)
+    <span dir="auto">ActiveEntityLoggingBehavior(ILoggerFactory)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Provides active entity logging behavior.</p>
+  <div class="markdown level1 summary"><p>Logs ActiveEntity operation outcomes without recording entity values, filters, or exception messages.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -277,6 +384,9 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1__ctor_Microsoft_Extensions_Logging_ILoggerFactory__examples">Examples</h4>
+  <pre><code class="lang-csharp">configuration.For&lt;Ticket, TicketId&gt;().AddLoggingBehavior();</code></pre>
+
 
 
 
@@ -286,1125 +396,45 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeCountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.ExecuteAsync*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeCountAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Threading.CancellationToken)">
-  BeforeCountAsync(ISpecification&lt;TEntity&gt;, CancellationToken)
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync__1_System_String_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.ExecuteAsync``1(System.String,System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteAsync&lt;TResult&gt;(string, Func&lt;Task&lt;TResult&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes before counting entities by specification. No-op by default.</p>
+  <div class="markdown level1 summary"><p>Executes the next operation boundary exactly once and returns its result.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeCountAsync(ISpecification&lt;TEntity&gt; specification, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">public Task&lt;TResult&gt; ExecuteAsync&lt;TResult&gt;(string operation, Func&lt;Task&lt;TResult&gt;&gt; next, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
+    <dt><code>operation</code> <span class="xref">string</span></dt>
+    <dd><p>The calling Active Entity operation name.</p>
+</dd>
+    <dt><code>next</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;TResult&gt;&gt;</dt>
+    <dd><p>The remaining operation and its before/after hooks.</p>
 </dd>
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
+    <dd><p>The application's cancellation token.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeCountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeCountAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeCountAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeCountAsync(System.Threading.CancellationToken)">
-  BeforeCountAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before counting entities. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeCountAsync(CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeDeleteAsync(System.Object,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(object, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is deleted by its ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeDeleteAsync(object id, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the entity to be deleted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeDeleteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeDeleteAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeDeleteAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeDeleteAsync(`0,System.Threading.CancellationToken)">
-  BeforeDeleteAsync(TEntity, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is deleted. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeDeleteAsync(TEntity entity, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
-    <dd><p>The entity to be deleted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync(BridgingIT.DevKit.Common.FilterModel,System.Threading.CancellationToken)">
-  BeforeExistsAsync(FilterModel, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before checking if an entity exists by a filter model. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeExistsAsync(FilterModel filter, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>filter</code> <a class="xref" href="BridgingIT.DevKit.Common.FilterModel.html">FilterModel</a></dt>
-    <dd><p>The filter model containing query criteria.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},System.Threading.CancellationToken)">
-  BeforeExistsAsync(ISpecification&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before checking if an entity exists by specification. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeExistsAsync(ISpecification&lt;TEntity&gt; specification, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Threading.CancellationToken)">
-  BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before checking if an entity exists by a collection of specifications. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The specifications to filter the entity.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync(System.Object,System.Threading.CancellationToken)">
-  BeforeExistsAsync(object, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before checking if an entity exists by ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeExistsAsync(object id, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the entity to check.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeExistsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeExistsAsync(System.Threading.CancellationToken)">
-  BeforeExistsAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before checking if entities exist. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeExistsAsync(CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entities. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllAsync(IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by a filter model. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsAsync(FilterModel filter, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>filter</code> <a class="xref" href="BridgingIT.DevKit.Common.FilterModel.html">FilterModel</a></dt>
-    <dd><p>The filter model containing query criteria.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., filtering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by specification. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt; specification, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., filtering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., filtering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by a collection of specifications. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The specifications to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., filtering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by a filter model with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsPagedAsync(FilterModel filter, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>filter</code> <a class="xref" href="BridgingIT.DevKit.Common.FilterModel.html">FilterModel</a></dt>
-    <dd><p>The filter model containing query criteria.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by specification with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt; specification, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllIdsPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllIdsPagedAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entity IDs by a collection of specifications with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The specifications to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAllPagedAsync(BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entities with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding all entities by specification. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindAsync(ISpecification&lt;TEntity&gt; specification, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync(BridgingIT.DevKit.Common.FilterModel,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding a single entity by a filter model. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindOneAsync(FilterModel filter, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>filter</code> <a class="xref" href="BridgingIT.DevKit.Common.FilterModel.html">FilterModel</a></dt>
-    <dd><p>The filter model containing query criteria.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., includes, no-tracking).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync(BridgingIT.DevKit.Domain.ISpecification{`0},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding a single entity by specification. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindOneAsync(ISpecification&lt;TEntity&gt; specification, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., includes, no-tracking).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding a single entity by a collection of specifications. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The specifications to filter the entity.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., includes, no-tracking).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeFindOneAsync(System.Object,BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeFindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before finding a single entity by ID. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeFindOneAsync(object id, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The ID of the entity to find.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., includes, no-tracking).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeInsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeInsertAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeInsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeInsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeInsertAsync(TEntity, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is inserted. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeInsertAsync(TEntity entity, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
-    <dd><p>The entity to be inserted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync``1(BridgingIT.DevKit.Domain.ISpecification{`0},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before projecting all entities by specification. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt; specification, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt; projection, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>specification</code> <a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;</dt>
-    <dd><p>The specification to filter the entity.</p>
-</dd>
-    <dt><code>projection</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProjection&gt;&gt;</dt>
-    <dd><p>The projection expression.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
+    <dt><span class="xref">Task</span>&lt;TResult&gt;</dt>
+    <dd><p>The unmodified business result.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
-    <dt><code>TProjection</code></dt>
-    <dd><p>The type to project to.</p>
+    <dt><code>TResult</code></dt>
+    <dd><p>The result type returned by the operation.</p>
 </dd>
   </dl>
 
@@ -1412,53 +442,56 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync__1_System_String_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await behavior.ExecuteAsync("InsertAsync", () =&gt; entity.InsertAsync(context), cancellationToken);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync*"></a>
 
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.ExecuteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync__1_System_String_System_Type_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.ExecuteAsync``1(System.String,System.Type,System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteAsync&lt;TResult&gt;(string, Type, Func&lt;Task&lt;TResult&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes before projecting all entities by a collection of specifications. No-op by default.</p>
+  <div class="markdown level1 summary"><p>Executes an operation with the provider type available for diagnostics.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt; projection, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">public Task&lt;TResult&gt; ExecuteAsync&lt;TResult&gt;(string operation, Type providerType, Func&lt;Task&lt;TResult&gt;&gt; next, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The specifications to filter the entity.</p>
+    <dt><code>operation</code> <span class="xref">string</span></dt>
+    <dd><p>The calling ActiveEntity operation name.</p>
 </dd>
-    <dt><code>projection</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProjection&gt;&gt;</dt>
-    <dd><p>The projection expression.</p>
+    <dt><code>providerType</code> <span class="xref">Type</span></dt>
+    <dd><p>The concrete type of the provider serving the operation.</p>
 </dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
+    <dt><code>next</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;TResult&gt;&gt;</dt>
+    <dd><p>The remaining operation and its lifecycle hooks.</p>
 </dd>
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
+    <dd><p>The caller's cancellation token.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
+    <dt><span class="xref">Task</span>&lt;TResult&gt;</dt>
+    <dd><p>The unmodified operation result.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
-    <dt><code>TProjection</code></dt>
-    <dd><p>The type to project to.</p>
+    <dt><code>TResult</code></dt>
+    <dd><p>The operation's result type.</p>
 </dd>
   </dl>
 
@@ -1466,230 +499,8 @@ Class ActiveEntityLoggingBehavior&lt;TEntity&gt;
 
 
 
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before projecting all entities. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt; projection, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>projection</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProjection&gt;&gt;</dt>
-    <dd><p>The projection expression.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TProjection</code></dt>
-    <dd><p>The type to project to.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllPagedAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeProjectAllPagedAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before projecting all entities with pagination. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt; projection, IFindOptions&lt;TEntity&gt; options, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>projection</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProjection&gt;&gt;</dt>
-    <dd><p>The projection expression.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
-    <dd><p>Optional find options (e.g., paging, ordering).</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TProjection</code></dt>
-    <dd><p>The type to project to.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeTransactionAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeTransactionAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeTransactionAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeTransactionAsync(System.Threading.CancellationToken)">
-  BeforeTransactionAsync(CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before a transaction is started. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeTransactionAsync(CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeUpdateAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeUpdateAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeUpdateAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeUpdateAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpdateAsync(TEntity, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is updated. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeUpdateAsync(TEntity entity, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
-    <dd><p>The entity to be updated.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeUpsertAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeUpsertAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_BeforeUpsertAsync__0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior`1.BeforeUpsertAsync(`0,System.Threading.CancellationToken)">
-  BeforeUpsertAsync(TEntity, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes before an entity is upserted. No-op by default.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override Task&lt;Result&gt; BeforeUpsertAsync(TEntity entity, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
-    <dd><p>The entity to be upserted.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>A task representing the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityLoggingBehavior_1_ExecuteAsync__1_System_String_System_Type_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await behavior.ExecuteAsync("FindOneAsync", provider.GetType(), next, cancellationToken);</code></pre>
 
 
 

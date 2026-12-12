@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher" class="text-break">
-Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt;.OutboxDomainEventPublisher  
+    <span dir="auto">Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&gt;.OutboxDomainEventPublisher</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -130,10 +137,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher__ctor_Microsoft_Extensions_Logging_ILogger__2_BridgingIT_DevKit_Infrastructure_EntityFramework_IOutboxDomainEventQueue_BridgingIT_DevKit_Domain_Outbox_OutboxDomainEventOptions_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.#ctor(Microsoft.Extensions.Logging.ILogger,`2,BridgingIT.DevKit.Infrastructure.EntityFramework.IOutboxDomainEventQueue,BridgingIT.DevKit.Domain.Outbox.OutboxDomainEventOptions)">
-  OutboxDomainEventPublisher(ILogger, TContext, IOutboxDomainEventQueue, OutboxDomainEventOptions)
+    <span dir="auto">OutboxDomainEventPublisher(ILogger, TContext, IOutboxDomainEventQueue, OutboxDomainEventOptions)</span>
   
   </h3>
 
@@ -172,10 +179,10 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Send_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.Send*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Send_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.Send*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Send_BridgingIT_DevKit_Domain_IDomainEvent_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.Send(BridgingIT.DevKit.Domain.IDomainEvent,System.Threading.CancellationToken)">
-  Send(IDomainEvent, CancellationToken)
+    <span dir="auto">Send(IDomainEvent, CancellationToken)</span>
   
   </h3>
 
@@ -217,6 +224,50 @@ Class ActiveEntityDomainEventOutboxPublishingBehavior&lt;TEntity, TId, TContext&
     new OutboxDomainEventOptions { ProcessingMode = OutboxDomainEventProcessMode.Immediate });
 
 await publisher.Send(new CustomerRegisteredDomainEvent(customerId), cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Stage_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.Stage*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Stage_BridgingIT_DevKit_Domain_IDomainEvent_System_Guid_BridgingIT_DevKit_Common_ISerializer_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior`3.OutboxDomainEventPublisher.Stage(BridgingIT.DevKit.Domain.IDomainEvent,System.Guid,BridgingIT.DevKit.Common.ISerializer)">
+    <span dir="auto">Stage(IDomainEvent, Guid, ISerializer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stages an outbox row with a stable primary key for an atomic entity write.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OutboxDomainEvent Stage(IDomainEvent @event, Guid id, ISerializer serializer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>event</code> <a class="xref" href="BridgingIT.DevKit.Domain.IDomainEvent.html">IDomainEvent</a></dt>
+    <dd></dd>
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>serializer</code> <a class="xref" href="BridgingIT.DevKit.Common.ISerializer.html">ISerializer</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.OutboxDomainEvent.html">OutboxDomainEvent</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityDomainEventOutboxPublishingBehavior_3_OutboxDomainEventPublisher_Stage_BridgingIT_DevKit_Domain_IDomainEvent_System_Guid_BridgingIT_DevKit_Common_ISerializer__examples">Examples</h4>
+  <pre><code class="lang-csharp">publisher.Stage(domainEvent, domainEvent.EventId, serializer);</code></pre>
 
 
 

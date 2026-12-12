@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -92,7 +98,7 @@ Classes
 </h3>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.html">ActiveEntityProviderConfiguratorExtensions</a></dt>
-      <dd><p>Selects LiteDB persistence through the existing ActiveEntity configurator.</p>
+      <dd><p>Selects LiteDB persistence for Active Entity registrations.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -106,13 +112,13 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions-1.html">LiteDbActiveEntityProviderOptions&lt;TEntity&gt;</a></dt>
-      <dd><p>Configures LiteDB persistence for one ActiveEntity type.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProvider-2.html">LiteDbActiveEntityProvider&lt;TEntity, TId&gt;</a></dt>
+      <dd><p>Persists ActiveEntity records directly through a shared LiteDB database and scoped transaction session.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProvider-2.html">LiteDbActiveEntityProvider&lt;TEntity, TId&gt;</a></dt>
-      <dd><p>Persists ActiveEntity records directly through a shared LiteDB database and scoped transaction session.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions-1.html">LiteDbActiveEntityProviderOptions&lt;TEntity&gt;</a></dt>
+      <dd><p>Configures LiteDB persistence for one ActiveEntity type.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -126,16 +132,6 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditRecord.html">LiteDbAuditRecord</a></dt>
-      <dd><p>Stores the complete canonical audit graph separately from mutable lifecycle state.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditState.html">LiteDbAuditState</a></dt>
-      <dd><p>Persists extraction identity, ordering, lifecycle, and replay rejection boundaries.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditingInitializationService.html">LiteDbAuditingInitializationService</a></dt>
       <dd><p>Initializes owned native audit state at host startup while leaving readiness probes read-only.</p>
 </dd>
@@ -143,6 +139,16 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditingStorageProvider.html">LiteDbAuditingStorageProvider</a></dt>
       <dd><p>Native provider query, retention, and committed-window operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditRecord.html">LiteDbAuditRecord</a></dt>
+      <dd><p>Stores the complete canonical audit graph separately from mutable lifecycle state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbAuditState.html">LiteDbAuditState</a></dt>
+      <dd><p>Persists extraction identity, ordering, lifecycle, and replay rejection boundaries.</p>
 </dd>
     </dl>
     <dl class="jumplist">

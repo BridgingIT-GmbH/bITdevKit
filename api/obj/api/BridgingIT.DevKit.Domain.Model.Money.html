@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_Money" data-uid="BridgingIT.DevKit.Domain.Model.Money" class="text-break">
-Class Money  
+    <span dir="auto">Class Money</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -98,7 +105,8 @@ Class Money
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Money : DecimalValueObject</code></pre>
+    <pre><code class="lang-csharp hljs">[JsonFactory(new string[] { &quot;Amount&quot;, &quot;Currency&quot; })]
+public class Money : DecimalValueObject</code></pre>
   </div>
 
 
@@ -145,6 +153,9 @@ Class Money
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_Model_Money_examples">Examples</h2>
+  <pre><code class="lang-csharp">var amount = Money.Create(12.50m, Currency.Euro);</code></pre>
+
 
 
 
@@ -152,10 +163,10 @@ Class Money
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Currency_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Currency*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Currency_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Currency*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Currency" data-uid="BridgingIT.DevKit.Domain.Model.Money.Currency">
-  Currency
+    <span dir="auto">Currency</span>
   
   </h3>
 
@@ -188,10 +199,10 @@ Class Money
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Create_System_Decimal_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create(System.Decimal)">
-  Create(decimal)
+    <span dir="auto">Create(decimal)</span>
   
   </h3>
 
@@ -227,10 +238,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Create_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Create_System_Decimal_BridgingIT_DevKit_Domain_Model_Currency_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Create(System.Decimal,BridgingIT.DevKit.Domain.Model.Currency)">
-  Create(decimal, Currency)
+    <span dir="auto">Create(decimal, Currency)</span>
   
   </h3>
 
@@ -269,10 +280,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Equals*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Equals_System_Object_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Equals(System.Object)">
-  Equals(object)
+    <span dir="auto">Equals(object)</span>
   
   </h3>
 
@@ -303,15 +314,18 @@ Class Money
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_Money_Equals_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var equal = object.Equals(quantity, otherQuantity);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetAtomicValues*"></a>
+
+  <a id="BridgingIT_DevKit_Domain_Model_Money_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetAtomicValues">
-  GetAtomicValues()
+    <span dir="auto">GetAtomicValues()</span>
   
   </h3>
 
@@ -341,10 +355,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_GetComparableAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetComparableAtomicValues*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_GetComparableAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetComparableAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_GetComparableAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetComparableAtomicValues">
-  GetComparableAtomicValues()
+    <span dir="auto">GetComparableAtomicValues()</span>
   
   </h3>
 
@@ -374,10 +388,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetHashCode*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_GetHashCode" data-uid="BridgingIT.DevKit.Domain.Model.Money.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
@@ -407,10 +421,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_IsZero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.IsZero*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_IsZero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.IsZero*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_IsZero" data-uid="BridgingIT.DevKit.Domain.Model.Money.IsZero">
-  IsZero()
+    <span dir="auto">IsZero()</span>
   
   </h3>
 
@@ -440,10 +454,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.Money.ToString*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.Money.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_ToString" data-uid="BridgingIT.DevKit.Domain.Model.Money.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -471,10 +485,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Zero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Zero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Zero" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero">
-  Zero()
+    <span dir="auto">Zero()</span>
   
   </h3>
 
@@ -504,10 +518,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_Zero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_Zero_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_Zero_BridgingIT_DevKit_Domain_Model_Currency_" data-uid="BridgingIT.DevKit.Domain.Model.Money.Zero(BridgingIT.DevKit.Domain.Model.Currency)">
-  Zero(Currency)
+    <span dir="auto">Zero(Currency)</span>
   
   </h3>
 
@@ -547,10 +561,10 @@ Class Money
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Addition_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Addition*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Addition_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Addition*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_op_Addition_BridgingIT_DevKit_Domain_Model_Money_BridgingIT_DevKit_Domain_Model_Money_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Addition(BridgingIT.DevKit.Domain.Model.Money,BridgingIT.DevKit.Domain.Model.Money)">
-  operator +(Money, Money)
+    <span dir="auto">operator +(Money, Money)</span>
   
   </h3>
 
@@ -589,10 +603,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_op_Equality_BridgingIT_DevKit_Domain_Model_Money_BridgingIT_DevKit_Domain_Model_Money_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Equality(BridgingIT.DevKit.Domain.Model.Money,BridgingIT.DevKit.Domain.Model.Money)">
-  operator ==(Money, Money)
+    <span dir="auto">operator ==(Money, Money)</span>
   
   </h3>
 
@@ -631,10 +645,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Implicit_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_op_Implicit_BridgingIT_DevKit_Domain_Model_Money__System_Decimal" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Implicit(BridgingIT.DevKit.Domain.Model.Money)~System.Decimal">
-  implicit operator decimal(Money)
+    <span dir="auto">implicit operator decimal(Money)</span>
   
   </h3>
 
@@ -670,10 +684,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Inequality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_op_Inequality_BridgingIT_DevKit_Domain_Model_Money_BridgingIT_DevKit_Domain_Model_Money_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Inequality(BridgingIT.DevKit.Domain.Model.Money,BridgingIT.DevKit.Domain.Model.Money)">
-  operator !=(Money, Money)
+    <span dir="auto">operator !=(Money, Money)</span>
   
   </h3>
 
@@ -712,10 +726,10 @@ Class Money
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Subtraction_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Subtraction*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_Money_op_Subtraction_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Subtraction*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_Money_op_Subtraction_BridgingIT_DevKit_Domain_Model_Money_BridgingIT_DevKit_Domain_Model_Money_" data-uid="BridgingIT.DevKit.Domain.Model.Money.op_Subtraction(BridgingIT.DevKit.Domain.Model.Money,BridgingIT.DevKit.Domain.Model.Money)">
-  operator -(Money, Money)
+    <span dir="auto">operator -(Money, Money)</span>
   
   </h3>
 

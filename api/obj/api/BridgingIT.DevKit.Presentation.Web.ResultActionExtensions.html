@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions" class="text-break">
-Class ResultActionExtensions  
+    <span dir="auto">Class ResultActionExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,127 +131,10 @@ Class ResultActionExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to accepted action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToAcceptedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>routeName</code> <span class="xref">string</span></dt>
-    <dd><p>The route name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to accepted action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToAcceptedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>actionName</code> <span class="xref">string</span></dt>
-    <dd><p>The action name used by the operation.</p>
-</dd>
-    <dt><code>controllerName</code> <span class="xref">string</span></dt>
-    <dd><p>The controller name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -298,10 +188,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -358,10 +248,127 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to accepted action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToAcceptedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>routeName</code> <span class="xref">string</span></dt>
+    <dd><p>The route name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to accepted action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToAcceptedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>actionName</code> <span class="xref">string</span></dt>
+    <dd><p>The action name used by the operation.</p>
+</dd>
+    <dt><code>controllerName</code> <span class="xref">string</span></dt>
+    <dd><p>The controller name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -412,10 +419,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -469,10 +476,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -529,10 +536,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToAcceptedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToAcceptedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToAcceptedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)
+    <span dir="auto">ToAcceptedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -592,127 +599,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to created action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToCreatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>routeName</code> <span class="xref">string</span></dt>
-    <dd><p>The route name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to created action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToCreatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>actionName</code> <span class="xref">string</span></dt>
-    <dd><p>The action name used by the operation.</p>
-</dd>
-    <dt><code>controllerName</code> <span class="xref">string</span></dt>
-    <dd><p>The controller name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -766,10 +656,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -826,10 +716,127 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to created action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToCreatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>routeName</code> <span class="xref">string</span></dt>
+    <dd><p>The route name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to created action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToCreatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>actionName</code> <span class="xref">string</span></dt>
+    <dd><p>The action name used by the operation.</p>
+</dd>
+    <dt><code>controllerName</code> <span class="xref">string</span></dt>
+    <dd><p>The controller name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -880,10 +887,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -937,10 +944,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -997,10 +1004,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToCreatedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToCreatedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToCreatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)
+    <span dir="auto">ToCreatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -1060,10 +1067,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToDeletedActionResult(Result, IActionResultMapper)
+    <span dir="auto">ToDeletedActionResult(Result, IActionResultMapper)</span>
   
   </h3>
 
@@ -1102,10 +1109,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToDeletedActionResult__1_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToDeletedActionResult``1(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToDeletedActionResult&lt;TModel&gt;(Result, IActionResultMapper)
+    <span dir="auto">ToDeletedActionResult&lt;TModel&gt;(Result, IActionResultMapper)</span>
   
   </h3>
 
@@ -1150,10 +1157,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToNoContentActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToNoContentActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToNoContentActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToNoContentActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToNoContentActionResult__1_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToNoContentActionResult``1(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToNoContentActionResult&lt;TModel&gt;(Result, IActionResultMapper)
+    <span dir="auto">ToNoContentActionResult&lt;TModel&gt;(Result, IActionResultMapper)</span>
   
   </h3>
 
@@ -1198,10 +1205,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_Result___0_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel&gt;(Result, TModel, int, IActionResultMapper)
+    <span dir="auto">ToObjectActionResult&lt;TModel&gt;(Result, TModel, int, IActionResultMapper)</span>
   
   </h3>
 
@@ -1252,112 +1259,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_ResultPaged___0__System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.ResultPaged{``0},System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel&gt;(ResultPaged&lt;TModel&gt;, int, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel&gt;(this ResultPaged&lt;TModel&gt; result, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;</dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>statusCode</code> <span class="xref">int</span></dt>
-    <dd><p>The status code used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel&gt;(Result&lt;IEnumerable&lt;TModel&gt;&gt;, int, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel&gt;(this Result&lt;IEnumerable&lt;TModel&gt;&gt; result, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TModel&gt;&gt;</dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>statusCode</code> <span class="xref">int</span></dt>
-    <dd><p>The status code used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_Result___0__System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, int, IActionResultMapper)
+    <span dir="auto">ToObjectActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, int, IActionResultMapper)</span>
   
   </h3>
 
@@ -1405,10 +1310,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__2_BridgingIT_DevKit_Common_ResultPaged___1__BridgingIT_DevKit_Common_IMapper_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``2(BridgingIT.DevKit.Common.ResultPaged{``1},BridgingIT.DevKit.Common.IMapper,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel, TSource&gt;(ResultPaged&lt;TSource&gt;, IMapper, int, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToObjectActionResult&lt;TModel&gt;(Result&lt;IEnumerable&lt;TModel&gt;&gt;, int, IActionResultMapper)</span>
   
   </h3>
 
@@ -1417,73 +1322,13 @@ Class ResultActionExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel, TSource&gt;(this ResultPaged&lt;TSource&gt; result, IMapper mapper, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel&gt;(this Result&lt;IEnumerable&lt;TModel&gt;&gt; result, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TSource&gt;</dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TModel&gt;&gt;</dt>
     <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper used to transform values.</p>
-</dd>
-    <dt><code>statusCode</code> <span class="xref">int</span></dt>
-    <dd><p>The status code used by the operation.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-    <dt><code>TSource</code></dt>
-    <dd><p>The source type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1___BridgingIT_DevKit_Common_IMapper_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}},BridgingIT.DevKit.Common.IMapper,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TModel, TSource&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, IMapper, int, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel, TSource&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, IMapper mapper, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper used to transform values.</p>
 </dd>
     <dt><code>statusCode</code> <span class="xref">int</span></dt>
     <dd><p>The status code used by the operation.</p>
@@ -1505,8 +1350,56 @@ Class ResultActionExtensions
     <dt><code>TModel</code></dt>
     <dd><p>The model type.</p>
 </dd>
-    <dt><code>TSource</code></dt>
-    <dd><p>The source type.</p>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__1_BridgingIT_DevKit_Common_ResultPaged___0__System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``1(BridgingIT.DevKit.Common.ResultPaged{``0},System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToObjectActionResult&lt;TModel&gt;(ResultPaged&lt;TModel&gt;, int, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel&gt;(this ResultPaged&lt;TModel&gt; result, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;</dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>statusCode</code> <span class="xref">int</span></dt>
+    <dd><p>The status code used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
 </dd>
   </dl>
 
@@ -1519,10 +1412,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToObjectActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, int, IActionResultMapper)
+    <span dir="auto">ToObjectActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, int, IActionResultMapper)</span>
   
   </h3>
 
@@ -1576,10 +1469,124 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1___BridgingIT_DevKit_Common_IMapper_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}},BridgingIT.DevKit.Common.IMapper,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToObjectActionResult&lt;TModel, TSource&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, IMapper, int, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel, TSource&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, IMapper mapper, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
+    <dd><p>The mapper used to transform values.</p>
+</dd>
+    <dt><code>statusCode</code> <span class="xref">int</span></dt>
+    <dd><p>The status code used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+    <dt><code>TSource</code></dt>
+    <dd><p>The source type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToObjectActionResult__2_BridgingIT_DevKit_Common_ResultPaged___1__BridgingIT_DevKit_Common_IMapper_System_Int32_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToObjectActionResult``2(BridgingIT.DevKit.Common.ResultPaged{``1},BridgingIT.DevKit.Common.IMapper,System.Int32,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToObjectActionResult&lt;TModel, TSource&gt;(ResultPaged&lt;TSource&gt;, IMapper, int, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to object action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToObjectActionResult&lt;TModel, TSource&gt;(this ResultPaged&lt;TSource&gt; result, IMapper mapper, int statusCode, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TSource&gt;</dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
+    <dd><p>The mapper used to transform values.</p>
+</dd>
+    <dt><code>statusCode</code> <span class="xref">int</span></dt>
+    <dd><p>The status code used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+    <dt><code>TSource</code></dt>
+    <dd><p>The source type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult(Result, IActionResultMapper)
+    <span dir="auto">ToOkActionResult(Result, IActionResultMapper)</span>
   
   </h3>
 
@@ -1618,112 +1625,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(Result, IMapper, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToOkActionResult&lt;TModel&gt;(this Result result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper used to transform values.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToOkActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result___0_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result,``0,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(Result, TModel, IActionResultMapper)
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(Result, TModel, IActionResultMapper)</span>
   
   </h3>
 
@@ -1771,10 +1676,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_ResultPaged___0__BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.ResultPaged{``0},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(ResultPaged&lt;TModel&gt;, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result,BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(Result, IMapper, IActionResultMapper)</span>
   
   </h3>
 
@@ -1783,13 +1688,16 @@ Class ResultActionExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToOkActionResult&lt;TModel&gt;(this ResultPaged&lt;TModel&gt; result, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToOkActionResult&lt;TModel&gt;(this Result result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;</dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
     <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
+    <dd><p>The mapper used to transform values.</p>
 </dd>
     <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
     <dd><p>The action result mapper used by the operation.</p>
@@ -1798,7 +1706,7 @@ Class ResultActionExtensions
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
     <dd><p>The result of the operation.</p>
 </dd>
   </dl>
@@ -1819,10 +1727,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(Result&lt;IEnumerable&lt;TModel&gt;&gt;, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, IActionResultMapper)</span>
   
   </h3>
 
@@ -1831,13 +1739,16 @@ Class ResultActionExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToOkActionResult&lt;TModel&gt;(this Result&lt;IEnumerable&lt;TModel&gt;&gt; result, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToOkActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TModel&gt;&gt;</dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
     <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
 </dd>
     <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
     <dd><p>The action result mapper used by the operation.</p>
@@ -1846,7 +1757,7 @@ Class ResultActionExtensions
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
     <dd><p>The result of the operation.</p>
 </dd>
   </dl>
@@ -1867,10 +1778,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, IActionResultMapper)
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, IActionResultMapper)</span>
   
   </h3>
 
@@ -1915,10 +1826,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__2_BridgingIT_DevKit_Common_ResultPaged___0__BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``2(BridgingIT.DevKit.Common.ResultPaged{``0},BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TSource, TModel&gt;(ResultPaged&lt;TSource&gt;, IMapper, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(Result&lt;IEnumerable&lt;TModel&gt;&gt;, IActionResultMapper)</span>
   
   </h3>
 
@@ -1927,70 +1838,13 @@ Class ResultActionExtensions
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToOkActionResult&lt;TSource, TModel&gt;(this ResultPaged&lt;TSource&gt; result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToOkActionResult&lt;TModel&gt;(this Result&lt;IEnumerable&lt;TModel&gt;&gt; result, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TSource&gt;</dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TModel&gt;&gt;</dt>
     <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper used to transform values.</p>
-</dd>
-    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
-    <dd><p>The action result mapper used by the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
-    <dd><p>The result of the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The source type.</p>
-</dd>
-    <dt><code>TModel</code></dt>
-    <dd><p>The model type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TSource, TModel&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, IMapper, IActionResultMapper)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToOkActionResult&lt;TSource, TModel&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
-    <dd><p>The result used by the operation.</p>
-</dd>
-    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
-    <dd><p>The mapper used to transform values.</p>
 </dd>
     <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
     <dd><p>The action result mapper used by the operation.</p>
@@ -2006,9 +1860,6 @@ Class ResultActionExtensions
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The source type.</p>
-</dd>
     <dt><code>TModel</code></dt>
     <dd><p>The model type.</p>
 </dd>
@@ -2023,10 +1874,58 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__1_BridgingIT_DevKit_Common_ResultPaged___0__BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``1(BridgingIT.DevKit.Common.ResultPaged{``0},BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TModel&gt;(ResultPaged&lt;TModel&gt;, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToOkActionResult&lt;TModel&gt;(this ResultPaged&lt;TModel&gt; result, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;</dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToOkActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, IActionResultMapper)
+    <span dir="auto">ToOkActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, IActionResultMapper)</span>
   
   </h3>
 
@@ -2077,34 +1976,28 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TSource, TModel&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, IMapper, IActionResultMapper)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the to updated action result operation.</p>
+  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToUpdatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ICollection&lt;TModel&gt;&gt; ToOkActionResult&lt;TSource, TModel&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
     <dd><p>The result used by the operation.</p>
 </dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>routeName</code> <span class="xref">string</span></dt>
-    <dd><p>The route name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
+    <dd><p>The mapper used to transform values.</p>
 </dd>
     <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
     <dd><p>The action result mapper used by the operation.</p>
@@ -2113,13 +2006,16 @@ Class ResultActionExtensions
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dt><span class="xref">ActionResult</span>&lt;<span class="xref">ICollection</span>&lt;TModel&gt;&gt;</dt>
     <dd><p>The result of the operation.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The source type.</p>
+</dd>
     <dt><code>TModel</code></dt>
     <dd><p>The model type.</p>
 </dd>
@@ -2134,37 +2030,28 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToOkActionResult__2_BridgingIT_DevKit_Common_ResultPaged___0__BridgingIT_DevKit_Common_IMapper_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToOkActionResult``2(BridgingIT.DevKit.Common.ResultPaged{``0},BridgingIT.DevKit.Common.IMapper,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToOkActionResult&lt;TSource, TModel&gt;(ResultPaged&lt;TSource&gt;, IMapper, IActionResultMapper)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the to updated action result operation.</p>
+  <div class="markdown level1 summary"><p>Executes the to ok action result operation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToUpdatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;ResultPaged&lt;TModel&gt;&gt; ToOkActionResult&lt;TSource, TModel&gt;(this ResultPaged&lt;TSource&gt; result, IMapper mapper, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TSource&gt;</dt>
     <dd><p>The result used by the operation.</p>
 </dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
-    <dd><p>The action to invoke.</p>
-</dd>
-    <dt><code>actionName</code> <span class="xref">string</span></dt>
-    <dd><p>The action name used by the operation.</p>
-</dd>
-    <dt><code>controllerName</code> <span class="xref">string</span></dt>
-    <dd><p>The controller name used by the operation.</p>
-</dd>
-    <dt><code>routeValues</code> <span class="xref">object</span></dt>
-    <dd><p>The route values used by the operation.</p>
+    <dt><code>mapper</code> <a class="xref" href="BridgingIT.DevKit.Common.IMapper.html">IMapper</a></dt>
+    <dd><p>The mapper used to transform values.</p>
 </dd>
     <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
     <dd><p>The action result mapper used by the operation.</p>
@@ -2173,13 +2060,16 @@ Class ResultActionExtensions
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dt><span class="xref">ActionResult</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TModel&gt;&gt;</dt>
     <dd><p>The result of the operation.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The source type.</p>
+</dd>
     <dt><code>TModel</code></dt>
     <dd><p>The model type.</p>
 </dd>
@@ -2194,10 +2084,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result, TModel, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -2251,10 +2141,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result___0_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,``0,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result, TModel, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -2311,10 +2201,127 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to updated action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToUpdatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string routeName = null, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>routeName</code> <span class="xref">string</span></dt>
+    <dd><p>The route name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result_System_Action___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result,System.Action{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result, Action&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the to updated action result operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActionResult&lt;TModel&gt; ToUpdatedActionResult&lt;TModel&gt;(this Result result, Action&lt;TModel&gt; action, string actionName, string controllerName, object routeValues = null, IActionResultMapper actionResultMapper = null) where TModel : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd><p>The result used by the operation.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TModel&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>actionName</code> <span class="xref">string</span></dt>
+    <dd><p>The action name used by the operation.</p>
+</dd>
+    <dt><code>controllerName</code> <span class="xref">string</span></dt>
+    <dd><p>The controller name used by the operation.</p>
+</dd>
+    <dt><code>routeValues</code> <span class="xref">object</span></dt>
+    <dd><p>The route values used by the operation.</p>
+</dd>
+    <dt><code>actionResultMapper</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IActionResultMapper.html">IActionResultMapper</a></dt>
+    <dd><p>The action result mapper used by the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ActionResult</span>&lt;TModel&gt;</dt>
+    <dd><p>The result of the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TModel</code></dt>
+    <dd><p>The model type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -2365,10 +2372,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__1_BridgingIT_DevKit_Common_Result___0__System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``1(BridgingIT.DevKit.Common.Result{``0},System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TModel&gt;(Result&lt;TModel&gt;, string, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -2422,10 +2429,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, object, IActionResultMapper)</span>
   
   </h3>
 
@@ -2482,10 +2489,10 @@ Class ResultActionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultActionExtensions_ToUpdatedActionResult__2_BridgingIT_DevKit_Common_Result___0__BridgingIT_DevKit_Common_IMapper_System_String_System_String_System_Object_BridgingIT_DevKit_Presentation_Web_IActionResultMapper_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultActionExtensions.ToUpdatedActionResult``2(BridgingIT.DevKit.Common.Result{``0},BridgingIT.DevKit.Common.IMapper,System.String,System.String,System.Object,BridgingIT.DevKit.Presentation.Web.IActionResultMapper)">
-  ToUpdatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)
+    <span dir="auto">ToUpdatedActionResult&lt;TSource, TModel&gt;(Result&lt;TSource&gt;, IMapper, string, string, object, IActionResultMapper)</span>
   
   </h3>
 

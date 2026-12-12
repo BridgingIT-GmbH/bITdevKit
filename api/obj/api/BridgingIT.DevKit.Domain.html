@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -91,13 +97,18 @@
 Classes
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntity-2.html">ActiveEntity&lt;TEntity, TId&gt;</a></dt>
+      <dd><p>Abstract base class for entities implementing the Active Entity pattern, embedding CRUD and query operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityAnnotationsValidationBehavior-2.html">ActiveEntityAnnotationsValidationBehavior&lt;TEntity, TId&gt;</a></dt>
       <dd><p>A behavior that validates entities before insert, update, or delete operations using DataAnnotations attributes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityAuditStateBehaviorOptions.html">ActiveEntityAuditStateBehaviorOptions</a></dt>
-      <dd><p>Configuration options for the EntityAuditStateBehavior.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior-1.html">ActiveEntityAuditingBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Observes complete Active Entity operations and their lifecycle hooks without inferring commits or property deltas.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -106,8 +117,8 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityAuditingBehavior-1.html">ActiveEntityAuditingBehavior&lt;TEntity&gt;</a></dt>
-      <dd><p>Observes complete Active Entity operations and their lifecycle hooks without inferring commits or property deltas.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityAuditStateBehaviorOptions.html">ActiveEntityAuditStateBehaviorOptions</a></dt>
+      <dd><p>Configures ActiveEntity auditing and optional retention of deleted entities.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -117,7 +128,12 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBuilder-2.html">ActiveEntityBuilder&lt;TEntity, TId&gt;</a></dt>
-      <dd><p>Initializes a new instance of the ActiveEntityBuilder class.</p>
+      <dd><p>Builds the provider and behavior registrations for one Active Entity type.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBulkInsertNotSupportedError.html">ActiveEntityBulkInsertNotSupportedError</a></dt>
+      <dd><p>Indicates that the selected ActiveEntity context has no compatible native bulk inserter.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -127,7 +143,7 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder.html">ActiveEntityConfigurationBuilder</a></dt>
-      <dd><p>Provides a fluent API for configuring multiple Active Entity entities.</p>
+      <dd><p>Configures Active Entity types and defaults within one registration callback.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -136,19 +152,13 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.html">ActiveEntityConfigurator&lt;TEntity, TId&gt;</a></dt>
+      <dd><p>Configures the provider and behaviors for one Active Entity type.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfiguratorExtensions.html">ActiveEntityConfiguratorExtensions</a></dt>
       <dd><p>Extension methods for configuring validation behaviors in the Active Entity configuration.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.html">ActiveEntityConfigurator&lt;TEntity, TId&gt;</a></dt>
-      <dd><p>Initializes a new instance of the ActiveEntityEntityConfigurator class.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityContextScope.html">ActiveEntityContextScope</a></dt>
-      <dd><p>Manages execution of work that requires an ActiveEntityContext, creating a scoped context
-when one is not supplied and disposing its DI scope after use.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -170,6 +180,22 @@ and add them as properties here, rather than resolving them later to avoid scope
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityContextScope.html">ActiveEntityContextScope</a></dt>
+      <dd><p>Manages execution of work that requires an ActiveEntityContext, creating a scoped context
+when one is not supplied and disposing its DI scope after use.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.html">ActiveEntityDeletionPolicy</a></dt>
+      <dd><p>Describes the immutable deletion policy of one ActiveEntity operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDeletionScope.html">ActiveEntityDeletionScope</a></dt>
+      <dd><p>Associates a deletion policy with its provider for one asynchronous operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDescriptor.html">ActiveEntityDescriptor</a></dt>
       <dd><p>Describes an entity type that has been configured for ActiveEntity.</p>
 </dd>
@@ -180,8 +206,8 @@ and add them as properties here, rather than resolving them later to avoid scope
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishOptions.html">ActiveEntityDomainEventPublishOptions</a></dt>
-      <dd><p>Options for configuring domain event publishing behavior.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishingBehavior-2.html">ActiveEntityDomainEventPublishingBehavior&lt;TEntity, TId&gt;</a></dt>
+      <dd><p>Behavior that publishes domain events for an Active Entity using an <a class="xref" href="BridgingIT.DevKit.Domain.IDomainEventPublisher.html">IDomainEventPublisher</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -190,18 +216,8 @@ and add them as properties here, rather than resolving them later to avoid scope
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishingBehavior-2.html">ActiveEntityDomainEventPublishingBehavior&lt;TEntity, TId&gt;</a></dt>
-      <dd><p>Behavior that publishes domain events for an Active Entity using an <a class="xref" href="BridgingIT.DevKit.Domain.IDomainEventPublisher.html">IDomainEventPublisher</a>.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityInMemoryProviderOptionsBuilder-1.html">ActiveEntityInMemoryProviderOptionsBuilder&lt;TEntity&gt;</a></dt>
-      <dd><p>Builds active entity in memory provider options configuration.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityInMemoryProviderOptions-1.html">ActiveEntityInMemoryProviderOptions&lt;TEntity&gt;</a></dt>
-      <dd><p>Configures active entity in memory provider.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishOptions.html">ActiveEntityDomainEventPublishOptions</a></dt>
+      <dd><p>Options for configuring domain event publishing behavior.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -210,13 +226,23 @@ and add them as properties here, rather than resolving them later to avoid scope
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.html">ActiveEntityLoggingBehavior&lt;TEntity&gt;</a></dt>
-      <dd><p>Provides active entity logging behavior.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityInMemoryProviderOptions-1.html">ActiveEntityInMemoryProviderOptions&lt;TEntity&gt;</a></dt>
+      <dd><p>Configures active entity in memory provider.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.TypedLogger.html">ActiveEntityLoggingBehavior&lt;TEntity&gt;.TypedLogger</a></dt>
-      <dd><p>Gets the typed logger.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityInMemoryProviderOptionsBuilder-1.html">ActiveEntityInMemoryProviderOptionsBuilder&lt;TEntity&gt;</a></dt>
+      <dd><p>Builds active entity in memory provider options configuration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityInMemorySession.html">ActiveEntityInMemorySession</a></dt>
+      <dd><p>Shares an owned in-memory transaction across the providers in one service scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.html">ActiveEntityLoggingBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Logs ActiveEntity operation outcomes without recording entity values, filters, or exception messages.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -233,12 +259,23 @@ and add them as properties here, rather than resolving them later to avoid scope
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityQueryBase-2.html">ActiveEntityQueryBase&lt;TEntity, TId&gt;</a></dt>
       <dd><p>Provides a fluent DSL for building queries against an ActiveEntity entity.
 This DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.)
-and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a> or <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged&lt;T&gt;</a>.</p>
+and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a> or <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged&lt;T&gt;</a>.
+Each composition method returns a new query so the original can be reused.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityRegistry.html">ActiveEntityRegistry</a></dt>
       <dd><p>Records the entity types that were configured for ActiveEntity so that tooling such as dashboards can discover them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior-1.html">ActiveEntitySoftDeleteBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Selects standalone soft deletion through ISoftDeletable, without requiring auditing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehaviorOptions.html">ActiveEntitySoftDeleteBehaviorOptions</a></dt>
+      <dd><p>Configures standalone marker-based deletion without audit state.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -249,11 +286,6 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityValidatorBehaviorOptions.html">ActiveEntityValidatorBehaviorOptions</a></dt>
       <dd><p>Configuration options for the validation behavior, specifying when validation should apply.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntity-2.html">ActiveEntity&lt;TEntity, TId&gt;</a></dt>
-      <dd><p>Abstract base class for entities implementing the Active Entity pattern, embedding CRUD and query operations.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -384,11 +416,6 @@ This class allows adding, retrieving, and managing policy results by their type.
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.NotSpecification-1.html">NotSpecification&lt;T&gt;</a></dt>
-      <dd><p>Represents a specification that negates the result of another specification.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.NotifierDomainEventPublisher.html">NotifierDomainEventPublisher</a></dt>
       <dd><p>Represents a domain event publisher capable of sending domain events as notifications.</p>
 </dd>
@@ -399,6 +426,11 @@ This class allows adding, retrieving, and managing policy results by their type.
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.NotSpecification-1.html">NotSpecification&lt;T&gt;</a></dt>
+      <dd><p>Represents a specification that negates the result of another specification.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.OrSpecification-1.html">OrSpecification&lt;T&gt;</a></dt>
       <dd><p>Represents a specification that combines two specifications using a logical OR operation.</p>
 </dd>
@@ -406,6 +438,12 @@ This class allows adding, retrieving, and managing policy results by their type.
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ResultExtensions.html">ResultExtensions</a></dt>
       <dd><p>Provides value access for results returned by domain policies.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Specification-1.html">Specification&lt;T&gt;</a></dt>
+      <dd><p>Represents a specification pattern used to encapsulate domain-specific criteria
+that can be combined and evaluated against entities of type T.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -421,12 +459,6 @@ This class allows adding, retrieving, and managing policy results by their type.
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.SpecificationResolver.html">SpecificationResolver</a></dt>
       <dd><p>Provides methods to register, resolve, and manage specifications for entities. Used by the SpecificationBuilder to resolve specifications by name.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Specification-1.html">Specification&lt;T&gt;</a></dt>
-      <dd><p>Represents a specification pattern used to encapsulate domain-specific criteria
-that can be combined and evaluated against entities of type T.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -462,8 +494,18 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.html">IActiveEntityBulkInsertProvider&lt;TEntity&gt;</a></dt>
+      <dd><p>Exposes native bulk insertion on a provider bound to an ActiveEntity operation scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityConfigurator.html">IActiveEntityConfigurator</a></dt>
       <dd><p>Defines operations for i active entity configurator.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityDeletionPolicySource.html">IActiveEntityDeletionPolicySource</a></dt>
+      <dd><p>Exposes the deletion policy selected by an ActiveEntity behavior.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -472,8 +514,18 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior.html">IActiveEntityOperationBehavior</a></dt>
+      <dd><p>Wraps operations for the Active Entity types declared in an AddActiveEntity callback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior-1.html">IActiveEntityOperationBehavior&lt;TEntity&gt;</a></dt>
       <dd><p>Provides an optional execution wrapper around a complete Active Entity operation, including its lifecycle hooks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.html">IActiveEntityTransactionalBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Stages behavior changes in the same persistence operation as an ActiveEntity write.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -515,6 +567,11 @@ This interface ensures that policies can be checked for applicability and execut
     <h3 id="enums">
 Enums
 </h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDeletionKind.html">ActiveEntityDeletionKind</a></dt>
+      <dd><p>Identifies the state selected by an ActiveEntity deletion behavior.</p>
+</dd>
+    </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.ApplyOn.html">ApplyOn</a></dt>
       <dd><p>Specifies the operations on which validation should be applied.</p>

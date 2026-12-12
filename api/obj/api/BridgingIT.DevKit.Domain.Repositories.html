@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -113,8 +119,8 @@ and consumers to query or await readiness.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditStateBehaviorOptions.html">EntityBulkInserterAuditStateBehaviorOptions</a></dt>
-      <dd><p>Configures the audit identity written by <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditStateBehavior-1.html">EntityBulkInserterAuditStateBehavior&lt;TEntity&gt;</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditingBehavior-1.html">EntityBulkInserterAuditingBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Observes bulk insertion intent and returned counts without enumerating inputs or fabricating property deltas.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -123,8 +129,8 @@ and consumers to query or await readiness.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditingBehavior-1.html">EntityBulkInserterAuditingBehavior&lt;TEntity&gt;</a></dt>
-      <dd><p>Observes bulk insertion intent and returned counts without enumerating inputs or fabricating property deltas.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditStateBehaviorOptions.html">EntityBulkInserterAuditStateBehaviorOptions</a></dt>
+      <dd><p>Configures the audit identity written by <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.EntityBulkInserterAuditStateBehavior-1.html">EntityBulkInserterAuditStateBehavior&lt;TEntity&gt;</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -182,13 +188,13 @@ in the in-memory context.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptionsBuilder.html">FindOptionsBuilder</a></dt>
-      <dd><p>Builder class for creating FindOptions instances from FilterModel.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptions-1.html">FindOptions&lt;TEntity&gt;</a></dt>
+      <dd><p>Various options to specify the find operations for a repository.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptions-1.html">FindOptions&lt;TEntity&gt;</a></dt>
-      <dd><p>Various options to specify the find operations for a repository.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptionsBuilder.html">FindOptionsBuilder</a></dt>
+      <dd><p>Builder class for creating FindOptions instances from FilterModel.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -257,59 +263,24 @@ in the in-memory context.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.HierarchyOptionBuilder.html">HierarchyOptionBuilder</a></dt>
-      <dd><p>Builds hierarchy options from navigation-property paths.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.HierarchyOption-1.html">HierarchyOption&lt;TEntity&gt;</a></dt>
       <dd><p>Represents an option for including child entities in a query.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryContext-1.html">InMemoryContext&lt;TEntity&gt;</a></dt>
-      <dd><p>Represents in memory context.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.HierarchyOptionBuilder.html">HierarchyOptionBuilder</a></dt>
+      <dd><p>Builds hierarchy options from navigation-property paths.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryEntityIdGenerator-1.html">InMemoryEntityIdGenerator&lt;TEntity&gt;</a></dt>
-      <dd><p>Represents in memory entity id generator.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IncludeOption-1.html">IncludeOption&lt;TEntity&gt;</a></dt>
+      <dd><p>Represents an option for including related entities in a query (non-generic property version).
+Use this for string-based paths or when type-safe ThenInclude is not needed.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryOptionsBuilder-1.html">InMemoryRepositoryOptionsBuilder&lt;TEntity&gt;</a></dt>
-      <dd><p>Builds in memory repository options configuration.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryOptions-1.html">InMemoryRepositoryOptions&lt;TEntity&gt;</a></dt>
-      <dd><p>Configures in memory repository.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryWrapper-2.html">InMemoryRepositoryWrapper&lt;TEntity, TContext&gt;</a></dt>
-      <dd><p>Represents in memory repository wrapper.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryWrapper-3.html">InMemoryRepositoryWrapper&lt;TEntity, TDatabaseEntity, TContext&gt;</a></dt>
-      <dd><p>Represents in memory repository wrapper.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepository-1.html">InMemoryRepository&lt;TEntity&gt;</a></dt>
-      <dd><p>Represents an InMemoryRepository.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepository-2.html">InMemoryRepository&lt;TEntity, TDatabaseEntity&gt;</a></dt>
-      <dd><p>Represents in memory repository.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemorySequenceNumberGenerator.html">InMemorySequenceNumberGenerator</a></dt>
-      <dd><p>In-memory implementation of sequence number generator for testing purposes.
-Thread-safe and provides deterministic sequence generation.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IncludeOption-2.html">IncludeOption&lt;TEntity, TProperty&gt;</a></dt>
+      <dd><p>Represents an option for including related entities in a query with type-safe ThenInclude support.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -328,14 +299,49 @@ Thread-safe and provides deterministic sequence generation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IncludeOption-1.html">IncludeOption&lt;TEntity&gt;</a></dt>
-      <dd><p>Represents an option for including related entities in a query (non-generic property version).
-Use this for string-based paths or when type-safe ThenInclude is not needed.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryContext-1.html">InMemoryContext&lt;TEntity&gt;</a></dt>
+      <dd><p>Stores entities in memory by ID.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IncludeOption-2.html">IncludeOption&lt;TEntity, TProperty&gt;</a></dt>
-      <dd><p>Represents an option for including related entities in a query with type-safe ThenInclude support.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryEntityIdGenerator-1.html">InMemoryEntityIdGenerator&lt;TEntity&gt;</a></dt>
+      <dd><p>Represents in memory entity id generator.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepository-1.html">InMemoryRepository&lt;TEntity&gt;</a></dt>
+      <dd><p>Represents an InMemoryRepository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepository-2.html">InMemoryRepository&lt;TEntity, TDatabaseEntity&gt;</a></dt>
+      <dd><p>Represents in memory repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryOptions-1.html">InMemoryRepositoryOptions&lt;TEntity&gt;</a></dt>
+      <dd><p>Configures in memory repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryOptionsBuilder-1.html">InMemoryRepositoryOptionsBuilder&lt;TEntity&gt;</a></dt>
+      <dd><p>Builds in memory repository options configuration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryWrapper-2.html">InMemoryRepositoryWrapper&lt;TEntity, TContext&gt;</a></dt>
+      <dd><p>Represents in memory repository wrapper.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemoryRepositoryWrapper-3.html">InMemoryRepositoryWrapper&lt;TEntity, TDatabaseEntity, TContext&gt;</a></dt>
+      <dd><p>Represents in memory repository wrapper.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.InMemorySequenceNumberGenerator.html">InMemorySequenceNumberGenerator</a></dt>
+      <dd><p>In-memory implementation of sequence number generator for testing purposes.
+Thread-safe and provides deterministic sequence generation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -349,14 +355,14 @@ Use this for string-based paths or when type-safe ThenInclude is not needed.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOptionBuilder.html">OrderOptionBuilder</a></dt>
-      <dd><p>Provides functionality to build a list of <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOption-1.html">OrderOption&lt;TEntity&gt;</a>
-from a collection of <a class="xref" href="BridgingIT.DevKit.Common.FilterOrderCriteria.html">FilterOrderCriteria</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOption-1.html">OrderOption&lt;TEntity&gt;</a></dt>
+      <dd><p>Represents ordering options for querying entities from repositories.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOption-1.html">OrderOption&lt;TEntity&gt;</a></dt>
-      <dd><p>Represents ordering options for querying entities from repositories.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOptionBuilder.html">OrderOptionBuilder</a></dt>
+      <dd><p>Provides functionality to build a list of <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.OrderOption-1.html">OrderOption&lt;TEntity&gt;</a>
+from a collection of <a class="xref" href="BridgingIT.DevKit.Common.FilterOrderCriteria.html">FilterOrderCriteria</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -382,13 +388,13 @@ from a collection of <a class="xref" href="BridgingIT.DevKit.Common.FilterOrderC
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditOptions.html">RepositoryAuditOptions</a></dt>
-      <dd><p>Selects meaningful repository reads after explicit local audit behavior registration.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditingBehavior-1.html">RepositoryAuditingBehavior&lt;TEntity&gt;</a></dt>
+      <dd><p>Records selected repository boundaries without inferring property changes or transaction commits.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditStateBehaviorOptions.html">RepositoryAuditStateBehaviorOptions</a></dt>
-      <dd><p>Configures repository audit state behavior.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditOptions.html">RepositoryAuditOptions</a></dt>
+      <dd><p>Selects meaningful repository reads after explicit local audit behavior registration.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -409,8 +415,8 @@ from a collection of <a class="xref" href="BridgingIT.DevKit.Common.FilterOrderC
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditingBehavior-1.html">RepositoryAuditingBehavior&lt;TEntity&gt;</a></dt>
-      <dd><p>Records selected repository boundaries without inferring property changes or transaction commits.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryAuditStateBehaviorOptions.html">RepositoryAuditStateBehaviorOptions</a></dt>
+      <dd><p>Configures repository audit state behavior.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -570,14 +576,7 @@ from a collection of <a class="xref" href="BridgingIT.DevKit.Common.FilterOrderC
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositorySoftDeleteBehavior-1.html">RepositorySoftDeleteBehavior&lt;TEntity&gt;</a></dt>
-      <dd><p>Decorates an <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IGenericRepository-1.html">IGenericRepository&lt;TEntity&gt;</a>.</p>
-<p>
-    .-----------.
-    | Decorator |
-    .-----------.        .------------.
-    `------------&gt; | decoratee  |
-    (forward)    .------------.
-</p>
+      <dd><p>Retains deleted entities through <a class="xref" href="BridgingIT.DevKit.Domain.Model.ISoftDeletable.html">ISoftDeletable</a> and optionally hides them from reads.</p>
 </dd>
     </dl>
     <dl class="jumplist">

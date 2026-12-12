@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GeoCoordinate | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GeoCoordinate | bITdevKit API Reference ">
+      
+      <meta name="description" content="Represents a finite latitude and longitude pair in degrees.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate">
+
+
+
+  <h1 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate" class="text-break">
+    <span dir="auto">Class GeoCoordinate</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Domain.html">Domain</a>.<a class="xref" href="BridgingIT.DevKit.Domain.Model.html">Model</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents a finite latitude and longitude pair in degrees.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonFactory(new string[] { &quot;Latitude&quot;, &quot;Longitude&quot; })]
+public sealed class GeoCoordinate : ValueObject</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html">ValueObject</a></div>
+      <div><span class="xref">GeoCoordinate</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html#BridgingIT_DevKit_Domain_Model_ValueObject_Equals_BridgingIT_DevKit_Domain_Model_ValueObject_">ValueObject.Equals(ValueObject)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html#BridgingIT_DevKit_Domain_Model_ValueObject_Equals_System_Object_">ValueObject.Equals(object)</a>
+    </div>
+  </dd></dl>
+
+
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_examples">Examples</h2>
+  <pre><code class="lang-csharp">var location = GeoCoordinate.FromDegrees(52.52, 13.405);</code></pre>
+
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Coordinates retain their precision. Equality compares coordinate components without geographic rounding.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Latitude_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Latitude*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Latitude" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Latitude">
+    <span dir="auto">Latitude</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets latitude in degrees, between -90 and 90 inclusive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Latitude { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Latitude_examples">Examples</h4>
+  <pre><code class="lang-csharp">var latitude = location.Latitude;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Longitude_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Longitude*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Longitude" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Longitude">
+    <span dir="auto">Longitude</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets longitude in degrees, between -180 and 180 inclusive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Longitude { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Longitude_examples">Examples</h4>
+  <pre><code class="lang-csharp">var longitude = location.Longitude;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Create_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Create*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Create_System_Double_System_Double_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.Create(System.Double,System.Double)">
+    <span dir="auto">Create(double, double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a coordinate from valid finite degree values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;GeoCoordinate&gt; Create(double latitude, double longitude)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>latitude</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>longitude</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Model.GeoCoordinate.html">GeoCoordinate</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_Create_System_Double_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">var location = GeoCoordinate.Create(52.52, 13.405);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_FromDegrees_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.FromDegrees*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_FromDegrees_System_Double_System_Double_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.FromDegrees(System.Double,System.Double)">
+    <span dir="auto">FromDegrees(double, double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a coordinate with explicitly named degree units.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;GeoCoordinate&gt; FromDegrees(double latitude, double longitude)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>latitude</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>longitude</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Model.GeoCoordinate.html">GeoCoordinate</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_FromDegrees_System_Double_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">var location = GeoCoordinate.FromDegrees(52.52, 13.405);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.GetAtomicValues*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.GetAtomicValues">
+    <span dir="auto">GetAtomicValues()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the atomic values of the properties important for the equality.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override IEnumerable&lt;object&gt; GetAtomicValues()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;<span class="xref">object</span>&gt;</dt>
+    <dd><p>A collection of objects representing the atomic values of the properties.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_GetHashCode" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Combines latitude followed by longitude into a hash code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_GetHashCode_examples">Examples</h4>
+  <pre><code class="lang-csharp">var unique = locations.ToHashSet();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_ToString_" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_ToString" data-uid="BridgingIT.DevKit.Domain.Model.GeoCoordinate.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns both degree values in invariant round-trip format.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_GeoCoordinate_ToString_examples">Examples</h4>
+  <pre><code class="lang-csharp">var text = location.ToString();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_CalculatedHolidayProvider" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider" class="text-break">
-Class CalculatedHolidayProvider  
+    <span dir="auto">Class CalculatedHolidayProvider</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -142,21 +149,19 @@ Class CalculatedHolidayProvider
 
   <h2 id="BridgingIT_DevKit_Common_CalculatedHolidayProvider_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var provider = new CalculatedHolidayProvider([new CalculatedHoliday(&quot;Easter&quot;, HolidayCalculations.GregorianEasterSunday)]);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var provider = new CalculatedHolidayProvider([new CalculatedHoliday("Easter", HolidayCalculations.GregorianEasterSunday)]);</code></pre>
+</example>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHolidayProvider__ctor_" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHolidayProvider__ctor_" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHolidayProvider__ctor_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_CalculatedHoliday__" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.#ctor(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.CalculatedHoliday})">
-  CalculatedHolidayProvider(IEnumerable&lt;CalculatedHoliday&gt;)
+    <span dir="auto">CalculatedHolidayProvider(IEnumerable&lt;CalculatedHoliday&gt;)</span>
   
   </h3>
 
@@ -183,11 +188,9 @@ Class CalculatedHolidayProvider
 
   <h4 class="section" id="BridgingIT_DevKit_Common_CalculatedHolidayProvider__ctor_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_CalculatedHoliday___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var provider = new CalculatedHolidayProvider([new CalculatedHoliday(&quot;Easter&quot;, HolidayCalculations.GregorianEasterSunday)]);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var provider = new CalculatedHolidayProvider([new CalculatedHoliday("Easter", HolidayCalculations.GregorianEasterSunday)]);</code></pre>
+</example>
+</div>
 
 
 
@@ -196,10 +199,10 @@ Class CalculatedHolidayProvider
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_CalculatedHolidayProvider_GetHolidays_" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.GetHolidays*"></a>
+  <a id="BridgingIT_DevKit_Common_CalculatedHolidayProvider_GetHolidays_" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.GetHolidays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_CalculatedHolidayProvider_GetHolidays_System_Int32_" data-uid="BridgingIT.DevKit.Common.CalculatedHolidayProvider.GetHolidays(System.Int32)">
-  GetHolidays(int)
+    <span dir="auto">GetHolidays(int)</span>
   
   </h3>
 
@@ -233,11 +236,9 @@ Class CalculatedHolidayProvider
 
   <h4 class="section" id="BridgingIT_DevKit_Common_CalculatedHolidayProvider_GetHolidays_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var holidays = provider.GetHolidays(2026);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var holidays = provider.GetHolidays(2026);</code></pre>
+</example>
+</div>
 
 
 

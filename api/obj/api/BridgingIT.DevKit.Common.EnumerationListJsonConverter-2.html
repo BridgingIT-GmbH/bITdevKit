@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_EnumerationListJsonConverter_2" data-uid="BridgingIT.DevKit.Common.EnumerationListJsonConverter`2" class="text-break">
-Class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt;  
+    <span dir="auto">Class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -98,7 +105,7 @@ Class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt;
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt; : EnumerationListJsonConverter&lt;TEnumeration, int, TValue&gt; where TEnumeration : IEnumeration&lt;TValue&gt; where TValue : IComparable</code></pre>
+    <pre><code class="lang-csharp hljs">public class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt; : EnumerationListJsonConverter&lt;TEnumeration, int, TValue&gt; where TEnumeration : IEnumeration&lt;TValue&gt;</code></pre>
   </div>
 
 
@@ -153,6 +160,9 @@ Class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt;
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Common_EnumerationListJsonConverter_2_examples">Examples</h2>
+  <pre><code class="lang-csharp">options.Converters.Add(new EnumerationListJsonConverter&lt;ApprovalTier, SupplierTerms&gt;());</code></pre>
+
 
 
 
@@ -160,10 +170,10 @@ Class EnumerationListJsonConverter&lt;TEnumeration, TValue&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_EnumerationListJsonConverter_2__ctor_" data-uid="BridgingIT.DevKit.Common.EnumerationListJsonConverter`2.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_EnumerationListJsonConverter_2__ctor_" data-uid="BridgingIT.DevKit.Common.EnumerationListJsonConverter`2.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_EnumerationListJsonConverter_2__ctor" data-uid="BridgingIT.DevKit.Common.EnumerationListJsonConverter`2.#ctor">
-  EnumerationListJsonConverter()
+    <span dir="auto">EnumerationListJsonConverter()</span>
   
   </h3>
 

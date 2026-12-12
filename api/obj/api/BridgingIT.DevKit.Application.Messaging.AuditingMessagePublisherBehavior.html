@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior" class="text-break">
-Class AuditingMessagePublisherBehavior  
+    <span dir="auto">Class AuditingMessagePublisherBehavior</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -133,10 +140,10 @@ Class AuditingMessagePublisherBehavior
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior__ctor_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior__ctor_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.#ctor(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)">
-  AuditingMessagePublisherBehavior(IServiceScopeFactory)
+    <span dir="auto">AuditingMessagePublisherBehavior(IServiceScopeFactory)</span>
   
   </h3>
 
@@ -172,52 +179,10 @@ Class AuditingMessagePublisherBehavior
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.PublishDeferredAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_BridgingIT_DevKit_Common_IMessage_System_Func_System_Threading_Tasks_Task__" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.PublishDeferredAsync(BridgingIT.DevKit.Common.IMessage,System.Func{System.Threading.Tasks.Task})">
-  PublishDeferredAsync(IMessage, Func&lt;Task&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Owns one independent deferred transport attempt while preserving the original protected admission link.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Task PublishDeferredAsync(IMessage message, Func&lt;Task&gt; next)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>message</code> <a class="xref" href="BridgingIT.DevKit.Common.IMessage.html">IMessage</a></dt>
-    <dd></dd>
-    <dt><code>next</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_BridgingIT_DevKit_Common_IMessage_System_Func_System_Threading_Tasks_Task___examples">Examples</h4>
-  <pre><code class="lang-csharp">await auditing.PublishDeferredAsync(message, () =&gt; broker.Publish(message, cancellationToken));</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_Publish_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.Publish*"></a>
+  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_Publish_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.Publish*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_Publish__1___0_System_Threading_CancellationToken_BridgingIT_DevKit_Application_Messaging_MessagePublisherDelegate_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.Publish``1(``0,System.Threading.CancellationToken,BridgingIT.DevKit.Application.Messaging.MessagePublisherDelegate)">
-  Publish&lt;TMessage&gt;(TMessage, CancellationToken, MessagePublisherDelegate)
+    <span dir="auto">Publish&lt;TMessage&gt;(TMessage, CancellationToken, MessagePublisherDelegate)</span>
   
   </h3>
 
@@ -259,6 +224,48 @@ Class AuditingMessagePublisherBehavior
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.PublishDeferredAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_BridgingIT_DevKit_Common_IMessage_System_Func_System_Threading_Tasks_Task__" data-uid="BridgingIT.DevKit.Application.Messaging.AuditingMessagePublisherBehavior.PublishDeferredAsync(BridgingIT.DevKit.Common.IMessage,System.Func{System.Threading.Tasks.Task})">
+    <span dir="auto">PublishDeferredAsync(IMessage, Func&lt;Task&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Owns one independent deferred transport attempt while preserving the original protected admission link.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task PublishDeferredAsync(IMessage message, Func&lt;Task&gt; next)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <a class="xref" href="BridgingIT.DevKit.Common.IMessage.html">IMessage</a></dt>
+    <dd></dd>
+    <dt><code>next</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Messaging_AuditingMessagePublisherBehavior_PublishDeferredAsync_BridgingIT_DevKit_Common_IMessage_System_Func_System_Threading_Tasks_Task___examples">Examples</h4>
+  <pre><code class="lang-csharp">await auditing.PublishDeferredAsync(message, () =&gt; broker.Publish(message, cancellationToken));</code></pre>
 
 
 

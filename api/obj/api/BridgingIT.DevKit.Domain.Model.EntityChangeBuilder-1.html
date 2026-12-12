@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1" class="text-break">
-Class EntityChangeBuilder&lt;TEntity&gt;  
+    <span dir="auto">Class EntityChangeBuilder&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -133,10 +140,10 @@ Class EntityChangeBuilder&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1__ctor__0_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.#ctor(`0)">
-  EntityChangeBuilder(TEntity)
+    <span dir="auto">EntityChangeBuilder(TEntity)</span>
   
   </h3>
 
@@ -172,10 +179,62 @@ Class EntityChangeBuilder&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``0,System.Collections.Generic.IEqualityComparer{``0})">
+    <span dir="auto">Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TItem, IEqualityComparer&lt;TItem&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues an operation to add an item to a collection property.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TItem item, IEqualityComparer&lt;TItem&gt; comparer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>item</code> <span class="xref">TItem</span></dt>
+    <dd></dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var address = new Address("123 Main St", "New York");
+return this.Change()
+    .Add(p =&gt; p.Addresses, address)
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},BridgingIT.DevKit.Common.Result{``0},System.Collections.Generic.IEqualityComparer{``0})">
-  Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TItem&gt;, IEqualityComparer&lt;TItem&gt;)
+    <span dir="auto">Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TItem&gt;, IEqualityComparer&lt;TItem&gt;)</span>
   
   </h3>
 
@@ -226,10 +285,10 @@ return this.Change()
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{`0,BridgingIT.DevKit.Common.Result{``0}},System.Collections.Generic.IEqualityComparer{``0})">
-  Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TItem&gt;&gt;, IEqualityComparer&lt;TItem&gt;)
+    <span dir="auto">Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TItem&gt;&gt;, IEqualityComparer&lt;TItem&gt;)</span>
   
   </h3>
 
@@ -279,62 +338,10 @@ If the computed Result is a Failure, the transaction stops and returns that fail
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Add``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``0,System.Collections.Generic.IEqualityComparer{``0})">
-  Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TItem, IEqualityComparer&lt;TItem&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues an operation to add an item to a collection property.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Add&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TItem item, IEqualityComparer&lt;TItem&gt; comparer = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>item</code> <span class="xref">TItem</span></dt>
-    <dd></dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Add__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">var address = new Address("123 Main St", "New York");
-return this.Change()
-    .Add(p =&gt; p.Addresses, address)
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Apply*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Apply*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Apply">
-  Apply()
+    <span dir="auto">Apply()</span>
   
   </h3>
 
@@ -370,10 +377,10 @@ Steps:
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_System_Func__0_System_Boolean__BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check(System.Func{`0,System.Boolean},BridgingIT.DevKit.Common.IResultError)">
-  Check(Func&lt;TEntity, bool&gt;, IResultError)
+    <span dir="auto">Check(Func&lt;TEntity, bool&gt;, IResultError)</span>
   
   </h3>
 
@@ -417,10 +424,10 @@ If the predicate returns false, the transaction aborts with an error.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Check_System_Func__0_System_Boolean__System_String_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Check(System.Func{`0,System.Boolean},System.String)">
-  Check(Func&lt;TEntity, bool&gt;, string)
+    <span dir="auto">Check(Func&lt;TEntity, bool&gt;, string)</span>
   
   </h3>
 
@@ -464,10 +471,10 @@ If the predicate returns false, the transaction aborts with an error.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Clear_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Clear*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Clear_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Clear*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Clear__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Clear``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}})">
-  Clear&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;)
+    <span dir="auto">Clear&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;)</span>
   
   </h3>
 
@@ -512,10 +519,10 @@ If the predicate returns false, the transaction aborts with an error.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_System_Func__0_System_Boolean__BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure(System.Func{`0,System.Boolean},BridgingIT.DevKit.Common.IResultError)">
-  Ensure(Func&lt;TEntity, bool&gt;, IResultError)
+    <span dir="auto">Ensure(Func&lt;TEntity, bool&gt;, IResultError)</span>
   
   </h3>
 
@@ -557,10 +564,10 @@ If the predicate returns false, the transaction aborts with an error.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Ensure_System_Func__0_System_Boolean__System_String_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Ensure(System.Func{`0,System.Boolean},System.String)">
-  Ensure(Func&lt;TEntity, bool&gt;, string)
+    <span dir="auto">Ensure(Func&lt;TEntity, bool&gt;, string)</span>
   
   </h3>
 
@@ -602,10 +609,10 @@ If the predicate returns false, the transaction aborts with an error.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_System_Action__0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute(System.Action{`0})">
-  Execute(Action&lt;TEntity&gt;)
+    <span dir="auto">Execute(Action&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -645,10 +652,10 @@ If the action throws an unhandled exception, the transaction stops and returns a
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Execute_System_Func_BridgingIT_DevKit_Common_Result__0__BridgingIT_DevKit_Common_Result__0___" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Execute(System.Func{BridgingIT.DevKit.Common.Result{`0},BridgingIT.DevKit.Common.Result{`0}})">
-  Execute(Func&lt;Result&lt;TEntity&gt;, Result&lt;TEntity&gt;&gt;)
+    <span dir="auto">Execute(Func&lt;Result&lt;TEntity&gt;, Result&lt;TEntity&gt;&gt;)</span>
   
   </h3>
 
@@ -706,10 +713,10 @@ return this.Change()
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_OnChanged_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.OnChanged*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_OnChanged_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.OnChanged*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_OnChanged_System_Action__0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.OnChanged(System.Action{`0})">
-  OnChanged(Action&lt;TEntity&gt;)
+    <span dir="auto">OnChanged(Action&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -749,147 +756,10 @@ return this.Change()
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterEnsureSingle*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_System_Boolean_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterEnsureSingle(System.Boolean)">
-  RegisterEnsureSingle(bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Specifies whether to replace existing domain events of the same type.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RegisterEnsureSingle(bool replace = true)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>replace</code> <span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_System_Boolean__examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .RegisterEnsureSingle(false)  // Keep all events, don't replace
-    .Set(p =&gt; p.Status, newStatus)
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterNoEvents*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_System_Boolean_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterNoEvents(System.Boolean)">
-  RegisterNoEvents(bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Specifies that no domain events should be registered when changes are applied.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RegisterNoEvents(bool noEvents = true)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>noEvents</code> <span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_System_Boolean__examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .RegisterNoEvents()  // Silent update, no events
-    .Set(p =&gt; p.LastLoginAt, DateTime.UtcNow)
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0_BridgingIT_DevKit_Domain_Model_EntityChangeContext___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register``1(System.Func{`0,BridgingIT.DevKit.Domain.Model.EntityChangeContext,``0})">
-  Register&lt;TEvent&gt;(Func&lt;TEntity, EntityChangeContext, TEvent&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues a custom domain event to be registered at Apply() end if changes occur.
-Note: This will throw an InvalidOperationException at runtime if the entity does not implement IAggregateRoot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Register&lt;TEvent&gt;(Func&lt;TEntity, EntityChangeContext, TEvent&gt; eventFactory) where TEvent : IDomainEvent</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>eventFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeContext.html">EntityChangeContext</a>, TEvent&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TEvent</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0_BridgingIT_DevKit_Domain_Model_EntityChangeContext___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(p =&gt; p.Email, newEmail)
-    .Register((p, ctx) =&gt; new EmailChangedEvent(
-        ctx.GetOldValue&lt;string&gt;(nameof(Email)),
-        p.Email))
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register``1(System.Func{`0,``0})">
-  Register&lt;TEvent&gt;(Func&lt;TEntity, TEvent&gt;)
+    <span dir="auto">Register&lt;TEvent&gt;(Func&lt;TEntity, TEvent&gt;)</span>
   
   </h3>
 
@@ -936,10 +806,10 @@ Note: This will throw an InvalidOperationException at runtime if the entity does
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0___0__BridgingIT_DevKit_Domain_Model_IAggregateRoot_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register``1(System.Func{`0,``0},BridgingIT.DevKit.Domain.Model.IAggregateRoot)">
-  Register&lt;TEvent&gt;(Func&lt;TEntity, TEvent&gt;, IAggregateRoot)
+    <span dir="auto">Register&lt;TEvent&gt;(Func&lt;TEntity, TEvent&gt;, IAggregateRoot)</span>
   
   </h3>
 
@@ -988,10 +858,400 @@ Note: This will throw an InvalidOperationException at runtime if the entity does
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0_BridgingIT_DevKit_Domain_Model_EntityChangeContext___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Register``1(System.Func{`0,BridgingIT.DevKit.Domain.Model.EntityChangeContext,``0})">
+    <span dir="auto">Register&lt;TEvent&gt;(Func&lt;TEntity, EntityChangeContext, TEvent&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a custom domain event to be registered at Apply() end if changes occur.
+Note: This will throw an InvalidOperationException at runtime if the entity does not implement IAggregateRoot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Register&lt;TEvent&gt;(Func&lt;TEntity, EntityChangeContext, TEvent&gt; eventFactory) where TEvent : IDomainEvent</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>eventFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeContext.html">EntityChangeContext</a>, TEvent&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEvent</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Register__1_System_Func__0_BridgingIT_DevKit_Domain_Model_EntityChangeContext___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(p =&gt; p.Email, newEmail)
+    .Register((p, ctx) =&gt; new EmailChangedEvent(
+        ctx.GetOldValue&lt;string&gt;(nameof(Email)),
+        p.Email))
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterEnsureSingle*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_System_Boolean_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterEnsureSingle(System.Boolean)">
+    <span dir="auto">RegisterEnsureSingle(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies whether to replace existing domain events of the same type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RegisterEnsureSingle(bool replace = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>replace</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterEnsureSingle_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .RegisterEnsureSingle(false)  // Keep all events, don't replace
+    .Set(p =&gt; p.Status, newStatus)
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterNoEvents*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_System_Boolean_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RegisterNoEvents(System.Boolean)">
+    <span dir="auto">RegisterNoEvents(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies that no domain events should be registered when changes are applied.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RegisterNoEvents(bool noEvents = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>noEvents</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RegisterNoEvents_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .RegisterNoEvents()  // Silent update, no events
+    .Set(p =&gt; p.LastLoginAt, DateTime.UtcNow)
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``0,System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TItem, IEqualityComparer&lt;TItem&gt;, string, IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property.
+Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TItem item, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>item</code> <span class="xref">TItem</span></dt>
+    <dd><p>The item to remove.</p>
+</dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
+    <dd><p>Optional equality comparer for item comparison.</p>
+</dd>
+    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
+    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd><p>Optional structured error returned when the item is not found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Remove(p =&gt; p.Addresses, oldAddress, errorMessage: "Address not found")
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},BridgingIT.DevKit.Common.Result{``0},System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TItem&gt;, IEqualityComparer&lt;TItem&gt;, string, IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property using a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
+If the Result is a Failure, the entire transaction will fail when <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html#BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply">Apply()</a> is called.
+Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Result&lt;TItem&gt; result, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TItem&gt;</dt>
+    <dd><p>Result containing the item to remove.</p>
+</dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
+    <dd><p>Optional equality comparer for item comparison.</p>
+</dd>
+    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
+    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd><p>Optional structured error returned when the item is not found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
+  <pre><code class="lang-csharp">var addressResult = FindAddressById(addressId);
+return this.Change()
+    .Remove(p =&gt; p.Addresses, addressResult, errorMessage: "Address not found")
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveBy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{`0,BridgingIT.DevKit.Common.Result{``0}},System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">RemoveBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TItem&gt;&gt;, IEqualityComparer&lt;TItem&gt;, string, IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property using a function that returns a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
+If the computed Result is a Failure, the transaction stops and returns that failure.
+Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RemoveBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TEntity, Result&lt;TItem&gt;&gt; itemFactory, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>itemFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TItem&gt;&gt;</dt>
+    <dd><p>Function that returns a Result containing the item to remove.</p>
+</dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
+    <dd><p>Optional equality comparer for item comparison.</p>
+</dd>
+    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
+    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd><p>Optional structured error returned when the item is not found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Remove(p =&gt; p.Addresses, p =&gt; p.FindAddressById(addressId), errorMessage: "Address not found")
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``1,System.Collections.Generic.IEqualityComparer{``1},System.String,BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, IEqualityComparer&lt;TId&gt;, string, IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection by its ID.
+The item type must implement <a class="xref" href="BridgingIT.DevKit.Domain.Model.IEntity-1.html">IEntity&lt;TId&gt;</a>.
+Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if no item with the specified ID is found.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TId id, IEqualityComparer&lt;TId&gt; comparer = null, string errorMessage = null, IResultError error = null) where TItem : IEntity&lt;TId&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>id</code> <span class="xref">TId</span></dt>
+    <dd><p>The ID of the item to remove.</p>
+</dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TId&gt;</dt>
+    <dd><p>Optional equality comparer for ID comparison.</p>
+</dd>
+    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
+    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd><p>Optional structured error returned when the item is not found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd><p>The type of items in the collection. Must implement IEntity{TId}.</p>
+</dd>
+    <dt><code>TId</code></dt>
+    <dd><p>The type of the entity ID.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .RemoveById(e =&gt; e.Addresses, addressId, errorMessage: "Address not found")
+    .Register(e =&gt; new CustomerUpdatedDomainEvent(e))
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___1__System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},BridgingIT.DevKit.Common.Result{``1},System.Collections.Generic.IEqualityComparer{``1},System.String,BridgingIT.DevKit.Common.IResultError)">
-  RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TId&gt;, IEqualityComparer&lt;TId&gt;, string, IResultError)
+    <span dir="auto">RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TId&gt;, IEqualityComparer&lt;TId&gt;, string, IResultError)</span>
   
   </h3>
 
@@ -1056,10 +1316,10 @@ return this.Change()
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___1___System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{`0,BridgingIT.DevKit.Common.Result{``1}},System.Collections.Generic.IEqualityComparer{``1},System.String,BridgingIT.DevKit.Common.IResultError)">
-  RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TId&gt;&gt;, IEqualityComparer&lt;TId&gt;, string, IResultError)
+    <span dir="auto">RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TId&gt;&gt;, IEqualityComparer&lt;TId&gt;, string, IResultError)</span>
   
   </h3>
 
@@ -1123,263 +1383,10 @@ Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundEr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``1,System.Collections.Generic.IEqualityComparer{``1},System.String,BridgingIT.DevKit.Common.IResultError)">
-  RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, IEqualityComparer&lt;TId&gt;, string, IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection by its ID.
-The item type must implement <a class="xref" href="BridgingIT.DevKit.Domain.Model.IEntity-1.html">IEntity&lt;TId&gt;</a>.
-Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if no item with the specified ID is found.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RemoveById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TId id, IEqualityComparer&lt;TId&gt; comparer = null, string errorMessage = null, IResultError error = null) where TItem : IEntity&lt;TId&gt;</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>id</code> <span class="xref">TId</span></dt>
-    <dd><p>The ID of the item to remove.</p>
-</dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TId&gt;</dt>
-    <dd><p>Optional equality comparer for ID comparison.</p>
-</dd>
-    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
-    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
-</dd>
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd><p>Optional structured error returned when the item is not found.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd><p>The type of items in the collection. Must implement IEntity{TId}.</p>
-</dd>
-    <dt><code>TId</code></dt>
-    <dd><p>The type of the entity ID.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Collections_Generic_IEqualityComparer___1__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .RemoveById(e =&gt; e.Addresses, addressId, errorMessage: "Address not found")
-    .Register(e =&gt; new CustomerUpdatedDomainEvent(e))
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveBy*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.RemoveBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{`0,BridgingIT.DevKit.Common.Result{``0}},System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
-  RemoveBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TEntity, Result&lt;TItem&gt;&gt;, IEqualityComparer&lt;TItem&gt;, string, IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property using a function that returns a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
-If the computed Result is a Failure, the transaction stops and returns that failure.
-Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; RemoveBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TEntity, Result&lt;TItem&gt;&gt; itemFactory, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>itemFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TItem&gt;&gt;</dt>
-    <dd><p>Function that returns a Result containing the item to remove.</p>
-</dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
-    <dd><p>Optional equality comparer for item comparison.</p>
-</dd>
-    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
-    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
-</dd>
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd><p>Optional structured error returned when the item is not found.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_RemoveBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Remove(p =&gt; p.Addresses, p =&gt; p.FindAddressById(addressId), errorMessage: "Address not found")
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},BridgingIT.DevKit.Common.Result{``0},System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
-  Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Result&lt;TItem&gt;, IEqualityComparer&lt;TItem&gt;, string, IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property using a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
-If the Result is a Failure, the entire transaction will fail when <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html#BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply">Apply()</a> is called.
-Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Result&lt;TItem&gt; result, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TItem&gt;</dt>
-    <dd><p>Result containing the item to remove.</p>
-</dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
-    <dd><p>Optional equality comparer for item comparison.</p>
-</dd>
-    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
-    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
-</dd>
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd><p>Optional structured error returned when the item is not found.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
-  <pre><code class="lang-csharp">var addressResult = FindAddressById(addressId);
-return this.Change()
-    .Remove(p =&gt; p.Addresses, addressResult, errorMessage: "Address not found")
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Remove``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``0,System.Collections.Generic.IEqualityComparer{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
-  Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TItem, IEqualityComparer&lt;TItem&gt;, string, IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues an operation to remove an item from a collection property.
-Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundError.html">NotFoundError</a> if the item is not found in the collection.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Remove&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, TItem item, IEqualityComparer&lt;TItem&gt; comparer = null, string errorMessage = null, IResultError error = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>item</code> <span class="xref">TItem</span></dt>
-    <dd><p>The item to remove.</p>
-</dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TItem&gt;</dt>
-    <dd><p>Optional equality comparer for item comparison.</p>
-</dd>
-    <dt><code>errorMessage</code> <span class="xref">string</span></dt>
-    <dd><p>Optional custom error message when item is not found. If null, uses default message.</p>
-</dd>
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd><p>Optional structured error returned when the item is not found.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Remove__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______0_System_Collections_Generic_IEqualityComparer___0__System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Remove(p =&gt; p.Addresses, oldAddress, errorMessage: "Address not found")
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_System_Func__0_BridgingIT_DevKit_Common_Result__0___" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set(System.Func{`0,BridgingIT.DevKit.Common.Result{`0}})">
-  Set(Func&lt;TEntity, Result&lt;TEntity&gt;&gt;)
+    <span dir="auto">Set(Func&lt;TEntity, Result&lt;TEntity&gt;&gt;)</span>
   
   </h3>
 
@@ -1419,10 +1426,10 @@ If the Result is a Failure, the transaction stops and returns that failure.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_System_Func__0_BridgingIT_DevKit_Common_Result__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set(System.Func{`0,BridgingIT.DevKit.Common.Result})">
-  Set(Func&lt;TEntity, Result&gt;)
+    <span dir="auto">Set(Func&lt;TEntity, Result&gt;)</span>
   
   </h3>
 
@@ -1463,10 +1470,438 @@ If the Result is a Failure, the transaction stops and returns that failure.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0_____0_System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},``0,System.Collections.Generic.IEqualityComparer{``0})">
+    <span dir="auto">Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, TValue, IEqualityComparer&lt;TValue&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a property change with a direct value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, TValue newValue, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>newValue</code> <span class="xref">TValue</span></dt>
+    <dd></dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0_____0_System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(p =&gt; p.FirstName, "John")
+    .Set(p =&gt; p.Age, 30)
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Common.Result{``0},System.Collections.Generic.IEqualityComparer{``0})">
+    <span dir="auto">Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Result&lt;TValue&gt;, IEqualityComparer&lt;TValue&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a property change using a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
+If the Result is a Failure, the entire transaction will fail when <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html#BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply">Apply()</a> is called.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Result&lt;TValue&gt; result, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var emailResult = EmailAddress.Create(emailString);
+return this.Change()
+    .Set(p =&gt; p.Email, emailResult)  // Transaction fails if emailResult is failure
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0___0__System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Func{`0,``0},System.Collections.Generic.IEqualityComparer{``0})">
+    <span dir="auto">Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Func&lt;TEntity, TValue&gt;, IEqualityComparer&lt;TValue&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a property change with a computed value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Func&lt;TEntity, TValue&gt; valueFactory, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>valueFactory</code> <span class="xref">Func</span>&lt;TEntity, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0___0__System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(p =&gt; p.FullName, p =&gt; $"{p.FirstName} {p.LastName}")
+    .Set(p =&gt; p.UpdatedAt, _ =&gt; DateTime.UtcNow)
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Func{`0,BridgingIT.DevKit.Common.Result{``0}},System.Collections.Generic.IEqualityComparer{``0})">
+    <span dir="auto">Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Func&lt;TEntity, Result&lt;TValue&gt;&gt;, IEqualityComparer&lt;TValue&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a property change using a function that returns a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Func&lt;TEntity, Result&lt;TValue&gt;&gt; valueFactory, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>valueFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TValue&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(p =&gt; p.Email, p =&gt; EmailAddress.Create(p.RawEmail))
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Action___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Action{``0})">
+    <span dir="auto">Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Action&lt;TItem&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies an action to all items in a collection.
+If collection is empty, returns success with hasChanged = false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Action&lt;TItem&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TItem&gt;</dt>
+    <dd><p>Action to apply to each item in the collection.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd><p>The type of items in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Action___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(e =&gt; e.Addresses, a =&gt; a.ClearPrimary())
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_BridgingIT_DevKit_Common_Result__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result})">
+    <span dir="auto">Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, Result&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies a Result-returning action to all items in a collection.
+If any action fails, the transaction stops and returns that failure.
+If collection is empty, returns success with hasChanged = false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, Result&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Func</span>&lt;TItem, <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>Result-returning action to apply to each item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd><p>The type of items in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_BridgingIT_DevKit_Common_Result___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(e =&gt; e.Addresses, a =&gt; a.Validate())
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Action___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,System.Boolean},System.Action{``0})">
+    <span dir="auto">SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, bool&gt;, Action&lt;TItem&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies an action to filtered items in a collection.
+If no items match the filter, returns success with hasChanged = false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, bool&gt; filter, Action&lt;TItem&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>filter</code> <span class="xref">Func</span>&lt;TItem, <span class="xref">bool</span>&gt;</dt>
+    <dd><p>Predicate to filter items.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TItem&gt;</dt>
+    <dd><p>Action to apply to each matching item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd><p>The type of items in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Action___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(e =&gt; e.Addresses, a =&gt; a.IsActive, a =&gt; a.Renew())
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Func___0_BridgingIT_DevKit_Common_Result__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,System.Boolean},System.Func{``0,BridgingIT.DevKit.Common.Result})">
+    <span dir="auto">SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, bool&gt;, Func&lt;TItem, Result&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies a Result-returning action to filtered items in a collection.
+If any action fails, the transaction stops and returns that failure.
+If no items match the filter, returns success with hasChanged = false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, bool&gt; filter, Func&lt;TItem, Result&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
+    <dd><p>Expression selecting the collection property.</p>
+</dd>
+    <dt><code>filter</code> <span class="xref">Func</span>&lt;TItem, <span class="xref">bool</span>&gt;</dt>
+    <dd><p>Predicate to filter items.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Func</span>&lt;TItem, <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd><p>Result-returning action to apply to each matching item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TItem</code></dt>
+    <dd><p>The type of items in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Func___0_BridgingIT_DevKit_Common_Result___examples">Examples</h4>
+  <pre><code class="lang-csharp">return this.Change()
+    .Set(e =&gt; e.Subscriptions, s =&gt; s.IsExpired, s =&gt; s.Renew())
+    .Apply();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Action___0__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``1,System.Action{``0},System.String,BridgingIT.DevKit.Common.IResultError)">
-  SetById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, Action&lt;TItem&gt;, string, IResultError)
+    <span dir="auto">SetById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, Action&lt;TItem&gt;, string, IResultError)</span>
   
   </h3>
 
@@ -1529,10 +1964,10 @@ Returns a failure with <a class="xref" href="BridgingIT.DevKit.Common.NotFoundEr
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetById__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0______1_System_Func___0_BridgingIT_DevKit_Common_Result__System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetById``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},``1,System.Func{``0,BridgingIT.DevKit.Common.Result},System.String,BridgingIT.DevKit.Common.IResultError)">
-  SetById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, Func&lt;TItem, Result&gt;, string, IResultError)
+    <span dir="auto">SetById&lt;TItem, TId&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, TId, Func&lt;TItem, Result&gt;, string, IResultError)</span>
   
   </h3>
 
@@ -1595,438 +2030,10 @@ If the action fails, returns that failure.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Action___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,System.Boolean},System.Action{``0})">
-  SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, bool&gt;, Action&lt;TItem&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies an action to filtered items in a collection.
-If no items match the filter, returns success with hasChanged = false.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, bool&gt; filter, Action&lt;TItem&gt; action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>filter</code> <span class="xref">Func</span>&lt;TItem, <span class="xref">bool</span>&gt;</dt>
-    <dd><p>Predicate to filter items.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TItem&gt;</dt>
-    <dd><p>Action to apply to each matching item.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd><p>The type of items in the collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Action___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(e =&gt; e.Addresses, a =&gt; a.IsActive, a =&gt; a.Renew())
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Func___0_BridgingIT_DevKit_Common_Result__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.SetBy``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,System.Boolean},System.Func{``0,BridgingIT.DevKit.Common.Result})">
-  SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, bool&gt;, Func&lt;TItem, Result&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies a Result-returning action to filtered items in a collection.
-If any action fails, the transaction stops and returns that failure.
-If no items match the filter, returns success with hasChanged = false.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; SetBy&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, bool&gt; filter, Func&lt;TItem, Result&gt; action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>filter</code> <span class="xref">Func</span>&lt;TItem, <span class="xref">bool</span>&gt;</dt>
-    <dd><p>Predicate to filter items.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Func</span>&lt;TItem, <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>Result-returning action to apply to each matching item.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd><p>The type of items in the collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_SetBy__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_System_Boolean__System_Func___0_BridgingIT_DevKit_Common_Result___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(e =&gt; e.Subscriptions, s =&gt; s.IsExpired, s =&gt; s.Renew())
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Action___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Action{``0})">
-  Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Action&lt;TItem&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies an action to all items in a collection.
-If collection is empty, returns success with hasChanged = false.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Action&lt;TItem&gt; action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TItem&gt;</dt>
-    <dd><p>Action to apply to each item in the collection.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd><p>The type of items in the collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Action___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(e =&gt; e.Addresses, a =&gt; a.ClearPrimary())
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_BridgingIT_DevKit_Common_Result__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.ICollection{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result})">
-  Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt;, Func&lt;TItem, Result&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies a Result-returning action to all items in a collection.
-If any action fails, the transaction stops and returns that failure.
-If collection is empty, returns success with hasChanged = false.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, ICollection&lt;TItem&gt;&gt;&gt; collectionExpression, Func&lt;TItem, Result&gt; action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>collectionExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, <span class="xref">ICollection</span>&lt;TItem&gt;&gt;&gt;</dt>
-    <dd><p>Expression selecting the collection property.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Func</span>&lt;TItem, <a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
-    <dd><p>Result-returning action to apply to each item.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TItem</code></dt>
-    <dd><p>The type of items in the collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_ICollection___0____System_Func___0_BridgingIT_DevKit_Common_Result___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(e =&gt; e.Addresses, a =&gt; a.Validate())
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Common.Result{``0},System.Collections.Generic.IEqualityComparer{``0})">
-  Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Result&lt;TValue&gt;, IEqualityComparer&lt;TValue&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues a property change using a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.
-If the Result is a Failure, the entire transaction will fail when <a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html#BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Apply">Apply()</a> is called.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Result&lt;TValue&gt; result, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Common_Result___0__System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">var emailResult = EmailAddress.Create(emailString);
-return this.Change()
-    .Set(p =&gt; p.Email, emailResult)  // Transaction fails if emailResult is failure
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Func{`0,BridgingIT.DevKit.Common.Result{``0}},System.Collections.Generic.IEqualityComparer{``0})">
-  Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Func&lt;TEntity, Result&lt;TValue&gt;&gt;, IEqualityComparer&lt;TValue&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues a property change using a function that returns a <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a>.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Func&lt;TEntity, Result&lt;TValue&gt;&gt; valueFactory, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>valueFactory</code> <span class="xref">Func</span>&lt;TEntity, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TValue&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0_BridgingIT_DevKit_Common_Result___0___System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(p =&gt; p.Email, p =&gt; EmailAddress.Create(p.RawEmail))
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0___0__System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Func{`0,``0},System.Collections.Generic.IEqualityComparer{``0})">
-  Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, Func&lt;TEntity, TValue&gt;, IEqualityComparer&lt;TValue&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues a property change with a computed value.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, Func&lt;TEntity, TValue&gt; valueFactory, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>valueFactory</code> <span class="xref">Func</span>&lt;TEntity, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Func__0___0__System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(p =&gt; p.FullName, p =&gt; $"{p.FirstName} {p.LastName}")
-    .Set(p =&gt; p.UpdatedAt, _ =&gt; DateTime.UtcNow)
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0_____0_System_Collections_Generic_IEqualityComparer___0__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.Set``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},``0,System.Collections.Generic.IEqualityComparer{``0})">
-  Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt;, TValue, IEqualityComparer&lt;TValue&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Queues a property change with a direct value.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityChangeBuilder&lt;TEntity&gt; Set&lt;TValue&gt;(Expression&lt;Func&lt;TEntity, TValue&gt;&gt; propertyExpression, TValue newValue, IEqualityComparer&lt;TValue&gt; comparer = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>propertyExpression</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TValue&gt;&gt;</dt>
-    <dd></dd>
-    <dt><code>newValue</code> <span class="xref">TValue</span></dt>
-    <dd></dd>
-    <dt><code>comparer</code> <span class="xref">IEqualityComparer</span>&lt;TValue&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder-1.html">EntityChangeBuilder</a>&lt;TEntity&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_Set__1_System_Linq_Expressions_Expression_System_Func__0___0_____0_System_Collections_Generic_IEqualityComparer___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">return this.Change()
-    .Set(p =&gt; p.FirstName, "John")
-    .Set(p =&gt; p.Age, 30)
-    .Apply();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_When_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.When*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_When_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.When*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeBuilder_1_When_System_Func__0_System_Boolean__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeBuilder`1.When(System.Func{`0,System.Boolean})">
-  When(Func&lt;TEntity, bool&gt;)
+    <span dir="auto">When(Func&lt;TEntity, bool&gt;)</span>
   
   </h3>
 

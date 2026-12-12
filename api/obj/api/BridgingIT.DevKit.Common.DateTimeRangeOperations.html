@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_DateTimeRangeOperations" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations" class="text-break">
-Class DateTimeRangeOperations  
+    <span dir="auto">Class DateTimeRangeOperations</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -120,21 +127,19 @@ Class DateTimeRangeOperations
 
   <h2 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var overlap = first.Intersection(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var overlap = first.Intersection(second);</code></pre>
+</example>
+</div>
 
 
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_BridgingIT_DevKit_Common_DateOnlyRange_System_Nullable_System_TimeSpan__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay(BridgingIT.DevKit.Common.DateOnlyRange,System.Nullable{System.TimeSpan})">
-  AtStartAndEndOfDay(DateOnlyRange, TimeSpan?)
+    <span dir="auto">AtStartAndEndOfDay(DateOnlyRange, TimeSpan?)</span>
   
   </h3>
 
@@ -171,19 +176,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_BridgingIT_DevKit_Common_DateOnlyRange_System_Nullable_System_TimeSpan___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var instants = dateRange.AtStartAndEndOfDay(TimeSpan.Zero);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var instants = dateRange.AtStartAndEndOfDay(TimeSpan.Zero);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_BridgingIT_DevKit_Common_DateOnlyRange_System_TimeZoneInfo_BridgingIT_DevKit_Common_InvalidTimePolicy_BridgingIT_DevKit_Common_AmbiguousTimePolicy_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.AtStartAndEndOfDay(BridgingIT.DevKit.Common.DateOnlyRange,System.TimeZoneInfo,BridgingIT.DevKit.Common.InvalidTimePolicy,BridgingIT.DevKit.Common.AmbiguousTimePolicy)">
-  AtStartAndEndOfDay(DateOnlyRange, TimeZoneInfo, InvalidTimePolicy, AmbiguousTimePolicy)
+    <span dir="auto">AtStartAndEndOfDay(DateOnlyRange, TimeZoneInfo, InvalidTimePolicy, AmbiguousTimePolicy)</span>
   
   </h3>
 
@@ -226,19 +229,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_AtStartAndEndOfDay_BridgingIT_DevKit_Common_DateOnlyRange_System_TimeZoneInfo_BridgingIT_DevKit_Common_InvalidTimePolicy_BridgingIT_DevKit_Common_AmbiguousTimePolicy__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var instants = dateRange.AtStartAndEndOfDay(timeZone);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var instants = dateRange.AtStartAndEndOfDay(timeZone);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount(BridgingIT.DevKit.Common.DateOnlyRange)">
-  BusinessDayCount(DateOnlyRange)
+    <span dir="auto">BusinessDayCount(DateOnlyRange)</span>
   
   </h3>
 
@@ -272,11 +273,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var count = range.BusinessDayCount();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var count = range.BusinessDayCount();</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -287,10 +286,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_IBusinessCalendar_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.IBusinessCalendar)">
-  BusinessDayCount(DateOnlyRange, IBusinessCalendar)
+    <span dir="auto">BusinessDayCount(DateOnlyRange, IBusinessCalendar)</span>
   
   </h3>
 
@@ -327,11 +326,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_IBusinessCalendar__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var count = range.BusinessDayCount(calendar);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var count = range.BusinessDayCount(calendar);</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -342,10 +339,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange_System_Globalization_CultureInfo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDayCount(BridgingIT.DevKit.Common.DateOnlyRange,System.Globalization.CultureInfo)">
-  BusinessDayCount(DateOnlyRange, CultureInfo)
+    <span dir="auto">BusinessDayCount(DateOnlyRange, CultureInfo)</span>
   
   </h3>
 
@@ -382,11 +379,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDayCount_BridgingIT_DevKit_Common_DateOnlyRange_System_Globalization_CultureInfo__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var count = range.BusinessDayCount(CultureInfo.GetCultureInfo(&quot;en-US&quot;));&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var count = range.BusinessDayCount(CultureInfo.GetCultureInfo("en-US"));</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -397,10 +392,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays(BridgingIT.DevKit.Common.DateOnlyRange)">
-  BusinessDays(DateOnlyRange)
+    <span dir="auto">BusinessDays(DateOnlyRange)</span>
   
   </h3>
 
@@ -434,11 +429,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var days = range.BusinessDays();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var days = range.BusinessDays();</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -449,10 +442,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_IBusinessCalendar_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.IBusinessCalendar)">
-  BusinessDays(DateOnlyRange, IBusinessCalendar)
+    <span dir="auto">BusinessDays(DateOnlyRange, IBusinessCalendar)</span>
   
   </h3>
 
@@ -489,11 +482,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_IBusinessCalendar__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var days = range.BusinessDays(calendar);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var days = range.BusinessDays(calendar);</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -504,10 +495,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange_System_Globalization_CultureInfo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.BusinessDays(BridgingIT.DevKit.Common.DateOnlyRange,System.Globalization.CultureInfo)">
-  BusinessDays(DateOnlyRange, CultureInfo)
+    <span dir="auto">BusinessDays(DateOnlyRange, CultureInfo)</span>
   
   </h3>
 
@@ -544,11 +535,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_BusinessDays_BridgingIT_DevKit_Common_DateOnlyRange_System_Globalization_CultureInfo__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var days = range.BusinessDays(CultureInfo.GetCultureInfo(&quot;de-DE&quot;));&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var days = range.BusinessDays(CultureInfo.GetCultureInfo("de-DE"));</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -559,10 +548,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  Contains(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">Contains(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -598,10 +587,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  Contains(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">Contains(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -637,10 +626,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  Contains(DateTimeRange, DateTimeRange)
+    <span dir="auto">Contains(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -677,19 +666,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var contains = outer.Contains(inner);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var contains = outer.Contains(inner);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Contains_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Contains(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  Contains(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">Contains(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -725,10 +712,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EachDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EachDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EachDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EachDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EachDay_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EachDay(BridgingIT.DevKit.Common.DateOnlyRange)">
-  EachDay(DateOnlyRange)
+    <span dir="auto">EachDay(DateOnlyRange)</span>
   
   </h3>
 
@@ -762,11 +749,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EachDay_BridgingIT_DevKit_Common_DateOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;foreach (var day in range.EachDay()) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">foreach (var day in range.EachDay()) { }</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -777,10 +762,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  EndsAfter(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">EndsAfter(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -816,10 +801,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  EndsAfter(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">EndsAfter(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -855,10 +840,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  EndsAfter(DateTimeRange, DateTimeRange)
+    <span dir="auto">EndsAfter(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -895,19 +880,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var endsAfter = first.EndsAfter(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var endsAfter = first.EndsAfter(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_EndsAfter_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.EndsAfter(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  EndsAfter(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">EndsAfter(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -943,10 +926,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  Gap(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">Gap(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -982,10 +965,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  Gap(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">Gap(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -1021,10 +1004,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  Gap(DateTimeRange, DateTimeRange)
+    <span dir="auto">Gap(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -1061,19 +1044,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var gap = first.Gap(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var gap = first.Gap(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Gap_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Gap(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  Gap(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">Gap(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -1109,10 +1090,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  Intersection(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">Intersection(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -1148,10 +1129,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  Intersection(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">Intersection(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -1187,10 +1168,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  Intersection(DateTimeRange, DateTimeRange)
+    <span dir="auto">Intersection(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -1227,19 +1208,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var intersection = first.Intersection(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var intersection = first.Intersection(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Intersection_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Intersection(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  Intersection(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">Intersection(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -1275,10 +1254,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  IsAdjacentTo(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">IsAdjacentTo(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -1314,10 +1293,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  IsAdjacentTo(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">IsAdjacentTo(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -1353,10 +1332,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  IsAdjacentTo(DateTimeRange, DateTimeRange)
+    <span dir="auto">IsAdjacentTo(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -1393,19 +1372,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var adjacent = first.IsAdjacentTo(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var adjacent = first.IsAdjacentTo(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAdjacentTo_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAdjacentTo(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  IsAdjacentTo(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">IsAdjacentTo(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -1441,10 +1418,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  IsAfter(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">IsAfter(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -1480,10 +1457,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  IsAfter(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">IsAfter(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -1519,10 +1496,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  IsAfter(DateTimeRange, DateTimeRange)
+    <span dir="auto">IsAfter(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -1559,19 +1536,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var after = first.IsAfter(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var after = first.IsAfter(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsAfter_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsAfter(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  IsAfter(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">IsAfter(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -1607,10 +1582,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  IsBefore(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">IsBefore(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -1646,10 +1621,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  IsBefore(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">IsBefore(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -1685,10 +1660,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  IsBefore(DateTimeRange, DateTimeRange)
+    <span dir="auto">IsBefore(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -1725,19 +1700,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var before = first.IsBefore(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var before = first.IsBefore(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_IsBefore_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.IsBefore(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  IsBefore(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">IsBefore(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -1773,10 +1746,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_DateOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.DateOnlyRange})">
-  Normalize(IEnumerable&lt;DateOnlyRange&gt;)
+    <span dir="auto">Normalize(IEnumerable&lt;DateOnlyRange&gt;)</span>
   
   </h3>
 
@@ -1810,10 +1783,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_DateTimeOffsetRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.DateTimeOffsetRange})">
-  Normalize(IEnumerable&lt;DateTimeOffsetRange&gt;)
+    <span dir="auto">Normalize(IEnumerable&lt;DateTimeOffsetRange&gt;)</span>
   
   </h3>
 
@@ -1847,10 +1820,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_DateTimeRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.DateTimeRange})">
-  Normalize(IEnumerable&lt;DateTimeRange&gt;)
+    <span dir="auto">Normalize(IEnumerable&lt;DateTimeRange&gt;)</span>
   
   </h3>
 
@@ -1884,19 +1857,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_DateTimeRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var normalized = ranges.Normalize();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var normalized = ranges.Normalize();</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Normalize_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_TimeOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Normalize(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.TimeOnlyRange})">
-  Normalize(IEnumerable&lt;TimeOnlyRange&gt;)
+    <span dir="auto">Normalize(IEnumerable&lt;TimeOnlyRange&gt;)</span>
   
   </h3>
 
@@ -1930,10 +1901,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByDay_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByDay_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByDay(BridgingIT.DevKit.Common.DateTimeRange)">
-  SplitByDay(DateTimeRange)
+    <span dir="auto">SplitByDay(DateTimeRange)</span>
   
   </h3>
 
@@ -1967,11 +1938,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByDay_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var days = range.SplitByDay();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var days = range.SplitByDay();</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -1982,10 +1951,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth(BridgingIT.DevKit.Common.DateOnlyRange)">
-  SplitByMonth(DateOnlyRange)
+    <span dir="auto">SplitByMonth(DateOnlyRange)</span>
   
   </h3>
 
@@ -2019,11 +1988,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_BridgingIT_DevKit_Common_DateOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var months = range.SplitByMonth();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var months = range.SplitByMonth();</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -2034,10 +2001,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.SplitByMonth(BridgingIT.DevKit.Common.DateTimeRange)">
-  SplitByMonth(DateTimeRange)
+    <span dir="auto">SplitByMonth(DateTimeRange)</span>
   
   </h3>
 
@@ -2071,11 +2038,9 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_SplitByMonth_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var months = range.SplitByMonth();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var months = range.SplitByMonth();</code></pre>
+</example>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -2086,10 +2051,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  StartsBefore(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">StartsBefore(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -2125,10 +2090,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  StartsBefore(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">StartsBefore(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -2164,10 +2129,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  StartsBefore(DateTimeRange, DateTimeRange)
+    <span dir="auto">StartsBefore(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -2204,19 +2169,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var startsBefore = first.StartsBefore(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var startsBefore = first.StartsBefore(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_StartsBefore_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.StartsBefore(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  StartsBefore(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">StartsBefore(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -2252,10 +2215,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToDateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToDateTimeOffsetRange*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToDateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToDateTimeOffsetRange*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToDateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeRange_System_TimeZoneInfo_BridgingIT_DevKit_Common_InvalidTimePolicy_BridgingIT_DevKit_Common_AmbiguousTimePolicy_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToDateTimeOffsetRange(BridgingIT.DevKit.Common.DateTimeRange,System.TimeZoneInfo,BridgingIT.DevKit.Common.InvalidTimePolicy,BridgingIT.DevKit.Common.AmbiguousTimePolicy)">
-  ToDateTimeOffsetRange(DateTimeRange, TimeZoneInfo, InvalidTimePolicy, AmbiguousTimePolicy)
+    <span dir="auto">ToDateTimeOffsetRange(DateTimeRange, TimeZoneInfo, InvalidTimePolicy, AmbiguousTimePolicy)</span>
   
   </h3>
 
@@ -2298,19 +2261,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToDateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeRange_System_TimeZoneInfo_BridgingIT_DevKit_Common_InvalidTimePolicy_BridgingIT_DevKit_Common_AmbiguousTimePolicy__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var range = localRange.ToDateTimeOffsetRange(timeZone);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var range = localRange.ToDateTimeOffsetRange(timeZone);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString(BridgingIT.DevKit.Common.DateOnlyRange)">
-  ToIsoRangeString(DateOnlyRange)
+    <span dir="auto">ToIsoRangeString(DateOnlyRange)</span>
   
   </h3>
 
@@ -2344,19 +2305,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var text = range.ToIsoRangeString();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var text = range.ToIsoRangeString();</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString(BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  ToIsoRangeString(DateTimeOffsetRange)
+    <span dir="auto">ToIsoRangeString(DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -2390,19 +2349,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateTimeOffsetRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var text = range.ToIsoRangeString();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var text = range.ToIsoRangeString();</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString(BridgingIT.DevKit.Common.DateTimeRange)">
-  ToIsoRangeString(DateTimeRange)
+    <span dir="auto">ToIsoRangeString(DateTimeRange)</span>
   
   </h3>
 
@@ -2436,19 +2393,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var text = range.ToIsoRangeString();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var text = range.ToIsoRangeString();</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToIsoRangeString(BridgingIT.DevKit.Common.TimeOnlyRange)">
-  ToIsoRangeString(TimeOnlyRange)
+    <span dir="auto">ToIsoRangeString(TimeOnlyRange)</span>
   
   </h3>
 
@@ -2482,19 +2437,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToIsoRangeString_BridgingIT_DevKit_Common_TimeOnlyRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var text = range.ToIsoRangeString();&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var text = range.ToIsoRangeString();</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToTimeZone_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToTimeZone*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToTimeZone_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToTimeZone*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToTimeZone_BridgingIT_DevKit_Common_DateTimeOffsetRange_System_TimeZoneInfo_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.ToTimeZone(BridgingIT.DevKit.Common.DateTimeOffsetRange,System.TimeZoneInfo)">
-  ToTimeZone(DateTimeOffsetRange, TimeZoneInfo)
+    <span dir="auto">ToTimeZone(DateTimeOffsetRange, TimeZoneInfo)</span>
   
   </h3>
 
@@ -2531,19 +2484,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_ToTimeZone_BridgingIT_DevKit_Common_DateTimeOffsetRange_System_TimeZoneInfo__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var berlin = range.ToTimeZone(timeZone);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var berlin = range.ToTimeZone(timeZone);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  Touches(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">Touches(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -2579,10 +2530,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  Touches(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">Touches(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -2618,10 +2569,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  Touches(DateTimeRange, DateTimeRange)
+    <span dir="auto">Touches(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -2658,19 +2609,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var adjacent = first.Touches(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var adjacent = first.Touches(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Touches_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Touches(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  Touches(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">Touches(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 
@@ -2706,10 +2655,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange@)">
-  TryIntersection(DateOnlyRange, DateOnlyRange, out DateOnlyRange)
+    <span dir="auto">TryIntersection(DateOnlyRange, DateOnlyRange, out DateOnlyRange)</span>
   
   </h3>
 
@@ -2747,10 +2696,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange@)">
-  TryIntersection(DateTimeOffsetRange, DateTimeOffsetRange, out DateTimeOffsetRange)
+    <span dir="auto">TryIntersection(DateTimeOffsetRange, DateTimeOffsetRange, out DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -2788,10 +2737,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange@)">
-  TryIntersection(DateTimeRange, DateTimeRange, out DateTimeRange)
+    <span dir="auto">TryIntersection(DateTimeRange, DateTimeRange, out DateTimeRange)</span>
   
   </h3>
 
@@ -2831,19 +2780,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (first.TryIntersection(second, out var result)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if (first.TryIntersection(second, out var result)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryIntersection_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryIntersection(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange@)">
-  TryIntersection(TimeOnlyRange, TimeOnlyRange, out TimeOnlyRange)
+    <span dir="auto">TryIntersection(TimeOnlyRange, TimeOnlyRange, out TimeOnlyRange)</span>
   
   </h3>
 
@@ -2881,10 +2828,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange@)">
-  TryMerge(DateOnlyRange, DateOnlyRange, out DateOnlyRange)
+    <span dir="auto">TryMerge(DateOnlyRange, DateOnlyRange, out DateOnlyRange)</span>
   
   </h3>
 
@@ -2922,10 +2869,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange@)">
-  TryMerge(DateTimeOffsetRange, DateTimeOffsetRange, out DateTimeOffsetRange)
+    <span dir="auto">TryMerge(DateTimeOffsetRange, DateTimeOffsetRange, out DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -2963,10 +2910,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange@)">
-  TryMerge(DateTimeRange, DateTimeRange, out DateTimeRange)
+    <span dir="auto">TryMerge(DateTimeRange, DateTimeRange, out DateTimeRange)</span>
   
   </h3>
 
@@ -3006,19 +2953,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (first.TryMerge(second, out var merged)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if (first.TryMerge(second, out var merged)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryMerge_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryMerge(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange@)">
-  TryMerge(TimeOnlyRange, TimeOnlyRange, out TimeOnlyRange)
+    <span dir="auto">TryMerge(TimeOnlyRange, TimeOnlyRange, out TimeOnlyRange)</span>
   
   </h3>
 
@@ -3056,10 +3001,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateOnlyRange*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateOnlyRange*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateOnlyRange_System_String_BridgingIT_DevKit_Common_DateOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateOnlyRange(System.String,BridgingIT.DevKit.Common.DateOnlyRange@)">
-  TryParseDateOnlyRange(string, out DateOnlyRange)
+    <span dir="auto">TryParseDateOnlyRange(string, out DateOnlyRange)</span>
   
   </h3>
 
@@ -3096,19 +3041,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateOnlyRange_System_String_BridgingIT_DevKit_Common_DateOnlyRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (&quot;2026-01-01/2026-02-01&quot;.TryParseDateOnlyRange(out var range)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if ("2026-01-01/2026-02-01".TryParseDateOnlyRange(out var range)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeOffsetRange*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeOffsetRange*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeOffsetRange_System_String_BridgingIT_DevKit_Common_DateTimeOffsetRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeOffsetRange(System.String,BridgingIT.DevKit.Common.DateTimeOffsetRange@)">
-  TryParseDateTimeOffsetRange(string, out DateTimeOffsetRange)
+    <span dir="auto">TryParseDateTimeOffsetRange(string, out DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -3145,19 +3088,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeOffsetRange_System_String_BridgingIT_DevKit_Common_DateTimeOffsetRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (&quot;2026-01-01T00:00:00+01:00/&quot;.TryParseDateTimeOffsetRange(out var range)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if ("2026-01-01T00:00:00+01:00/".TryParseDateTimeOffsetRange(out var range)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeRange*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeRange*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeRange_System_String_BridgingIT_DevKit_Common_DateTimeRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseDateTimeRange(System.String,BridgingIT.DevKit.Common.DateTimeRange@)">
-  TryParseDateTimeRange(string, out DateTimeRange)
+    <span dir="auto">TryParseDateTimeRange(string, out DateTimeRange)</span>
   
   </h3>
 
@@ -3194,19 +3135,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseDateTimeRange_System_String_BridgingIT_DevKit_Common_DateTimeRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (&quot;2026-01-01T00:00:00Z/&quot;.TryParseDateTimeRange(out var range)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if ("2026-01-01T00:00:00Z/".TryParseDateTimeRange(out var range)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseTimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseTimeOnlyRange*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseTimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseTimeOnlyRange*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseTimeOnlyRange_System_String_BridgingIT_DevKit_Common_TimeOnlyRange__" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.TryParseTimeOnlyRange(System.String,BridgingIT.DevKit.Common.TimeOnlyRange@)">
-  TryParseTimeOnlyRange(string, out TimeOnlyRange)
+    <span dir="auto">TryParseTimeOnlyRange(string, out TimeOnlyRange)</span>
   
   </h3>
 
@@ -3243,19 +3182,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_TryParseTimeOnlyRange_System_String_BridgingIT_DevKit_Common_TimeOnlyRange___remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;if (&quot;09:00:00/17:00:00&quot;.TryParseTimeOnlyRange(out var range)) { }&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">if ("09:00:00/17:00:00".TryParseTimeOnlyRange(out var range)) { }</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_BridgingIT_DevKit_Common_DateOnlyRange_BridgingIT_DevKit_Common_DateOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union(BridgingIT.DevKit.Common.DateOnlyRange,BridgingIT.DevKit.Common.DateOnlyRange)">
-  Union(DateOnlyRange, DateOnlyRange)
+    <span dir="auto">Union(DateOnlyRange, DateOnlyRange)</span>
   
   </h3>
 
@@ -3291,10 +3228,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_BridgingIT_DevKit_Common_DateTimeOffsetRange_BridgingIT_DevKit_Common_DateTimeOffsetRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union(BridgingIT.DevKit.Common.DateTimeOffsetRange,BridgingIT.DevKit.Common.DateTimeOffsetRange)">
-  Union(DateTimeOffsetRange, DateTimeOffsetRange)
+    <span dir="auto">Union(DateTimeOffsetRange, DateTimeOffsetRange)</span>
   
   </h3>
 
@@ -3330,10 +3267,10 @@ Class DateTimeRangeOperations
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union(BridgingIT.DevKit.Common.DateTimeRange,BridgingIT.DevKit.Common.DateTimeRange)">
-  Union(DateTimeRange, DateTimeRange)
+    <span dir="auto">Union(DateTimeRange, DateTimeRange)</span>
   
   </h3>
 
@@ -3370,19 +3307,17 @@ Class DateTimeRangeOperations
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_BridgingIT_DevKit_Common_DateTimeRange_BridgingIT_DevKit_Common_DateTimeRange__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var union = first.Union(second);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var union = first.Union(second);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*"></a>
+  <a id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DateTimeRangeOperations_Union_BridgingIT_DevKit_Common_TimeOnlyRange_BridgingIT_DevKit_Common_TimeOnlyRange_" data-uid="BridgingIT.DevKit.Common.DateTimeRangeOperations.Union(BridgingIT.DevKit.Common.TimeOnlyRange,BridgingIT.DevKit.Common.TimeOnlyRange)">
-  Union(TimeOnlyRange, TimeOnlyRange)
+    <span dir="auto">Union(TimeOnlyRange, TimeOnlyRange)</span>
   
   </h3>
 

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class Enumeration&lt;TValue&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents an abstract base class for creating strongly-typed enumerations.">
+      <meta name="description" content="Defines a smart enumeration with an integer ID and a typed value.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_Enumeration_1" data-uid="BridgingIT.DevKit.Common.Enumeration`1" class="text-break">
-Class Enumeration&lt;TValue&gt;  
+    <span dir="auto">Class Enumeration&lt;TValue&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +100,7 @@ Class Enumeration&lt;TValue&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Abstractions.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents an abstract base class for creating strongly-typed enumerations.</p>
+  <div class="markdown summary"><p>Defines a smart enumeration with an integer ID and a typed value.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -106,7 +113,7 @@ Class Enumeration&lt;TValue&gt;
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TValue</code></dt>
-    <dd><p>The type of the value represented by the enumeration.</p>
+    <dd><p>The type of the member's descriptive value.</p>
 </dd>
   </dl>
 
@@ -139,6 +146,12 @@ Class Enumeration&lt;TValue&gt;
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-2.html#BridgingIT_DevKit_Common_Enumeration_2_FromValue__1__1_">Enumeration&lt;int, TValue&gt;.FromValue&lt;TEnumeration&gt;(TValue)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-2.html#BridgingIT_DevKit_Common_Enumeration_2_TryFromId__1__0___0__">Enumeration&lt;int, TValue&gt;.TryFromId&lt;TEnumeration&gt;(int, out TEnumeration)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-2.html#BridgingIT_DevKit_Common_Enumeration_2_TryFromValue__1__1___0__">Enumeration&lt;int, TValue&gt;.TryFromValue&lt;TEnumeration&gt;(TValue, out TEnumeration)</a>
     </div>
     <div>
       <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-2.html#BridgingIT_DevKit_Common_Enumeration_2_ToString">Enumeration&lt;int, TValue&gt;.ToString()</a>
@@ -289,26 +302,24 @@ Class Enumeration&lt;TValue&gt;
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Common_Enumeration_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">public sealed class Priority(int id, decimal weight) : Enumeration&lt;decimal&gt;(id, weight);</code></pre>
 
-  <h2 id="BridgingIT_DevKit_Common_Enumeration_1_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Initializes a new instance of the <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration&lt;TValue&gt;</a> class.
-Defines a set of constants representing the different status codes
-an operation can result in within the application.</p>
-</div>
+
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1__ctor_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_Enumeration_1__ctor_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1__ctor" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor">
-  Enumeration()
+    <span dir="auto">Enumeration()</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates an enumeration with default identifier and value data for deserialization frameworks.</p>
+  <div class="markdown level1 summary"><p>Creates an instance with default data for deserialization.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -323,19 +334,22 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1__ctor_examples">Examples</h4>
+  <pre><code class="lang-csharp">private Priority() : base() { }</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1__ctor_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor*"></a>
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1__ctor_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1__ctor_System_Int32__0_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.#ctor(System.Int32,`0)">
-  Enumeration(int, TValue)
+    <span dir="auto">Enumeration(int, TValue)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Represents an abstract base class for creating strongly-typed enumerations.</p>
+  <div class="markdown level1 summary"><p>Defines a smart enumeration with an integer ID and a typed value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -357,12 +371,10 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1__ctor_System_Int32__0__examples">Examples</h4>
+  <pre><code class="lang-csharp">public sealed class Priority(int id, decimal weight) : Enumeration&lt;decimal&gt;(id, weight);</code></pre>
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1__ctor_System_Int32__0__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Initializes a new instance of the <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration&lt;TValue&gt;</a> class.
-Defines a set of constants representing the different status codes
-an operation can result in within the application.</p>
-</div>
+
 
 
 
@@ -371,14 +383,14 @@ an operation can result in within the application.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_Equals_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals*"></a>
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_Equals_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_Equals_BridgingIT_DevKit_Common_Enumeration__0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals(BridgingIT.DevKit.Common.Enumeration{`0})">
-  Equals(Enumeration&lt;TValue&gt;)
+    <span dir="auto">Equals(Enumeration&lt;TValue&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Determines whether the specified object is equal to the current instance.</p>
+  <div class="markdown level1 summary"><p>Compares members by their concrete type and ID.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -389,15 +401,13 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration</a>&lt;TValue&gt;</dt>
-    <dd><p>The Enumeration object to compare with the current instance.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">bool</span></dt>
-    <dd><p>true if the specified object is equal to the current instance; otherwise, false.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -405,19 +415,62 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_Equals_BridgingIT_DevKit_Common_Enumeration__0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var matches = priority.Equals(Priority.High);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_Equals_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals*"></a>
 
-  <h3 id="BridgingIT_DevKit_Common_Enumeration_1_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals(System.Object)">
-  Equals(object)
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_Equals_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Enumeration_1_Equals_BridgingIT_DevKit_Common_Enumeration_System_Int32__0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals(BridgingIT.DevKit.Common.Enumeration{System.Int32,`0})">
+    <span dir="auto">Equals(Enumeration&lt;int, TValue&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Determines whether the specified object is equal to the current object.</p>
+  <div class="markdown level1 summary"><p>Uses the typed equality hook when the comparison starts from the fully generic base.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(Enumeration&lt;int, TValue&gt; other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-2.html">Enumeration</a>&lt;<span class="xref">int</span>, TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_Equals_BridgingIT_DevKit_Common_Enumeration_System_Int32__0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var matches = genericPriority.Equals(expectedPriority);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_Equals_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Enumeration_1_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.Equals(System.Object)">
+    <span dir="auto">Equals(object)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Compares the object with this enumeration member.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -428,15 +481,13 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>obj</code> <span class="xref">object</span></dt>
-    <dd><p>The object to compare with the current object.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">bool</span></dt>
-    <dd><p>true if the specified object is equal to the current object; otherwise, false.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -444,19 +495,24 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_Equals_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var matches = object.Equals(actualStatus, expectedStatus);</code></pre>
+
+  <pre><code class="lang-csharp">var matches = object.Equals(actualPriority, expectedPriority);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_FromId_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromId*"></a>
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_FromId_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromId*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_FromId__1_System_Int32_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromId``1(System.Int32)">
-  FromId&lt;TEnumeration&gt;(int)
+    <span dir="auto">FromId&lt;TEnumeration&gt;(int)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Retrieves an enumeration instance of type <code class="typeparamref">TEnumeration</code> based on the specified identifier.</p>
+  <div class="markdown level1 summary"><p>Looks up a declared member by ID.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -467,41 +523,47 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>id</code> <span class="xref">int</span></dt>
-    <dd><p>The identifier of the enumeration.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TEnumeration</span></dt>
-    <dd><p>An instance of <code class="typeparamref">TEnumeration</code> that matches the specified identifier.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TEnumeration</code></dt>
-    <dd><p>The type of the enumeration.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_FromId__1_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">var priority = Enumeration&lt;decimal&gt;.FromId&lt;Priority&gt;(1);</code></pre>
 
 
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>The ID is unknown or distinct members share an ID.</p>
+</dd>
+  </dl>
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_FromValue_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromValue*"></a>
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_FromValue_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromValue*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_FromValue__1__0_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.FromValue``1(`0)">
-  FromValue&lt;TEnumeration&gt;(TValue)
+    <span dir="auto">FromValue&lt;TEnumeration&gt;(TValue)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Parses the given value and returns the corresponding enumeration instance.</p>
+  <div class="markdown level1 summary"><p>Looks up the first declared member matching the value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -512,47 +574,47 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>value</code> <span class="xref">TValue</span></dt>
-    <dd><p>The value to be parsed into an enumeration instance.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TEnumeration</span></dt>
-    <dd><p>The enumeration instance corresponding to the provided value.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TEnumeration</code></dt>
-    <dd><p>The enumeration type to return.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_FromValue__1__0__examples">Examples</h4>
+  <pre><code class="lang-csharp">var priority = Enumeration&lt;decimal&gt;.FromValue&lt;Priority&gt;(1m);</code></pre>
 
 
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><span class="xref">InvalidOperationException</span></dt>
-    <dd><p>Thrown if the value does not correspond to any enumeration instance.</p>
+    <dd><p>The value is unknown or distinct members share an ID.</p>
 </dd>
   </dl>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_GetAll_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetAll*"></a>
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_GetAll_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetAll*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_GetAll__1" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetAll``1">
-  GetAll&lt;TEnumeration&gt;()
+    <span dir="auto">GetAll&lt;TEnumeration&gt;()</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns all instances of the specified enumeration type.</p>
+  <div class="markdown level1 summary"><p>Enumerates members in public static fields declared on the requested type.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -564,34 +626,41 @@ an operation can result in within the application.</p>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">IEnumerable</span>&lt;TEnumeration&gt;</dt>
-    <dd><p>A collection of all instances of the specified enumeration type.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TEnumeration</code></dt>
-    <dd><p>The type of the enumeration.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_GetAll__1_examples">Examples</h4>
+  <pre><code class="lang-csharp">var priorities = Enumeration&lt;decimal&gt;.GetAll&lt;Priority&gt;().ToArray();</code></pre>
 
 
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>Distinct members share an ID.</p>
+</dd>
+  </dl>
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_GetHashCode_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetHashCode*"></a>
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_GetHashCode_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_GetHashCode" data-uid="BridgingIT.DevKit.Common.Enumeration`1.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Returns the hash code for the current object.</p>
+  <div class="markdown level1 summary"><p>Hashes the concrete type and identifier.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -603,8 +672,7 @@ an operation can result in within the application.</p>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">int</span></dt>
-    <dd><p>An integer that represents the hash code for the current object.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -612,8 +680,119 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_GetHashCode_examples">Examples</h4>
+  <pre><code class="lang-csharp">var uniqueStatuses = statuses.ToHashSet();</code></pre>
+
+  <pre><code class="lang-csharp">var uniquePriorities = priorities.ToHashSet();</code></pre>
 
 
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_TryFromId_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.TryFromId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Enumeration_1_TryFromId__1_System_Int32___0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.TryFromId``1(System.Int32,``0@)">
+    <span dir="auto">TryFromId&lt;TEnumeration&gt;(int, out TEnumeration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the declared member with the ID, or false and a default output on a miss.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryFromId&lt;TEnumeration&gt;(int id, out TEnumeration enumeration) where TEnumeration : IEnumeration&lt;TValue&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>enumeration</code> <span class="xref">TEnumeration</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEnumeration</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_TryFromId__1_System_Int32___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">Enumeration&lt;decimal&gt;.TryFromId&lt;Priority&gt;(1, out var priority);</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>Distinct members share an ID.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_TryFromValue_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.TryFromValue*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Enumeration_1_TryFromValue__1__0___0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.TryFromValue``1(`0,``0@)">
+    <span dir="auto">TryFromValue&lt;TEnumeration&gt;(TValue, out TEnumeration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the first declared member matching the value, or false and a default output on a miss.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryFromValue&lt;TEnumeration&gt;(TValue value, out TEnumeration enumeration) where TEnumeration : IEnumeration&lt;TValue&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd></dd>
+    <dt><code>enumeration</code> <span class="xref">TEnumeration</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEnumeration</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_TryFromValue__1__0___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">Enumeration&lt;decimal&gt;.TryFromValue&lt;Priority&gt;(1m, out var priority);</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>Distinct members share an ID.</p>
+</dd>
+  </dl>
 
 
 
@@ -621,14 +800,14 @@ an operation can result in within the application.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_op_Equality_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_op_Equality_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_op_Equality_BridgingIT_DevKit_Common_Enumeration__0__BridgingIT_DevKit_Common_Enumeration__0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Equality(BridgingIT.DevKit.Common.Enumeration{`0},BridgingIT.DevKit.Common.Enumeration{`0})">
-  operator ==(Enumeration&lt;TValue&gt;, Enumeration&lt;TValue&gt;)
+    <span dir="auto">operator ==(Enumeration&lt;TValue&gt;, Enumeration&lt;TValue&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Defines the addition operator for the MyClass type.</p>
+  <div class="markdown level1 summary"><p>Compares two enumeration members for equality.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -639,18 +818,15 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration</a>&lt;TValue&gt;</dt>
-    <dd><p>The first instance of MyClass to add.</p>
-</dd>
+    <dd></dd>
     <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration</a>&lt;TValue&gt;</dt>
-    <dd><p>The second instance of MyClass to add.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">bool</span></dt>
-    <dd><p>A new instance of MyClass that is the sum of a and b.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -658,19 +834,22 @@ an operation can result in within the application.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_op_Equality_BridgingIT_DevKit_Common_Enumeration__0__BridgingIT_DevKit_Common_Enumeration__0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var matches = priority == Priority.High;</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_Enumeration_1_op_Inequality_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Inequality*"></a>
+
+  <a id="BridgingIT_DevKit_Common_Enumeration_1_op_Inequality_" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Enumeration_1_op_Inequality_BridgingIT_DevKit_Common_Enumeration__0__BridgingIT_DevKit_Common_Enumeration__0__" data-uid="BridgingIT.DevKit.Common.Enumeration`1.op_Inequality(BridgingIT.DevKit.Common.Enumeration{`0},BridgingIT.DevKit.Common.Enumeration{`0})">
-  operator !=(Enumeration&lt;TValue&gt;, Enumeration&lt;TValue&gt;)
+    <span dir="auto">operator !=(Enumeration&lt;TValue&gt;, Enumeration&lt;TValue&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Defines a custom addition operator for the ComplexNumber class.</p>
+  <div class="markdown level1 summary"><p>Checks whether two enumeration members differ.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -681,24 +860,24 @@ an operation can result in within the application.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration</a>&lt;TValue&gt;</dt>
-    <dd><p>The first complex number.</p>
-</dd>
+    <dd></dd>
     <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.Enumeration-1.html">Enumeration</a>&lt;TValue&gt;</dt>
-    <dd><p>The second complex number.</p>
-</dd>
+    <dd></dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">bool</span></dt>
-    <dd><p>A new ComplexNumber that is the result of adding the real and imaginary parts of both input numbers.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Enumeration_1_op_Inequality_BridgingIT_DevKit_Common_Enumeration__0__BridgingIT_DevKit_Common_Enumeration__0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var changed = priority != Priority.High;</code></pre>
 
 
 

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_DictionaryExtensions" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions" class="text-break">
-Class DictionaryExtensions  
+    <span dir="auto">Class DictionaryExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,257 +131,10 @@ Class DictionaryExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAll*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean____" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAll``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Func{``1,System.Boolean}[])">
-  AddIfAll&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, params Func&lt;TValue, bool&gt;[])
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if all specified conditions are true for the value.
-If the dictionary is null, returns silently without adding.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfAll&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value, params Func&lt;TValue, bool&gt;[] predicates)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>key</code> <span class="xref">TKey</span></dt>
-    <dd><p>The key of the item to add.</p>
-</dd>
-    <dt><code>value</code> <span class="xref">TValue</span></dt>
-    <dd><p>The value of the item to add.</p>
-</dd>
-    <dt><code>predicates</code> <span class="xref">Func</span>&lt;TValue, <span class="xref">bool</span>&gt;[]</dt>
-    <dd><p>The predicates that must all return true. Adds if empty.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean_____examples">Examples</h4>
-  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
-dict.AddIfAll(1, "one", v =&gt; v.Length &gt; 2, v =&gt; v.StartsWith("o")); // Adds if both true
-dict = null;
-dict.AddIfAll(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null silently</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAny*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean____" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAny``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Func{``1,System.Boolean}[])">
-  AddIfAny&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, params Func&lt;TValue, bool&gt;[])
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if any specified condition is true for the value.
-If the dictionary is null, returns silently without adding.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfAny&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value, params Func&lt;TValue, bool&gt;[] predicates)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>key</code> <span class="xref">TKey</span></dt>
-    <dd><p>The key of the item to add.</p>
-</dd>
-    <dt><code>value</code> <span class="xref">TValue</span></dt>
-    <dd><p>The value of the item to add.</p>
-</dd>
-    <dt><code>predicates</code> <span class="xref">Func</span>&lt;TValue, <span class="xref">bool</span>&gt;[]</dt>
-    <dd><p>The predicates, at least one of which must return true.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean_____examples">Examples</h4>
-  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
-dict.AddIfAny(1, "one", v =&gt; v.Length &gt; 2, v =&gt; v.Contains("n")); // Adds if either true
-dict = null;
-dict.AddIfAny(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null silently</code></pre>
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">ArgumentNullException</span></dt>
-    <dd><p>Thrown if <code class="paramref">predicates</code> is null or empty and the dictionary is not null.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfNotNull*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfNotNull``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
-  AddIfNotNull&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if the value is not null.
-If the dictionary is null, returns silently without adding.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfNotNull&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>key</code> <span class="xref">TKey</span></dt>
-    <dd><p>The key of the item to add.</p>
-</dd>
-    <dt><code>value</code> <span class="xref">TValue</span></dt>
-    <dd><p>The value of the item to add.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull__2_System_Collections_Generic_IDictionary___0___1____0___1__examples">Examples</h4>
-  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
-string val = null;
-dict.AddIfNotNull(1, val); // Won’t add because value is null
-dict.AddIfNotNull(2, "two"); // Adds because value is not null
-dict = null;
-dict.AddIfNotNull(3, "three"); // Does nothing and returns null silently</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfUnique*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfUnique``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
-  AddIfUnique&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if the key doesn’t already exist.
-If the dictionary is null, returns silently without adding.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfUnique&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>key</code> <span class="xref">TKey</span></dt>
-    <dd><p>The key of the item to add.</p>
-</dd>
-    <dt><code>value</code> <span class="xref">TValue</span></dt>
-    <dd><p>The value of the item to add.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique__2_System_Collections_Generic_IDictionary___0___1____0___1__examples">Examples</h4>
-  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt; { { 1, "one" } };
-dict.AddIfUnique(1, "uno"); // Won’t add because key 1 exists
-dict.AddIfUnique(2, "two"); // Adds because key 2 doesn’t exist
-dict = null;
-dict.AddIfUnique(3, "three"); // Does nothing and returns null silently</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Boolean_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Boolean)">
-  AddIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, bool)
+    <span dir="auto">AddIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, bool)</span>
   
   </h3>
 
@@ -432,10 +192,10 @@ dict.AddIf(2, "two", true); // Does nothing and returns null silently</code></pr
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIf__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean__" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIf``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Func{``1,System.Boolean})">
-  AddIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, Func&lt;TValue, bool&gt;)
+    <span dir="auto">AddIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, Func&lt;TValue, bool&gt;)</span>
   
   </h3>
 
@@ -499,35 +259,42 @@ dict.AddIf(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAll*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate__2_System_Collections_Generic_IDictionary___0___1__System_Collections_Generic_IDictionary___0___1__" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate``2(System.Collections.Generic.IDictionary{``0,``1},System.Collections.Generic.IDictionary{``0,``1})">
-  AddOrUpdate&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, IDictionary&lt;TKey, TValue&gt;)
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean____" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAll``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Func{``1,System.Boolean}[])">
+    <span dir="auto">AddIfAll&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, params Func&lt;TValue, bool&gt;[])</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Adds the given <code class="paramref">items</code> to the given <code class="paramref">source</code>.
-<remarks>This method is used to duck-type <span class="xref">System.Collections.Generic.IDictionary&lt;TKey, TValue&gt;</span> with multiple pairs.</remarks></p>
+  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if all specified conditions are true for the value.
+If the dictionary is null, returns silently without adding.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddOrUpdate&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, IDictionary&lt;TKey, TValue&gt; items)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfAll&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value, params Func&lt;TValue, bool&gt;[] predicates)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
     <dd></dd>
-    <dt><code>items</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd><p>The items to add.</p>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd><p>The key of the item to add.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd><p>The value of the item to add.</p>
+</dd>
+    <dt><code>predicates</code> <span class="xref">Func</span>&lt;TValue, <span class="xref">bool</span>&gt;[]</dt>
+    <dd><p>The predicates that must all return true. Adds if empty.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
+    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
+</dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
@@ -542,15 +309,207 @@ dict.AddIf(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null 
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAll__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean_____examples">Examples</h4>
+  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
+dict.AddIfAll(1, "one", v =&gt; v.Length &gt; 2, v =&gt; v.StartsWith("o")); // Adds if both true
+dict = null;
+dict.AddIfAll(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null silently</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate*"></a>
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAny*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean____" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfAny``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1,System.Func{``1,System.Boolean}[])">
+    <span dir="auto">AddIfAny&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue, params Func&lt;TValue, bool&gt;[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if any specified condition is true for the value.
+If the dictionary is null, returns silently without adding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfAny&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value, params Func&lt;TValue, bool&gt;[] predicates)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd><p>The key of the item to add.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd><p>The value of the item to add.</p>
+</dd>
+    <dt><code>predicates</code> <span class="xref">Func</span>&lt;TValue, <span class="xref">bool</span>&gt;[]</dt>
+    <dd><p>The predicates, at least one of which must return true.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfAny__2_System_Collections_Generic_IDictionary___0___1____0___1_System_Func___1_System_Boolean_____examples">Examples</h4>
+  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
+dict.AddIfAny(1, "one", v =&gt; v.Length &gt; 2, v =&gt; v.Contains("n")); // Adds if either true
+dict = null;
+dict.AddIfAny(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null silently</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p>Thrown if <code class="paramref">predicates</code> is null or empty and the dictionary is not null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfNotNull*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfNotNull``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
+    <span dir="auto">AddIfNotNull&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if the value is not null.
+If the dictionary is null, returns silently without adding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfNotNull&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd><p>The key of the item to add.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd><p>The value of the item to add.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfNotNull__2_System_Collections_Generic_IDictionary___0___1____0___1__examples">Examples</h4>
+  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt;();
+string val = null;
+dict.AddIfNotNull(1, val); // Won’t add because value is null
+dict.AddIfNotNull(2, "two"); // Adds because value is not null
+dict = null;
+dict.AddIfNotNull(3, "three"); // Does nothing and returns null silently</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfUnique*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddIfUnique``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
+    <span dir="auto">AddIfUnique&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a key-value pair to the dictionary if the key doesn’t already exist.
+If the dictionary is null, returns silently without adding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddIfUnique&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd><p>The key of the item to add.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd><p>The value of the item to add.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd><p>The dictionary (for chaining if desired), or null if the dictionary was null.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DictionaryExtensions_AddIfUnique__2_System_Collections_Generic_IDictionary___0___1____0___1__examples">Examples</h4>
+  <pre><code class="lang-csharp">var dict = new Dictionary&lt;int, string&gt; { { 1, "one" } };
+dict.AddIfUnique(1, "uno"); // Won’t add because key 1 exists
+dict.AddIfUnique(2, "two"); // Adds because key 2 doesn’t exist
+dict = null;
+dict.AddIfUnique(3, "three"); // Does nothing and returns null silently</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
-  AddOrUpdate&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)
+    <span dir="auto">AddOrUpdate&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)</span>
   
   </h3>
 
@@ -597,10 +556,58 @@ dict.AddIf(2, "two", v =&gt; v.Length &gt; 2); // Does nothing and returns null 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddRangeIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddRangeIf*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddOrUpdate__2_System_Collections_Generic_IDictionary___0___1__System_Collections_Generic_IDictionary___0___1__" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddOrUpdate``2(System.Collections.Generic.IDictionary{``0,``1},System.Collections.Generic.IDictionary{``0,``1})">
+    <span dir="auto">AddOrUpdate&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, IDictionary&lt;TKey, TValue&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the given <code class="paramref">items</code> to the given <code class="paramref">source</code>.
+<remarks>This method is used to duck-type <span class="xref">System.Collections.Generic.IDictionary&lt;TKey, TValue&gt;</span> with multiple pairs.</remarks></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDictionary&lt;TKey, TValue&gt; AddOrUpdate&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, IDictionary&lt;TKey, TValue&gt; items)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>items</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd><p>The items to add.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_AddRangeIf_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddRangeIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_AddRangeIf__2_System_Collections_Generic_IDictionary___0___1__System_Collections_Generic_IEnumerable_System_Collections_Generic_KeyValuePair___0___1___System_Boolean_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.AddRangeIf``2(System.Collections.Generic.IDictionary{``0,``1},System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Boolean)">
-  AddRangeIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, bool)
+    <span dir="auto">AddRangeIf&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, bool)</span>
   
   </h3>
 
@@ -662,10 +669,10 @@ dict.AddRangeIf(items, true); // Does nothing and returns null silently</code></
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_ContainsKeyIgnoreCase_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.ContainsKeyIgnoreCase*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_ContainsKeyIgnoreCase_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.ContainsKeyIgnoreCase*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_ContainsKeyIgnoreCase__1_System_Collections_Generic_IDictionary_System_String___0__System_String_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.ContainsKeyIgnoreCase``1(System.Collections.Generic.IDictionary{System.String,``0},System.String)">
-  ContainsKeyIgnoreCase&lt;TValue&gt;(IDictionary&lt;string, TValue&gt;, string)
+    <span dir="auto">ContainsKeyIgnoreCase&lt;TValue&gt;(IDictionary&lt;string, TValue&gt;, string)</span>
   
   </h3>
 
@@ -710,60 +717,10 @@ dict.AddRangeIf(items, true); // Does nothing and returns null silently</code></
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValueOrDefault_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValueOrDefault*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValueOrDefault__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValueOrDefault``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
-  GetValueOrDefault&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets a value by key or the default value if key not found</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TValue GetValueOrDefault&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue defaultValue = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>key</code> <span class="xref">TKey</span></dt>
-    <dd><p>The key.</p>
-</dd>
-    <dt><code>defaultValue</code> <span class="xref">TValue</span></dt>
-    <dd><p>The default value.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">TValue</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue__2_System_Collections_Generic_IDictionary___0___1____0_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue``2(System.Collections.Generic.IDictionary{``0,``1},``0)">
-  GetValue&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey)
+    <span dir="auto">GetValue&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey)</span>
   
   </h3>
 
@@ -807,10 +764,10 @@ dict.AddRangeIf(items, true); // Does nothing and returns null silently</code></
 
 
 
-  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue*"></a>
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValue__2_System_Collections_Generic_IReadOnlyDictionary___0___1____0_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValue``2(System.Collections.Generic.IReadOnlyDictionary{``0,``1},``0)">
-  GetValue&lt;TKey, TValue&gt;(IReadOnlyDictionary&lt;TKey, TValue&gt;, TKey)
+    <span dir="auto">GetValue&lt;TKey, TValue&gt;(IReadOnlyDictionary&lt;TKey, TValue&gt;, TKey)</span>
   
   </h3>
 
@@ -846,6 +803,56 @@ dict.AddRangeIf(items, true); // Does nothing and returns null silently</code></
     <dt><code>TValue</code></dt>
     <dd><p>The value type.</p>
 </dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValueOrDefault_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValueOrDefault*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DictionaryExtensions_GetValueOrDefault__2_System_Collections_Generic_IDictionary___0___1____0___1_" data-uid="BridgingIT.DevKit.Common.DictionaryExtensions.GetValueOrDefault``2(System.Collections.Generic.IDictionary{``0,``1},``0,``1)">
+    <span dir="auto">GetValueOrDefault&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, TKey, TValue)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a value by key or the default value if key not found</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TValue GetValueOrDefault&lt;TKey, TValue&gt;(this IDictionary&lt;TKey, TValue&gt; source, TKey key, TValue defaultValue = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">IDictionary</span>&lt;TKey, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd><p>The key.</p>
+</dd>
+    <dt><code>defaultValue</code> <span class="xref">TValue</span></dt>
+    <dd><p>The default value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TValue</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+    <dt><code>TValue</code></dt>
+    <dd></dd>
   </dl>
 
 

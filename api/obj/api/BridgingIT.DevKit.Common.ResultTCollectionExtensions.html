@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions" class="text-break">
-Class ResultTCollectionExtensions  
+    <span dir="auto">Class ResultTCollectionExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,10 +131,10 @@ Class ResultTCollectionExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Aggregate_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Aggregate*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Aggregate_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Aggregate*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Aggregate__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0_____1_System_Func___1___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Aggregate``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},``1,System.Func{``1,``0,``1})">
-  Aggregate&lt;T, TAccumulate&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, TAccumulate, Func&lt;TAccumulate, T, TAccumulate&gt;)
+    <span dir="auto">Aggregate&lt;T, TAccumulate&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, TAccumulate, Func&lt;TAccumulate, T, TAccumulate&gt;)</span>
   
   </h3>
 
@@ -185,10 +192,133 @@ Class ResultTCollectionExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">BindItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binds a collection Result to another collection Result by applying a binding function to each element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; BindItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; binder, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
+    <dd><p>The Result containing the source collection.</p>
+</dd>
+    <dt><code>binder</code> <span class="xref">Func</span>&lt;TSource, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
+    <dd><p>The function to bind each element to a new Result.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
+    <dd><p>A new Result containing the bound collection or all errors encountered.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Binding collections
+var result = Result{IEnumerable{Department}}.Success(departments)
+    .Bind(
+        department =&gt; GetEmployeesResult(department.Id),
+        ProcessingOptions.Default
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">BindItems&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binds a collection Result task to another collection Result by applying a binding function to each element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; BindItems&lt;TSource, TResult&gt;(this Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt; resultTask, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; binder, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the source collection.</p>
+</dd>
+    <dt><code>binder</code> <span class="xref">Func</span>&lt;TSource, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
+    <dd><p>The function to bind each element to a new Result.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
+    <dd><p>A new Result containing the bound collection or all errors encountered.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await GetDepartmentsAsync()
+    .Bind(
+        department =&gt; GetEmployeesResult(department.Id),
+        ProcessingOptions.Default
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1_____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  BindItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">BindItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -251,10 +381,10 @@ var result = await Result{IEnumerable{Department}}.Success(departments)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItemsAsync__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1_____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItemsAsync``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  BindItemsAsync&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">BindItemsAsync&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -316,133 +446,10 @@ var result = await Result{IEnumerable{Department}}.Success(departments)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  BindItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Binds a collection Result to another collection Result by applying a binding function to each element.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; BindItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; binder, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
-    <dd><p>The Result containing the source collection.</p>
-</dd>
-    <dt><code>binder</code> <span class="xref">Func</span>&lt;TSource, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
-    <dd><p>The function to bind each element to a new Result.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
-    <dd><p>A new Result containing the bound collection or all errors encountered.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source elements.</p>
-</dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Binding collections
-var result = Result{IEnumerable{Department}}.Success(departments)
-    .Bind(
-        department =&gt; GetEmployeesResult(department.Id),
-        ProcessingOptions.Default
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.BindItems``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``1}}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  BindItems&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Binds a collection Result task to another collection Result by applying a binding function to each element.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; BindItems&lt;TSource, TResult&gt;(this Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt; resultTask, Func&lt;TSource, Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; binder, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the source collection.</p>
-</dd>
-    <dt><code>binder</code> <span class="xref">Func</span>&lt;TSource, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
-    <dd><p>The function to bind each element to a new Result.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
-    <dd><p>A new Result containing the bound collection or all errors encountered.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source elements.</p>
-</dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_BindItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___1____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await GetDepartmentsAsync()
-    .Bind(
-        department =&gt; GetEmployeesResult(department.Id),
-        ProcessingOptions.Default
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Chunk_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Chunk*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Chunk_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Chunk*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Chunk__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Int32_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Chunk``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Int32)">
-  Chunk&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, int)
+    <span dir="auto">Chunk&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, int)</span>
   
   </h3>
 
@@ -497,10 +504,10 @@ foreach (var batch in result.Value)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DistinctBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DistinctBy*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DistinctBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DistinctBy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DistinctBy__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DistinctBy``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1})">
-  DistinctBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)
+    <span dir="auto">DistinctBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)</span>
   
   </h3>
 
@@ -552,10 +559,118 @@ foreach (var batch in result.Value)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action)">
+    <span dir="auto">DoItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an action without touching the original collection Result.
+Useful for executing side effects in a chain of operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; DoItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span></dt>
+    <dd><p>The action to execute.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The original Result unchanged.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
+    .Do(() =&gt; _logger.LogInformation("Starting user processing"))
+    .Map(user =&gt; new UserDto(user));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action)">
+    <span dir="auto">DoItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an action without touching the original collection Result task.
+Useful for executing side effects in a chain of operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; DoItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span></dt>
+    <dd><p>The action to execute.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The original Result unchanged.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await GetUsersAsync()
+    .Do(() =&gt; _logger.LogInformation("Starting user processing"))
+    .Map(user =&gt; new UserDto(user));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
-  DoItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;CancellationToken, Task&gt;, CancellationToken)
+    <span dir="auto">DoItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;CancellationToken, Task&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -611,10 +726,10 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItemsAsync__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItemsAsync``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
-  DoItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;CancellationToken, Task&gt;, CancellationToken)
+    <span dir="auto">DoItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;CancellationToken, Task&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -670,118 +785,10 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action)">
-  DoItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes an action without touching the original collection Result.
-Useful for executing side effects in a chain of operations.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; DoItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span></dt>
-    <dd><p>The action to execute.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The original Result unchanged.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
-    .Do(() =&gt; _logger.LogInformation("Starting user processing"))
-    .Map(user =&gt; new UserDto(user));</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.DoItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action)">
-  DoItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes an action without touching the original collection Result task.
-Useful for executing side effects in a chain of operations.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; DoItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the collection.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span></dt>
-    <dd><p>The action to execute.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The original Result unchanged.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_DoItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await GetUsersAsync()
-    .Do(() =&gt; _logger.LogInformation("Starting user processing"))
-    .Map(user =&gt; new UserDto(user));</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAll_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAll*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAll_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAll*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAll__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAll``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.IResultError)">
-  EnsureAll&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, IResultError)
+    <span dir="auto">EnsureAll&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, IResultError)</span>
   
   </h3>
 
@@ -836,10 +843,10 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAny_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAny*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAny_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAny*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureAny__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureAny``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.IResultError)">
-  EnsureAny&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, IResultError)
+    <span dir="auto">EnsureAny&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, IResultError)</span>
   
   </h3>
 
@@ -894,10 +901,10 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureCount_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureCount*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureCount_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureCount__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Int32_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureCount``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Int32,BridgingIT.DevKit.Common.IResultError)">
-  EnsureCount&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, int, IResultError)
+    <span dir="auto">EnsureCount&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, int, IResultError)</span>
   
   </h3>
 
@@ -949,10 +956,10 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureNotEmpty_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureNotEmpty*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureNotEmpty_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureNotEmpty*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_EnsureNotEmpty__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.EnsureNotEmpty``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Common.IResultError)">
-  EnsureNotEmpty&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IResultError)
+    <span dir="auto">EnsureNotEmpty&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IResultError)</span>
   
   </h3>
 
@@ -1001,10 +1008,136 @@ Useful for executing side effects in a chain of operations.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">FilterItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Filters elements in a collection Result based on a predicate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; FilterItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, bool&gt; predicate, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection to filter.</p>
+</dd>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">bool</span>&gt;</dt>
+    <dd><p>The function to test each element for a condition.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>A new Result containing the filtered collection or the original errors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Basic filtering
+var result = Result{IEnumerable{User}}.Success(users)
+    .Filter(user =&gt; user.IsActive);
+
+// With processing options
+var result = Result{IEnumerable{User}}.Success(users)
+    .Filter(
+        user =&gt; user.IsActive,
+        ProcessingOptions.Strict
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">FilterItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, bool&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Filters elements in a collection Result task based on a predicate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; FilterItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Func&lt;T, bool&gt; predicate, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the collection to filter.</p>
+</dd>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">bool</span>&gt;</dt>
+    <dd><p>The function to test each element for a condition.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>A new Result containing the filtered collection or the original errors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements in the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Basic filtering of task result
+var result = await GetUsersAsync()
+    .Filter(user =&gt; user.IsActive);
+
+// With processing options
+var result = await GetUsersAsync()
+    .Filter(
+        user =&gt; user.IsActive,
+        ProcessingOptions.Default
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Boolean}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  FilterItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">FilterItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1071,10 +1204,10 @@ var result = await Result{IEnumerable{User}}.Success(users)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItemsAsync__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItemsAsync``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Boolean}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  FilterItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">FilterItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1141,45 +1274,45 @@ var result = await GetUsersAsync()
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.First*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.ProcessingOptions)">
-  FilterItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___1___" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.First``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``1}})">
+    <span dir="auto">First&lt;T, TResult&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;TResult&gt;&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Filters elements in a collection Result based on a predicate.</p>
+  <div class="markdown level1 summary"><p>Attempts to execute an operation for each item in a collection until one succeeds.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; FilterItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, bool&gt; predicate, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;TResult&gt; First&lt;T, TResult&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;TResult&gt;&gt; operation)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to filter.</p>
+    <dd><p>The Result containing the collection to process.</p>
 </dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">bool</span>&gt;</dt>
-    <dd><p>The function to test each element for a condition.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
+    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TResult&gt;&gt;</dt>
+    <dd><p>The operation to try for each element.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>A new Result containing the filtered collection or the original errors.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TResult&gt;</dt>
+    <dd><p>The first successful Result from any operation, or a failure with all collected errors.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>T</code></dt>
-    <dd><p>The type of the elements in the collection.</p>
+    <dd><p>The type of the elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result value.</p>
 </dd>
   </dl>
 
@@ -1187,90 +1320,19 @@ var result = await GetUsersAsync()
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Basic filtering
-var result = Result{IEnumerable{User}}.Success(users)
-    .Filter(user =&gt; user.IsActive);
-
-// With processing options
-var result = Result{IEnumerable{User}}.Success(users)
-    .Filter(
-        user =&gt; user.IsActive,
-        ProcessingOptions.Strict
-    );</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___1____examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{PaymentMethod}}.Success(paymentMethods)
+    .First(method =&gt; ProcessPayment(method, amount));</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FilterItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Boolean},BridgingIT.DevKit.Common.ProcessingOptions)">
-  FilterItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, bool&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Filters elements in a collection Result task based on a predicate.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; FilterItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Func&lt;T, bool&gt; predicate, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the collection to filter.</p>
-</dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">bool</span>&gt;</dt>
-    <dd><p>The function to test each element for a condition.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>A new Result containing the filtered collection or the original errors.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements in the collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FilterItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Boolean__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Basic filtering of task result
-var result = await GetUsersAsync()
-    .Filter(user =&gt; user.IsActive);
-
-// With processing options
-var result = await GetUsersAsync()
-    .Filter(
-        user =&gt; user.IsActive,
-        ProcessingOptions.Default
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FirstAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FirstAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FirstAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FirstAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FirstAsync__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result___1____System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FirstAsync``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{``1}}},System.Threading.CancellationToken)">
-  FirstAsync&lt;T, TResult&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;TResult&gt;&gt;&gt;, CancellationToken)
+    <span dir="auto">FirstAsync&lt;T, TResult&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;TResult&gt;&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -1328,35 +1390,35 @@ var result = await GetUsersAsync()
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.First*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Flatten*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___1___" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.First``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``1}})">
-  First&lt;T, TResult&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;TResult&gt;&gt;)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Flatten``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">Flatten&lt;T&gt;(IEnumerable&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Attempts to execute an operation for each item in a collection until one succeeds.</p>
+  <div class="markdown level1 summary"><p>Flattens a collection of Result collections into a single Result collection.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;TResult&gt; First&lt;T, TResult&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;TResult&gt;&gt; operation)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; Flatten&lt;T&gt;(this IEnumerable&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; results, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to process.</p>
+    <dt><code>results</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The collection of Result collections to flatten.</p>
 </dd>
-    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TResult&gt;&gt;</dt>
-    <dd><p>The operation to try for each element.</p>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TResult&gt;</dt>
-    <dd><p>The first successful Result from any operation, or a failure with all collected errors.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>A new Result containing all elements from all Results or all errors encountered.</p>
 </dd>
   </dl>
 
@@ -1365,28 +1427,25 @@ var result = await GetUsersAsync()
     <dt><code>T</code></dt>
     <dd><p>The type of the elements.</p>
 </dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result value.</p>
-</dd>
   </dl>
 
 
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_First__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___1____examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{PaymentMethod}}.Success(paymentMethods)
-    .First(method =&gt; ProcessPayment(method, amount));</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var departmentResults = departments.Select(d =&gt; GetEmployeesResult(d.Id));
+var allEmployees = departmentResults.Flatten(ProcessingOptions.Default);</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FlattenAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FlattenAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FlattenAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FlattenAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_FlattenAsync__1_System_Collections_Generic_IEnumerable_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0_____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.FlattenAsync``1(System.Collections.Generic.IEnumerable{System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  FlattenAsync&lt;T&gt;(IEnumerable&lt;Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">FlattenAsync&lt;T&gt;(IEnumerable&lt;Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1438,25 +1497,28 @@ var allEmployees = await departmentTasks.FlattenAsync(ProcessingOptions.Default,
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Flatten*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Flatten``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  Flatten&lt;T&gt;(IEnumerable&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">ForEach&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action&lt;T&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Flattens a collection of Result collections into a single Result collection.</p>
+  <div class="markdown level1 summary"><p>Executes an action on each element in a collection Result without changing the Result.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; Flatten&lt;T&gt;(this IEnumerable&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; results, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ForEach&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action&lt;T&gt; action, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>results</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The collection of Result collections to flatten.</p>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
+    <dd><p>The action to execute on each element.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
     <dd><p>Options for handling partial success scenarios.</p>
@@ -1466,7 +1528,7 @@ var allEmployees = await departmentTasks.FlattenAsync(ProcessingOptions.Default,
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>A new Result containing all elements from all Results or all errors encountered.</p>
+    <dd><p>The original Result if all operations succeeded, or a failure Result if any operations failed beyond the tolerance specified in options.</p>
 </dd>
   </dl>
 
@@ -1481,19 +1543,89 @@ var allEmployees = await departmentTasks.FlattenAsync(ProcessingOptions.Default,
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Flatten__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var departmentResults = departments.Select(d =&gt; GetEmployeesResult(d.Id));
-var allEmployees = departmentResults.Flatten(ProcessingOptions.Default);</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Basic foreach
+var result = Result{IEnumerable{User}}.Success(users)
+    .ForEach(user =&gt; Console.WriteLine($"Processing user: {user.Name}"));
+
+// With processing options
+var result = Result{IEnumerable{User}}.Success(users)
+    .ForEach(
+        user =&gt; ProcessUser(user),
+        ProcessingOptions.Strict
+    );</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">ForEach&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action&lt;T&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an action on each element in a collection Result task without changing the Result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; ForEach&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action&lt;T&gt; action, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
+    <dd><p>The action to execute on each element.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The original Result if all operations succeeded, or a failure Result if any operations failed beyond the tolerance specified in options.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await GetUsersAsync()
+    .ForEach(user =&gt; Console.WriteLine($"Processing user: {user.Name}"));
+
+// With processing options
+var result = await GetUsersAsync()
+    .ForEach(
+        user =&gt; LogUserAccess(user),
+        ProcessingOptions.Default
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  ForEachAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">ForEachAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1560,10 +1692,10 @@ var result = await Result{IEnumerable{User}}.Success(users)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEachAsync__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEachAsync``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  ForEachAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">ForEachAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1629,135 +1761,10 @@ var result = await GetUsersAsync()
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
-  ForEach&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action&lt;T&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes an action on each element in a collection Result without changing the Result.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ForEach&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action&lt;T&gt; action, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
-    <dd><p>The action to execute on each element.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The original Result if all operations succeeded, or a failure Result if any operations failed beyond the tolerance specified in options.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Basic foreach
-var result = Result{IEnumerable{User}}.Success(users)
-    .ForEach(user =&gt; Console.WriteLine($"Processing user: {user.Name}"));
-
-// With processing options
-var result = Result{IEnumerable{User}}.Success(users)
-    .ForEach(
-        user =&gt; ProcessUser(user),
-        ProcessingOptions.Strict
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ForEach``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
-  ForEach&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action&lt;T&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes an action on each element in a collection Result task without changing the Result.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; ForEach&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action&lt;T&gt; action, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the collection.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
-    <dd><p>The action to execute on each element.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The original Result if all operations succeeded, or a failure Result if any operations failed beyond the tolerance specified in options.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ForEach__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await GetUsersAsync()
-    .ForEach(user =&gt; Console.WriteLine($"Processing user: {user.Name}"));
-
-// With processing options
-var result = await GetUsersAsync()
-    .ForEach(
-        user =&gt; LogUserAccess(user),
-        ProcessingOptions.Default
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_GroupBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.GroupBy*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_GroupBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.GroupBy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_GroupBy__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.GroupBy``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1})">
-  GroupBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)
+    <span dir="auto">GroupBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)</span>
   
   </h3>
 
@@ -1814,10 +1821,141 @@ foreach (var customerGroup in result.Value)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">MapItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps elements in a collection Result by applying a transform function to each element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; MapItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, TResult&gt; mapper, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
+    <dd><p>The Result containing the collection to map.</p>
+</dd>
+    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dd><p>The function to apply to each element.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
+    <dd><p>A new Result containing the transformed collection or the original errors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Basic mapping
+var result = Result{IEnumerable{User}}.Success(users)
+    .Map(user =&gt; new UserDto(user.Id, user.Name));
+
+// Mapping with strict options
+var result = Result{IEnumerable{User}}.Success(users)
+    .Map(
+        user =&gt; new UserDto(user.Id, user.Name),
+        ProcessingOptions.Strict
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,``1},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">MapItems&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, TResult&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps elements in a collection Result task by applying a transform function to each element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; MapItems&lt;TSource, TResult&gt;(this Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt; resultTask, Func&lt;TSource, TResult&gt; mapper, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the collection to map.</p>
+</dd>
+    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dd><p>The function to apply to each element.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
+    <dd><p>A new Result containing the transformed collection or the original errors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await GetUsersAsync()
+    .Map(user =&gt; new UserDto(user.Id, user.Name));
+
+// With processing options
+var result = await GetUsersAsync()
+    .Map(
+        user =&gt; new UserDto(user.Id, user.Name),
+        new ProcessingOptions { MaxFailures = 5 }
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task___1___BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  MapItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;TResult&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">MapItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;TResult&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1887,10 +2025,10 @@ var result = await Result{IEnumerable{User}}.Success(users)
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItemsAsync__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task___1___BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItemsAsync``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  MapItemsAsync&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;TResult&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">MapItemsAsync&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, CancellationToken, Task&lt;TResult&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -1959,196 +2097,10 @@ var result = await GetUsersAsync()
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1},BridgingIT.DevKit.Common.ProcessingOptions)">
-  MapItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Maps elements in a collection Result by applying a transform function to each element.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; MapItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, TResult&gt; mapper, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to map.</p>
-</dd>
-    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
-    <dd><p>The function to apply to each element.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
-    <dd><p>A new Result containing the transformed collection or the original errors.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source elements.</p>
-</dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Basic mapping
-var result = Result{IEnumerable{User}}.Success(users)
-    .Map(user =&gt; new UserDto(user.Id, user.Name));
-
-// Mapping with strict options
-var result = Result{IEnumerable{User}}.Success(users)
-    .Map(
-        user =&gt; new UserDto(user.Id, user.Name),
-        ProcessingOptions.Strict
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.MapItems``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,``1},BridgingIT.DevKit.Common.ProcessingOptions)">
-  MapItems&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, TResult&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Maps elements in a collection Result task by applying a transform function to each element.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;TResult&gt;&gt;&gt; MapItems&lt;TSource, TResult&gt;(this Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt; resultTask, Func&lt;TSource, TResult&gt; mapper, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the collection to map.</p>
-</dd>
-    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
-    <dd><p>The function to apply to each element.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;&gt;</dt>
-    <dd><p>A new Result containing the transformed collection or the original errors.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source elements.</p>
-</dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_MapItems__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await GetUsersAsync()
-    .Map(user =&gt; new UserDto(user.Id, user.Name));
-
-// With processing options
-var result = await GetUsersAsync()
-    .Map(
-        user =&gt; new UserDto(user.Id, user.Name),
-        new ProcessingOptions { MaxFailures = 5 }
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderByDescending*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderByDescending``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1})">
-  OrderByDescending&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Orders the elements of a collection in descending order according to a key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; OrderByDescending&lt;T, TKey&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, TKey&gt; keySelector)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to order.</p>
-</dd>
-    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;T, TKey&gt;</dt>
-    <dd><p>The function to extract the key for each element.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>A new Result containing the ordered collection.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-    <dt><code>TKey</code></dt>
-    <dd><p>The type of the ordering key.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1___examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{Product}}.Success(products)
-    .OrderByDescending(product =&gt; product.Price);</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderBy*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderBy_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderBy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderBy__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderBy``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1})">
-  OrderBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)
+    <span dir="auto">OrderBy&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)</span>
   
   </h3>
 
@@ -2200,10 +2152,65 @@ var result = await GetUsersAsync()
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderByDescending*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.OrderByDescending``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1})">
+    <span dir="auto">OrderByDescending&lt;T, TKey&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, TKey&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Orders the elements of a collection in descending order according to a key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; OrderByDescending&lt;T, TKey&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, TKey&gt; keySelector)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection to order.</p>
+</dd>
+    <dt><code>keySelector</code> <span class="xref">Func</span>&lt;T, TKey&gt;</dt>
+    <dd><p>The function to extract the key for each element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>A new Result containing the ordered collection.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+    <dt><code>TKey</code></dt>
+    <dd><p>The type of the ordering key.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_OrderByDescending__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1___examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{Product}}.Success(products)
+    .OrderByDescending(product =&gt; product.Price);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Collections_Generic_IEnumerable___1___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Collections.Generic.IEnumerable{``1}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  SelectMany&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, IEnumerable&lt;TResult&gt;&gt;, ProcessingOptions)
+    <span dir="auto">SelectMany&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, IEnumerable&lt;TResult&gt;&gt;, ProcessingOptions)</span>
   
   </h3>
 
@@ -2262,10 +2269,10 @@ This is equivalent to the LINQ SelectMany operation but maintains the Result con
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_SelectMany__2_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Collections_Generic_IEnumerable___1___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.SelectMany``2(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Collections.Generic.IEnumerable{``1}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  SelectMany&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, IEnumerable&lt;TResult&gt;&gt;, ProcessingOptions)
+    <span dir="auto">SelectMany&lt;TSource, TResult&gt;(Task&lt;Result&lt;IEnumerable&lt;TSource&gt;&gt;&gt;, Func&lt;TSource, IEnumerable&lt;TResult&gt;&gt;, ProcessingOptions)</span>
   
   </h3>
 
@@ -2324,10 +2331,115 @@ This is equivalent to the LINQ SelectMany operation but maintains the Result con
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action{``0})">
+    <span dir="auto">TapItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an action with each element in a collection Result without changing the Result.
+This differs from ForEach because it returns the exact same Result instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; TapItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action&lt;T&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
+    <dd><p>The action to execute on each element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The original Result unchanged.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
+    .Tap(user =&gt; _logger.LogInformation($"User: {user.Id}, {user.Email}"));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action{``0})">
+    <span dir="auto">TapItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an action with each element in a collection Result task without changing the Result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; TapItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action&lt;T&gt; action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the collection.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
+    <dd><p>The action to execute on each element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The original Result unchanged.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await GetUsersAsync()
+    .Tap(user =&gt; _logger.LogInformation($"User: {user.Id}, {user.Email}"));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
-  TapItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, CancellationToken)
+    <span dir="auto">TapItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2383,10 +2495,10 @@ This differs from ForEachAsync because it returns the exact same Result instance
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItemsAsync__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItemsAsync``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
-  TapItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, CancellationToken)
+    <span dir="auto">TapItemsAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2441,43 +2553,51 @@ This differs from ForEachAsync because it returns the exact same Result instance
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItems*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Action{``0})">
-  TapItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Action&lt;T&gt;)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__System_Action___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1},System.Action{``1},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">TeeMapItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, Action&lt;TResult&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes an action with each element in a collection Result without changing the Result.
-This differs from ForEach because it returns the exact same Result instance.</p>
+  <div class="markdown level1 summary"><p>Maps and taps simultaneously, applying a transform function and executing an action with the transformed value.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; TapItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Action&lt;T&gt; action)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; TeeMapItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, TResult&gt; mapper, Action&lt;TResult&gt; action, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection.</p>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
+    <dd><p>The Result containing the collection to map.</p>
 </dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
-    <dd><p>The action to execute on each element.</p>
+    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
+    <dd><p>The function to transform each element.</p>
+</dd>
+    <dt><code>action</code> <span class="xref">Action</span>&lt;TResult&gt;</dt>
+    <dd><p>The action to execute with each transformed element.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The original Result unchanged.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
+    <dd><p>A new Result containing the transformed collection.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
+    <dt><code>TSource</code></dt>
+    <dd><p>The type of the source elements.</p>
+</dd>
+    <dt><code>TResult</code></dt>
+    <dd><p>The type of the result elements.</p>
 </dd>
   </dl>
 
@@ -2485,71 +2605,22 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Action___0___examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__System_Action___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
   <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
-    .Tap(user =&gt; _logger.LogInformation($"User: {user.Id}, {user.Email}"));</code></pre>
+    .TeeMap(
+        user =&gt; new UserDto(user.Id, user.Name),
+        dto =&gt; _logger.LogInformation($"Created DTO for user: {dto.Id}")
+    );</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0__" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TapItems``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Action{``0})">
-  TapItems&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Action&lt;T&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes an action with each element in a collection Result task without changing the Result.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; TapItems&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Action&lt;T&gt; action)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the collection.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;T&gt;</dt>
-    <dd><p>The action to execute on each element.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The original Result unchanged.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TapItems__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Action___0___examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await GetUsersAsync()
-    .Tap(user =&gt; _logger.LogInformation($"User: {user.Id}, {user.Email}"));</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItemsAsync__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__System_Func___1_System_Threading_CancellationToken_System_Threading_Tasks_Task__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItemsAsync``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1},System.Func{``1,System.Threading.CancellationToken,System.Threading.Tasks.Task},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  TeeMapItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TResult, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">TeeMapItemsAsync&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, Func&lt;TResult, CancellationToken, Task&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -2614,31 +2685,28 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItems*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__System_Action___1__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TeeMapItems``2(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,``1},System.Action{``1},BridgingIT.DevKit.Common.ProcessingOptions)">
-  TeeMapItems&lt;TSource, TResult&gt;(Result&lt;IEnumerable&lt;TSource&gt;&gt;, Func&lt;TSource, TResult&gt;, Action&lt;TResult&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">Traverse&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Maps and taps simultaneously, applying a transform function and executing an action with the transformed value.</p>
+  <div class="markdown level1 summary"><p>Traverses a sequence from a Result by applying an operation to each element.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;TResult&gt;&gt; TeeMapItems&lt;TSource, TResult&gt;(this Result&lt;IEnumerable&lt;TSource&gt;&gt; result, Func&lt;TSource, TResult&gt; mapper, Action&lt;TResult&gt; action, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; Traverse&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;T&gt;&gt; operation, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TSource&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to map.</p>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the sequence to traverse.</p>
 </dd>
-    <dt><code>mapper</code> <span class="xref">Func</span>&lt;TSource, TResult&gt;</dt>
-    <dd><p>The function to transform each element.</p>
-</dd>
-    <dt><code>action</code> <span class="xref">Action</span>&lt;TResult&gt;</dt>
-    <dd><p>The action to execute with each transformed element.</p>
+    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
+    <dd><p>The operation to apply to each element.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
     <dd><p>Options for handling partial success scenarios.</p>
@@ -2647,18 +2715,15 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TResult&gt;&gt;</dt>
-    <dd><p>A new Result containing the transformed collection.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>A Result containing the processed sequence or all errors encountered.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
-    <dt><code>TSource</code></dt>
-    <dd><p>The type of the source elements.</p>
-</dd>
-    <dt><code>TResult</code></dt>
-    <dd><p>The type of the result elements.</p>
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
 </dd>
   </dl>
 
@@ -2666,11 +2731,11 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TeeMapItems__2_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0___1__System_Action___1__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
-    .TeeMap(
-        user =&gt; new UserDto(user.Id, user.Name),
-        dto =&gt; _logger.LogInformation($"Created DTO for user: {dto.Id}")
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = repository.FindAllResult()
+    .Traverse(
+        item =&gt; repository.ValidateItem(item),
+        ProcessingOptions.Default
     );</code></pre>
 
 
@@ -2678,10 +2743,68 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">Traverse&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Traverses a sequence from a Result task by applying an operation to each element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; Traverse&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Func&lt;T, Result&lt;T&gt;&gt; operation, ProcessingOptions options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>The Result task containing the sequence to traverse.</p>
+</dd>
+    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
+    <dd><p>The operation to apply to each element.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
+    <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
+    <dd><p>A Result containing the processed sequence or all errors encountered.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await repository.FindAllResultAsync()
+    .Traverse(
+        item =&gt; repository.ValidateItem(item),
+        ProcessingOptions.Default
+    );</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{``0}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  TraverseAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">TraverseAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -2740,10 +2863,10 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_TraverseAsync__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.TraverseAsync``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{``0}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  TraverseAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">TraverseAsync&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -2802,28 +2925,28 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  Traverse&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___FluentValidation_IValidator___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},FluentValidation.IValidator{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">ValidateItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IValidator&lt;T&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Traverses a sequence from a Result by applying an operation to each element.</p>
+  <div class="markdown level1 summary"><p>Validates each item in a collection using a validator from the FluentValidation library.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; Traverse&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;T&gt;&gt; operation, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ValidateItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, IValidator&lt;T&gt; validator, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the sequence to traverse.</p>
+    <dd><p>The Result containing the collection to validate.</p>
 </dd>
-    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
-    <dd><p>The operation to apply to each element.</p>
+    <dt><code>validator</code> <span class="xref">IValidator</span>&lt;T&gt;</dt>
+    <dd><p>The FluentValidation validator to use.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
     <dd><p>Options for handling partial success scenarios.</p>
@@ -2833,14 +2956,14 @@ This differs from ForEach because it returns the exact same Result instance.</p>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>A Result containing the processed sequence or all errors encountered.</p>
+    <dd><p>The original Result if all validations succeed; otherwise, a failure with validation errors.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
+    <dd><p>The type of the elements to validate.</p>
 </dd>
   </dl>
 
@@ -2848,40 +2971,37 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = repository.FindAllResult()
-    .Traverse(
-        item =&gt; repository.ValidateItem(item),
-        ProcessingOptions.Default
-    );</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___FluentValidation_IValidator___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
+    .ValidateAll(new UserValidator());</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.Traverse``1(System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  Traverse&lt;T&gt;(Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
+    <span dir="auto">ValidateItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Traverses a sequence from a Result task by applying an operation to each element.</p>
+  <div class="markdown level1 summary"><p>Validates each item in a collection using a specified validator function.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; Traverse&lt;T&gt;(this Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; resultTask, Func&lt;T, Result&lt;T&gt;&gt; operation, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ValidateItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;T&gt;&gt; validator, ProcessingOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>resultTask</code> <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The Result task containing the sequence to traverse.</p>
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The Result containing the collection to validate.</p>
 </dd>
-    <dt><code>operation</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
-    <dd><p>The operation to apply to each element.</p>
+    <dt><code>validator</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
+    <dd><p>The function to validate each element.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
     <dd><p>Options for handling partial success scenarios.</p>
@@ -2890,15 +3010,15 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>A Result containing the processed sequence or all errors encountered.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dd><p>The original Result if all validations succeed; otherwise, a failure with validation errors.</p>
 </dd>
   </dl>
 
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>T</code></dt>
-    <dd><p>The type of the elements.</p>
+    <dd><p>The type of the elements to validate.</p>
 </dd>
   </dl>
 
@@ -2906,10 +3026,12 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_Traverse__1_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0____System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await repository.FindAllResultAsync()
-    .Traverse(
-        item =&gt; repository.ValidateItem(item),
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
+    .Validate(
+        user =&gt; user.Email.Contains("@")
+            ? Result{User}.Success(user)
+            : Result{User}.Failure().WithError(new ValidationError("Invalid email format")),
         ProcessingOptions.Default
     );</code></pre>
 
@@ -2918,10 +3040,10 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___FluentValidation_IValidator___0__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},FluentValidation.IValidator{``0},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  ValidateItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IValidator&lt;T&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">ValidateItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IValidator&lt;T&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -2976,10 +3098,10 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{``0}}},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  ValidateItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)
+    <span dir="auto">ValidateItemsAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;Result&lt;T&gt;&gt;&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
@@ -3038,76 +3160,10 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhereAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___System_Func___0_BridgingIT_DevKit_Common_IResultError__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhereAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Boolean}},System.Func{``0,BridgingIT.DevKit.Common.IResultError},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
-  ValidateItemsWhereAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, Func&lt;T, IResultError&gt;, ProcessingOptions, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Validates each item in a collection using an async predicate function.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; ValidateItemsWhereAsync&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt; predicate, Func&lt;T, IResultError&gt; errorFactory = null, ProcessingOptions options = null, CancellationToken cancellationToken = default)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to validate.</p>
-</dd>
-    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;&gt;</dt>
-    <dd><p>The async predicate function that must return true for valid items.</p>
-</dd>
-    <dt><code>errorFactory</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a>&gt;</dt>
-    <dd><p>The function to create an error for invalid items. If null, a default error is created.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>Token to cancel the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
-    <dd><p>The original Result if all validations succeed; otherwise, a failure with validation errors.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements to validate.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___System_Func___0_BridgingIT_DevKit_Common_IResultError__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = await Result{IEnumerable{User}}.Success(users)
-    .ValidateWhereAsync(
-        async (user, ct) =&gt; await IsUserEligibleAsync(user, ct),
-        user =&gt; new ValidationError($"User {user.Id} is not eligible"),
-        ProcessingOptions.Default,
-        cancellationToken
-    );</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhere_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhere*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhere_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhere*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhere__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Boolean__System_Func___0_BridgingIT_DevKit_Common_IResultError__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhere``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Boolean},System.Func{``0,BridgingIT.DevKit.Common.IResultError},BridgingIT.DevKit.Common.ProcessingOptions)">
-  ValidateItemsWhere&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, Func&lt;T, IResultError&gt;, ProcessingOptions)
+    <span dir="auto">ValidateItemsWhere&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, bool&gt;, Func&lt;T, IResultError&gt;, ProcessingOptions)</span>
   
   </h3>
 
@@ -3166,19 +3222,19 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhereAsync*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___FluentValidation_IValidator___0__BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},FluentValidation.IValidator{``0},BridgingIT.DevKit.Common.ProcessingOptions)">
-  ValidateItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, IValidator&lt;T&gt;, ProcessingOptions)
+  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___System_Func___0_BridgingIT_DevKit_Common_IResultError__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItemsWhereAsync``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Boolean}},System.Func{``0,BridgingIT.DevKit.Common.IResultError},BridgingIT.DevKit.Common.ProcessingOptions,System.Threading.CancellationToken)">
+    <span dir="auto">ValidateItemsWhereAsync&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt;, Func&lt;T, IResultError&gt;, ProcessingOptions, CancellationToken)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Validates each item in a collection using a validator from the FluentValidation library.</p>
+  <div class="markdown level1 summary"><p>Validates each item in a collection using an async predicate function.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ValidateItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, IValidator&lt;T&gt; validator, ProcessingOptions options = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;IEnumerable&lt;T&gt;&gt;&gt; ValidateItemsWhereAsync&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, CancellationToken, Task&lt;bool&gt;&gt; predicate, Func&lt;T, IResultError&gt; errorFactory = null, ProcessingOptions options = null, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -3186,17 +3242,23 @@ This differs from ForEach because it returns the exact same Result instance.</p>
     <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
     <dd><p>The Result containing the collection to validate.</p>
 </dd>
-    <dt><code>validator</code> <span class="xref">IValidator</span>&lt;T&gt;</dt>
-    <dd><p>The FluentValidation validator to use.</p>
+    <dt><code>predicate</code> <span class="xref">Func</span>&lt;T, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;&gt;</dt>
+    <dd><p>The async predicate function that must return true for valid items.</p>
+</dd>
+    <dt><code>errorFactory</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a>&gt;</dt>
+    <dd><p>The function to create an error for invalid items. If null, a default error is created.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
     <dd><p>Options for handling partial success scenarios.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Token to cancel the operation.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;&gt;</dt>
     <dd><p>The original Result if all validations succeed; otherwise, a failure with validation errors.</p>
 </dd>
   </dl>
@@ -3212,68 +3274,13 @@ This differs from ForEach because it returns the exact same Result instance.</p>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___FluentValidation_IValidator___0__BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
-    .ValidateAll(new UserValidator());</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions_" data-uid="BridgingIT.DevKit.Common.ResultTCollectionExtensions.ValidateItems``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},System.Func{``0,BridgingIT.DevKit.Common.Result{``0}},BridgingIT.DevKit.Common.ProcessingOptions)">
-  ValidateItems&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, Func&lt;T, Result&lt;T&gt;&gt;, ProcessingOptions)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Validates each item in a collection using a specified validator function.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;IEnumerable&lt;T&gt;&gt; ValidateItems&lt;T&gt;(this Result&lt;IEnumerable&lt;T&gt;&gt; result, Func&lt;T, Result&lt;T&gt;&gt; validator, ProcessingOptions options = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The Result containing the collection to validate.</p>
-</dd>
-    <dt><code>validator</code> <span class="xref">Func</span>&lt;T, <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;&gt;</dt>
-    <dd><p>The function to validate each element.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProcessingOptions.html">ProcessingOptions</a></dt>
-    <dd><p>Options for handling partial success scenarios.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;T&gt;&gt;</dt>
-    <dd><p>The original Result if all validations succeed; otherwise, a failure with validation errors.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of the elements to validate.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItems__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_BridgingIT_DevKit_Common_Result___0___BridgingIT_DevKit_Common_ProcessingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{IEnumerable{User}}.Success(users)
-    .Validate(
-        user =&gt; user.Email.Contains("@")
-            ? Result{User}.Success(user)
-            : Result{User}.Failure().WithError(new ValidationError("Invalid email format")),
-        ProcessingOptions.Default
+  <h4 class="section" id="BridgingIT_DevKit_Common_ResultTCollectionExtensions_ValidateItemsWhereAsync__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Boolean___System_Func___0_BridgingIT_DevKit_Common_IResultError__BridgingIT_DevKit_Common_ProcessingOptions_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await Result{IEnumerable{User}}.Success(users)
+    .ValidateWhereAsync(
+        async (user, ct) =&gt; await IsUserEligibleAsync(user, ct),
+        user =&gt; new ValidationError($"User {user.Id} is not eligible"),
+        ProcessingOptions.Default,
+        cancellationToken
     );</code></pre>
 
 

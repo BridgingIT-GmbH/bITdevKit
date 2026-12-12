@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions" class="text-break">
-Class GenericRepositoryResultExtensions  
+    <span dir="auto">Class GenericRepositoryResultExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,61 +131,10 @@ Class GenericRepositoryResultExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0__System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},System.Object,System.Threading.CancellationToken)">
-  DeleteResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, object, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Deletes an entity by its id and returns the result as a Result object.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;RepositoryActionResult&gt;&gt; DeleteResultAsync&lt;TEntity&gt;(this IGenericRepository&lt;TEntity&gt; source, object id, CancellationToken cancellationToken = default) where TEntity : class, IEntity</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>source</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IGenericRepository-1.html">IGenericRepository</a>&lt;TEntity&gt;</dt>
-    <dd><p>The source repository.</p>
-</dd>
-    <dt><code>id</code> <span class="xref">object</span></dt>
-    <dd><p>The id of the entity to delete.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to observe while waiting for the task to complete.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a>&gt;&gt;</dt>
-    <dd><p>A task that represents the asynchronous operation. The task result contains a Result object with the deletion action result.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TEntity</code></dt>
-    <dd><p>The type of the entity.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0____0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},``0,System.Threading.CancellationToken)">
-  DeleteResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)
+    <span dir="auto">DeleteResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -226,10 +182,61 @@ Class GenericRepositoryResultExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertResultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_DeleteResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0__System_Object_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.DeleteResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">DeleteResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes an entity by its id and returns the result as a Result object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Result&lt;RepositoryActionResult&gt;&gt; DeleteResultAsync&lt;TEntity&gt;(this IGenericRepository&lt;TEntity&gt; source, object id, CancellationToken cancellationToken = default) where TEntity : class, IEntity</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IGenericRepository-1.html">IGenericRepository</a>&lt;TEntity&gt;</dt>
+    <dd><p>The source repository.</p>
+</dd>
+    <dt><code>id</code> <span class="xref">object</span></dt>
+    <dd><p>The id of the entity to delete.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to observe while waiting for the task to complete.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a>&gt;&gt;</dt>
+    <dd><p>A task that represents the asynchronous operation. The task result contains a Result object with the deletion action result.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd><p>The type of the entity.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertResultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0____0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},``0,System.Threading.CancellationToken)">
-  InsertResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)
+    <span dir="auto">InsertResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -277,10 +284,10 @@ Class GenericRepositoryResultExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertSetResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertSetResultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertSetResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertSetResultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_InsertSetResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0__System_Collections_Generic_IEnumerable___0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.InsertSetResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},System.Collections.Generic.IEnumerable{``0},System.Threading.CancellationToken)">
-  InsertSetResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">InsertSetResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -328,10 +335,10 @@ Class GenericRepositoryResultExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_IsConcurrencyException_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.IsConcurrencyException*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_IsConcurrencyException_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.IsConcurrencyException*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_IsConcurrencyException_System_Exception_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.IsConcurrencyException(System.Exception)">
-  IsConcurrencyException(Exception)
+    <span dir="auto">IsConcurrencyException(Exception)</span>
   
   </h3>
 
@@ -367,10 +374,10 @@ Class GenericRepositoryResultExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpdateResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpdateResultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpdateResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpdateResultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpdateResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0____0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpdateResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},``0,System.Threading.CancellationToken)">
-  UpdateResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)
+    <span dir="auto">UpdateResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)</span>
   
   </h3>
 
@@ -418,10 +425,10 @@ Class GenericRepositoryResultExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpsertResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpsertResultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpsertResultAsync_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpsertResultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_GenericRepositoryResultExtensions_UpsertResultAsync__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository___0____0_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.Repositories.GenericRepositoryResultExtensions.UpsertResultAsync``1(BridgingIT.DevKit.Domain.Repositories.IGenericRepository{``0},``0,System.Threading.CancellationToken)">
-  UpsertResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)
+    <span dir="auto">UpsertResultAsync&lt;TEntity&gt;(IGenericRepository&lt;TEntity&gt;, TEntity, CancellationToken)</span>
   
   </h3>
 

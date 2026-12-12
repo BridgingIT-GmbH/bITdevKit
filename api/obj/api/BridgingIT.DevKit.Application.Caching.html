@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -281,6 +287,11 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCollection-1.html">CacheCollection&lt;T&gt;</a></dt>
+      <dd><p>Implements declared typed cache operations with bounded provider access, source coordination and confirmed publication.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCollectionAccessBase.html">CacheCollectionAccessBase</a></dt>
       <dd><p>Implements metadata-only management using the same initialization, provider admission, and immutable contract as ordinary access.</p>
 </dd>
@@ -343,11 +354,6 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCollectionRuntime.html">CacheCollectionRuntime</a></dt>
       <dd><p>Owns one declared collection's provider access, resource accounts, hot validation and bounded payload operations.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCollection-1.html">CacheCollection&lt;T&gt;</a></dt>
-      <dd><p>Implements declared typed cache operations with bounded provider access, source coordination and confirmed publication.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -426,6 +432,11 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheDimensionsBuilder.html">CacheDimensionsBuilder</a></dt>
+      <dd><p>Declares typed dependency schemas through a collection's grouped dimension callback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheDimensionSchema.html">CacheDimensionSchema</a></dt>
       <dd><p>Declares the allowed kind, form, and null policy for one dependency dimension.</p>
 </dd>
@@ -438,11 +449,6 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheDimensionValue.html">CacheDimensionValue</a></dt>
       <dd><p>Stores a validated canonical scalar without arbitrary persisted CLR objects or numeric coercion.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheDimensionsBuilder.html">CacheDimensionsBuilder</a></dt>
-      <dd><p>Declares typed dependency schemas through a collection's grouped dimension callback.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -676,23 +682,13 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadExecutionContext.html">CacheLoadExecutionContext</a></dt>
-      <dd><p>Tracks source callback nesting in the current asynchronous flow so nested source misses can be rejected before admission.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadPipeline-1.html">CacheLoadPipeline&lt;T&gt;</a></dt>
-      <dd><p>Composes optional behaviors once per response shape and preserves the actual owned source work unit result.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadResult-1.html">CacheLoadResult&lt;T&gt;</a></dt>
-      <dd><p>Reports a successful read-only source value or explicitly confirmed source absence.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoaderRegistration.html">CacheLoaderRegistration</a></dt>
       <dd><p>Describes one code-owned typed or binary refresh loader and its optional host readiness dependency.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadExecutionContext.html">CacheLoadExecutionContext</a></dt>
+      <dd><p>Tracks source callback nesting in the current asynchronous flow so nested source misses can be rejected before admission.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -703,6 +699,16 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadingOptions.html">CacheLoadingOptions</a></dt>
       <dd><p>Defines repeatable source access, independent of provider failure handling.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadPipeline-1.html">CacheLoadPipeline&lt;T&gt;</a></dt>
+      <dd><p>Composes optional behaviors once per response shape and preserves the actual owned source work unit result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheLoadResult-1.html">CacheLoadResult&lt;T&gt;</a></dt>
+      <dd><p>Reports a successful read-only source value or explicitly confirmed source absence.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -771,6 +777,11 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetrics.html">CacheMetrics</a></dt>
+      <dd><p>Exports bounded intrinsic facts through the DevKit metrics service and standard cache instruments.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetricSeriesDescriptor.html">CacheMetricSeriesDescriptor</a></dt>
       <dd><p>Identifies one configured diagnostic series with explicit unit, scope and aggregation semantics.</p>
 </dd>
@@ -783,11 +794,6 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetricSeriesResult.html">CacheMetricSeriesResult</a></dt>
       <dd><p>Returns one bounded history series with actual observations and declared downsampling semantics.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheMetrics.html">CacheMetrics</a></dt>
-      <dd><p>Exports bounded intrinsic facts through the DevKit metrics service and standard cache instruments.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1156,13 +1162,13 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheStreamOptions.html">CacheStreamOptions</a></dt>
-      <dd><p>Bounds transfer buffers and occupied native resources.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheStreamingBuilder.html">CacheStreamingBuilder</a></dt>
+      <dd><p>Records bounded payload buffers and occupied transfer lifetimes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheStreamingBuilder.html">CacheStreamingBuilder</a></dt>
-      <dd><p>Records bounded payload buffers and occupied transfer lifetimes.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheStreamOptions.html">CacheStreamOptions</a></dt>
+      <dd><p>Bounds transfer buffers and occupied native resources.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1206,13 +1212,13 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheValueContractBuilder-1.html">CacheValueContractBuilder&lt;T&gt;</a></dt>
-      <dd><p>Registers trusted typed representation profiles and optional conservative object accounting.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheValueContract-1.html">CacheValueContract&lt;T&gt;</a></dt>
+      <dd><p>Describes trusted typed codec profiles and optional immutable-sharing approval.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheValueContract-1.html">CacheValueContract&lt;T&gt;</a></dt>
-      <dd><p>Describes trusted typed codec profiles and optional immutable-sharing approval.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheValueContractBuilder-1.html">CacheValueContractBuilder&lt;T&gt;</a></dt>
+      <dd><p>Registers trusted typed representation profiles and optional conservative object accounting.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1457,6 +1463,11 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.ICacheCollection-1.html">ICacheCollection&lt;T&gt;</a></dt>
+      <dd><p>Reads and loads derived values through one declared, bounded typed collection.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.ICacheCollectionAccess.html">ICacheCollectionAccess</a></dt>
       <dd><p>Adapts a code-declared typed or binary collection for transport-neutral management without permitting loaders or arbitrary CLR types.</p>
 </dd>
@@ -1469,11 +1480,6 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.ICacheCollectionFactory.html">ICacheCollectionFactory</a></dt>
       <dd><p>Constructs collection engines only from finalized validated startup bindings.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Caching.ICacheCollection-1.html">ICacheCollection&lt;T&gt;</a></dt>
-      <dd><p>Reads and loads derived values through one declared, bounded typed collection.</p>
 </dd>
     </dl>
     <dl class="jumplist">

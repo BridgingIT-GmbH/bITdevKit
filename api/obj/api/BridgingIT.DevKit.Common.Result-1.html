@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_Result_1" data-uid="BridgingIT.DevKit.Common.Result`1" class="text-break">
-Struct Result&lt;T&gt;  
+    <span dir="auto">Struct Result&lt;T&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -343,10 +350,10 @@ var message = success.Match(
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Errors_" data-uid="BridgingIT.DevKit.Common.Result`1.Errors*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Errors_" data-uid="BridgingIT.DevKit.Common.Result`1.Errors*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Errors" data-uid="BridgingIT.DevKit.Common.Result`1.Errors">
-  Errors
+    <span dir="auto">Errors</span>
   
   </h3>
 
@@ -385,10 +392,10 @@ foreach(var error in result.Errors)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_IsFailure_" data-uid="BridgingIT.DevKit.Common.Result`1.IsFailure*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_IsFailure_" data-uid="BridgingIT.DevKit.Common.Result`1.IsFailure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_IsFailure" data-uid="BridgingIT.DevKit.Common.Result`1.IsFailure">
-  IsFailure
+    <span dir="auto">IsFailure</span>
   
   </h3>
 
@@ -425,10 +432,10 @@ if (result.IsFailure)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_IsSuccess_" data-uid="BridgingIT.DevKit.Common.Result`1.IsSuccess*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_IsSuccess_" data-uid="BridgingIT.DevKit.Common.Result`1.IsSuccess*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_IsSuccess" data-uid="BridgingIT.DevKit.Common.Result`1.IsSuccess">
-  IsSuccess
+    <span dir="auto">IsSuccess</span>
   
   </h3>
 
@@ -464,10 +471,10 @@ if (result.IsSuccess)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Messages_" data-uid="BridgingIT.DevKit.Common.Result`1.Messages*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Messages_" data-uid="BridgingIT.DevKit.Common.Result`1.Messages*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Messages" data-uid="BridgingIT.DevKit.Common.Result`1.Messages">
-  Messages
+    <span dir="auto">Messages</span>
   
   </h3>
 
@@ -506,10 +513,10 @@ foreach(var message in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Value_" data-uid="BridgingIT.DevKit.Common.Result`1.Value*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Value_" data-uid="BridgingIT.DevKit.Common.Result`1.Value*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Value" data-uid="BridgingIT.DevKit.Common.Result`1.Value">
-  Value
+    <span dir="auto">Value</span>
   
   </h3>
 
@@ -542,10 +549,10 @@ foreach(var message in result.Messages)
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Bind_" data-uid="BridgingIT.DevKit.Common.Result`1.Bind*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Bind_" data-uid="BridgingIT.DevKit.Common.Result`1.Bind*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Bind_System_Func__0__" data-uid="BridgingIT.DevKit.Common.Result`1.Bind(System.Func{`0})">
-  Bind(Func&lt;T&gt;)
+    <span dir="auto">Bind(Func&lt;T&gt;)</span>
   
   </h3>
 
@@ -585,10 +592,55 @@ foreach(var message in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_BindAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Bind_" data-uid="BridgingIT.DevKit.Common.Result`1.Bind*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Bind__1_System_Func___0__" data-uid="BridgingIT.DevKit.Common.Result`1.Bind``1(System.Func{``0})">
+    <span dir="auto">Bind&lt;TNew&gt;(Func&lt;TNew&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes a synchronous operation and represents its returned value or thrown exception as a result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;TNew&gt; Bind&lt;TNew&gt;(Func&lt;TNew&gt; operation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>operation</code> <span class="xref">Func</span>&lt;TNew&gt;</dt>
+    <dd><p>The operation to execute.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TNew&gt;</dt>
+    <dd><p>A successful result containing the returned value; a failed result when the operation is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or throws.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TNew</code></dt>
+    <dd><p>The type returned by the operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_BindAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_BindAsync_System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync(System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task{`0}},System.Threading.CancellationToken)">
-  BindAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)
+    <span dir="auto">BindAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -633,10 +685,10 @@ foreach(var message in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_BindAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_BindAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_BindAsync__1_System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.Result`1.BindAsync``1(System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
-  BindAsync&lt;TNew&gt;(Func&lt;CancellationToken, Task&lt;TNew&gt;&gt;, CancellationToken)
+    <span dir="auto">BindAsync&lt;TNew&gt;(Func&lt;CancellationToken, Task&lt;TNew&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -681,55 +733,10 @@ foreach(var message in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Bind_" data-uid="BridgingIT.DevKit.Common.Result`1.Bind*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Bind__1_System_Func___0__" data-uid="BridgingIT.DevKit.Common.Result`1.Bind``1(System.Func{``0})">
-  Bind&lt;TNew&gt;(Func&lt;TNew&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Executes a synchronous operation and represents its returned value or thrown exception as a result.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;TNew&gt; Bind&lt;TNew&gt;(Func&lt;TNew&gt; operation)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>operation</code> <span class="xref">Func</span>&lt;TNew&gt;</dt>
-    <dd><p>The operation to execute.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TNew&gt;</dt>
-    <dd><p>A successful result containing the returned value; a failed result when the operation is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or throws.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TNew</code></dt>
-    <dd><p>The type returned by the operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Failure" data-uid="BridgingIT.DevKit.Common.Result`1.Failure">
-  Failure()
+    <span dir="auto">Failure()</span>
   
   </h3>
 
@@ -763,185 +770,10 @@ Console.WriteLine($"Failed: {result.IsFailure}"); // True</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_BridgingIT_DevKit_Common_IResult_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(BridgingIT.DevKit.Common.IResult)">
-  Failure(IResult)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} based on an existing IResult, copying its messages and errors.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IResult result)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.IResult.html">IResult</a></dt>
-    <dd><p>The existing IResult to copy messages and errors from.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A new failed Result{T} with the messages and errors from the existing IResult.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(BridgingIT.DevKit.Common.IResultError)">
-  Failure(IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error instance.7</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IResultError error)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_System_Collections_Generic_IEnumerable_System_String__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError__" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IResultError})">
-  Failure(IEnumerable&lt;string&gt;, IEnumerable&lt;IResultError&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} with multiple messages and optional errors.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IEnumerable&lt;string&gt; messages, IEnumerable&lt;IResultError&gt; errors = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>messages</code> <span class="xref">IEnumerable</span>&lt;<span class="xref">string</span>&gt;</dt>
-    <dd><p>Collection of messages describing the failure.</p>
-</dd>
-    <dt><code>errors</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a>&gt;</dt>
-    <dd><p>Optional collection of errors providing additional details.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A new failed Result{T} with the specified messages and errors.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure_System_Collections_Generic_IEnumerable_System_String__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError___examples">Examples</h4>
-  <pre><code class="lang-csharp">var messages = new[] { "Validation failed", "Database update failed" };
-var errors = new IResultError[]
-{
-    new ValidationError("Invalid email"),
-    new DbError("Connection failed")
-};
-var result = Result{User}.Failure(messages, errors);</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(System.String,BridgingIT.DevKit.Common.IResultError)">
-  Failure(string, IResultError)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a message and optional error.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(string message, IResultError error = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>message</code> <span class="xref">string</span></dt>
-    <dd><p>Message describing the failure.</p>
-</dd>
-    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
-    <dd><p>Optional error providing additional failure details.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A new failed Result{T} with the specified message and error.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure_System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{User}.Failure(
-    "User creation failed",
-    new ValidationError("Invalid email format")
-);</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__0_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(`0)">
-  Failure(T)
+    <span dir="auto">Failure(T)</span>
   
   </h3>
 
@@ -982,10 +814,10 @@ var result = Result{User}.Failure(invalidUser)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__0_System_Collections_Generic_IEnumerable_System_String__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError__" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(`0,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IResultError})">
-  Failure(T, IEnumerable&lt;string&gt;, IEnumerable&lt;IResultError&gt;)
+    <span dir="auto">Failure(T, IEnumerable&lt;string&gt;, IEnumerable&lt;IResultError&gt;)</span>
   
   </h3>
 
@@ -1037,10 +869,10 @@ var result = Result{User}.Failure(invalidUser, messages, errors);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__0_System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(`0,System.String,BridgingIT.DevKit.Common.IResultError)">
-  Failure(T, string, IResultError)
+    <span dir="auto">Failure(T, string, IResultError)</span>
   
   </h3>
 
@@ -1090,10 +922,281 @@ var result = Result{User}.Failure(
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_FailureIf_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_BridgingIT_DevKit_Common_IResult_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(BridgingIT.DevKit.Common.IResult)">
+    <span dir="auto">Failure(IResult)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} based on an existing IResult, copying its messages and errors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IResult result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.IResult.html">IResult</a></dt>
+    <dd><p>The existing IResult to copy messages and errors from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A new failed Result{T} with the messages and errors from the existing IResult.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">Failure(IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error instance.7</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IResultError error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_System_Collections_Generic_IEnumerable_System_String__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError__" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IResultError})">
+    <span dir="auto">Failure(IEnumerable&lt;string&gt;, IEnumerable&lt;IResultError&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} with multiple messages and optional errors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(IEnumerable&lt;string&gt; messages, IEnumerable&lt;IResultError&gt; errors = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>messages</code> <span class="xref">IEnumerable</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>Collection of messages describing the failure.</p>
+</dd>
+    <dt><code>errors</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a>&gt;</dt>
+    <dd><p>Optional collection of errors providing additional details.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A new failed Result{T} with the specified messages and errors.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure_System_Collections_Generic_IEnumerable_System_String__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError___examples">Examples</h4>
+  <pre><code class="lang-csharp">var messages = new[] { "Validation failed", "Database update failed" };
+var errors = new IResultError[]
+{
+    new ValidationError("Invalid email"),
+    new DbError("Connection failed")
+};
+var result = Result{User}.Failure(messages, errors);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure_System_String_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure(System.String,BridgingIT.DevKit.Common.IResultError)">
+    <span dir="auto">Failure(string, IResultError)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a message and optional error.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure(string message, IResultError error = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <span class="xref">string</span></dt>
+    <dd><p>Message describing the failure.</p>
+</dd>
+    <dt><code>error</code> <a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd><p>Optional error providing additional failure details.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A new failed Result{T} with the specified message and error.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure_System_String_BridgingIT_DevKit_Common_IResultError__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{User}.Failure(
+    "User creation failed",
+    new ValidationError("Invalid email format")
+);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__1" data-uid="BridgingIT.DevKit.Common.Result`1.Failure``1">
+    <span dir="auto">Failure&lt;TError&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure&lt;TError&gt;() where TError : IResultError, new()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A new failed Result{T} with the specified error type.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TError</code></dt>
+    <dd><p>The type of error to create.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure__1_examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{User}.Failure{ValidationError}();
+if (result.HasError{ValidationError}())
+{
+    Console.WriteLine("Validation failed");
+}</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__1_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure``1(System.String)">
+    <span dir="auto">Failure&lt;TError&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error type and message.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure&lt;TError&gt;(string message) where TError : IResultError, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <span class="xref">string</span></dt>
+    <dd><p>Message describing the failure.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A new failed Result{T} with the specified error type and message.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TError</code></dt>
+    <dd><p>The type of error to create.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure__1_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = Result{User}.Failure{ValidationError}("Invalid user data");
+var error = result.GetError{ValidationError}();
+Console.WriteLine(error.Message);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_FailureIf_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_FailureIf_System_Boolean__0_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf(System.Boolean,`0,BridgingIT.DevKit.Common.IResultError)">
-  FailureIf(bool, T, IResultError)
+    <span dir="auto">FailureIf(bool, T, IResultError)</span>
   
   </h3>
 
@@ -1143,10 +1246,10 @@ var result = Result{User}.FailureIf(
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_FailureIf_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_FailureIf_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_FailureIf_System_Func__0_System_Boolean___0_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.FailureIf(System.Func{`0,System.Boolean},`0,BridgingIT.DevKit.Common.IResultError)">
-  FailureIf(Func&lt;T, bool&gt;, T, IResultError)
+    <span dir="auto">FailureIf(Func&lt;T, bool&gt;, T, IResultError)</span>
   
   </h3>
 
@@ -1196,106 +1299,10 @@ var result = Result{User}.FailureIf(
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__1" data-uid="BridgingIT.DevKit.Common.Result`1.Failure``1">
-  Failure&lt;TError&gt;()
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error type.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure&lt;TError&gt;() where TError : IResultError, new()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A new failed Result{T} with the specified error type.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TError</code></dt>
-    <dd><p>The type of error to create.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure__1_examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{User}.Failure{ValidationError}();
-if (result.HasError{ValidationError}())
-{
-    Console.WriteLine("Validation failed");
-}</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_Failure_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_Failure__1_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.Failure``1(System.String)">
-  Failure&lt;TError&gt;(string)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Creates a failed Result{T} with a specific error type and message.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Result&lt;T&gt; Failure&lt;TError&gt;(string message) where TError : IResultError, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>message</code> <span class="xref">string</span></dt>
-    <dd><p>Message describing the failure.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A new failed Result{T} with the specified error type and message.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TError</code></dt>
-    <dd><p>The type of error to create.</p>
-</dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_Failure__1_System_String__examples">Examples</h4>
-  <pre><code class="lang-csharp">var result = Result{User}.Failure{ValidationError}("Invalid user data");
-var error = result.GetError{ValidationError}();
-Console.WriteLine(error.Message);</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_GetError_" data-uid="BridgingIT.DevKit.Common.Result`1.GetError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_GetError_" data-uid="BridgingIT.DevKit.Common.Result`1.GetError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_GetError__1" data-uid="BridgingIT.DevKit.Common.Result`1.GetError``1">
-  GetError&lt;TError&gt;()
+    <span dir="auto">GetError&lt;TError&gt;()</span>
   
   </h3>
 
@@ -1341,10 +1348,10 @@ if (error != null)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_GetErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.GetErrors*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_GetErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.GetErrors*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_GetErrors__1" data-uid="BridgingIT.DevKit.Common.Result`1.GetErrors``1">
-  GetErrors&lt;TError&gt;()
+    <span dir="auto">GetErrors&lt;TError&gt;()</span>
   
   </h3>
 
@@ -1394,10 +1401,10 @@ var errorMessages = result.GetErrors{ValidationError}()
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_HasError_" data-uid="BridgingIT.DevKit.Common.Result`1.HasError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_HasError_" data-uid="BridgingIT.DevKit.Common.Result`1.HasError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_HasError" data-uid="BridgingIT.DevKit.Common.Result`1.HasError">
-  HasError()
+    <span dir="auto">HasError()</span>
   
   </h3>
 
@@ -1434,10 +1441,10 @@ if (!result.HasError())
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_HasError_" data-uid="BridgingIT.DevKit.Common.Result`1.HasError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_HasError_" data-uid="BridgingIT.DevKit.Common.Result`1.HasError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_HasError__1" data-uid="BridgingIT.DevKit.Common.Result`1.HasError``1">
-  HasError&lt;TError&gt;()
+    <span dir="auto">HasError&lt;TError&gt;()</span>
   
   </h3>
 
@@ -1486,10 +1493,10 @@ if (result.HasError{ValidationError}())
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Merge_" data-uid="BridgingIT.DevKit.Common.Result`1.Merge*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Merge_" data-uid="BridgingIT.DevKit.Common.Result`1.Merge*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Merge_BridgingIT_DevKit_Common_Result__0____" data-uid="BridgingIT.DevKit.Common.Result`1.Merge(BridgingIT.DevKit.Common.Result{`0}[])">
-  Merge(params Result&lt;T&gt;[])
+    <span dir="auto">Merge(params Result&lt;T&gt;[])</span>
   
   </h3>
 
@@ -1532,10 +1539,10 @@ var result3 = Result.Failure(&quot;Third operation failed&quot;);</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Success" data-uid="BridgingIT.DevKit.Common.Result`1.Success">
-  Success()
+    <span dir="auto">Success()</span>
   
   </h3>
 
@@ -1569,10 +1576,10 @@ Console.WriteLine($"Success: {result.IsSuccess}"); // True</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Success__0_" data-uid="BridgingIT.DevKit.Common.Result`1.Success(`0)">
-  Success(T)
+    <span dir="auto">Success(T)</span>
   
   </h3>
 
@@ -1613,10 +1620,10 @@ Console.WriteLine($"Created user: {result.Value.Name}"); // Safe to access Value
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Success__0_System_Collections_Generic_IEnumerable_System_String__" data-uid="BridgingIT.DevKit.Common.Result`1.Success(`0,System.Collections.Generic.IEnumerable{System.String})">
-  Success(T, IEnumerable&lt;string&gt;)
+    <span dir="auto">Success(T, IEnumerable&lt;string&gt;)</span>
   
   </h3>
 
@@ -1664,10 +1671,10 @@ foreach(var msg in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Success_" data-uid="BridgingIT.DevKit.Common.Result`1.Success*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Success__0_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.Success(`0,System.String)">
-  Success(T, string)
+    <span dir="auto">Success(T, string)</span>
   
   </h3>
 
@@ -1711,10 +1718,10 @@ Console.WriteLine(result.Messages.First()); // "User created successfully"</code
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_SuccessIf_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_SuccessIf_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_SuccessIf_System_Boolean__0_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf(System.Boolean,`0,BridgingIT.DevKit.Common.IResultError)">
-  SuccessIf(bool, T, IResultError)
+    <span dir="auto">SuccessIf(bool, T, IResultError)</span>
   
   </h3>
 
@@ -1764,10 +1771,10 @@ var result = Result{User}.SuccessIf(
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_SuccessIf_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_SuccessIf_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_SuccessIf_System_Func__0_System_Boolean___0_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.SuccessIf(System.Func{`0,System.Boolean},`0,BridgingIT.DevKit.Common.IResultError)">
-  SuccessIf(Func&lt;T, bool&gt;, T, IResultError)
+    <span dir="auto">SuccessIf(Func&lt;T, bool&gt;, T, IResultError)</span>
   
   </h3>
 
@@ -1817,10 +1824,10 @@ var result = Result{User}.SuccessIf(
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_ToString_" data-uid="BridgingIT.DevKit.Common.Result`1.ToString*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_ToString_" data-uid="BridgingIT.DevKit.Common.Result`1.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_ToString" data-uid="BridgingIT.DevKit.Common.Result`1.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -1869,10 +1876,10 @@ including distinct messages and errors when present.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_ToString_" data-uid="BridgingIT.DevKit.Common.Result`1.ToString*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_ToString_" data-uid="BridgingIT.DevKit.Common.Result`1.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_ToString_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.ToString(System.String)">
-  ToString(string)
+    <span dir="auto">ToString(string)</span>
   
   </h3>
 
@@ -1920,10 +1927,10 @@ Result failed ✗ | messages: First step ok; Cleanup done | errors: [ValidationE
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Try_" data-uid="BridgingIT.DevKit.Common.Result`1.Try*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Try_" data-uid="BridgingIT.DevKit.Common.Result`1.Try*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Try_System_Func__0__" data-uid="BridgingIT.DevKit.Common.Result`1.Try(System.Func{`0})">
-  Try(Func&lt;T&gt;)
+    <span dir="auto">Try(Func&lt;T&gt;)</span>
   
   </h3>
 
@@ -1962,10 +1969,10 @@ Result failed ✗ | messages: First step ok; Cleanup done | errors: [ValidationE
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_TryAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.TryAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_TryAsync_" data-uid="BridgingIT.DevKit.Common.Result`1.TryAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_TryAsync_System_Func_System_Threading_CancellationToken_System_Threading_Tasks_Task__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.Result`1.TryAsync(System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task{`0}},System.Threading.CancellationToken)">
-  TryAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)
+    <span dir="auto">TryAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -2010,10 +2017,10 @@ Result failed ✗ | messages: First step ok; Cleanup done | errors: [ValidationE
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_TryGetError_" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_TryGetError_" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_TryGetError__1___0__" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetError``1(``0@)">
-  TryGetError&lt;TError&gt;(out TError)
+    <span dir="auto">TryGetError&lt;TError&gt;(out TError)</span>
   
   </h3>
 
@@ -2068,10 +2075,10 @@ else
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_TryGetErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetErrors*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_TryGetErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetErrors*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_TryGetErrors__1_System_Collections_Generic_IEnumerable___0___" data-uid="BridgingIT.DevKit.Common.Result`1.TryGetErrors``1(System.Collections.Generic.IEnumerable{``0}@)">
-  TryGetErrors&lt;TError&gt;(out IEnumerable&lt;TError&gt;)
+    <span dir="auto">TryGetErrors&lt;TError&gt;(out IEnumerable&lt;TError&gt;)</span>
   
   </h3>
 
@@ -2129,10 +2136,10 @@ else
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Unwrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Unwrap*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Unwrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Unwrap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Unwrap" data-uid="BridgingIT.DevKit.Common.Result`1.Unwrap">
-  Unwrap()
+    <span dir="auto">Unwrap()</span>
   
   </h3>
 
@@ -2169,10 +2176,10 @@ Console.WriteLine(result.IsSuccess); // Still maintains success state</code></pr
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithError_BridgingIT_DevKit_Common_IResultError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError(BridgingIT.DevKit.Common.IResultError)">
-  WithError(IResultError)
+    <span dir="auto">WithError(IResultError)</span>
   
   </h3>
 
@@ -2222,10 +2229,10 @@ if (result.HasError{ValidationError}())
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithError_System_Exception_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError(System.Exception)">
-  WithError(Exception)
+    <span dir="auto">WithError(Exception)</span>
   
   </h3>
 
@@ -2267,10 +2274,10 @@ Console.WriteLine(result.GetError{ExceptionError}().Message);
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithError_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError(System.String)">
-  WithError(string)
+    <span dir="auto">WithError(string)</span>
   
   </h3>
 
@@ -2306,10 +2313,10 @@ Console.WriteLine(result.GetError{ExceptionError}().Message);
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithError_" data-uid="BridgingIT.DevKit.Common.Result`1.WithError*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithError__1" data-uid="BridgingIT.DevKit.Common.Result`1.WithError``1">
-  WithError&lt;TError&gt;()
+    <span dir="auto">WithError&lt;TError&gt;()</span>
   
   </h3>
 
@@ -2362,10 +2369,10 @@ if (result.HasError{UserNotFoundError}())
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.WithErrors*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithErrors_" data-uid="BridgingIT.DevKit.Common.Result`1.WithErrors*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithErrors_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IResultError__" data-uid="BridgingIT.DevKit.Common.Result`1.WithErrors(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IResultError})">
-  WithErrors(IEnumerable&lt;IResultError&gt;)
+    <span dir="auto">WithErrors(IEnumerable&lt;IResultError&gt;)</span>
   
   </h3>
 
@@ -2412,10 +2419,10 @@ var result = Result{User}.Success(user)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithMessage_" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessage*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithMessage_" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessage*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithMessage_System_String_" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessage(System.String)">
-  WithMessage(string)
+    <span dir="auto">WithMessage(string)</span>
   
   </h3>
 
@@ -2461,10 +2468,10 @@ foreach(var msg in result.Messages)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_WithMessages_" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessages*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_WithMessages_" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessages*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_WithMessages_System_Collections_Generic_IEnumerable_System_String__" data-uid="BridgingIT.DevKit.Common.Result`1.WithMessages(System.Collections.Generic.IEnumerable{System.String})">
-  WithMessages(IEnumerable&lt;string&gt;)
+    <span dir="auto">WithMessages(IEnumerable&lt;string&gt;)</span>
   
   </h3>
 
@@ -2511,10 +2518,10 @@ var result = Result{User}.Success(user)
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Wrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Wrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Wrap__1" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap``1">
-  Wrap&lt;TOutput&gt;()
+    <span dir="auto">Wrap&lt;TOutput&gt;()</span>
   
   </h3>
 
@@ -2557,10 +2564,10 @@ Result{UserDto} dtoResult = userResult.ToResult{UserDto}();</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_Wrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_Wrap_" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_Wrap__1___0_" data-uid="BridgingIT.DevKit.Common.Result`1.Wrap``1(``0)">
-  Wrap&lt;TOutput&gt;(TOutput)
+    <span dir="auto">Wrap&lt;TOutput&gt;(TOutput)</span>
   
   </h3>
 
@@ -2618,10 +2625,58 @@ var result = await GetUserAsync()
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit__0__BridgingIT_DevKit_Common_Result__0_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(`0)~BridgingIT.DevKit.Common.Result{`0}">
+    <span dir="auto">implicit operator Result&lt;T&gt;(T)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implicitly converts a value to a successful Result{T}.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator Result&lt;T&gt;(T value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to convert to a Result{T}.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
+    <dd><p>A successful Result{T} containing the value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_op_Implicit__0__BridgingIT_DevKit_Common_Result__0__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Direct assignment creates a successful result
+var user = new User { Id = 1, Name = "John" };
+Result{User} result = user;
+
+// Method return value automatically converts
+public User GetUser() =&gt; new User { Id = 1 };
+Result{User} userResult = GetUser();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit_BridgingIT_DevKit_Common_Result__BridgingIT_DevKit_Common_Result__0_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(BridgingIT.DevKit.Common.Result)~BridgingIT.DevKit.Common.Result{`0}">
-  implicit operator Result&lt;T&gt;(Result)
+    <span dir="auto">implicit operator Result&lt;T&gt;(Result)</span>
   
   </h3>
 
@@ -2662,10 +2717,10 @@ Result{User} userResult = result; // Converts to generic result</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit_BridgingIT_DevKit_Common_Result__0___BridgingIT_DevKit_Common_Result" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(BridgingIT.DevKit.Common.Result{`0})~BridgingIT.DevKit.Common.Result">
-  implicit operator Result(Result&lt;T&gt;)
+    <span dir="auto">implicit operator Result(Result&lt;T&gt;)</span>
   
   </h3>
 
@@ -2707,10 +2762,10 @@ Result result = userResult; // Converts but loses the User value</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit_BridgingIT_DevKit_Common_Result__0___System_Boolean" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(BridgingIT.DevKit.Common.Result{`0})~System.Boolean">
-  implicit operator bool(Result&lt;T&gt;)
+    <span dir="auto">implicit operator bool(Result&lt;T&gt;)</span>
   
   </h3>
 
@@ -2753,10 +2808,10 @@ if (result) // Implicitly converts to true
 
 
 
-  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*"></a>
+  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit_System_Threading_Tasks_Task__0___BridgingIT_DevKit_Common_Result__0_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(System.Threading.Tasks.Task{`0})~BridgingIT.DevKit.Common.Result{`0}">
-  implicit operator Result&lt;T&gt;(Task&lt;T&gt;)
+    <span dir="auto">implicit operator Result&lt;T&gt;(Task&lt;T&gt;)</span>
   
   </h3>
 
@@ -2796,54 +2851,6 @@ Result{User} result = GetUserAsync();
 
 // Preferred async approach
 Result{User} result = await GetUserAsync();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Result_1_op_Implicit_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Result_1_op_Implicit__0__BridgingIT_DevKit_Common_Result__0_" data-uid="BridgingIT.DevKit.Common.Result`1.op_Implicit(`0)~BridgingIT.DevKit.Common.Result{`0}">
-  implicit operator Result&lt;T&gt;(T)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Implicitly converts a value to a successful Result{T}.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static implicit operator Result&lt;T&gt;(T value)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>value</code> <span class="xref">T</span></dt>
-    <dd><p>The value to convert to a Result{T}.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T&gt;</dt>
-    <dd><p>A successful Result{T} containing the value.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_Result_1_op_Implicit__0__BridgingIT_DevKit_Common_Result__0__examples">Examples</h4>
-  <pre><code class="lang-csharp">// Direct assignment creates a successful result
-var user = new User { Id = 1, Name = "John" };
-Result{User} result = user;
-
-// Method return value automatically converts
-public User GetUser() =&gt; new User { Id = 1 };
-Result{User} userResult = GetUser();</code></pre>
 
 
 

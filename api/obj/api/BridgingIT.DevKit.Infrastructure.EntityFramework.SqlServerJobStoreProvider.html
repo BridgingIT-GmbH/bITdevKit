@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider" class="text-break">
-Class SqlServerJobStoreProvider  
+    <span dir="auto">Class SqlServerJobStoreProvider</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -130,10 +137,10 @@ Class SqlServerJobStoreProvider
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider__ctor_Microsoft_Extensions_Logging_ILoggerFactory_System_String_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,System.String,System.String)">
-  SqlServerJobStoreProvider(ILoggerFactory, string, string)
+    <span dir="auto">SqlServerJobStoreProvider(ILoggerFactory, string, string)</span>
   
   </h3>
 
@@ -173,61 +180,10 @@ Class SqlServerJobStoreProvider
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunStatsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunStatsAsync*"></a>
-
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunStatsAsync_System_String_System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunStatsAsync(System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Threading.CancellationToken)">
-  GetJobRunStatsAsync(string, string, DateTimeOffset?, DateTimeOffset?, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets job run stats.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Task&lt;JobRunStats&gt; GetJobRunStatsAsync(string jobName, string jobGroup, DateTimeOffset? startDate, DateTimeOffset? endDate, CancellationToken cancellationToken)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>jobName</code> <span class="xref">string</span></dt>
-    <dd><p>The job name used by the operation.</p>
-</dd>
-    <dt><code>jobGroup</code> <span class="xref">string</span></dt>
-    <dd><p>The job group used by the operation.</p>
-</dd>
-    <dt><code>startDate</code> <span class="xref">DateTimeOffset</span>?</dt>
-    <dd><p>The start date used by the operation.</p>
-</dd>
-    <dt><code>endDate</code> <span class="xref">DateTimeOffset</span>?</dt>
-    <dd><p>The end date used by the operation.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>The token used to cancel the asynchronous operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.JobScheduling.JobRunStats.html">JobRunStats</a>&gt;</dt>
-    <dd><p>A task that represents the asynchronous operation.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunsAsync_System_String_System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_Nullable_System_Int32__System_String_System_String_System_Nullable_System_Int32__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunsAsync(System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.Nullable{System.Int32},System.String,System.String,System.Nullable{System.Int32},System.Threading.CancellationToken)">
-  GetJobRunsAsync(string, string, DateTimeOffset?, DateTimeOffset?, string, int?, string, string, int?, CancellationToken)
+    <span dir="auto">GetJobRunsAsync(string, string, DateTimeOffset?, DateTimeOffset?, string, int?, string, string, int?, CancellationToken)</span>
   
   </h3>
 
@@ -290,10 +246,61 @@ Class SqlServerJobStoreProvider
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_PurgeJobRunsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.PurgeJobRunsAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunStatsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunStatsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_GetJobRunStatsAsync_System_String_System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.GetJobRunStatsAsync(System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Threading.CancellationToken)">
+    <span dir="auto">GetJobRunStatsAsync(string, string, DateTimeOffset?, DateTimeOffset?, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets job run stats.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;JobRunStats&gt; GetJobRunStatsAsync(string jobName, string jobGroup, DateTimeOffset? startDate, DateTimeOffset? endDate, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jobName</code> <span class="xref">string</span></dt>
+    <dd><p>The job name used by the operation.</p>
+</dd>
+    <dt><code>jobGroup</code> <span class="xref">string</span></dt>
+    <dd><p>The job group used by the operation.</p>
+</dd>
+    <dt><code>startDate</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The start date used by the operation.</p>
+</dd>
+    <dt><code>endDate</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The end date used by the operation.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.JobScheduling.JobRunStats.html">JobRunStats</a>&gt;</dt>
+    <dd><p>A task that represents the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_PurgeJobRunsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.PurgeJobRunsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_PurgeJobRunsAsync_System_String_System_String_System_DateTimeOffset_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.PurgeJobRunsAsync(System.String,System.String,System.DateTimeOffset,System.Threading.CancellationToken)">
-  PurgeJobRunsAsync(string, string, DateTimeOffset, CancellationToken)
+    <span dir="auto">PurgeJobRunsAsync(string, string, DateTimeOffset, CancellationToken)</span>
   
   </h3>
 
@@ -338,10 +345,10 @@ Class SqlServerJobStoreProvider
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_SaveJobRunAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.SaveJobRunAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_SaveJobRunAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.SaveJobRunAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_SqlServerJobStoreProvider_SaveJobRunAsync_BridgingIT_DevKit_Application_JobScheduling_JobRun_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerJobStoreProvider.SaveJobRunAsync(BridgingIT.DevKit.Application.JobScheduling.JobRun,System.Threading.CancellationToken)">
-  SaveJobRunAsync(JobRun, CancellationToken)
+    <span dir="auto">SaveJobRunAsync(JobRun, CancellationToken)</span>
   
   </h3>
 

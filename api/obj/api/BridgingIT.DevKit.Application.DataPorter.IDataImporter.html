@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter" class="text-break">
-Interface IDataImporter  
+    <span dir="auto">Interface IDataImporter</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -117,112 +124,10 @@ Interface IDataImporter
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable__1_System_IO_Stream_BridgingIT_DevKit_Application_DataPorter_ImportOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable``1(System.IO.Stream,BridgingIT.DevKit.Application.DataPorter.ImportOptions,System.Threading.CancellationToken)">
-  ImportAsyncEnumerable&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Imports data from a stream and returns results as an async enumerable.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">IAsyncEnumerable&lt;Result&lt;TTarget&gt;&gt; ImportAsyncEnumerable&lt;TTarget&gt;(Stream inputStream, ImportOptions options = null, CancellationToken cancellationToken = default) where TTarget : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>inputStream</code> <span class="xref">Stream</span></dt>
-    <dd><p>The stream to read the data from.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptions.html">ImportOptions</a></dt>
-    <dd><p>Optional import options.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IAsyncEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TTarget&gt;&gt;</dt>
-    <dd><p>An async enumerable of results for each imported row.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TTarget</code></dt>
-    <dd><p>The type of the target data.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable__1_System_IO_Stream_BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Application_DataPorter_ImportOptionsBuilder_BridgingIT_DevKit_Application_DataPorter_ImportOptions__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable``1(System.IO.Stream,BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder,BridgingIT.DevKit.Application.DataPorter.ImportOptions},System.Threading.CancellationToken)">
-  ImportAsyncEnumerable&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Imports data from a stream and returns results as an async enumerable using a fluent import options builder.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">IAsyncEnumerable&lt;Result&lt;TTarget&gt;&gt; ImportAsyncEnumerable&lt;TTarget&gt;(Stream inputStream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt; optionsBuilder, CancellationToken cancellationToken = default) where TTarget : class, new()</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>inputStream</code> <span class="xref">Stream</span></dt>
-    <dd><p>The stream to read the data from.</p>
-</dd>
-    <dt><code>optionsBuilder</code> <a class="xref" href="BridgingIT.DevKit.Common.Builder-2.html">Builder</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder.html">ImportOptionsBuilder</a>, <a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptions.html">ImportOptions</a>&gt;</dt>
-    <dd><p>The fluent options builder.</p>
-</dd>
-    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
-    <dd><p>A token to cancel the operation.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IAsyncEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TTarget&gt;&gt;</dt>
-    <dd><p>An async enumerable of results for each imported row.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TTarget</code></dt>
-    <dd><p>The type of the target data.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync__1_System_Byte___BridgingIT_DevKit_Application_DataPorter_ImportOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync``1(System.Byte[],BridgingIT.DevKit.Application.DataPorter.ImportOptions,System.Threading.CancellationToken)">
-  ImportAsync&lt;TTarget&gt;(byte[], ImportOptions, CancellationToken)
+    <span dir="auto">ImportAsync&lt;TTarget&gt;(byte[], ImportOptions, CancellationToken)</span>
   
   </h3>
 
@@ -270,10 +175,10 @@ Interface IDataImporter
 
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync__1_System_Byte___BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Application_DataPorter_ImportOptionsBuilder_BridgingIT_DevKit_Application_DataPorter_ImportOptions__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync``1(System.Byte[],BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder,BridgingIT.DevKit.Application.DataPorter.ImportOptions},System.Threading.CancellationToken)">
-  ImportAsync&lt;TTarget&gt;(byte[], Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)
+    <span dir="auto">ImportAsync&lt;TTarget&gt;(byte[], Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -321,10 +226,10 @@ Interface IDataImporter
 
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync__1_System_IO_Stream_BridgingIT_DevKit_Application_DataPorter_ImportOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync``1(System.IO.Stream,BridgingIT.DevKit.Application.DataPorter.ImportOptions,System.Threading.CancellationToken)">
-  ImportAsync&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)
+    <span dir="auto">ImportAsync&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)</span>
   
   </h3>
 
@@ -372,10 +277,10 @@ Interface IDataImporter
 
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsync__1_System_IO_Stream_BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Application_DataPorter_ImportOptionsBuilder_BridgingIT_DevKit_Application_DataPorter_ImportOptions__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsync``1(System.IO.Stream,BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder,BridgingIT.DevKit.Application.DataPorter.ImportOptions},System.Threading.CancellationToken)">
-  ImportAsync&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)
+    <span dir="auto">ImportAsync&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -423,10 +328,112 @@ Interface IDataImporter
 
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable__1_System_IO_Stream_BridgingIT_DevKit_Application_DataPorter_ImportOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable``1(System.IO.Stream,BridgingIT.DevKit.Application.DataPorter.ImportOptions,System.Threading.CancellationToken)">
+    <span dir="auto">ImportAsyncEnumerable&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Imports data from a stream and returns results as an async enumerable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IAsyncEnumerable&lt;Result&lt;TTarget&gt;&gt; ImportAsyncEnumerable&lt;TTarget&gt;(Stream inputStream, ImportOptions options = null, CancellationToken cancellationToken = default) where TTarget : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inputStream</code> <span class="xref">Stream</span></dt>
+    <dd><p>The stream to read the data from.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptions.html">ImportOptions</a></dt>
+    <dd><p>Optional import options.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IAsyncEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TTarget&gt;&gt;</dt>
+    <dd><p>An async enumerable of results for each imported row.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTarget</code></dt>
+    <dd><p>The type of the target data.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ImportAsyncEnumerable__1_System_IO_Stream_BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Application_DataPorter_ImportOptionsBuilder_BridgingIT_DevKit_Application_DataPorter_ImportOptions__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ImportAsyncEnumerable``1(System.IO.Stream,BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder,BridgingIT.DevKit.Application.DataPorter.ImportOptions},System.Threading.CancellationToken)">
+    <span dir="auto">ImportAsyncEnumerable&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Imports data from a stream and returns results as an async enumerable using a fluent import options builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IAsyncEnumerable&lt;Result&lt;TTarget&gt;&gt; ImportAsyncEnumerable&lt;TTarget&gt;(Stream inputStream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt; optionsBuilder, CancellationToken cancellationToken = default) where TTarget : class, new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inputStream</code> <span class="xref">Stream</span></dt>
+    <dd><p>The stream to read the data from.</p>
+</dd>
+    <dt><code>optionsBuilder</code> <a class="xref" href="BridgingIT.DevKit.Common.Builder-2.html">Builder</a>&lt;<a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder.html">ImportOptionsBuilder</a>, <a class="xref" href="BridgingIT.DevKit.Application.DataPorter.ImportOptions.html">ImportOptions</a>&gt;</dt>
+    <dd><p>The fluent options builder.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>A token to cancel the operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IAsyncEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TTarget&gt;&gt;</dt>
+    <dd><p>An async enumerable of results for each imported row.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTarget</code></dt>
+    <dd><p>The type of the target data.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync__1_System_IO_Stream_BridgingIT_DevKit_Application_DataPorter_ImportOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync``1(System.IO.Stream,BridgingIT.DevKit.Application.DataPorter.ImportOptions,System.Threading.CancellationToken)">
-  ValidateAsync&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)
+    <span dir="auto">ValidateAsync&lt;TTarget&gt;(Stream, ImportOptions, CancellationToken)</span>
   
   </h3>
 
@@ -474,10 +481,10 @@ Interface IDataImporter
 
 
 
-  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_DataPorter_IDataImporter_ValidateAsync__1_System_IO_Stream_BridgingIT_DevKit_Common_Builder_BridgingIT_DevKit_Application_DataPorter_ImportOptionsBuilder_BridgingIT_DevKit_Application_DataPorter_ImportOptions__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.DataPorter.IDataImporter.ValidateAsync``1(System.IO.Stream,BridgingIT.DevKit.Common.Builder{BridgingIT.DevKit.Application.DataPorter.ImportOptionsBuilder,BridgingIT.DevKit.Application.DataPorter.ImportOptions},System.Threading.CancellationToken)">
-  ValidateAsync&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)
+    <span dir="auto">ValidateAsync&lt;TTarget&gt;(Stream, Builder&lt;ImportOptionsBuilder, ImportOptions&gt;, CancellationToken)</span>
   
   </h3>
 

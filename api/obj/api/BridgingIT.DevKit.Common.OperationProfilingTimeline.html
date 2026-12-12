@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_OperationProfilingTimeline" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline" class="text-break">
-Class OperationProfilingTimeline  
+    <span dir="auto">Class OperationProfilingTimeline</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -248,10 +255,10 @@ Class OperationProfilingTimeline
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline__ctor_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline__ctor_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline__ctor" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.#ctor">
-  OperationProfilingTimeline()
+    <span dir="auto">OperationProfilingTimeline()</span>
   
   </h3>
 
@@ -280,7 +287,7 @@ Class OperationProfilingTimeline
 
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_MaximumKinds" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.MaximumKinds">
-  MaximumKinds
+    <span dir="auto">MaximumKinds</span>
   
   </h3>
 
@@ -316,45 +323,10 @@ Class OperationProfilingTimeline
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.BucketWidth*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.BucketWidth">
-  BucketWidth
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the fixed time bucket width.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TimeSpan BucketWidth { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">TimeSpan</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth_examples">Examples</h4>
-  <pre><code class="lang-csharp">var value = timeline.BucketWidth;</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Buckets_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Buckets*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Buckets_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Buckets*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Buckets" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Buckets">
-  Buckets
+    <span dir="auto">Buckets</span>
   
   </h3>
 
@@ -386,10 +358,45 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_FromUtc_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.FromUtc*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.BucketWidth*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.BucketWidth">
+    <span dir="auto">BucketWidth</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the fixed time bucket width.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan BucketWidth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingTimeline_BucketWidth_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = timeline.BucketWidth;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_FromUtc_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.FromUtc*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_FromUtc" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.FromUtc">
-  FromUtc
+    <span dir="auto">FromUtc</span>
   
   </h3>
 
@@ -421,10 +428,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Nodes_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Nodes*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Nodes_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Nodes*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Nodes" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Nodes">
-  Nodes
+    <span dir="auto">Nodes</span>
   
   </h3>
 
@@ -456,10 +463,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_NodesTruncated_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.NodesTruncated*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_NodesTruncated_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.NodesTruncated*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_NodesTruncated" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.NodesTruncated">
-  NodesTruncated
+    <span dir="auto">NodesTruncated</span>
   
   </h3>
 
@@ -491,45 +498,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToUtc*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToUtc">
-  ToUtc
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the exclusive UTC end.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DateTimeOffset ToUtc { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">DateTimeOffset</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc_examples">Examples</h4>
-  <pre><code class="lang-csharp">var value = timeline.ToUtc;</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_TotalCount_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.TotalCount*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_TotalCount_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.TotalCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_TotalCount" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.TotalCount">
-  TotalCount
+    <span dir="auto">TotalCount</span>
   
   </h3>
 
@@ -561,14 +533,49 @@ Class OperationProfilingTimeline
 
 
 
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToUtc*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToUtc">
+    <span dir="auto">ToUtc</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the exclusive UTC end.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset ToUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToUtc_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = timeline.ToUtc;</code></pre>
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_BridgingIT_DevKit_Common_OperationProfilingTimeline_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals(BridgingIT.DevKit.Common.OperationProfilingTimeline)">
-  Equals(OperationProfilingTimeline?)
+    <span dir="auto">Equals(OperationProfilingTimeline?)</span>
   
   </h3>
 
@@ -601,10 +608,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Equals(System.Object)">
-  Equals(object?)
+    <span dir="auto">Equals(object?)</span>
   
   </h3>
 
@@ -637,10 +644,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_GetHashCode_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.GetHashCode*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_GetHashCode_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_GetHashCode" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
@@ -668,10 +675,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToString_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToString*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToString_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_ToString" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -699,10 +706,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Width_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Width*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Width_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Width*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_Width_System_DateTimeOffset_System_DateTimeOffset_System_Int32_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.Width(System.DateTimeOffset,System.DateTimeOffset,System.Int32)">
-  Width(DateTimeOffset, DateTimeOffset, int)
+    <span dir="auto">Width(DateTimeOffset, DateTimeOffset, int)</span>
   
   </h3>
 
@@ -747,10 +754,10 @@ Class OperationProfilingTimeline
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Equality_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Equality_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Equality_BridgingIT_DevKit_Common_OperationProfilingTimeline_BridgingIT_DevKit_Common_OperationProfilingTimeline_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Equality(BridgingIT.DevKit.Common.OperationProfilingTimeline,BridgingIT.DevKit.Common.OperationProfilingTimeline)">
-  operator ==(OperationProfilingTimeline?, OperationProfilingTimeline?)
+    <span dir="auto">operator ==(OperationProfilingTimeline?, OperationProfilingTimeline?)</span>
   
   </h3>
 
@@ -785,10 +792,10 @@ Class OperationProfilingTimeline
 
 
 
-  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Inequality_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Inequality*"></a>
+  <a id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Inequality_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_OperationProfilingTimeline_op_Inequality_BridgingIT_DevKit_Common_OperationProfilingTimeline_BridgingIT_DevKit_Common_OperationProfilingTimeline_" data-uid="BridgingIT.DevKit.Common.OperationProfilingTimeline.op_Inequality(BridgingIT.DevKit.Common.OperationProfilingTimeline,BridgingIT.DevKit.Common.OperationProfilingTimeline)">
-  operator !=(OperationProfilingTimeline?, OperationProfilingTimeline?)
+    <span dir="auto">operator !=(OperationProfilingTimeline?, OperationProfilingTimeline?)</span>
   
   </h3>
 

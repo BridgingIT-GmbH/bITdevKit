@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_ResultExecuteOptions" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions" class="text-break">
-Class ResultExecuteOptions  
+    <span dir="auto">Class ResultExecuteOptions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -140,10 +147,10 @@ Class ResultExecuteOptions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions__ctor_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions__ctor_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions__ctor" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.#ctor">
-  ResultExecuteOptions()
+    <span dir="auto">ResultExecuteOptions()</span>
   
   </h3>
 
@@ -170,10 +177,10 @@ Class ResultExecuteOptions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_Default_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Default*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_Default_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Default*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_Default" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Default">
-  Default
+    <span dir="auto">Default</span>
   
   </h3>
 
@@ -202,10 +209,10 @@ Class ResultExecuteOptions
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_MaxRetries_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.MaxRetries*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_MaxRetries_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.MaxRetries*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_MaxRetries" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.MaxRetries">
-  MaxRetries
+    <span dir="auto">MaxRetries</span>
   
   </h3>
 
@@ -234,42 +241,10 @@ Class ResultExecuteOptions
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryDelay_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryDelay*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryDelay" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryDelay">
-  RetryDelay
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the delay between retry attempts.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TimeSpan RetryDelay { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">TimeSpan</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryableException_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryableException*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryableException_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryableException*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryableException" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryableException">
-  RetryableException
+    <span dir="auto">RetryableException</span>
   
   </h3>
 
@@ -298,10 +273,42 @@ Class ResultExecuteOptions
 
 
 
-  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_Timeout_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Timeout*"></a>
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryDelay_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryDelay*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_RetryDelay" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.RetryDelay">
+    <span dir="auto">RetryDelay</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the delay between retry attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan RetryDelay { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ResultExecuteOptions_Timeout_" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Timeout*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ResultExecuteOptions_Timeout" data-uid="BridgingIT.DevKit.Common.ResultExecuteOptions.Timeout">
-  Timeout
+    <span dir="auto">Timeout</span>
   
   </h3>
 

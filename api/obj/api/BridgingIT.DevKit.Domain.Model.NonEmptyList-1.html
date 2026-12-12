@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NonEmptyList&lt;T&gt; | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NonEmptyList&lt;T&gt; | bITdevKit API Reference ">
+      
+      <meta name="description" content="An immutable snapshot of an ordered sequence with at least one element.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1">
+
+
+
+  <h1 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1" class="text-break">
+    <span dir="auto">Class NonEmptyList&lt;T&gt;</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Domain.html">Domain</a>.<a class="xref" href="BridgingIT.DevKit.Domain.Model.html">Model</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>An immutable snapshot of an ordered sequence with at least one element.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonFactory(new string[] { })]
+public sealed class NonEmptyList&lt;T&gt; : ValueObject</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of each element.</p>
+</dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html">ValueObject</a></div>
+      <div><span class="xref">NonEmptyList&lt;T&gt;</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html#BridgingIT_DevKit_Domain_Model_ValueObject_Equals_BridgingIT_DevKit_Domain_Model_ValueObject_">ValueObject.Equals(ValueObject)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.Model.ValueObject.html#BridgingIT_DevKit_Domain_Model_ValueObject_Equals_System_Object_">ValueObject.Equals(object)</a>
+    </div>
+  </dd></dl>
+
+
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">var receipt = NonEmptyList&lt;ReceiptLine&gt;.Create(proposedLines);</code></pre>
+
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Equality and hashing use the elements in order. Use immutable elements to keep both stable.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Count_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Count*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Count" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Count">
+    <span dir="auto">Count</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the number of elements, which is always at least one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Count_examples">Examples</h4>
+  <pre><code class="lang-csharp">var lineCount = receipt.Count;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Item_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Item*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Item_System_Int32_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Item(System.Int32)">
+    <span dir="auto">this[int]</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the element at the given zero-based index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T this[int index] { get; }</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Item_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">var firstLine = receipt[0];</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Create_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Create*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Create_System_Collections_Generic_IEnumerable__0__" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.Create(System.Collections.Generic.IEnumerable{`0})">
+    <span dir="auto">Create(IEnumerable&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies the input in order and fails if it is null or empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result&lt;NonEmptyList&lt;T&gt;&gt; Create(IEnumerable&lt;T&gt; items)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>items</code> <span class="xref">IEnumerable</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Model.NonEmptyList-1.html">NonEmptyList</a>&lt;T&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_Create_System_Collections_Generic_IEnumerable__0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var receipt = NonEmptyList&lt;ReceiptLine&gt;.Create(proposedLines);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetAtomicValues*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetAtomicValues">
+    <span dir="auto">GetAtomicValues()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Yields each element as an equality component in list order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override IEnumerable&lt;object&gt; GetAtomicValues()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;<span class="xref">object</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetAtomicValues_examples">Examples</h4>
+  <pre><code class="lang-csharp">var sameReceipt = receipt.Equals(otherReceipt);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetEnumerator_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetEnumerator*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetEnumerator" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetEnumerator">
+    <span dir="auto">GetEnumerator()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enumerates the elements in their original order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerator&lt;T&gt; GetEnumerator()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerator</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetEnumerator_examples">Examples</h4>
+  <pre><code class="lang-csharp">foreach (var line in receipt) { Process(line); }</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetHashCode" data-uid="BridgingIT.DevKit.Domain.Model.NonEmptyList`1.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a cached hash code that accounts for the elements and their order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd><p>A hash code for the ordered sequence.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_NonEmptyList_1_GetHashCode_examples">Examples</h4>
+  <pre><code class="lang-csharp">var uniqueReceipts = receipts.ToHashSet();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

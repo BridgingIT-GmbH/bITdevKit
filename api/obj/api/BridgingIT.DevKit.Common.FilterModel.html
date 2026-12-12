@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_FilterModel" data-uid="BridgingIT.DevKit.Common.FilterModel" class="text-break">
-Class FilterModel  
+    <span dir="auto">Class FilterModel</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -312,10 +319,10 @@ Contains properties for pagination, ordering, filtering, and including related e
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel__ctor_" data-uid="BridgingIT.DevKit.Common.FilterModel.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel__ctor_" data-uid="BridgingIT.DevKit.Common.FilterModel.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__ctor" data-uid="BridgingIT.DevKit.Common.FilterModel.#ctor">
-  FilterModel()
+    <span dir="auto">FilterModel()</span>
   
   </h3>
 
@@ -344,7 +351,7 @@ Contains properties for pagination, ordering, filtering, and including related e
 
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__SpecificationGroupSchema" data-uid="BridgingIT.DevKit.Common.FilterModel._SpecificationGroupSchema">
-  _SpecificationGroupSchema
+    <span dir="auto">_SpecificationGroupSchema</span>
   
   </h3>
 
@@ -375,7 +382,7 @@ Contains properties for pagination, ordering, filtering, and including related e
 
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__SpecificationLeafSchema" data-uid="BridgingIT.DevKit.Common.FilterModel._SpecificationLeafSchema">
-  _SpecificationLeafSchema
+    <span dir="auto">_SpecificationLeafSchema</span>
   
   </h3>
 
@@ -408,269 +415,10 @@ Contains properties for pagination, ordering, filtering, and including related e
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel_Filters_" data-uid="BridgingIT.DevKit.Common.FilterModel.Filters*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_Filters" data-uid="BridgingIT.DevKit.Common.FilterModel.Filters">
-  Filters
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the list of filter criteria.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public List&lt;FilterCriteria&gt; Filters { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">List</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.FilterCriteria.html">FilterCriteria</a>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_Hierarchy_" data-uid="BridgingIT.DevKit.Common.FilterModel.Hierarchy*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_Hierarchy" data-uid="BridgingIT.DevKit.Common.FilterModel.Hierarchy">
-  Hierarchy
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the children to include in the query.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Hierarchy { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_HierarchyMaxDepth_" data-uid="BridgingIT.DevKit.Common.FilterModel.HierarchyMaxDepth*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_HierarchyMaxDepth" data-uid="BridgingIT.DevKit.Common.FilterModel.HierarchyMaxDepth">
-  HierarchyMaxDepth
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the maximum depth for including child entities.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int HierarchyMaxDepth { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">int</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_Includes_" data-uid="BridgingIT.DevKit.Common.FilterModel.Includes*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_Includes" data-uid="BridgingIT.DevKit.Common.FilterModel.Includes">
-  Includes
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the list of related entities to include in the query.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public List&lt;string&gt; Includes { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">List</span>&lt;<span class="xref">string</span>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_NoTracking_" data-uid="BridgingIT.DevKit.Common.FilterModel.NoTracking*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_NoTracking" data-uid="BridgingIT.DevKit.Common.FilterModel.NoTracking">
-  NoTracking
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether to disable change tracking for the query.
-Default value is <code>true</code>.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool NoTracking { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">bool</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_Orderings_" data-uid="BridgingIT.DevKit.Common.FilterModel.Orderings*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_Orderings" data-uid="BridgingIT.DevKit.Common.FilterModel.Orderings">
-  Orderings
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the list of ordering criteria.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public List&lt;FilterOrderCriteria&gt; Orderings { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">List</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.FilterOrderCriteria.html">FilterOrderCriteria</a>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_Page_" data-uid="BridgingIT.DevKit.Common.FilterModel.Page*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_Page" data-uid="BridgingIT.DevKit.Common.FilterModel.Page">
-  Page
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the page number for pagination.
-Default value is 1.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int Page { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">int</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel_PageSize_" data-uid="BridgingIT.DevKit.Common.FilterModel.PageSize*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_FilterModel_PageSize" data-uid="BridgingIT.DevKit.Common.FilterModel.PageSize">
-  PageSize
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the number of items per page.
-Default value is 10.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int PageSize { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">int</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_FilterModel__CompositeSpecificationSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._CompositeSpecificationSchema*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel__CompositeSpecificationSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._CompositeSpecificationSchema*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__CompositeSpecificationSchema" data-uid="BridgingIT.DevKit.Common.FilterModel._CompositeSpecificationSchema">
-  _CompositeSpecificationSchema
+    <span dir="auto">_CompositeSpecificationSchema</span>
   
   </h3>
 
@@ -699,10 +447,10 @@ Default value is 10.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel__FilterCriteriaSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._FilterCriteriaSchema*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel__FilterCriteriaSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._FilterCriteriaSchema*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__FilterCriteriaSchema" data-uid="BridgingIT.DevKit.Common.FilterModel._FilterCriteriaSchema">
-  _FilterCriteriaSchema
+    <span dir="auto">_FilterCriteriaSchema</span>
   
   </h3>
 
@@ -732,10 +480,10 @@ This is not used by the API but forces OpenAPI schema generation.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel__SpecificationNodeSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._SpecificationNodeSchema*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel__SpecificationNodeSchema_" data-uid="BridgingIT.DevKit.Common.FilterModel._SpecificationNodeSchema*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel__SpecificationNodeSchema" data-uid="BridgingIT.DevKit.Common.FilterModel._SpecificationNodeSchema">
-  _SpecificationNodeSchema
+    <span dir="auto">_SpecificationNodeSchema</span>
   
   </h3>
 
@@ -764,14 +512,273 @@ This is not used by the API but forces OpenAPI schema generation.</p>
 
 
 
+  <a id="BridgingIT_DevKit_Common_FilterModel_Filters_" data-uid="BridgingIT.DevKit.Common.FilterModel.Filters*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_Filters" data-uid="BridgingIT.DevKit.Common.FilterModel.Filters">
+    <span dir="auto">Filters</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the list of filter criteria.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;FilterCriteria&gt; Filters { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">List</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.FilterCriteria.html">FilterCriteria</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_Hierarchy_" data-uid="BridgingIT.DevKit.Common.FilterModel.Hierarchy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_Hierarchy" data-uid="BridgingIT.DevKit.Common.FilterModel.Hierarchy">
+    <span dir="auto">Hierarchy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the children to include in the query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Hierarchy { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_HierarchyMaxDepth_" data-uid="BridgingIT.DevKit.Common.FilterModel.HierarchyMaxDepth*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_HierarchyMaxDepth" data-uid="BridgingIT.DevKit.Common.FilterModel.HierarchyMaxDepth">
+    <span dir="auto">HierarchyMaxDepth</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the maximum depth for including child entities.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int HierarchyMaxDepth { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_Includes_" data-uid="BridgingIT.DevKit.Common.FilterModel.Includes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_Includes" data-uid="BridgingIT.DevKit.Common.FilterModel.Includes">
+    <span dir="auto">Includes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the list of related entities to include in the query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; Includes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">List</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_NoTracking_" data-uid="BridgingIT.DevKit.Common.FilterModel.NoTracking*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_NoTracking" data-uid="BridgingIT.DevKit.Common.FilterModel.NoTracking">
+    <span dir="auto">NoTracking</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether to disable change tracking for the query.
+Default value is <code>true</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NoTracking { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_Orderings_" data-uid="BridgingIT.DevKit.Common.FilterModel.Orderings*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_Orderings" data-uid="BridgingIT.DevKit.Common.FilterModel.Orderings">
+    <span dir="auto">Orderings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the list of ordering criteria.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;FilterOrderCriteria&gt; Orderings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">List</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.FilterOrderCriteria.html">FilterOrderCriteria</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_Page_" data-uid="BridgingIT.DevKit.Common.FilterModel.Page*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_Page" data-uid="BridgingIT.DevKit.Common.FilterModel.Page">
+    <span dir="auto">Page</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the page number for pagination.
+Default value is 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Page { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_FilterModel_PageSize_" data-uid="BridgingIT.DevKit.Common.FilterModel.PageSize*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_FilterModel_PageSize" data-uid="BridgingIT.DevKit.Common.FilterModel.PageSize">
+    <span dir="auto">PageSize</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the number of items per page.
+Default value is 10.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PageSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel_ConfigureJson_" data-uid="BridgingIT.DevKit.Common.FilterModel.ConfigureJson*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel_ConfigureJson_" data-uid="BridgingIT.DevKit.Common.FilterModel.ConfigureJson*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel_ConfigureJson_System_Text_Json_JsonSerializerOptions_" data-uid="BridgingIT.DevKit.Common.FilterModel.ConfigureJson(System.Text.Json.JsonSerializerOptions)">
-  ConfigureJson(JsonSerializerOptions)
+    <span dir="auto">ConfigureJson(JsonSerializerOptions)</span>
   
   </h3>
 
@@ -809,10 +816,10 @@ custom converters and settings.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel_FromQueryString_" data-uid="BridgingIT.DevKit.Common.FilterModel.FromQueryString*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel_FromQueryString_" data-uid="BridgingIT.DevKit.Common.FilterModel.FromQueryString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel_FromQueryString_System_String_" data-uid="BridgingIT.DevKit.Common.FilterModel.FromQueryString(System.String)">
-  FromQueryString(string)
+    <span dir="auto">FromQueryString(string)</span>
   
   </h3>
 
@@ -848,10 +855,10 @@ custom converters and settings.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel_ToString_" data-uid="BridgingIT.DevKit.Common.FilterModel.ToString*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel_ToString_" data-uid="BridgingIT.DevKit.Common.FilterModel.ToString*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel_ToString" data-uid="BridgingIT.DevKit.Common.FilterModel.ToString">
-  ToString()
+    <span dir="auto">ToString()</span>
   
   </h3>
 
@@ -882,10 +889,10 @@ orderings, filters, and includes details.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Common_FilterModel_TryParse_" data-uid="BridgingIT.DevKit.Common.FilterModel.TryParse*"></a>
+  <a id="BridgingIT_DevKit_Common_FilterModel_TryParse_" data-uid="BridgingIT.DevKit.Common.FilterModel.TryParse*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_FilterModel_TryParse_System_String_System_IFormatProvider_BridgingIT_DevKit_Common_FilterModel__" data-uid="BridgingIT.DevKit.Common.FilterModel.TryParse(System.String,System.IFormatProvider,BridgingIT.DevKit.Common.FilterModel@)">
-  TryParse(string, IFormatProvider, out FilterModel)
+    <span dir="auto">TryParse(string, IFormatProvider, out FilterModel)</span>
   
   </h3>
 

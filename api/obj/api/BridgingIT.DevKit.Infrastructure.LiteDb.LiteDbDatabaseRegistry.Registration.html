@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration" class="text-break">
-Class LiteDbDatabaseRegistry.Registration  
+    <span dir="auto">Class LiteDbDatabaseRegistry.Registration</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -117,6 +124,9 @@ Class LiteDbDatabaseRegistry.Registration
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_examples">Examples</h2>
+  <pre><code class="lang-csharp">var registration = new LiteDbDatabaseRegistry.Registration(new ConnectionString(":memory:"), null);</code></pre>
+
 
 
 
@@ -124,10 +134,10 @@ Class LiteDbDatabaseRegistry.Registration
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration__ctor_LiteDB_ConnectionString_System_Action_LiteDB_BsonMapper__" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.#ctor(LiteDB.ConnectionString,System.Action{LiteDB.BsonMapper})">
-  Registration(ConnectionString, Action&lt;BsonMapper&gt;)
+    <span dir="auto">Registration(ConnectionString, Action&lt;BsonMapper&gt;)</span>
   
   </h3>
 
@@ -155,6 +165,9 @@ Class LiteDbDatabaseRegistry.Registration
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration__ctor_LiteDB_ConnectionString_System_Action_LiteDB_BsonMapper___examples">Examples</h4>
+  <pre><code class="lang-csharp">var registration = new LiteDbDatabaseRegistry.Registration(new ConnectionString(":memory:"), null);</code></pre>
+
 
 
 
@@ -164,10 +177,10 @@ Class LiteDbDatabaseRegistry.Registration
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_Connection_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.Connection*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_Connection_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.Connection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_Connection" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.Connection">
-  Connection
+    <span dir="auto">Connection</span>
   
   </h3>
 
@@ -200,10 +213,55 @@ Class LiteDbDatabaseRegistry.Registration
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddEntity_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.AddEntity*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddActiveEntity_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.AddActiveEntity*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddActiveEntity__2_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.AddActiveEntity``2(System.String)">
+    <span dir="auto">AddActiveEntity&lt;TEntity, TId&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an ActiveEntity collection with the provider's standard identifier mapping.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddActiveEntity&lt;TEntity, TId&gt;(string collection) where TEntity : class, IEntity</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>collection</code> <span class="xref">string</span></dt>
+    <dd><p>The unique collection name.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd><p>The stored entity type.</p>
+</dd>
+    <dt><code>TId</code></dt>
+    <dd><p>The primitive or typed entity identifier.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddActiveEntity__2_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">registration.AddActiveEntity&lt;LedgerEntry, LedgerEntryId&gt;("ledger");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddEntity_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.AddEntity*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_AddEntity_System_Type_System_String_System_Action_LiteDB_BsonMapper__System_String_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.AddEntity(System.Type,System.String,System.Action{LiteDB.BsonMapper},System.String)">
-  AddEntity(Type, string, Action&lt;BsonMapper&gt;, string)
+    <span dir="auto">AddEntity(Type, string, Action&lt;BsonMapper&gt;, string)</span>
   
   </h3>
 
@@ -251,10 +309,10 @@ Class LiteDbDatabaseRegistry.Registration
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_CreateMapper_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.CreateMapper*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_CreateMapper_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.CreateMapper*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_CreateMapper" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.CreateMapper">
-  CreateMapper()
+    <span dir="auto">CreateMapper()</span>
   
   </h3>
 
@@ -279,6 +337,9 @@ Class LiteDbDatabaseRegistry.Registration
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_CreateMapper_examples">Examples</h4>
+  <pre><code class="lang-csharp">var mapper = registration.CreateMapper();</code></pre>
+
 
   <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_CreateMapper_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>A configuration failure does not cache a partial mapper. A later owner construction can retry.</p>
@@ -287,10 +348,10 @@ Class LiteDbDatabaseRegistry.Registration
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_GetCollection_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.GetCollection*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_GetCollection_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.GetCollection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Registration_GetCollection_System_Type_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Registration.GetCollection(System.Type,System.String)">
-  GetCollection(Type, string)
+    <span dir="auto">GetCollection(Type, string)</span>
   
   </h3>
 

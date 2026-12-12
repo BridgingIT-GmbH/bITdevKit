@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1" class="text-break">
-Class LiteDbActiveEntityQuery&lt;TEntity&gt;  
+    <span dir="auto">Class LiteDbActiveEntityQuery&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -123,6 +130,9 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">var query = new LiteDbActiveEntityQuery&lt;LedgerEntry&gt;(settings);</code></pre>
+
 
   <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>Invoke query methods on the owning database thread. Returned selections are fully materialized and contain no live cursors.</p>
@@ -133,10 +143,10 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions__0__" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.#ctor(BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions{`0})">
-  LiteDbActiveEntityQuery(LiteDbActiveEntityProviderOptions&lt;TEntity&gt;)
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions__0__BridgingIT_DevKit_Domain_ActiveEntityDeletionPolicy_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.#ctor(BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions{`0},BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy)">
+    <span dir="auto">LiteDbActiveEntityQuery(LiteDbActiveEntityProviderOptions&lt;TEntity&gt;, ActiveEntityDeletionPolicy)</span>
   
   </h3>
 
@@ -145,13 +155,16 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public LiteDbActiveEntityQuery(LiteDbActiveEntityProviderOptions&lt;TEntity&gt; settings)</code></pre>
+    <pre><code class="lang-csharp hljs">public LiteDbActiveEntityQuery(LiteDbActiveEntityProviderOptions&lt;TEntity&gt; settings, ActiveEntityDeletionPolicy deletionPolicy = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>settings</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions-1.html">LiteDbActiveEntityProviderOptions</a>&lt;TEntity&gt;</dt>
     <dd><p>The provider's frozen collection and materialization settings.</p>
+</dd>
+    <dt><code>deletionPolicy</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.html">ActiveEntityDeletionPolicy</a></dt>
+    <dd><p>The operation's deletion and visibility policy, captured before native dispatch.</p>
 </dd>
   </dl>
 
@@ -161,10 +174,52 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions__0__BridgingIT_DevKit_Domain_ActiveEntityDeletionPolicy__examples">Examples</h4>
+  <pre><code class="lang-csharp">var query = new LiteDbActiveEntityQuery&lt;LedgerEntry&gt;(settings);</code></pre>
 
-  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions__0___remarks">Remarks</h4>
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1__ctor_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions__0__BridgingIT_DevKit_Domain_ActiveEntityDeletionPolicy__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Invoke query methods on the owning database thread. Returned selections are fully materialized and contain no live cursors.</p>
 </div>
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_DeletionPolicy_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.DeletionPolicy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_DeletionPolicy" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.DeletionPolicy">
+    <span dir="auto">DeletionPolicy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operation policy captured before dispatching to the native database thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ActiveEntityDeletionPolicy DeletionPolicy { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.html">ActiveEntityDeletionPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_DeletionPolicy_examples">Examples</h4>
+  <pre><code class="lang-csharp">var enabled = query.DeletionPolicy.SoftDeleteEnabled;</code></pre>
+
+
 
 
 
@@ -173,10 +228,10 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Build_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Build*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Build_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Build*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Build_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Build(LiteDB.LiteDatabase,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0})">
-  Build(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;)
+    <span dir="auto">Build(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -218,10 +273,10 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Count_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Count*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Count_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Count*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Count_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Count(LiteDB.LiteDatabase,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Threading.CancellationToken)">
-  Count(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">Count(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -266,10 +321,10 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Select_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Select*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Select_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Select*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Select_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Select(LiteDB.LiteDatabase,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Boolean,System.Threading.CancellationToken)">
-  Select(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, bool, CancellationToken)
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Select_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken_System_Boolean_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.Select(LiteDB.LiteDatabase,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Boolean,System.Threading.CancellationToken,System.Boolean)">
+    <span dir="auto">Select(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, bool, CancellationToken, bool)</span>
   
   </h3>
 
@@ -278,7 +333,7 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public LiteDbActiveEntityQuery&lt;TEntity&gt;.Selection Select(LiteDatabase database, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, IFindOptions&lt;TEntity&gt; options, bool paged, CancellationToken cancellationToken)</code></pre>
+    <pre><code class="lang-csharp hljs">public LiteDbActiveEntityQuery&lt;TEntity&gt;.Selection Select(LiteDatabase database, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, IFindOptions&lt;TEntity&gt; options, bool paged, CancellationToken cancellationToken, bool countTotal = true)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -298,12 +353,15 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
     <dd><p>Checked after native enumeration, before returning the selection.</p>
 </dd>
+    <dt><code>countTotal</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether to run an unpaged count when it requires a separate native query.</p>
+</dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery-1.html">LiteDbActiveEntityQuery</a>&lt;TEntity&gt;.<a class="xref" href="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery-1.Selection.html">Selection</a></dt>
-    <dd><p>A fully materialized selection with an unpaged total.</p>
+    <dd><p>A fully materialized selection with paging metadata.</p>
 </dd>
   </dl>
 
@@ -311,6 +369,9 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_Select_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = query.Select(db, specs, options, paged: false, ct, countTotal: false);</code></pre>
 
 
 
@@ -320,6 +381,65 @@ Class LiteDbActiveEntityQuery&lt;TEntity&gt;
     <dd><p>The selection is invalid, unsupported, or exceeds the materialization limit.</p>
 </dd>
   </dl>
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_TryProject_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.TryProject*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_TryProject__1_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityQuery`1.TryProject``1(LiteDB.LiteDatabase,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">TryProject&lt;TProjection&gt;(LiteDatabase, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects a mapped scalar natively when the selection requires at most one sort key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (IReadOnlyList&lt;TProjection&gt; Items, long Total, int Page, int PageSize)? TryProject&lt;TProjection&gt;(LiteDatabase database, IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt; projection, IFindOptions&lt;TEntity&gt; options, bool paged, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>database</code> <span class="xref">LiteDatabase</span></dt>
+    <dd></dd>
+    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>projection</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProjection&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>paged</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<span class="xref">IReadOnlyList</span>&lt;TProjection&gt; <span class="xref">Items</span>, <span class="xref">long</span> <span class="xref">Total</span>, <span class="xref">int</span> <span class="xref">Page</span>, <span class="xref">int</span> <span class="xref">PageSize</span>)?</dt>
+    <dd><p>The projected selection, or null when the provider needs to use a client projection.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TProjection</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_TryProject__1_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = query.TryProject(db, specs, entry =&gt; entry.Amount, options, paged: true, ct);</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityQuery_1_TryProject__1_LiteDB_LiteDatabase_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Boolean_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Databases configured with application mappings use entity materialization to preserve custom constructors and deserializers.</p>
+</div>
+
 
 
 

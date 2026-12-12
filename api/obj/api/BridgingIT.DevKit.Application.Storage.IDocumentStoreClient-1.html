@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1" class="text-break">
-Interface IDocumentStoreClient&lt;T&gt;  
+    <span dir="auto">Interface IDocumentStoreClient&lt;T&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -276,10 +283,10 @@ although their physical records can remain until retention processing removes th
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_CountAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.CountAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_CountAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.CountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_CountAsync_BridgingIT_DevKit_Application_Storage_DocumentCountQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.CountAsync(BridgingIT.DevKit.Application.Storage.DocumentCountQuery,System.Threading.CancellationToken)">
-  CountAsync(DocumentCountQuery, CancellationToken)
+    <span dir="auto">CountAsync(DocumentCountQuery, CancellationToken)</span>
   
   </h3>
 
@@ -325,10 +332,10 @@ var count = await documents.CountAsync(query, cancellationToken);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteAsync_BridgingIT_DevKit_Application_Storage_DocumentKey_BridgingIT_DevKit_Application_Storage_DocumentDeleteOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteAsync(BridgingIT.DevKit.Application.Storage.DocumentKey,BridgingIT.DevKit.Application.Storage.DocumentDeleteOptions,System.Threading.CancellationToken)">
-  DeleteAsync(DocumentKey, DocumentDeleteOptions, CancellationToken)
+    <span dir="auto">DeleteAsync(DocumentKey, DocumentDeleteOptions, CancellationToken)</span>
   
   </h3>
 
@@ -377,10 +384,10 @@ failure. Expired physical records can still be deleted explicitly.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteManyAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteManyAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_DeleteManyAsync_System_Collections_Generic_IReadOnlyCollection_BridgingIT_DevKit_Application_Storage_DocumentDelete__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.DeleteManyAsync(System.Collections.Generic.IReadOnlyCollection{BridgingIT.DevKit.Application.Storage.DocumentDelete},System.Threading.CancellationToken)">
-  DeleteManyAsync(IReadOnlyCollection&lt;DocumentDelete&gt;, CancellationToken)
+    <span dir="auto">DeleteManyAsync(IReadOnlyCollection&lt;DocumentDelete&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -432,10 +439,10 @@ idempotent, while an ETag mismatch is reported as a conflict and can leave earli
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ExistsAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ExistsAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ExistsAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ExistsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ExistsAsync_BridgingIT_DevKit_Application_Storage_DocumentKey_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ExistsAsync(BridgingIT.DevKit.Application.Storage.DocumentKey,System.Threading.CancellationToken)">
-  ExistsAsync(DocumentKey, CancellationToken)
+    <span dir="auto">ExistsAsync(DocumentKey, CancellationToken)</span>
   
   </h3>
 
@@ -480,10 +487,10 @@ otherwise <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_FindPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.FindPageAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_FindPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.FindPageAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_FindPageAsync_BridgingIT_DevKit_Application_Storage_DocumentQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.FindPageAsync(BridgingIT.DevKit.Application.Storage.DocumentQuery,System.Threading.CancellationToken)">
-  FindPageAsync(DocumentQuery, CancellationToken)
+    <span dir="auto">FindPageAsync(DocumentQuery, CancellationToken)</span>
   
   </h3>
 
@@ -531,10 +538,10 @@ var page = await documents.FindPageAsync(query, cancellationToken);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetAsync_BridgingIT_DevKit_Application_Storage_DocumentKey_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetAsync(BridgingIT.DevKit.Application.Storage.DocumentKey,System.Threading.CancellationToken)">
-  GetAsync(DocumentKey, CancellationToken)
+    <span dir="auto">GetAsync(DocumentKey, CancellationToken)</span>
   
   </h3>
 
@@ -579,10 +586,10 @@ produces a not-found failure.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetManyAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetManyAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_GetManyAsync_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Application_Storage_DocumentKey__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.GetManyAsync(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Application.Storage.DocumentKey},System.Threading.CancellationToken)">
-  GetManyAsync(IReadOnlyList&lt;DocumentKey&gt;, CancellationToken)
+    <span dir="auto">GetManyAsync(IReadOnlyList&lt;DocumentKey&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -633,10 +640,10 @@ foreach (var entry in result.Value)
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_BridgingIT_DevKit_Application_Storage_DocumentFilterScope_BridgingIT_DevKit_Common_FilterModel_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync(BridgingIT.DevKit.Application.Storage.DocumentFilterScope,BridgingIT.DevKit.Common.FilterModel,System.String,System.Threading.CancellationToken)">
-  ListPageAsync(DocumentFilterScope, FilterModel, string, CancellationToken)
+    <span dir="auto">ListPageAsync(DocumentFilterScope, FilterModel, string, CancellationToken)</span>
   
   </h3>
 
@@ -679,10 +686,10 @@ foreach (var entry in result.Value)
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_ListPageAsync_BridgingIT_DevKit_Application_Storage_DocumentQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.ListPageAsync(BridgingIT.DevKit.Application.Storage.DocumentQuery,System.Threading.CancellationToken)">
-  ListPageAsync(DocumentQuery, CancellationToken)
+    <span dir="auto">ListPageAsync(DocumentQuery, CancellationToken)</span>
   
   </h3>
 
@@ -733,10 +740,10 @@ Use this operation for bounded maintenance workflows that do not need document v
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdateDimensionsAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdateDimensionsAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdateDimensionsAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdateDimensionsAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdateDimensionsAsync_BridgingIT_DevKit_Application_Storage_DocumentDimensionsUpdate_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdateDimensionsAsync(BridgingIT.DevKit.Application.Storage.DocumentDimensionsUpdate,System.Threading.CancellationToken)">
-  UpdateDimensionsAsync(DocumentDimensionsUpdate, CancellationToken)
+    <span dir="auto">UpdateDimensionsAsync(DocumentDimensionsUpdate, CancellationToken)</span>
   
   </h3>
 
@@ -778,10 +785,10 @@ Use this operation for bounded maintenance workflows that do not need document v
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdatePropertiesAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdatePropertiesAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdatePropertiesAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdatePropertiesAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpdatePropertiesAsync_BridgingIT_DevKit_Application_Storage_DocumentPropertiesUpdate_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpdatePropertiesAsync(BridgingIT.DevKit.Application.Storage.DocumentPropertiesUpdate,System.Threading.CancellationToken)">
-  UpdatePropertiesAsync(DocumentPropertiesUpdate, CancellationToken)
+    <span dir="auto">UpdatePropertiesAsync(DocumentPropertiesUpdate, CancellationToken)</span>
   
   </h3>
 
@@ -834,10 +841,10 @@ var result = await documents.UpdatePropertiesAsync(
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertAsync_BridgingIT_DevKit_Application_Storage_DocumentKey__0_BridgingIT_DevKit_Application_Storage_DocumentWriteOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertAsync(BridgingIT.DevKit.Application.Storage.DocumentKey,`0,BridgingIT.DevKit.Application.Storage.DocumentWriteOptions,System.Threading.CancellationToken)">
-  UpsertAsync(DocumentKey, T, DocumentWriteOptions, CancellationToken)
+    <span dir="auto">UpsertAsync(DocumentKey, T, DocumentWriteOptions, CancellationToken)</span>
   
   </h3>
 
@@ -895,10 +902,10 @@ expected-hash mismatches produce an integrity failure.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertManyAsync*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertManyAsync_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertManyAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_IDocumentStoreClient_1_UpsertManyAsync_System_Collections_Generic_IReadOnlyCollection_BridgingIT_DevKit_Application_Storage_DocumentWrite__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient`1.UpsertManyAsync(System.Collections.Generic.IReadOnlyCollection{BridgingIT.DevKit.Application.Storage.DocumentWrite{`0}},System.Threading.CancellationToken)">
-  UpsertManyAsync(IReadOnlyCollection&lt;DocumentWrite&lt;T&gt;&gt;, CancellationToken)
+    <span dir="auto">UpsertManyAsync(IReadOnlyCollection&lt;DocumentWrite&lt;T&gt;&gt;, CancellationToken)</span>
   
   </h3>
 

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityContextScope" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope" class="text-break">
-Class ActiveEntityContextScope  
+    <span dir="auto">Class ActiveEntityContextScope</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -125,10 +132,50 @@ when one is not supplied and disposing its DI scope after use.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_GetTransactionIdentity_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.GetTransactionIdentity*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_GetTransactionIdentity_System_Object_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.GetTransactionIdentity(System.Object)">
+    <span dir="auto">GetTransactionIdentity(object)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the opaque transaction identity for one native context or scoped session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static object GetTransactionIdentity(object owner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_GetTransactionIdentity_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var identity = ActiveEntityContextScope.GetTransactionIdentity(session);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync__3_BridgingIT_DevKit_Domain_ActiveEntityContext___0___1__System_Func_BridgingIT_DevKit_Domain_ActiveEntityContext___0___1__System_Threading_Tasks_Task___2___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync``3(BridgingIT.DevKit.Domain.ActiveEntityContext{``0,``1},System.Func{BridgingIT.DevKit.Domain.ActiveEntityContext{``0,``1},System.Threading.Tasks.Task{``2}})">
-  UseAsync&lt;TEntity, TId, TResult&gt;(ActiveEntityContext&lt;TEntity, TId&gt;, Func&lt;ActiveEntityContext&lt;TEntity, TId&gt;, Task&lt;TResult&gt;&gt;)
+    <span dir="auto">UseAsync&lt;TEntity, TId, TResult&gt;(ActiveEntityContext&lt;TEntity, TId&gt;, Func&lt;ActiveEntityContext&lt;TEntity, TId&gt;, Task&lt;TResult&gt;&gt;)</span>
   
   </h3>
 
@@ -182,10 +229,10 @@ when one is not supplied and disposing its DI scope after use.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityContextScope_UseAsync__3_BridgingIT_DevKit_Domain_ActiveEntityContext___0___1__System_Func_BridgingIT_DevKit_Domain_ActiveEntityContext___0___1__System_Threading_Tasks_Task___2___System_Threading_CancellationToken_System_String_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityContextScope.UseAsync``3(BridgingIT.DevKit.Domain.ActiveEntityContext{``0,``1},System.Func{BridgingIT.DevKit.Domain.ActiveEntityContext{``0,``1},System.Threading.Tasks.Task{``2}},System.Threading.CancellationToken,System.String)">
-  UseAsync&lt;TEntity, TId, TResult&gt;(ActiveEntityContext&lt;TEntity, TId&gt;, Func&lt;ActiveEntityContext&lt;TEntity, TId&gt;, Task&lt;TResult&gt;&gt;, CancellationToken, string)
+    <span dir="auto">UseAsync&lt;TEntity, TId, TResult&gt;(ActiveEntityContext&lt;TEntity, TId&gt;, Func&lt;ActiveEntityContext&lt;TEntity, TId&gt;, Task&lt;TResult&gt;&gt;, CancellationToken, string)</span>
   
   </h3>
 

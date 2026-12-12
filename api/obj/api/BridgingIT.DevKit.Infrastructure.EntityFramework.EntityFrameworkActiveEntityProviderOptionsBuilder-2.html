@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2" class="text-break">
-Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;  
+    <span dir="auto">Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -155,6 +162,9 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_examples">Examples</h2>
+  <pre><code class="lang-csharp">var options = new EntityFrameworkActiveEntityProviderOptionsBuilder&lt;OrdersDbContext, Order&gt;().GenericMergeStrategy().Build();</code></pre>
+
 
 
 
@@ -162,10 +172,10 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2__ctor" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.#ctor">
-  EntityFrameworkActiveEntityProviderOptionsBuilder()
+    <span dir="auto">EntityFrameworkActiveEntityProviderOptionsBuilder()</span>
   
   </h3>
 
@@ -192,10 +202,10 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_EnableOptimisticConcurrency_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.EnableOptimisticConcurrency*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_EnableOptimisticConcurrency_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.EnableOptimisticConcurrency*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_EnableOptimisticConcurrency_System_Boolean_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.EnableOptimisticConcurrency(System.Boolean)">
-  EnableOptimisticConcurrency(bool)
+    <span dir="auto">EnableOptimisticConcurrency(bool)</span>
   
   </h3>
 
@@ -231,14 +241,14 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_GenericMergeStrategy_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.GenericMergeStrategy*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_GenericMergeStrategy_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.GenericMergeStrategy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_GenericMergeStrategy_BridgingIT_DevKit_Infrastructure_EntityFramework_GenericEntityMergeStrategy_Options_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.GenericMergeStrategy(BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy.Options)">
-  GenericMergeStrategy(Options)
+    <span dir="auto">GenericMergeStrategy(Options)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the options) operation.</p>
+  <div class="markdown level1 summary"><p>Enables the generic graph merge for updates to this entity.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -249,14 +259,14 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy.html">GenericEntityMergeStrategy</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy.Options.html">Options</a></dt>
-    <dd><p>The options controlling the operation.</p>
+    <dd><p>Merge depth, navigation exclusions, and logging options.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder-2.html">EntityFrameworkActiveEntityProviderOptionsBuilder</a>&lt;TContext, TEntity&gt;</dt>
-    <dd><p>The result of the operation.</p>
+    <dd><p>The builder for further configuration.</p>
 </dd>
   </dl>
 
@@ -265,37 +275,40 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_GenericMergeStrategy_BridgingIT_DevKit_Infrastructure_EntityFramework_GenericEntityMergeStrategy_Options__examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.GenericMergeStrategy(new() { MaxDepth = 1 });</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_MergeStrategy_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.MergeStrategy*"></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_MergeStrategy_System_Func__0__1_System_Threading_CancellationToken_System_Threading_Tasks_Task__1___" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.MergeStrategy(System.Func{`0,`1,System.Threading.CancellationToken,System.Threading.Tasks.Task{`1}})">
-  MergeStrategy(Func&lt;TContext, TEntity, CancellationToken, Task&lt;TEntity&gt;&gt;)
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_MergeStrategy_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.MergeStrategy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_MergeStrategy_System_Func__0__1_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result__1____" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.MergeStrategy(System.Func{`0,`1,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{`1}}})">
+    <span dir="auto">MergeStrategy(Func&lt;TContext, TEntity, CancellationToken, Task&lt;Result&lt;TEntity&gt;&gt;&gt;)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the merge strategy operation.</p>
+  <div class="markdown level1 summary"><p>Configures a custom strategy for merging updates into the tracked graph.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt; MergeStrategy(Func&lt;TContext, TEntity, CancellationToken, Task&lt;TEntity&gt;&gt; strategy)</code></pre>
+    <pre><code class="lang-csharp hljs">public EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt; MergeStrategy(Func&lt;TContext, TEntity, CancellationToken, Task&lt;Result&lt;TEntity&gt;&gt;&gt; strategy)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>strategy</code> <span class="xref">Func</span>&lt;TContext, TEntity, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;TEntity&gt;&gt;</dt>
-    <dd><p>The strategy used by the operation.</p>
+    <dt><code>strategy</code> <span class="xref">Func</span>&lt;TContext, TEntity, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;TEntity&gt;&gt;&gt;</dt>
+    <dd><p>An asynchronous strategy that returns the merged entity or a failure that rejects the update.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder-2.html">EntityFrameworkActiveEntityProviderOptionsBuilder</a>&lt;TContext, TEntity&gt;</dt>
-    <dd><p>A task that represents the asynchronous operation.</p>
+    <dd><p>The builder for further configuration.</p>
 </dd>
   </dl>
 
@@ -304,15 +317,18 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_MergeStrategy_System_Func__0__1_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result__1_____examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.MergeStrategy(MergeOrderAsync);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_PublishEvents_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.PublishEvents*"></a>
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_PublishEvents_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.PublishEvents*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_PublishEvents_System_Boolean_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.PublishEvents(System.Boolean)">
-  PublishEvents(bool)
+    <span dir="auto">PublishEvents(bool)</span>
   
   </h3>
 
@@ -348,10 +364,10 @@ Class EntityFrameworkActiveEntityProviderOptionsBuilder&lt;TContext, TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_VersionGenerator_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.VersionGenerator*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_VersionGenerator_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.VersionGenerator*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProviderOptionsBuilder_2_VersionGenerator_System_Func_System_Guid__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder`2.VersionGenerator(System.Func{System.Guid})">
-  VersionGenerator(Func&lt;Guid&gt;)
+    <span dir="auto">VersionGenerator(Func&lt;Guid&gt;)</span>
   
   </h3>
 

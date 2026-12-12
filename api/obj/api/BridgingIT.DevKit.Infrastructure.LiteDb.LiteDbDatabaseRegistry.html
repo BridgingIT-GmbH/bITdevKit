@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry" class="text-break">
-Class LiteDbDatabaseRegistry  
+    <span dir="auto">Class LiteDbDatabaseRegistry</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -117,6 +124,9 @@ Class LiteDbDatabaseRegistry
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_examples">Examples</h2>
+  <pre><code class="lang-csharp">var registration = LiteDbDatabaseRegistry.GetOrAdd(services).Get("default");</code></pre>
+
 
   <h2 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>Registration is a single-threaded startup operation. Each database freezes its mappings when an owner is first resolved.</p>
@@ -127,10 +137,10 @@ Class LiteDbDatabaseRegistry
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry__ctor" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.#ctor">
-  LiteDbDatabaseRegistry()
+    <span dir="auto">LiteDbDatabaseRegistry()</span>
   
   </h3>
 
@@ -157,10 +167,10 @@ Class LiteDbDatabaseRegistry
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Add_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Add*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Add_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Add*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Add_System_String_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseOptions_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Add(System.String,BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseOptions)">
-  Add(string, LiteDbDatabaseOptions)
+    <span dir="auto">Add(string, LiteDbDatabaseOptions)</span>
   
   </h3>
 
@@ -199,10 +209,10 @@ Class LiteDbDatabaseRegistry
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Get_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Get*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Get_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Get*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_Get_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.Get(System.String)">
-  Get(string)
+    <span dir="auto">Get(string)</span>
   
   </h3>
 
@@ -244,10 +254,10 @@ Class LiteDbDatabaseRegistry
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_GetOrAdd_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.GetOrAdd*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_GetOrAdd_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.GetOrAdd*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_GetOrAdd_Microsoft_Extensions_DependencyInjection_IServiceCollection_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.GetOrAdd(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
-  GetOrAdd(IServiceCollection)
+    <span dir="auto">GetOrAdd(IServiceCollection)</span>
   
   </h3>
 
@@ -277,6 +287,46 @@ Class LiteDbDatabaseRegistry
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_UsesDefaultMapping_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.UsesDefaultMapping*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_UsesDefaultMapping_LiteDB_BsonMapper_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbDatabaseRegistry.UsesDefaultMapping(LiteDB.BsonMapper)">
+    <span dir="auto">UsesDefaultMapping(BsonMapper)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether the registry created a mapper using only the built-in ActiveEntity mappings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool UsesDefaultMapping(BsonMapper mapper)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mapper</code> <span class="xref">BsonMapper</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbDatabaseRegistry_UsesDefaultMapping_LiteDB_BsonMapper__examples">Examples</h4>
+  <pre><code class="lang-csharp">var usesDefaults = LiteDbDatabaseRegistry.UsesDefaultMapping(database.Mapper);</code></pre>
 
 
 

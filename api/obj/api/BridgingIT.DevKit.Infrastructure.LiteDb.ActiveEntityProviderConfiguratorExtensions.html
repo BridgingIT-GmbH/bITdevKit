@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityProviderConfiguratorExtensions | bITdevKit API Reference ">
       
-      <meta name="description" content="Selects LiteDB persistence through the existing ActiveEntity configurator.">
+      <meta name="description" content="Selects LiteDB persistence for Active Entity registrations.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions" class="text-break">
-Class ActiveEntityProviderConfiguratorExtensions  
+    <span dir="auto">Class ActiveEntityProviderConfiguratorExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +100,7 @@ Class ActiveEntityProviderConfiguratorExtensions
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.LiteDb.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Selects LiteDB persistence through the existing ActiveEntity configurator.</p>
+  <div class="markdown summary"><p>Selects LiteDB persistence for Active Entity registrations.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -124,10 +131,55 @@ Class ActiveEntityProviderConfiguratorExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.UseLiteDbProvider*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.UseLiteDbProvider*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider_BridgingIT_DevKit_Domain_ActiveEntityConfigurationBuilder_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.UseLiteDbProvider(BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder,System.String)">
+    <span dir="auto">UseLiteDbProvider(ActiveEntityConfigurationBuilder, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the named LiteDB database for entities in this callback without an explicit provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActiveEntityConfigurationBuilder UseLiteDbProvider(this ActiveEntityConfigurationBuilder builder, string databaseName = &quot;default&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder.html">ActiveEntityConfigurationBuilder</a></dt>
+    <dd><p>The builder for the current callback.</p>
+</dd>
+    <dt><code>databaseName</code> <span class="xref">string</span></dt>
+    <dd><p>The name used to register the database.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder.html">ActiveEntityConfigurationBuilder</a></dt>
+    <dd><p>The builder for further configuration.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider_BridgingIT_DevKit_Domain_ActiveEntityConfigurationBuilder_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddActiveEntity(c =&gt; { c.For&lt;LedgerEntry, Guid&gt;(); c.UseLiteDbProvider("ledger"); });</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider_" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.UseLiteDbProvider*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_LiteDb_ActiveEntityProviderConfiguratorExtensions_UseLiteDbProvider__2_BridgingIT_DevKit_Domain_ActiveEntityConfigurator___0___1__System_Action_BridgingIT_DevKit_Infrastructure_LiteDb_LiteDbActiveEntityProviderOptions___0___" data-uid="BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.UseLiteDbProvider``2(BridgingIT.DevKit.Domain.ActiveEntityConfigurator{``0,``1},System.Action{BridgingIT.DevKit.Infrastructure.LiteDb.LiteDbActiveEntityProviderOptions{``0}})">
-  UseLiteDbProvider&lt;TEntity, TId&gt;(ActiveEntityConfigurator&lt;TEntity, TId&gt;, Action&lt;LiteDbActiveEntityProviderOptions&lt;TEntity&gt;&gt;)
+    <span dir="auto">UseLiteDbProvider&lt;TEntity, TId&gt;(ActiveEntityConfigurator&lt;TEntity, TId&gt;, Action&lt;LiteDbActiveEntityProviderOptions&lt;TEntity&gt;&gt;)</span>
   
   </h3>
 

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class EntityFrameworkActiveEntityTransaction | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class EntityFrameworkActiveEntityTransaction | bITdevKit API Reference ">
+      
+      <meta name="description" content="Tracks the owned transaction and its completion actions for one ActiveEntity DbContext.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction" class="text-break">
+    <span dir="auto">Class EntityFrameworkActiveEntityTransaction</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Tracks the owned transaction and its completion actions for one ActiveEntity DbContext.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class EntityFrameworkActiveEntityTransaction : IDatabaseTransaction</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">EntityFrameworkActiveEntityTransaction</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IDatabaseTransaction.html">IDatabaseTransaction</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_examples">Examples</h2>
+  <pre><code class="lang-csharp">var transaction = await provider.BeginTransactionAsync(cancellationToken);
+if (transaction.IsSuccess)
+{
+    await transaction.Value.ExecuteScopedAsync(WriteAsync, cancellationToken);
+}</code></pre>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_BeginAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.BeginAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_BeginAsync_Microsoft_EntityFrameworkCore_DbContext_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.BeginAsync(Microsoft.EntityFrameworkCore.DbContext,System.Threading.CancellationToken)">
+    <span dir="auto">BeginAsync(DbContext, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a transaction that permits one execution of the delegate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;EntityFrameworkActiveEntityTransaction&gt; BeginAsync(DbContext context, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.html">EntityFrameworkActiveEntityTransaction</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_BeginAsync_Microsoft_EntityFrameworkCore_DbContext_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var transaction = await EntityFrameworkActiveEntityTransaction.BeginAsync(context, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CaptureCompletionActions_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CaptureCompletionActions*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CaptureCompletionActions" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CaptureCompletionActions">
+    <span dir="auto">CaptureCompletionActions()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns an action that discards completion handlers added after this point.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Action CaptureCompletionActions()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Action</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CaptureCompletionActions_examples">Examples</h4>
+  <pre><code class="lang-csharp">var discard = transaction.CaptureCompletionActions();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CommitAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CommitAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CommitAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CommitAsync(System.Threading.CancellationToken)">
+    <span dir="auto">CommitAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Commits the transaction and runs in-memory completion actions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&gt; CommitAsync(CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CommitAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await transaction.CommitAsync(cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CoversBulkInsert_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CoversBulkInsert*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CoversBulkInsert_Microsoft_EntityFrameworkCore_Storage_IDbContextTransaction_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.CoversBulkInsert(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction)">
+    <span dir="auto">CoversBulkInsert(IDbContextTransaction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether the decorated ActiveEntity bulk call owns recovery for this EF transaction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CoversBulkInsert(IDbContextTransaction transaction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transaction</code> <span class="xref">IDbContextTransaction</span></dt>
+    <dd><p>The EF transaction used by the native inserter.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd><p>Whether the ActiveEntity call provides the recovery boundary.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_CoversBulkInsert_Microsoft_EntityFrameworkCore_Storage_IDbContextTransaction__examples">Examples</h4>
+  <pre><code class="lang-csharp">var handlesRecovery = activeTransaction.CoversBulkInsert(db.Database.CurrentTransaction);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Current_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.Current*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Current_Microsoft_EntityFrameworkCore_DbContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.Current(Microsoft.EntityFrameworkCore.DbContext)">
+    <span dir="auto">Current(DbContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the ActiveEntity transaction currently associated with the context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EntityFrameworkActiveEntityTransaction Current(DbContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.html">EntityFrameworkActiveEntityTransaction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Current_Microsoft_EntityFrameworkCore_DbContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">var transaction = EntityFrameworkActiveEntityTransaction.Current(context);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteBulkInsertAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteBulkInsertAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteBulkInsertAsync_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Int64____" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteBulkInsertAsync(System.Func{System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{System.Int64}}})">
+    <span dir="auto">ExecuteBulkInsertAsync(Func&lt;Task&lt;Result&lt;long&gt;&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs the decorated bulk insert under the caller's transaction or operation savepoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;long&gt;&gt; ExecuteBulkInsertAsync(Func&lt;Task&lt;Result&lt;long&gt;&gt;&gt; insert)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>insert</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">long</span>&gt;&gt;&gt;</dt>
+    <dd><p>The decorated insert to execute inside the recovery boundary already established by the caller.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">long</span>&gt;&gt;</dt>
+    <dd><p>The decorated insert result.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteBulkInsertAsync_System_Func_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_System_Int64_____examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await transaction.ExecuteBulkInsertAsync(() =&gt; inserter.InsertAsync(rows, ct));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteScopedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteScopedAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteScopedAsync_System_Func_System_Threading_Tasks_Task__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteScopedAsync(System.Func{System.Threading.Tasks.Task},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteScopedAsync(Func&lt;Task&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the execute scoped operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task ExecuteScopedAsync(Func&lt;Task&gt; action, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd><p>A task that represents the asynchronous operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteScopedAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteScopedAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_ExecuteScopedAsync__1_System_Func_System_Threading_Tasks_Task___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.ExecuteScopedAsync``1(System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteScopedAsync&lt;TEntity&gt;(Func&lt;Task&lt;TEntity&gt;&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Represents execute scoped.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;TEntity&gt; ExecuteScopedAsync&lt;TEntity&gt;(Func&lt;Task&lt;TEntity&gt;&gt; action, CancellationToken cancellationToken = default) where TEntity : class, IEntity</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <span class="xref">Func</span>&lt;<span class="xref">Task</span>&lt;TEntity&gt;&gt;</dt>
+    <dd><p>The action to invoke.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>The token used to cancel the asynchronous operation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;TEntity&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd><p>The entity type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_HasLifecycleWrite_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.HasLifecycleWrite*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_HasLifecycleWrite_Microsoft_EntityFrameworkCore_DbContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.HasLifecycleWrite(Microsoft.EntityFrameworkCore.DbContext)">
+    <span dir="auto">HasLifecycleWrite(DbContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether the context already has an ActiveEntity row write in progress.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool HasLifecycleWrite(DbContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_HasLifecycleWrite_Microsoft_EntityFrameworkCore_DbContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">var writeInProgress = EntityFrameworkActiveEntityTransaction.HasLifecycleWrite(context);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_NotifyCommitted_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.NotifyCommitted*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_NotifyCommitted_System_Collections_Generic_IEnumerable_System_Action__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.NotifyCommitted(System.Collections.Generic.IEnumerable{System.Action})">
+    <span dir="auto">NotifyCommitted(IEnumerable&lt;Action&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs acknowledgements after a confirmed commit and reports notification failures.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Result NotifyCommitted(IEnumerable&lt;Action&gt; completion)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>completion</code> <span class="xref">IEnumerable</span>&lt;<span class="xref">Action</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result.html">Result</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_NotifyCommitted_System_Collections_Generic_IEnumerable_System_Action___examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = EntityFrameworkActiveEntityTransaction.NotifyCommitted([NotifyWorker]);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnCommitted_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.OnCommitted*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnCommitted_System_Action_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.OnCommitted(System.Action)">
+    <span dir="auto">OnCommitted(Action)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an action to run after the database confirms commit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnCommitted(Action complete)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>complete</code> <span class="xref">Action</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnCommitted_System_Action__examples">Examples</h4>
+  <pre><code class="lang-csharp">transaction.OnCommitted(NotifyWorker);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnRolledBack_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.OnRolledBack*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnRolledBack_System_Action_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.OnRolledBack(System.Action)">
+    <span dir="auto">OnRolledBack(Action)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers in-memory work to perform after the database confirms rollback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnRolledBack(Action restore)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>restore</code> <span class="xref">Action</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_OnRolledBack_System_Action__examples">Examples</h4>
+  <pre><code class="lang-csharp">transaction.OnRolledBack(RestoreIdentity);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Owns_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.Owns*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Owns_Microsoft_EntityFrameworkCore_Storage_IDbContextTransaction_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.Owns(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction)">
+    <span dir="auto">Owns(IDbContextTransaction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether the given EF transaction belongs to this ActiveEntity owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Owns(IDbContextTransaction transaction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transaction</code> <span class="xref">IDbContextTransaction</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_Owns_Microsoft_EntityFrameworkCore_Storage_IDbContextTransaction__examples">Examples</h4>
+  <pre><code class="lang-csharp">var ownsCurrent = transaction.Owns(db.Database.CurrentTransaction);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequireDisposal_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RequireDisposal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequireDisposal_Microsoft_EntityFrameworkCore_DbContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RequireDisposal(Microsoft.EntityFrameworkCore.DbContext)">
+    <span dir="auto">RequireDisposal(DbContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Prevents further ActiveEntity writes on a context with an uncertain state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RequireDisposal(DbContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequireDisposal_Microsoft_EntityFrameworkCore_DbContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">EntityFrameworkActiveEntityTransaction.RequireDisposal(context);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequiresDisposal_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RequiresDisposal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequiresDisposal_Microsoft_EntityFrameworkCore_DbContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RequiresDisposal(Microsoft.EntityFrameworkCore.DbContext)">
+    <span dir="auto">RequiresDisposal(DbContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether a write left the context in an unrecoverable state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool RequiresDisposal(DbContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RequiresDisposal_Microsoft_EntityFrameworkCore_DbContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">var mustDispose = EntityFrameworkActiveEntityTransaction.RequiresDisposal(context);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RollbackAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RollbackAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RollbackAsync" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.RollbackAsync">
+    <span dir="auto">RollbackAsync()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rolls back and restores in-memory state in reverse write order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task RollbackAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_RollbackAsync_examples">Examples</h4>
+  <pre><code class="lang-csharp">await transaction.RollbackAsync();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_TryEnterLifecycleWrite_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.TryEnterLifecycleWrite*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_TryEnterLifecycleWrite_Microsoft_EntityFrameworkCore_DbContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.TryEnterLifecycleWrite(Microsoft.EntityFrameworkCore.DbContext)">
+    <span dir="auto">TryEnterLifecycleWrite(DbContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reserves the context for an ActiveEntity row write and its lifecycle callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IDisposable TryEnterLifecycleWrite(DbContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">DbContext</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDisposable</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityTransaction_TryEnterLifecycleWrite_Microsoft_EntityFrameworkCore_DbContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var write = EntityFrameworkActiveEntityTransaction.TryEnterLifecycleWrite(context);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_ValueObject" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject" class="text-break">
-Class ValueObject  
+    <span dir="auto">Class ValueObject</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,23 +131,36 @@ exact same properties can be considered equal.</p>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.EntityId-1.html">EntityId&lt;TId&gt;</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.EnumerationValueObject-1.html">EnumerationValueObject&lt;TEnumeration&gt;</a></div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.EnumerationValueObject-2.html">EnumerationValueObject&lt;TEnumeration, TKey&gt;</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.ExchangeRate.html">ExchangeRate</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.GeoCoordinate.html">GeoCoordinate</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.InclusiveRange-1.html">InclusiveRange&lt;T&gt;</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.NonEmptyList-1.html">NonEmptyList&lt;T&gt;</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.SingleValueObject-1.html">SingleValueObject&lt;TValue&gt;</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.Model.TimeInterval.html">TimeInterval</a></div>
     </dd>
   </dl>
 
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_Model_ValueObject_examples">Examples</h2>
+  <pre><code class="lang-csharp">var equal = Quantity.Create(2).Value == Quantity.Create(2).Value;</code></pre>
 
+
+  <h2 id="BridgingIT_DevKit_Domain_Model_ValueObject_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>A concrete type can opt into validating JSON reconstruction with <a class="xref" href="BridgingIT.DevKit.Common.JsonFactoryAttribute.html">JsonFactoryAttribute</a>.
+List the properties passed to its static factory in parameter order.</p>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject__ctor_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject__ctor" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.#ctor">
-  ValueObject()
+    <span dir="auto">ValueObject()</span>
   
   </h3>
 
@@ -167,10 +187,10 @@ exact same properties can be considered equal.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_EqualOperator_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.EqualOperator*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_EqualOperator_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.EqualOperator*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_EqualOperator_BridgingIT_DevKit_Domain_Model_ValueObject_BridgingIT_DevKit_Domain_Model_ValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.EqualOperator(BridgingIT.DevKit.Domain.Model.ValueObject,BridgingIT.DevKit.Domain.Model.ValueObject)">
-  EqualOperator(ValueObject, ValueObject)
+    <span dir="auto">EqualOperator(ValueObject, ValueObject)</span>
   
   </h3>
 
@@ -209,10 +229,10 @@ exact same properties can be considered equal.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_BridgingIT_DevKit_Domain_Model_ValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals(BridgingIT.DevKit.Domain.Model.ValueObject)">
-  Equals(ValueObject)
+    <span dir="auto">Equals(ValueObject)</span>
   
   </h3>
 
@@ -243,15 +263,18 @@ exact same properties can be considered equal.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_BridgingIT_DevKit_Domain_Model_ValueObject__examples">Examples</h4>
+  <pre><code class="lang-csharp">var equal = quantity.Equals(otherQuantity);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals*"></a>
+
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_System_Object_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.Equals(System.Object)">
-  Equals(object)
+    <span dir="auto">Equals(object)</span>
   
   </h3>
 
@@ -282,15 +305,18 @@ exact same properties can be considered equal.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_ValueObject_Equals_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var equal = object.Equals(quantity, otherQuantity);</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetAtomicValues*"></a>
+
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetAtomicValues_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetAtomicValues*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_GetAtomicValues" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetAtomicValues">
-  GetAtomicValues()
+    <span dir="auto">GetAtomicValues()</span>
   
   </h3>
 
@@ -320,10 +346,10 @@ exact same properties can be considered equal.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetHashCode*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetHashCode_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetHashCode*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_GetHashCode" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetHashCode">
-  GetHashCode()
+    <span dir="auto">GetHashCode()</span>
   
   </h3>
 
@@ -348,15 +374,18 @@ exact same properties can be considered equal.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_ValueObject_GetHashCode_examples">Examples</h4>
+  <pre><code class="lang-csharp">var uniqueQuantities = quantities.ToHashSet();</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetUnproxiedType_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetUnproxiedType*"></a>
+
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_GetUnproxiedType_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetUnproxiedType*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_GetUnproxiedType_System_Object_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.GetUnproxiedType(System.Object)">
-  GetUnproxiedType(object)
+    <span dir="auto">GetUnproxiedType(object)</span>
   
   </h3>
 
@@ -392,10 +421,10 @@ exact same properties can be considered equal.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_NotEqualOperator_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.NotEqualOperator*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_NotEqualOperator_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.NotEqualOperator*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_NotEqualOperator_BridgingIT_DevKit_Domain_Model_ValueObject_BridgingIT_DevKit_Domain_Model_ValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.NotEqualOperator(BridgingIT.DevKit.Domain.Model.ValueObject,BridgingIT.DevKit.Domain.Model.ValueObject)">
-  NotEqualOperator(ValueObject, ValueObject)
+    <span dir="auto">NotEqualOperator(ValueObject, ValueObject)</span>
   
   </h3>
 
@@ -438,10 +467,10 @@ exact same properties can be considered equal.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Equality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Equality_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Equality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Equality_BridgingIT_DevKit_Domain_Model_ValueObject_BridgingIT_DevKit_Domain_Model_ValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Equality(BridgingIT.DevKit.Domain.Model.ValueObject,BridgingIT.DevKit.Domain.Model.ValueObject)">
-  operator ==(ValueObject, ValueObject)
+    <span dir="auto">operator ==(ValueObject, ValueObject)</span>
   
   </h3>
 
@@ -480,10 +509,10 @@ exact same properties can be considered equal.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Inequality*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Inequality_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Inequality*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ValueObject_op_Inequality_BridgingIT_DevKit_Domain_Model_ValueObject_BridgingIT_DevKit_Domain_Model_ValueObject_" data-uid="BridgingIT.DevKit.Domain.Model.ValueObject.op_Inequality(BridgingIT.DevKit.Domain.Model.ValueObject,BridgingIT.DevKit.Domain.Model.ValueObject)">
-  operator !=(ValueObject, ValueObject)
+    <span dir="auto">operator !=(ValueObject, ValueObject)</span>
   
   </h3>
 

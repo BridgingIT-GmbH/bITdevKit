@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions" class="text-break">
-Class ResultMapNdjsonExtensions  
+    <span dir="auto">Class ResultMapNdjsonExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -127,10 +134,59 @@ Class ResultMapNdjsonExtensions
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson``1(BridgingIT.DevKit.Common.Result{``0[]},BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions,Microsoft.Extensions.Logging.ILogger)">
+    <span dir="auto">MapHttpNdjson&lt;T&gt;(Result&lt;T[]&gt;, NdjsonEndpointOptions, ILogger)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps a prepared T[] without enumerating a failed value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Results&lt;NdjsonHttpResult&lt;T&gt;, NotFound, UnauthorizedHttpResult, BadRequest, ProblemHttpResult&gt; MapHttpNdjson&lt;T&gt;(this Result&lt;T[]&gt; result, NdjsonEndpointOptions options = null, ILogger logger = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T[]&gt;</dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions.html">NdjsonEndpointOptions</a></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Results</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.NdjsonHttpResult-1.html">NdjsonHttpResult</a>&lt;T&gt;, <span class="xref">NotFound</span>, <span class="xref">UnauthorizedHttpResult</span>, <span class="xref">BadRequest</span>, <span class="xref">ProblemHttpResult</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger__examples">Examples</h4>
+  <pre><code class="lang-csharp">return result.MapHttpNdjson();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IAsyncEnumerable___0___BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IAsyncEnumerable{``0}},BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions,Microsoft.Extensions.Logging.ILogger)">
-  MapHttpNdjson&lt;T&gt;(Result&lt;IAsyncEnumerable&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)
+    <span dir="auto">MapHttpNdjson&lt;T&gt;(Result&lt;IAsyncEnumerable&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)</span>
   
   </h3>
 
@@ -176,10 +232,10 @@ Class ResultMapNdjsonExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_IEnumerable___0___BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.IEnumerable{``0}},BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions,Microsoft.Extensions.Logging.ILogger)">
-  MapHttpNdjson&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)
+    <span dir="auto">MapHttpNdjson&lt;T&gt;(Result&lt;IEnumerable&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)</span>
   
   </h3>
 
@@ -225,10 +281,10 @@ Class ResultMapNdjsonExtensions
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*"></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_List___0___BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson``1(BridgingIT.DevKit.Common.Result{System.Collections.Generic.List{``0}},BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions,Microsoft.Extensions.Logging.ILogger)">
-  MapHttpNdjson&lt;T&gt;(Result&lt;List&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)
+    <span dir="auto">MapHttpNdjson&lt;T&gt;(Result&lt;List&lt;T&gt;&gt;, NdjsonEndpointOptions, ILogger)</span>
   
   </h3>
 
@@ -267,55 +323,6 @@ Class ResultMapNdjsonExtensions
 
 
   <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result_System_Collections_Generic_List___0___BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger__examples">Examples</h4>
-  <pre><code class="lang-csharp">return result.MapHttpNdjson();</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson*"></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger_" data-uid="BridgingIT.DevKit.Presentation.Web.ResultMapNdjsonExtensions.MapHttpNdjson``1(BridgingIT.DevKit.Common.Result{``0[]},BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions,Microsoft.Extensions.Logging.ILogger)">
-  MapHttpNdjson&lt;T&gt;(Result&lt;T[]&gt;, NdjsonEndpointOptions, ILogger)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Maps a prepared T[] without enumerating a failed value.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Results&lt;NdjsonHttpResult&lt;T&gt;, NotFound, UnauthorizedHttpResult, BadRequest, ProblemHttpResult&gt; MapHttpNdjson&lt;T&gt;(this Result&lt;T[]&gt; result, NdjsonEndpointOptions options = null, ILogger logger = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;T[]&gt;</dt>
-    <dd></dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.NdjsonEndpointOptions.html">NdjsonEndpointOptions</a></dt>
-    <dd></dd>
-    <dt><code>logger</code> <span class="xref">ILogger</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Results</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.NdjsonHttpResult-1.html">NdjsonHttpResult</a>&lt;T&gt;, <span class="xref">NotFound</span>, <span class="xref">UnauthorizedHttpResult</span>, <span class="xref">BadRequest</span>, <span class="xref">ProblemHttpResult</span>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ResultMapNdjsonExtensions_MapHttpNdjson__1_BridgingIT_DevKit_Common_Result___0____BridgingIT_DevKit_Presentation_Web_NdjsonEndpointOptions_Microsoft_Extensions_Logging_ILogger__examples">Examples</h4>
   <pre><code class="lang-csharp">return result.MapHttpNdjson();</code></pre>
 
 

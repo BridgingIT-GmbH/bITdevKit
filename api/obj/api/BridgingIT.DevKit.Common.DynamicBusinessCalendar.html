@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar" class="text-break">
-Class DynamicBusinessCalendar  
+    <span dir="auto">Class DynamicBusinessCalendar</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -142,21 +149,19 @@ Class DynamicBusinessCalendar
 
   <h2 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var calendar = new DynamicBusinessCalendar(new CalculatedHolidayProvider([new CalculatedHoliday(&quot;Easter&quot;, HolidayCalculations.GregorianEasterSunday)]));&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var calendar = new DynamicBusinessCalendar(new CalculatedHolidayProvider([new CalculatedHoliday("Easter", HolidayCalculations.GregorianEasterSunday)]));</code></pre>
+</example>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar__ctor_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar__ctor_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar__ctor_BridgingIT_DevKit_Common_IHolidayProvider_System_Collections_Generic_IEnumerable_System_DayOfWeek__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IBusinessDayRule__" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.#ctor(BridgingIT.DevKit.Common.IHolidayProvider,System.Collections.Generic.IEnumerable{System.DayOfWeek},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IBusinessDayRule})">
-  DynamicBusinessCalendar(IHolidayProvider, IEnumerable&lt;DayOfWeek&gt;, IEnumerable&lt;IBusinessDayRule&gt;)
+    <span dir="auto">DynamicBusinessCalendar(IHolidayProvider, IEnumerable&lt;DayOfWeek&gt;, IEnumerable&lt;IBusinessDayRule&gt;)</span>
   
   </h3>
 
@@ -196,10 +201,10 @@ Class DynamicBusinessCalendar
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_AddBusinessDays_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.AddBusinessDays*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_AddBusinessDays_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.AddBusinessDays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_AddBusinessDays_System_DateOnly_System_Int32_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.AddBusinessDays(System.DateOnly,System.Int32)">
-  AddBusinessDays(DateOnly, int)
+    <span dir="auto">AddBusinessDays(DateOnly, int)</span>
   
   </h3>
 
@@ -236,19 +241,17 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_AddBusinessDays_System_DateOnly_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var due = calendar.AddBusinessDays(date, 2);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var due = calendar.AddBusinessDays(date, 2);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_CountBusinessDays_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.CountBusinessDays*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_CountBusinessDays_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.CountBusinessDays*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_CountBusinessDays_System_DateOnly_System_DateOnly_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.CountBusinessDays(System.DateOnly,System.DateOnly)">
-  CountBusinessDays(DateOnly, DateOnly)
+    <span dir="auto">CountBusinessDays(DateOnly, DateOnly)</span>
   
   </h3>
 
@@ -285,19 +288,17 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_CountBusinessDays_System_DateOnly_System_DateOnly__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var count = calendar.CountBusinessDays(start, end);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var count = calendar.CountBusinessDays(start, end);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_GetBusinessDayInfo_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.GetBusinessDayInfo*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_GetBusinessDayInfo_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.GetBusinessDayInfo*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_GetBusinessDayInfo_System_DateOnly_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.GetBusinessDayInfo(System.DateOnly)">
-  GetBusinessDayInfo(DateOnly)
+    <span dir="auto">GetBusinessDayInfo(DateOnly)</span>
   
   </h3>
 
@@ -331,19 +332,17 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_GetBusinessDayInfo_System_DateOnly__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var info = calendar.GetBusinessDayInfo(date);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var info = calendar.GetBusinessDayInfo(date);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_IsBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.IsBusinessDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_IsBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.IsBusinessDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_IsBusinessDay_System_DateOnly_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.IsBusinessDay(System.DateOnly)">
-  IsBusinessDay(DateOnly)
+    <span dir="auto">IsBusinessDay(DateOnly)</span>
   
   </h3>
 
@@ -377,19 +376,17 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_IsBusinessDay_System_DateOnly__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var open = calendar.IsBusinessDay(date);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var open = calendar.IsBusinessDay(date);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_NextBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.NextBusinessDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_NextBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.NextBusinessDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_NextBusinessDay_System_DateOnly_System_Boolean_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.NextBusinessDay(System.DateOnly,System.Boolean)">
-  NextBusinessDay(DateOnly, bool)
+    <span dir="auto">NextBusinessDay(DateOnly, bool)</span>
   
   </h3>
 
@@ -426,19 +423,17 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_NextBusinessDay_System_DateOnly_System_Boolean__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var next = calendar.NextBusinessDay(date, includeCurrent: true);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var next = calendar.NextBusinessDay(date, includeCurrent: true);</code></pre>
+</example>
+</div>
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_PreviousBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.PreviousBusinessDay*"></a>
+  <a id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_PreviousBusinessDay_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.PreviousBusinessDay*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_PreviousBusinessDay_System_DateOnly_System_Boolean_" data-uid="BridgingIT.DevKit.Common.DynamicBusinessCalendar.PreviousBusinessDay(System.DateOnly,System.Boolean)">
-  PreviousBusinessDay(DateOnly, bool)
+    <span dir="auto">PreviousBusinessDay(DateOnly, bool)</span>
   
   </h3>
 
@@ -475,11 +470,9 @@ Class DynamicBusinessCalendar
 
   <h4 class="section" id="BridgingIT_DevKit_Common_DynamicBusinessCalendar_PreviousBusinessDay_System_DateOnly_System_Boolean__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><example>
-<pre><code>        &lt;pre&gt;&lt;code class=&quot;lang-csharp&quot;&gt;var previous = calendar.PreviousBusinessDay(date);&lt;/code&gt;&lt;/pre&gt;
-
-        &lt;/example&gt;
-</code></pre>
-</example></div>
+<pre><code class="lang-csharp">var previous = calendar.PreviousBusinessDay(date);</code></pre>
+</example>
+</div>
 
 
 

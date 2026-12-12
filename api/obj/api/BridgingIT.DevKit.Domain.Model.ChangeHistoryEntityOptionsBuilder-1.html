@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1" class="text-break">
-Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;  
+    <span dir="auto">Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -135,10 +142,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_EntityOptions_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.EntityOptions*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_EntityOptions_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.EntityOptions*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_EntityOptions" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.EntityOptions">
-  EntityOptions
+    <span dir="auto">EntityOptions</span>
   
   </h3>
 
@@ -167,10 +174,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Options_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Options*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Options_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Options*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Options" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Options">
-  Options
+    <span dir="auto">Options</span>
   
   </h3>
 
@@ -203,10 +210,55 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestoreUsingValidatedSetters_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestoreUsingValidatedSetters*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestore_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestore*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestore__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestore``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
+    <span dir="auto">AllowRestore&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Allows restore for the selected property.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ChangeHistoryRestorePropertyOptionsBuilder&lt;TEntity, TProperty&gt; AllowRestore&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt; property)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>property</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProperty&gt;&gt;</dt>
+    <dd><p>The property expression.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.ChangeHistoryRestorePropertyOptionsBuilder-2.html">ChangeHistoryRestorePropertyOptionsBuilder</a>&lt;TEntity, TProperty&gt;</dt>
+    <dd><p>A restore policy builder for the selected property.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TProperty</code></dt>
+    <dd><p>The property value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestoreUsingValidatedSetters_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestoreUsingValidatedSetters*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestoreUsingValidatedSetters__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestoreUsingValidatedSetters``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
-  AllowRestoreUsingValidatedSetters&lt;TProperties&gt;(Expression&lt;Func&lt;TEntity, TProperties&gt;&gt;)
+    <span dir="auto">AllowRestoreUsingValidatedSetters&lt;TProperties&gt;(Expression&lt;Func&lt;TEntity, TProperties&gt;&gt;)</span>
   
   </h3>
 
@@ -256,55 +308,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestore_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestore*"></a>
-
-  <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_AllowRestore__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.AllowRestore``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
-  AllowRestore&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Allows restore for the selected property.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ChangeHistoryRestorePropertyOptionsBuilder&lt;TEntity, TProperty&gt; AllowRestore&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt; property)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>property</code> <span class="xref">Expression</span>&lt;<span class="xref">Func</span>&lt;TEntity, TProperty&gt;&gt;</dt>
-    <dd><p>The property expression.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Domain.Model.ChangeHistoryRestorePropertyOptionsBuilder-2.html">ChangeHistoryRestorePropertyOptionsBuilder</a>&lt;TEntity, TProperty&gt;</dt>
-    <dd><p>A restore policy builder for the selected property.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TProperty</code></dt>
-    <dd><p>The property value type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureBulkInserts_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureBulkInserts*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureBulkInserts_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureBulkInserts*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureBulkInserts_BridgingIT_DevKit_Domain_Model_ChangeHistoryBulkInsertCaptureMode_System_Int32_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureBulkInserts(BridgingIT.DevKit.Domain.Model.ChangeHistoryBulkInsertCaptureMode,System.Int32)">
-  CaptureBulkInserts(ChangeHistoryBulkInsertCaptureMode, int)
+    <span dir="auto">CaptureBulkInserts(ChangeHistoryBulkInsertCaptureMode, int)</span>
   
   </h3>
 
@@ -346,10 +353,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureChanges_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureChanges*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureChanges_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureChanges*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureChanges_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureMode_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureMode_System_Nullable_System_Int32__" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureChanges(BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureMode,BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureMode,System.Nullable{System.Int32})">
-  CaptureChanges(ChangeHistoryCaptureMode, ChangeHistoryCaptureMode, int?)
+    <span dir="auto">CaptureChanges(ChangeHistoryCaptureMode, ChangeHistoryCaptureMode, int?)</span>
   
   </h3>
 
@@ -394,10 +401,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_IEnumerable___0____System_Action_BridgingIT_DevKit_Domain_Model_ChangeHistoryPathOptionsBuilder__0___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.IEnumerable{``0}}},System.Action{BridgingIT.DevKit.Domain.Model.ChangeHistoryPathOptionsBuilder{`0}},System.String)">
-  CaptureCollection&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)
+    <span dir="auto">CaptureCollection&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)</span>
   
   </h3>
 
@@ -445,10 +452,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection__1_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_IEnumerable___0____System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.IEnumerable{``0}}},System.String)">
-  CaptureCollection&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, string)
+    <span dir="auto">CaptureCollection&lt;TItem&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, string)</span>
   
   </h3>
 
@@ -493,10 +500,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_IEnumerable___0____System_Linq_Expressions_Expression_System_Func___0___1___System_Action_BridgingIT_DevKit_Domain_Model_ChangeHistoryPathOptionsBuilder__0___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.IEnumerable{``0}}},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Action{BridgingIT.DevKit.Domain.Model.ChangeHistoryPathOptionsBuilder{`0}},System.String)">
-  CaptureCollection&lt;TItem, TKey&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Expression&lt;Func&lt;TItem, TKey&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)
+    <span dir="auto">CaptureCollection&lt;TItem, TKey&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Expression&lt;Func&lt;TItem, TKey&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)</span>
   
   </h3>
 
@@ -550,10 +557,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCollection__2_System_Linq_Expressions_Expression_System_Func__0_System_Collections_Generic_IEnumerable___0____System_Linq_Expressions_Expression_System_Func___0___1___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCollection``2(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.IEnumerable{``0}}},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.String)">
-  CaptureCollection&lt;TItem, TKey&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Expression&lt;Func&lt;TItem, TKey&gt;&gt;, string)
+    <span dir="auto">CaptureCollection&lt;TItem, TKey&gt;(Expression&lt;Func&lt;TEntity, IEnumerable&lt;TItem&gt;&gt;&gt;, Expression&lt;Func&lt;TItem, TKey&gt;&gt;, string)</span>
   
   </h3>
 
@@ -604,10 +611,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCreates_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCreates*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCreates_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCreates*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureCreates" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureCreates">
-  CaptureCreates()
+    <span dir="auto">CaptureCreates()</span>
   
   </h3>
 
@@ -637,10 +644,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureDirectMutations_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureDirectMutations*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureDirectMutations_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureDirectMutations*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureDirectMutations_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureStrategy_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureMode_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureDirectMutations(BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureStrategy,BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureMode)">
-  CaptureDirectMutations(ChangeHistoryCaptureStrategy, ChangeHistoryCaptureMode)
+    <span dir="auto">CaptureDirectMutations(ChangeHistoryCaptureStrategy, ChangeHistoryCaptureMode)</span>
   
   </h3>
 
@@ -679,10 +686,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_System_String_System_Action_BridgingIT_DevKit_Domain_Model_ChangeHistoryGraphOptionsBuilder__0___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph(System.String,System.Action{BridgingIT.DevKit.Domain.Model.ChangeHistoryGraphOptionsBuilder{`0}},System.String)">
-  CaptureGraph(string, Action&lt;ChangeHistoryGraphOptionsBuilder&lt;TEntity&gt;&gt;, string)
+    <span dir="auto">CaptureGraph(string, Action&lt;ChangeHistoryGraphOptionsBuilder&lt;TEntity&gt;&gt;, string)</span>
   
   </h3>
 
@@ -724,10 +731,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureGraph_System_String_System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureGraph(System.String,System.String)">
-  CaptureGraph(string, string)
+    <span dir="auto">CaptureGraph(string, string)</span>
   
   </h3>
 
@@ -766,10 +773,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Action_BridgingIT_DevKit_Domain_Model_ChangeHistoryPathOptionsBuilder__0___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Action{BridgingIT.DevKit.Domain.Model.ChangeHistoryPathOptionsBuilder{`0}},System.String)">
-  CaptureOwned&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)
+    <span dir="auto">CaptureOwned&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;, Action&lt;ChangeHistoryPathOptionsBuilder&lt;TEntity&gt;&gt;, string)</span>
   
   </h3>
 
@@ -817,10 +824,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureOwned__1_System_Linq_Expressions_Expression_System_Func__0___0___System_String_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureOwned``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.String)">
-  CaptureOwned&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;, string)
+    <span dir="auto">CaptureOwned&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;, string)</span>
   
   </h3>
 
@@ -865,10 +872,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureUpdateSet_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureUpdateSet*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureUpdateSet_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureUpdateSet*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_CaptureUpdateSet_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureMode_System_Nullable_System_Int32__" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.CaptureUpdateSet(BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureMode,System.Nullable{System.Int32})">
-  CaptureUpdateSet(ChangeHistoryCaptureMode, int?)
+    <span dir="auto">CaptureUpdateSet(ChangeHistoryCaptureMode, int?)</span>
   
   </h3>
 
@@ -907,10 +914,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Exclude_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Exclude*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Exclude_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Exclude*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Exclude__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Exclude``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
-  Exclude&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)
+    <span dir="auto">Exclude&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)</span>
   
   </h3>
 
@@ -952,10 +959,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_HashOnly_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.HashOnly*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_HashOnly_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.HashOnly*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_HashOnly__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.HashOnly``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
-  HashOnly&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)
+    <span dir="auto">HashOnly&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)</span>
   
   </h3>
 
@@ -997,10 +1004,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Redact_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Redact*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Redact_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Redact*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_Redact__1_System_Linq_Expressions_Expression_System_Func__0___0___" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.Redact``1(System.Linq.Expressions.Expression{System.Func{`0,``0}})">
-  Redact&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)
+    <span dir="auto">Redact&lt;TProperty&gt;(Expression&lt;Func&lt;TEntity, TProperty&gt;&gt;)</span>
   
   </h3>
 
@@ -1042,10 +1049,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseCaptureStrategy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseCaptureStrategy*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseCaptureStrategy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseCaptureStrategy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseCaptureStrategy_BridgingIT_DevKit_Domain_Model_ChangeHistoryCaptureStrategy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseCaptureStrategy(BridgingIT.DevKit.Domain.Model.ChangeHistoryCaptureStrategy)">
-  UseCaptureStrategy(ChangeHistoryCaptureStrategy)
+    <span dir="auto">UseCaptureStrategy(ChangeHistoryCaptureStrategy)</span>
   
   </h3>
 
@@ -1081,10 +1088,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreAuthorizer_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreAuthorizer*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreAuthorizer_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreAuthorizer*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreAuthorizer__1" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreAuthorizer``1">
-  UseRestoreAuthorizer&lt;TAuthorizer&gt;()
+    <span dir="auto">UseRestoreAuthorizer&lt;TAuthorizer&gt;()</span>
   
   </h3>
 
@@ -1121,10 +1128,10 @@ Class ChangeHistoryEntityOptionsBuilder&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreConcurrencyPolicy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreConcurrencyPolicy*"></a>
+  <a id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreConcurrencyPolicy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreConcurrencyPolicy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_ChangeHistoryEntityOptionsBuilder_1_UseRestoreConcurrencyPolicy_BridgingIT_DevKit_Domain_Model_ChangeHistoryRestoreConcurrencyPolicy_" data-uid="BridgingIT.DevKit.Domain.Model.ChangeHistoryEntityOptionsBuilder`1.UseRestoreConcurrencyPolicy(BridgingIT.DevKit.Domain.Model.ChangeHistoryRestoreConcurrencyPolicy)">
-  UseRestoreConcurrencyPolicy(ChangeHistoryRestoreConcurrencyPolicy)
+    <span dir="auto">UseRestoreConcurrencyPolicy(ChangeHistoryRestoreConcurrencyPolicy)</span>
   
   </h3>
 

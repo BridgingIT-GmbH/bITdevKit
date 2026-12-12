@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -238,16 +244,6 @@ Intended for inheritance by concrete providers, ensuring testability and consist
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensionValue.html">BlobDimensionValue</a></dt>
-      <dd><p>An immutable validated scalar blob dimension.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensionValues.html">BlobDimensionValues</a></dt>
-      <dd><p>Validates names and serializes independent typed blob Dimensions snapshots.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensions.html">BlobDimensions</a></dt>
       <dd><p>An immutable case-insensitive collection of explicitly supplied blob dimensions.</p>
 </dd>
@@ -265,6 +261,16 @@ Intended for inheritance by concrete providers, ensuring testability and consist
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensionsUpdate.html">BlobDimensionsUpdate</a></dt>
       <dd><p>Replaces or clears Dimensions under the existing whole-item version.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensionValue.html">BlobDimensionValue</a></dt>
+      <dd><p>An immutable validated scalar blob dimension.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobDimensionValues.html">BlobDimensionValues</a></dt>
+      <dd><p>Validates names and serializes independent typed blob Dimensions snapshots.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -740,13 +746,13 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehaviorOptions.html">CacheDocumentStoreClientBehaviorOptions</a></dt>
-      <dd><p>Configures cache expiration defaults for <a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehavior-1.html">CacheDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehavior-1.html">CacheDocumentStoreClientBehavior&lt;T&gt;</a></dt>
+      <dd><p>Adds exact-key read-through caching and mutation invalidation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehavior-1.html">CacheDocumentStoreClientBehavior&lt;T&gt;</a></dt>
-      <dd><p>Adds exact-key read-through caching and mutation invalidation.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehaviorOptions.html">CacheDocumentStoreClientBehaviorOptions</a></dt>
+      <dd><p>Configures cache expiration defaults for <a class="xref" href="BridgingIT.DevKit.Application.Storage.CacheDocumentStoreClientBehavior-1.html">CacheDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -770,13 +776,13 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehaviorOptions.html">ChaosDocumentStoreClientBehaviorOptions</a></dt>
-      <dd><p>Configures fault injection for <a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehavior-1.html">ChaosDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehavior-1.html">ChaosDocumentStoreClientBehavior&lt;T&gt;</a></dt>
+      <dd><p>Injects configured faults before document operations for resilience testing.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehavior-1.html">ChaosDocumentStoreClientBehavior&lt;T&gt;</a></dt>
-      <dd><p>Injects configured faults before document operations for resilience testing.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehaviorOptions.html">ChaosDocumentStoreClientBehaviorOptions</a></dt>
+      <dd><p>Configures fault injection for <a class="xref" href="BridgingIT.DevKit.Application.Storage.ChaosDocumentStoreClientBehavior-1.html">ChaosDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -910,16 +916,6 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensionValue.html">DocumentDimensionValue</a></dt>
-      <dd><p>An immutable validated scalar document dimension.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensionValues.html">DocumentDimensionValues</a></dt>
-      <dd><p>Validates names and serializes independent typed document Dimensions snapshots.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensions.html">DocumentDimensions</a></dt>
       <dd><p>An immutable case-insensitive collection of explicitly supplied document dimensions.</p>
 </dd>
@@ -937,6 +933,16 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensionsUpdate.html">DocumentDimensionsUpdate</a></dt>
       <dd><p>Replaces or clears Dimensions under the existing whole-item version.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensionValue.html">DocumentDimensionValue</a></dt>
+      <dd><p>An immutable validated scalar document dimension.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentDimensionValues.html">DocumentDimensionValues</a></dt>
+      <dd><p>Validates names and serializes independent typed document Dimensions snapshots.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1105,6 +1111,11 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStoreClient-1.html">DocumentStoreClient&lt;T&gt;</a></dt>
+      <dd><p>Validates, serializes, hashes, and coordinates typed document operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStoreClientAccessor-1.html">DocumentStoreClientAccessor&lt;T&gt;</a></dt>
       <dd><p>Adapts a typed document client for operational endpoints and dashboards.</p>
 </dd>
@@ -1127,11 +1138,6 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStoreClientFactory.html">DocumentStoreClientFactory</a></dt>
       <dd><p>Resolves keyed typed clients and dashboard accessors without constructing or caching them.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStoreClient-1.html">DocumentStoreClient&lt;T&gt;</a></dt>
-      <dd><p>Validates, serializes, hashes, and coordinates typed document operations.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1160,6 +1166,11 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentWrite-1.html">DocumentWrite&lt;T&gt;</a></dt>
+      <dd><p>Describes one keyed typed write and its options in an ordered batch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentWriteOptions.html">DocumentWriteOptions</a></dt>
       <dd><p>Configures concurrency, integrity, properties, and expiration for one document write.</p>
 </dd>
@@ -1167,11 +1178,6 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentWriteValidator.html">DocumentWriteValidator</a></dt>
       <dd><p>Validates optional document version conditions before persistence.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentWrite-1.html">DocumentWrite&lt;T&gt;</a></dt>
-      <dd><p>Describes one keyed typed write and its options in an ordered batch.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1507,14 +1513,14 @@ Uses structured logging with TypedLogger for consistent formatting, similar to R
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RateLimitOptions.html">RateLimitOptions</a></dt>
-      <dd><p>Configures rate limiting options for event processing with specified limits on events per second and burst size.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RateLimiter.html">RateLimiter</a></dt>
       <dd><p>A simple token-bucket rate limiter that grants permission to process events according to
 the configured rate and burst size. Callers await <a class="xref" href="BridgingIT.DevKit.Application.Storage.RateLimiter.html#BridgingIT_DevKit_Application_Storage_RateLimiter_WaitForTokenAsync_System_Threading_CancellationToken_">WaitForTokenAsync(CancellationToken)</a> to obtain a token.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RateLimitOptions.html">RateLimitOptions</a></dt>
+      <dd><p>Configures rate limiting options for event processing with specified limits on events per second and burst size.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1528,13 +1534,13 @@ the configured rate and burst size. Callers await <a class="xref" href="Bridging
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehaviorOptions.html">RetryDocumentStoreClientBehaviorOptions</a></dt>
-      <dd><p>Configures retry behavior for <a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehavior-1.html">RetryDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehavior-1.html">RetryDocumentStoreClientBehavior&lt;T&gt;</a></dt>
+      <dd><p>Retries provider failures sequentially without overlapping attempts.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehavior-1.html">RetryDocumentStoreClientBehavior&lt;T&gt;</a></dt>
-      <dd><p>Retries provider failures sequentially without overlapping attempts.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehaviorOptions.html">RetryDocumentStoreClientBehaviorOptions</a></dt>
+      <dd><p>Configures retry behavior for <a class="xref" href="BridgingIT.DevKit.Application.Storage.RetryDocumentStoreClientBehavior-1.html">RetryDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1764,13 +1770,13 @@ Uses structured logging with TypedLogger for consistent formatting, similar to R
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehaviorOptions.html">TimeoutDocumentStoreClientBehaviorOptions</a></dt>
-      <dd><p>Configures timeout behavior for <a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehavior-1.html">TimeoutDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehavior-1.html">TimeoutDocumentStoreClientBehavior&lt;T&gt;</a></dt>
+      <dd><p>Applies a deadline, cancels timed-out work, and waits for it to quiesce.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehavior-1.html">TimeoutDocumentStoreClientBehavior&lt;T&gt;</a></dt>
-      <dd><p>Applies a deadline, cancels timed-out work, and waits for it to quiesce.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehaviorOptions.html">TimeoutDocumentStoreClientBehaviorOptions</a></dt>
+      <dd><p>Configures timeout behavior for <a class="xref" href="BridgingIT.DevKit.Application.Storage.TimeoutDocumentStoreClientBehavior-1.html">TimeoutDocumentStoreClientBehavior&lt;T&gt;</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1928,6 +1934,11 @@ regular client behavior pipeline (compression, encryption, caching, retry and so
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient-1.html">IDocumentStoreClient&lt;T&gt;</a></dt>
+      <dd><p>Defines the public, metadata-aware API for storing and querying typed documents.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStoreClientAccessor.html">IDocumentStoreClientAccessor</a></dt>
       <dd><p>Provides non-generic, JSON-oriented access to one selected typed document client for operational endpoints and dashboards.</p>
 </dd>
@@ -1945,11 +1956,6 @@ regular client behavior pipeline (compression, encryption, caching, retry and so
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStoreClientIdentity.html">IDocumentStoreClientIdentity</a></dt>
       <dd><p>Exposes the normalized identity of a configured Document Storage client.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IDocumentStoreClient-1.html">IDocumentStoreClient&lt;T&gt;</a></dt>
-      <dd><p>Defines the public, metadata-aware API for storing and querying typed documents.</p>
 </dd>
     </dl>
     <dl class="jumplist">

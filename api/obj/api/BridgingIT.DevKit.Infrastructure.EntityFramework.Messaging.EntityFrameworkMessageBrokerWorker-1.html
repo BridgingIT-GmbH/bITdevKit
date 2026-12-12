@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1" class="text-break">
-Class EntityFrameworkMessageBrokerWorker&lt;TContext&gt;  
+    <span dir="auto">Class EntityFrameworkMessageBrokerWorker&lt;TContext&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -130,55 +137,10 @@ Class EntityFrameworkMessageBrokerWorker&lt;TContext&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor*"></a>
-
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_Microsoft_Extensions_Logging_ILoggerFactory_System_IServiceProvider_BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBroker__0__BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerOptions_BridgingIT_DevKit_Application_Messaging_MessageBrokerControlState_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,System.IServiceProvider,BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBroker{`0},BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerOptions,BridgingIT.DevKit.Application.Messaging.MessageBrokerControlState)">
-  EntityFrameworkMessageBrokerWorker(ILoggerFactory, IServiceProvider, EntityFrameworkMessageBroker&lt;TContext&gt;, EntityFrameworkMessageBrokerOptions, MessageBrokerControlState)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Initializes a new worker instance that resolves its context from the service provider.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EntityFrameworkMessageBrokerWorker(ILoggerFactory loggerFactory, IServiceProvider serviceProvider, EntityFrameworkMessageBroker&lt;TContext&gt; broker, EntityFrameworkMessageBrokerOptions options, MessageBrokerControlState controlState = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>loggerFactory</code> <span class="xref">ILoggerFactory</span></dt>
-    <dd><p>The logger factory.</p>
-</dd>
-    <dt><code>serviceProvider</code> <span class="xref">IServiceProvider</span></dt>
-    <dd><p>The service provider used to create scoped database contexts.</p>
-</dd>
-    <dt><code>broker</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBroker-1.html">EntityFrameworkMessageBroker</a>&lt;TContext&gt;</dt>
-    <dd><p>The broker used to process stored broker rows.</p>
-</dd>
-    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerOptions.html">EntityFrameworkMessageBrokerOptions</a></dt>
-    <dd><p>The broker runtime options.</p>
-</dd>
-    <dt><code>controlState</code> <a class="xref" href="BridgingIT.DevKit.Application.Messaging.MessageBrokerControlState.html">MessageBrokerControlState</a></dt>
-    <dd><p>The optional shared state used to pause message types.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_Microsoft_Extensions_Logging_ILoggerFactory__0_BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBroker__0__BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerOptions_BridgingIT_DevKit_Application_Messaging_MessageBrokerControlState_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,`0,BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBroker{`0},BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerOptions,BridgingIT.DevKit.Application.Messaging.MessageBrokerControlState)">
-  EntityFrameworkMessageBrokerWorker(ILoggerFactory, TContext, EntityFrameworkMessageBroker&lt;TContext&gt;, EntityFrameworkMessageBrokerOptions, MessageBrokerControlState)
+    <span dir="auto">EntityFrameworkMessageBrokerWorker(ILoggerFactory, TContext, EntityFrameworkMessageBroker&lt;TContext&gt;, EntityFrameworkMessageBrokerOptions, MessageBrokerControlState)</span>
   
   </h3>
 
@@ -220,14 +182,59 @@ Class EntityFrameworkMessageBrokerWorker&lt;TContext&gt;
 
 
 
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1__ctor_Microsoft_Extensions_Logging_ILoggerFactory_System_IServiceProvider_BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBroker__0__BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerOptions_BridgingIT_DevKit_Application_Messaging_MessageBrokerControlState_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,System.IServiceProvider,BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBroker{`0},BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerOptions,BridgingIT.DevKit.Application.Messaging.MessageBrokerControlState)">
+    <span dir="auto">EntityFrameworkMessageBrokerWorker(ILoggerFactory, IServiceProvider, EntityFrameworkMessageBroker&lt;TContext&gt;, EntityFrameworkMessageBrokerOptions, MessageBrokerControlState)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new worker instance that resolves its context from the service provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityFrameworkMessageBrokerWorker(ILoggerFactory loggerFactory, IServiceProvider serviceProvider, EntityFrameworkMessageBroker&lt;TContext&gt; broker, EntityFrameworkMessageBrokerOptions options, MessageBrokerControlState controlState = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>loggerFactory</code> <span class="xref">ILoggerFactory</span></dt>
+    <dd><p>The logger factory.</p>
+</dd>
+    <dt><code>serviceProvider</code> <span class="xref">IServiceProvider</span></dt>
+    <dd><p>The service provider used to create scoped database contexts.</p>
+</dd>
+    <dt><code>broker</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBroker-1.html">EntityFrameworkMessageBroker</a>&lt;TContext&gt;</dt>
+    <dd><p>The broker used to process stored broker rows.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerOptions.html">EntityFrameworkMessageBrokerOptions</a></dt>
+    <dd><p>The broker runtime options.</p>
+</dd>
+    <dt><code>controlState</code> <a class="xref" href="BridgingIT.DevKit.Application.Messaging.MessageBrokerControlState.html">MessageBrokerControlState</a></dt>
+    <dd><p>The optional shared state used to pause message types.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1_ProcessAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.ProcessAsync*"></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1_ProcessAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.ProcessAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Messaging_EntityFrameworkMessageBrokerWorker_1_ProcessAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Messaging.EntityFrameworkMessageBrokerWorker`1.ProcessAsync(System.Threading.CancellationToken)">
-  ProcessAsync(CancellationToken)
+    <span dir="auto">ProcessAsync(CancellationToken)</span>
   
   </h3>
 

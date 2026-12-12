@@ -1,5 +1,5 @@
 {
-  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
   "source_base_path": "/home/runner/work/bITdevKit/bITdevKit/docs/api",
   "xrefmap": "xrefmap.yml",
   "files": [
@@ -14547,6 +14547,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.DefaultEmailContentStrategy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.DefaultEmailContentStrategy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.DefaultEmailContentStrategy",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.DefaultEmailContentStrategy.yml\" sourcestartlinenumber=\"1\">Uses the email's supplied subject and bodies for outbox admission.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailAddress.yml",
       "output": {
         ".html": {
@@ -14572,6 +14586,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.EmailAttachment",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailAttachment.yml\" sourcestartlinenumber=\"1\">Represents an email attachment or embedded resource.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailContentStrategyResolver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailContentStrategyResolver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.EmailContentStrategyResolver",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailContentStrategyResolver.yml\" sourcestartlinenumber=\"1\">Selects rendered content for a template request when an email renderer is configured.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14617,6 +14645,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateContent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.EmailTemplateContent",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateContent.yml\" sourcestartlinenumber=\"1\">The content fields produced by an email template strategy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateRequest-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateRequest-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.EmailTemplateRequest<TModel>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.EmailTemplateRequest-1.yml\" sourcestartlinenumber=\"1\">Requests a rendered subject and plain-text body for an email, with optional HTML.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClient.yml",
       "output": {
         ".html": {
@@ -14628,6 +14684,48 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.FakeSmtpClient",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.FakeSmtpClient.yml\" sourcestartlinenumber=\"1\">A fake implementation of <xref href=\"MailKit.Net.Smtp.ISmtpClient\" data-throw-if-not-resolved=\"false\"></xref> that logs actions\ninstead of performing real SMTP operations. Useful for testing.\nIncludes a LogKey in each log message.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IEmailTemplateContentStrategy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.IEmailTemplateContentStrategy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.IEmailTemplateContentStrategy",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.IEmailTemplateContentStrategy.yml\" sourcestartlinenumber=\"1\">Renders email content from a template without access to the email envelope.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategy-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategy-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationContentStrategy<TMessage>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategy-1.yml\" sourcestartlinenumber=\"1\">Prepares content for one message type before validation and outbox admission.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategyResolver-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategyResolver-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.INotificationContentStrategyResolver<TMessage>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationContentStrategyResolver-1.yml\" sourcestartlinenumber=\"1\">Selects a content strategy for a registered message type from the resolver's dependencies.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -14712,6 +14810,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.INotificationTransport<TMessage>",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.INotificationTransport-1.yml\" sourcestartlinenumber=\"1\">Sends one claimed notification to its configured provider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.ITemplatedEmailService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.ITemplatedEmailService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.ITemplatedEmailService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.ITemplatedEmailService.yml\" sourcestartlinenumber=\"1\">Queues an email using a template request and optional supplied fallback content.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -15093,6 +15205,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTemplateRequest-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTemplateRequest-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.NotificationTemplateRequest<TModel>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTemplateRequest-1.yml\" sourcestartlinenumber=\"1\">Supplies a model and optional culture for a named notification template.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.NotificationTransportDisposition.yml",
       "output": {
         ".html": {
@@ -15188,6 +15314,48 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Application.Notifications.SmtpSettings",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.SmtpSettings.yml\" sourcestartlinenumber=\"1\">Configures the SMTP connection and default sender identity used by <xref href=\"BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailContentStrategy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailContentStrategy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.TemplatedEmailContentStrategy",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailContentStrategy.yml\" sourcestartlinenumber=\"1\">Applies validated template content to a detached email while preserving its envelope and attachments.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.TemplatedEmailService",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailService.yml\" sourcestartlinenumber=\"1\">Submits templated email through the shared notification admission service.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailServiceExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailServiceExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Application.Notifications.TemplatedEmailServiceExtensions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Application.Notifications.TemplatedEmailServiceExtensions.yml\" sourcestartlinenumber=\"1\">Provides convenience overloads for templated email submission.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -29887,7 +30055,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.Enumeration<TValue>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration-1.yml\" sourcestartlinenumber=\"1\">Represents an abstract base class for creating strongly-typed enumerations.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration-1.yml\" sourcestartlinenumber=\"1\">Defines a smart enumeration with an integer ID and a typed value.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -29901,7 +30069,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.Enumeration<TId, TValue>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration-2.yml\" sourcestartlinenumber=\"1\">Represents an abstraction for a generic enumeration with an identifier and a value.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration-2.yml\" sourcestartlinenumber=\"1\">Defines a smart enumeration with a comparable ID and a descriptive value.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -29915,7 +30083,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.Enumeration",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration.yml\" sourcestartlinenumber=\"1\">Represents a base class for type safe enum-like classes, providing comparison and equality operations\nas well as methods for retrieving all enumeration instances and looking up instances by id or value.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Enumeration.yml\" sourcestartlinenumber=\"1\">Defines a smart enumeration with an integer ID and a string value.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -30504,6 +30672,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.Factory",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.Factory.yml\" sourcestartlinenumber=\"1\">Provides methods to create instances of specified types using reflection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.FactoryJsonConverterFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.FactoryJsonConverterFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.FactoryJsonConverterFactory",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.FactoryJsonConverterFactory.yml\" sourcestartlinenumber=\"1\">Serializes factory-backed immutable objects, arrays, and string dictionary keys and validates them on reads.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -34396,6 +34578,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Common.JobTriggerType",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.JobTriggerType.yml\" sourcestartlinenumber=\"1\">Represents the configured trigger type for a job definition.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Common.JsonFactoryAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Common.JsonFactoryAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Common.JsonFactoryAttribute",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Common.JsonFactoryAttribute.yml\" sourcestartlinenumber=\"1\">Reconstructs immutable JSON values through a static validating factory.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44727,7 +44923,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityAuditStateBehaviorOptions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityAuditStateBehaviorOptions.yml\" sourcestartlinenumber=\"1\">Configuration options for the EntityAuditStateBehavior.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityAuditStateBehaviorOptions.yml\" sourcestartlinenumber=\"1\">Configures ActiveEntity auditing and optional retention of deleted entities.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44769,7 +44965,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityBuilder<TEntity, TId>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityBuilder-2.yml\" sourcestartlinenumber=\"1\">Initializes a new instance of the ActiveEntityBuilder class.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityBuilder-2.yml\" sourcestartlinenumber=\"1\">Builds the provider and behavior registrations for one Active Entity type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityBulkInsertNotSupportedError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityBulkInsertNotSupportedError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntityBulkInsertNotSupportedError",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityBulkInsertNotSupportedError.yml\" sourcestartlinenumber=\"1\">Indicates that the selected ActiveEntity context has no compatible native bulk inserter.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44797,7 +45007,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder.yml\" sourcestartlinenumber=\"1\">Provides a fluent API for configuring multiple Active Entity entities.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityConfigurationBuilder.yml\" sourcestartlinenumber=\"1\">Configures Active Entity types and defaults within one registration callback.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44811,7 +45021,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityConfigurator<TEntity, TId>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.yml\" sourcestartlinenumber=\"1\">Initializes a new instance of the ActiveEntityEntityConfigurator class.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.yml\" sourcestartlinenumber=\"1\">Configures the provider and behaviors for one Active Entity type.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44868,6 +45078,48 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityContextScope",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityContextScope.yml\" sourcestartlinenumber=\"1\">Manages execution of work that requires an ActiveEntityContext, creating a scoped context\nwhen one is not supplied and disposing its DI scope after use.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntityDeletionKind",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionKind.yml\" sourcestartlinenumber=\"1\">Identifies the state selected by an ActiveEntity deletion behavior.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionPolicy.yml\" sourcestartlinenumber=\"1\">Describes the immutable deletion policy of one ActiveEntity operation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionScope.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionScope.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntityDeletionScope",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityDeletionScope.yml\" sourcestartlinenumber=\"1\">Associates a deletion policy with its provider for one asynchronous operation.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -44983,17 +45235,17 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.TypedLogger.yml",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityInMemorySession.yml",
       "output": {
         ".html": {
-          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.TypedLogger.html"
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntityInMemorySession.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior<TEntity>.TypedLogger",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.TypedLogger.yml\" sourcestartlinenumber=\"1\">Gets the typed logger.</p>\n"
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntityInMemorySession",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityInMemorySession.yml\" sourcestartlinenumber=\"1\">Shares an owned in-memory transaction across the providers in one service scope.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -45007,7 +45259,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior<TEntity>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.yml\" sourcestartlinenumber=\"1\">Provides active entity logging behavior.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityLoggingBehavior-1.yml\" sourcestartlinenumber=\"1\">Logs ActiveEntity operation outcomes without recording entity values, filters, or exception messages.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -45049,7 +45301,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityQueryBase<TEntity, TId>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityQueryBase-2.yml\" sourcestartlinenumber=\"1\">Provides a fluent DSL for building queries against an ActiveEntity entity.\nThis DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.)\nand ensures all results are returned as <xref href=\"BridgingIT.DevKit.Common.Result%601\" data-throw-if-not-resolved=\"false\"></xref> or <xref href=\"BridgingIT.DevKit.Common.ResultPaged%601\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityQueryBase-2.yml\" sourcestartlinenumber=\"1\">Provides a fluent DSL for building queries against an ActiveEntity entity.\nThis DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.)\nand ensures all results are returned as <xref href=\"BridgingIT.DevKit.Common.Result%601\" data-throw-if-not-resolved=\"false\"></xref> or <xref href=\"BridgingIT.DevKit.Common.ResultPaged%601\" data-throw-if-not-resolved=\"false\"></xref>.\nEach composition method returns a new query so the original can be reused.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -45064,6 +45316,34 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.ActiveEntityRegistry",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntityRegistry.yml\" sourcestartlinenumber=\"1\">Records the entity types that were configured for ActiveEntity so that tooling such as dashboards can discover them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior<TEntity>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehavior-1.yml\" sourcestartlinenumber=\"1\">Selects standalone soft deletion through ISoftDeletable, without requiring auditing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehaviorOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehaviorOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehaviorOptions",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.ActiveEntitySoftDeleteBehaviorOptions.yml\" sourcestartlinenumber=\"1\">Configures standalone marker-based deletion without audit state.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46089,6 +46369,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider<TEntity>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.yml\" sourcestartlinenumber=\"1\">Exposes native bulk insertion on a provider bound to an ActiveEntity operation scope.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityConfigurator.yml",
       "output": {
         ".html": {
@@ -46100,6 +46394,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.IActiveEntityConfigurator",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityConfigurator.yml\" sourcestartlinenumber=\"1\">Defines operations for i active entity configurator.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityDeletionPolicySource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityDeletionPolicySource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.IActiveEntityDeletionPolicySource",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityDeletionPolicySource.yml\" sourcestartlinenumber=\"1\">Exposes the deletion policy selected by an ActiveEntity behavior.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46128,6 +46436,34 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior<TEntity>",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior-1.yml\" sourcestartlinenumber=\"1\">Provides an optional execution wrapper around a complete Active Entity operation, including its lifecycle hooks.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityOperationBehavior.yml\" sourcestartlinenumber=\"1\">Wraps operations for the Active Entity types declared in an AddActiveEntity callback.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior<TEntity>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.yml\" sourcestartlinenumber=\"1\">Stages behavior changes in the same persistence operation as an ActiveEntity write.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46705,6 +47041,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.ComparableSingleValueObject-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.ComparableSingleValueObject-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.ComparableSingleValueObject<TValue>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ComparableSingleValueObject-1.yml\" sourcestartlinenumber=\"1\">Orders immutable scalar value objects of the same concrete type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.ComparableValueObject.yml",
       "output": {
         ".html": {
@@ -46716,6 +47066,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.ComparableValueObject",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ComparableValueObject.yml\" sourcestartlinenumber=\"1\">Represents a value object that can be compared to other value objects for ordering purposes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.CountryCode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.CountryCode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.CountryCode",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.CountryCode.yml\" sourcestartlinenumber=\"1\">Represents an assigned ISO 3166-1 alpha-2 code from the bundled catalog.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46758,6 +47122,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.DomainEvents",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.DomainEvents.yml\" sourcestartlinenumber=\"1\">Represents a collection of domain events that can be registered, retrieved, and managed for an aggregate root.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.EmailAddress.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.EmailAddress.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.EmailAddress",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.EmailAddress.yml\" sourcestartlinenumber=\"1\">Represents one validated mailbox address without a display name or comments.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -46943,6 +47321,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.ExchangeRate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.ExchangeRate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.ExchangeRate",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ExchangeRate.yml\" sourcestartlinenumber=\"1\">Represents a fixed positive decimal multiplier between two currencies.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.GeoCoordinate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.GeoCoordinate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.GeoCoordinate",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.GeoCoordinate.yml\" sourcestartlinenumber=\"1\">Represents a finite latitude and longitude pair in degrees.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.GuidTypedId.yml",
       "output": {
         ".html": {
@@ -46981,7 +47387,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.IAuditable",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.IAuditable.yml\" sourcestartlinenumber=\"1\">Represents an entity that can be audited.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.IAuditable.yml\" sourcestartlinenumber=\"1\">Represents an entity whose audit state tracks creation, updates, deactivation, and deletion.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -47079,7 +47485,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.ISoftDeletable",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ISoftDeletable.yml\" sourcestartlinenumber=\"1\">Represents an entity that supports soft deletion functionality.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ISoftDeletable.yml\" sourcestartlinenumber=\"1\">Represents an entity with a standalone deletion flag, without requiring audit metadata.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.InclusiveRange-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.InclusiveRange-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.InclusiveRange<T>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.InclusiveRange-1.yml\" sourcestartlinenumber=\"1\">An immutable interval that includes both bounds.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -47125,6 +47545,62 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.NonBlankString.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.NonBlankString.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.NonBlankString",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.NonBlankString.yml\" sourcestartlinenumber=\"1\">Represents nonblank text with surrounding whitespace removed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.NonEmptyList-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.NonEmptyList-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.NonEmptyList<T>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.NonEmptyList-1.yml\" sourcestartlinenumber=\"1\">An immutable snapshot of an ordered sequence with at least one element.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.Percentage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.Percentage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.Percentage",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.Percentage.yml\" sourcestartlinenumber=\"1\">Represents a decimal percentage, where a value of 15 means fifteen percent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.SingleValueObject-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.SingleValueObject-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.SingleValueObject<TValue>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.SingleValueObject-1.yml\" sourcestartlinenumber=\"1\">Stores an immutable scalar as the sole equality component for a concrete value object.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.StringTypedId.yml",
       "output": {
         ".html": {
@@ -47136,6 +47612,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.StringTypedId",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.StringTypedId.yml\" sourcestartlinenumber=\"1\">Represents string typed id.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.TimeInterval.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.TimeInterval.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.TimeInterval",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.TimeInterval.yml\" sourcestartlinenumber=\"1\">Represents a nonempty interval of instants with an inclusive start and exclusive end.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -47164,6 +47654,20 @@
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Model.ValueObject",
       "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.ValueObject.yml\" sourcestartlinenumber=\"1\">A Value Object is an immutable type that is distinguishable only by the state of\nits properties. That is, unlike an Entity, which has a unique identifier and remains\ndistinct even if its properties are otherwise identical, two Value Objects with the\nexact same properties can be considered equal.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.WebAddress.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Domain.Model.WebAddress.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Domain.Model.WebAddress",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Model.WebAddress.yml\" sourcestartlinenumber=\"1\">Represents an absolute HTTP or HTTPS address without embedded credentials.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -48073,7 +48577,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Repositories.InMemoryContext<TEntity>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Repositories.InMemoryContext-1.yml\" sourcestartlinenumber=\"1\">Represents in memory context.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Repositories.InMemoryContext-1.yml\" sourcestartlinenumber=\"1\">Stores entities in memory by ID.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -48689,7 +49193,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Domain.Repositories.RepositorySoftDeleteBehavior<TEntity>",
-      "Summary": "<p>Decorates an <xref href=\"BridgingIT.DevKit.Domain.Repositories.IGenericRepository%601\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<p>\n    .-----------.\n    | Decorator |\n    .-----------.        .------------.\n    `------------&gt; | decoratee  |\n    (forward)    .------------.\n</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Domain.Repositories.RepositorySoftDeleteBehavior-1.yml\" sourcestartlinenumber=\"1\">Retains deleted entities through <xref href=\"BridgingIT.DevKit.Domain.Model.ISoftDeletable\" data-throw-if-not-resolved=\"false\"></xref> and optionally hides them from reads.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -49925,6 +50429,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityCommitOutcomeUnknownError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityCommitOutcomeUnknownError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityCommitOutcomeUnknownError",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityCommitOutcomeUnknownError.yml\" sourcestartlinenumber=\"1\">Indicates that a commit attempt failed without proving whether the database committed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.yml",
       "output": {
         ".html": {
@@ -49963,7 +50481,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TId, TContext>",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior-3.yml\" sourcestartlinenumber=\"1\">Behavior that stores domain events in an EF Core outbox for an ActiveRecord entity.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityDomainEventOutboxPublishingBehavior-3.yml\" sourcestartlinenumber=\"1\">Stores domain events from an ActiveEntity in the EF Core outbox.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -49981,6 +50499,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityPostCommitError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityPostCommitError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityPostCommitError",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityPostCommitError.yml\" sourcestartlinenumber=\"1\">Indicates that post-commit processing failed after the database confirmed the write.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityProviderConfiguratorExtensions.yml",
       "output": {
         ".html": {
@@ -49991,7 +50523,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityProviderConfiguratorExtensions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityProviderConfiguratorExtensions.yml\" sourcestartlinenumber=\"1\">Represents active entity provider configurator extensions.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityProviderConfiguratorExtensions.yml\" sourcestartlinenumber=\"1\">Configures EF Core persistence for ActiveEntity types.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -51941,6 +52473,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProviderOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Configures EF Core ActiveEntity provider options that do not depend on the entity type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityTransaction.yml\" sourcestartlinenumber=\"1\">Tracks the owned transaction and its completion actions for one ActiveEntity DbContext.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkFileEventStore-1.yml",
       "output": {
         ".html": {
@@ -52581,7 +53141,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy.yml\" sourcestartlinenumber=\"1\">Represents generic entity merge strategy.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.GenericEntityMergeStrategy.yml\" sourcestartlinenumber=\"1\">Stages a new entity graph or merges a detached graph into tracked EF Core entities.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -54573,6 +55133,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding<TEntity, TContext>",
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkBulkInsertBinding-2.yml\" sourcestartlinenumber=\"1\">Associates a decorated bulk inserter with the exact EF context that owns its transaction.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.EntityFrameworkDatabaseTransaction.yml",
       "output": {
         ".html": {
@@ -54905,7 +55479,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.PostgresEntityBulkInsertProvider",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.PostgresEntityBulkInsertProvider.yml\" sourcestartlinenumber=\"1\">Placeholder for PostgreSQL-native entity bulk insert support.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.PostgresEntityBulkInsertProvider.yml\" sourcestartlinenumber=\"1\">Writes prepared entity rows through PostgreSQL binary COPY.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -54961,7 +55535,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.SqliteEntityBulkInsertProvider",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.SqliteEntityBulkInsertProvider.yml\" sourcestartlinenumber=\"1\">Placeholder for SQLite-native entity bulk insert support.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories.SqliteEntityBulkInsertProvider.yml\" sourcestartlinenumber=\"1\">Writes prepared entity rows through a reusable SQLite insert command.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -57565,7 +58139,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions",
-      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.yml\" sourcestartlinenumber=\"1\">Selects LiteDB persistence through the existing ActiveEntity configurator.</p>\n"
+      "Summary": "<p sourcefile=\"obj/api/BridgingIT.DevKit.Infrastructure.LiteDb.ActiveEntityProviderConfiguratorExtensions.yml\" sourcestartlinenumber=\"1\">Selects LiteDB persistence for Active Entity registrations.</p>\n"
     },
     {
       "type": "ManagedReference",

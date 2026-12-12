@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1" class="text-break">
-Interface IInterceptionBuilder&lt;TService&gt;  
+    <span dir="auto">Interface IInterceptionBuilder&lt;TService&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -157,49 +164,10 @@ Interface IInterceptionBuilder&lt;TService&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_WithBehavior_" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.WithBehavior*"></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_WithBehavior__1" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.WithBehavior``1">
-  WithBehavior&lt;TBehavior&gt;()
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Adds a runtime interception behavior to the interception chain.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">IInterceptionBuilder&lt;TService&gt; WithBehavior&lt;TBehavior&gt;() where TBehavior : class, IInterceptionBehavior&lt;TService&gt;</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder-1.html">IInterceptionBuilder</a>&lt;TService&gt;</dt>
-    <dd><p>The interception builder.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TBehavior</code></dt>
-    <dd><p>The behavior type.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_With_" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.With*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_With_" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.With*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_With__1" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.With``1">
-  With&lt;TInterceptor&gt;()
+    <span dir="auto">With&lt;TInterceptor&gt;()</span>
   
   </h3>
 
@@ -223,6 +191,45 @@ Interface IInterceptionBuilder&lt;TService&gt;
   <dl class="parameters">
     <dt><code>TInterceptor</code></dt>
     <dd><p>The interceptor type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_WithBehavior_" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.WithBehavior*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Utilities_Composition_IInterceptionBuilder_1_WithBehavior__1" data-uid="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder`1.WithBehavior``1">
+    <span dir="auto">WithBehavior&lt;TBehavior&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a runtime interception behavior to the interception chain.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IInterceptionBuilder&lt;TService&gt; WithBehavior&lt;TBehavior&gt;() where TBehavior : class, IInterceptionBehavior&lt;TService&gt;</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Utilities.Composition.IInterceptionBuilder-1.html">IInterceptionBuilder</a>&lt;TService&gt;</dt>
+    <dd><p>The interception builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TBehavior</code></dt>
+    <dd><p>The behavior type.</p>
 </dd>
   </dl>
 

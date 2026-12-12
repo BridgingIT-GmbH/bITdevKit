@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector" class="text-break">
-Class ActiveEntityDomainEventCollector  
+    <span dir="auto">Class ActiveEntityDomainEventCollector</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -124,10 +131,10 @@ Class ActiveEntityDomainEventCollector
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector__ctor" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.#ctor">
-  ActiveEntityDomainEventCollector()
+    <span dir="auto">ActiveEntityDomainEventCollector()</span>
   
   </h3>
 
@@ -154,10 +161,10 @@ Class ActiveEntityDomainEventCollector
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.ClearAll*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.ClearAll*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.ClearAll``2(BridgingIT.DevKit.Domain.ActiveEntity{``0,``1})">
-  ClearAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;)
+    <span dir="auto">ClearAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;)</span>
   
   </h3>
 
@@ -193,10 +200,54 @@ Class ActiveEntityDomainEventCollector
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_CollectAll_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.CollectAll*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.ClearAll*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__System_Collections_Generic_IReadOnlySet_System_Guid__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.ClearAll``2(BridgingIT.DevKit.Domain.ActiveEntity{``0,``1},System.Collections.Generic.IReadOnlySet{System.Guid})">
+    <span dir="auto">ClearAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, IReadOnlySet&lt;Guid&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears the acknowledged events from the entity and its object graph.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt; entity, IReadOnlySet&lt;Guid&gt; eventIds) where TEntity : ActiveEntity&lt;TEntity, TId&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntity-2.html">ActiveEntity</a>&lt;TEntity, TId&gt;</dt>
+    <dd></dd>
+    <dt><code>eventIds</code> <span class="xref">IReadOnlySet</span>&lt;<span class="xref">Guid</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd></dd>
+    <dt><code>TId</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_ClearAll__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__System_Collections_Generic_IReadOnlySet_System_Guid___examples">Examples</h4>
+  <pre><code class="lang-csharp">collector.ClearAll(entity, acknowledgedEventIds);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_CollectAll_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.CollectAll*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_CollectAll__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__System_Boolean_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.CollectAll``2(BridgingIT.DevKit.Domain.ActiveEntity{``0,``1},System.Boolean)">
-  CollectAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, bool)
+    <span dir="auto">CollectAll&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, bool)</span>
   
   </h3>
 
@@ -239,10 +290,10 @@ Class ActiveEntityDomainEventCollector
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__BridgingIT_DevKit_Common_INotifier_BridgingIT_DevKit_Domain_ActiveEntityDomainEventPublishOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync``2(BridgingIT.DevKit.Domain.ActiveEntity{``0,``1},BridgingIT.DevKit.Common.INotifier,BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishOptions,System.Threading.CancellationToken)">
-  PublishAllAsync&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, INotifier, ActiveEntityDomainEventPublishOptions, CancellationToken)
+    <span dir="auto">PublishAllAsync&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, INotifier, ActiveEntityDomainEventPublishOptions, CancellationToken)</span>
   
   </h3>
 
@@ -289,10 +340,10 @@ Class ActiveEntityDomainEventCollector
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityDomainEventCollector_PublishAllAsync__2_BridgingIT_DevKit_Domain_ActiveEntity___0___1__BridgingIT_DevKit_Domain_IDomainEventPublisher_BridgingIT_DevKit_Domain_ActiveEntityDomainEventPublishOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityDomainEventCollector.PublishAllAsync``2(BridgingIT.DevKit.Domain.ActiveEntity{``0,``1},BridgingIT.DevKit.Domain.IDomainEventPublisher,BridgingIT.DevKit.Domain.ActiveEntityDomainEventPublishOptions,System.Threading.CancellationToken)">
-  PublishAllAsync&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, IDomainEventPublisher, ActiveEntityDomainEventPublishOptions, CancellationToken)
+    <span dir="auto">PublishAllAsync&lt;TEntity, TId&gt;(ActiveEntity&lt;TEntity, TId&gt;, IDomainEventPublisher, ActiveEntityDomainEventPublishOptions, CancellationToken)</span>
   
   </h3>
 

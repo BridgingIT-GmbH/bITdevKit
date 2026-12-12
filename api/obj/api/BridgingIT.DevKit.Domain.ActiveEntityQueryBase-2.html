@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityQueryBase&lt;TEntity, TId&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Provides a fluent DSL for building queries against an ActiveEntity entity. This DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.) and ensures all results are returned as  or .">
+      <meta name="description" content="Provides a fluent DSL for building queries against an ActiveEntity entity. This DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.) and ensures all results are returned as  or . Each composition method returns a new query so the original can be reused.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2" class="text-break">
-Class ActiveEntityQueryBase&lt;TEntity, TId&gt;  
+    <span dir="auto">Class ActiveEntityQueryBase&lt;TEntity, TId&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -95,7 +102,8 @@ Class ActiveEntityQueryBase&lt;TEntity, TId&gt;
 
   <div class="markdown summary"><p>Provides a fluent DSL for building queries against an ActiveEntity entity.
 This DSL wraps the underlying ActiveEntity static methods (FindOne, FindAll, Exists, Count, ProjectAll, etc.)
-and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a> or <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged&lt;T&gt;</a>.</p>
+and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result&lt;T&gt;</a> or <a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged&lt;T&gt;</a>.
+Each composition method returns a new query so the original can be reused.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -128,6 +136,9 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_examples">Examples</h2>
+  <pre><code class="lang-csharp">var filtered = query.Where(entity =&gt; entity.Id == id).Take(10);</code></pre>
+
 
 
 
@@ -135,10 +146,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2__ctor" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.#ctor">
-  ActiveEntityQueryBase()
+    <span dir="auto">ActiveEntityQueryBase()</span>
   
   </h3>
 
@@ -161,13 +172,14 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <h2 class="section" id="fields">Fields
+  <h2 class="section" id="properties">Properties
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_options_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.options*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_options" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.options">
-  options
+    <span dir="auto">options</span>
   
   </h3>
 
@@ -176,13 +188,14 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected readonly FindOptions&lt;TEntity&gt; options</code></pre>
+    <pre><code class="lang-csharp hljs">protected FindOptions&lt;TEntity&gt; options { get; }</code></pre>
   </div>
 
 
 
 
-  <h4 class="section">Field Value</h4>
+
+  <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptions-1.html">FindOptions</a>&lt;TEntity&gt;</dt>
     <dd></dd>
@@ -190,6 +203,8 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_options_examples">Examples</h4>
+  <pre><code class="lang-csharp">var limit = this.options.Take;</code></pre>
 
 
 
@@ -200,10 +215,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_And_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.And*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_And_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.And*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_And_BridgingIT_DevKit_Domain_ISpecification__0__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.And(BridgingIT.DevKit.Domain.ISpecification{`0})">
-  And(ISpecification&lt;TEntity&gt;)
+    <span dir="auto">And(ISpecification&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -245,10 +260,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_AnyAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.AnyAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_AnyAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.AnyAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_AnyAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.AnyAsync(System.Threading.CancellationToken)">
-  AnyAsync(CancellationToken)
+    <span dir="auto">AnyAsync(CancellationToken)</span>
   
   </h3>
 
@@ -282,10 +297,50 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Apply_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Apply*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Apply_BridgingIT_DevKit_Common_FilterModel_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Apply(BridgingIT.DevKit.Common.FilterModel)">
+    <span dir="auto">Apply(FilterModel)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Appends filter criteria and read options, and replaces the branch's paging window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ActiveEntityQueryBase&lt;TEntity, TId&gt; Apply(FilterModel filter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>filter</code> <a class="xref" href="BridgingIT.DevKit.Common.FilterModel.html">FilterModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityQueryBase-2.html">ActiveEntityQueryBase</a>&lt;TEntity, TId&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Apply_BridgingIT_DevKit_Common_FilterModel__examples">Examples</h4>
+  <pre><code class="lang-csharp">var filtered = Customer.Query(context).Where(c =&gt; c.IsActive).Apply(filter);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountAsync(System.Threading.CancellationToken)">
-  CountAsync(CancellationToken)
+    <span dir="auto">CountAsync(CancellationToken)</span>
   
   </h3>
 
@@ -319,10 +374,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_CountInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.CountInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  CountInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">CountInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -364,10 +419,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ExistsInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ExistsInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ExistsInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ExistsInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ExistsInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ExistsInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  ExistsInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ExistsInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -409,10 +464,92 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllIdsInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllIdsInternal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllIdsInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllIdsInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
+    <span dir="auto">FindAllIdsInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes an ID query through the entity's configured context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract Task&lt;Result&lt;IEnumerable&lt;TId&gt;&gt;&gt; FindAllIdsInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specs, FindOptions&lt;TEntity&gt; options, CancellationToken ct)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>specs</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptions-1.html">FindOptions</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>ct</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TId&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllIdsPagedInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllIdsPagedInternal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllIdsPagedInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllIdsPagedInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
+    <span dir="auto">FindAllIdsPagedInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes a paged ID query through the entity's configured context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract Task&lt;ResultPaged&lt;TId&gt;&gt; FindAllIdsPagedInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specs, FindOptions&lt;TEntity&gt; options, CancellationToken ct)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>specs</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.FindOptions-1.html">FindOptions</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>ct</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TId&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  FindAllInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -454,10 +591,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllPagedInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllPagedInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllPagedInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllPagedInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindAllPagedInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindAllPagedInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  FindAllPagedInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindAllPagedInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -499,10 +636,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindOneInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindOneInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindOneInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindOneInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FindOneInternal_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FindOneInternal(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  FindOneInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">FindOneInternal(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -544,10 +681,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstAsync(System.Threading.CancellationToken)">
-  FirstAsync(CancellationToken)
+    <span dir="auto">FirstAsync(CancellationToken)</span>
   
   </h3>
 
@@ -581,10 +718,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstOrDefaultAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstOrDefaultAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstOrDefaultAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstOrDefaultAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_FirstOrDefaultAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.FirstOrDefaultAsync(System.Threading.CancellationToken)">
-  FirstOrDefaultAsync(CancellationToken)
+    <span dir="auto">FirstOrDefaultAsync(CancellationToken)</span>
   
   </h3>
 
@@ -618,10 +755,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Include_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Include*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Include_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Include*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Include_System_Linq_Expressions_Expression_System_Func__0_System_Object___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Include(System.Linq.Expressions.Expression{System.Func{`0,System.Object}})">
-  Include(Expression&lt;Func&lt;TEntity, object&gt;&gt;)
+    <span dir="auto">Include(Expression&lt;Func&lt;TEntity, object&gt;&gt;)</span>
   
   </h3>
 
@@ -663,10 +800,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Or_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Or*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Or_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Or*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Or_BridgingIT_DevKit_Domain_ISpecification__0__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Or(BridgingIT.DevKit.Domain.ISpecification{`0})">
-  Or(ISpecification&lt;TEntity&gt;)
+    <span dir="auto">Or(ISpecification&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -708,10 +845,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderBy_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderBy*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderBy_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderBy*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderBy_System_Linq_Expressions_Expression_System_Func__0_System_Object___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderBy(System.Linq.Expressions.Expression{System.Func{`0,System.Object}})">
-  OrderBy(Expression&lt;Func&lt;TEntity, object&gt;&gt;)
+    <span dir="auto">OrderBy(Expression&lt;Func&lt;TEntity, object&gt;&gt;)</span>
   
   </h3>
 
@@ -752,10 +889,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderByDescending_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderByDescending*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderByDescending_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderByDescending*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_OrderByDescending_System_Linq_Expressions_Expression_System_Func__0_System_Object___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.OrderByDescending(System.Linq.Expressions.Expression{System.Func{`0,System.Object}})">
-  OrderByDescending(Expression&lt;Func&lt;TEntity, object&gt;&gt;)
+    <span dir="auto">OrderByDescending(Expression&lt;Func&lt;TEntity, object&gt;&gt;)</span>
   
   </h3>
 
@@ -796,10 +933,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Threading.CancellationToken)">
-  ProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, CancellationToken)
+    <span dir="auto">ProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -840,10 +977,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllInternal__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllInternal``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllInternal&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllInternal&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -894,10 +1031,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedAsync``1(System.Linq.Expressions.Expression{System.Func{`0,``0}},System.Threading.CancellationToken)">
-  ProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, CancellationToken)
+    <span dir="auto">ProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -938,10 +1075,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedInternal*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedInternal_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedInternal*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ProjectAllPagedInternal__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_FindOptions__0__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ProjectAllPagedInternal``1(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Linq.Expressions.Expression{System.Func{`0,``0}},BridgingIT.DevKit.Domain.Repositories.FindOptions{`0},System.Threading.CancellationToken)">
-  ProjectAllPagedInternal&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)
+    <span dir="auto">ProjectAllPagedInternal&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, FindOptions&lt;TEntity&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -992,10 +1129,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Skip_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Skip*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Skip_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Skip*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Skip_System_Int32_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Skip(System.Int32)">
-  Skip(int)
+    <span dir="auto">Skip(int)</span>
   
   </h3>
 
@@ -1029,10 +1166,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Take_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Take*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Take_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Take*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Take_System_Int32_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Take(System.Int32)">
-  Take(int)
+    <span dir="auto">Take(int)</span>
   
   </h3>
 
@@ -1066,10 +1203,50 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToListAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToListAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToIdsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToIdsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToIdsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ToIdsAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the typed IDs in the query window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;IEnumerable&lt;TId&gt;&gt;&gt; ToIdsAsync(CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ct</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IEnumerable</span>&lt;TId&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToIdsAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var ids = await query.ToIdsAsync(ct);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToListAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToListAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToListAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToListAsync(System.Threading.CancellationToken)">
-  ToListAsync(CancellationToken)
+    <span dir="auto">ToListAsync(CancellationToken)</span>
   
   </h3>
 
@@ -1103,10 +1280,50 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedListAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToPagedListAsync*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedIdsAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToPagedIdsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedIdsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToPagedIdsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ToPagedIdsAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a page of typed IDs and the total matching count.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;ResultPaged&lt;TId&gt;&gt; ToPagedIdsAsync(CancellationToken ct = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ct</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ResultPaged-1.html">ResultPaged</a>&lt;TId&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedIdsAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var ids = await query.ToPagedIdsAsync(ct);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedListAsync_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToPagedListAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_ToPagedListAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.ToPagedListAsync(System.Threading.CancellationToken)">
-  ToPagedListAsync(CancellationToken)
+    <span dir="auto">ToPagedListAsync(CancellationToken)</span>
   
   </h3>
 
@@ -1140,10 +1357,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_BridgingIT_DevKit_Domain_ISpecification__0__" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where(BridgingIT.DevKit.Domain.ISpecification{`0})">
-  Where(ISpecification&lt;TEntity&gt;)
+    <span dir="auto">Where(ISpecification&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -1184,10 +1401,10 @@ and ensures all results are returned as <a class="xref" href="BridgingIT.DevKit.
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_BridgingIT_DevKit_Domain_ISpecification__0____" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where(BridgingIT.DevKit.Domain.ISpecification{`0}[])">
-  Where(params ISpecification&lt;TEntity&gt;[])
+    <span dir="auto">Where(params ISpecification&lt;TEntity&gt;[])</span>
   
   </h3>
 
@@ -1230,10 +1447,10 @@ Customer.Specifications.IsActiveEquals(true))
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityQueryBase_2_Where_System_Linq_Expressions_Expression_System_Func__0_System_Boolean___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityQueryBase`2.Where(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}})">
-  Where(Expression&lt;Func&lt;TEntity, bool&gt;&gt;)
+    <span dir="auto">Where(Expression&lt;Func&lt;TEntity, bool&gt;&gt;)</span>
   
   </h3>
 

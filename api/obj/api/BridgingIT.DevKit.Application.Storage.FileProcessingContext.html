@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext" class="text-break">
-Class FileProcessingContext  
+    <span dir="auto">Class FileProcessingContext</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -248,10 +255,10 @@ Class FileProcessingContext
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext__ctor_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext__ctor_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext__ctor_BridgingIT_DevKit_Application_Storage_FileEvent_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.#ctor(BridgingIT.DevKit.Application.Storage.FileEvent)">
-  FileProcessingContext(FileEvent)
+    <span dir="auto">FileProcessingContext(FileEvent)</span>
   
   </h3>
 
@@ -288,10 +295,10 @@ Class FileProcessingContext
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_FileEvent_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.FileEvent*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_FileEvent_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.FileEvent*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_FileEvent" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.FileEvent">
-  FileEvent
+    <span dir="auto">FileEvent</span>
   
   </h3>
 
@@ -321,10 +328,10 @@ Contains details like EventType, FilePath, and Checksum.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_Items_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.Items*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_Items_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.Items*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_Items" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.Items">
-  Items
+    <span dir="auto">Items</span>
   
   </h3>
 
@@ -358,10 +365,56 @@ Allows processors and behaviors to share data during processing.</p>
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItemOrThrow_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItemOrThrow*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItem*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItem__1_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItem``1(System.String)">
+    <span dir="auto">GetItem&lt;T&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retrieves an item from the context by key, casting it to the specified type.
+Returns default(T) if the key doesn't exist or the type doesn't match.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetItem&lt;T&gt;(string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd><p>The key of the item to retrieve.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The item cast to type T, or default(T) if not found or invalid.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type to cast the item to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItemOrThrow_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItemOrThrow*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItemOrThrow__1_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItemOrThrow``1(System.String)">
-  GetItemOrThrow&lt;T&gt;(string)
+    <span dir="auto">GetItemOrThrow&lt;T&gt;(string)</span>
   
   </h3>
 
@@ -412,56 +465,10 @@ Allows processors and behaviors to share data during processing.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItem*"></a>
-
-  <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_GetItem__1_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.GetItem``1(System.String)">
-  GetItem&lt;T&gt;(string)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Retrieves an item from the context by key, casting it to the specified type.
-Returns default(T) if the key doesn't exist or the type doesn't match.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public T GetItem&lt;T&gt;(string key)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>key</code> <span class="xref">string</span></dt>
-    <dd><p>The key of the item to retrieve.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">T</span></dt>
-    <dd><p>The item cast to type T, or default(T) if not found or invalid.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type to cast the item to.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_HasItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.HasItem*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_HasItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.HasItem*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_HasItem_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.HasItem(System.String)">
-  HasItem(string)
+    <span dir="auto">HasItem(string)</span>
   
   </h3>
 
@@ -497,10 +504,10 @@ Returns default(T) if the key doesn't exist or the type doesn't match.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_RemoveItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.RemoveItem*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_RemoveItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.RemoveItem*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_RemoveItem_System_String_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.RemoveItem(System.String)">
-  RemoveItem(string)
+    <span dir="auto">RemoveItem(string)</span>
   
   </h3>
 
@@ -530,10 +537,10 @@ Returns default(T) if the key doesn't exist or the type doesn't match.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_SetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.SetItem*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_SetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.SetItem*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_SetItem__1_System_String___0_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.SetItem``1(System.String,``0)">
-  SetItem&lt;T&gt;(string, T)
+    <span dir="auto">SetItem&lt;T&gt;(string, T)</span>
   
   </h3>
 
@@ -573,10 +580,10 @@ Overwrites any existing value for the key.</p>
 
 
 
-  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_TryGetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.TryGetItem*"></a>
+  <a id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_TryGetItem_" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.TryGetItem*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileProcessingContext_TryGetItem__1_System_String___0__" data-uid="BridgingIT.DevKit.Application.Storage.FileProcessingContext.TryGetItem``1(System.String,``0@)">
-  TryGetItem&lt;T&gt;(string, out T)
+    <span dir="auto">TryGetItem&lt;T&gt;(string, out T)</span>
   
   </h3>
 

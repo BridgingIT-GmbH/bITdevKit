@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityBuilder&lt;TEntity, TId&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Initializes a new instance of the ActiveEntityBuilder class.">
+      <meta name="description" content="Builds the provider and behavior registrations for one Active Entity type.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2" class="text-break">
-Class ActiveEntityBuilder&lt;TEntity, TId&gt;  
+    <span dir="auto">Class ActiveEntityBuilder&lt;TEntity, TId&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +100,7 @@ Class ActiveEntityBuilder&lt;TEntity, TId&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Initializes a new instance of the ActiveEntityBuilder class.</p>
+  <div class="markdown summary"><p>Builds the provider and behavior registrations for one Active Entity type.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -135,14 +142,14 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2__ctor_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2__ctor_Microsoft_Extensions_DependencyInjection_IServiceCollection_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.#ctor(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
-  ActiveEntityBuilder(IServiceCollection)
+    <span dir="auto">ActiveEntityBuilder(IServiceCollection)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Initializes a new instance of the ActiveEntityBuilder class.</p>
+  <div class="markdown level1 summary"><p>Builds the provider and behavior registrations for one Active Entity type.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -182,10 +189,10 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Configurator_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Configurator*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Configurator_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Configurator*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Configurator" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Configurator">
-  Configurator
+    <span dir="auto">Configurator</span>
   
   </h3>
 
@@ -209,6 +216,9 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Configurator_examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.Configurator.UseInMemoryProvider();</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -220,10 +230,10 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Services_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Services*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Services_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Services*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Services" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Services">
-  Services
+    <span dir="auto">Services</span>
   
   </h3>
 
@@ -247,6 +257,9 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Services_examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.Services.AddLogging();</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -262,10 +275,10 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Build_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Build*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Build_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Build*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Build" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.Build">
-  Build()
+    <span dir="auto">Build()</span>
   
   </h3>
 
@@ -292,9 +305,8 @@ var builder = new ActiveEntityBuilder&lt;Customer, CustomerId&gt;(services);</co
 
   <h4 class="section" id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_Build_examples">Examples</h4>
   <pre><code class="lang-csharp">var services = new ServiceCollection();
-var builder = new ActiveEntityBuilder&lt;Order, OrderId&gt;(services)
-    .WithInMemoryProvider()
-    .WithBehavior&lt;ActiveEntityEntityLoggingBehavior&lt;Order&gt;&gt;();
+var builder = services.AddActiveEntity&lt;Order, OrderId&gt;();
+builder.Configurator.UseInMemoryProvider().AddLoggingBehavior();
 var configuredServices = builder.Build();</code></pre>
 
 
@@ -308,10 +320,10 @@ var configuredServices = builder.Build();</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithAuditing_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithAuditing*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithAuditing_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithAuditing*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithAuditing_BridgingIT_DevKit_Domain_Repositories_RepositoryAuditOptions_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithAuditing(BridgingIT.DevKit.Domain.Repositories.RepositoryAuditOptions)">
-  WithAuditing(RepositoryAuditOptions)
+    <span dir="auto">WithAuditing(RepositoryAuditOptions)</span>
   
   </h3>
 
@@ -354,10 +366,10 @@ var configuredServices = builder.Build();</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithBehavior_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithBehavior*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithBehavior_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithBehavior*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithBehavior__1_System_Object_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithBehavior``1(System.Object)">
-  WithBehavior&lt;TBehavior&gt;(object)
+    <span dir="auto">WithBehavior&lt;TBehavior&gt;(object)</span>
   
   </h3>
 
@@ -410,10 +422,10 @@ builder.WithBehavior&lt;ActiveEntityDomainEventPublishingBehavior&lt;Customer, C
 
 
 
-  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithProvider_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithProvider*"></a>
+  <a id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithProvider_" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithProvider*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_ActiveEntityBuilder_2_WithProvider_System_Func_System_IServiceProvider_BridgingIT_DevKit_Domain_IActiveEntityEntityProvider__0__1___" data-uid="BridgingIT.DevKit.Domain.ActiveEntityBuilder`2.WithProvider(System.Func{System.IServiceProvider,BridgingIT.DevKit.Domain.IActiveEntityEntityProvider{`0,`1}})">
-  WithProvider(Func&lt;IServiceProvider, IActiveEntityEntityProvider&lt;TEntity, TId&gt;&gt;)
+    <span dir="auto">WithProvider(Func&lt;IServiceProvider, IActiveEntityEntityProvider&lt;TEntity, TId&gt;&gt;)</span>
   
   </h3>
 

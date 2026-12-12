@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class InMemoryContext&lt;TEntity&gt; | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents in memory context.">
+      <meta name="description" content="Stores entities in memory by ID.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1" class="text-break">
-Class InMemoryContext&lt;TEntity&gt;  
+    <span dir="auto">Class InMemoryContext&lt;TEntity&gt;</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -93,7 +100,7 @@ Class InMemoryContext&lt;TEntity&gt;
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Domain.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents in memory context.</p>
+  <div class="markdown summary"><p>Stores entities in memory by ID.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -123,6 +130,9 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
+  <h2 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">var context = new InMemoryContext&lt;Customer&gt;();</code></pre>
+
 
 
 
@@ -130,10 +140,10 @@ Class InMemoryContext&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor">
-  InMemoryContext()
+    <span dir="auto">InMemoryContext()</span>
   
   </h3>
 
@@ -157,10 +167,10 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1__ctor_System_Collections_Generic_IEnumerable__0__" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.#ctor(System.Collections.Generic.IEnumerable{`0})">
-  InMemoryContext(IEnumerable&lt;TEntity&gt;)
+    <span dir="auto">InMemoryContext(IEnumerable&lt;TEntity&gt;)</span>
   
   </h3>
 
@@ -194,10 +204,10 @@ Class InMemoryContext&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Entities_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Entities*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Entities_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Entities*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Entities" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Entities">
-  Entities
+    <span dir="auto">Entities</span>
   
   </h3>
 
@@ -221,6 +231,9 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Entities_examples">Examples</h4>
+  <pre><code class="lang-csharp">var stored = context.Entities;</code></pre>
+
 
 
 
@@ -230,10 +243,10 @@ Class InMemoryContext&lt;TEntity&gt;
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Clear_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Clear*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Clear_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Clear*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_Clear" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.Clear">
-  Clear()
+    <span dir="auto">Clear()</span>
   
   </h3>
 
@@ -257,10 +270,10 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryAdd_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryAdd*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryAdd_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryAdd*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryAdd__0_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryAdd(`0)">
-  TryAdd(TEntity)
+    <span dir="auto">TryAdd(TEntity)</span>
   
   </h3>
 
@@ -296,10 +309,10 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryGet_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryGet*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryGet_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryGet*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryGet_System_Object__0__" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryGet(System.Object,`0@)">
-  TryGet(object, out TEntity)
+    <span dir="auto">TryGet(object, out TEntity)</span>
   
   </h3>
 
@@ -338,10 +351,10 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryRemove_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryRemove*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryRemove_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryRemove*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryRemove_System_Object__0__" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryRemove(System.Object,`0@)">
-  TryRemove(object, out TEntity)
+    <span dir="auto">TryRemove(object, out TEntity)</span>
   
   </h3>
 
@@ -380,10 +393,10 @@ Class InMemoryContext&lt;TEntity&gt;
 
 
 
-  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryUpdate_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryUpdate*"></a>
+  <a id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryUpdate_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryUpdate*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Repositories_InMemoryContext_1_TryUpdate__0_" data-uid="BridgingIT.DevKit.Domain.Repositories.InMemoryContext`1.TryUpdate(`0)">
-  TryUpdate(TEntity)
+    <span dir="auto">TryUpdate(TEntity)</span>
   
   </h3>
 

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -85,7 +91,8 @@
 
 
   <h1 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier" class="text-break">
-Class SimpleNotifier  
+    <span dir="auto">Class SimpleNotifier</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -148,10 +155,10 @@ await notifier.PublishAsync(new MyEvent { Message = "Hello" }, CancellationToken
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.#ctor*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier__ctor_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.#ctor*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier__ctor_Microsoft_Extensions_Logging_ILogger_System_Boolean_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_Utilities_ISimpleNotificationPipelineBehavior__System_IProgress_BridgingIT_DevKit_Common_Resiliancy_SimpleNotifierProgress__" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.#ctor(Microsoft.Extensions.Logging.ILogger,System.Boolean,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.Utilities.ISimpleNotificationPipelineBehavior},System.IProgress{BridgingIT.DevKit.Common.Resiliancy.SimpleNotifierProgress})">
-  SimpleNotifier(ILogger, bool, IEnumerable&lt;ISimpleNotificationPipelineBehavior&gt;, IProgress&lt;SimpleNotifierProgress&gt;)
+    <span dir="auto">SimpleNotifier(ILogger, bool, IEnumerable&lt;ISimpleNotificationPipelineBehavior&gt;, IProgress&lt;SimpleNotifierProgress&gt;)</span>
   
   </h3>
 
@@ -202,10 +209,10 @@ await notifier.PublishAsync(new MyEvent { Message = "Hello" }, CancellationToken
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_PublishAsync_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.PublishAsync*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_PublishAsync_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.PublishAsync*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_PublishAsync__1___0_System_IProgress_BridgingIT_DevKit_Common_Resiliancy_SimpleNotifierProgress__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.PublishAsync``1(``0,System.IProgress{BridgingIT.DevKit.Common.Resiliancy.SimpleNotifierProgress},System.Threading.CancellationToken)">
-  PublishAsync&lt;TNotification&gt;(TNotification, IProgress&lt;SimpleNotifierProgress&gt;, CancellationToken)
+    <span dir="auto">PublishAsync&lt;TNotification&gt;(TNotification, IProgress&lt;SimpleNotifierProgress&gt;, CancellationToken)</span>
   
   </h3>
 
@@ -267,10 +274,10 @@ cts.Cancel(); // Cancel the operation if needed</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_BridgingIT_DevKit_Common_Utilities_ISimpleNotificationHandler_System_Int32_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe(BridgingIT.DevKit.Common.Utilities.ISimpleNotificationHandler,System.Int32)">
-  Subscribe(ISimpleNotificationHandler, int)
+    <span dir="auto">Subscribe(ISimpleNotificationHandler, int)</span>
   
   </h3>
 
@@ -307,10 +314,10 @@ notifier.Subscribe(new MyEventHandler(), order: 1);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe__1_BridgingIT_DevKit_Common_Utilities_ISimpleNotificationHandler___0__System_Int32_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe``1(BridgingIT.DevKit.Common.Utilities.ISimpleNotificationHandler{``0},System.Int32)">
-  Subscribe&lt;TNotification&gt;(ISimpleNotificationHandler&lt;TNotification&gt;, int)
+    <span dir="auto">Subscribe&lt;TNotification&gt;(ISimpleNotificationHandler&lt;TNotification&gt;, int)</span>
   
   </h3>
 
@@ -353,10 +360,10 @@ notifier.Subscribe&lt;MyEvent&gt;(new MyEventHandler(), order: 1);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe__1_System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__System_Int32_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe``1(System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask},System.Int32)">
-  Subscribe&lt;TNotification&gt;(Func&lt;TNotification, CancellationToken, ValueTask&gt;, int)
+    <span dir="auto">Subscribe&lt;TNotification&gt;(Func&lt;TNotification, CancellationToken, ValueTask&gt;, int)</span>
   
   </h3>
 
@@ -399,10 +406,10 @@ notifier.Subscribe&lt;MyEvent&gt;(async (e, ct) =&gt; Console.WriteLine(e.Messag
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Subscribe__1_System_Int32_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Subscribe``1(System.Int32)">
-  Subscribe&lt;THandler&gt;(int)
+    <span dir="auto">Subscribe&lt;THandler&gt;(int)</span>
   
   </h3>
 
@@ -442,10 +449,10 @@ notifier.Subscribe&lt;MyEventHandler&gt;(order: 1);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe__1_BridgingIT_DevKit_Common_Utilities_ISimpleNotificationHandler___0__" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe``1(BridgingIT.DevKit.Common.Utilities.ISimpleNotificationHandler{``0})">
-  Unsubscribe&lt;TNotification&gt;(ISimpleNotificationHandler&lt;TNotification&gt;)
+    <span dir="auto">Unsubscribe&lt;TNotification&gt;(ISimpleNotificationHandler&lt;TNotification&gt;)</span>
   
   </h3>
 
@@ -487,10 +494,10 @@ notifier.Unsubscribe&lt;MyEvent&gt;(handler);</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe*"></a>
+  <a id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe_" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_Utilities_SimpleNotifier_Unsubscribe__1_System_Func___0_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__" data-uid="BridgingIT.DevKit.Common.Utilities.SimpleNotifier.Unsubscribe``1(System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask})">
-  Unsubscribe&lt;TNotification&gt;(Func&lt;TNotification, CancellationToken, ValueTask&gt;)
+    <span dir="auto">Unsubscribe&lt;TNotification&gt;(Func&lt;TNotification, CancellationToken, ValueTask&gt;)</span>
   
   </h3>
 

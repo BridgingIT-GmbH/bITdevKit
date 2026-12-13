@@ -50,4 +50,21 @@ public class ActiveEntityContext<TEntity, TId>(
     /// These behaviors are executed before/after CRUD operations.
     /// </summary>
     public IReadOnlyCollection<IActiveEntityBehavior<TEntity>> Behaviors { get; } = behaviors?.ToList() ?? throw new ArgumentNullException(nameof(behaviors));
+
+    /// <summary>Gets the policy selected by the single deletion behavior, or an unconfigured policy.</summary>
+    /// <exception cref="InvalidOperationException">Multiple behaviors claim deletion for this entity.</exception>
+    /// <example><code>var policy = context.DeletionPolicy;</code></example>
+    public ActiveEntityDeletionPolicy DeletionPolicy
+    {
+        get
+        {
+            var owners = this.Behaviors.OfType<IActiveEntityDeletionPolicySource>().ToArray();
+            if (owners.Length > 1)
+            {
+                throw new InvalidOperationException("Configure only one audit or standalone soft-delete behavior per ActiveEntity.");
+            }
+
+            return owners.Length == 0 ? ActiveEntityDeletionPolicy.Unconfigured : owners[0].DeletionPolicy;
+        }
+    }
 }

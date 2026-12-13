@@ -94,4 +94,8 @@ public class EntityFrameworkRepositoryOptions : OptionsBase
     /// options.Autosave = false;  // Disables automatic saving of changes.
     /// </example>
     public virtual bool Autosave { get; set; } = true;
+
+    /// <summary>Gets or sets the graph merge options for a repository that maps its entity directly.</summary>
+    /// <example><code>options.MergeOptions = new() { MaxDepth = 1 };</code></example>
+    public GenericEntityMergeStrategy.Options MergeOptions { get; set; }
 }

@@ -63,6 +63,7 @@ public class CityEntityTypeConfiguration : IEntityTypeConfiguration<City>
             .IsUnique()
             .HasFilter("[ExternalId] IS NOT NULL");
 
+        builder.Ignore(entity => entity.Deleted);
         builder.OwnsOneAuditState();
     }
 }

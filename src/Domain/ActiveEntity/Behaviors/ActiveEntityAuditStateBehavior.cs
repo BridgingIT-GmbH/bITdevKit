@@ -23,14 +23,39 @@ using BridgingIT.DevKit.Domain.Repositories;
 /// <example>
 /// <code>
 /// <![CDATA[
-/// var behavior = new ActiveEntityAuditStateBehavior<Customer>(new AuditStateBehaviorOptions { SoftDeleteEnabled = true, AuditUserIdentity = "system-user" });
+/// var behavior = new ActiveEntityAuditStateBehavior<Customer>(new ActiveEntityAuditStateBehaviorOptions { SoftDeleteEnabled = true, AuditUserIdentity = "system-user" });
 /// ]]>
 /// </code>
 /// </example>
-public class ActiveEntityAuditStateBehavior<TEntity>(ActiveEntityAuditStateBehaviorOptions options = null) : ActiveEntityBehaviorBase<TEntity>
+public class ActiveEntityAuditStateBehavior<TEntity>(ActiveEntityAuditStateBehaviorOptions options = null)
+    : ActiveEntityBehaviorBase<TEntity>, IActiveEntityDeletionPolicySource
     where TEntity : class, IEntity, IAuditable
 {
     private readonly ActiveEntityAuditStateBehaviorOptions options = options ?? new ActiveEntityAuditStateBehaviorOptions();
+
+    /// <inheritdoc />
+    public ActiveEntityDeletionPolicy DeletionPolicy => new(
+        this.options.SoftDeleteEnabled ? ActiveEntityDeletionKind.AuditState : ActiveEntityDeletionKind.HardDelete,
+        AuditUserIdentity: this.options.AuditUserIdentity);
+
+    /// <summary>Rejects provider-native set updates because they bypass per-entity auditing.</summary>
+    /// <example><code>var result = await behavior.BeforeUpdateSetAsync();</code></example>
+    public override Task<Result> BeforeUpdateSetAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(Result.Failure(new InvalidOperationError(
+            "Audited set updates are not supported. Use UpdateAsync to preserve per-entity audit state.")));
+    }
+
+    /// <summary>Rejects provider-native deletion when soft deletion is enabled.</summary>
+    /// <example><code>var result = await behavior.BeforeDeleteSetAsync();</code></example>
+    public override Task<Result> BeforeDeleteSetAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(this.options.SoftDeleteEnabled
+            ? Result.Failure(new InvalidOperationError("Audited set deletion does not support soft delete. Use DeleteAsync to retain each entity and its audit state."))
+            : Result.Success());
+    }
 
     /// <summary>
     /// Sets audit state for creation before inserting an entity.

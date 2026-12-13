@@ -62,7 +62,7 @@ public static class FindOptionsBuilder
         return (page, pageSize, checked((page - 1) * pageSize));
     }
 
-    private static FindOptions<TEntity> BuildFilterOptions<TEntity>(FilterModel filterModel)
+    internal static FindOptions<TEntity> BuildFilterOptions<TEntity>(FilterModel filterModel)
         where TEntity : class, IEntity =>
         filterModel is null ? new() : new()
         {

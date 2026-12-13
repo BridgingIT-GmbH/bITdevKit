@@ -210,13 +210,18 @@ public sealed class NotificationsBuilder
         configure?.Invoke(options);
         this.Registry.Add<TMessage, TTransport>(key, version, options);
         if (!this.Registry.IsUnavailable(typeof(TMessage)))
+        {
             this.Services.AddScoped<TTransport>();
-        this.Services.AddScoped<INotificationService<TMessage>, NotificationService<TMessage>>();
+            if (options.ContentResolverType is { } resolverType)
+                this.Services.AddScoped(typeof(INotificationContentStrategyResolver<TMessage>), resolverType);
+        }
+
+        this.RegisterNotificationService<TMessage>();
         return this;
     }
 
-    /// <summary>Registers email with SMTP settings bound from Notifications:Email:Smtp before applying overrides.</summary>
-    /// <example><code>builder.AddEmail(email => email.WithFakeSmtpClientFallback());</code></example>
+    /// <summary>Registers SMTP email and configures optional template content preparation for that message type.</summary>
+    /// <example><code>builder.AddEmail(email => email.WithTemplating&lt;ReservationEmailStrategy&gt;());</code></example>
     public NotificationsBuilder AddEmail(Action<SmtpNotificationBuilder> configure = null)
     {
         if (!this.IsEnabled) return this;
@@ -244,20 +249,30 @@ public sealed class NotificationsBuilder
         this.Services.AddSingleton(settings);
         this.Services.AddScoped<Func<ISmtpClient>>(services =>
             () => email.CreateClient(services));
-        return this.AddTransport<EmailMessage, SmtpNotificationTransport>("email", configure: options =>
+        var result = this.AddTransport<EmailMessage, SmtpNotificationTransport>("email", configure: options =>
         {
             options.Prepare = (services, message) => SmtpNotificationTransport.Prepare(message, services.GetRequiredService<SmtpSettings>());
             options.AttemptTimeout = settings.AttemptTimeout;
             options.ExtractBinaryParts = ExtractEmailParts;
             options.RestoreBinaryParts = RestoreEmailParts;
         });
+        email.RegisterContentServices(this.Services);
+        this.Services.AddScoped<ITemplatedEmailService, TemplatedEmailService>();
+        return result;
     }
 
     private NotificationsBuilder MarkEmailConfigurationInvalid()
     {
         this.Registry.RegisterUnavailable(typeof(EmailMessage), "email", 1);
-        this.Services.AddScoped<INotificationService<EmailMessage>, NotificationService<EmailMessage>>();
+        this.RegisterNotificationService<EmailMessage>();
+        this.Services.AddScoped<ITemplatedEmailService, TemplatedEmailService>();
         return this;
+    }
+
+    private void RegisterNotificationService<TMessage>() where TMessage : class, INotificationMessage
+    {
+        this.Services.AddScoped<NotificationService<TMessage>>();
+        this.Services.AddScoped<INotificationService<TMessage>>(services => services.GetRequiredService<NotificationService<TMessage>>());
     }
 
     private static IReadOnlyList<byte[]> ExtractEmailParts(EmailMessage email)
@@ -281,12 +296,66 @@ public sealed class NotificationsBuilder
     }
 }
 
-/// <summary>Configures the SMTP adapter and its connection factory.</summary>
+/// <summary>Configures SMTP delivery and optional content preparation for email.</summary>
 /// <example><code>email.WithSmtpSettings(settings => settings.Sender("Service Desk", "desk@example.com"));</code></example>
 public sealed class SmtpNotificationBuilder(SmtpSettings settings)
 {
     private Func<IServiceProvider, ISmtpClient> createClient = _ => new SmtpClient();
     private bool fake;
+    private bool templating;
+    private Type templateStrategyType;
+    private Type contentResolverType = typeof(EmailContentStrategyResolver);
+
+    /// <summary>Enables the default email template strategy when the host has registered one.</summary>
+    /// <example><code>email.WithTemplating();</code></example>
+    public SmtpNotificationBuilder WithTemplating()
+    {
+        this.templating = true;
+        this.templateStrategyType = null;
+        return this;
+    }
+
+    /// <summary>Enables a specific scoped template strategy for email.</summary>
+    /// <example><code>email.WithTemplating&lt;ReservationEmailStrategy&gt;();</code></example>
+    public SmtpNotificationBuilder WithTemplating<TStrategy>()
+        where TStrategy : class, IEmailTemplateContentStrategy
+    {
+        this.templating = true;
+        this.templateStrategyType = typeof(TStrategy);
+        return this;
+    }
+
+    /// <summary>Selects a scoped resolver for email content preparation.</summary>
+    /// <example><code>email.WithTemplating().WithContentResolver&lt;CustomEmailResolver&gt;();</code></example>
+    public SmtpNotificationBuilder WithContentResolver<TResolver>()
+        where TResolver : class, INotificationContentStrategyResolver<EmailMessage>
+    {
+        this.contentResolverType = typeof(TResolver);
+        return this;
+    }
+
+    /// <summary>Registers the selected email content services after SMTP setup succeeds.</summary>
+    /// <example><code>email.RegisterContentServices(services);</code></example>
+    public void RegisterContentServices(IServiceCollection services)
+    {
+        services.AddScoped<DefaultEmailContentStrategy>();
+        services.AddScoped(typeof(INotificationContentStrategyResolver<EmailMessage>), this.contentResolverType);
+        if (!this.templating)
+            return;
+
+        var strategyType = this.templateStrategyType;
+        if (strategyType is not null)
+            services.TryAdd(ServiceDescriptor.Scoped(strategyType, strategyType));
+
+        services.AddScoped(provider =>
+        {
+            var renderer = strategyType is null
+                ? provider.GetService<IEmailTemplateContentStrategy>()
+                : (IEmailTemplateContentStrategy)provider.GetRequiredService(strategyType);
+            return renderer is null ? null : new TemplatedEmailContentStrategy(renderer);
+        });
+        services.AddScoped<Func<TemplatedEmailContentStrategy>>(provider => provider.GetService<TemplatedEmailContentStrategy>);
+    }
 
     /// <summary>Overrides bound connection and sender settings.</summary>
     /// <example><code>email.WithSmtpSettings(settings => settings.Host = "smtp.example.com");</code></example>

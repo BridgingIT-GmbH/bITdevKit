@@ -51,7 +51,7 @@ public interface IEntityBulkInsertProvider
     /// <remarks>
     /// Relational implementations require an open connection and active transaction supplied through <paramref name="context"/>.
     /// Implementations should throw provider-native failures. The shared orchestrator converts those failures to <c>Result&lt;long&gt;</c>,
-    /// rolls back only its own transaction, and preserves <see cref="OperationCanceledException"/>.
+    /// rolls back its own transaction or the operation savepoint, and preserves <see cref="OperationCanceledException"/>.
     /// </remarks>
     /// <example>
     /// <code>

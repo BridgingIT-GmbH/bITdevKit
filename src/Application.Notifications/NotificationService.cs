@@ -1,6 +1,8 @@
 namespace BridgingIT.DevKit.Application.Notifications;
 
+using System.Globalization;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using BridgingIT.DevKit.Common;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,15 +18,40 @@ public sealed class NotificationService<TMessage>(
     private static readonly JsonSerializerOptions JsonOptions = DefaultJsonSerializerOptions.Create();
 
     /// <inheritdoc />
-    public async Task<Result<NotificationReceipt>> QueueAsync(
-        TMessage message, NotificationQueueOptions options = null, CancellationToken cancellationToken = default)
+    /// <example><code>var result = await service.QueueAsync(message, new NotificationQueueOptions(), cancellationToken);</code></example>
+    public Task<Result<NotificationReceipt>> QueueAsync(
+        TMessage message, NotificationQueueOptions options = null, CancellationToken cancellationToken = default) =>
+        this.QueueCoreAsync<object>(message, null, options, null, cancellationToken);
+
+    /// <summary>Queues a message with the concrete template request through the shared outbox admission flow.</summary>
+    /// <typeparam name="TModel">The type of the model used to prepare the notification.</typeparam>
+    /// <param name="message">The message envelope and any supplied fallback content.</param>
+    /// <param name="request">The template request, including any fields specific to this message type.</param>
+    /// <param name="options">The optional delivery window.</param>
+    /// <param name="messageCulture">The optional fallback culture. If omitted for email, the email's culture is used.</param>
+    /// <param name="cancellationToken">Cancels admission before the outbox commit.</param>
+    /// <remarks>
+    /// A new submission requires a content resolver for the message type.
+    /// Same-ID replay compares the concrete request type, request data, and normalized culture inputs.
+    /// </remarks>
+    /// <example><code>var receipt = await service.QueueTemplatedAsync(message, request, cancellationToken: cancellationToken);</code></example>
+    public Task<Result<NotificationReceipt>> QueueTemplatedAsync<TModel>(
+        TMessage message, NotificationTemplateRequest<TModel> request, NotificationQueueOptions options = null,
+        string messageCulture = null, CancellationToken cancellationToken = default) =>
+        request is null
+            ? Task.FromResult(Result<NotificationReceipt>.Failure(new ValidationError("A notification template request is required.")))
+            : this.QueueCoreAsync(message, request, options, messageCulture, cancellationToken);
+
+    private async Task<Result<NotificationReceipt>> QueueCoreAsync<TModel>(
+        TMessage message, NotificationTemplateRequest<TModel> request, NotificationQueueOptions options,
+        string messageCulture, CancellationToken cancellationToken)
     {
         var registration = registry.Get(typeof(TMessage));
         var id = message?.Id is { } suppliedId && suppliedId != Guid.Empty ? suppliedId : Guid.NewGuid();
         var correlationId = CorrelationIdGenerator.GetOrCreate(null);
         using var correlation = CorrelationId.BeginScope(correlationId);
         var row = new NotificationOutboxRecord { Id = id, TypeKey = registration?.Key, CorrelationId = correlationId };
-        var result = await audit.AdmitAsync(row, () => this.AdmitAsync(row, registration, message, options, cancellationToken))
+        var result = await audit.AdmitAsync(row, () => this.AdmitAsync(row, registration, message, request, options, messageCulture, cancellationToken))
             .ConfigureAwait(false);
         if (result.IsSuccess && !row.IsReplay())
         {
@@ -41,8 +68,9 @@ public sealed class NotificationService<TMessage>(
         return result;
     }
 
-    private async Task<Result<NotificationReceipt>> AdmitAsync(NotificationOutboxRecord row, NotificationRegistration registration,
-        TMessage message, NotificationQueueOptions options, CancellationToken cancellationToken)
+    private async Task<Result<NotificationReceipt>> AdmitAsync<TModel>(NotificationOutboxRecord row, NotificationRegistration registration,
+        TMessage message, NotificationTemplateRequest<TModel> request, NotificationQueueOptions options,
+        string messageCulture, CancellationToken cancellationToken)
     {
         if (message is null)
             return RejectInvalid(row, [new ValidationError("A notification is required.")]);
@@ -58,7 +86,49 @@ public sealed class NotificationService<TMessage>(
             var notBefore = options?.NotBeforeUtc?.ToUniversalTime();
             var expires = options?.ExpiresAtUtc?.ToUniversalTime();
             var bytes = JsonSerializer.SerializeToUtf8Bytes(message, JsonOptions);
-            var submissionHash = Fingerprint(bytes, notBefore, expires);
+            var fingerprintInput = bytes;
+            TMessage snapshot = null;
+            string culture = null;
+            if (request is not null)
+            {
+                var requestType = request.GetType();
+                var modelType = request.Model?.GetType();
+                JsonElement serializedRequest;
+                try
+                {
+                    serializedRequest = JsonSerializer.SerializeToElement(request, requestType, JsonOptions);
+                    request = (NotificationTemplateRequest<TModel>)serializedRequest.Deserialize(requestType, JsonOptions);
+                }
+                catch (NotSupportedException)
+                {
+                    return RejectInvalid(row, [new ValidationError("The notification template request could not be serialized with its declared contract.")]);
+                }
+
+                if (request is null || string.IsNullOrWhiteSpace(request.TemplateName) || request.Model is null)
+                    return RejectInvalid(row, [new ValidationError("A notification template name and model are required.")]);
+                if (request.Model.GetType() != modelType)
+                    return RejectInvalid(row, [new ValidationError("The notification template model must retain its runtime type during serialization.")]);
+
+                snapshot = JsonSerializer.Deserialize<TMessage>(bytes, JsonOptions);
+                var email = snapshot as EmailMessage;
+                var requestedCulture = request.CultureOverride ?? messageCulture ?? email?.Culture;
+                culture = NormalizeCulture(requestedCulture);
+                if (requestedCulture is not null && culture is null)
+                    return RejectInvalid(row, [new ValidationError("The notification template culture is invalid.")]);
+
+                if (request.CultureOverride is not null)
+                    request = request with { CultureOverride = culture };
+
+                if (email is not null && NormalizeCulture(email.Culture) is { } emailCulture && emailCulture != email.Culture)
+                {
+                    email.Culture = emailCulture;
+                    bytes = JsonSerializer.SerializeToUtf8Bytes(snapshot, JsonOptions);
+                }
+
+                fingerprintInput = SerializeTemplatedFingerprintInput(bytes, requestType, serializedRequest, request.CultureOverride, culture);
+            }
+
+            var submissionHash = Fingerprint(fingerprintInput, notBefore, expires);
             var prior = await store.FindAsync(row.Id, cancellationToken).ConfigureAwait(false);
             if (prior is not null)
                 return await this.CheckReplayAsync(prior, row, submissionHash, cancellationToken).ConfigureAwait(false);
@@ -71,7 +141,29 @@ public sealed class NotificationService<TMessage>(
             row.State = NotificationDeliveryState.Pending;
             row.Revision = Guid.NewGuid();
 
-            var snapshot = JsonSerializer.Deserialize<TMessage>(bytes, JsonOptions);
+            snapshot ??= JsonSerializer.Deserialize<TMessage>(bytes, JsonOptions);
+            if (services.GetService<INotificationContentStrategyResolver<TMessage>>() is { } resolver)
+            {
+                var submittedId = snapshot.Id;
+                var selection = resolver.Resolve(snapshot, request);
+                if (selection.IsFailure)
+                    return RejectInvalid(row, selection.Errors).WithMessages(selection.Messages);
+                if (selection.Value is not { } strategy)
+                    return RejectInvalid(row, [new ValidationError("The notification content resolver did not select a strategy.")]);
+
+                var prepared = await strategy.PrepareAsync(snapshot, request, culture, cancellationToken).ConfigureAwait(false);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (prepared.IsFailure)
+                    return RejectInvalid(row, prepared.Errors).WithMessages(prepared.Messages);
+                if (prepared.Value is null || prepared.Value.Id != submittedId)
+                    return RejectInvalid(row, [new ValidationError("Prepared notification content must preserve the message identifier.")]);
+                snapshot = prepared.Value;
+            }
+            else if (request is not null)
+            {
+                return RejectInvalid(row, [new ValidationError("A notification content resolver is required for template requests.")]);
+            }
+
             if (registration.Prepare?.Invoke(services, snapshot) is { IsFailure: true } validation)
                 return RejectInvalid(row, validation.Errors);
 
@@ -143,6 +235,82 @@ public sealed class NotificationService<TMessage>(
     {
         row.MarkInvalidAdmission();
         return Result<NotificationReceipt>.Failure().WithErrors(errors);
+    }
+
+    private static string NormalizeCulture(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return null;
+
+        try
+        {
+            return CultureInfo.GetCultureInfo(name).Name;
+        }
+        catch (CultureNotFoundException)
+        {
+            return null;
+        }
+    }
+
+    private static byte[] SerializeTemplatedFingerprintInput(
+        byte[] message, Type requestType, JsonElement request, string cultureOverride, string culture)
+    {
+        using var buffer = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(buffer))
+        {
+            writer.WriteStartObject();
+            writer.WriteString("kind", "template-v1");
+            writer.WritePropertyName("message");
+            writer.WriteRawValue(message);
+            writer.WriteString("culture", culture);
+            writer.WritePropertyName("requestType");
+            WriteRequestType(writer, requestType);
+            writer.WritePropertyName("request");
+            writer.WriteStartObject();
+            foreach (var property in request.EnumerateObject())
+            {
+                switch (property.Name)
+                {
+                    case "model":
+                        // Keep the serializer's exact model bytes through canonical JSON hashing.
+                        writer.WriteBase64String(property.Name, Encoding.UTF8.GetBytes(property.Value.GetRawText()));
+                        break;
+                    case "cultureOverride":
+                        writer.WriteString(property.Name, cultureOverride);
+                        break;
+                    default:
+                        property.WriteTo(writer);
+                        break;
+                }
+            }
+
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+        }
+
+        return buffer.ToArray();
+    }
+
+    private static void WriteRequestType(Utf8JsonWriter writer, Type type)
+    {
+        // Keep replay stable across assembly version changes, including for generic arguments.
+        writer.WriteStartArray();
+        if (type.IsArray)
+        {
+            writer.WriteStringValue(type.IsSZArray ? "vector" : "array");
+            writer.WriteNumberValue(type.GetArrayRank());
+            WriteRequestType(writer, type.GetElementType());
+        }
+        else
+        {
+            var definition = type.IsGenericType ? type.GetGenericTypeDefinition() : type;
+            writer.WriteStringValue(definition.Assembly.GetName().Name);
+            writer.WriteStringValue(definition.FullName);
+            foreach (var argument in type.GenericTypeArguments)
+                WriteRequestType(writer, argument);
+        }
+
+        writer.WriteEndArray();
     }
 
     private static byte[] Fingerprint(byte[] bytes, DateTimeOffset? notBefore, DateTimeOffset? expires)

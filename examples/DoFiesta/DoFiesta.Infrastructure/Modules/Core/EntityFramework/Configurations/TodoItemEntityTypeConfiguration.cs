@@ -8,14 +8,19 @@ namespace BridgingIT.DevKit.Examples.DoFiesta.Infrastructure;
 using System.Linq;
 using System.Text.Json;
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using Domain.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
+/// <summary>Maps todo items and their validated values to the core relational store.</summary>
+/// <example><code>modelBuilder.ApplyConfiguration(new TodoItemEntityTypeConfiguration());</code></example>
 public class TodoItemEntityTypeConfiguration : IEntityTypeConfiguration<TodoItem>
 {
+    /// <inheritdoc />
+    /// <example><code>configuration.Configure(modelBuilder.Entity&lt;TodoItem&gt;());</code></example>
     public void Configure(EntityTypeBuilder<TodoItem> builder)
     {
         builder.ToTable("TodoItems").HasKey(x => x.Id).IsClustered(false);
@@ -60,7 +65,7 @@ public class TodoItemEntityTypeConfiguration : IEntityTypeConfiguration<TodoItem
             .IsRequired();
 
         builder.Property(x => x.Assignee)
-            .HasConversion(email => email.Value, value => EmailAddress.Create(value))
+            .HasConversion(email => email.Value, value => EmailAddress.Create(value).ThrowIfFailed().Value)
             .HasMaxLength(256);
 
         builder.Property(x => x.Properties)

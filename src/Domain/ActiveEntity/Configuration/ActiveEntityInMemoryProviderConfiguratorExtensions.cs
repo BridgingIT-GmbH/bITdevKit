@@ -6,16 +6,38 @@
 namespace Microsoft.Extensions.DependencyInjection;
 
 using System;
+using System.Reflection;
 using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Domain.Repositories;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// Provides extension methods for IEntityConfigurator to configure in-memory providers.
+/// Selects in-memory persistence for Active Entity registrations.
 /// </summary>
+/// <example><code>configuration.For&lt;Customer, Guid&gt;().UseInMemoryProvider();</code></example>
 public static class ActiveEntityInMemoryProviderConfiguratorExtensions
 {
+    private static readonly MethodInfo RegisterDefaultProviderMethod = typeof(ActiveEntityInMemoryProviderConfiguratorExtensions)
+        .GetMethod(nameof(RegisterDefaultProvider), BindingFlags.Static | BindingFlags.NonPublic);
+
+    /// <summary>Uses in-memory persistence for entities declared in this callback without an explicit provider.</summary>
+    /// <param name="builder">The builder for the current callback.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>services.AddActiveEntity(c => { c.For&lt;Order, Guid&gt;(); c.UseInMemoryProvider(); });</code></example>
+    public static ActiveEntityConfigurationBuilder UseInMemoryProvider(this ActiveEntityConfigurationBuilder builder)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        return builder.UseProvider(c =>
+        {
+            var descriptor = c.Descriptor;
+            var register = RegisterDefaultProviderMethod.MakeGenericMethod(descriptor.EntityType, descriptor.IdType)
+                .CreateDelegate<Action<IActiveEntityConfigurator>>();
+            register(c);
+        });
+    }
+
     /// <summary>
     /// Configures the in-memory provider for the entity using default options.
     /// </summary>
@@ -35,10 +57,8 @@ public static class ActiveEntityInMemoryProviderConfiguratorExtensions
     {
         ArgumentNullException.ThrowIfNull(configurator);
 
-        configurator.Services.AddSingleton(sp => new ActiveEntityInMemoryProviderOptions<TEntity> { Context = new InMemoryContext<TEntity>() });
-        return configurator.UseProviderFactory(sp => new ActiveEntityInMemoryProvider<TEntity, TId>(
-            sp.GetRequiredService<ILoggerFactory>(),
-            sp.GetRequiredService<ActiveEntityInMemoryProviderOptions<TEntity>>()));
+        RegisterDefaultProvider<TEntity, TId>(configurator);
+        return configurator;
     }
 
     /// <summary>
@@ -67,9 +87,22 @@ public static class ActiveEntityInMemoryProviderConfiguratorExtensions
 
         var options = optionsBuilder(new ActiveEntityInMemoryProviderOptionsBuilder<TEntity>()).Build();
         options.Context ??= new InMemoryContext<TEntity>();
+        configurator.Services.TryAddScoped<ActiveEntityInMemorySession>();
         configurator.Services.AddSingleton(sp => options);
         return configurator.UseProviderFactory(sp => new ActiveEntityInMemoryProvider<TEntity, TId>(
             sp.GetRequiredService<ILoggerFactory>(),
-            sp.GetRequiredService<ActiveEntityInMemoryProviderOptions<TEntity>>()));
+            sp.GetRequiredService<ActiveEntityInMemoryProviderOptions<TEntity>>(),
+            sp.GetRequiredService<ActiveEntityInMemorySession>()));
+    }
+
+    private static void RegisterDefaultProvider<TEntity, TId>(IActiveEntityConfigurator configurator)
+        where TEntity : class, IEntity
+    {
+        configurator.Services.TryAddScoped<ActiveEntityInMemorySession>();
+        configurator.Services.AddSingleton(sp => new ActiveEntityInMemoryProviderOptions<TEntity> { Context = new InMemoryContext<TEntity>() });
+        configurator.UseProviderFactory(sp => new ActiveEntityInMemoryProvider<TEntity, TId>(
+            sp.GetRequiredService<ILoggerFactory>(),
+            sp.GetRequiredService<ActiveEntityInMemoryProviderOptions<TEntity>>(),
+            sp.GetRequiredService<ActiveEntityInMemorySession>()));
     }
 }

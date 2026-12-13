@@ -6,7 +6,6 @@
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 
 using System.ClientModel;
-using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure.OpenMeteo;
@@ -15,8 +14,9 @@ using Microsoft.Extensions.Options;
 using OpenAI;
 
 /// <summary>
-/// Extension methods for registering Core module services, including OpenMeteo client and ActiveEntity configurations.
+/// Extension methods for registering Core module services.
 /// </summary>
+/// <example><code>services.AddOpenMeteo(moduleConfiguration);</code></example>
 public static class CoreModuleExtensions
 {
     /// <summary>
@@ -57,74 +57,6 @@ public static class CoreModuleExtensions
                 ["external", "weather", "openmeteo"]);
 
         return services;
-    }
-
-    /// <summary>
-    /// Adds ActiveEntity registrations for all persisted WeatherFiesta Core aggregate roots.
-    /// </summary>
-    /// <param name="services">The service collection.</param>
-    /// <returns>The configured service collection.</returns>
-    public static IServiceCollection AddActiveEntities(this IServiceCollection services)
-    {
-        return services.AddActiveEntity(cfg =>
-        {
-            cfg.For<City, CityId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior()
-                .AddAuditStateBehavior(o => o.SoftDeleteEnabled = true)
-                .AddDomainEventPublishingBehavior(new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
-
-            cfg.For<UserCity, UserCityId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior()
-                .AddAuditStateBehavior(o => o.SoftDeleteEnabled = true);
-
-            cfg.For<CurrentWeather, CurrentWeatherId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior();
-
-            cfg.For<WeatherForecast, WeatherForecastId>()
-                .UseEntityFrameworkProvider(o => o
-                    .Context<CoreDbContext>()
-                    .Options<CoreDbContext>(options => options.GenericMergeStrategy()))
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior();
-
-            cfg.For<WeatherReport, WeatherReportId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior();
-
-            cfg.For<UserProfile, UserProfileId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior()
-                .AddAuditStateBehavior(o => o.SoftDeleteEnabled = true);
-
-            cfg.For<UserSubscription, UserSubscriptionId>()
-                .UseEntityFrameworkProvider(o => o.Context<CoreDbContext>())
-                .WithAuditing()
-                .AddLoggingBehavior()
-                .AddProfilingBehavior()
-                .AddMetricsBehavior()
-                .AddAuditStateBehavior(o => o.SoftDeleteEnabled = true)
-                .AddDomainEventPublishingBehavior(new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
-        });
     }
 
     /// <summary>

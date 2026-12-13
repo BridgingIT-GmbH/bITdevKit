@@ -60,7 +60,7 @@ public sealed class DoFiestaApplicationFactory : WebApplicationFactory<Program>,
                 Number = index + 1,
                 Status = TodoStatus.New,
                 Priority = TodoPriority.Medium,
-                Assignee = EmailAddress.Create("fictional@example.test"),
+                Assignee = EmailAddress.Create("fictional@example.test").ThrowIfFailed().Value,
                 ConcurrencyVersion = Guid.NewGuid()
             };
             context.TodoItems.Add(item);

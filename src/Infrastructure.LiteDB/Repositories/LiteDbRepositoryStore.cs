@@ -114,12 +114,26 @@ public sealed class LiteDbRepositoryStore<TEntity>
     /// <param name="operationId">Optional shared operation identity.</param>
     /// <returns>The entity and confirmed action.</returns>
     public (TEntity entity, RepositoryActionResult action) Upsert(LiteDatabase database, TEntity entity,
-        bool insertOnly = false, string source = "Repository", Guid? operationId = null, int? affectedEntityCount = null)
+        bool insertOnly = false, string source = "Repository", Guid? operationId = null, int? affectedEntityCount = null) =>
+        this.Write(database, entity, insertOnly, source, operationId, affectedEntityCount, false);
+
+    /// <summary>Updates an existing row atomically without allowing insertion.</summary>
+    /// <param name="database">The owned native database.</param>
+    /// <param name="entity">The entity carrying the expected concurrency version.</param>
+    /// <returns>The updated entity.</returns>
+    /// <example><code>var saved = store.Update(database, entity);</code></example>
+    public TEntity Update(LiteDatabase database, TEntity entity) =>
+        this.Write(database, entity, false, "Repository", null, null, true).entity;
+
+    private (TEntity entity, RepositoryActionResult action) Write(LiteDatabase database, TEntity entity,
+        bool insertOnly, string source, Guid? operationId, int? affectedEntityCount, bool updateOnly)
     {
         if (entity is null) { return (null, RepositoryActionResult.None); }
 
         var collection = database.GetCollection<BsonDocument>(this.CollectionName, this.identity.AutoId);
         var before = this.identity.IsDefault(entity.Id) ? null : collection.FindById(this.identity.ToBson(entity.Id));
+        if (updateOnly && before is null) { throw new LiteDbProviderException(new NotFoundError("The entity to update was not found.")); }
+
         if (insertOnly && before is not null) { throw new LiteDbProviderException(new ConflictError("The entity already exists.")); }
 
         if (before is not null && this.options.EnableOptimisticConcurrency && entity is IConcurrency expected &&

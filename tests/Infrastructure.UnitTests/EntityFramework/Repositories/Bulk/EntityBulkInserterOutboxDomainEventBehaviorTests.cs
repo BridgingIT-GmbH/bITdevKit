@@ -11,11 +11,42 @@ using BridgingIT.DevKit.Domain.Outbox;
 using BridgingIT.DevKit.Domain.Repositories;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
+/// <summary>Verifies bulk outbox publication and event acknowledgement across transaction boundaries.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~EntityBulkInserterOutboxDomainEventBehaviorTests</code></example>
 public class EntityBulkInserterOutboxDomainEventBehaviorTests
 {
+    /// <summary>Acknowledges the staged event only after commit and retains events registered later.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~InsertAsync_ActiveEntityTransaction_PreservesLaterEvents</code></example>
+    [Fact]
+    public async Task InsertAsync_ActiveEntityTransaction_PreservesLaterEvents()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var options = new DbContextOptionsBuilder<BulkDbContext>().UseSqlite(connection).Options;
+        await using var context = new BulkDbContext(options);
+        await context.Database.EnsureCreatedAsync();
+        var queue = Substitute.For<IOutboxDomainEventQueue>();
+        var sut = new EntityBulkInserterOutboxDomainEventBehavior<BulkEntity, BulkDbContext>(
+            context, new TestBulkInserter(), queue, new OutboxDomainEventOptions { ProcessingMode = OutboxDomainEventProcessMode.Immediate });
+        var entity = CreateEntityWithEvent();
+        var staged = entity.DomainEvents.GetAll().Single();
+        var transaction = await EntityFrameworkActiveEntityTransaction.BeginAsync(context, default);
+
+        (await sut.InsertAsync([entity])).ShouldBeSuccess();
+        entity.DomainEvents.GetAll().ShouldBe([staged]);
+        queue.DidNotReceive().Enqueue(Arg.Any<string>());
+        var later = new EntityCreatedDomainEvent<BulkEntity>(entity);
+        entity.DomainEvents.Register(later);
+        (await transaction.CommitAsync(default)).ShouldBeSuccess();
+
+        entity.DomainEvents.GetAll().ShouldBe([later]);
+        queue.Received(1).Enqueue(staged.EventId.ToString());
+    }
+
     [Fact]
     public async Task InsertAsync_OwnedTransaction_SavesOutboxThenClearsAndEnqueuesEvents()
     {

@@ -6,6 +6,8 @@
 namespace BridgingIT.DevKit.Infrastructure.LiteDb;
 
 using System.Linq.Expressions;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain;
@@ -15,10 +17,43 @@ using BridgingIT.DevKit.Domain.Repositories;
 /// <summary>Applies ActiveEntity selection, projection inputs, paging, and scalar-count semantics over LiteDB.</summary>
 /// <typeparam name="TEntity">The stored entity type.</typeparam>
 /// <param name="settings">The provider's frozen collection and materialization settings.</param>
+/// <param name="deletionPolicy">The operation's deletion and visibility policy, captured before native dispatch.</param>
 /// <remarks>Invoke query methods on the owning database thread. Returned selections are fully materialized and contain no live cursors.</remarks>
-public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderOptions<TEntity> settings)
+/// <example><code>var query = new LiteDbActiveEntityQuery&lt;LedgerEntry&gt;(settings);</code></example>
+public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderOptions<TEntity> settings, ActiveEntityDeletionPolicy deletionPolicy = null)
     where TEntity : class, IEntity
 {
+    private static readonly bool UsesPropertyPopulation = typeof(TEntity).GetConstructor(Type.EmptyTypes) is not null
+        && !typeof(TEntity).GetConstructors().Any(c => c.IsDefined(typeof(BsonCtorAttribute), inherit: false));
+
+    /// <summary>Gets the operation policy captured before dispatching to the native database thread.</summary>
+    /// <example><code>var enabled = query.DeletionPolicy.SoftDeleteEnabled;</code></example>
+    public ActiveEntityDeletionPolicy DeletionPolicy { get; } = deletionPolicy ?? ActiveEntityDeletionPolicy.Unconfigured;
+
+    internal bool IsDeleted(LiteDatabase database, BsonDocument document)
+    {
+        if (!this.DeletionPolicy.SoftDeleteEnabled || document is null) return false;
+        if (this.DeletionPolicy.Kind == ActiveEntityDeletionKind.DeletedFlag)
+        {
+            var member = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<TEntity>(settings.CollectionName).EntityMapper, nameof(ISoftDeletable.Deleted));
+            return document[member.FieldName] == true;
+        }
+
+        var audit = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<TEntity>(settings.CollectionName).EntityMapper, nameof(IAuditable.AuditState));
+        var deleted = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<AuditState>(settings.CollectionName).EntityMapper, nameof(AuditState.Deleted));
+        return document[audit.FieldName].IsDocument && document[audit.FieldName].AsDocument[deleted.FieldName] == true;
+    }
+
+    private string DeletedField(LiteDatabase database)
+    {
+        var mapping = database.GetCollection<TEntity>(settings.CollectionName).EntityMapper;
+        if (this.DeletionPolicy.Kind == ActiveEntityDeletionKind.DeletedFlag)
+            return LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(ISoftDeletable.Deleted)).FieldName;
+        var audit = LiteDbActiveEntityMapping.GetMappedMember(mapping, nameof(IAuditable.AuditState));
+        var deleted = LiteDbActiveEntityMapping.GetMappedMember(database.GetCollection<AuditState>(settings.CollectionName).EntityMapper, nameof(AuditState.Deleted));
+        return audit.FieldName + "." + deleted.FieldName;
+    }
+
     /// <summary>Contains the detached selected rows and paging metadata.</summary>
     /// <param name="Items">Rows selected after ordering and paging.</param>
     /// <param name="Total">Matching row count before paging.</param>
@@ -26,16 +61,71 @@ public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderO
     /// <param name="PageSize">Effective page size, or selected count for an unpaged result.</param>
     public sealed record Selection(IReadOnlyList<TEntity> Items, long Total, int Page, int PageSize);
 
+    /// <summary>Projects a mapped scalar natively when the selection requires at most one sort key.</summary>
+    /// <remarks>Databases configured with application mappings use entity materialization to preserve custom constructors and deserializers.</remarks>
+    /// <returns>The projected selection, or null when the provider needs to use a client projection.</returns>
+    /// <example><code>var result = query.TryProject(db, specs, entry => entry.Amount, options, paged: true, ct);</code></example>
+    public (IReadOnlyList<TProjection> Items, long Total, int Page, int PageSize)? TryProject<TProjection>(
+        LiteDatabase database, IEnumerable<ISpecification<TEntity>> specifications,
+        Expression<Func<TEntity, TProjection>> projection, IFindOptions<TEntity> options, bool paged, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(projection);
+        Validate(options);
+        var specs = specifications?.Where(specification => specification is not null).ToArray() ?? [];
+        var orders = GetOrders(options);
+        var collection = database.GetCollection<TEntity>(settings.CollectionName);
+        if (UsesPropertyPopulation && LiteDbDatabaseRegistry.UsesDefaultMapping(database.Mapper)
+            && orders.Count <= 1 && options?.Distinct is null && options?.HasIncludes() != true
+            && projection.Body is MemberExpression member && member.Expression == projection.Parameters[0]
+            && member.Member is PropertyInfo property
+            && property.GetMethod?.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false) == true
+            && property.SetMethod?.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false) == true
+            && collection.EntityMapper.Members.Any(mapping => mapping.MemberName == member.Member.Name && !mapping.IsIgnore && mapping.Deserialize is null)
+            && IsScalarProjection(typeof(TProjection), member.Member.Name))
+        {
+            var query = this.Build(database, specs, options);
+            if (orders.Count == 1)
+            {
+                var order = orders[0];
+                query = order.Direction == OrderDirection.Descending ? query.OrderByDescending(order.Expression) : query.OrderBy(order.Expression);
+            }
+
+            var skip = options?.Skip ?? 0;
+            var take = options?.Take ?? (paged ? 10 : int.MaxValue);
+            var field = database.Mapper.GetExpression(projection);
+            var rows = query.Select(BsonExpression.Create($"{{ Value: {field.Source} }}"))
+                .Skip(skip).Limit(Math.Min(take, settings.MaxMaterializedRows + 1)).ToList();
+            this.CheckLimit(rows.Count);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (rows.All(row => !row["Value"].IsNull))
+            {
+                var values = rows.Select(row => database.Mapper.Deserialize<TProjection>(row["Value"])).ToArray();
+                var total = paged ? this.Build(database, specs, options).LongCount() : values.LongLength;
+                cancellationToken.ThrowIfCancellationRequested();
+                return (values, total, paged ? skip / take + 1 : 1, paged ? take : values.Length);
+            }
+        }
+
+        return null;
+    }
+
+    private static bool IsScalarProjection(Type type, string memberName) =>
+        memberName == nameof(IEntity.Id) || type == typeof(string) || type == typeof(Guid) || type == typeof(decimal)
+        || type == typeof(DateTime) || type == typeof(bool) || type == typeof(int) || type == typeof(long)
+        || type == typeof(double);
+
     /// <summary>Selects detached entities, preserving compound ordering and distinct selection before paging.</summary>
     /// <param name="database">The database owned by the current native executor.</param>
     /// <param name="specifications">Filters combined with AND. Null filters are ignored.</param>
     /// <param name="options">Optional ordering, includes, distinct selection, skip, and take settings.</param>
     /// <param name="paged">Whether to apply default paging of ten rows.</param>
     /// <param name="cancellationToken">Checked after native enumeration, before returning the selection.</param>
-    /// <returns>A fully materialized selection with an unpaged total.</returns>
+    /// <param name="countTotal">Whether to run an unpaged count when it requires a separate native query.</param>
+    /// <returns>A fully materialized selection with paging metadata.</returns>
     /// <exception cref="LiteDbProviderException">The selection is invalid, unsupported, or exceeds the materialization limit.</exception>
+    /// <example><code>var result = query.Select(db, specs, options, paged: false, ct, countTotal: false);</code></example>
     public Selection Select(LiteDatabase database, IEnumerable<ISpecification<TEntity>> specifications,
-        IFindOptions<TEntity> options, bool paged, CancellationToken cancellationToken)
+        IFindOptions<TEntity> options, bool paged, CancellationToken cancellationToken, bool countTotal = true)
     {
         Validate(options);
         var specs = specifications?.Where(s => s is not null).ToArray() ?? [];
@@ -47,7 +137,6 @@ public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderO
         List<TEntity> items;
         if (orders.Count <= 1 && options?.Distinct is null)
         {
-            total = this.Build(database, specs, options).LongCount();
             if (orders.Count == 1)
             {
                 var order = orders[0];
@@ -56,6 +145,7 @@ public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderO
 
             items = query.Skip(skip).Limit(Math.Min(take, settings.MaxMaterializedRows + 1)).ToList();
             this.CheckLimit(items.Count);
+            total = countTotal ? this.Build(database, specs, options).LongCount() : items.Count;
         }
         else
         {
@@ -125,7 +215,13 @@ public sealed class LiteDbActiveEntityQuery<TEntity>(LiteDbActiveEntityProviderO
     public ILiteQueryable<TEntity> Build(LiteDatabase database, IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options)
     {
         Validate(options);
-        var query = database.GetCollection<TEntity>(settings.CollectionName).Query();
+        var collection = database.GetCollection<TEntity>(settings.CollectionName);
+        var query = collection.Query();
+        if (this.DeletionPolicy.SoftDeleteEnabled && this.DeletionPolicy.ExcludeDeleted)
+        {
+            query = query.Where(global::LiteDB.Query.Not(this.DeletedField(database), true));
+        }
+
         foreach (var specification in specifications ?? [])
         {
             if (specification is not null)

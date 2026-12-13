@@ -138,19 +138,15 @@ public class Customer : ActiveEntity&lt;Customer, CustomerId&gt;,
           <div class="two-col code-layout">
             <div class="code-window">
               <p class="code-caption">DI setup</p>
-              <pre><code class="language-csharp">services.AddDbContext&lt;DbContext&gt;(options =>
+              <pre><code class="language-csharp">services.AddDbContext&lt;ActiveEntityDbContext&gt;(options =>
     options.UseSqlServer(connectionString));
 
-services.AddActiveEntity(cfg =>
+services.AddActiveEntity(c =>
 {
-    cfg.For&lt;Customer, CustomerId&gt;()
-        .UseEntityFrameworkProvider(o => o.UseContext&lt;DbContext&gt;())
+    c.For&lt;Customer, CustomerId&gt;()
         .AddLoggingBehavior()
-        .AddAuditStateBehavior(
-            new ActiveEntityEntityAuditStateBehaviorOptions
-            {
-                SoftDeleteEnabled = true
-            });
+        .AddAuditStateBehavior(o => o.EnableSoftDelete())
+        .UseEntityFrameworkProvider&lt;ActiveEntityDbContext&gt;();
 });
 
 app.UseActiveEntity(app.Services);</code></pre>

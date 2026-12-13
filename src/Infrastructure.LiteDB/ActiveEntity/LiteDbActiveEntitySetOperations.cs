@@ -35,14 +35,32 @@ public sealed partial class LiteDbActiveEntityProvider<TEntity, TId>
         {
             if (!delete && set is null) { throw new LiteDbProviderException(new InvalidInputError("An update set is required.")); }
 
+            if (delete && (this.DeletionPolicy.SoftDeleteEnabled ||
+                this.DeletionPolicy.Kind == ActiveEntityDeletionKind.Unconfigured &&
+                (typeof(IAuditable).IsAssignableFrom(typeof(TEntity)) || typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity)))))
+            {
+                throw new LiteDbProviderException(new InvalidOperationError("Set deletion requires an explicitly configured physical-delete policy."));
+            }
+
             var updates = new EntityUpdateSet<TEntity>();
             set?.Invoke(updates);
-            var selection = await this.session.NativeAsync(db => this.query.Select(db, specifications, options, false, cancellationToken), cancellationToken).ConfigureAwait(false);
+            if (this.DeletionPolicy.SoftDeleteEnabled &&
+                (updates.AssignsProperty(nameof(ISoftDeletable.Deleted)) || updates.AssignsProperty(nameof(IAuditable.AuditState))))
+            {
+                throw new LiteDbProviderException(new InvalidOperationError("Set updates cannot change deletion state. Use an explicit entity update."));
+            }
+
+            if (updates.AssignsProperty(nameof(IEntity.Id)))
+            {
+                throw new LiteDbProviderException(new InvalidInputError("Set updates cannot change entity identities."));
+            }
+
+            var selection = await this.NativeAsync((db, query) => query.Select(db, specifications, options, false, cancellationToken), cancellationToken).ConfigureAwait(false);
             var operationId = Guid.NewGuid();
             long affected = 0;
             foreach (var batch in selection.Items.Chunk(128))
             {
-                affected += await this.session.NativeAsync(db =>
+                affected += await this.NativeAsync((db, query) =>
                 {
                     var collection = db.GetCollection<BsonDocument>(this.settings.CollectionName);
                     foreach (var entity in batch)

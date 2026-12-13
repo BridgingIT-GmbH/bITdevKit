@@ -43,7 +43,7 @@ The following APIs are implemented in `Infrastructure.LiteDB`:
 
 ```csharp
 services.AddLiteDbDatabase(options => options.ConnectionString = connectionString);
-services.AddActiveEntity(configuration => configuration
+services.AddActiveEntity(c => c
     .For<LedgerEntry, Guid>()
     .UseLiteDbProvider());
 ```

@@ -1729,28 +1729,8 @@ var missing = values["unknown"]; // returns 0
 
 ### Enumeration and smart enumeration
 
-`Enumeration` is the devkit's smart-enum base type. It lets you model fixed values as rich types instead of plain enums, while still supporting lookup by id or value.
-
-Use it when:
-
-- a fixed set of options needs behavior or metadata
-- ids and display values both matter
-- you want stronger domain semantics than a plain `enum`
-
-Example:
-
-```csharp
-public sealed class OrderStatus : Enumeration
-{
-    public static readonly OrderStatus Draft = new(1, "Draft");
-    public static readonly OrderStatus Submitted = new(2, "Submitted");
-
-    private OrderStatus(int id, string value) : base(id, value) { }
-}
-
-var status = Enumeration.FromValue<OrderStatus>("Submitted");
-var allStatuses = Enumeration.GetAll<OrderStatus>();
-```
+See [Smart Enumerations](common-smart-enumerations.md) for declaration, lookup, source generation,
+and persistence.
 
 ## Data and content helpers
 

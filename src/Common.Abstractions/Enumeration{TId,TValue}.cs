@@ -6,170 +6,128 @@
 namespace BridgingIT.DevKit.Common;
 
 using System.Diagnostics;
-using System.Reflection;
+using System.Diagnostics.CodeAnalysis;
 
-/// <summary>
-///     Represents an abstraction for a generic enumeration with an identifier and a value.
-/// </summary>
-/// <remarks>
-///     This class can be used to create enumerations where each item has a unique identifier and a value.
-///     Instances of this class are considered equal if they are of the same type and have the same identifier.
-/// </remarks>
-/// <typeparam name="TId">Type of the identifier, which must implement IComparable.</typeparam>
-/// <typeparam name="TValue">Type of the value, which must implement IComparable.</typeparam>
+/// <summary>Defines a smart enumeration with a comparable ID and a descriptive value.</summary>
+/// <typeparam name="TId">The comparable identifier type.</typeparam>
+/// <typeparam name="TValue">The value associated with a member.</typeparam>
+/// <remarks>Default equality uses the concrete type and ID. Declare members in public static fields.</remarks>
+/// <example><code>public sealed class OrderStatus(string id, string label) : Enumeration&lt;string, string&gt;(id, label);</code></example>
 [DebuggerDisplay("Id={Id}")]
-public abstract class Enumeration<TId, TValue>(TId id, TValue value) : IEnumeration<TId, TValue>
+public abstract partial class Enumeration<TId, TValue>(TId id, TValue value) : IEnumeration<TId, TValue>
     where TId : IComparable
 {
-    /// <summary>
-    /// Creates an enumeration with default identifier and value data for deserialization frameworks.
-    /// </summary>
-    protected Enumeration() : this(default, default) // for json deserialization
+    private TId identifier = id;
+
+    /// <summary>Creates an instance with default data for deserialization.</summary>
+    /// <example><code>private OrderStatus() : base() { }</code></example>
+    protected Enumeration() : this(default, default)
     {
     }
 
-    /// <summary>
-    ///     Gets the unique identifier of the enumeration item.
-    /// </summary>
-    public TId Id { get; protected set; } = id;
+    /// <summary>Gets the identifier used for lookup, equality, and persistence.</summary>
+    /// <example><code>var storedId = order.Status.Id;</code></example>
+    public TId Id
+    {
+        get => this.identifier;
+        protected set
+        {
+            this.identifier = value;
+            if (IdentifierRevisions.TryGetValue(this.GetType(), out var revision))
+            {
+                Interlocked.Increment(ref revision.Value);
+            }
+        }
+    }
 
-    /// <summary>
-    ///     Gets the value associated with the enumeration.
-    ///     This property holds the value part of the enumeration, which can be any type that implements IComparable.
-    ///     The value is set at the time of enumeration creation and cannot be changed.
-    /// </summary>
+    /// <summary>Gets the value used for display and value lookup.</summary>
+    /// <example><code>var label = order.Status.Value;</code></example>
     public TValue Value { get; protected set; } = value;
 
-    /// <summary>
-    ///     Retrieves all instances of the enumeration type.
-    /// </summary>
-    /// <typeparam name="TEnumeration">The type of the enumeration to retrieve instances for.</typeparam>
-    /// <returns>An enumerable collection of all enumeration instances of the specified type.</returns>
+    /// <summary>Compares enumeration members for equality.</summary>
+    /// <example><code>var matches = actualStatus == expectedStatus;</code></example>
+    public static bool operator ==(Enumeration<TId, TValue> left, Enumeration<TId, TValue> right) =>
+        ReferenceEquals(left, right) || (left is not null && right is not null && left.Equals(right));
+
+    /// <summary>Checks whether enumeration members differ.</summary>
+    /// <example><code>var changed = previousStatus != currentStatus;</code></example>
+    public static bool operator !=(Enumeration<TId, TValue> left, Enumeration<TId, TValue> right) => !(left == right);
+
+    /// <summary>Enumerates members in public static fields declared on the requested type.</summary>
+    /// <exception cref="InvalidOperationException">Distinct members share an identifier.</exception>
+    /// <example><code>var statuses = Enumeration&lt;string, string&gt;.GetAll&lt;OrderStatus&gt;().ToArray();</code></example>
     public static IEnumerable<TEnumeration> GetAll<TEnumeration>()
         where TEnumeration : IEnumeration<TId, TValue>
     {
-        return typeof(TEnumeration).GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
-            .Select(f => f.GetValue(null))
-            .Cast<TEnumeration>();
+        foreach (var member in Catalog<TEnumeration>.Get().Members)
+        {
+            yield return member;
+        }
     }
 
-    /// <summary>
-    ///     Retrieves an enumeration type instance based on the provided identifier.
-    /// </summary>
-    /// <typeparam name="TEnumeration">The type of the enumeration.</typeparam>
-    /// <param name="id">The identifier of the enumeration type instance to retrieve.</param>
-    /// <returns>The enumeration type instance associated with the specified identifier.</returns>
+    /// <summary>Looks up the declared member with the supplied identifier.</summary>
+    /// <exception cref="InvalidOperationException">The ID is unknown or distinct members share an ID.</exception>
+    /// <example><code>var status = Enumeration&lt;string, string&gt;.FromId&lt;OrderStatus&gt;("draft");</code></example>
     public static TEnumeration FromId<TEnumeration>(TId id)
-        where TEnumeration : IEnumeration<TId, TValue>
-    {
-        return Parse<TEnumeration, TId>(id, "id", i => i.Id.Equals(id));
-    }
+        where TEnumeration : IEnumeration<TId, TValue> =>
+        TryFromId<TEnumeration>(id, out var member) ? member : Unknown<TEnumeration>(id, "id");
 
-    /// <summary>
-    ///     Retrieves an enumeration item by its associated value.
-    /// </summary>
-    /// <typeparam name="TEnumeration">The type of the enumeration class.</typeparam>
-    /// <param name="value">The value to match with the enumeration's value.</param>
-    /// <returns>The enumeration item that matches the provided value.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when the value does not match any enumeration item.</exception>
+    /// <summary>Looks up the first declared member with the supplied value.</summary>
+    /// <exception cref="InvalidOperationException">The value is unknown or distinct members share an ID.</exception>
+    /// <example><code>var status = Enumeration&lt;string, string&gt;.FromValue&lt;OrderStatus&gt;("Draft");</code></example>
     public static TEnumeration FromValue<TEnumeration>(TValue value)
+        where TEnumeration : IEnumeration<TId, TValue> =>
+        TryFromValue<TEnumeration>(value, out var member) ? member : Unknown<TEnumeration>(value, "value");
+
+    /// <summary>Returns the declared member with the ID, or false and a default output when the ID is unknown.</summary>
+    /// <exception cref="InvalidOperationException">Distinct members share an ID.</exception>
+    /// <example><code>Enumeration&lt;string, string&gt;.TryFromId&lt;OrderStatus&gt;("draft", out var status);</code></example>
+    public static bool TryFromId<TEnumeration>(TId id, [MaybeNullWhen(false)] out TEnumeration enumeration)
         where TEnumeration : IEnumeration<TId, TValue>
     {
-        return Parse<TEnumeration, TValue>(value, "value", i => i.Value.Equals(value));
-    }
-
-    /// <summary>
-    ///     Returns a string that represents the current object.
-    /// </summary>
-    /// <return>
-    ///     A string that represents the current object.
-    /// </return>
-    public override string ToString()
-    {
-        return this.Value.ToString();
-    }
-
-    /// <summary>
-    ///     Determines whether the specified <see cref="Enumeration{TId, TValue}" /> is equal to the current
-    ///     <see cref="Enumeration{TId, TValue}" />.
-    /// </summary>
-    /// <param name="other">
-    ///     The <see cref="Enumeration{TId, TValue}" /> to compare with the current
-    ///     <see cref="Enumeration{TId, TValue}" />.
-    /// </param>
-    /// <returns>
-    ///     <c>true</c> if the specified <see cref="Enumeration{TId, TValue}" /> is equal to the current
-    ///     <see cref="Enumeration{TId, TValue}" />; otherwise, <c>false</c>.
-    /// </returns>
-    public virtual bool Equals(Enumeration<TId, TValue> other)
-    {
-        if (other is null)
+        if (Catalog<TEnumeration>.Get().ById.TryGetValue(new Identifier(id), out var entry))
         {
-            return false;
-        }
-
-        return this.GetType() == other.GetType() && this.Id.Equals(other.Id);
-    }
-
-    /// <summary>
-    ///     Determines whether the specified object is equal to the current object.
-    /// </summary>
-    /// <param name="other">The enumeration to compare with the current enumeration.</param>
-    /// <returns>true if the specified enumeration is equal to the current enumeration; otherwise, false.</returns>
-    public bool Equals(Enumeration other)
-    {
-        return other != null && this.GetType() == other.GetType() && this.Id.Equals(other.Id);
-    }
-
-    /// <summary>
-    ///     Determines whether the specified object is equal to the current object.
-    /// </summary>
-    /// <param name="obj">The object to compare with the current object.</param>
-    /// <returns>true if the specified object is equal to the current object; otherwise, false.</returns>
-    public override bool Equals(object obj)
-    {
-        if (obj is null)
-        {
-            return false;
-        }
-
-        if (ReferenceEquals(this, obj))
-        {
+            enumeration = entry.Member;
             return true;
         }
 
-        return obj is Enumeration<TId, TValue> other && this.Equals(other);
+        enumeration = default;
+        return false;
     }
 
-    /// <summary>
-    ///     Returns the hash code for the current object.
-    /// </summary>
-    /// <returns>
-    ///     An integer that represents the hash code for the current object.
-    /// </returns>
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(this.GetType(), this.Id);
-    }
+    /// <summary>Returns the first declared member with the value, or false and a default output on a miss.</summary>
+    /// <exception cref="InvalidOperationException">Distinct members share an ID.</exception>
+    /// <example><code>Enumeration&lt;string, string&gt;.TryFromValue&lt;OrderStatus&gt;("Draft", out var status);</code></example>
+    public static bool TryFromValue<TEnumeration>(TValue value, [MaybeNullWhen(false)] out TEnumeration enumeration)
+        where TEnumeration : IEnumeration<TId, TValue> =>
+        TryFromValue(value, EqualityComparer<TValue>.Default, out enumeration);
 
-    /// <summary>
-    ///     Compares the current instance with another object of the same type and returns an
-    ///     integer that indicates whether the current instance precedes, follows, or occurs
-    ///     in the same position in the sort order as the other object.
-    /// </summary>
-    /// <param name="other">The object to compare with the current instance.</param>
-    /// <returns>
-    ///     A value that indicates the relative order of the objects being compared.
-    ///     The return value has these meanings:
-    ///     Less than zero: This instance precedes <paramref name="other" /> in the sort order.
-    ///     Zero: This instance occurs in the same position in the sort order as <paramref name="other" />.
-    ///     Greater than zero: This instance follows <paramref name="other" /> in the sort order.
-    ///     If <paramref name="other" /> is null, the return value is 1.
-    /// </returns>
-    /// <exception cref="ArgumentException">
-    ///     Thrown when <paramref name="other" /> is not of type
-    ///     <see cref="Enumeration{TId, TValue}" />.
-    /// </exception>
+    /// <summary>Formats the member's value, using an empty string when the value is null.</summary>
+    /// <example><code>var label = order.Status.ToString();</code></example>
+    public override string ToString() => this.Value?.ToString() ?? string.Empty;
+
+    /// <summary>Compares enumeration members by concrete type and identifier.</summary>
+    /// <example><code>var matches = actualStatus.Equals(expectedStatus);</code></example>
+    public virtual bool Equals(Enumeration<TId, TValue> other) =>
+        other is not null && this.GetType() == other.GetType() && EqualityComparer<TId>.Default.Equals(this.Id, other.Id);
+
+    /// <summary>Compares this member with an integer-ID, string-valued enumeration.</summary>
+    /// <example><code>var matches = genericStatus.Equals(legacyStatus);</code></example>
+    public bool Equals(Enumeration other) =>
+        (object)other is Enumeration<TId, TValue> member && this.Equals(member);
+
+    /// <summary>Compares the object with this enumeration member.</summary>
+    /// <example><code>var matches = object.Equals(actualStatus, expectedStatus);</code></example>
+    public override bool Equals(object obj) =>
+        ReferenceEquals(this, obj) || (obj is Enumeration<TId, TValue> other && this.Equals(other));
+
+    /// <summary>Hashes the concrete type and identifier.</summary>
+    /// <example><code>var uniqueStatuses = statuses.ToHashSet();</code></example>
+    public override int GetHashCode() => HashCode.Combine(this.GetType(), this.Id);
+
+    /// <summary>Orders members of the same concrete type by ID, using ordinal ordering for strings.</summary>
+    /// <exception cref="ArgumentException">The other object has a different concrete type.</exception>
+    /// <example><code>var precedes = draft.CompareTo(submitted) &lt; 0;</code></example>
     public int CompareTo(object other)
     {
         if (other is null)
@@ -177,29 +135,36 @@ public abstract class Enumeration<TId, TValue>(TId id, TValue value) : IEnumerat
             return 1;
         }
 
-        return other is Enumeration<TId, TValue> otherEnumeration
-            ? this.Id.CompareTo(otherEnumeration.Id)
-            : throw new ArgumentException($"Object must be of type {nameof(Enumeration<TId, TValue>)}");
+        if (other.GetType() != this.GetType())
+        {
+            throw new ArgumentException($"Object must be of type {this.GetType()}.", nameof(other));
+        }
+
+        var otherId = ((Enumeration<TId, TValue>)other).Id;
+        return typeof(TId) == typeof(string)
+            ? StringComparer.Ordinal.Compare((string)(object)this.Id, (string)(object)otherId)
+            : Comparer<TId>.Default.Compare(this.Id, otherId);
     }
 
-    /// <summary>
-    ///     Parses the provided search value to find an enumeration entry that matches the given predicate.
-    /// </summary>
-    /// <typeparam name="TEnumeration">The type of the enumeration.</typeparam>
-    /// <typeparam name="TSearch">The type of the search value.</typeparam>
-    /// <param name="searchValue">The value to search for in the enumeration.</param>
-    /// <param name="description">A description of the search value (e.g., "id" or "value").</param>
-    /// <param name="predicate">A function that defines the conditions to match an enumeration entry.</param>
-    /// <returns>The matched enumeration entry if found.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when no matching enumeration entry is found.</exception>
-    private static TEnumeration Parse<TEnumeration, TSearch>(
-        TSearch searchValue,
-        string description,
-        Func<TEnumeration, bool> predicate)
+    private protected static bool TryFromValue<TEnumeration>(
+        TValue value,
+        IEqualityComparer<TValue> comparer,
+        [MaybeNullWhen(false)] out TEnumeration enumeration)
         where TEnumeration : IEnumeration<TId, TValue>
     {
-        return GetAll<TEnumeration>().FirstOrDefault(predicate) ??
-            throw new InvalidOperationException(
-                $"'{searchValue}' is not a valid {description} for {typeof(TEnumeration)}");
+        foreach (var member in Catalog<TEnumeration>.Get().Members)
+        {
+            if (comparer.Equals(member.Value, value))
+            {
+                enumeration = member;
+                return true;
+            }
+        }
+
+        enumeration = default;
+        return false;
     }
+
+    private protected static TEnumeration Unknown<TEnumeration>(object value, string subject) =>
+        throw new InvalidOperationException($"'{value}' is not a valid {subject} for {typeof(TEnumeration)}");
 }

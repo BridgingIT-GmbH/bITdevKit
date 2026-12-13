@@ -14,6 +14,12 @@ using Microsoft.Extensions.DependencyInjection;
 /// </summary>
 public static class ActiveEntityContextScope
 {
+    private static readonly ConditionalWeakTable<object, object> TransactionIdentities = new();
+
+    /// <summary>Gets the opaque transaction identity for one native context or scoped session.</summary>
+    /// <example><code>var identity = ActiveEntityContextScope.GetTransactionIdentity(session);</code></example>
+    public static object GetTransactionIdentity(object owner) => TransactionIdentities.GetValue(owner, static _ => new object());
+
     /// <summary>Executes work with an existing or newly created context using the default operation name.</summary>
     /// <typeparam name="TEntity">The entity type.</typeparam>
     /// <typeparam name="TId">The identifier type.</typeparam>
@@ -65,6 +71,7 @@ public static class ActiveEntityContextScope
                     GetBehaviors<TEntity, TId>(createdScope.ServiceProvider));
             }
 
+            using var deletion = ActiveEntityDeletionScope.Enter(context.Provider, context.DeletionPolicy);
             if (!context.Behaviors.Any(static behavior => behavior is IActiveEntityOperationBehavior<TEntity>))
             {
                 return await action(context).ConfigureAwait(false);
@@ -76,7 +83,7 @@ public static class ActiveEntityContextScope
                 if (behavior is IActiveEntityOperationBehavior<TEntity> operationBehavior)
                 {
                     var continuation = next;
-                    next = () => operationBehavior.ExecuteAsync(operation, continuation, cancellationToken);
+                    next = () => operationBehavior.ExecuteAsync(operation, context.Provider.GetType(), continuation, cancellationToken);
                 }
             }
 

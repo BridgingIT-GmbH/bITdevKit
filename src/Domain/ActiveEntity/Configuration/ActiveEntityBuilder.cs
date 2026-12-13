@@ -9,7 +9,7 @@ using BridgingIT.DevKit.Domain.Model;
 using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
-/// Initializes a new instance of the ActiveEntityBuilder class.
+/// Builds the provider and behavior registrations for one Active Entity type.
 /// </summary>
 /// <param name="services">The service collection for dependency injection.</param>
 /// <exception cref="ArgumentNullException">Thrown when services is null.</exception>
@@ -25,12 +25,14 @@ public class ActiveEntityBuilder<TEntity, TId>(IServiceCollection services)
     /// <summary>
     /// Gets the service collection for dependency injection.
     /// </summary>
+    /// <example><code>builder.Services.AddLogging();</code></example>
     public IServiceCollection Services { get; } = services ?? throw new ArgumentNullException(nameof(services));
 
     /// <summary>
     /// Gets the entity configurator for this builder.
     /// </summary>
-    public ActiveEntityConfigurator<TEntity, TId> Configurator { get; } = new ActiveEntityConfigurator<TEntity, TId>(services);
+    /// <example><code>builder.Configurator.UseInMemoryProvider();</code></example>
+    public ActiveEntityConfigurator<TEntity, TId> Configurator { get; } = CreateConfigurator(services);
 
     /// <summary>
     /// Sets the provider factory for the entity.
@@ -46,7 +48,7 @@ public class ActiveEntityBuilder<TEntity, TId>(IServiceCollection services)
     /// </example>
     public ActiveEntityBuilder<TEntity, TId> WithProvider(Func<IServiceProvider, IActiveEntityEntityProvider<TEntity, TId>> factory)
     {
-        this.Configurator.UseProviderFactory(sp => factory(sp));
+        this.Configurator.UseProviderFactory(factory);
         return this;
     }
 
@@ -82,14 +84,20 @@ public class ActiveEntityBuilder<TEntity, TId>(IServiceCollection services)
     /// <example>
     /// <code>
     /// var services = new ServiceCollection();
-    /// var builder = new ActiveEntityBuilder&lt;Order, OrderId&gt;(services)
-    ///     .WithInMemoryProvider()
-    ///     .WithBehavior&lt;ActiveEntityEntityLoggingBehavior&lt;Order&gt;&gt;();
+    /// var builder = services.AddActiveEntity&lt;Order, OrderId&gt;();
+    /// builder.Configurator.UseInMemoryProvider().AddLoggingBehavior();
     /// var configuredServices = builder.Build();
     /// </code>
     /// </example>
     public IServiceCollection Build()
     {
+        this.Configurator.Register();
         return this.Services;
+    }
+
+    private static ActiveEntityConfigurator<TEntity, TId> CreateConfigurator(IServiceCollection services)
+    {
+        ActiveEntityConfigurationBuilder.EnsureEntityAvailable(services, typeof(TEntity));
+        return new ActiveEntityConfigurator<TEntity, TId>(services);
     }
 }

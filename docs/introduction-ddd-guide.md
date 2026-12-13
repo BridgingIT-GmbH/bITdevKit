@@ -38,7 +38,8 @@ public class Customer : AuditableAggregateRoot<CustomerId>, IConcurrency
 
 The `[TypedEntityId<Guid>]` attribute automatically generates a strongly-typed `CustomerId` wrapper, preventing accidental mixing of different entity IDs. Private setters enforce encapsulation - state changes happen through methods that validate invariants.
 
-*Reference: [Domain features documentation](features-domain.md), [Domain Repositories](features-domain-repositories.md), and [Domain Policies](features-domain-policies.md)*
+See [Domain Aggregates](features-domain-aggregates.md) for root and child responsibilities,
+aggregate references, and consistency boundaries.
 
 ### Value Objects
 
@@ -108,18 +109,24 @@ public class CustomerStatus : Enumeration
 
     public string Description { get; private set; }
 
-    public static IEnumerable<CustomerStatus> GetAll() => GetAll<CustomerStatus>();
+    public static IEnumerable<CustomerStatus> GetAll() => Enumeration.GetAll<CustomerStatus>();
 }
 ```
 
-Smart enumerations can:
+Smart enumerations can store metadata such as `Description` and keep related behavior on the
+type. To branch on a named instance, use an equality guard in a switch expression.
 
-- Store additional properties like `Description`
-- Contain business logic methods
-- Be used in switch expressions like regular enums
-- Support polymorphic behavior through inheritance
+```csharp
+var action = customerStatus switch
+{
+    var status when status == CustomerStatus.Lead => "Review lead",
+    var status when status == CustomerStatus.Active => "Open account",
+    _ => "View history"
+};
+```
 
-*Reference: [Domain features documentation - Appendix A](features-domain.md), [Common Utilities](common-utilities.md), and [Common Serialization](common-serialization.md)*
+See [Smart Enumerations](common-smart-enumerations.md) for declaration and lookup rules and
+[Common Serialization](common-serialization.md#smart-enumerations) for JSON shapes.
 
 ### Strongly-Typed Entity IDs
 
@@ -154,7 +161,7 @@ Benefits of typed IDs:
 - Easy to refactor (change from Guid to int without affecting callers)
 - Better IDE support (autocomplete knows which IDs are valid)
 
-*Reference: [Domain features documentation - Appendix B](features-domain.md), [Common Serialization](common-serialization.md), and [Common Mapping](common-mapping.md)*
+See [Strongly Typed Entity IDs](features-domain-typedids.md) for generation, factories, and persistence.
 
 ### Domain Events
 
@@ -673,7 +680,8 @@ This introduction provides a foundation for understanding DDD in bITDevKit. To d
    - [Presentation endpoints](features-presentation-endpoints.md) - Endpoint composition and HTTP mapping
    - [Common mapping](common-mapping.md) - Mapping boundaries and DTO conversion
    - [Common serialization](common-serialization.md) - Shared JSON and serializer conventions
-   - [Common utilities](common-utilities.md) - Shared helper types such as smart enumerations and ambient time access
+   - [Smart enumerations](common-smart-enumerations.md) - Typed domain choices with stable IDs
+   - [Common utilities](common-utilities.md) - Shared helpers such as ambient time access
 
 3. **Read feature documentation**: Start with the [module guide](features-modules.md) and use the [documentation index](INDEX.md) to find the patterns used by each module.
 

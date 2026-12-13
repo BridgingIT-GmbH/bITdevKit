@@ -47,10 +47,10 @@ public sealed partial class StorageDimensionsMutationProofTests
         stored.Value.Dimensions["Approved"].Value.ShouldBe(true);
     }
 
-    /// <summary>Verifies that paging visits every key that compares equal under a case-insensitive SQL Server collation.</summary>
-    /// <example><code>await tests.DocumentPaging_WithCollationEquivalentKeys_ReturnsEveryKey();</code></example>
+    /// <summary>Verifies that case variants address the same document and both paging APIs return each distinct key once.</summary>
+    /// <example><code>await tests.DocumentPaging_WithCaseVariantKeys_ReturnsDistinctCanonicalKeys();</code></example>
     [Fact]
-    public async Task DocumentPaging_WithCollationEquivalentKeys_ReturnsEveryKey()
+    public async Task DocumentPaging_WithCaseVariantKeys_ReturnsDistinctCanonicalKeys()
     {
         await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
             .WithEnvironment("MSSQL_COLLATION", "SQL_Latin1_General_CP1_CI_AS")
@@ -59,12 +59,19 @@ public sealed partial class StorageDimensionsMutationProofTests
         await using var services = await CreateDocumentServicesAsync(sql.GetConnectionString(), "document_paging", pooled: false);
         var sut = new DocumentStoreClient<Receipt>(new EntityFrameworkDocumentStoreProvider<MutationContext>(
             services.GetRequiredService<IServiceScopeFactory>()), options: new DocumentStoreOptions { AllowFullScans = true });
-        DocumentKey[] keys = [new("Archive", "A"), new("Archive", "a"), new("archive", "A"), new("Archive", "B")];
-        foreach (var key in keys)
+        DocumentKey[] keyVariants = [new("Archive", "A"), new("Archive", "a"), new("archive", "A"), new("Archive", "B")];
+        for (var index = 0; index < keyVariants.Length; index++)
         {
-            var stored = await sut.UpsertAsync(key, new() { Amount = 1 }, new() { Dimensions = DocumentValues(("Approved", true)) });
+            var stored = await sut.UpsertAsync(keyVariants[index], new() { Amount = index + 1 }, new()
+            {
+                Dimensions = DocumentValues(("Approved", true))
+            });
             stored.IsSuccess.ShouldBeTrue(Errors(stored));
         }
+
+        var archived = await sut.GetAsync(new DocumentKey("ARCHIVE", "a"));
+        archived.IsSuccess.ShouldBeTrue(Errors(archived));
+        archived.Value.Value.Amount.ShouldBe(3);
 
         var approved = DocumentDimensionPredicate.Create("Approved", DocumentDimensionOperator.Equal, true).Value;
         var dimensionFilter = DocumentDimensionFilter.Where(approved);
@@ -72,7 +79,7 @@ public sealed partial class StorageDimensionsMutationProofTests
         var found = new List<DocumentKey>();
         string listToken = null;
         string findToken = null;
-        for (var page = 0; page < keys.Length; page++)
+        for (var page = 0; page < keyVariants.Length; page++)
         {
             if (page == 0 || listToken is not null)
             {
@@ -91,7 +98,8 @@ public sealed partial class StorageDimensionsMutationProofTests
             }
         }
 
-        listed.ShouldBe(keys, ignoreOrder: true);
+        DocumentKey[] expectedKeys = [new("archive", "a"), new("archive", "b")];
+        listed.ShouldBe(expectedKeys, ignoreOrder: true);
         found.ShouldBe(listed);
         listToken.ShouldBeNull();
         findToken.ShouldBeNull();

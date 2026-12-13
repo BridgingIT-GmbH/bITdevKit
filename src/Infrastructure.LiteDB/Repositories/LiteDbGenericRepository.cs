@@ -27,8 +27,8 @@ public class LiteDbGenericRepository<TEntity>(ILiteDbRepositoryOptions options)
         (await this.UpsertAsync(entity, cancellationToken).ConfigureAwait(false)).entity;
 
     /// <inheritdoc />
-    public virtual async Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default) =>
-        (await this.UpsertAsync(entity, cancellationToken).ConfigureAwait(false)).entity;
+    public virtual Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default) =>
+        this.Store.ExecuteAsync(db => this.Store.Update(db, entity), true, cancellationToken);
 
     /// <inheritdoc />
     public virtual Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(TEntity entity, CancellationToken cancellationToken = default) =>

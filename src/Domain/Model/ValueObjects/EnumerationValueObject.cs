@@ -13,6 +13,9 @@ using System.Reflection;
 /// </summary>
 /// <typeparam name="TEnumeration">The enumeration type.</typeparam>
 /// <typeparam name="TKey">The key type.</typeparam>
+/// <remarks>DevKit JSON reads resolve the key through Create and return a declared member.</remarks>
+/// <example><code>var status = OrderStatus.Create(1);</code></example>
+[JsonFactory(nameof(Key))]
 public abstract class EnumerationValueObject<TEnumeration, TKey> : ValueObject
     where TEnumeration : EnumerationValueObject<TEnumeration, TKey>
     where TKey : struct
@@ -206,6 +209,9 @@ public abstract class EnumerationValueObject<TEnumeration, TKey> : ValueObject
 /// Represents enumeration value object.
 /// </summary>
 /// <typeparam name="TEnumeration">The enumeration type.</typeparam>
+/// <remarks>DevKit JSON reads resolve the key through FromKey and return a declared member.</remarks>
+/// <example><code>var status = OrderStatus.FromKey("Submitted");</code></example>
+[JsonFactory(nameof(Key), MethodName = nameof(FromKey))]
 public abstract class EnumerationValueObject<TEnumeration> : ValueObject
     where TEnumeration : EnumerationValueObject<TEnumeration>
 {

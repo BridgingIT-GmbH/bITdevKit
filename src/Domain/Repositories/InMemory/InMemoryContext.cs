@@ -8,13 +8,28 @@ namespace BridgingIT.DevKit.Domain.Repositories;
 using System.Collections.Concurrent;
 
 /// <summary>
-/// Represents in memory context.
+/// Stores entities in memory by ID.
 /// </summary>
 /// <typeparam name="TEntity">The entity type.</typeparam>
+/// <example><code>var context = new InMemoryContext&lt;Customer&gt;();</code></example>
 public class InMemoryContext<TEntity>
     where TEntity : class, IEntity
 {
-    private readonly ConcurrentDictionary<object, TEntity> entities = [];
+    private readonly object gate = new();
+    private ConcurrentDictionary<object, TEntity> entities = [];
+    private long revision;
+
+    internal object GetGate() => this.gate;
+
+    internal long GetRevision() => this.revision;
+
+    internal InMemoryContext<TEntity> CreateSnapshot() => new(this.entities.Values);
+
+    internal void Publish(InMemoryContext<TEntity> snapshot)
+    {
+        this.entities = snapshot.entities;
+        this.revision++;
+    }
 
     /// <summary>
     /// Initializes a new instance of the <c>InMemoryContext</c> class.
@@ -51,7 +66,17 @@ public class InMemoryContext<TEntity>
     /// <summary>
     /// Gets the entities.
     /// </summary>
-    public ICollection<TEntity> Entities => this.entities.Values;
+    /// <example><code>var stored = context.Entities;</code></example>
+    public ICollection<TEntity> Entities
+    {
+        get
+        {
+            lock (this.gate)
+            {
+                return this.entities.Values;
+            }
+        }
+    }
 
     /// <summary>
     /// Executes the try add operation.
@@ -65,7 +90,13 @@ public class InMemoryContext<TEntity>
             return false;
         }
 
-        return this.entities.TryAdd(entity.Id, entity);
+        lock (this.gate)
+        {
+            var added = this.entities.TryAdd(entity.Id, entity);
+            if (added) { this.revision++; }
+
+            return added;
+        }
     }
 
     /// <summary>
@@ -83,7 +114,10 @@ public class InMemoryContext<TEntity>
             return false;
         }
 
-        return this.entities.TryGetValue(id, out entity);
+        lock (this.gate)
+        {
+            return this.entities.TryGetValue(id, out entity);
+        }
     }
 
     /// <summary>
@@ -101,7 +135,13 @@ public class InMemoryContext<TEntity>
             return false;
         }
 
-        return this.entities.TryRemove(id, out entity);
+        lock (this.gate)
+        {
+            var removed = this.entities.TryRemove(id, out entity);
+            if (removed) { this.revision++; }
+
+            return removed;
+        }
     }
 
     /// <summary>
@@ -111,12 +151,18 @@ public class InMemoryContext<TEntity>
     /// <returns><see langword="true"/> when the condition is met; otherwise, <see langword="false"/>.</returns>
     public bool TryUpdate(TEntity entity)
     {
-        if (entity is null || !this.entities.TryGetValue(entity.Id, out entity))
+        lock (this.gate)
         {
-            return false;
-        }
+            if (entity is null || !this.entities.TryGetValue(entity.Id, out var existing))
+            {
+                return false;
+            }
 
-        return this.entities.TryUpdate(entity.Id, entity, this.entities[entity.Id]);
+            var updated = this.entities.TryUpdate(entity.Id, entity, existing);
+            if (updated) { this.revision++; }
+
+            return updated;
+        }
     }
 
     /// <summary>
@@ -124,6 +170,10 @@ public class InMemoryContext<TEntity>
     /// </summary>
     public void Clear()
     {
-        this.entities.Clear();
+        lock (this.gate)
+        {
+            this.entities.Clear();
+            this.revision++;
+        }
     }
 }

@@ -62,6 +62,7 @@ BenchmarkDotNet.Artifacts/
 /benchmarks/**/*.json
 /benchmarks/**/collections/
 /benchmarks/**/evidence/
+/benchmarks/**/measurements/
 /benchmarks/**/results/
 # Local verification helpers
 /tests/Presentation.UnitTests/Web/Client/AppState/verify-appstate-package.*

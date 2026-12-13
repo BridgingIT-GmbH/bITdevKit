@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <GenerateProgramFile>false</GenerateProgramFile>
         <AssemblyName>BridgingIT.DevKit.Infrastructure.IntegrationTests</AssemblyName>
         <RootNamespace>BridgingIT.DevKit.Infrastructure.IntegrationTests</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -18,6 +20,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="../Shared/Domain/AuditStatePersistenceContractTests.cs" Link="EntityFramework/DomainModel/Shared/AuditStatePersistenceContractTests.cs" />
         <Using Include="BridgingIT.DevKit.Common" />
         <Using Include="Bogus" />
         <Using Include="Bogus.DataSets" />
@@ -97,5 +100,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../Shared/Storage/DocumentStoreConcurrencyContractTests.cs" Link="Storage/DocumentStoreConcurrencyContractTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Domain.UnitTests/Domain/Model/Catalog/CatalogItem.cs;../Domain.UnitTests/Domain/Model/Catalog/CatalogItemId.cs;../Domain.UnitTests/Domain/Model/Catalog/Sku.cs" Link="EntityFramework/DomainModel/Reference/%(Filename)%(Extension)" />
+    <Compile Include="../Domain.UnitTests/Domain/Model/Inventory/Stock.cs;../Domain.UnitTests/Domain/Model/Inventory/StockOnHand.cs" Link="EntityFramework/DomainModel/Reference/%(Filename)%(Extension)" />
+    <Compile Include="../Domain.UnitTests/Domain/Model/Purchasing/PurchaseOrder.cs;../Domain.UnitTests/Domain/Model/Purchasing/PurchaseOrderTypes.cs;../Domain.UnitTests/Domain/Model/Purchasing/PurchaseOrderArrangements.cs;../Domain.UnitTests/Domain/Model/Purchasing/PurchasingServices.cs;../Domain.UnitTests/Domain/Model/Purchasing/Supplier.cs" Link="EntityFramework/DomainModel/Reference/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

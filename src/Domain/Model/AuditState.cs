@@ -11,8 +11,44 @@ using System.Globalization;
 ///     Represents an audit state which captures the creation, update, deactivation, and deletion details
 ///     of an entity. This includes timestamps, user information, descriptions, and reasons for changes.
 /// </summary>
+/// <example><code>var before = customer.AuditState.Copy();</code></example>
 public class AuditState
 {
+    /// <summary>Copies the audit values so an operation can restore them after a rollback.</summary>
+    /// <example><code>var before = customer.AuditState.Copy();</code></example>
+    public AuditState Copy()
+    {
+        var copy = (AuditState)this.MemberwiseClone();
+        copy.UpdatedReasons = this.UpdatedReasons?.ToArray();
+        copy.DeactivatedReasons = this.DeactivatedReasons?.ToArray();
+        return copy;
+    }
+
+    /// <summary>Restores all audit values in place, preserving the reference tracked by persistence.</summary>
+    /// <param name="snapshot">The audit state captured before the failed operation.</param>
+    /// <example><code>customer.AuditState.RestoreFrom(before);</code></example>
+    public void RestoreFrom(AuditState snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        this.CreatedBy = snapshot.CreatedBy;
+        this.CreatedDate = snapshot.CreatedDate;
+        this.CreatedDescription = snapshot.CreatedDescription;
+        this.UpdatedBy = snapshot.UpdatedBy;
+        this.UpdatedDate = snapshot.UpdatedDate;
+        this.UpdatedDescription = snapshot.UpdatedDescription;
+        this.UpdatedReasons = snapshot.UpdatedReasons?.ToArray();
+        this.Deactivated = snapshot.Deactivated;
+        this.DeactivatedBy = snapshot.DeactivatedBy;
+        this.DeactivatedDate = snapshot.DeactivatedDate;
+        this.DeactivatedDescription = snapshot.DeactivatedDescription;
+        this.DeactivatedReasons = snapshot.DeactivatedReasons?.ToArray();
+        this.Deleted = snapshot.Deleted;
+        this.DeletedBy = snapshot.DeletedBy;
+        this.DeletedDate = snapshot.DeletedDate;
+        this.DeletedDescription = snapshot.DeletedDescription;
+        this.DeletedReason = snapshot.DeletedReason;
+    }
+
     /// <summary>
     ///     Gets the identity of the user who created this entity.
     /// </summary>
@@ -168,6 +204,16 @@ public class AuditState
         {
             this.CreatedDescription = description;
         }
+    }
+
+    /// <summary>Copies the creation metadata from the stored audit state before an update.</summary>
+    /// <example><code>entry.AuditState.PreserveCreationFrom(storedEntry.AuditState);</code></example>
+    public void PreserveCreationFrom(AuditState stored)
+    {
+        ArgumentNullException.ThrowIfNull(stored);
+        this.CreatedDate = stored.CreatedDate;
+        this.CreatedBy = stored.CreatedBy;
+        this.CreatedDescription = stored.CreatedDescription;
     }
 
     /// <summary>

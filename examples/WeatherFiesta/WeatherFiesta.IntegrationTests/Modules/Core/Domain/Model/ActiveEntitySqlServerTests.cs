@@ -9,12 +9,12 @@ using BridgingIT.DevKit.Domain.Repositories;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests;
-using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 using Microsoft.Data.SqlClient;
 
 /// <summary>
 /// SQL Server-backed integration tests for ActiveEntity persistence across WeatherFiesta domain entities.
 /// </summary>
+/// <example><code>await tests.UserCity_InsertUpdateSoftDeleteAndReactivate_PersistsAuditAndOrderingState();</code></example>
 [Collection(WeatherFiestaSqlServerCollection.Name)]
 public sealed class ActiveEntitySqlServerTests(WeatherFiestaSqlServerFixture fixture)
 {
@@ -56,6 +56,8 @@ public sealed class ActiveEntitySqlServerTests(WeatherFiestaSqlServerFixture fix
         persisted.Elevation.ShouldBe(15m);
     }
 
+    /// <summary>Verifies that ActiveEntity hides a deleted city subscription and that reactivation preserves its identity and order.</summary>
+    /// <example><code>await tests.UserCity_InsertUpdateSoftDeleteAndReactivate_PersistsAuditAndOrderingState();</code></example>
     [Fact]
     public async Task UserCity_InsertUpdateSoftDeleteAndReactivate_PersistsAuditAndOrderingState()
     {
@@ -66,13 +68,14 @@ public sealed class ActiveEntitySqlServerTests(WeatherFiestaSqlServerFixture fix
 
         // Act - insert and update ordering flags
         var insertResult = await userCity.InsertAsync();
+        insertResult.IsSuccess.ShouldBeTrue(string.Join("; ", insertResult.Errors.Select(e => e.Message)));
         var foundResult = await UserCity.FindOneAsync(new UserCityByUserAndCitySpecification(TestData.TestUserId, city.Id));
+        foundResult.IsSuccess.ShouldBeTrue(string.Join("; ", foundResult.Errors.Select(e => e.Message)));
         foundResult.Value.SetPrimary(false);
         foundResult.Value.SetDisplayOrder(5);
         var updateResult = await foundResult.Value.UpdateAsync();
 
         // Assert - update persisted
-        insertResult.IsSuccess.ShouldBeTrue(string.Join("; ", insertResult.Errors.Select(e => e.Message)));
         updateResult.IsSuccess.ShouldBeTrue(string.Join("; ", updateResult.Errors.Select(e => e.Message)));
         using (var scope = serviceProvider.CreateScope())
         {
@@ -82,27 +85,39 @@ public sealed class ActiveEntitySqlServerTests(WeatherFiestaSqlServerFixture fix
             persisted.DisplayOrder.ShouldBe(5);
         }
 
-        // Act - soft delete filters active spec, including-deleted spec still finds it
+        // Act - a regular ActiveEntity read hides the soft-deleted row.
         foundResult.Value.SoftDelete("test");
         var softDeleteResult = await foundResult.Value.UpdateAsync();
         var activeSubscriptions = await UserCity.FindAllAsync(new UserCitiesByUserSpecification(TestData.TestUserId));
-        var deletedResult = await UserCity.FindOneAsync(new UserCityByUserAndCityIncludingDeletedSpecification(TestData.TestUserId, city.Id));
+        var lookup = new UserCityByUserAndCityIncludingDeletedSpecification(TestData.TestUserId, city.Id);
+        var hidden = await UserCity.FindOneAsync(lookup);
 
         // Assert - soft delete persisted and query filters respect it
         softDeleteResult.IsSuccess.ShouldBeTrue(string.Join("; ", softDeleteResult.Errors.Select(e => e.Message)));
+        activeSubscriptions.IsSuccess.ShouldBeTrue();
         activeSubscriptions.Value.ShouldBeEmpty();
-        deletedResult.Value.AuditState.IsDeleted().ShouldBeTrue();
+        hidden.HasError<NotFoundError>().ShouldBeTrue();
 
-        // Act - reactivate and persist again
+        // Act - the reactivation path deliberately loads the retained row.
+        await using var reactivationScope = serviceProvider.CreateAsyncScope();
+        var subscriptions = reactivationScope.ServiceProvider.GetRequiredService<IGenericRepository<UserCity>>();
+        var deletedResult = await subscriptions.FindOneResultAsync(lookup);
+        deletedResult.IsSuccess.ShouldBeTrue();
+        deletedResult.Value.AuditState.IsDeleted().ShouldBeTrue();
+        var deletedVersion = deletedResult.Value.ConcurrencyVersion;
         deletedResult.Value.Reactivate();
         deletedResult.Value.SetPrimary(true);
-        var reactivateResult = await deletedResult.Value.UpdateAsync();
+        var reactivateResult = await subscriptions.UpdateResultAsync(deletedResult.Value);
 
         // Assert
         reactivateResult.IsSuccess.ShouldBeTrue(string.Join("; ", reactivateResult.Errors.Select(e => e.Message)));
         var reactivated = await UserCity.FindOneAsync(new UserCityByUserAndCitySpecification(TestData.TestUserId, city.Id));
+        reactivated.IsSuccess.ShouldBeTrue();
+        reactivated.Value.Id.ShouldBe(userCity.Id);
         reactivated.Value.AuditState.IsDeleted().ShouldBeFalse();
         reactivated.Value.IsPrimary.ShouldBeTrue();
+        reactivated.Value.DisplayOrder.ShouldBe(5);
+        reactivated.Value.ConcurrencyVersion.ShouldNotBe(deletedVersion);
     }
 
     [Fact]
@@ -350,8 +365,7 @@ public sealed class ActiveEntitySqlServerTests(WeatherFiestaSqlServerFixture fix
 
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddDbContext<CoreDbContext>(options => options.UseSqlServer(connectionString));
-        services.AddActiveEntities();
+        WeatherFiestaApplicationTestHost.RegisterCoreModule(services, connectionString);
 
         var serviceProvider = services.BuildServiceProvider();
         ActiveEntityConfigurator.SetGlobalServiceProvider(serviceProvider);

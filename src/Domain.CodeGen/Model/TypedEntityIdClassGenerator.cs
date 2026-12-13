@@ -12,17 +12,29 @@ using Microsoft.CodeAnalysis.Text;
 
 /// <summary>
 ///     A source generator that generates strongly-typed entity ID classes based on a specified attribute.
-///     This generator scans the syntax trees of the compilation for classes that have attributes
-///     starting with "TypedEntityId", generates ID classes for those entities, and adds them as sources.
+///     Uses the DevKit TypedEntityId attribute to generate an ID and its JSON converter.
 /// </summary>
+/// <example><code>[TypedEntityId&lt;Guid&gt;] public class Ticket : Entity&lt;TicketId&gt; { }</code></example>
 #pragma warning disable RS1035 // Do not use APIs banned for analyzers
 #pragma warning disable RS1036 // Specify analyzer banned API enforcement setting
 #pragma warning disable RS1042 // Implementations of this interface are not allowed
 #pragma warning disable RS1038 // Compiler extensions should be implemented in assemblies with compiler-provided references
+#pragma warning disable RS2008 // Generator diagnostics ship with the DevKit package
 [Generator]
 public class TypedEntityIdClassGenerator : ISourceGenerator
-
 {
+    private static readonly DiagnosticDescriptor InvalidBacking = new("BDKID001", "Unsupported typed ID backing",
+        "'{0}' is not a supported typed ID backing. Use Guid, int, long, or string.",
+        "TypedEntityId", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
+    private static readonly DiagnosticDescriptor InvalidTarget = new("BDKID002", "Unsupported typed ID target",
+        "'{0}' must be a non-generic class. An annotated ID declaration must also be top-level and partial.",
+        "TypedEntityId", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
+    private static readonly DiagnosticDescriptor DuplicateId = new("BDKID003", "Generated typed ID collision",
+        "The annotated class would generate an ID that is already generated as '{0}'",
+        "TypedEntityId", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
     /// <summary>
     ///     Executes the source generation process for generating strongly-typed entity ID classes
     ///     based on specified attributes.
@@ -35,29 +47,57 @@ public class TypedEntityIdClassGenerator : ISourceGenerator
     {
         var compilation = context.Compilation;
 
-        var classesWithAttribute = compilation.SyntaxTrees.SelectMany(st => st.GetRoot().DescendantNodes())
-            .OfType<ClassDeclarationSyntax>()
-            .Where(cds => cds.AttributeLists
-                .SelectMany(al => al.Attributes)
-                .Any(a => a.Name.ToString().StartsWith("TypedEntityId")))
-            .ToList();
+        var attributeType = compilation.GetTypeByMetadataName("BridgingIT.DevKit.Domain.Model.TypedEntityIdAttribute`1");
+        if (attributeType is null)
+        {
+            return;
+        }
 
+        var classesWithAttribute = compilation.SyntaxTrees.SelectMany(tree => tree.GetRoot(context.CancellationToken).DescendantNodes())
+            .OfType<TypeDeclarationSyntax>()
+            .Where(declaration => declaration.AttributeLists.Count > 0);
+
+        var generated = new HashSet<ISymbol>(SymbolEqualityComparer.Default);
+        var hintNames = new HashSet<string>();
         foreach (var classDeclaration in classesWithAttribute)
         {
             var semanticModel = compilation.GetSemanticModel(classDeclaration.SyntaxTree);
-            var classSymbol = semanticModel.GetDeclaredSymbol(classDeclaration);
-            if (classSymbol != null)
+            var classSymbol = semanticModel.GetDeclaredSymbol(classDeclaration, context.CancellationToken);
+            if (classSymbol != null && generated.Add(classSymbol))
             {
                 var attribute = classSymbol.GetAttributes()
-                    .FirstOrDefault(ad => ad.AttributeClass.Name.StartsWith("TypedEntityId"));
+                    .FirstOrDefault(attribute => SymbolEqualityComparer.Default.Equals(attribute.AttributeClass?.OriginalDefinition, attributeType));
                 if (attribute != null)
                 {
                     var underlyingType = attribute.AttributeClass.TypeArguments.First();
-                    var generatedCode = GenerateIdClassCode(classSymbol, underlyingType);
-                    var fileName = classSymbol.Name.EndsWith("Id")
-                        ? $"{classSymbol.Name}.g.cs"
-                        : $"{classSymbol.Name}Id.g.cs";
-                    context.AddSource(fileName, SourceText.From(generatedCode, Encoding.UTF8));
+                    var location = attribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken).GetLocation() ?? classDeclaration.Identifier.GetLocation();
+                    if (underlyingType.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_String)
+                        && underlyingType.ToDisplayString() != "System.Guid")
+                    {
+                        context.ReportDiagnostic(Diagnostic.Create(InvalidBacking, location, underlyingType.ToDisplayString()));
+                        continue;
+                    }
+
+                    var isId = classSymbol.Name.EndsWith("Id", StringComparison.Ordinal);
+                    if (classDeclaration is not ClassDeclarationSyntax || classSymbol.IsGenericType
+                        || classDeclaration.Modifiers.Any(SyntaxKind.FileKeyword)
+                        || (isId && (classSymbol.ContainingType is not null || !classDeclaration.Modifiers.Any(SyntaxKind.PartialKeyword))))
+                    {
+                        context.ReportDiagnostic(Diagnostic.Create(InvalidTarget, location, classSymbol.Name));
+                        continue;
+                    }
+
+                    var fileName = $"{GetGeneratedIdName(classSymbol.Name)}.g.cs";
+                    var hintName = classSymbol.ContainingNamespace.IsGlobalNamespace
+                        ? fileName
+                        : $"{classSymbol.ContainingNamespace.ToDisplayString()}.{fileName}";
+                    if (!hintNames.Add(hintName))
+                    {
+                        context.ReportDiagnostic(Diagnostic.Create(DuplicateId, location, hintName));
+                        continue;
+                    }
+
+                    context.AddSource(hintName, SourceText.From(GenerateIdClassCode(classSymbol, underlyingType), Encoding.UTF8));
                 }
             }
         }
@@ -72,20 +112,35 @@ public class TypedEntityIdClassGenerator : ISourceGenerator
         // No initialization required
     }
 
+    /// <summary>Gets the typed ID class name generated for an annotated model.</summary>
+    /// <example><code>var name = TypedEntityIdClassGenerator.GetGeneratedIdName("Customer");</code></example>
+    public static string GetGeneratedIdName(string modelName) =>
+        modelName.EndsWith("Id", StringComparison.Ordinal) ? modelName : $"{modelName}Id";
+
     private static string GenerateIdClassCode(INamedTypeSymbol entityType, ITypeSymbol underlyingType)
     {
-        var className = entityType.Name.EndsWith("Id") ? entityType.Name : $"{entityType.Name}Id";
-        var namespaceName = entityType.ContainingNamespace.ToDisplayString();
+        var className = GetGeneratedIdName(entityType.Name);
+        var namespaceDeclaration = entityType.ContainingNamespace.IsGlobalNamespace
+            ? string.Empty
+            : $"namespace {entityType.ContainingNamespace.ToDisplayString()};";
         var typeName = underlyingType.Name;
 
         var createMethod = GetCreateMethod(underlyingType, className);
         var parseMethod = GetParseMethod(underlyingType, className);
         var converterClass = GenerateJsonConverterClass(className, underlyingType);
+        var isString = underlyingType.SpecialType == SpecialType.System_String;
+        var stringConversions = isString ? string.Empty : $@"
+        public static implicit operator string({className} id) => id?.Value.ToString();
+        public static implicit operator {className}(string id) => Create(id);";
+        var primitiveFactory = isString ? string.Empty : $@"
+        public static {className} Create({typeName} id)
+        {{
+            return new {className}(id);
+        }}";
 
         return $@"
 // <auto-generated />
-namespace {namespaceName}
-{{
+{namespaceDeclaration}
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
@@ -112,16 +167,11 @@ namespace {namespaceName}
         public bool IsEmpty => this.Value{GetIsEmptyCheck(underlyingType)};
 
         public static implicit operator {typeName}({className} id) => id?.Value ?? default;
-        public static implicit operator string({className} id) => id?.Value.ToString();
         public static implicit operator {className}({typeName} id) => Create(id);
-        public static implicit operator {className}(string id) => Create(id);
+        {stringConversions}
 
         {createMethod}
-
-        public static {className} Create({typeName} id)
-        {{
-            return new {className}(id);
-        }}
+        {primitiveFactory}
 
         {parseMethod}
 
@@ -132,7 +182,7 @@ namespace {namespaceName}
     }}
 
     {converterClass}
-}}";
+";
     }
 
     private static string GetCreateMethod(ITypeSymbol underlyingType, string className)

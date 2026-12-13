@@ -109,22 +109,12 @@ public class EntityBulkInserterOutboxDomainEventBehavior<TEntity, TContext> : IE
 
             if (!ownsTransaction)
             {
+                EntityFrameworkActiveEntityTransaction.Current(this.context)?.OnCommitted(() => this.NotifyCommitted(projections));
                 return result;
             }
 
             await transaction.CommitAsync(cancellationToken).AnyContext();
-            foreach (var entity in items)
-            {
-                entity.DomainEvents.Clear();
-            }
-
-            if (this.options.ProcessingMode == OutboxDomainEventProcessMode.Immediate)
-            {
-                foreach (var projection in projections)
-                {
-                    this.eventQueue?.Enqueue(projection.OutboxEvent.EventId);
-                }
-            }
+            this.NotifyCommitted(projections);
 
             return result;
         }
@@ -152,6 +142,26 @@ public class EntityBulkInserterOutboxDomainEventBehavior<TEntity, TContext> : IE
             if (ownsTransaction && openedConnection)
             {
                 await this.context.Database.CloseConnectionAsync().AnyContext();
+            }
+        }
+    }
+
+    private void NotifyCommitted(IReadOnlyList<OutboxDomainEventProjection> projections)
+    {
+        foreach (var group in projections.GroupBy<OutboxDomainEventProjection, IAggregateRoot>(p => p.Aggregate, ReferenceEqualityComparer.Instance))
+        {
+            var staged = group.Select(p => p.DomainEvent.EventId).ToHashSet();
+            var events = group.Key.DomainEvents;
+            var unstaged = events.GetAll().Where(e => !staged.Contains(e.EventId)).ToArray();
+            events.Clear();
+            events.Register(unstaged);
+        }
+
+        if (this.options.ProcessingMode == OutboxDomainEventProcessMode.Immediate)
+        {
+            foreach (var projection in projections)
+            {
+                this.eventQueue?.Enqueue(projection.OutboxEvent.EventId);
             }
         }
     }

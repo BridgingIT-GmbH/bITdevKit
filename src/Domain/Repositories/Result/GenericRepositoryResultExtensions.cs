@@ -85,6 +85,10 @@ public static class GenericRepositoryResultExtensions
             var updatedEntity = await source.UpdateAsync(entity, cancellationToken).AnyContext();
             return Result<TEntity>.Success(updatedEntity);
         }
+        catch (ResultException ex) when (ex.Result is { } result)
+        {
+            return Result<TEntity>.Failure(result);
+        }
         catch (Exception cex) when (cex.IsConcurrencyException())
         {
             return Result<TEntity>.Failure(cex.GetFullMessage(), new ConcurrencyError() { EntityType = typeof(TEntity).Name, EntityId = entity.Id?.ToString() });
@@ -113,6 +117,10 @@ public static class GenericRepositoryResultExtensions
         {
             var (upsertedEntity, action) = await source.UpsertAsync(entity, cancellationToken).AnyContext();
             return Result<(TEntity, RepositoryActionResult)>.Success((upsertedEntity, action));
+        }
+        catch (ResultException ex) when (ex.Result is { } result)
+        {
+            return Result<(TEntity, RepositoryActionResult)>.Failure(result);
         }
         catch (Exception cex) when (cex.IsConcurrencyException())
         {

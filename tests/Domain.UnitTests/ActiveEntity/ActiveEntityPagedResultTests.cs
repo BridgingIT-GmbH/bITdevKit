@@ -8,8 +8,69 @@ namespace BridgingIT.DevKit.Domain.UnitTests.ActiveEntity;
 using System.Linq.Expressions;
 using BridgingIT.DevKit.Domain.Repositories;
 
+/// <summary>Verifies ActiveEntity pagination at the provider boundary.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~ActiveEntityPagedResultTests</code></example>
 public class ActiveEntityPagedResultTests
 {
+    /// <summary>Rejects an overflowing fluent page before resolving provider reads or hooks.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~FluentFilterModel_Overflow</code></example>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(10)]
+    public async Task FluentFilterModel_Overflow_FailsBeforeProviderAndBehaviors(int pageSize)
+    {
+        var provider = Substitute.For<IActiveEntityEntityProvider<QueryLedgerEntry, int>>();
+        var behavior = Substitute.For<IActiveEntityBehavior<QueryLedgerEntry>>();
+        var ctx = new ActiveEntityContext<QueryLedgerEntry, int>(provider, [behavior]);
+        var sut = QueryLedgerEntry.Query(ctx).Apply(new FilterModel { Page = int.MaxValue, PageSize = pageSize });
+
+        IResult[] results = [await sut.ToPagedListAsync(), await sut.ToPagedIdsAsync(), await sut.ProjectAllPagedAsync(e => e.Id)];
+        foreach (var result in results)
+        {
+            result.IsFailure.ShouldBeTrue();
+            result.Errors.OfType<ExceptionError>().Single().Exception.ShouldBeOfType<OverflowException>();
+        }
+
+        provider.ReceivedCalls().ShouldBeEmpty();
+        behavior.ReceivedCalls().ShouldBeEmpty();
+    }
+
+    /// <summary>Checks model page defaults, explicit overrides and the selected context's cancellation token.</summary>
+    /// <example><code>dotnet test --filter FullyQualifiedName~FluentFilterModel_Ids_UseWindowAndCancellation</code></example>
+    [Fact]
+    public async Task FluentFilterModel_Ids_UseWindowAndCancellation()
+    {
+        var provider = Substitute.For<IActiveEntityEntityProvider<QueryLedgerEntry, int>>();
+        var behavior = Substitute.For<IActiveEntityBehavior<QueryLedgerEntry>>();
+        using var cancellation = new CancellationTokenSource();
+        var ct = cancellation.Token;
+        behavior.BeforeFindAllIdsAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Any<IFindOptions<QueryLedgerEntry>>(), ct).Returns(Result.Success());
+        behavior.BeforeFindAllIdsPagedAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Any<IFindOptions<QueryLedgerEntry>>(), ct).Returns(Result.Success());
+        provider.FindAllIdsAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Any<IFindOptions<QueryLedgerEntry>>(), ct).Returns(Result<IEnumerable<int>>.Success([]));
+        provider.FindAllIdsPagedAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Any<IFindOptions<QueryLedgerEntry>>(), ct).Returns(ResultPaged<int>.Success([]));
+        var ctx = new ActiveEntityContext<QueryLedgerEntry, int>(provider, [behavior]);
+        var filter = new FilterModel { Page = 2, PageSize = 0 };
+        var sut = QueryLedgerEntry.Query(ctx).Skip(1).Take(1).Apply(filter);
+        filter.Page = 7;
+
+        await sut.ToIdsAsync(ct);
+        await sut.ToPagedIdsAsync(ct);
+        await sut.Take(2).ToPagedIdsAsync(ct);
+
+        await provider.Received(1).FindAllIdsAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Is<IFindOptions<QueryLedgerEntry>>(o => o.Skip == null && o.Take == null), ct);
+        await provider.Received(1).FindAllIdsPagedAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Is<IFindOptions<QueryLedgerEntry>>(o => o.Skip == 10 && o.Take == 10), ct);
+        await provider.Received(1).FindAllIdsPagedAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Is<IFindOptions<QueryLedgerEntry>>(o => o.Skip == 10 && o.Take == 2), ct);
+        await behavior.Received(1).BeforeFindAllIdsAsync(Arg.Any<IEnumerable<ISpecification<QueryLedgerEntry>>>(),
+            Arg.Any<IFindOptions<QueryLedgerEntry>>(), ct);
+    }
+
     [Theory]
     [InlineData(int.MaxValue, 10)]
     [InlineData(int.MaxValue, 0)]

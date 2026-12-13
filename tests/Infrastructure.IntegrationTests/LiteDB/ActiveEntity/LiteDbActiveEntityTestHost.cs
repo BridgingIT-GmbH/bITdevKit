@@ -45,6 +45,7 @@ public sealed class LiteDbActiveEntityTestHost : IAsyncDisposable
             configuration.For<IntegerLedgerEntry, IntegerLedgerEntryId>().UseLiteDbProvider();
             configuration.For<LongLedgerEntry, LongLedgerEntryId>().UseLiteDbProvider();
             configuration.For<StringLedgerEntry, StringLedgerEntryId>().UseLiteDbProvider();
+            configuration.For<HandwrittenStringLedgerEntry, HandwrittenStringLedgerEntryId>().UseLiteDbProvider();
             configuration.For<LedgerItem<Guid>, Guid>().UseLiteDbProvider(options => options.CollectionName = "references");
             configuration.For<LedgerItem<int>, int>().UseLiteDbProvider();
             configuration.For<LedgerItem<long>, long>().UseLiteDbProvider();

@@ -12,6 +12,7 @@ using Microsoft.Data.SqlClient;
 /// Direct command handler tests using IRequester.SendAsync with SQL Server EF Core.
 /// Tests the full pipeline (validation, retry, timeout, transactions) without HTTP.
 /// </summary>
+/// <example><code>await tests.CityCreateCommand_WithDeletedSubscription_ReusesExistingRow();</code></example>
 [Trait("Category", "Integration")]
 [Collection(WeatherFiestaSqlServerCollection.Name)]
 public class ApplicationCommandTests : IAsyncLifetime
@@ -75,6 +76,41 @@ public class ApplicationCommandTests : IAsyncLifetime
         result.IsSuccess.ShouldBeTrue();
         result.Value.ShouldNotBeNull();
         result.Value.Name.ShouldBe("Amsterdam");
+    }
+
+    /// <summary>Verifies that adding a previously removed city restores the user's subscription and preserves its order.</summary>
+    /// <example><code>await tests.CityCreateCommand_WithDeletedSubscription_ReusesExistingRow();</code></example>
+    [Fact]
+    public async Task CityCreateCommand_WithDeletedSubscription_ReusesExistingRow()
+    {
+        // Arrange
+        var cityId = CityId.Create(TestData.LondonCityGuid);
+        var subscriptionId = UserCityId.Create(TestData.LondonSubscriptionGuid);
+        await using (var scope = this.testHost.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+            var subscription = await db.UserCities.SingleAsync(c => c.Id == subscriptionId);
+            subscription.SetDisplayOrder(4);
+            subscription.SoftDelete();
+            await db.SaveChangesAsync();
+        }
+
+        this.testHost.GeocodingClient
+            .SearchCityAsync("London", "GB", Arg.Any<CancellationToken>())
+            .Returns(new GeocodingResultModel { ExternalId = 2643743 });
+        var command = new CityCreateCommand { Model = new() { Name = "London", CountryCode = "GB" } };
+
+        // Act
+        var result = await this.requester.SendAsync(command);
+
+        // Assert
+        result.IsSuccess.ShouldBeTrue(string.Join("; ", result.Errors.Select(e => e.Message)));
+        await using var verification = this.testHost.Services.CreateAsyncScope();
+        var context = verification.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var restored = await context.UserCities.SingleAsync(c => c.UserId == TestData.TestUserId && c.CityId == cityId);
+        restored.Id.ShouldBe(subscriptionId);
+        restored.Deleted.ShouldBe((bool?)false);
+        restored.DisplayOrder.ShouldBe(4);
     }
 
     [Fact]

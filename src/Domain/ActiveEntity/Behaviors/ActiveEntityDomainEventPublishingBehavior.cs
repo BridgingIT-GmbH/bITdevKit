@@ -20,6 +20,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 /// <param name="collector">The domain event collector for traversing and publishing events.</param>
 /// <param name="loggerFactory">Optional logger factory for logging.</param>
 /// <param name="options">Optional behavior options to control publishing timing.</param>
+/// <example><code>configuration.For&lt;Ticket, TicketId&gt;().AddDomainEventPublishingBehavior();</code></example>
 public class ActiveEntityDomainEventPublishingBehavior<TEntity, TId>(
     INotifier notifier = null,
     ActiveEntityDomainEventCollector collector = null,
@@ -159,7 +160,7 @@ public class ActiveEntityDomainEventPublishingBehavior<TEntity, TId>(
 
     private async Task<Result> PublishEvents(TEntity entity, CancellationToken cancellationToken)
     {
-        this.logger.LogInformation("[{LogKey}] publish domain events for entity {EntityType} (EntityId={EntityId})", Constants.LogKey, typeof(TEntity).Name, entity.Id);
+        this.logger.LogInformation("[{LogKey}] publishing domain events (entityType={EntityType})", Constants.LogKey, typeof(TEntity).Name);
 
         var result = await this.collector.PublishAllAsync(
             entity,
@@ -169,7 +170,8 @@ public class ActiveEntityDomainEventPublishingBehavior<TEntity, TId>(
 
         if (!result.IsSuccess)
         {
-            this.logger.LogError("[{LogKey}] failed to publish domain events for entity {EntityType} ({EntityId}): {Errors}", Constants.LogKey, typeof(TEntity).Name, entity.Id, string.Join("; ", result.Errors.Select(e => e.Message)));
+            this.logger.LogError("[{LogKey}] failed to publish domain events (entityType={EntityType}, errorTypes={ErrorTypes})",
+                Constants.LogKey, typeof(TEntity).Name, string.Join(", ", result.Errors.Select(error => error.GetType().Name).Distinct()));
         }
 
         return result;

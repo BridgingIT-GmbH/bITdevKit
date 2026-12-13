@@ -24,6 +24,10 @@ public class EmailMessage : INotificationMessage
     /// <example><code>var message = EmailMessage.Create().To("reader@example.com").TextBody("Ready").Build();</code></example>
     public static EmailMessageBuilder Create() => new();
 
+    /// <summary>The optional culture used for email template selection and formatting.</summary>
+    /// <example><code>message.Culture = "de-DE";</code></example>
+    public string Culture { get; set; }
+
     /// <summary>The plain text body, including a fallback for HTML messages.</summary>
     /// <example><code>message.TextBody = "Your order is ready.";</code></example>
     public string TextBody { get; set; }

@@ -11,6 +11,11 @@ namespace BridgingIT.DevKit.Domain.Model;
 ///     distinct even if its properties are otherwise identical, two Value Objects with the
 ///     exact same properties can be considered equal.
 /// </summary>
+/// <remarks>
+/// A concrete type can opt into validating JSON reconstruction with <see cref="JsonFactoryAttribute"/>.
+/// List the properties passed to its static factory in parameter order.
+/// </remarks>
+/// <example><code>var equal = Quantity.Create(2).Value == Quantity.Create(2).Value;</code></example>
 public abstract class ValueObject : IEquatable<ValueObject>
 {
     private int? cachedHashCode;
@@ -49,9 +54,10 @@ public abstract class ValueObject : IEquatable<ValueObject>
     /// <returns>
     ///     <c>true</c> if the current object is equal to the other parameter; otherwise, false.
     /// </returns>
+    /// <example><code>var equal = quantity.Equals(otherQuantity);</code></example>
     public bool Equals(ValueObject other)
     {
-        if (other is null)
+        if (other is null || GetUnproxiedType(this) != GetUnproxiedType(other))
         {
             return false;
         }
@@ -59,20 +65,15 @@ public abstract class ValueObject : IEquatable<ValueObject>
         using var thisValues = this.GetAtomicValues().GetEnumerator();
         using var otherValues = other.GetAtomicValues().GetEnumerator();
 
-        while (thisValues.MoveNext() && otherValues.MoveNext())
+        while (thisValues.MoveNext())
         {
-            if (thisValues.Current is null ^ otherValues.Current is null)
-            {
-                return false;
-            }
-
-            if (thisValues.Current?.Equals(otherValues.Current) == false)
+            if (!otherValues.MoveNext() || !object.Equals(thisValues.Current, otherValues.Current))
             {
                 return false;
             }
         }
 
-        return !thisValues.MoveNext() && !otherValues.MoveNext();
+        return !otherValues.MoveNext();
     }
 
     /// <summary>
@@ -82,21 +83,8 @@ public abstract class ValueObject : IEquatable<ValueObject>
     /// <returns>
     ///     true if the specified object is equal to this instance; otherwise, false.
     /// </returns>
-    public override bool Equals(object obj)
-    {
-        // Source: https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/implement-value-objects
-        if (obj is null)
-        {
-            return false;
-        }
-
-        if (GetUnproxiedType(this) != GetUnproxiedType(obj))
-        {
-            return false;
-        }
-
-        return this.Equals((ValueObject)obj);
-    }
+    /// <example><code>var equal = object.Equals(quantity, otherQuantity);</code></example>
+    public override bool Equals(object obj) => obj is ValueObject other && this.Equals(other);
 
     /// <summary>
     ///     Returns a hash code for this instance.
@@ -104,11 +92,12 @@ public abstract class ValueObject : IEquatable<ValueObject>
     /// <returns>
     ///     A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.
     /// </returns>
+    /// <example><code>var uniqueQuantities = quantities.ToHashSet();</code></example>
     public override int GetHashCode()
     {
         return this.cachedHashCode ??= this.GetAtomicValues()
             .Select(x => x?.GetHashCode() ?? 0)
-            .Aggregate((x, y) => x ^ y);
+            .Aggregate(0, (x, y) => x ^ y);
     }
 
     /// <summary>

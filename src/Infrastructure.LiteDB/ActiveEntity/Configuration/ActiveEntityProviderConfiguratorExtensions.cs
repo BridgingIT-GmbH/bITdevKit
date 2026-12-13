@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Infrastructure.LiteDb;
 
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -13,9 +14,30 @@ using BridgingIT.DevKit.Domain.Model;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-/// <summary>Selects LiteDB persistence through the existing ActiveEntity configurator.</summary>
+/// <summary>Selects LiteDB persistence for Active Entity registrations.</summary>
 public static class ActiveEntityProviderConfiguratorExtensions
 {
+    private static readonly MethodInfo RegisterDefaultProviderMethod = typeof(ActiveEntityProviderConfiguratorExtensions)
+        .GetMethod(nameof(RegisterDefaultProvider), BindingFlags.Static | BindingFlags.NonPublic);
+
+    /// <summary>Uses the named LiteDB database for entities in this callback without an explicit provider.</summary>
+    /// <param name="builder">The builder for the current callback.</param>
+    /// <param name="databaseName">The name used to register the database.</param>
+    /// <returns>The builder for further configuration.</returns>
+    /// <example><code>services.AddActiveEntity(c => { c.For&lt;LedgerEntry, Guid&gt;(); c.UseLiteDbProvider("ledger"); });</code></example>
+    public static ActiveEntityConfigurationBuilder UseLiteDbProvider(this ActiveEntityConfigurationBuilder builder, string databaseName = "default")
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        ArgumentException.ThrowIfNullOrWhiteSpace(databaseName);
+        return builder.UseProvider(c =>
+        {
+            var descriptor = c.Descriptor;
+            var register = RegisterDefaultProviderMethod.MakeGenericMethod(descriptor.EntityType, descriptor.IdType)
+                .CreateDelegate<Action<IActiveEntityConfigurator, string>>();
+            register(c, databaseName);
+        });
+    }
+
     /// <summary>Registers a scoped provider sharing the selected database registration.</summary>
     /// <typeparam name="TEntity">The stored entity type.</typeparam>
     /// <typeparam name="TId">The entity identifier type.</typeparam>
@@ -29,6 +51,18 @@ public static class ActiveEntityProviderConfiguratorExtensions
         where TEntity : class, IEntity
     {
         ArgumentNullException.ThrowIfNull(configurator);
+        RegisterProvider<TEntity, TId>(configurator, configure);
+        return configurator;
+    }
+
+    private static void RegisterDefaultProvider<TEntity, TId>(IActiveEntityConfigurator configurator, string databaseName)
+        where TEntity : class, IEntity =>
+        RegisterProvider<TEntity, TId>(configurator, o => o.DatabaseName = databaseName);
+
+    private static void RegisterProvider<TEntity, TId>(
+        IActiveEntityConfigurator configurator, Action<LiteDbActiveEntityProviderOptions<TEntity>> configure)
+        where TEntity : class, IEntity
+    {
         var options = new LiteDbActiveEntityProviderOptions<TEntity>();
         configure?.Invoke(options);
         ArgumentException.ThrowIfNullOrWhiteSpace(options.DatabaseName);
@@ -47,7 +81,7 @@ public static class ActiveEntityProviderConfiguratorExtensions
         }
 
         var registry = LiteDbDatabaseRegistry.GetOrAdd(configurator.Services);
-        registry.Get(options.DatabaseName).AddEntity(typeof(TEntity), options.CollectionName, LiteDbActiveEntityMapping<TId>.Configure);
+        registry.Get(options.DatabaseName).AddActiveEntity<TEntity, TId>(options.CollectionName);
         // Snapshot settings so retaining the configure callback's instance cannot mutate a live provider.
         var frozen = new LiteDbActiveEntityProviderOptions<TEntity>
         {
@@ -55,7 +89,7 @@ public static class ActiveEntityProviderConfiguratorExtensions
             IdGenerator = options.IdGenerator, EnableOptimisticConcurrency = options.EnableOptimisticConcurrency,
             VersionGenerator = options.VersionGenerator, MaxMaterializedRows = options.MaxMaterializedRows
         };
-        return configurator.UseProviderFactory(sp => new LiteDbActiveEntityProvider<TEntity, TId>(
+        configurator.UseProviderFactory(sp => new LiteDbActiveEntityProvider<TEntity, TId>(
             sp.GetRequiredKeyedService<LiteDbDatabaseSession>(frozen.DatabaseName), frozen,
             sp.GetService<ILogger<LiteDbActiveEntityProvider<TEntity, TId>>>()));
     }

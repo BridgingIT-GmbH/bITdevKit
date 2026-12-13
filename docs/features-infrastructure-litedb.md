@@ -65,8 +65,6 @@ The context and provider registration preserve that guard. Production adoption r
 Register the database once before adding feature providers:
 
 ```csharp
-using BridgingIT.DevKit.Infrastructure.LiteDb;
-
 services.AddLiteDbDatabase(options =>
 {
 	options.ConnectionString = Path.Combine(Path.GetTempPath(), "fictional-ledger.db");
@@ -84,11 +82,6 @@ Dispose service providers and scopes asynchronously. All providers selected for 
 Select the repository and an optional native bulk inserter after registering the database:
 
 ```csharp
-using BridgingIT.DevKit.Domain;
-using BridgingIT.DevKit.Domain.Model;
-using BridgingIT.DevKit.Domain.Repositories;
-using Microsoft.Extensions.DependencyInjection;
-
 services.AddLiteDbRepository<LedgerDocument>(configure: options =>
 {
 	options.CollectionName = "ledger_documents";
@@ -172,29 +165,44 @@ Direct construction with `LiteDbContext` remains available for callers owning th
 The namespace is `BridgingIT.DevKit.Infrastructure.LiteDb`. After registering the database, select the provider for an entity:
 
 ```csharp
-using BridgingIT.DevKit.Domain;
-using BridgingIT.DevKit.Infrastructure.LiteDb;
-
-services.AddActiveEntity(configuration => configuration
+services.AddActiveEntity(c => c
 	.For<LedgerEntry, Guid>()
 	.UseLiteDbProvider(options =>
 	{
 		options.CollectionName = "ledger_entries";
 		options.MaxMaterializedRows = 10000;
 	})
-	.AddLoggingBehavior());
+	.AddLoggingBehavior()
+	.AddAuditStateBehavior());
 
-public class LedgerEntry : ActiveEntity<LedgerEntry, Guid>
+public class LedgerEntry : ActiveEntity<LedgerEntry, Guid>, IAuditable, ISoftDeletable
 {
 	public string Name { get; set; }
 
 	public int Amount { get; set; }
+
+	public AuditState AuditState { get; set; } = new();
+
+	public bool? Deleted { get; private set; }
+
+	public void SetDeleted(bool value = true) => this.Deleted = value;
 }
 ```
 
 Initialize the existing ActiveEntity host integration after building the application, such as `app.UseActiveEntity()` in an ASP.NET Core host. A non-web host can use `ActiveEntityConfigurator.SetGlobalServiceProvider(serviceProvider)`. Dispose service providers and scopes asynchronously so session rollback and worker shutdown finish before files reopen.
 
 Enabled entities share the `default` database owner and use separate collections. Omitted collection names derive from a stable hash of the entity's assembly name and full type name. `AddLiteDbDatabase("archive", ...)` creates an additional owner. Select it with `options.DatabaseName = "archive"`. Duplicate file ownership and Shared mode are rejected. Use one application process per file.
+
+To share a named database across the entities registered by a module, select it on that module's callback builder. An entity can still choose its own provider on `For<…>()`.
+
+```csharp
+services.AddActiveEntity(c =>
+{
+    c.For<LedgerEntry, Guid>();
+    c.UseLiteDbProvider("archive");
+    c.AddLoggingBehavior();
+});
+```
 
 ### Stored state and queries
 
@@ -204,19 +212,29 @@ The mapper preserves embedded values, audit state, and concurrency versions. It 
 
 Specifications combine with AND. Ordering and distinct selection precede paging, and paged totals exclude paging. Paged calls default to ten rows. Compound ordering, distinct selection, and computed updates can use a bounded in-memory selection. `MaxMaterializedRows` defaults to `10000` and must be positive. Exceeding the limit returns `InvalidOperationError`, without truncating successful results. Simple paged reads and native scalar counts can operate over larger matching collections.
 
+`ProjectAllAsync` and `ProjectAllPagedAsync` can read a directly mapped scalar field without loading the complete document. A native projection supports one sort key and uses the provider's default mappings. A mapper callback supplied through `ConfigureMapper` or `LiteDbDatabaseRegistry.Registration.AddEntity` makes projections materialize each selected entity. This preserves custom constructors and deserializers. Computed selectors also materialize entities. The same row limit applies as for entity reads.
+
 Mapper-aware `ThenInclude`, reference collections, and hierarchy loading are supported. Hierarchy depth must be between one and 32. Unsupported native filter expressions return failures. Embedded graphs load with their documents. Relational graph merge and tracking are outside this provider.
 
-The existing string-ID source generator currently emits duplicate members. Handwritten `EntityId<string>` types with the documented factory shape work with the provider. This implementation does not change the generator.
+Both source-generated and handwritten `EntityId<string>` types work with the provider. Handwritten ID types need the documented factory shape.
 
 ### Transactions and concurrency
 
-Use the existing `WithTransactionAsync` APIs and pass their context to each entity operation. The session keeps native begin, writes, and completion on one dedicated thread while application callbacks can await. Providers for the same named database in one DI scope share transaction state. Fresh scopes wait for ownership and do not join an existing transaction.
+Use `WithTransactionAsync` and pass its context to each entity operation. For a transaction that writes two entity types, resolve both contexts from the same DI scope and pass both to the helper. The helper requires both providers to use the same named database in that scope. The session keeps native begin, writes, and completion on one dedicated thread while application callbacks can await. Fresh scopes wait for ownership before starting a transaction of their own.
 
-Standalone writes commit after supplied callbacks succeed. Callback or native failures roll back writes and restore caller concurrency versions. An explicit transaction that fails cannot commit until it has been rolled back. Pending transactions roll back when their scope is disposed. The provider does not retry user delegates or roll back external side effects.
+Standalone writes commit after supplied callbacks succeed. Rollback restores IDs assigned during insertion and caller concurrency versions. An explicit transaction that fails cannot commit until it has been rolled back. Pending transactions roll back when their scope is disposed. External side effects are outside the transaction boundary.
 
 Entities implementing `IConcurrency` compare stored and supplied versions atomically for update and entity delete. Stale writes return `ConcurrencyError`. Successful inserts and updates generate new versions, including set updates. `EnableOptimisticConcurrency` and `VersionGenerator` control this behavior. Set operations capture their target selection before mutation and commit it atomically, with cancellation checks between bounded batches.
 
 The provider invokes supplied lifecycle callbacks. Existing ActiveEntity code invokes registered behaviors, including validation, audit state, logging, and domain-event publishing. The provider does not publish domain events separately. Selecting the outbox below captures pending events after callbacks succeed; configure the immediate publishing behavior consistently to avoid duplicate publication.
+
+### Audit state and soft deletion
+
+`IAuditable` stores creation and update metadata with the document. The audit-state behavior supplies that metadata during ActiveEntity calls. An update retains the stored creation metadata, including when the update comes through upsert with a detached instance.
+
+`ISoftDeletable` makes single-entity `DeleteAsync` retain the document and persist `Deleted = true`. The provider also records deletion in `AuditState` when the entity implements `IAuditable`. Regular reads, counts, existence checks, and set selections hide those documents. Documents with `Deleted = false` or a missing flag remain visible. Set deletion physically removes the visible documents it selects.
+
+For `IAuditable` entities that use hard deletion, register the behavior with `AddAuditStateBehavior(options => options.EnableSoftDelete(false))`. LiteDB returns a configuration error if an audit-marked delete reaches a type without `ISoftDeletable`.
 
 ## Domain Event Outbox
 
@@ -281,9 +299,6 @@ Sensitive property names default to hashes. Explicit exclusion, redaction, hashi
 ### Reads, authorization, and restore
 
 ```csharp
-using BridgingIT.DevKit.Application.Entities;
-using BridgingIT.DevKit.Infrastructure.LiteDb.Repositories;
-
 var history = scope.ServiceProvider.GetRequiredService<
 	IChangeHistoryService<LedgerDocument, LiteDbContext>>();
 var changes = await history.FindAllChangeSetsAsync(new ChangeHistoryFindAllQuery
@@ -419,8 +434,6 @@ Use new notification collections when switching from the email-only store. See [
 Register typed clients through the existing Document Storage builder:
 
 ```csharp
-using BridgingIT.DevKit.Application.Storage;
-
 services.AddDocumentStorage()
     .WithLiteDbClient<LedgerSnapshot>();
 
@@ -433,7 +446,7 @@ public sealed class LedgerSnapshot
 
 `WithLiteDbClient<T>` selects `LiteDbDocumentStoreProvider` while retaining the existing typed client, named resolution, behaviors, serialization, payload transforms, and query safety options. All clients share the `documents` namespace by default, with separate identities for each document type. Call `AddLiteDbDocumentStore(options => ...)` once before registering clients to select another named database, collection prefix, or materialization bound.
 
-The provider supports exact partition/row keys, prefix and suffix selection, deterministic continuation pages, metadata, ETags, conditional creation/replacement/deletion, and atomic property updates. It uses encoded ordinal keys for native selection so the database's string collation cannot merge differently cased logical identities. Continuations bind the operation, document type, selection, page size, and visibility cutoff. Counts execute natively; key pages project metadata without deserializing payloads. The typed client continues to require explicit permission for full scans.
+Document Storage trims and lowercases partition and row keys before LiteDB receives them. For example, `(" Customers ", " INV-42 ")` and `("customers", "inv-42")` identify the same document and share its ETag. LiteDB uses encoded ordinal keys for prefix and suffix selection and deterministic paging. It also supports conditional creation, replacement, and deletion, and atomic property updates. Continuations bind the operation, document type, selection, page size, and visibility cutoff. Counts execute natively, and key pages project metadata without deserializing payloads. The typed client continues to require explicit permission for full scans. [Document key contract](./features-storage-documents.md#contract)
 
 Expiration is applied consistently to reads, pages, counts, and existence checks at the supplied cutoff. An expired physical record still conflicts with create-only publication until removed. `IDocumentStoreRetentionProvider.SweepExpiredAsync` deletes bounded native batches. Metadata updates preserve content and its hashes while allocating a new ETag. Native collections initialize on demand without relational migrations.
 
@@ -463,9 +476,6 @@ The composition has durable local storage and the same one-process ownership lim
 Register a named database and select the native provider for declared cache collections:
 
 ```csharp
-using BridgingIT.DevKit.Application.Caching;
-using BridgingIT.DevKit.Infrastructure.LiteDb;
-
 services.AddLiteDbDatabase("application-cache", options =>
     options.ConnectionString = "/data/fictional-cache.db");
 
@@ -565,8 +575,6 @@ The existing behavior queues storage-change notifications for the hosted permali
 Select `LiteDbFileEventStore` independently of the file-content provider:
 
 ```csharp
-using BridgingIT.DevKit.Application.Storage;
-
 services.AddFileMonitoring(_ => { })
     .WithLiteDbStore(options =>
     {
@@ -588,9 +596,6 @@ Processing results persist separately by result identity and must reference a st
 Register a dedicated named database before selecting the audit provider:
 
 ```csharp
-using BridgingIT.DevKit.Application.Auditing;
-using BridgingIT.DevKit.Common;
-
 services.AddLiteDbDatabase("auditing", options =>
 {
     options.ConnectionString = Path.Combine(Path.GetTempPath(), "fictional-ledger-audit.db");
@@ -669,10 +674,6 @@ Each operation reconstructs a bounded command frame from separately persisted na
 Register hierarchical entities with either the native repository or ActiveEntity provider, then configure the existing permission options:
 
 ```csharp
-using BridgingIT.DevKit.Application.Identity;
-using BridgingIT.DevKit.Common;
-using BridgingIT.DevKit.Domain.Model;
-
 services.AddLiteDbRepository<LedgerFolder>();
 services.AddLiteDbEntityPermissions(options =>
 {

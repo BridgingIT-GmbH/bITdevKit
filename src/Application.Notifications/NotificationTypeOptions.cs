@@ -6,6 +6,19 @@ using BridgingIT.DevKit.Common;
 /// <example><code>options.SafeSummary = message => message.PublicLabel;</code></example>
 public sealed class NotificationTypeOptions<TMessage> where TMessage : class, INotificationMessage
 {
+    /// <summary>The selected content resolver type, or null to keep ordinary admission.</summary>
+    /// <example><code>var resolverType = options.WithContentResolver&lt;PrintResolver&gt;().ContentResolverType;</code></example>
+    public Type ContentResolverType { get; private set; }
+
+    /// <summary>Selects a scoped content resolver for this message type.</summary>
+    /// <example><code>options.WithContentResolver&lt;PrintResolver&gt;();</code></example>
+    public NotificationTypeOptions<TMessage> WithContentResolver<TResolver>()
+        where TResolver : class, INotificationContentStrategyResolver<TMessage>
+    {
+        this.ContentResolverType = typeof(TResolver);
+        return this;
+    }
+
     /// <summary>Checks provider settings at registration. A failure leaves this transport unavailable.</summary>
     /// <example><code>options.ValidateConfiguration = () => printSettings.Validate();</code></example>
     public Func<Result> ValidateConfiguration { get; set; }

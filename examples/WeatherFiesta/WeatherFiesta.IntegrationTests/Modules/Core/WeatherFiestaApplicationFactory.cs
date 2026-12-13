@@ -5,7 +5,6 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests;
 
-using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 using BridgingIT.DevKit.Application.Caching;
 using BridgingIT.DevKit.Application.Notifications;
 using Microsoft.Data.SqlClient;
@@ -237,12 +236,6 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
                     provider.GetRequiredService<BridgingIT.DevKit.Application.Auditing.AuditRetentionOptions>(),
                     provider.GetRequiredService<TimeProvider>())));
 
-            if (!string.IsNullOrWhiteSpace(this.sqlServerConnectionString))
-            {
-                RemoveActiveEntityRegistrations(services);
-                services.AddActiveEntities();
-            }
-
             services.AddDashboard(options => options.Enabled()
                 .Authorize(authorization => authorization.UseExistingScheme("TestScheme").RequireRole(Role.Administrators))
                 .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Auditing.Dashboard.DashboardEndpoints>());
@@ -286,23 +279,6 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
             !string.Equals(actual.Database, expected.InitialCatalog, StringComparison.Ordinal))
         {
             throw new InvalidOperationException("The fixture requires its independently owned SQL Server and catalog before database access.");
-        }
-    }
-
-    /// <summary>
-    /// Removes ActiveEntity registrations so SQL tests can re-add the shared Core module registrations.
-    /// </summary>
-    private static void RemoveActiveEntityRegistrations(IServiceCollection services)
-    {
-        for (var i = services.Count - 1; i >= 0; i--)
-        {
-            var serviceType = services[i].ServiceType;
-            if (serviceType.IsGenericType &&
-                (serviceType.GetGenericTypeDefinition() == typeof(IActiveEntityEntityProvider<,>) ||
-                 serviceType.GetGenericTypeDefinition() == typeof(IActiveEntityBehavior<>)))
-            {
-                services.RemoveAt(i);
-            }
         }
     }
 

@@ -20,6 +20,10 @@ public interface IActiveEntityConfigurator
     /// </summary>
     IServiceCollection Services { get; }
 
+    /// <summary>Gets the configured entity and ID types, or null if the configurator does not describe them.</summary>
+    /// <example><code>var idType = configurator.Descriptor?.IdType;</code></example>
+    ActiveEntityDescriptor Descriptor => null;
+
     /// <summary>
     /// Sets the provider factory for the entity.
     /// </summary>
@@ -51,7 +55,7 @@ public interface IActiveEntityConfigurator
 }
 
 /// <summary>
-/// Initializes a new instance of the ActiveEntityEntityConfigurator class.
+/// Configures the provider and behaviors for one Active Entity type.
 /// </summary>
 /// <param name="services">The service collection for dependency injection.</param>
 /// <param name="registrations">Optional list to collect service registrations.</param>
@@ -60,22 +64,48 @@ public interface IActiveEntityConfigurator
 /// <code>
 /// var services = new ServiceCollection();
 /// var registrations = new List&lt;Action&lt;IServiceCollection&gt;&gt;();
-/// var configurator = new ActiveEntityEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);
+/// var configurator = new ActiveEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);
 /// </code>
 /// </example>
-public class ActiveEntityConfigurator<TEntity, TId>(IServiceCollection services, List<Action<IServiceCollection>> registrations = null) : IActiveEntityConfigurator
+public class ActiveEntityConfigurator<TEntity, TId> : IActiveEntityConfigurator
     where TEntity : class, IEntity
 {
+    private static readonly ActiveEntityDescriptor EntityDescriptor = new(
+        typeof(TEntity), typeof(TId), typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity)));
+
     private Func<IServiceProvider, IActiveEntityEntityProvider<TEntity, TId>> providerFactory;
     private readonly List<(Type behaviorType, object options)> behaviors = [];
-    private readonly AuditBoundaryRegistrationCatalog auditRegistrations = DeclareAuditBoundaries(services);
-    private readonly ActiveEntityRegistry activeEntityRegistry = RegisterActiveEntity(services);
-    private readonly List<Action<IServiceCollection>> registrations = registrations ?? [];
+    private AuditBoundaryRegistrationCatalog auditRegistrations;
+    private bool registered;
+
+    /// <summary>Creates a configurator and records the entity for discovery.</summary>
+    /// <param name="services">The service collection to configure.</param>
+    /// <param name="registrations">An optional list that receives the action to apply the provider and behaviors.</param>
+    /// <example><code>var configurator = new ActiveEntityConfigurator&lt;Customer, CustomerId&gt;(services, registrations);</code></example>
+    public ActiveEntityConfigurator(IServiceCollection services, List<Action<IServiceCollection>> registrations = null)
+        : this(services, registerMetadata: true)
+    {
+        registrations?.Add(s => this.Register(registrationServices: s));
+    }
+
+    internal ActiveEntityConfigurator(IServiceCollection services, bool registerMetadata)
+    {
+        this.Services = services ?? throw new ArgumentNullException(nameof(services));
+        if (registerMetadata)
+        {
+            this.RegisterMetadata();
+        }
+    }
 
     /// <summary>
     /// Gets the services.
     /// </summary>
-    public IServiceCollection Services { get; } = services ?? throw new ArgumentNullException(nameof(services));
+    /// <example><code>configurator.Services.AddLogging();</code></example>
+    public IServiceCollection Services { get; }
+
+    /// <summary>Gets the entity metadata used for provider registration and discovery.</summary>
+    /// <example><code>var idType = configurator.Descriptor.IdType;</code></example>
+    public ActiveEntityDescriptor Descriptor => EntityDescriptor;
 
     /// <summary>
     /// Sets the provider factory for the entity using a non-generic factory function.
@@ -93,9 +123,7 @@ public class ActiveEntityConfigurator<TEntity, TId>(IServiceCollection services,
     {
         ArgumentNullException.ThrowIfNull(factory);
 
-        this.providerFactory = sp => (IActiveEntityEntityProvider<TEntity, TId>)factory(sp);
-        this.registrations.Add(services => services.AddScoped(sp => this.providerFactory(sp)));
-        return this;
+        return this.UseProviderFactory(sp => (IActiveEntityEntityProvider<TEntity, TId>)factory(sp));
     }
 
     /// <summary>
@@ -116,7 +144,6 @@ public class ActiveEntityConfigurator<TEntity, TId>(IServiceCollection services,
         ArgumentNullException.ThrowIfNull(factory);
 
         this.providerFactory = factory;
-        this.registrations.Add(services => services.AddScoped(sp => this.providerFactory(sp)));
         return this;
     }
 
@@ -133,60 +160,104 @@ public class ActiveEntityConfigurator<TEntity, TId>(IServiceCollection services,
     /// </summary>
     /// <param name="behaviorType">The behavior type used by the operation.</param>
     /// <param name="options">The options controlling the operation.</param>
-    /// <returns>The result of the operation.</returns>
+    /// <returns>The configurator for further configuration.</returns>
+    /// <example><code>configurator.AddBehaviorType(typeof(ActiveEntityLoggingBehavior&lt;Customer&gt;));</code></example>
     public IActiveEntityConfigurator AddBehaviorType(Type behaviorType, object options = null)
     {
         ArgumentNullException.ThrowIfNull(behaviorType);
 
         if (!typeof(IActiveEntityBehavior<TEntity>).IsAssignableFrom(behaviorType))
         {
-            throw new ArgumentException($"Type {behaviorType.Name} does not implement IActiveEntityEntityBehavior<{typeof(TEntity).Name}>.");
+            throw new ArgumentException($"Type {behaviorType.Name} does not implement IActiveEntityBehavior<{typeof(TEntity).Name}>.", nameof(behaviorType));
         }
 
         if (behaviorType == typeof(ActiveEntityAuditingBehavior<TEntity>))
         {
             if (this.HasBehaviorType(behaviorType)) return this;
-            this.auditRegistrations.Select("Operation", typeAlias: typeof(TEntity).Name);
+            this.auditRegistrations?.Select("Operation", typeAlias: typeof(TEntity).Name);
         }
 
         this.behaviors.Add((behaviorType, options));
-        this.registrations.Add(services => services.AddScoped(typeof(IActiveEntityBehavior<TEntity>), sp =>
-            options != null
-                ? ActivatorUtilities.CreateInstance(sp, behaviorType, options)
-                : ActivatorUtilities.CreateInstance(sp, behaviorType)));
-
         return this;
     }
 
-    private static AuditBoundaryRegistrationCatalog DeclareAuditBoundaries(IServiceCollection services)
-    {
-        var catalog = new AuditBoundaryRegistrationCatalog("ActiveEntity", "Operation");
-        catalog.Select("Operation", "omitted", typeof(TEntity).Name);
-        services.AddSingleton<IAuditBoundaryRegistrationSource>(catalog);
-        return catalog;
-    }
+    /// <summary>Checks whether a behavior type has been configured for this entity.</summary>
+    /// <example><code>var logs = configurator.HasBehaviorType(typeof(ActiveEntityLoggingBehavior&lt;Customer&gt;));</code></example>
+    public bool HasBehaviorType(Type behaviorType) => this.behaviors.Any(b => b.behaviorType == behaviorType);
 
-    private static ActiveEntityRegistry RegisterActiveEntity(IServiceCollection services)
+    internal void ApplyDefaultProvider(Action<IActiveEntityConfigurator> configure)
     {
-        var registry = ActiveEntityRegistry.GetOrAdd(services);
-        registry.Register(new ActiveEntityDescriptor(typeof(TEntity), typeof(TId), typeof(ISoftDeletable).IsAssignableFrom(typeof(TEntity))));
-        return registry;
-    }
-
-    /// <summary>
-    /// Checks if a behavior of the specified type has already been added.
-    /// </summary>
-    public bool HasBehaviorType(Type behaviorType)
-    {
-        // implement this method to check if a behavior type is already added
-        foreach (var (type, _) in this.behaviors)
+        if (this.providerFactory == null)
         {
-            if (type == behaviorType)
+            configure?.Invoke(this);
+        }
+    }
+
+    internal void Register(
+        IEnumerable<(Type Key, Type BehaviorType, object Options)> defaults = null,
+        IServiceCollection registrationServices = null)
+    {
+        if (this.registered)
+        {
+            return;
+        }
+
+        this.RegisterMetadata();
+        registrationServices ??= this.Services;
+        if (this.providerFactory is { } factory)
+        {
+            registrationServices.AddScoped(factory);
+        }
+
+        var sharedKeys = new HashSet<Type>();
+        foreach (var (key, behaviorType, options) in defaults ?? [])
+        {
+            if (behaviorType == null || !sharedKeys.Add(key))
             {
-                return true;
+                continue;
+            }
+
+            var configured = this.behaviors.LastOrDefault(b => b.behaviorType == key);
+            if (configured.behaviorType != null)
+            {
+                RegisterBehavior(registrationServices, configured.behaviorType, configured.options);
+            }
+            else
+            {
+                RegisterBehavior(registrationServices, behaviorType, options);
             }
         }
 
-        return false;
+        foreach (var (behaviorType, options) in this.behaviors)
+        {
+            if (!sharedKeys.Contains(behaviorType))
+            {
+                RegisterBehavior(registrationServices, behaviorType, options);
+            }
+        }
+
+        this.registered = true;
+    }
+
+    private static void RegisterBehavior(IServiceCollection services, Type behaviorType, object options)
+    {
+        services.AddScoped(typeof(IActiveEntityBehavior<TEntity>), sp =>
+            options != null
+                ? ActivatorUtilities.CreateInstance(sp, behaviorType, options)
+                : ActivatorUtilities.CreateInstance(sp, behaviorType));
+    }
+
+    private void RegisterMetadata()
+    {
+        if (this.auditRegistrations != null)
+        {
+            return;
+        }
+
+        ActiveEntityRegistry.GetOrAdd(this.Services).Register(EntityDescriptor);
+        var catalog = new AuditBoundaryRegistrationCatalog("ActiveEntity", "Operation");
+        catalog.Select("Operation", this.HasBehaviorType(typeof(ActiveEntityAuditingBehavior<TEntity>)) ? "selected" : "omitted", typeof(TEntity).Name);
+        this.Services.AddSingleton<IAuditBoundaryRegistrationSource>(catalog);
+        this.auditRegistrations = catalog;
     }
 }

@@ -225,7 +225,7 @@ Register these behaviors through the existing feature APIs:
 services.AddProfiling(options => options.Enabled()).WithOperationProfiling();
 services.AddInMemoryRepository<Product>()
 	.WithBehavior<RepositoryProfilingBehavior<Product>>();
-services.AddActiveEntity(configuration => configuration.For<Customer, Guid>()
+services.AddActiveEntity(c => c.For<Customer, Guid>()
 	.UseInMemoryProvider()
 	.AddProfilingBehavior());
 ```

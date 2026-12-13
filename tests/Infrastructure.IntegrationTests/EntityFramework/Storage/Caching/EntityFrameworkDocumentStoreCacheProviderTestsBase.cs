@@ -7,6 +7,8 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework;
 
 using Application.Storage;
 
+/// <summary>Exercises the document-backed cache across Entity Framework providers.</summary>
+/// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
 public abstract class EntityFrameworkDocumentStoreCacheProviderTestsBase
 {
     protected string key = $"testKey{DateTime.UtcNow.Ticks}";
@@ -210,30 +212,38 @@ public abstract class EntityFrameworkDocumentStoreCacheProviderTestsBase
         value.ShouldBe(this.value);
     }
 
+    /// <summary>Verifies that async key enumeration returns the canonical key and async lookups accept a different casing.</summary>
+    /// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
     public virtual async Task TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys()
     {
         // Arrange
         var sut = this.GetProvider();
 
         // Act
-        var result = await sut.GetKeysAsync();
+        var keys = await sut.GetKeysAsync();
+        var value = await sut.GetAsync<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
+    /// <summary>Verifies that key enumeration returns the canonical key and lookups accept a different casing.</summary>
+    /// <example><code>tests.TryGetKeys_WithExistingEntries_ShouldReturnKeys();</code></example>
     public virtual void TryGetKeys_WithExistingEntries_ShouldReturnKeys()
     {
         // Arrange
         var sut = this.GetProvider();
 
         // Act
-        var result = sut.GetKeys();
+        var keys = sut.GetKeys();
+        var value = sut.Get<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
     public virtual void TryGet_WithInvalidKey_ShouldReturnFalse()

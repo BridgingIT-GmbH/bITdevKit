@@ -114,11 +114,11 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
         EntityBulkInsertBatch<TEntity> batch,
         CancellationToken cancellationToken)
     {
-        var ownsTransaction = this.context.Database.CurrentTransaction is null;
-        var relational = this.context.Database.IsRelational();
-        var openedConnection = ownsTransaction && relational &&
+        var callerTransaction = this.context.Database.CurrentTransaction;
+        var openedConnection = callerTransaction is null && this.context.Database.IsRelational() &&
             this.context.Database.GetDbConnection().State is not ConnectionState.Open;
-        IDbContextTransaction transaction = null;
+        IDbContextTransaction ownedTransaction = null;
+        string savepoint = null;
         var stage = "connection";
 
         try
@@ -128,10 +128,17 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
                 await this.context.Database.OpenConnectionAsync(cancellationToken).AnyContext();
             }
 
-            if (ownsTransaction)
+            if (callerTransaction is null)
             {
                 stage = "transaction.begin";
-                transaction = await this.context.Database.BeginTransactionAsync(cancellationToken).AnyContext();
+                ownedTransaction = await this.context.Database.BeginTransactionAsync(cancellationToken).AnyContext();
+            }
+            else if (!this.HasBulkInsertRecovery(callerTransaction))
+            {
+                stage = "transaction.savepoint";
+                var name = $"bulk_{Guid.NewGuid():N}"[..32];
+                await callerTransaction.CreateSavepointAsync(name, cancellationToken).AnyContext();
+                savepoint = name;
             }
 
             stage = "provider";
@@ -144,33 +151,40 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
                 provider.GetType().Name);
             var inserted = await provider.InsertAsync(this.context, batch, cancellationToken).AnyContext();
 
-            if (ownsTransaction)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (ownedTransaction is not null)
             {
                 stage = "transaction.commit";
-                await transaction.CommitAsync(cancellationToken).AnyContext();
+                await ownedTransaction.CommitAsync(cancellationToken).AnyContext();
+            }
+            else if (savepoint is not null)
+            {
+                stage = "transaction.savepoint.release";
+                await callerTransaction.ReleaseSavepointAsync(savepoint, CancellationToken.None).AnyContext();
             }
 
             return Result<long>.Success(inserted);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException exception)
         {
-            await RollbackOwnedTransactionAsync(transaction).AnyContext();
+            if (await RollbackAsync().AnyContext() is { } rollbackError)
+            {
+                exception.Data[nameof(InsertAsync)] = rollbackError;
+            }
+
             throw;
         }
         catch (Exception exception)
         {
-            var errors = new List<IResultError>
-            {
-                new EntityBulkInsertProviderError(stage, providerName, exception.Message, exception),
-            };
-            errors.AddRange(await RollbackOwnedTransactionAsync(transaction).AnyContext());
-            return Result<long>.Failure().WithErrors(errors);
+            var result = Result<long>.Failure(new EntityBulkInsertProviderError(stage, providerName, exception.Message, exception));
+            var rollbackError = await RollbackAsync().AnyContext();
+            return rollbackError is null ? result : result.WithError(rollbackError);
         }
         finally
         {
-            if (transaction is not null)
+            if (ownedTransaction is not null)
             {
-                await transaction.DisposeAsync().AnyContext();
+                await ownedTransaction.DisposeAsync().AnyContext();
             }
 
             if (openedConnection)
@@ -178,19 +192,56 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
                 await this.context.Database.CloseConnectionAsync().AnyContext();
             }
         }
+
+        async Task<IResultError> RollbackAsync()
+        {
+            try
+            {
+                if (ownedTransaction is not null)
+                {
+                    await ownedTransaction.RollbackAsync(CancellationToken.None).AnyContext();
+                }
+                else if (savepoint is not null)
+                {
+                    await callerTransaction.RollbackToSavepointAsync(savepoint, CancellationToken.None).AnyContext();
+                    await callerTransaction.ReleaseSavepointAsync(savepoint, CancellationToken.None).AnyContext();
+                }
+
+                return null;
+            }
+            catch (Exception exception)
+            {
+                return new EntityBulkInsertProviderError("transaction.rollback", providerName,
+                    "Could not roll back bulk insert changes. Roll back any caller-owned transaction.", exception);
+            }
+        }
     }
 
     private EntityBulkInsertPreconditionError ValidatePreconditions(string providerName)
     {
-        if (Transaction.Current is not null)
+        if (EntityFrameworkActiveEntityTransaction.HasLifecycleWrite(this.context))
+        {
+            return new EntityBulkInsertPreconditionError(
+                "context",
+                "An EF ActiveEntity lifecycle callback cannot run a bulk insert on its write context.");
+        }
+
+        if (Transaction.Current is not null || this.context.Database.GetEnlistedTransaction() is not null)
         {
             return new EntityBulkInsertPreconditionError(
                 "transaction.ambient",
-                "Native entity bulk insert does not support an ambient System.Transactions transaction. Use an explicit EF transaction instead.");
+                "Native entity bulk insert requires a transaction owned or supplied through EF Core.");
         }
 
-        var executionStrategy = this.context.Database.CreateExecutionStrategy();
-        if (this.context.Database.CurrentTransaction is null && executionStrategy.RetriesOnFailure)
+        var callerTransaction = this.context.Database.CurrentTransaction;
+        if (callerTransaction is { SupportsSavepoints: false } && !this.HasBulkInsertRecovery(callerTransaction))
+        {
+            return new EntityBulkInsertPreconditionError(
+                "transaction.savepoint",
+                "Native entity bulk insert requires savepoint support in a caller-owned EF transaction.");
+        }
+
+        if (callerTransaction is null && this.context.Database.CreateExecutionStrategy().RetriesOnFailure)
         {
             return new EntityBulkInsertPreconditionError(
                 "transaction.retry-strategy",
@@ -200,6 +251,9 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
         return null;
     }
 
+    private bool HasBulkInsertRecovery(IDbContextTransaction transaction) =>
+        EntityFrameworkActiveEntityTransaction.Current(this.context)?.CoversBulkInsert(transaction) == true;
+
     private static IReadOnlyList<TEntity> Materialize(IEnumerable<TEntity> entities)
     {
         if (entities is IReadOnlyList<TEntity> items && items.All(entity => entity is not null))
@@ -208,24 +262,6 @@ public sealed partial class EntityFrameworkEntityBulkInserter<TEntity, TContext>
         }
 
         return (entities ?? []).Where(entity => entity is not null).ToArray();
-    }
-
-    private static async Task<IReadOnlyList<IResultError>> RollbackOwnedTransactionAsync(IDbContextTransaction transaction)
-    {
-        if (transaction is null)
-        {
-            return [];
-        }
-
-        try
-        {
-            await transaction.RollbackAsync(CancellationToken.None).AnyContext();
-            return [];
-        }
-        catch (Exception exception)
-        {
-            return [Result.Settings.ExceptionErrorFactory(exception)];
-        }
     }
 
     private Result<IEntityBulkInsertProvider> SelectProvider(string providerName)

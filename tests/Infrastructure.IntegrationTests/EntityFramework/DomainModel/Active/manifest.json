@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "tests/Domain.UnitTests/Domain/Model/Purchasing/PurchaseOrder.cs": "553b5d4a160fe6bdb2991efe9b2581ebe76c7e0c1688690839c58e319d32c700",
+    "tests/Domain.UnitTests/Domain/Model/Purchasing/PurchaseOrderArrangements.cs": "835dff1e514fd4129c914b03e2cfbde53777c87161fab542c4217c2527d39e0b",
+    "tests/Domain.UnitTests/Domain/Model/Purchasing/Supplier.cs": "ba3554b95ddc6abe8529abfc1a47bf5c38edcf642714f5f2f3c6eff2dca1541c",
+    "tests/Domain.UnitTests/Domain/Model/Catalog/CatalogItem.cs": "e7e8f4a746838322367243170b540ffc3279e87bf1109ea770884fc2ed074373",
+    "tests/Domain.UnitTests/Domain/Model/Inventory/Stock.cs": "605aefecce591c6a5758854a8146241a382375e97d1a352f0a17d6fd57d35808",
+    "tests/Domain.UnitTests/Domain/Model/Purchasing/PurchasingServices.cs": "c9cfeaeb7aac6cf3b6a49f83f1749bc2b7529346d301f88fffccf635b6a0dde8",
+    "tests/Infrastructure.IntegrationTests/EntityFramework/DomainModel/PurchasingDbContext.cs": "7c9ad81b34f38b373d1c22aa634c1ed528b782df2dd88e81d57629e0d533b051",
+    "tests/Infrastructure.IntegrationTests/EntityFramework/DomainModel/PurchaseOrderConfiguration.cs": "73eba5b439f76bf8cd7515bd5268925c05174e1c34750db8637c90176e4c47d2",
+    "tests/Infrastructure.IntegrationTests/EntityFramework/DomainModel/SupplierConfiguration.cs": "95dea424fe34c44e88540f35348bd2fa8e0802d0af3fd16d3beccbeeced268c1",
+    "tests/Infrastructure.IntegrationTests/EntityFramework/DomainModel/CatalogItemConfiguration.cs": "5208d17ed2965e8fb4c6eaa54d48adad9d89db520d93675111bc222178a0d1c2",
+    "tests/Infrastructure.IntegrationTests/EntityFramework/DomainModel/StockConfiguration.cs": "f5f9b65765bb194d93ec220fc984b4cb337318ea8ce9dfbdf2540307514c6d5b"
+  },
+  "generated": {
+    "ActivePurchaseOrder.cs": "7b1437be4361f6ff5c0cebafc4f27b196d095c510d1171ad38f00f92217e906d",
+    "ActivePurchaseOrderArrangements.cs": "96173664c7844a9f42bd63280c902640bf872f8af83ff93aad0a51341fa153de",
+    "ActiveSupplier.cs": "bcbc5ed00711e7b3f21b965a4be6ed03db970b22b18a5d79ad6c2b45993e8995",
+    "ActiveCatalogItem.cs": "d207278c9e71dfe3cc01ce8dbec4b44ded42069c0caa0a4a6ee2e2b9f98414cb",
+    "ActiveStock.cs": "f79520f8cc18e589b6974b3053196ab9304cc14d40f20832a1608142abb0e1ad",
+    "ActivePurchasingServices.cs": "30e17101e435536dd540f730830dc2a1fe2cee8a5379e918824bbcff6d551a97",
+    "ActivePurchasingDbContext.cs": "f9b4e60fc4750ed657da9a8ba18d8f9d48e4851ff3318c0d69620970051422a5",
+    "ActivePurchaseOrderConfiguration.cs": "db18b5c743725758d63febff9e775df0a1a2bb54038363cbf886a612d43ce26e",
+    "ActiveSupplierConfiguration.cs": "930bd405b6ca602c7172f51352a5fc747e3ff5f4a4f98caafe199f857313d5a3",
+    "ActiveCatalogItemConfiguration.cs": "85542b88c82bde50e6df839a55a563c2a9c4a7b66bbdb492360d88a1c655b6fe",
+    "ActiveStockConfiguration.cs": "a12321fd6e100e84ce74b7ebbc45c73f924eddfe0b3dda47b4210471b1306a5e"
+  }
+}

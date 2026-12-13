@@ -326,7 +326,7 @@ Customer : Entity<Id<Customer>>
 - [C# Source Generators Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/source-generators-overview)
 - [EF Core Value Conversions](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions)
 - [Domain modeling](../features-domain.md)
-- [Strongly typed entity IDs](../features-domain.md#appendix-b-strongly-typed-entity-ids)
+- [Strongly typed entity IDs](../features-domain-typedids.md)
 
 ## Notes
 

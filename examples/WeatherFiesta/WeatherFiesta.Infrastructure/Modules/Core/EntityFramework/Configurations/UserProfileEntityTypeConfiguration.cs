@@ -50,6 +50,7 @@ public class UserProfileEntityTypeConfiguration : IEntityTypeConfiguration<UserP
         builder.HasIndex(x => x.UserId)
             .IsUnique();
 
+        builder.Ignore(entity => entity.Deleted);
         builder.OwnsOneAuditState();
     }
 }

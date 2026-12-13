@@ -12,6 +12,7 @@ using System.Text.Json.Serialization;
 /// <summary>
 ///     Creates the standard <see cref="JsonSerializerOptions"/> used by DevKit serializers.
 /// </summary>
+/// <example><code>var options = DefaultJsonSerializerOptions.Create();</code></example>
 public static class DefaultJsonSerializerOptions
 {
     /// <summary>
@@ -28,10 +29,12 @@ public static class DefaultJsonSerializerOptions
     /// <item><description><see cref="JsonSerializerOptions.TypeInfoResolver"/> = <see cref="UniversalContractResolver"/> (supports private constructors)</description></item>
     /// <item><description>Enum converters using <see cref="EnumMemberConverter{TEnum}"/> for several internal enums</description></item>
     /// <item><description>Result converters (<see cref="ResultJsonConverter"/>, value &amp; paged result factories)</description></item>
+    /// <item><description><see cref="FactoryJsonConverterFactory"/> for immutable types with a <see cref="JsonFactoryAttribute"/> contract</description></item>
     /// <item><description><see cref="JsonStringEnumConverter"/> for string enum serialization</description></item>
     /// </list>
     /// Use one of the overloads with parameters to append converters or override settings after creation.
     /// </remarks>
+    /// <example><code>var options = DefaultJsonSerializerOptions.Create();</code></example>
     public static JsonSerializerOptions Create()
     {
         return new JsonSerializerOptions
@@ -55,6 +58,7 @@ public static class DefaultJsonSerializerOptions
                 new ResultJsonConverter(),
                 new ResultValueJsonConverterFactory(),
                 new ResultPagedJsonConverterFactory(),
+                new FactoryJsonConverterFactory(),
                 new JsonStringEnumConverter(), // read/write enums as strings
             },
             //IncludeFields = true,

@@ -27,26 +27,10 @@ public static partial class ServiceCollectionExtensions
     {
         EnsureArg.IsNotNull(services, nameof(services));
 
-        switch (lifetime)
-        {
-            case ServiceLifetime.Singleton:
-                services.TryAddSingleton(typeof(IGenericRepository<TEntity>),
-                    typeof(EntityFrameworkRepositoryWrapper<TEntity, TContext>));
+        var builder = new EntityFrameworkRepositoryBuilderContext<TEntity, TContext>(services, lifetime);
+        builder.RegisterDirectRepository();
 
-                break;
-            case ServiceLifetime.Transient:
-                services.TryAddTransient(typeof(IGenericRepository<TEntity>),
-                    typeof(EntityFrameworkRepositoryWrapper<TEntity, TContext>));
-
-                break;
-            default:
-                services.TryAddScoped(typeof(IGenericRepository<TEntity>),
-                    typeof(EntityFrameworkRepositoryWrapper<TEntity, TContext>));
-
-                break;
-        }
-
-        return new EntityFrameworkRepositoryBuilderContext<TEntity, TContext>(services, lifetime);
+        return builder;
     }
 
     /// <summary>

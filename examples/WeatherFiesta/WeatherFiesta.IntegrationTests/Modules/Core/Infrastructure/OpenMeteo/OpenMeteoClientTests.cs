@@ -15,6 +15,7 @@ using Xunit;
 /// Integration tests for OpenMeteoClient against the real Open-Meteo API.
 /// These tests require network access and verify actual API responses.
 /// </summary>
+/// <example><code>await tests.GetWeatherAsync_Paris_ReturnsCurrentAndDailyAndHourly();</code></example>
 [Trait("Category", "Integration")]
 [Trait("Category", "ExternalApi")]
 public class OpenMeteoClientTests
@@ -118,6 +119,8 @@ public class OpenMeteoClientTests
         result.CountryCode.ShouldBe("FR");
     }
 
+    /// <summary>Checks current conditions and the requested daily and hourly forecasts for Paris.</summary>
+    /// <example><code>await tests.GetWeatherAsync_Paris_ReturnsCurrentAndDailyAndHourly();</code></example>
     [Fact]
     public async Task GetWeatherAsync_Paris_ReturnsCurrentAndDailyAndHourly()
     {
@@ -127,7 +130,7 @@ public class OpenMeteoClientTests
         // Current weather
         result.ShouldNotBeNull();
         result.Current.ShouldNotBeNull();
-        result.Current.Temperature.ShouldNotBe(0); // Should have a real temperature
+        result.Current.Temperature.ShouldBeInRange(-30m, 50m);
         result.Current.WeatherCode.ShouldBeInRange(0, 99); // WMO code range
         result.Current.WindSpeed.ShouldBeGreaterThan(0);
         result.Current.Humidity.ShouldBeInRange(0, 100);
@@ -154,7 +157,7 @@ public class OpenMeteoClientTests
 
         foreach (var hour in result.Hourly)
         {
-            hour.Temperature.ShouldNotBe(0);
+            hour.Temperature.ShouldBeInRange(-30m, 50m);
             hour.WeatherCode.ShouldBeInRange(0, 99);
             hour.RelativeHumidity.ShouldBeInRange(0, 100);
         }

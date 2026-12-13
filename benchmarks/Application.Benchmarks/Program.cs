@@ -9,6 +9,7 @@ using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
+using BridgingIT.DevKit.Application.Benchmarks.ActiveEntity;
 
 /// <summary>Dispatches application benchmarks with an optional explicit finite in-process whole-case budget.</summary>
 /// <example><code>dotnet run -c Release --project benchmarks/Application.Benchmarks -- --filter '*CacheProviderBenchmarks*'</code></example>
@@ -20,6 +21,18 @@ public static class Program
     /// <example><code>$env:BDK_CACHE_BENCH_TIMEOUT_SECONDS = '900'; dotnet run -c Release --project benchmarks/Application.Benchmarks -- --filter '*CacheProviderBenchmarks.GetHitAsync*'</code></example>
     public static void Main(string[] args)
     {
+        if (args.Contains("--activeentity-walkthrough"))
+        {
+            ActiveEntityWalkthrough.RunAsync().GetAwaiter().GetResult();
+            return;
+        }
+
+        if (args.Contains("--activeentity-owner-diagnostics"))
+        {
+            ActiveEntityLiteDbOwnershipBenchmarks.MeasureAdmissionAsync().GetAwaiter().GetResult();
+            return;
+        }
+
         if (args.Contains("--notification-outbox-qualification"))
         {
             Environment.ExitCode = NotificationOutboxQualification.RunAsync().GetAwaiter().GetResult();

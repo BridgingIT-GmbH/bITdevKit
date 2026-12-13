@@ -375,7 +375,7 @@ public class InMemoryRepository<TEntity> : IGenericRepository<TEntity>
     /// <returns>A task that represents the asynchronous operation.</returns>
     public virtual async Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        var result = await this.UpsertAsync(entity, cancellationToken).AnyContext();
+        var result = await this.WriteAsync(entity, false, cancellationToken).AnyContext();
 
         return result.entity;
     }
@@ -386,62 +386,33 @@ public class InMemoryRepository<TEntity> : IGenericRepository<TEntity>
     /// <param name="entity">The entity involved in the operation.</param>
     /// <param name="cancellationToken">The token used to cancel the asynchronous operation.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public async Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(
-        TEntity entity,
-        CancellationToken cancellationToken = default)
+    public async Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(TEntity entity, CancellationToken cancellationToken = default) =>
+        await this.WriteAsync(entity, true, cancellationToken).AnyContext();
+
+    private Task<(TEntity entity, RepositoryActionResult action)> WriteAsync(TEntity entity, bool allowInsert, CancellationToken cancellationToken)
     {
-        if (entity is null)
+        if (entity is null) return Task.FromResult<(TEntity, RepositoryActionResult)>((null, RepositoryActionResult.None));
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (this.Options.Context.GetGate())
         {
-            return (null, RepositoryActionResult.None);
-        }
-
-        bool isNew;
-        if (this.Options.IdGenerator.IsNew(entity.Id))
-        {
-            this.Options.IdGenerator.SetNew(entity);
-            isNew = true;
-        }
-        else
-        {
-            isNew = !await this.ExistsAsync(entity.Id, cancellationToken).AnyContext();
-        }
-
-        this.@lock.EnterWriteLock();
-        try
-        {
-            if (!isNew)
+            var isNew = this.Options.IdGenerator.IsNew(entity.Id) || !this.Options.Context.TryGet(entity.Id, out _);
+            if (isNew && !allowInsert) throw new ResultException(Result.Failure(new NotFoundError("The entity to update was not found.")));
+            if (!isNew && this.Options.EnableOptimisticConcurrency && entity is IConcurrency expected &&
+                this.Options.Context.TryGet(entity.Id, out var stored) && stored is IConcurrency current &&
+                !current.ConcurrencyVersion.IsEmpty() && current.ConcurrencyVersion != expected.ConcurrencyVersion)
             {
-                this.Options.Context.TryGet(entity.Id, out var existingEntity);
-
-                if (existingEntity is IConcurrency existingConcurrency && entity is IConcurrency entityConcurrency && this.Options.EnableOptimisticConcurrency)
+                throw new ConcurrencyException($"Concurrency conflict detected for entity {typeof(TEntity).Name} with Id {entity.Id}")
                 {
-                    if (!existingConcurrency.ConcurrencyVersion.IsEmpty() && existingConcurrency.ConcurrencyVersion != entityConcurrency.ConcurrencyVersion)
-                    {
-                        throw new ConcurrencyException($"Concurrency conflict detected for entity {typeof(TEntity).Name} with Id {entity.Id}")
-                        {
-                            EntityId = entity.Id.ToString(),
-                            ExpectedVersion = entityConcurrency.ConcurrencyVersion,
-                            ActualVersion = existingConcurrency.ConcurrencyVersion
-                        };
-                    }
-                }
-
-                this.Options.Context.TryRemove(entity.Id, out _);
+                    EntityId = entity.Id.ToString(), ExpectedVersion = expected.ConcurrencyVersion, ActualVersion = current.ConcurrencyVersion
+                };
             }
 
-            if (entity is IConcurrency concurrencyEntity)
-            {
-                concurrencyEntity.ConcurrencyVersion = GuidGenerator.CreateSequential();
-            }
-
-            this.Options.Context.TryAdd(entity);
+            if (isNew && this.Options.IdGenerator.IsNew(entity.Id)) this.Options.IdGenerator.SetNew(entity);
+            if (entity is IConcurrency versioned) versioned.ConcurrencyVersion = this.Options.VersionGenerator();
+            if (isNew) this.Options.Context.TryAdd(entity);
+            else this.Options.Context.TryUpdate(entity);
+            return Task.FromResult((entity, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated));
         }
-        finally
-        {
-            this.@lock.ExitWriteLock();
-        }
-
-        return isNew ? (entity, RepositoryActionResult.Inserted) : (entity, RepositoryActionResult.Updated);
     }
 
     /// <summary>

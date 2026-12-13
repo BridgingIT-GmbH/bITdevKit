@@ -43,23 +43,7 @@ public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TI
             var outboxOptions = options ?? new OutboxDomainEventOptions();
             outboxOptions.Serializer ??= new SystemTextJsonSerializer();
 
-            logger.LogInformation("[{LogKey}] store domain event to outbox: {EventType} ({EventId})", Constants.LogKey, @event.GetType().Name, @event.EventId);
-
-            var outboxEvent = new OutboxDomainEvent
-            {
-                EventId = @event.EventId.ToString(),
-                Type = @event.GetType().AssemblyQualifiedNameShort(),
-                Content = outboxOptions.Serializer.SerializeToString(@event),
-                ContentHash = HashHelper.Compute(@event),
-                CreatedDate = @event.Timestamp
-            };
-
-            if (@event is DomainEventBase de && de.Properties != null)
-            {
-                outboxEvent.Properties = new Dictionary<string, object>(de.Properties);
-            }
-
-            context.OutboxDomainEvents.Add(outboxEvent);
+            var outboxEvent = this.Stage(@event, Guid.Empty, outboxOptions.Serializer);
 
             if (outboxOptions.AutoSave) // save outbox immediately
             {
@@ -72,6 +56,32 @@ public partial class ActiveEntityDomainEventOutboxPublishingBehavior<TEntity, TI
             }
 
             return Result.Success();
+        }
+
+        /// <summary>Stages an outbox row with a stable primary key for an atomic entity write.</summary>
+        /// <example><code>publisher.Stage(domainEvent, domainEvent.EventId, serializer);</code></example>
+        public OutboxDomainEvent Stage(IDomainEvent @event, Guid id, ISerializer serializer)
+        {
+            logger.LogInformation("[{LogKey}] store domain event to outbox: {EventType} ({EventId})", Constants.LogKey, @event.GetType().Name, @event.EventId);
+
+            var outboxEvent = new OutboxDomainEvent
+            {
+                Id = id,
+                EventId = @event.EventId.ToString(),
+                Type = @event.GetType().AssemblyQualifiedNameShort(),
+                Content = serializer.SerializeToString(@event),
+                ContentHash = HashHelper.Compute(@event),
+                CreatedDate = @event.Timestamp
+            };
+
+            if (@event is DomainEventBase de && de.Properties != null)
+            {
+                outboxEvent.Properties = new Dictionary<string, object>(de.Properties);
+            }
+
+            context.OutboxDomainEvents.Add(outboxEvent);
+
+            return outboxEvent;
         }
     }
 }

@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="../Shared/Domain/AuditStatePersistenceContractTests.cs" Link="EntityFramework/ActiveEntity/Shared/AuditStatePersistenceContractTests.cs" />
     <Using Include="BridgingIT.DevKit.Common" />
     <Compile Include="../Application.IntegrationTests/Storage/Files/FileStorageTestsBase.cs" Link="FileSystem/FileStorageTestsBase.cs" />
     <Compile Include="../Application.IntegrationTests/Storage/Files/RecordingProgress.cs" Link="FileSystem/RecordingProgress.cs" />

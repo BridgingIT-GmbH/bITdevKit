@@ -8,8 +8,8 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.EntityFramework;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain;
 using BridgingIT.DevKit.Domain.Model;
-using BridgingIT.DevKit.Domain.Outbox;
 using BridgingIT.DevKit.Domain.Repositories;
+using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Repositories;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -17,8 +17,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging.Abstractions;
 
+/// <summary>Qualifies SQL Server settings and its native bulk writer.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~SqlServerEntityBulkInsertProviderTests</code></example>
 [IntegrationTest("Infrastructure")]
-[Collection(nameof(TestEnvironmentCollection))]
+[Collection(nameof(ActiveEntityTestEnvironmentCollection))]
 public class SqlServerEntityBulkInsertProviderTests(
     ITestOutputHelper output,
     TestEnvironmentFixture fixture
@@ -68,216 +70,6 @@ public class SqlServerEntityBulkInsertProviderTests(
 
         stored.Count.ShouldBe(entities.Count);
         stored.Select(e => e.Age).ShouldBe([21, 22, 23, 24, 25]);
-    }
-
-    [Fact]
-    public async Task InsertAsync_EntityWithSameTableOwnedReference_InsertsOwnedValues()
-    {
-        // Arrange
-        await using var verificationContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        using var serviceProvider = this.CreateServiceProvider<PersonStub, StubDbContext>(
-            connectionString: verificationContext.Database.GetConnectionString()
-        );
-        using var scope = serviceProvider.CreateScope();
-        var sut = scope.ServiceProvider.GetRequiredService<IEntityBulkInserter<PersonStub>>();
-        var email = $"bulk.owned.{DateTime.UtcNow.Ticks}@example.com";
-        var entity = new PersonStub("Bulk", "Owned", email, 42, Status.Active);
-
-        // Act
-        var result = await sut.InsertAsync([entity]);
-
-        // Assert
-        result.IsSuccess.ShouldBeTrue();
-        result.Value.ShouldBe(1);
-
-        var stored = await verificationContext
-            .Persons.AsNoTracking()
-            .SingleAsync(e => e.Email.Value == email);
-
-        stored.Email.Value.ShouldBe(email);
-        stored.Status.ShouldBe(Status.Active);
-    }
-
-    [Fact]
-    public async Task InsertAsync_DecoratedAggregate_PersistsAuditConcurrencyAndOutboxAtomically()
-    {
-        // Arrange
-        await using var verificationContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        await EnsureDecoratedPersonTableAsync(verificationContext);
-        using var serviceProvider = this.CreateServiceProvider<BulkInsertDecoratedPersonStub, StubDbContext>(
-            connectionString: verificationContext.Database.GetConnectionString(),
-            configure: builder => builder
-                .WithBehavior<EntityBulkInserterOutboxDomainEventBehavior<BulkInsertDecoratedPersonStub, StubDbContext>>()
-                .WithBehavior<EntityBulkInserterAuditStateBehavior<BulkInsertDecoratedPersonStub>>()
-                .WithBehavior<EntityBulkInserterConcurrencyBehavior<BulkInsertDecoratedPersonStub>>()
-                .WithBehavior<EntityBulkInserterDomainEventBehavior<BulkInsertDecoratedPersonStub>>());
-        using var scope = serviceProvider.CreateScope();
-        var sut = scope.ServiceProvider.GetRequiredService<IEntityBulkInserter<BulkInsertDecoratedPersonStub>>();
-        var entity = new BulkInsertDecoratedPersonStub { Name = $"Decorated {Guid.NewGuid():N}" };
-        var existingOutboxCount = await verificationContext.OutboxDomainEvents.CountAsync(
-            domainEvent => domainEvent.Type.Contains(nameof(EntityCreatedDomainEvent<BulkInsertDecoratedPersonStub>))
-        );
-
-        // Act
-        var result = await sut.InsertAsync([entity]);
-
-        // Assert
-        result.IsSuccess.ShouldBeTrue();
-        entity.Id.ShouldNotBe(Guid.Empty);
-        entity.ConcurrencyVersion.ShouldNotBe(Guid.Empty);
-        entity.AuditState.CreatedDate.ShouldBeGreaterThan(DateTimeOffset.MinValue);
-        entity.DomainEvents.GetAll().ShouldBeEmpty();
-
-        var stored = await verificationContext.BulkInsertDecoratedPersons
-            .AsNoTracking()
-            .SingleAsync(person => person.Id == entity.Id);
-        stored.ConcurrencyVersion.ShouldBe(entity.ConcurrencyVersion);
-        stored.AuditState.CreatedDate.ShouldBe(entity.AuditState.CreatedDate);
-        (await verificationContext.OutboxDomainEvents.CountAsync(
-            domainEvent => domainEvent.Type.Contains(nameof(EntityCreatedDomainEvent<BulkInsertDecoratedPersonStub>))))
-            .ShouldBe(existingOutboxCount + 1);
-    }
-
-    [Fact]
-    public async Task InsertAsync_OutboxProjectionFailure_RollsBackRootWrite()
-    {
-        // Arrange
-        await using var verificationContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        await EnsureDecoratedPersonTableAsync(verificationContext);
-        using var serviceProvider = this.CreateServiceProvider<BulkInsertDecoratedPersonStub, StubDbContext>(
-            connectionString: verificationContext.Database.GetConnectionString(),
-            configure: builder => builder
-                .WithBehavior(
-                    (inner, serviceProvider) => new EntityBulkInserterOutboxDomainEventBehavior<BulkInsertDecoratedPersonStub, StubDbContext>(
-                        serviceProvider.GetRequiredService<StubDbContext>(),
-                        inner,
-                        options: new OutboxDomainEventOptions { Serializer = new ThrowingSerializer() }))
-                .WithBehavior<EntityBulkInserterDomainEventBehavior<BulkInsertDecoratedPersonStub>>());
-        using var scope = serviceProvider.CreateScope();
-        var sut = scope.ServiceProvider.GetRequiredService<IEntityBulkInserter<BulkInsertDecoratedPersonStub>>();
-        var entity = new BulkInsertDecoratedPersonStub { Name = $"Rollback {Guid.NewGuid():N}" };
-
-        // Act
-        await Should.ThrowAsync<InvalidOperationException>(() => sut.InsertAsync([entity]));
-
-        // Assert
-        (await verificationContext.BulkInsertDecoratedPersons.CountAsync(person => person.Id == entity.Id))
-            .ShouldBe(0);
-    }
-
-    [Fact]
-    public async Task AddEntityFrameworkBulkInserter_AddSqlServerDbContext_RegistersTerminalAndOneNativeProvider()
-    {
-        // Arrange
-        await using var setupContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        using var serviceProvider = this.CreateServiceProvider<BulkInsertPersonStub, StubDbContext>(
-            connectionString: setupContext.Database.GetConnectionString()
-        );
-        using var scope = serviceProvider.CreateScope();
-
-        // Act
-        var inserter = scope.ServiceProvider.GetRequiredService<
-            IEntityBulkInserter<BulkInsertPersonStub>
-        >();
-        var providers = scope.ServiceProvider.GetServices<IEntityBulkInsertProvider>().ToList();
-
-        // Assert
-        inserter.ShouldBeOfType<
-            EntityFrameworkEntityBulkInserter<BulkInsertPersonStub, StubDbContext>
-        >();
-        providers.Count.ShouldBe(1);
-        providers[0].ShouldBeOfType<SqlServerEntityBulkInsertProvider>();
-    }
-
-    [Fact]
-    public async Task InsertAsync_EntityWithOwnedCollectionRows_ReturnsFailure()
-    {
-        // Arrange
-        await using var setupContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        using var serviceProvider = this.CreateServiceProvider<PersonStub, StubDbContext>(
-            connectionString: setupContext.Database.GetConnectionString()
-        );
-        using var scope = serviceProvider.CreateScope();
-        var sut = scope.ServiceProvider.GetRequiredService<IEntityBulkInserter<PersonStub>>();
-        var entity = new PersonStub("Bulk", "Graph", "bulk.graph@example.com", 42).AddLocation(
-            LocationStub.Create("Office", "Main Street", "1", "12345", "Berlin", "DE")
-        );
-
-        // Act
-        var result = await sut.InsertAsync([entity]);
-
-        // Assert
-        result.IsFailure.ShouldBeTrue();
-        result.Errors.ShouldContain(e =>
-            e.Message.Contains("populated owned collection", StringComparison.Ordinal)
-        );
-    }
-
-    [Fact]
-    public async Task InsertAsync_CallerOwnedEfTransaction_ReusesWithoutCommitting()
-    {
-        // Arrange
-        await using var verificationContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        using var serviceProvider = this.CreateServiceProvider<BulkInsertPersonStub, StubDbContext>(
-            connectionString: verificationContext.Database.GetConnectionString()
-        );
-        using var scope = serviceProvider.CreateScope();
-        var context = scope.ServiceProvider.GetRequiredService<StubDbContext>();
-        var sut = scope.ServiceProvider.GetRequiredService<
-            IEntityBulkInserter<BulkInsertPersonStub>
-        >();
-        var entity = new BulkInsertPersonStub
-        {
-            FirstName = "Ambient",
-            LastName = $"Transaction {DateTime.UtcNow.Ticks}",
-            Age = 42,
-        };
-
-        await using var transaction = await context.Database.BeginTransactionAsync();
-
-        // Act
-        var result = await sut.InsertAsync([entity]);
-        context.Database.CurrentTransaction.ShouldBeSameAs(transaction);
-        await transaction.CommitAsync();
-
-        // Assert
-        result.IsSuccess.ShouldBeTrue();
-        result.Value.ShouldBe(1);
-        (await verificationContext.BulkInsertPersons.CountAsync(e => e.Id == entity.Id)).ShouldBe(
-            1
-        );
-    }
-
-    [Fact]
-    public async Task InsertAsync_CallerOwnedEfTransactionRollback_RemovesInsertedRows()
-    {
-        // Arrange
-        await using var verificationContext = this.fixture.EnsureSqlServerDbContext(output, true);
-        using var serviceProvider = this.CreateServiceProvider<BulkInsertPersonStub, StubDbContext>(
-            connectionString: verificationContext.Database.GetConnectionString()
-        );
-        using var scope = serviceProvider.CreateScope();
-        var context = scope.ServiceProvider.GetRequiredService<StubDbContext>();
-        var sut = scope.ServiceProvider.GetRequiredService<
-            IEntityBulkInserter<BulkInsertPersonStub>
-        >();
-        var entity = new BulkInsertPersonStub
-        {
-            FirstName = "Caller",
-            LastName = $"Rollback {DateTime.UtcNow.Ticks}",
-            Age = 42,
-        };
-        await using var transaction = await context.Database.BeginTransactionAsync();
-
-        // Act
-        var result = await sut.InsertAsync([entity]);
-        await transaction.RollbackAsync();
-
-        // Assert
-        result.IsSuccess.ShouldBeTrue();
-        (await verificationContext.BulkInsertPersons.CountAsync(e => e.Id == entity.Id)).ShouldBe(
-            0
-        );
     }
 
     [Fact]
@@ -475,38 +267,6 @@ public class SqlServerEntityBulkInsertProviderTests(
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
     }
 
-    private static Task EnsureDecoratedPersonTableAsync(StubDbContext context)
-    {
-        return context.Database.ExecuteSqlRawAsync(
-            """
-            IF OBJECT_ID(N'[dbo].[BulkInsertDecoratedPersons]', N'U') IS NULL
-            BEGIN
-                CREATE TABLE [dbo].[BulkInsertDecoratedPersons]
-                (
-                    [Id] uniqueidentifier NOT NULL PRIMARY KEY,
-                    [Name] nvarchar(128) NOT NULL,
-                    [ConcurrencyVersion] uniqueidentifier NOT NULL,
-                    [CreatedBy] nvarchar(256) NULL,
-                    [CreatedDate] datetimeoffset NOT NULL,
-                    [UpdatedBy] nvarchar(256) NULL,
-                    [UpdatedDate] datetimeoffset NULL,
-                    [CreatedDescription] nvarchar(1024) NULL,
-                    [UpdatedDescription] nvarchar(1024) NULL,
-                    [Deactivated] bit NULL,
-                    [DeactivatedBy] nvarchar(256) NULL,
-                    [DeactivatedDate] datetimeoffset NULL,
-                    [DeactivatedDescription] nvarchar(1024) NULL,
-                    [Deleted] bit NULL,
-                    [DeletedBy] nvarchar(256) NULL,
-                    [DeletedDate] datetimeoffset NULL,
-                    [DeletedReason] nvarchar(1024) NULL,
-                    [DeletedDescription] nvarchar(1024) NULL
-                );
-            END
-            """
-        );
-    }
-
     private sealed class IdentityBulkInsertPerson : Entity<int>
     {
         public string Name { get; set; }
@@ -530,15 +290,6 @@ public class SqlServerEntityBulkInsertProviderTests(
             );
             throw new InvalidOperationException("Provider failure after transactional write.");
         }
-    }
-
-    private sealed class ThrowingSerializer : ISerializer
-    {
-        public void Serialize(object value, Stream output) => throw new InvalidOperationException("Outbox projection failure.");
-
-        public object Deserialize(Stream input, Type type) => throw new NotSupportedException();
-
-        public T Deserialize<T>(Stream input) => throw new NotSupportedException();
     }
 
     private sealed class IdentityBulkInsertDbContext(

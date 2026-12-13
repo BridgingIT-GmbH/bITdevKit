@@ -50,6 +50,7 @@ public class UserCityEntityTypeConfiguration : IEntityTypeConfiguration<UserCity
             .HasForeignKey(x => x.CityId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.Ignore(entity => entity.Deleted);
         builder.OwnsOneAuditState();
     }
 }

@@ -11,6 +11,7 @@ using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Storage;
 
 /// <summary>
 /// Analyzes and builds provider-neutral Entity Framework values for one entity bulk insert operation.
@@ -200,12 +201,7 @@ public sealed class EntityBulkInsertMappingBuilder<TEntity>
         foreach (
             var property in entityType
                 .GetProperties()
-                .Where(property =>
-                    property.IsKey()
-                    && IsGuidProviderProperty(property)
-                    && property.ValueGenerated == ValueGenerated.OnAdd
-                    && property.PropertyInfo?.CanWrite == true
-                )
+                .Where(CanAssignClientGuidKey)
         )
         {
             foreach (var entity in entities.Where(entity => IsDefaultGuidKey(property, entity)))
@@ -214,6 +210,11 @@ public sealed class EntityBulkInsertMappingBuilder<TEntity>
             }
         }
     }
+
+    private static bool CanAssignClientGuidKey(IProperty property) =>
+        property.IsKey() && IsGuidProviderProperty(property) && property.ValueGenerated == ValueGenerated.OnAdd
+        && property.PropertyInfo?.CanWrite == true
+        && (property.ClrType == typeof(Guid) || typeof(EntityId<Guid>).IsAssignableFrom(property.ClrType));
 
     private static void EnsureDetached(DbContext context, IReadOnlyCollection<TEntity> entities)
     {
@@ -244,9 +245,13 @@ public sealed class EntityBulkInsertMappingBuilder<TEntity>
     {
         foreach (var mapping in analysis.Mappings.Where(mapping => mapping.IsRequired))
         {
+            // Validate other required values before assigning missing client-generated keys.
+            var clientGenerated = analysis.Options.AssignSequentialGuidKeys && mapping.Source == EntityBulkInsertColumnSource.ClrProperty
+                && CanAssignClientGuidKey(mapping.Property);
+
             foreach (var entity in analysis.Entities)
             {
-                if (mapping.ProviderValueAccessor(entity) is null)
+                if (mapping.ProviderValueAccessor(entity) is null && !(clientGenerated && IsDefaultGuidKey(mapping.Property, entity)))
                 {
                     throw new InvalidOperationException(
                         $"Required bulk insert property '{mapping.Property.DeclaringType.DisplayName()}.{mapping.Property.Name}' has no value for entity '{typeof(TEntity).Name}'."
@@ -637,15 +642,21 @@ public sealed class EntityBulkInsertMappingBuilder<TEntity>
         || property.ValueGenerated == ValueGenerated.OnAddOrUpdate
         || (property.IsConcurrencyToken && property.ClrType == typeof(byte[]));
 
-    private static bool IsIdentity(IProperty property) =>
-        property
-            .GetAnnotations()
-            .Any(annotation =>
-                annotation.Name.EndsWith(":ValueGenerationStrategy", StringComparison.Ordinal)
-                && annotation
-                    .Value?.ToString()
-                    ?.Contains("Identity", StringComparison.OrdinalIgnoreCase) == true
-            );
+    private static bool IsIdentity(IProperty property)
+    {
+        var strategy = property.GetAnnotations()
+            .FirstOrDefault(a => a.Name.EndsWith(":ValueGenerationStrategy", StringComparison.Ordinal))?.Value?.ToString();
+        if (strategy is not null)
+        {
+            return strategy.Contains("Identity", StringComparison.OrdinalIgnoreCase) || strategy == "SerialColumn";
+        }
+
+        // A conventional integer identity can be implicit in the table's primary key mapping.
+        return property.ValueGenerated == ValueGenerated.OnAdd
+            && property.FindContainingPrimaryKey()?.Properties.Count == 1
+            && !property.GetContainingForeignKeys().Any()
+            && Type.GetTypeCode(GetProviderClrType(property)) is TypeCode.Int16 or TypeCode.Int32 or TypeCode.Int64;
+    }
 
     private static bool IsOwnershipForeignKey(IProperty property) =>
         property.GetContainingForeignKeys().Any(foreignKey => foreignKey.IsOwnership);
@@ -700,24 +711,25 @@ public sealed class EntityBulkInsertMappingBuilder<TEntity>
             return null;
         }
 
-        var converter = property.GetTypeMapping().Converter;
-        if (converter is not null)
+        var mapping = property.GetTypeMapping();
+        if (mapping.Converter is { } converter)
         {
             return converter.ConvertToProvider(value);
         }
 
+        // A relational mapping can write the enum itself. Without one, keep the numeric fallback.
         var enumType = Nullable.GetUnderlyingType(property.ClrType) ?? property.ClrType;
-        return enumType.IsEnum
+        return mapping is not RelationalTypeMapping && enumType.IsEnum
             ? Convert.ChangeType(value, Enum.GetUnderlyingType(enumType))
             : value;
     }
 
     private static Type GetProviderClrType(IProperty property)
     {
-        var converter = property.GetTypeMapping().Converter;
-        var clrType = converter?.ProviderClrType ?? property.ClrType;
+        var mapping = property.GetTypeMapping();
+        var clrType = mapping.Converter?.ProviderClrType ?? property.ClrType;
         clrType = Nullable.GetUnderlyingType(clrType) ?? clrType;
-        return clrType.IsEnum ? Enum.GetUnderlyingType(clrType) : clrType;
+        return mapping is not RelationalTypeMapping && clrType.IsEnum ? Enum.GetUnderlyingType(clrType) : clrType;
     }
 
     private static bool IsGuidProviderProperty(IProperty property) =>

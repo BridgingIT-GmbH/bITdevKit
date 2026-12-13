@@ -10,6 +10,8 @@ using System.Globalization;
 /// <summary>
 /// Represents money.
 /// </summary>
+/// <example><code>var amount = Money.Create(12.50m, Currency.Euro);</code></example>
+[JsonFactory(nameof(Amount), nameof(Currency))]
 public class Money : DecimalValueObject
 {
     private int? cachedHashCode;

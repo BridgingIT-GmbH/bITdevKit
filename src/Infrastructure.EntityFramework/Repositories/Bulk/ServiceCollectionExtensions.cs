@@ -70,6 +70,12 @@ public static class EntityFrameworkBulkInsertServiceCollectionExtensions
                 serviceProvider.GetServices<IEntityBulkInsertProvider>()),
             lifetime));
 
+        if (lifetime == ServiceLifetime.Scoped)
+        {
+            services.AddScoped(sp => new EntityFrameworkBulkInsertBinding<TEntity, TContext>(sp.GetRequiredService<TContext>(),
+                sp.GetRequiredService<IEntityBulkInserter<TEntity>>));
+        }
+
         return new EntityBulkInserterBuilderContext<TEntity>(
             services,
             lifetime,

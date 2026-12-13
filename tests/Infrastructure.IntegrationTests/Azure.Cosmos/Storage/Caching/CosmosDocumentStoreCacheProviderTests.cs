@@ -8,6 +8,8 @@ namespace BridgingIT.DevKit.Infrastructure.IntegrationTests.Azure.Storage;
 using Application.Storage;
 using DotNet.Testcontainers.Containers;
 
+/// <summary>Exercises the document-backed cache on Azure Cosmos DB.</summary>
+/// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
 [IntegrationTest("Infrastructure")]
 [Collection(nameof(TestEnvironmentCollection))] // https://xunit.net/docs/shared-context#collection-fixture
 public class CosmosDocumentStoreCacheProviderTests
@@ -156,6 +158,8 @@ public class CosmosDocumentStoreCacheProviderTests
     }
 
     //[Fact(Skip = "The Cosmos DB Linux Emulator Docker image does not run on Microsoft's CI environment (GitHub, Azure DevOps).")] // https://github.com/Azure/azure-cosmos-db-emulator-docker/issues/45.
+    /// <summary>Verifies that key enumeration returns the canonical key and lookups accept a different casing.</summary>
+    /// <example><code>tests.TryGetKeys_WithExistingEntries_ShouldReturnKeys();</code></example>
     [SkippableFact]
     public void TryGetKeys_WithExistingEntries_ShouldReturnKeys()
     {
@@ -163,14 +167,18 @@ public class CosmosDocumentStoreCacheProviderTests
 
         // Arrange
         // Act
-        var result = this.sut.GetKeys();
+        var keys = this.sut.GetKeys();
+        var value = this.sut.Get<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
     //[Fact(Skip = "The Cosmos DB Linux Emulator Docker image does not run on Microsoft's CI environment (GitHub, Azure DevOps).")] // https://github.com/Azure/azure-cosmos-db-emulator-docker/issues/45.
+    /// <summary>Verifies that async key enumeration returns the canonical key and async lookups accept a different casing.</summary>
+    /// <example><code>await tests.TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys();</code></example>
     [SkippableFact]
     public async Task TryGetKeysAsync_WithExistingEntries_ShouldReturnKeys()
     {
@@ -178,11 +186,13 @@ public class CosmosDocumentStoreCacheProviderTests
 
         // Arrange
         // Act
-        var result = await this.sut.GetKeysAsync();
+        var keys = await this.sut.GetKeysAsync();
+        var value = await this.sut.GetAsync<string>(this.key.ToUpperInvariant());
 
         // Assert
-        result.ShouldNotBeNull();
-        result.ShouldContain(this.key);
+        keys.ShouldNotBeNull();
+        keys.ShouldContain(this.key.ToLowerInvariant());
+        value.ShouldBe(this.value);
     }
 
     //[Fact(Skip = "The Cosmos DB Linux Emulator Docker image does not run on Microsoft's CI environment (GitHub, Azure DevOps).")] // https://github.com/Azure/azure-cosmos-db-emulator-docker/issues/45.

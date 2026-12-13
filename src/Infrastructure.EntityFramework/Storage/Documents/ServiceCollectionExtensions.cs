@@ -26,6 +26,7 @@ public static partial class ServiceCollectionExtensions
     /// <param name="documentStoreOptions">The optional document-store query safety options.</param>
     /// <param name="name">The name used to register and resolve the client.</param>
     /// <param name="isDefault">A value indicating whether this registration is the default client for the document type.</param>
+    /// <param name="usageConfigure">Optional usage identity settings for aliases of the same physical store.</param>
     /// <returns>The current document-storage builder context.</returns>
     /// <example>
     /// <code>
@@ -41,7 +42,8 @@ public static partial class ServiceCollectionExtensions
         Action<EntityFrameworkDocumentStoreProviderOptions> configure = null,
         DocumentStoreOptions documentStoreOptions = null,
         string name = "default",
-        bool isDefault = true)
+        bool isDefault = true,
+        Action<EntityFrameworkStorageUsageOptions> usageConfigure = null)
         where T : class, new()
         where TContext : DbContext, IDocumentStoreContext
     {
@@ -51,6 +53,11 @@ public static partial class ServiceCollectionExtensions
         {
             return context;
         }
+
+        var usage = new EntityFrameworkStorageUsageOptions();
+        usageConfigure?.Invoke(usage);
+        var descriptor = new StorageUsageClientBinding { ClientId = $"{typeof(T).FullName?.ToLowerInvariant() ?? typeof(T).Name.ToLowerInvariant()}:{DocumentStorageBuilderContext.NormalizeName(name)}", ClientName = DocumentStorageBuilderContext.NormalizeName(name), DocumentType = DocumentTypeIdentity.For<T>().Value };
+        EntityFrameworkStorageUsageRegistration.Register<TContext>(context.Services, StorageUsageFeature.Documents, descriptor, usage);
 
         return context.RegisterProvider<T>(
             serviceProvider => provider ?? CreateProvider<TContext>(serviceProvider, configure, documentStoreOptions),

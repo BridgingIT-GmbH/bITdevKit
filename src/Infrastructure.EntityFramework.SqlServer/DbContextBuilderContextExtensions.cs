@@ -5,6 +5,7 @@
 
 namespace Microsoft.Extensions.DependencyInjection;
 
+using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
@@ -12,10 +13,53 @@ using Microsoft.Extensions.Logging;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 
 /// <summary>
-/// Provides SQL Server specific health check extensions for EF Core DbContext registrations.
+/// Configures SQL Server health checks and database metrics on the EF Core registration.
 /// </summary>
+/// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics();</code></example>
 public static class DbContextBuilderContextExtensions
 {
+    /// <summary>Enables database measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(m => m.Enabled());</code></example>
+    public static SqlServerDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this SqlServerDbContextBuilderContext<TContext> context, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithDatabaseMetrics(null, configure);
+
+    /// <summary>Binds database monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(configuration.GetSection("DatabaseMetrics"));</code></example>
+    public static SqlServerDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this SqlServerDbContextBuilderContext<TContext> context, IConfiguration section, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "sqlserver", "database",
+            DatabaseMetricsRegistration.ConfigureDatabase(section, configure),
+            () => SqlServerDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new SqlServerDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
+    /// <summary>Enables instance measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(m => m.Enabled());</code></example>
+    public static SqlServerDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this SqlServerDbContextBuilderContext<TContext> context, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithInstanceMetrics(null, configure);
+
+    /// <summary>Binds instance monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(configuration.GetSection("InstanceMetrics"));</code></example>
+    public static SqlServerDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this SqlServerDbContextBuilderContext<TContext> context, IConfiguration section, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "sqlserver", "instance",
+            DatabaseMetricsRegistration.ConfigureInstance(section, configure),
+            () => SqlServerDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new SqlServerDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
     /// <summary>Optionally registers a singleton factory using the existing SQL Server native configuration and independently owned contexts.</summary>
     /// <remarks>The normal DbContext and its options keep their original lifetimes. Factory options resolve lazily and omit the registered interceptor chain, which belongs to business/request scopes. Additional context-constructor dependencies must be singleton-compatible. The caller disposes every created context; no pooling or request-scope borrowing occurs. An existing factory or absent native configuration leaves registrations unchanged and emits one structured startup warning. Native option and context activation failures retain their normal runtime errors.</remarks>
     /// <typeparam name="TContext">The host context exposing an options constructor and optional singleton-compatible dependencies.</typeparam>

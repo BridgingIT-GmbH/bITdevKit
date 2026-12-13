@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities.Profiling;
 
+using System.Diagnostics.Metrics;
 using Microsoft.Extensions.Time.Testing;
 
 [Collection(ProcessWideStateTestCollection.Name)]
@@ -18,23 +19,23 @@ public class ProfilingCustomMetricListenerTests
         // Arrange
         await using var harness = await MetricHarness.CreateAsync(active: true);
         await harness.Listener.StartAsync(CancellationToken.None);
-        using var metrics = new MetricsService();
+        using var metrics = new MetricsService(identities: harness.Identities);
 
         // Act
-        metrics.AddCounter("tests.counter", 2);
-        metrics.RecordHistogram("tests.duration", 12.5, "ms");
-        metrics.SetGauge("tests.gauge", 7);
+        metrics.AddCounter("bdk_tests_counter", 2);
+        metrics.RecordHistogram("bdk_tests_duration", 12.5, "ms");
+        metrics.SetGauge("bdk_tests_gauge", 7);
         await harness.Listener.FlushAsync();
         var data = await harness.Store.GetSessionDataAsync(harness.Session.Identity.Key);
 
         // Assert
         data.Value.MetricObservations.Count.ShouldBe(3);
-        data.Value.MetricObservations.Single(item => item.MetricIdentifier == "tests.counter")
+        data.Value.MetricObservations.Single(item => item.MetricIdentifier == "bdk_tests_counter")
             .Kind.ShouldBe(ProfilingMetricKind.Counter);
-        data.Value.MetricObservations.Single(item => item.MetricIdentifier == "tests.duration")
+        data.Value.MetricObservations.Single(item => item.MetricIdentifier == "bdk_tests_duration")
             .Kind.ShouldBe(ProfilingMetricKind.Duration);
         var gauge = data.Value.MetricObservations.Single(item =>
-            item.MetricIdentifier == "tests.gauge"
+            item.MetricIdentifier == "bdk_tests_gauge"
         );
         gauge.Kind.ShouldBe(ProfilingMetricKind.Gauge);
         gauge.Value.ShouldBe(7);
@@ -46,11 +47,11 @@ public class ProfilingCustomMetricListenerTests
         // Arrange
         await using var harness = await MetricHarness.CreateAsync(active: true);
         await harness.Listener.StartAsync(CancellationToken.None);
-        using var metrics = new MetricsService();
+        using var metrics = new MetricsService(identities: harness.Identities);
         var scopeResult = await harness.Measurements.BeginAsync("metric scope");
 
         // Act
-        metrics.AddCounter("tests.ambient");
+        metrics.AddCounter("bdk_tests_ambient");
         await harness.Listener.FlushAsync();
         await scopeResult.Value.DisposeAsync();
         var data = await harness.Store.GetSessionDataAsync(harness.Session.Identity.Key);
@@ -66,10 +67,10 @@ public class ProfilingCustomMetricListenerTests
         // Arrange
         await using var harness = await MetricHarness.CreateAsync(active: false);
         await harness.Listener.StartAsync(CancellationToken.None);
-        using var metrics = new MetricsService();
+        using var metrics = new MetricsService(identities: harness.Identities);
 
         // Act
-        metrics.AddCounter("tests.idle");
+        metrics.AddCounter("bdk_tests_idle");
         await harness.Listener.FlushAsync();
         var data = await harness.Store.GetSessionDataAsync(harness.Session.Identity.Key);
 
@@ -83,12 +84,13 @@ public class ProfilingCustomMetricListenerTests
         // Arrange
         await using var harness = await MetricHarness.CreateAsync(active: true);
         await harness.Listener.StartAsync(CancellationToken.None);
-        using var metrics = new MetricsService();
+        using var metrics = new MetricsService(identities: harness.Identities);
         MetricTag[] tags = [new("request_id", Guid.NewGuid().ToString())];
 
         // Act
-        metrics.AddCounter("tests.tagged", tags: tags);
-        metrics.AddCounter("tests invalid");
+        metrics.AddCounter("bdk_tests_tagged", tags: tags);
+        using var raw = new Meter(Metrics.MeterName);
+        raw.CreateCounter<long>("bdk_tests invalid").Add(1);
         await harness.Listener.FlushAsync();
         var data = await harness.Store.GetSessionDataAsync(harness.Session.Identity.Key);
 
@@ -102,12 +104,12 @@ public class ProfilingCustomMetricListenerTests
         // Arrange
         await using var harness = await MetricHarness.CreateAsync(active: true);
         await harness.Listener.StartAsync(CancellationToken.None);
-        using var metrics = new MetricsService();
+        using var metrics = new MetricsService(identities: harness.Identities);
 
         // Act
         for (var index = 0; index < 140; index++)
         {
-            metrics.AddCounter($"tests.dynamic_{index}");
+            metrics.AddCounter($"bdk_tests_dynamic_{index}");
         }
 
         await harness.Listener.FlushAsync();
@@ -118,13 +120,30 @@ public class ProfilingCustomMetricListenerTests
         data.Value.MetricObservations.ShouldAllBe(item => item.SegmentId == null);
     }
 
+    [Fact]
+    public async Task MetricCallback_SameLogicalNodeDifferentRun_RejectsForeignObservations()
+    {
+        await using var harness = await MetricHarness.CreateAsync(active: true);
+        await harness.Listener.StartAsync(CancellationToken.None);
+        using var own = new MetricsService(identities: harness.Identities);
+        using var foreign = new MetricsService(identities: new TestNodeIdentityProvider(nodeId: harness.Identities.GetCurrent().NodeId));
+        own.AddCounter("bdk_tests_own_run");
+        foreign.AddCounter("bdk_tests_foreign_run");
+        await harness.Listener.FlushAsync();
+        var data = await harness.Store.GetSessionDataAsync(harness.Session.Identity.Key);
+        data.Value.MetricObservations.ShouldHaveSingleItem().MetricIdentifier.ShouldBe("bdk_tests_own_run");
+    }
+
     private sealed class MetricHarness(
         InMemoryRuntimeProfilingStore store,
         RuntimeProfilingSession session,
         RuntimeProfilingCustomMetricListener listener,
-        RuntimeProfilingMeasurementService measurements
+        RuntimeProfilingMeasurementService measurements,
+        INodeIdentityProvider identities
     ) : IAsyncDisposable
     {
+        public INodeIdentityProvider Identities { get; } = identities;
+
         public InMemoryRuntimeProfilingStore Store { get; } = store;
 
         public RuntimeProfilingSession Session { get; } = session;
@@ -137,6 +156,7 @@ public class ProfilingCustomMetricListenerTests
         {
             var time = new FakeTimeProvider(StartUtc);
             var options = new ProfilingOptions { Enabled = true, Runtime = new() { Enabled = true, SamplingInterval = TimeSpan.FromMilliseconds(500), Duration = TimeSpan.FromMinutes(1), ParticipationDeadline = TimeSpan.FromSeconds(1), FinalizationGracePeriod = TimeSpan.FromSeconds(1) } };
+
             var store = new InMemoryRuntimeProfilingStore();
             var session = (
                 await store.GetOrCreateActiveSessionAsync(
@@ -164,7 +184,8 @@ public class ProfilingCustomMetricListenerTests
                     null
                 )
             );
-            var nodes = new RuntimeProfilingNodeRegistrationAdapter(store, new ProfilingNodeIdentityProvider());
+            var identities = new TestNodeIdentityProvider(time);
+            var nodes = new RuntimeProfilingNodeRegistrationAdapter(store, identities);
             var node = (
                 await nodes.RegisterLocalAsync(await registry.FindAsync(identity.GetNodeIdentity()))
             ).Value;
@@ -194,7 +215,7 @@ public class ProfilingCustomMetricListenerTests
                 options,
                 time
             );
-            return new(store, session, listener, measurements);
+            return new(store, session, listener, measurements, identities);
         }
 
         public async ValueTask DisposeAsync()

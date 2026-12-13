@@ -153,14 +153,14 @@ public class EntityBulkInserterBehaviorTests
         listener.InstrumentPublished = (instrument, meterListener) => meterListener.EnableMeasurementEvents(instrument);
         listener.SetMeasurementEventCallback<long>((instrument, measurement, _, _) =>
         {
-            if (instrument.Name == "bulk_inserter_insert_current")
+            if (instrument.Name == "bdk_bulk_inserter_insert_current")
             {
                 current += measurement;
             }
         });
         listener.SetMeasurementEventCallback<double>((instrument, _, _, _) =>
         {
-            if (instrument.Name == "bulk_inserter_insert_duration")
+            if (instrument.Name == "bdk_bulk_inserter_insert_duration")
             {
                 durations++;
             }

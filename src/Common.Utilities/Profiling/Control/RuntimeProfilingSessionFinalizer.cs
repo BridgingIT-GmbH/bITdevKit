@@ -114,16 +114,16 @@ public sealed class RuntimeProfilingSessionFinalizer(
         CancellationToken cancellationToken
     )
     {
-        var completedNodeIds = data
+        var completedRunIds = data
             .Participations.Where(participation =>
                 participation.State == RuntimeProfilingParticipationState.Completed
             )
-            .Select(participation => participation.NodeId)
+            .Select(participation => participation.RunId)
             .ToHashSet();
         foreach (
             var segment in data.Segments.Where(segment =>
                 segment.Outcome == null
-                && !completedNodeIds.Contains(segment.NodeId)
+                && !completedRunIds.Contains(segment.RunId)
             )
         )
         {

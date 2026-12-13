@@ -7,7 +7,9 @@ namespace BridgingIT.DevKit.Common;
 
 using Microsoft.Extensions.Hosting;
 
-internal sealed class OperationProfilingCleanupService : BackgroundService
+/// <summary>Expires abandoned captures without cancelling the underlying business operation.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class OperationProfilingCleanupService : BackgroundService
 {
     private readonly OperationProfiler profiler;
     private readonly TimeProvider clock;

@@ -19,6 +19,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     public async Task HostedMaintenance_DisabledCapture_EnforcesRuntimeAgeAndCountPreservingPinnedAndActive()
     {
         var options = new ProfilingOptions { Enabled = true };
+
         options.Runtime.MaximumRetainedSessions = 1;
         options.Runtime.MaximumSessionAge = TimeSpan.FromDays(2);
         options.Storage.MaximumMaintenanceRoots = 1;
@@ -32,7 +33,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var newest = await AddTerminalRuntimeAsync(h, h.Clock.GetUtcNow().AddMinutes(-10));
         var active = (await h.Provider.Runtime.GetOrCreateActiveSessionAsync(RuntimeRequest(h))).Value.Session;
         var health = new OperationProfilingHealthState(new OperationProfilingCompletionQueue(options, h.Clock), h.Provider,
-            new ProfilingNodeIdentityProvider(h.Clock), options);
+            new TestNodeIdentityProvider(h.Clock), options);
         using var sut = new ProfilingMaintenanceService(h.Provider, options, health, clock: h.Clock);
 
         await sut.StartAsync(CancellationToken.None);
@@ -64,6 +65,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         await h.Store.AppendAsync([h.Envelope(h.Record(), 1), h.Envelope(h.Record(), 2)]);
         await h.SettleAsync(2);
         var query = h.Query() with { PageSize = 1 };
+
         var page = (await h.Store.QueryAsync(query)).Value;
         var request = new ProfilingMaintenanceRequest
         {
@@ -145,18 +147,19 @@ public abstract partial class ProfilingStorageContractTestsBase
         var runtime = h.Provider.Runtime;
         var completed = h.Clock.GetUtcNow().AddDays(-30);
         var request = RuntimeRequest(h) with { StartedUtc = completed.AddSeconds(-30) };
+
         var session = (await runtime.GetOrCreateActiveSessionAsync(request)).Value.Session;
         var correlation = new RuntimeProfilingNodeCorrelation("shared-node", h.Node.ProcessStartedUtc);
-        (await runtime.GetOrCreateNodeAsync(correlation, h.Node)).IsSuccess.ShouldBeTrue();
+        (await runtime.GetOrCreateRunAsync(correlation, h.Node)).IsSuccess.ShouldBeTrue();
         (await runtime.UpsertParticipationAsync(new()
         {
-            SessionId = session.Identity.Id, SessionKey = session.Identity.Key, NodeId = h.Node.Identity.Id, NodeKey = h.Node.Identity.Key,
+            SessionId = session.Identity.Id, SessionKey = session.Identity.Key, RunId = h.Node.Identity.Id, RunKey = h.Node.Identity.Key,
             JoinedUtc = request.StartedUtc, State = RuntimeProfilingParticipationState.Collecting, Role = RuntimeProfilingNodeRole.AdHocContributor,
         })).IsSuccess.ShouldBeTrue();
         (await runtime.AddSnapshotAsync(new()
         {
             Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(), SessionId = session.Identity.Id, SessionKey = session.Identity.Key,
-            NodeId = h.Node.Identity.Id, NodeKey = h.Node.Identity.Key, HostName = h.Node.HostName, ProcessId = h.Node.ProcessId,
+            RunId = h.Node.Identity.Id, RunKey = h.Node.Identity.Key, HostName = h.Node.HostName, ProcessId = h.Node.ProcessId,
             TimestampUtc = request.StartedUtc.AddSeconds(1), Sequence = 1,
         })).IsSuccess.ShouldBeTrue();
         (await runtime.TryTransitionSessionAsync(session.Identity.Id, [RuntimeProfilingSessionState.Running],
@@ -177,6 +180,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     protected static async Task<RuntimeProfilingSession> AddTerminalRuntimeAsync(Harness h, DateTimeOffset completed, bool pinned = false)
     {
         var request = RuntimeRequest(h) with { StartedUtc = completed.AddSeconds(-30) };
+
         var created = await h.Provider.Runtime.GetOrCreateActiveSessionAsync(request);
         created.IsSuccess.ShouldBeTrue();
         var session = created.Value.Session;

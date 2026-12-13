@@ -33,6 +33,10 @@ using System.Text.Json;
 [Index(nameof(ExpiresAt))]
 public sealed class StorageBlob
 {
+    /// <summary>Gets or sets the original payload length before transforms.</summary>
+    /// <example><code>var bytes = info.OriginalLength;</code></example>
+    public long OriginalLength { get; set; }
+
     /// <summary>Gets or sets the original-name, typed Dimensions snapshot.</summary>
     [Column("Dimensions")]
     public string DimensionsJson { get; set; }

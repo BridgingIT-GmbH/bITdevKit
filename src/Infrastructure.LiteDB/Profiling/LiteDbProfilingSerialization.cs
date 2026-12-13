@@ -31,7 +31,8 @@ public sealed partial class LiteDbProfilingStorageProvider
             }
         });
         var options = new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true, TypeInfoResolver = resolver };
-        options.Converters.Add(new IdentityConverter<ProfilingNodeIdentity>(id => id.Id, id => id.Key, (id, key) => new(id, key)));
+
+        options.Converters.Add(new IdentityConverter<ProfilingRunIdentity>(id => id.Id, id => id.Key, (id, key) => new(id, key)));
         options.Converters.Add(new IdentityConverter<RuntimeProfilingSessionIdentity>(id => id.Id, id => id.Key, (id, key) => new(id, key)));
         options.Converters.Add(new IdentityConverter<RuntimeProfilingSnapshotIdentity>(id => id.Id, id => id.Key, (id, key) => new(id, key)));
         return options;

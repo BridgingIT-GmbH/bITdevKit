@@ -519,21 +519,31 @@ Every typed client method is measured, including count, key-only paging, propert
 
 For EF document upserts, known permanent failures stop after one save attempt. The provider re-reads after an unconditional owner-key collision. The client retry policy can retry a write the database definitively rejected, such as a deadlock victim.
 
+## Usage snapshots
+
+[Storage usage snapshots](features-storage-usage.md) collect catalog inventory and physical allocation in independent background workers. Collection is enabled by default on SQL Server and PostgreSQL. SQLite and in-memory aggregate collection are unsupported. Snapshots and bounded history stay in process memory; dashboard refreshes read the cache only.
+
+Open **Usage** to view document type estimates, original and stored payload sizes, database allocation, and count and size histories. The example uses fictional invoice records.
+
+Choose **Tools > Collect snapshot** to request a background collection for Document Storage. Refresh the cached view manually or on an interval to see the result. The request covers the feature, including when a client or type filter is selected.
+
+[![Document usage showing a short InvoiceDocument type label, payload sizes, database allocation, and growth over time](assets/dashboard/storage/documents-usage.png)](assets/dashboard/storage/documents-usage.png)
+
 ## Metrics
 
 `WithMetricsBehavior<T>()` measures every typed client method (get, get-many, find, list, count, exists, upsert, upsert-many, update-properties, delete, delete-many) through the `bdk` meter. All instruments carry the `operation` and `document.type` tags only; keys, tokens and payloads are never tagged.
 
 | Instrument | Type | Meaning |
 |---|---|---|
-| `document.operations` | counter | Completed operations. |
-| `document.operation.duration` | histogram (ms) | Operation duration. |
-| `document.operation.failures` | counter | Failed operations, including a batch that stopped at a failed key. |
-| `document.bytes` | counter | Cumulative logical serialized bytes read or written (`DocumentInfo.ContentLength`, before payload transforms). |
-| `document.bytes_per_second` | histogram (`By/s`) | Transfer rate of one successful non-empty get, get-many, find, upsert or upsert-many call. |
+| `bdk_documentstorage_operations` | counter | Completed operations. |
+| `bdk_documentstorage_operation_duration` | histogram (ms) | Operation duration. |
+| `bdk_documentstorage_operation_failures` | counter | Failed operations, including a batch that stopped at a failed key. |
+| `bdk_documentstorage_bytes` | counter | Cumulative logical serialized bytes read or written (`DocumentInfo.ContentLength`, before payload transforms). |
+| `bdk_documentstorage_bytes_per_second` | histogram (`By/s`) | Transfer rate of one successful non-empty get, get-many, find, upsert or upsert-many call. |
 
-`document.bytes_per_second` is skipped for failed and empty calls and for operations that do not move payloads (list, count, exists, update-properties, delete, delete-many). The `operation` tag separates read rates from write rates. The duration covers the whole call below the behavior, so retry delays and timeouts that sit below it lower the rate. Bytes are logical bytes, so compressing or encrypting transforms make the stored size differ from the reported size.
+`bdk_documentstorage_bytes_per_second` is skipped for failed and empty calls and for operations that do not move payloads (list, count, exists, update-properties, delete, delete-many). The `operation` tag separates read rates from write rates. The duration covers the whole call below the behavior, so retry delays and timeouts that sit below it lower the rate. Bytes are logical bytes, so compressing or encrypting transforms make the stored size differ from the reported size.
 
-`DocumentInfo.ContentLength` is set by the client on every read and upsert. It is zero for property-only updates, which do not read the payload.
+`DocumentInfo.ContentLength` contains original serialized bytes, and `StoredContentLength` contains final transformed bytes. Providers persist both as scalar metadata. Reads, writes, listings, and metadata-only updates retain these lengths without an extra payload read to calculate them.
 
 ## Transfers and maintenance
 

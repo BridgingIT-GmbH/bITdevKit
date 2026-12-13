@@ -70,7 +70,7 @@ public class ProfilingMeasurementTests
         var inner = data.Value.Segments.Single(segment => segment.Name == "inner");
         inner.ParentSegmentId.ShouldBe(outer.Id);
         inner.SessionId.ShouldBe(outer.SessionId);
-        inner.NodeId.ShouldBe(outer.NodeId);
+        inner.RunId.ShouldBe(outer.RunId);
         outer.Outcome.ShouldBe(ProfilingSegmentOutcome.Completed);
         inner.Outcome.ShouldBe(ProfilingSegmentOutcome.Completed);
     }
@@ -195,8 +195,8 @@ public class ProfilingMeasurementTests
             {
                 SessionId = harness.ActiveSession.Identity.Id,
                 SessionKey = harness.ActiveSession.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                 State = RuntimeProfilingParticipationState.Failed,
                 JoinedUtc = StartUtc,
@@ -254,6 +254,7 @@ public class ProfilingMeasurementTests
         {
             var time = new FakeTimeProvider(StartUtc);
             var options = new ProfilingOptions { Enabled = true, Runtime = new() { Enabled = true, SamplingInterval = TimeSpan.FromSeconds(1), Duration = duration ?? TimeSpan.FromSeconds(30), ParticipationDeadline = TimeSpan.FromSeconds(1), FinalizationGracePeriod = TimeSpan.FromSeconds(1) } };
+
             var store = new InMemoryRuntimeProfilingStore();
             var registry = new InMemoryBroadcastRegistryStore(new BroadcastingOptions(), time);
             var identity = new TestBroadcastNodeIdentityProvider();
@@ -293,7 +294,7 @@ public class ProfilingMeasurementTests
                 options,
                 control,
                 store,
-                new RuntimeProfilingNodeRegistrationAdapter(store, new ProfilingNodeIdentityProvider()),
+                new RuntimeProfilingNodeRegistrationAdapter(store, new TestNodeIdentityProvider()),
                 registry,
                 identity,
                 active,

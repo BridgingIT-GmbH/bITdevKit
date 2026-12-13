@@ -25,14 +25,15 @@ function fixture({ overviewMetrics = {}, overviewFamilies = null } = {}) {
         if (!cards.has(id)) {
             const metrics = level === 'overview' && overviewMetrics[key] ? overviewMetrics[key] :
                 payload.charts.find(chart => chart.family.key === key).series.map(series => series.descriptor.metric);
-            const host = { key, level, hidden: false, plotted: false, get clientWidth() { return level === 'overview' || advanced.open ? 640 : 0; } };
+            const host = { key, level, closest: () => null, hidden: false, plotted: false, get clientWidth() { return level === 'overview' || advanced.open ? 640 : 0; } };
             host.classList = { contains: () => host.plotted };
             const state = { textContent: '', hidden: false };
             const unit = { textContent: '' };
+            const expand = { disabled: true };
             cards.set(id, {
-                host, state, unit,
+                host, state, unit, expand,
                 dataset: { cacheChartLevel: level, cacheChartMetrics: metrics.join(',') },
-                querySelector: query => query === '[data-cache-chart-plot]' ? host : query === '[data-cache-chart-state]' ? state : unit
+                querySelector: query => query === '[data-cache-chart-plot]' ? host : query === '[data-cache-chart-state]' ? state : query === '[data-dashboard-chart-expand]' ? expand : unit
             });
         }
         return cards.get(id);
@@ -69,7 +70,7 @@ function fixture({ overviewMetrics = {}, overviewFamilies = null } = {}) {
         bdkDashboard: {
             loadPlotly: async () => plotly,
             getChartTheme: () => ({ primary: 'blue', secondary: 'purple', success: 'green', danger: 'red', warning: 'gold', info: 'cyan' }),
-            createPlotlyLayout: options => ({ ...options, xaxis: {}, yaxis: {} }),
+            createPlotlyLayout: options => ({ uirevision: 'live', ...options, xaxis: {}, yaxis: {} }),
             createRefresher: options => {
                 configuration = options;
                 return { refresh: () => { refreshes++; }, cancel: () => { cancellations++; } };
@@ -171,6 +172,22 @@ test('byte scaling ignores count magnitudes and leaves a secondary count axis un
     assert.equal(traces[1].customdata, undefined);
 });
 
+test('changing the byte scale resets only the affected value axis', async () => {
+    const sut = fixture();
+    for (const value of [4096, 8192, 1048576]) {
+        await sut.apply(history([chart('capacity', 'bytes', [
+            series('ResidentBytes', 'bytes', [value]), series('ActiveOwners', 'count', [20])
+        ])]));
+    }
+
+    const [initial, updated, scaled] = sut.calls.map(call => call.layout);
+    assert.ok(initial.yaxis2.uirevision);
+    assert.equal(updated.yaxis.uirevision, initial.yaxis.uirevision);
+    assert.notEqual(scaled.yaxis.uirevision, initial.yaxis.uirevision);
+    assert.equal(scaled.yaxis2.uirevision, initial.yaxis2.uirevision);
+    assert.equal(scaled.uirevision, initial.uirevision);
+});
+
 test('non-byte rates, ratios and missing points retain their source values and axes', async () => {
     const sut = fixture();
     await sut.apply(history([chart('traffic', 'events/s', [
@@ -189,7 +206,13 @@ test('non-byte rates, ratios and missing points retain their source values and a
 test('unavailable history remains distinct from zero and removes an obsolete plot', async () => {
     const sut = fixture();
     await sut.apply(history([chart('capacity', 'bytes', [series('ResidentBytes', 'bytes', [904512])])]));
+    let closed = false;
+    const expanded = sut.cards.get('capacity');
+    assert.equal(expanded.expand.disabled, false);
+    expanded.host.closest = selector => selector === '.dashboard-chart-focus' ? { close: () => { closed = true; } } : null;
     await sut.apply(history([chart('capacity', 'bytes', [series('ResidentBytes', 'bytes', [null])], 'Disabled', 'History disabled')]));
+    assert.equal(expanded.expand.disabled, true);
+    assert.equal(closed, true);
 
     const card = sut.cards.get('capacity');
     assert.equal(sut.calls.length, 1);

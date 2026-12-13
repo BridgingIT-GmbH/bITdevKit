@@ -35,28 +35,32 @@ public class BackgroundWorkerServicesDashboardTests
         await app.StartAsync();
         using var sut = app.GetTestClient();
         const string ServicesPath = "/monitor/ops/services";
-        const string WorkerPath = ServicesPath + "/1";
+        var workers = app.Services.GetServices<IHostedService>().OfType<BackgroundWorkerService>().ToArray();
+        var reportId = Array.FindIndex(workers, worker => worker is ReportWorker) + 1;
+        var cleanupId = Array.FindIndex(workers, worker => worker is CleanupWorker) + 1;
+        var missingId = workers.Length + 1;
+        var workerPath = ServicesPath + "/" + reportId;
 
         // Act
         var overview = await sut.GetStringAsync(ServicesPath);
         var catalog = await sut.GetStringAsync(ServicesPath + "/content");
-        var directLink = await sut.GetStringAsync(WorkerPath);
-        var details = await sut.GetStringAsync(WorkerPath + "/content");
-        var detailsWithoutDescription = await sut.GetStringAsync(ServicesPath + "/2/content");
-        using var missingWorker = await sut.GetAsync(ServicesPath + "/3");
-        using var missingFragment = await sut.GetAsync(ServicesPath + "/3/content");
+        var directLink = await sut.GetStringAsync(workerPath);
+        var details = await sut.GetStringAsync(workerPath + "/content");
+        var detailsWithoutDescription = await sut.GetStringAsync(ServicesPath + "/" + cleanupId + "/content");
+        using var missingWorker = await sut.GetAsync(ServicesPath + "/" + missingId);
+        using var missingFragment = await sut.GetAsync(ServicesPath + "/" + missingId + "/content");
 
         // Assert
         overview.ShouldContain(">Background workers</h2>");
         overview.ShouldContain("id=\"services-details-modal\"");
         overview.ShouldNotContain("aria-label=\"Worker status\"");
-        catalog.ShouldContain($"href=\"{WorkerPath}\"");
+        catalog.ShouldContain($"href=\"{workerPath}\"");
         catalog.ShouldContain("aria-haspopup=\"dialog\"");
-        catalog.ShouldContain($"data-services-details-url=\"{WorkerPath}/content\"");
+        catalog.ShouldContain($"data-services-details-url=\"{workerPath}/content\"");
         catalog.ShouldNotContain("id=\"services-details-modal\"");
         catalog.ShouldNotContain("id=\"services-worker-description\"");
         directLink.ShouldContain(">Background workers</h2>");
-        directLink.ShouldContain("data-selected-worker-id=\"1\"");
+        directLink.ShouldContain($"data-selected-worker-id=\"{reportId}\"");
         directLink.ShouldContain($"data-content-url=\"{ServicesPath}/content\"");
         details.ShouldContain("data-services-worker-details");
         details.ShouldContain("Prepares reports from &lt;draft&gt; &amp; approved records.");
@@ -123,7 +127,9 @@ public class BackgroundWorkerServicesDashboardTests
         await worker.ExecuteTask.WaitAsync(TimeSpan.FromSeconds(5));
         var operation = worker.GetWorkSnapshot().Recent.Single();
 
-        var html = WebUtility.HtmlDecode(await sut.GetStringAsync("/monitor/ops/services/1/content"));
+        var workers = app.Services.GetServices<IHostedService>().OfType<BackgroundWorkerService>().ToArray();
+        var workerId = Array.FindIndex(workers, candidate => ReferenceEquals(candidate, worker)) + 1;
+        var html = WebUtility.HtmlDecode(await sut.GetStringAsync($"/monitor/ops/services/{workerId}/content"));
 
         html.ShouldContain($"data-dashboard-copy=\"{operation.CorrelationId}\"");
         var logsPath = "href=\"/monitor/ops/logentries?";

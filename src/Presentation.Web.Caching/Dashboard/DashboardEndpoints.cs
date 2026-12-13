@@ -156,6 +156,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options = null,
     private static async Task<HttpResult> HistoryAsync(HttpContext context, [FromServices] IRequester requester,
         [FromServices] ICacheDashboardAccessContextFactory accessFactory, [FromServices] CacheCatalog catalog, CancellationToken ct)
     {
+        if (!CacheDashboardViewModelBuilder.MatchesServingNode(context))
+        {
+            return Results.Conflict("Cache history is local to the selected node.");
+        }
+
         var collection = context.Request.RouteValues["collection"]?.ToString() ?? context.Request.Query["collection"].FirstOrDefault();
         if (string.IsNullOrWhiteSpace(collection)) { collection = null; }
 
@@ -163,7 +168,15 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options = null,
         var declared = await requester.SendAsync(new CacheMetricSeriesQuery(access, collection), cancellationToken: ct).ConfigureAwait(false);
         if (declared.IsFailure) { return CacheHttpResultMapper.Failure(declared); }
 
-        var window = double.TryParse(context.Request.Query["windowSeconds"], NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) ?
+        DashboardIncidentRange range = null;
+        if (DashboardIncidentRange.Requested(context.Request.Query))
+        {
+            try { range = DashboardIncidentRange.Parse(context.Request.Query, TimeProvider.System); }
+            catch (ArgumentException) { return Failure("Invalid cache history interval."); }
+        }
+
+        var window = range != null ? catalog.Options.Diagnostics.HistoryRetention.TotalSeconds :
+            double.TryParse(context.Request.Query["windowSeconds"], NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) ?
             seconds : catalog.Options.Diagnostics.ChartWindow.TotalSeconds;
         if (!double.IsFinite(window) || window <= 0 || window > catalog.Options.Diagnostics.HistoryRetention.TotalSeconds)
         {
@@ -185,7 +198,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options = null,
             }
 
             var history = await requester.SendAsync(new CacheMetricHistoryQueryRequest(access, new(collection, ids, TimeSpan.FromSeconds(window),
-                catalog.Options.Diagnostics.MaximumChartPoints)), cancellationToken: ct).ConfigureAwait(false);
+                catalog.Options.Diagnostics.MaximumChartPoints)
+                {
+                    FromUtc = range == null ? null : DateTimeOffset.FromUnixTimeMilliseconds(range.From),
+                    ToUtc = range == null ? null : DateTimeOffset.FromUnixTimeMilliseconds(range.To)
+                }), cancellationToken: ct).ConfigureAwait(false);
             if (history.IsFailure)
             {
                 charts.Add(new(family, [], CacheObservationAvailability.Unavailable, history.Errors.FirstOrDefault()?.Message));
@@ -201,7 +218,19 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options = null,
                 "Showing the first 16 of " + eligible.Length.ToString(CultureInfo.InvariantCulture) + " series. Select a collection for full detail." : null));
         }
 
-        return Results.Ok(new CacheDiagnosticsCharts(observedAt, from, to, "NodeLocal", window / 60, charts));
+        if (range == null) return Results.Ok(new CacheDiagnosticsCharts(observedAt, from, to, "NodeLocal", window / 60, charts));
+        var limited = range.From < (observedAt - catalog.Options.Diagnostics.HistoryRetention).ToUnixTimeMilliseconds();
+        return Results.Ok(new
+        {
+            observedAt, availableFrom = from, availableTo = to, scope = "NodeLocal", charts,
+            windowMinutes = Math.Round((range.To - range.From) / 60000d, 2),
+            coverage = new
+            {
+                fromUtc = DashboardIncidentRange.Format(range.From), toUtc = DashboardIncidentRange.Format(range.To),
+                coverage = limited ? "partial" : from == null ? "empty" : "complete",
+                reasons = limited ? new[] { "retention" } : Array.Empty<string>()
+            }
+        });
     }
 
     private static HttpResult Failure(string message) => CacheHttpResultMapper.Failure(Result.Failure(new CacheError(CacheErrorCode.Validation, message)));

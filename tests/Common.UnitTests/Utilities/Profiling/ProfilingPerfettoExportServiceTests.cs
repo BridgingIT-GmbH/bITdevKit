@@ -42,7 +42,7 @@ public sealed class ProfilingPerfettoExportServiceTests
             GetString(item, "ph") == "M"
             && GetString(item, "name") == "process_name"
             && item.GetProperty("args").GetProperty("name").GetString()
-                == "test-host · PID 1234 · node0001"
+                == "test-host · PID 1234 · 2650fecf78a475964f7cb65abe6975f8"
         );
 
         var cpu = events.Single(item =>
@@ -104,7 +104,7 @@ public sealed class ProfilingPerfettoExportServiceTests
     {
         var startedUtc = DateTimeOffset.Parse("2026-08-11T10:00:00Z");
         var sessionId = Guid.Parse("11111111-1111-1111-1111-111111111111");
-        var nodeId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+        var runId = Guid.ParseExact("2650fecf78a475964f7cb65abe6975f8", "N");
         var segmentId = Guid.Parse("33333333-3333-3333-3333-333333333333");
         var session = new RuntimeProfilingSession
         {
@@ -120,9 +120,10 @@ public sealed class ProfilingPerfettoExportServiceTests
             Duration = TimeSpan.FromSeconds(30),
             Tags = ["local"],
         };
+
         var node = new ProfilingNode
         {
-            Identity = new(nodeId, "node0001"),
+            Identity = new(runId, "2650fecf78a475964f7cb65abe6975f8"),
             HostName = "test-host",
             ProcessId = 1234,
         };
@@ -137,8 +138,8 @@ public sealed class ProfilingPerfettoExportServiceTests
                 {
                     SessionId = sessionId,
                     SessionKey = session.Identity.Key,
-                    NodeId = nodeId,
-                    NodeKey = node.Identity.Key,
+                    RunId = runId,
+                    RunKey = node.Identity.Key,
                     ApplicationName = "Tests",
                     RuntimeDescription = ".NET 10",
                     ProcessStartedUtc = startedUtc.AddMinutes(-1),
@@ -154,8 +155,8 @@ public sealed class ProfilingPerfettoExportServiceTests
                     ),
                     SessionId = sessionId,
                     SessionKey = session.Identity.Key,
-                    NodeId = nodeId,
-                    NodeKey = node.Identity.Key,
+                    RunId = runId,
+                    RunKey = node.Identity.Key,
                     TimestampUtc = startedUtc.AddMilliseconds(1500),
                     HostName = node.HostName,
                     ProcessId = node.ProcessId,
@@ -182,7 +183,7 @@ public sealed class ProfilingPerfettoExportServiceTests
                 new(
                     Guid.Parse("66666666-6666-6666-6666-666666666666"),
                     sessionId,
-                    nodeId,
+                    runId,
                     session.Identity.Key,
                     node.Identity.Key,
                     "GC requested",
@@ -196,8 +197,8 @@ public sealed class ProfilingPerfettoExportServiceTests
                     Id = segmentId,
                     SessionId = sessionId,
                     SessionKey = session.Identity.Key,
-                    NodeId = nodeId,
-                    NodeKey = node.Identity.Key,
+                    RunId = runId,
+                    RunKey = node.Identity.Key,
                     Name = "load customers",
                     StartedUtc = startedUtc.AddMilliseconds(750),
                     EndedUtc = startedUtc.AddMilliseconds(2250),
@@ -212,8 +213,8 @@ public sealed class ProfilingPerfettoExportServiceTests
                     Id = Guid.Parse("77777777-7777-7777-7777-777777777777"),
                     SessionId = sessionId,
                     SessionKey = session.Identity.Key,
-                    NodeId = nodeId,
-                    NodeKey = node.Identity.Key,
+                    RunId = runId,
+                    RunKey = node.Identity.Key,
                     SegmentId = segmentId,
                     MetricIdentifier = "devkit.jobs.completed",
                     Kind = ProfilingMetricKind.Counter,

@@ -89,10 +89,10 @@ public sealed class RuntimeProfilingPerfettoExportService(
     )
     {
         var origin = data.Session.StartedUtc;
-        var nodeKeys = GetNodeKeys(data);
-        var processIds = nodeKeys
-            .Select((nodeKey, index) => (nodeKey, processId: index + 2))
-            .ToDictionary(item => item.nodeKey, item => item.processId, StringComparer.Ordinal);
+        var runKeys = GetRunKeys(data);
+        var processIds = runKeys
+            .Select((runKey, index) => (runKey, processId: index + 2))
+            .ToDictionary(item => item.runKey, item => item.processId, StringComparer.Ordinal);
 
         writer.WriteStartObject();
         writer.WritePropertyName("traceEvents");
@@ -107,20 +107,20 @@ public sealed class RuntimeProfilingPerfettoExportService(
         WriteThreadMetadata(writer, SessionProcessId, EventsThreadId, "Session markers");
         WriteSessionContext(writer, data.Session);
 
-        foreach (var nodeKey in nodeKeys)
+        foreach (var runKey in runKeys)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var processId = processIds[nodeKey];
-            WriteProcessMetadata(writer, processId, GetNodeDisplayName(data, nodeKey), processId - 1);
+            var processId = processIds[runKey];
+            WriteProcessMetadata(writer, processId, GetNodeDisplayName(data, runKey), processId - 1);
             WriteThreadMetadata(writer, processId, RuntimeMetricsThreadId, "Runtime metric counters");
             WriteThreadMetadata(writer, processId, EventsThreadId, "Events");
             WriteThreadMetadata(writer, processId, SegmentsThreadId, "Measured segments");
             WriteThreadMetadata(writer, processId, CustomMetricsThreadId, "Custom metric counters");
 
             var context = data.RuntimeContexts.FirstOrDefault(item =>
-                string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal)
+                string.Equals(item.RunKey, runKey, StringComparison.Ordinal)
             );
-            WriteNodeContext(writer, data, nodeKey, processId, context);
+            WriteNodeContext(writer, data, runKey, processId, context);
         }
 
         foreach (var marker in data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Session).OrderBy(item => item.TimestampUtc))
@@ -143,11 +143,11 @@ public sealed class RuntimeProfilingPerfettoExportService(
             );
         }
 
-        foreach (var nodeKey in nodeKeys)
+        foreach (var runKey in runKeys)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var processId = processIds[nodeKey];
-            WriteNodeEvidence(writer, data, nodeKey, processId, origin, cancellationToken);
+            var processId = processIds[runKey];
+            WriteNodeEvidence(writer, data, runKey, processId, origin, cancellationToken);
         }
 
         writer.WriteEndArray();
@@ -158,7 +158,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
     private static void WriteNodeEvidence(
         Utf8JsonWriter writer,
         RuntimeProfilingSessionData data,
-        string nodeKey,
+        string runKey,
         int processId,
         DateTimeOffset origin,
         CancellationToken cancellationToken
@@ -166,7 +166,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
     {
         foreach (
             var snapshot in data.Snapshots
-                .Where(item => string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal))
+                .Where(item => string.Equals(item.RunKey, runKey, StringComparison.Ordinal))
                 .OrderBy(item => item.TimestampUtc)
                 .ThenBy(item => item.Sequence)
         )
@@ -183,7 +183,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
                 arguments =>
                 {
                     arguments.WriteString("snapshot_key", snapshot.Identity.Key);
-                    arguments.WriteString("node_key", snapshot.NodeKey);
+                    arguments.WriteString("node_key", snapshot.RunKey);
                     arguments.WriteString("timestamp_utc", FormatTimestamp(snapshot.TimestampUtc));
                 }
             );
@@ -192,7 +192,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
 
         foreach (
             var marker in data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node)
-                .Where(item => string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal))
+                .Where(item => string.Equals(item.RunKey, runKey, StringComparison.Ordinal))
                 .OrderBy(item => item.TimestampUtc)
         )
         {
@@ -209,14 +209,14 @@ public sealed class RuntimeProfilingPerfettoExportService(
                     arguments.WriteString("session_key", marker.SessionKey);
                     arguments.WriteString("scope", marker.Scope.ToString());
                     arguments.WriteString("kind", marker.Kind);
-                    arguments.WriteString("node_key", marker.NodeKey);
+                    arguments.WriteString("node_key", marker.RunKey);
                     arguments.WriteString("timestamp_utc", FormatTimestamp(marker.TimestampUtc));
                 }
             );
         }
 
         var nodeSegments = data.Segments
-            .Where(item => string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal))
+            .Where(item => string.Equals(item.RunKey, runKey, StringComparison.Ordinal))
             .OrderBy(item => item.StartedUtc)
             .ToArray();
         var segmentsById = nodeSegments.ToDictionary(item => item.Id);
@@ -228,7 +228,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
 
         foreach (
             var observation in data.MetricObservations
-                .Where(item => string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal))
+                .Where(item => string.Equals(item.RunKey, runKey, StringComparison.Ordinal))
                 .OrderBy(item => item.TimestampUtc)
         )
         {
@@ -289,16 +289,16 @@ public sealed class RuntimeProfilingPerfettoExportService(
     private static void WriteNodeContext(
         Utf8JsonWriter writer,
         RuntimeProfilingSessionData data,
-        string nodeKey,
+        string runKey,
         int processId,
         RuntimeProfilingContext context
     )
     {
         var node = data.Nodes.FirstOrDefault(item =>
-            string.Equals(item.Identity.Key, nodeKey, StringComparison.Ordinal)
+            string.Equals(item.Identity.Key, runKey, StringComparison.Ordinal)
         );
         var snapshot = data.Snapshots.FirstOrDefault(item =>
-            string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal)
+            string.Equals(item.RunKey, runKey, StringComparison.Ordinal)
         );
         WriteInstantEvent(
             writer,
@@ -309,7 +309,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
             0,
             arguments =>
             {
-                arguments.WriteString("node_key", nodeKey);
+                arguments.WriteString("node_key", runKey);
                 WriteOptionalString(arguments, "host_name", node?.HostName ?? snapshot?.HostName);
                 if ((node?.ProcessId ?? snapshot?.ProcessId) is { } processIdentifier)
                 {
@@ -379,7 +379,7 @@ public sealed class RuntimeProfilingPerfettoExportService(
         Action<Utf8JsonWriter> writeArguments = arguments =>
         {
             arguments.WriteString("session_key", segment.SessionKey);
-            arguments.WriteString("node_key", segment.NodeKey);
+            arguments.WriteString("node_key", segment.RunKey);
             arguments.WriteString("outcome", segment.Outcome.ToString());
             arguments.WriteString("started_utc", FormatTimestamp(segment.StartedUtc));
             if (segment.EndedUtc is { } endedUtc)
@@ -711,33 +711,33 @@ public sealed class RuntimeProfilingPerfettoExportService(
         writer.WriteEndObject();
     }
 
-    private static IReadOnlyList<string> GetNodeKeys(RuntimeProfilingSessionData data) =>
+    private static IReadOnlyList<string> GetRunKeys(RuntimeProfilingSessionData data) =>
         data
             .Nodes.Select(item => item.Identity.Key)
-            .Concat(data.Participations.Select(item => item.NodeKey))
-            .Concat(data.RuntimeContexts.Select(item => item.NodeKey))
-            .Concat(data.Snapshots.Select(item => item.NodeKey))
-            .Concat(data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Select(item => item.NodeKey))
-            .Concat(data.Segments.Select(item => item.NodeKey))
-            .Concat(data.MetricObservations.Select(item => item.NodeKey))
+            .Concat(data.Participations.Select(item => item.RunKey))
+            .Concat(data.RuntimeContexts.Select(item => item.RunKey))
+            .Concat(data.Snapshots.Select(item => item.RunKey))
+            .Concat(data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Select(item => item.RunKey))
+            .Concat(data.Segments.Select(item => item.RunKey))
+            .Concat(data.MetricObservations.Select(item => item.RunKey))
             .Where(item => !string.IsNullOrWhiteSpace(item))
             .Distinct(StringComparer.Ordinal)
             .OrderBy(item => item, StringComparer.Ordinal)
             .ToArray();
 
-    private static string GetNodeDisplayName(RuntimeProfilingSessionData data, string nodeKey)
+    private static string GetNodeDisplayName(RuntimeProfilingSessionData data, string runKey)
     {
         var node = data.Nodes.FirstOrDefault(item =>
-            string.Equals(item.Identity.Key, nodeKey, StringComparison.Ordinal)
+            string.Equals(item.Identity.Key, runKey, StringComparison.Ordinal)
         );
         var snapshot = data.Snapshots.FirstOrDefault(item =>
-            string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal)
+            string.Equals(item.RunKey, runKey, StringComparison.Ordinal)
         );
         var hostName = node?.HostName ?? snapshot?.HostName ?? "Unknown node";
         var processId = node?.ProcessId ?? snapshot?.ProcessId;
         return processId is null
-            ? $"{hostName} · {nodeKey}"
-            : $"{hostName} · PID {processId.Value.ToString(CultureInfo.InvariantCulture)} · {nodeKey}";
+            ? $"{hostName} · {runKey}"
+            : $"{hostName} · PID {processId.Value.ToString(CultureInfo.InvariantCulture)} · {runKey}";
     }
 
     private IResultError ValidateAvailability() =>

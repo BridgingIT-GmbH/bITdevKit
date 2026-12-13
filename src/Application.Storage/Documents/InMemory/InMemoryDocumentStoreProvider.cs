@@ -148,7 +148,7 @@ public class InMemoryDocumentStoreProvider(ILoggerFactory loggerFactory = null) 
             {
                 Key = write.Key,
                 Content = write.Content.ToArray(),
-                ContentHash = write.ContentHash,
+                ContentLength = write.ContentLength, StoredContentLength = write.StoredContentLength, ContentHash = write.ContentHash,
                 StoredContentHash = write.StoredContentHash,
                 ETag = Guid.NewGuid().ToString("N"),
                 CreatedAt = current?.CreatedAt ?? now,
@@ -347,7 +347,7 @@ public class InMemoryDocumentStoreProvider(ILoggerFactory loggerFactory = null) 
     {
         Key = value.Key,
         ETag = value.ETag,
-        ContentHash = value.ContentHash,
+        ContentLength = value.ContentLength, StoredContentLength = value.StoredContentLength, ContentHash = value.ContentHash,
         CreatedAt = value.CreatedAt,
         LastModifiedAt = value.LastModifiedAt,
         ExpiresAt = value.ExpiresAt,

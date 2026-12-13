@@ -62,7 +62,7 @@ public sealed class RuntimeProfilingArchiveService(
     /// <inheritdoc />
     public async Task<IResult> ExportSnapshotAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotKey,
         Stream destination,
         CancellationToken cancellationToken = default
@@ -90,10 +90,10 @@ public sealed class RuntimeProfilingArchiveService(
         var data = dataResult.Value;
         var snapshot = data.Snapshots.SingleOrDefault(item =>
             string.Equals(item.Identity.Key, snapshotKey, StringComparison.Ordinal)
-            && string.Equals(item.NodeKey, nodeKey, StringComparison.Ordinal)
+            && string.Equals(item.RunKey, runKey, StringComparison.Ordinal)
         );
         var node = data.Nodes.SingleOrDefault(item =>
-            string.Equals(item.Identity.Key, nodeKey, StringComparison.Ordinal)
+            string.Equals(item.Identity.Key, runKey, StringComparison.Ordinal)
         );
         if (snapshot is null || node is null)
         {
@@ -104,13 +104,13 @@ public sealed class RuntimeProfilingArchiveService(
         {
             Session = data.Session,
             Nodes = [node],
-            Participations = data.Participations.Where(item => item.NodeKey == nodeKey).DefaultIfEmpty(
+            Participations = data.Participations.Where(item => item.RunKey == runKey).DefaultIfEmpty(
                 new RuntimeProfilingNodeParticipation
                 {
                     SessionId = data.Session.Identity.Id,
                     SessionKey = data.Session.Identity.Key,
-                    NodeId = node.Identity.Id,
-                    NodeKey = node.Identity.Key,
+                    RunId = node.Identity.Id,
+                    RunKey = node.Identity.Key,
                     Role = RuntimeProfilingNodeRole.AdHocContributor,
                     State = RuntimeProfilingParticipationState.Completed,
                     JoinedUtc = snapshot.TimestampUtc,
@@ -118,9 +118,10 @@ public sealed class RuntimeProfilingArchiveService(
                     SuccessfulCaptureCount = 1,
                 }
             ).ToArray(),
-            RuntimeContexts = data.RuntimeContexts.Where(item => item.NodeKey == nodeKey).ToArray(),
+            RuntimeContexts = data.RuntimeContexts.Where(item => item.RunKey == runKey).ToArray(),
             Snapshots = [snapshot],
         };
+
         var archiveResult = CreateArchive(snapshotData, RuntimeProfilingArchiveKind.Snapshot);
         return archiveResult.IsFailure
             ? Result.Failure().WithErrors(archiveResult.Errors).WithMessages(archiveResult.Messages)
@@ -163,7 +164,7 @@ public sealed class RuntimeProfilingArchiveService(
         return importResult.IsFailure
             ? CopyFailure<RuntimeProfilingArchiveImportResult, RuntimeProfilingSession>(importResult)
             : Result<RuntimeProfilingArchiveImportResult>.Success(
-                new(importResult.Value.Identity.Key, mapped.NodeKeys, mapped.SnapshotKeys)
+                new(importResult.Value.Identity.Key, mapped.RunKeys, mapped.SnapshotKeys)
             );
     }
 
@@ -247,6 +248,7 @@ public sealed class RuntimeProfilingArchiveService(
     )
     {
         archive = archive with { ExportedUtc = this.timeProvider.GetUtcNow() };
+
         try
         {
             await using var buffer = new MemoryStream();
@@ -361,8 +363,8 @@ public sealed class RuntimeProfilingArchiveService(
             || string.IsNullOrWhiteSpace(marker.Kind) || marker.Kind.Length > 128
             || string.IsNullOrWhiteSpace(marker.Name) || marker.Name.Trim().Length > 100
             || marker.TimestampUtc.Offset != TimeSpan.Zero
-            || marker.Scope == ProfilingMarkerScope.Session && marker.NodeKey is not null
-            || marker.Scope == ProfilingMarkerScope.Node && string.IsNullOrWhiteSpace(marker.NodeKey)))
+            || marker.Scope == ProfilingMarkerScope.Session && marker.RunKey is not null
+            || marker.Scope == ProfilingMarkerScope.Node && string.IsNullOrWhiteSpace(marker.RunKey)))
         {
             return "The Profiling archive marker scope or label is invalid.";
         }
@@ -377,24 +379,24 @@ public sealed class RuntimeProfilingArchiveService(
             return "A snapshot archive must contain exactly one snapshot.";
         }
 
-        var nodeKeys = archive.Nodes.Select(item => item.Identity.Key).ToArray();
+        var runKeys = archive.Nodes.Select(item => item.Identity.Key).ToArray();
         if (
-            nodeKeys.Any(key => !IsPublicKey(key))
-            || nodeKeys.Distinct(StringComparer.Ordinal).Count() != nodeKeys.Length
-            || archive.Kind == RuntimeProfilingArchiveKind.Snapshot && nodeKeys.Length != 1
+            runKeys.Any(key => !IsPublicKey(key, 32))
+            || runKeys.Distinct(StringComparer.Ordinal).Count() != runKeys.Length
+            || archive.Kind == RuntimeProfilingArchiveKind.Snapshot && runKeys.Length != 1
         )
         {
             return "The Profiling archive node identities are invalid.";
         }
 
-        var knownNodes = nodeKeys.ToHashSet(StringComparer.Ordinal);
+        var knownNodes = runKeys.ToHashSet(StringComparer.Ordinal);
         var snapshotKeys = archive.Snapshots.Select(item => item.Identity.Key).ToArray();
         if (
             snapshotKeys.Any(key => !IsPublicKey(key))
             || snapshotKeys.Distinct(StringComparer.Ordinal).Count() != snapshotKeys.Length
             || archive.Snapshots.Any(item =>
                 item.SessionKey != session.Identity.Key
-                || !knownNodes.Contains(item.NodeKey)
+                || !knownNodes.Contains(item.RunKey)
                 || item.TimestampUtc.Offset != TimeSpan.Zero
                 || item.Sequence <= 0
                 || item.ScheduledElapsed < TimeSpan.Zero
@@ -408,14 +410,14 @@ public sealed class RuntimeProfilingArchiveService(
 
         if (
             archive.Participations.Any(item =>
-                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.NodeKey)
+                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.RunKey)
             )
             || archive.RuntimeContexts.Any(item =>
-                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.NodeKey)
+                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.RunKey)
             )
             || archive.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Session).Any(item => item.SessionKey != session.Identity.Key)
             || archive.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Any(item =>
-                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.NodeKey)
+                item.SessionKey != session.Identity.Key || !knownNodes.Contains(item.RunKey)
             )
         )
         {
@@ -430,7 +432,7 @@ public sealed class RuntimeProfilingArchiveService(
             || archive.Segments.Any(item =>
                 item.Segment is null
                 || item.Segment.SessionKey != session.Identity.Key
-                || !knownNodes.Contains(item.Segment.NodeKey)
+                || !knownNodes.Contains(item.Segment.RunKey)
                 || item.ParentReference == item.Reference
                 || item.ParentReference is { } parent && !knownSegments.Contains(parent)
             )
@@ -441,20 +443,20 @@ public sealed class RuntimeProfilingArchiveService(
 
         var segmentNodes = archive.Segments.ToDictionary(
             item => item.Reference,
-            item => item.Segment.NodeKey
+            item => item.Segment.RunKey
         );
         if (
             archive.Segments.Any(item =>
                 item.ParentReference is { } parent
-                && segmentNodes[parent] != item.Segment.NodeKey
+                && segmentNodes[parent] != item.Segment.RunKey
             )
             || archive.MetricObservations.Any(item =>
                 item.Observation is null
                 || item.Observation.SessionKey != session.Identity.Key
-                || !knownNodes.Contains(item.Observation.NodeKey)
+                || !knownNodes.Contains(item.Observation.RunKey)
                 || item.SegmentReference is { } segment && (
                     !knownSegments.Contains(segment)
-                    || segmentNodes[segment] != item.Observation.NodeKey
+                    || segmentNodes[segment] != item.Observation.RunKey
                 )
             )
         )
@@ -468,9 +470,9 @@ public sealed class RuntimeProfilingArchiveService(
     private static ImportMapping MapForImport(RuntimeProfilingArchive archive)
     {
         var sessionIdentity = ProfilingIdentityFactory.CreateRuntimeSession();
-        var nodeIdentities = archive.Nodes.ToDictionary(
+        var runIdentities = archive.Nodes.ToDictionary(
             item => item.Identity.Key,
-            _ => ProfilingIdentityFactory.CreateNode(),
+            _ => ProfilingRunIdentity.FromId(Guid.NewGuid()),
             StringComparer.Ordinal
         );
         var snapshotIdentities = archive.Snapshots.ToDictionary(
@@ -493,12 +495,13 @@ public sealed class RuntimeProfilingArchiveService(
             IsPinned = archive.Kind == RuntimeProfilingArchiveKind.Session && archive.Session.IsPinned,
             Tags = archive.Session.Tags?.ToArray() ?? [],
         };
+
         var importedNodes = archive.Nodes
             .Select(node =>
             {
-                var identity = nodeIdentities[node.Identity.Key];
+                var identity = runIdentities[node.Identity.Key];
                 var processStartedUtc = archive.RuntimeContexts
-                    .FirstOrDefault(context => context.NodeKey == node.Identity.Key)
+                    .FirstOrDefault(context => context.RunKey == node.Identity.Key)
                     ?.ProcessStartedUtc ?? archive.ExportedUtc;
                 return node with
                 {
@@ -511,15 +514,15 @@ public sealed class RuntimeProfilingArchiveService(
             })
             .ToArray();
 
-        ProfilingNodeIdentity NodeIdentity(string sourceKey) => nodeIdentities[sourceKey];
+        ProfilingRunIdentity NodeIdentity(string sourceKey) => runIdentities[sourceKey];
 
         var participations = archive.Participations
             .Select(item => item with
             {
                 SessionId = sessionIdentity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeId = NodeIdentity(item.NodeKey).Id,
-                NodeKey = NodeIdentity(item.NodeKey).Key,
+                RunId = NodeIdentity(item.RunKey).Id,
+                RunKey = NodeIdentity(item.RunKey).Key,
                 State = archive.Kind == RuntimeProfilingArchiveKind.Snapshot
                     ? RuntimeProfilingParticipationState.Completed
                     : item.State,
@@ -536,8 +539,8 @@ public sealed class RuntimeProfilingArchiveService(
             {
                 SessionId = sessionIdentity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeId = NodeIdentity(item.NodeKey).Id,
-                NodeKey = NodeIdentity(item.NodeKey).Key,
+                RunId = NodeIdentity(item.RunKey).Id,
+                RunKey = NodeIdentity(item.RunKey).Key,
             })
             .ToArray();
         var snapshots = archive.Snapshots
@@ -546,15 +549,15 @@ public sealed class RuntimeProfilingArchiveService(
                 Identity = snapshotIdentities[item.Identity.Key],
                 SessionId = sessionIdentity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeId = NodeIdentity(item.NodeKey).Id,
-                NodeKey = NodeIdentity(item.NodeKey).Key,
+                RunId = NodeIdentity(item.RunKey).Id,
+                RunKey = NodeIdentity(item.RunKey).Key,
             })
             .ToArray();
         var markers = archive.Markers.Select(item => item with
         {
             Id = Guid.NewGuid(), SessionId = sessionIdentity.Id, SessionKey = sessionIdentity.Key,
-            NodeId = item.Scope == ProfilingMarkerScope.Node ? NodeIdentity(item.NodeKey).Id : null,
-            NodeKey = item.Scope == ProfilingMarkerScope.Node ? NodeIdentity(item.NodeKey).Key : null
+            RunId = item.Scope == ProfilingMarkerScope.Node ? NodeIdentity(item.RunKey).Id : null,
+            RunKey = item.Scope == ProfilingMarkerScope.Node ? NodeIdentity(item.RunKey).Key : null
         }).ToArray();
         var segmentIds = archive.Segments.ToDictionary(item => item.Reference, _ => Guid.NewGuid());
         var segments = archive.Segments
@@ -563,8 +566,8 @@ public sealed class RuntimeProfilingArchiveService(
                 Id = segmentIds[item.Reference],
                 SessionId = sessionIdentity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeId = NodeIdentity(item.Segment.NodeKey).Id,
-                NodeKey = NodeIdentity(item.Segment.NodeKey).Key,
+                RunId = NodeIdentity(item.Segment.RunKey).Id,
+                RunKey = NodeIdentity(item.Segment.RunKey).Key,
                 ParentSegmentId = item.ParentReference is { } parent ? segmentIds[parent] : null,
                 Tags = item.Segment.Tags?.ToArray() ?? [],
             })
@@ -575,8 +578,8 @@ public sealed class RuntimeProfilingArchiveService(
                 Id = Guid.NewGuid(),
                 SessionId = sessionIdentity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeId = NodeIdentity(item.Observation.NodeKey).Id,
-                NodeKey = NodeIdentity(item.Observation.NodeKey).Key,
+                RunId = NodeIdentity(item.Observation.RunKey).Id,
+                RunKey = NodeIdentity(item.Observation.RunKey).Key,
                 SegmentId = item.SegmentReference is { } segment ? segmentIds[segment] : null,
             })
             .ToArray();
@@ -593,7 +596,7 @@ public sealed class RuntimeProfilingArchiveService(
                 Segments = segments,
                 MetricObservations = observations,
             },
-            nodeIdentities.ToDictionary(
+            runIdentities.ToDictionary(
                 item => item.Key,
                 item => item.Value.Key,
                 StringComparer.Ordinal
@@ -620,8 +623,8 @@ public sealed class RuntimeProfilingArchiveService(
                 or RuntimeProfilingSessionState.Stopped
                 or RuntimeProfilingSessionState.Failed;
 
-    private static bool IsPublicKey(string value) =>
-        value?.Length == 8
+    private static bool IsPublicKey(string value, int length = 8) =>
+        value?.Length == length
         && value.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9');
 
     private static JsonSerializerOptions CreateSerializerOptions()
@@ -632,9 +635,10 @@ public sealed class RuntimeProfilingArchiveService(
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         };
+
         result.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
         result.Converters.Add(new ProfilingSessionIdentityConverter());
-        result.Converters.Add(new ProfilingNodeIdentityConverter());
+        result.Converters.Add(new ProfilingRunIdentityConverter());
         result.Converters.Add(new ProfilingSnapshotIdentityConverter());
         return result;
     }
@@ -653,7 +657,7 @@ public sealed class RuntimeProfilingArchiveService(
 
     private sealed record ImportMapping(
         RuntimeProfilingSessionData Data,
-        IReadOnlyDictionary<string, string> NodeKeys,
+        IReadOnlyDictionary<string, string> RunKeys,
         IReadOnlyDictionary<string, string> SnapshotKeys
     );
 
@@ -672,7 +676,7 @@ public sealed class RuntimeProfilingArchiveService(
                 || root.EnumerateObject().Count() != 1
                 || !root.TryGetProperty("key", out var keyProperty)
                 || keyProperty.ValueKind != JsonValueKind.String
-                || !IsPublicKey(keyProperty.GetString())
+                || !IsPublicKey(keyProperty.GetString(), typeof(TIdentity) == typeof(ProfilingRunIdentity) ? 32 : 8)
             )
             {
                 throw new JsonException("A valid readable Profiling identity is required.");
@@ -705,12 +709,12 @@ public sealed class RuntimeProfilingArchiveService(
         protected override string GetKey(RuntimeProfilingSessionIdentity identity) => identity.Key;
     }
 
-    private sealed class ProfilingNodeIdentityConverter
-        : ProfilingIdentityConverter<ProfilingNodeIdentity>
+    private sealed class ProfilingRunIdentityConverter
+        : ProfilingIdentityConverter<ProfilingRunIdentity>
     {
-        protected override ProfilingNodeIdentity Create(string key) => new(Guid.NewGuid(), key);
+        protected override ProfilingRunIdentity Create(string key) => new(Guid.ParseExact(key, "N"), key);
 
-        protected override string GetKey(ProfilingNodeIdentity identity) => identity.Key;
+        protected override string GetKey(ProfilingRunIdentity identity) => identity.Key;
     }
 
     private sealed class ProfilingSnapshotIdentityConverter

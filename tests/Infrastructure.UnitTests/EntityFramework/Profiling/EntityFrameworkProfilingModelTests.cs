@@ -84,7 +84,7 @@ public sealed class EntityFrameworkProfilingModelTests
             .Single(index =>
                 index
                     .Properties.Select(property => property.Name)
-                    .SequenceEqual(["SessionId", "NodeId", "Sequence"])
+                    .SequenceEqual(["SessionId", "RunId", "Sequence"])
             )
             .IsUnique.ShouldBeTrue();
     }

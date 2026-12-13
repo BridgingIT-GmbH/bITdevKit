@@ -103,7 +103,8 @@ public sealed class CacheMetricHistory : IDisposable
         ArgumentNullException.ThrowIfNull(query);
         var options = this.catalog.Options.Diagnostics;
         var window = query.Window ?? options.ChartWindow;
-        if (window <= TimeSpan.Zero || window > options.HistoryRetention || query.MaximumPoints <= 0 ||
+        if (query.FromUtc.HasValue != query.ToUtc.HasValue || query.ToUtc <= query.FromUtc ||
+            query.ToUtc - query.FromUtc > TimeSpan.FromDays(7) || window <= TimeSpan.Zero || window > options.HistoryRetention || query.MaximumPoints <= 0 ||
             query.MaximumPoints > options.MaximumChartPoints || query.Series?.Count > 16 || query.Series?.Any(string.IsNullOrWhiteSpace) == true)
         {
             return Failure("The history window, series or returned-point limit exceeds its configured bound.");
@@ -135,11 +136,14 @@ public sealed class CacheMetricHistory : IDisposable
             using (memory)
             {
                 var now = this.time.GetUtcNow();
+                var lower = now - window;
+                if (query.FromUtc > lower) lower = query.FromUtc.Value;
+                var upper = query.ToUtc?.AddTicks(-1) ?? now;
                 lock (this.gate)
                 {
                     var results = selected.Select(state =>
                     {
-                        var history = state.Query(now - window, now, query.MaximumPoints);
+                        var history = lower > upper ? [] : state.Query(lower, upper, query.MaximumPoints);
                         var status = this.availability != CacheObservationAvailability.Available ? this.availability :
                             history.Count == 0 ? CacheObservationAvailability.NoSamples : history.Any(point => point.Value.HasValue) ?
                                 CacheObservationAvailability.Available : history[^1].Availability;

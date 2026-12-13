@@ -17,7 +17,7 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
     private readonly IRuntimeProfilingStore store;
     private readonly IRuntimeProfilingSnapshotProbe probe;
     private readonly IRuntimeProfilingContextFactory contextFactory;
-    private readonly IRuntimeProfilingNodeRegistrationAdapter nodeIdentityProvider;
+    private readonly IRuntimeProfilingNodeRegistrationAdapter runIdentityProvider;
     private readonly RuntimeProfilingSessionFinalizer finalizer;
     private readonly ProfilingOptions options;
     private readonly TimeProvider timeProvider;
@@ -30,7 +30,7 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
     /// <param name="store">The profiling session store.</param>
     /// <param name="probe">The one-shot runtime probe.</param>
     /// <param name="contextFactory">The immutable runtime-context factory.</param>
-    /// <param name="nodeIdentityProvider">The profiling node identity provider.</param>
+    /// <param name="runIdentityProvider">The profiling node identity provider.</param>
     /// <param name="finalizer">The logical session finalizer.</param>
     /// <param name="options">The shared profiling options.</param>
     /// <param name="timeProvider">The monotonic and UTC time provider.</param>
@@ -42,7 +42,7 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
         IRuntimeProfilingStore store,
         IRuntimeProfilingSnapshotProbe probe,
         IRuntimeProfilingContextFactory contextFactory,
-        IRuntimeProfilingNodeRegistrationAdapter nodeIdentityProvider,
+        IRuntimeProfilingNodeRegistrationAdapter runIdentityProvider,
         RuntimeProfilingSessionFinalizer finalizer,
         ProfilingOptions options,
         TimeProvider timeProvider,
@@ -55,8 +55,8 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
         this.probe = probe ?? throw new ArgumentNullException(nameof(probe));
         this.contextFactory =
             contextFactory ?? throw new ArgumentNullException(nameof(contextFactory));
-        this.nodeIdentityProvider =
-            nodeIdentityProvider ?? throw new ArgumentNullException(nameof(nodeIdentityProvider));
+        this.runIdentityProvider =
+            runIdentityProvider ?? throw new ArgumentNullException(nameof(runIdentityProvider));
         this.finalizer = finalizer ?? throw new ArgumentNullException(nameof(finalizer));
         this.options = options ?? throw new ArgumentNullException(nameof(options));
         this.timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
@@ -497,7 +497,7 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
         }
 
         var nodeResult = await this
-            .nodeIdentityProvider.RegisterLocalAsync(registration, cancellationToken)
+            .runIdentityProvider.RegisterLocalAsync(registration, cancellationToken)
             .ConfigureAwait(false);
         if (nodeResult.IsFailure)
         {
@@ -514,14 +514,14 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
 
         var node = nodeResult.Value;
         var existingParticipation = dataResult.Value.Participations.FirstOrDefault(item =>
-            item.NodeId == node.Identity.Id
+            item.RunId == node.Identity.Id
         );
         var role = existingParticipation?.Role ?? requestedRole;
         var joinedUtc = existingParticipation?.JoinedUtc ?? this.timeProvider.GetUtcNow();
         var successfulCount = Math.Max(
             existingParticipation?.SuccessfulCaptureCount ?? 0,
             dataResult
-                .Value.Snapshots.Where(snapshot => snapshot.NodeId == node.Identity.Id)
+                .Value.Snapshots.Where(snapshot => snapshot.RunId == node.Identity.Id)
                 .Select(snapshot => snapshot.Sequence)
                 .DefaultIfEmpty()
                 .Max()
@@ -706,8 +706,8 @@ public sealed class RuntimeProfilingCollector : IRuntimeProfilingCollector
             {
                 SessionId = this.Session.Identity.Id,
                 SessionKey = this.Session.Identity.Key,
-                NodeId = this.Node.Identity.Id,
-                NodeKey = this.Node.Identity.Key,
+                RunId = this.Node.Identity.Id,
+                RunKey = this.Node.Identity.Key,
                 Role = this.Role,
                 State = state,
                 JoinedUtc = joinedUtc,

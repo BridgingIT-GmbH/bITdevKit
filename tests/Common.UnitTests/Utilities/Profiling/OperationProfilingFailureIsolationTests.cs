@@ -58,12 +58,13 @@ public sealed class OperationProfilingFailureIsolationTests
         // Arrange
         var clock = new BrokenObservationClock();
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var queue = new OperationProfilingCompletionQueue(options, clock);
         queue.Activate(new() { WriterId = Guid.NewGuid(), Token = Guid.NewGuid(), StoreEpoch = Guid.NewGuid() });
         queue.TryEnqueue(new() { Id = Guid.NewGuid(), EstimatedPayloadBytes = 512 }).ShouldBeTrue();
         queue.Select(queue.Watermark()).ShouldHaveSingleItem().Uncertain = true;
         clock.Fail = true;
-        var sut = new OperationProfilingHealthState(queue, new InMemoryProfilingStorageProvider(options), new ProfilingNodeIdentityProvider(), options);
+        var sut = new OperationProfilingHealthState(queue, new InMemoryProfilingStorageProvider(options), new TestNodeIdentityProvider(), options);
 
         // Act
         var observed = sut.GetSnapshot();
@@ -148,6 +149,7 @@ public sealed class OperationProfilingFailureIsolationTests
     {
         /// <summary>Enables a recoverable clock fault after successful enqueue.</summary>
         public bool Fail { get; set; }
+
         /// <inheritdoc />
         public override long GetTimestamp() => this.Fail ? throw new InvalidOperationException("clock unavailable") : base.GetTimestamp();
     }

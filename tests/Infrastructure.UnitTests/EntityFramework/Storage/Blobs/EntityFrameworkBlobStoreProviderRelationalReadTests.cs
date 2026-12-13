@@ -16,6 +16,8 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 
+/// <summary>Verifies relational blob reads, batching, and conflict handling against SQLite.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~EntityFrameworkBlobStoreProviderRelationalReadTests</code></example>
 [UnitTest("Infrastructure")]
 public sealed class EntityFrameworkBlobStoreProviderRelationalReadTests : IDisposable
 {
@@ -479,6 +481,8 @@ public sealed class EntityFrameworkBlobStoreProviderRelationalReadTests : IDispo
         (await ReadAllAsync(result[second])).ShouldBe("b");
     }
 
+    /// <summary>Reads five keys in three batches without concurrent contexts sharing the fixture connection.</summary>
+    /// <example><code>await suite.DownloadBytesManyAsync_WithBatchSize_ReadsKeysInBatches();</code></example>
     [Fact]
     public async Task DownloadBytesManyAsync_WithBatchSize_ReadsKeysInBatches()
     {
@@ -491,7 +495,7 @@ public sealed class EntityFrameworkBlobStoreProviderRelationalReadTests : IDispo
 
         // Act
         // All test scopes share one SQLite connection. Execute the batches serially to count their queries.
-        var result = await sut.DownloadBytesManyAsync(keys, new BlobBytesDownloadManyOptions { MaxDegreeOfParallelism = 1 });
+        var result = await sut.DownloadBytesManyAsync(keys, new BlobBytesDownloadManyOptions { MaxDegreeOfParallelism = 1, MaxConcurrentBatches = 1 });
 
         // Assert
         result.IsSuccess.ShouldBeTrue();

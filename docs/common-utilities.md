@@ -1211,6 +1211,17 @@ The generic result preserves the observation type, including exact `long` ticks 
 
 For `[10, 20]`, nearest-rank p50 is `10`; a midpoint median is `15`. Application Caching uses nearest-rank p50/p95/p99 over its retained latency window and uses `BoundedTimeSeries<T>` without downsampling those observations. Profiling shares nearest-rank p95/p99 selection and calculates its midpoint median separately.
 
+## Shared node identity
+
+`INodeIdentityProvider.GetCurrent()` returns one immutable `NodeRun` shared by Metrics, Profiling, and DevKit Serilog logging. `NodeId` defaults to the normalized machine name and remains stable across restarts. `RunId` is a complete process-start GUID; two concurrent runs can share a logical node.
+
+```csharp
+services.AddNodeIdentity(configuration.GetSection("NodeIdentity"), options =>
+    options.NodeId("ledger_worker_a").DisplayName("Ledger worker A"));
+```
+
+Configuration applies defaults, appsettings, then explicit fluent values. The descriptor freezes when resolved. It contains bounded host/display/version metadata, PID, and actual process-start UTC. Neither Metrics nor Profiling is required to register or use identity. [Presentation Logging](features-presentation-logging.md#node-and-run-correlation) adds cached `NodeId` and `RunId` event properties through that same provider. See [Metrics ownership](features-metrics.md#node-identity-and-ownership) for durable views and shared resources.
+
 ## Metrics
 
 The devkit metrics feature is a thin developer-friendly layer over .NET diagnostics metrics from `System.Diagnostics.Metrics`.
@@ -1240,9 +1251,22 @@ services.AddMetrics(options => options
 
 That registers `IMetricsService` as a singleton and, when requested, the supporting snapshot services used by the web metrics endpoints.
 
-Metrics are optional. Omitting `AddMetrics(...)`, or configuring `.Enabled(false)`, leaves `IMetricsService` unregistered. Devkit behaviors and providers resolve it optionally and continue their normal work without emitting metrics. Adding a metrics behavior does not implicitly enable the metrics service.
+Metrics are optional. Omitting the DevKit `AddMetrics(...)` registration leaves `IMetricsService` unregistered. Configuring `.Enabled(false)` registers it with collection initially paused, so application code or the Metrics dashboard can enable collection later. DevKit behaviors resolve the service optionally and continue their normal work. Adding a metrics behavior does not implicitly enable the service.
 
 Applications that inject `IMetricsService` directly into their own required services should therefore register metrics. Feature composition code that treats metrics as optional can resolve `IMetricsService` with `GetService<IMetricsService>()`.
+
+### Runtime collection and storage controls
+
+`IMetricsService` implements the shared `IMetricsControl`. `Disable()` and `Enable()` control both collection and storage; pass `MetricsActivity.Collection` or `MetricsActivity.Storage` to select one. The state applies to the current process and does not change configuration or delete retained data.
+
+```csharp
+using (await metrics.SuspendAsync(cancellationToken: cancellationToken))
+{
+    await invoiceImporter.ImportAsync(cancellationToken);
+}
+```
+
+The asynchronous scope blocks new background work and waits for admitted work to finish. `Suspend()` returns immediately. Nested scopes compose safely, and disposal cannot undo another scope or a manual disable. Up/down current-work counters stay live across pauses to preserve paired updates. See the [Metrics runtime controls](features-metrics.md#runtime-controls) for collection gaps, deferred persistence, and dashboard actions.
 
 ### Emitting custom metrics
 
@@ -1278,10 +1302,12 @@ The helper methods map to standard metric concepts:
 
 Metric names are normalized automatically and follow the shared naming pattern:
 
-- base series: `family_part_a_part_b`
-- failure series: `family_part_a_part_b_failure`
-- current series: `family_part_a_part_b_current`
-- duration series: `family_part_a_part_b_duration`
+- base series: `bdk_family_part_a_part_b`
+- failure series: `bdk_family_part_a_part_b_failure`
+- current series: `bdk_family_part_a_part_b_current`
+- duration series: `bdk_family_part_a_part_b_duration`
+
+`Metrics.NormalizeName("documentstorage.bytes_per_second")` returns `bdk_documentstorage_bytes_per_second`. All shared recording methods apply this normalization before instrument lookup. Already canonical names are reused without adding another prefix.
 
 Prefer low-cardinality parts such as operation names, message types, or status values. Avoid ids, titles, emails, or other unbounded values in metric parts.
 
@@ -1304,15 +1330,15 @@ public sealed class InventoryImportService(IMetricsService metrics)
         ];
 
         var startedTimestamp = metrics.StartTimestamp();
-        metrics.AddCounter("inventory_imports", tags: tags);
-        metrics.AddUpDownCounter("inventory_imports_current", 1, tags);
-        metrics.RecordHistogram("inventory_import_items", items.Count, "{item}", tags);
+        metrics.AddCounter("bdk_inventory_imports", tags: tags);
+        metrics.AddUpDownCounter("bdk_inventory_imports_current", 1, tags);
+        metrics.RecordHistogram("bdk_inventory_import_items", items.Count, "{item}", tags);
 
         try
         {
             await ImportCoreAsync(items, cancellationToken);
             metrics.AddCounter(
-                "inventory_import_outcomes",
+                "bdk_inventory_import_outcomes",
                 tags:
                 [
                     new("operation", "import"),
@@ -1322,8 +1348,8 @@ public sealed class InventoryImportService(IMetricsService metrics)
         }
         finally
         {
-            metrics.AddUpDownCounter("inventory_imports_current", -1, tags);
-            metrics.RecordHistogramDuration("inventory_import_duration", startedTimestamp, tags);
+            metrics.AddUpDownCounter("bdk_inventory_imports_current", -1, tags);
+            metrics.RecordHistogramDuration("bdk_inventory_import_duration", startedTimestamp, tags);
         }
     }
 }
@@ -1399,6 +1425,10 @@ builder.Services.AddOpenTelemetry()
 ```
 
 ### Endpoints
+
+`AddMetrics(o => o.WithStorage(...).WithEntityFramework<LedgerDbContext>())` configures storage below collection and aggregation. The indexed memory provider is the default. EF Core and native LiteDB providers add durable checkpoints and original-resolution history without database work in recording paths. Existing dashboards restore retained values automatically. Retention and global clear use bounded background operations.
+
+The EF provider uses two annotated entities and requires `MetricsRecords` and `MetricsState` sets on `IMetricsDbContext`. It needs no metrics `OnModelCreating` call. See [Metrics storage](features-metrics.md#durable-storage) for setup and [the contract](specs/spec-common-metrics-storage.md) for defaults, lifecycle, and limits.
 
 Metrics exposes JSON snapshot endpoints such as:
 
@@ -2599,7 +2629,7 @@ Use `GetWorkSnapshot()` to inspect `Pending`, `Active`, and `Recent` work, or `G
 
 Call `TryCancelWork(requestId)` to cancel an accepted request. A pending receipt settles as cancelled and the consumer frees its queue slot when it dequeues the item. For active work, the call signals the handler's cancellation token. The handler must observe that signal to exit early. An unknown, terminal, or already-signalled request returns `false`.
 
-The `bdk` meter includes `bdk.background.worker.completed` for outcomes, `bdk.background.worker.duration` for execution time, and `bdk.background.worker.active` for active work. Queue-enabled workers also publish `bdk.background.worker.queue.admissions`, `bdk.background.worker.queue.wait`, `bdk.background.worker.queue.depth`, and `bdk.background.worker.queue.capacity`. Execution metrics identify the worker type, trigger, and outcome where applicable.
+The `bdk` meter includes `bdk_background_worker_completed` for outcomes, `bdk_background_worker_duration` for execution time, and `bdk_background_worker_active` for active work. Queue-enabled workers also publish `bdk_background_worker_queue_admissions`, `bdk_background_worker_queue_wait`, `bdk_background_worker_queue_depth`, and `bdk_background_worker_queue_capacity`. Execution metrics identify the worker type, trigger, and outcome where applicable.
 
 Each worker operation has a correlation ID. On-demand submissions capture a valid caller ID at submission or create one when the caller has none. Startup and periodic invocations each create a fresh ID. The worker applies the ID to the handler's correlation and logging scopes and to its lifecycle logs, including terminal logs for accepted work cancelled or expired before execution.
 

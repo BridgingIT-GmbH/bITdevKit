@@ -14,7 +14,8 @@ public sealed class ProfilingCoordinationSnapshotTests
         var epoch = Guid.NewGuid();
         var utc = DateTimeOffset.UtcNow;
         var original = new ProfilingWriterRegistry(epoch, 2);
-        var request = new ProfilingOpenWriterRequest { AttemptId = Guid.NewGuid(), Node = new ProfilingNodeIdentityProvider().GetNode() };
+        var request = new ProfilingOpenWriterRequest { AttemptId = Guid.NewGuid(), Node = new TestNodeIdentityProvider().GetNode() };
+
         var lease = original.Open(request, utc, TimeSpan.FromSeconds(30)).Value;
         original.Synchronize(new() { Lease = lease, SettledThrough = 10 }, utc.AddSeconds(1), []);
         var sut = new ProfilingWriterRegistry(epoch, 2);

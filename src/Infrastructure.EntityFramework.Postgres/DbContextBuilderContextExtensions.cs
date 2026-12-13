@@ -5,14 +5,59 @@
 
 namespace Microsoft.Extensions.DependencyInjection;
 
+using Microsoft.Extensions.Configuration;
+using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 /// <summary>
-/// Provides PostgreSQL specific health check extensions for EF Core DbContext registrations.
+/// Configures PostgreSQL health checks and database metrics on the EF Core registration.
 /// </summary>
+/// <example><code>services.AddPostgresDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics();</code></example>
 public static class DbContextBuilderContextExtensions
 {
+    /// <summary>Enables database measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddPostgresDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(m => m.Enabled());</code></example>
+    public static PostgresDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this PostgresDbContextBuilderContext<TContext> context, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithDatabaseMetrics(null, configure);
+
+    /// <summary>Binds database monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddPostgresDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(configuration.GetSection("DatabaseMetrics"));</code></example>
+    public static PostgresDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this PostgresDbContextBuilderContext<TContext> context, IConfiguration section, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "postgres", "database",
+            DatabaseMetricsRegistration.ConfigureDatabase(section, configure),
+            () => PostgresDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new PostgresDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
+    /// <summary>Enables instance measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddPostgresDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(m => m.Enabled());</code></example>
+    public static PostgresDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this PostgresDbContextBuilderContext<TContext> context, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithInstanceMetrics(null, configure);
+
+    /// <summary>Binds instance monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddPostgresDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(configuration.GetSection("InstanceMetrics"));</code></example>
+    public static PostgresDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this PostgresDbContextBuilderContext<TContext> context, IConfiguration section, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "postgres", "instance",
+            DatabaseMetricsRegistration.ConfigureInstance(section, configure),
+            () => PostgresDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new PostgresDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
     /// <summary>
     /// Registers the standard EF Core DbContext health probe for the configured PostgreSQL context.
     /// </summary>

@@ -9,7 +9,7 @@ namespace BridgingIT.DevKit.Common;
 /// <example><code>var adapter = new RuntimeProfilingNodeRegistrationAdapter(store, identities, broadcastIdentity);</code></example>
 public sealed class RuntimeProfilingNodeRegistrationAdapter(
     IRuntimeProfilingStore store,
-    IProfilingNodeIdentityProvider identities,
+    INodeIdentityProvider identities,
     IBroadcastNodeIdentityProvider broadcastIdentity = null) : IRuntimeProfilingNodeRegistrationAdapter
 {
     /// <inheritdoc />
@@ -36,7 +36,7 @@ public sealed class RuntimeProfilingNodeRegistrationAdapter(
         }
 
         var correlation = Correlation(registration);
-        return store.GetOrCreateNodeAsync(correlation, identities.GetNode() with { Correlation = correlation }, cancellationToken);
+        return store.GetOrCreateRunAsync(correlation, identities.GetCurrent().ToProfilingNode() with { Correlation = correlation }, cancellationToken);
     }
 
     private static bool IsValid(BroadcastNodeRegistration registration) => registration is not null

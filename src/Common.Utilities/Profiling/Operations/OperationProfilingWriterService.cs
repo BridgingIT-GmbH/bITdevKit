@@ -15,7 +15,7 @@ public sealed class OperationProfilingWriterService : BackgroundService
     private readonly IOperationProfilingStore store;
     private readonly OperationProfilingCompletionQueue queue;
     private readonly OperationProfilingHealthState health;
-    private readonly IProfilingNodeIdentityProvider nodes;
+    private readonly INodeIdentityProvider nodes;
     private readonly IOperationProfiler profiler;
     private readonly OperationProfilingOptions options;
     private readonly TimeProvider clock;
@@ -31,7 +31,7 @@ public sealed class OperationProfilingWriterService : BackgroundService
     /// <summary>Persists completed operations periodically, isolating faults from application execution.</summary>
     /// <example>Used by the shared profiling writer and its node-local health observations.</example>
     public OperationProfilingWriterService(IOperationProfilingStore store, OperationProfilingCompletionQueue queue,
-        OperationProfilingHealthState health, IProfilingNodeIdentityProvider nodes, IOperationProfiler profiler,
+        OperationProfilingHealthState health, INodeIdentityProvider nodes, IOperationProfiler profiler,
         ProfilingOptions options, TimeProvider clock = null, ILogger<OperationProfilingWriterService> logger = null)
     {
         this.store = store;
@@ -163,7 +163,7 @@ public sealed class OperationProfilingWriterService : BackgroundService
         {
             var result = await this.AttemptAsync(token => this.store.OpenWriterAsync(new()
             {
-                AttemptId = this.openAttempt, Node = this.nodes.GetNode(), LeaseDuration = this.options.WriterLeaseDuration,
+                AttemptId = this.openAttempt, Node = this.nodes.GetCurrent().ToProfilingNode(), LeaseDuration = this.options.WriterLeaseDuration,
             }, token), cancellationToken).ConfigureAwait(false);
             if (result?.IsSuccess != true)
             {
@@ -173,7 +173,7 @@ public sealed class OperationProfilingWriterService : BackgroundService
 
             var lease = result.Value;
             if (lease is null || lease.WriterId == Guid.Empty || lease.Token == Guid.Empty || lease.StoreEpoch == Guid.Empty
-                || lease.NodeId != this.nodes.GetNode().Identity.Id || lease.SettledThrough < 0)
+                || lease.RunId != this.nodes.GetCurrent().ToProfilingNode().Identity.Id || lease.SettledThrough < 0)
             {
                 this.Warn();
                 return false;
@@ -246,6 +246,7 @@ public sealed class OperationProfilingWriterService : BackgroundService
 
                 var cutoff = this.queue.Watermark();
                 acknowledgement = new() { ClearId = clear.Id, Lease = cutoff.Lease, CompletionCutoff = cutoff.Sequence };
+
                 this.acknowledgements.Add(clear.Id, acknowledgement);
             }
 

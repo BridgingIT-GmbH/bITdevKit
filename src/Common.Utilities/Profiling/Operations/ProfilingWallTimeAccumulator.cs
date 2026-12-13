@@ -5,7 +5,9 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed class ProfilingWallTimeAccumulator(long started, TimeProvider clock)
+/// <summary>Tracks observed wall time without counting overlapping segments twice.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingWallTimeAccumulator(long started, TimeProvider clock)
 {
     private readonly HashSet<ProfilingInvocation> active = [];
     private readonly Dictionary<string, (string Key, long Ticks)> buckets = new(StringComparer.Ordinal);

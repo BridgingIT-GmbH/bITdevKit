@@ -21,8 +21,8 @@ public static class BroadcastingMetrics
         }
 
         var type = Metrics.NormalizeTypeName(broadcastType);
-        metrics.Increment("broadcasting_publish", type);
-        metrics.AddCounter(Metrics.Series("broadcasting_targets", type), targetCount);
+        metrics.Increment("bdk_broadcasting_publish", type);
+        metrics.AddCounter(Metrics.Series("bdk_broadcasting_targets", type), targetCount);
     }
 
     /// <summary>Records one immediate node outcome and optional duration.</summary>
@@ -39,11 +39,11 @@ public static class BroadcastingMetrics
         }
 
         var type = Metrics.NormalizeTypeName(broadcastType);
-        metrics.Increment("broadcasting_delivery", type, outcome.ToString());
+        metrics.Increment("bdk_broadcasting_delivery", type, outcome.ToString());
         if (duration is not null)
         {
             metrics.RecordHistogram(
-                Metrics.Series("broadcasting_delivery_duration", type, outcome.ToString()),
+                Metrics.Series("bdk_broadcasting_delivery_duration", type, outcome.ToString()),
                 duration.Value.TotalMilliseconds,
                 "ms"
             );
@@ -58,7 +58,7 @@ public static class BroadcastingMetrics
     )
     {
         metrics?.Increment(
-            "broadcasting_receiver",
+            "bdk_broadcasting_receiver",
             Metrics.NormalizePart(broadcastType),
             outcome.ToString()
         );
@@ -66,7 +66,7 @@ public static class BroadcastingMetrics
 
     /// <summary>Records one registration lifecycle event.</summary>
     public static void RecordRegistration(IMetricsService metrics, string outcome) =>
-        metrics?.Increment("broadcasting_registration", outcome);
+        metrics?.Increment("bdk_broadcasting_registration", outcome);
 
     /// <summary>Records registrations made inactive or removed during stale-node cleanup.</summary>
     /// <param name="metrics">The optional metrics service.</param>
@@ -76,7 +76,7 @@ public static class BroadcastingMetrics
     {
         if (count > 0)
         {
-            metrics?.AddCounter("broadcasting_stale_removal", count);
+            metrics?.AddCounter("bdk_broadcasting_stale_removal", count);
         }
     }
 }

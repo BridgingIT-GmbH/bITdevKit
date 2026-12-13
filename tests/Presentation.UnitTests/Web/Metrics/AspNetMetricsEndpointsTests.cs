@@ -6,6 +6,8 @@
 namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Metrics;
 
 using System.Net;
+using System.Text.Json;
+using BridgingIT.DevKit.Common;
 using System.Net.Http.Json;
 using BridgingIT.DevKit.Presentation.Web;
 using Microsoft.AspNetCore.Builder;
@@ -41,6 +43,8 @@ public class AspNetMetricsEndpointsApplication : WebApplicationFactory<AspNetMet
     }
 }
 
+/// <summary>Verifies HTTP route snapshots and startup collection settings.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~AspNetMetricsEndpointsTests</code></example>
 public class AspNetMetricsEndpointsTests : IAsyncLifetime
 {
     private readonly AspNetMetricsEndpointsApplication factory;
@@ -61,6 +65,13 @@ public class AspNetMetricsEndpointsTests : IAsyncLifetime
         await this.factory.DisposeAsync();
     }
 
+    private static async Task Flush(IServiceProvider services)
+    {
+        var coordinator = services.GetRequiredService<MetricsStorageCoordinator>();
+        await coordinator.CaptureAsync(); await coordinator.FlushAsync();
+        services.GetRequiredService<IMetricsStorageQueryService>().Invalidate();
+    }
+
     [Fact]
     public async Task AspNetRoutesEndpoint_ShouldReturnPerRouteMetrics()
     {
@@ -68,8 +79,9 @@ public class AspNetMetricsEndpointsTests : IAsyncLifetime
         (await this.client.GetAsync("/api/test/ok/42")).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await this.client.GetAsync("/api/test/fail")).StatusCode.ShouldBe(HttpStatusCode.InternalServerError);
 
+        await Flush(this.factory.Services);
         var response = await this.client.GetAsync("/_bdk/api/metrics/aspnet/routes");
-        var snapshot = await response.Content.ReadFromJsonAsync<AspNetRouteMetricsSnapshotModel>();
+        var snapshot = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("snapshot").Deserialize<AspNetRouteMetricsSnapshotModel>(new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -105,7 +117,7 @@ public class AspNetMetricsEndpointsTests : IAsyncLifetime
         (await client.GetAsync("/api/test/ok/7")).StatusCode.ShouldBe(HttpStatusCode.OK);
 
         var response = await client.GetAsync("/_bdk/api/metrics/aspnet/routes");
-        var snapshot = await response.Content.ReadFromJsonAsync<AspNetRouteMetricsSnapshotModel>();
+        var snapshot = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("snapshot").Deserialize<AspNetRouteMetricsSnapshotModel>(new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         snapshot.ShouldNotBeNull();
@@ -113,15 +125,26 @@ public class AspNetMetricsEndpointsTests : IAsyncLifetime
         snapshot.Routes.ShouldBeEmpty();
     }
 
+    /// <summary>Configured endpoints stay readable while collection starts paused and resume with the shared control.</summary>
+    /// <example><code>await tests.MetricsEndpoints_InitiallyPaused_RemainAvailableForRuntimeEnable();</code></example>
     [Fact]
-    public async Task MetricsEndpoints_ShouldNotBeRegistered_WhenMetricsAreGloballyDisabled()
+    public async Task MetricsEndpoints_InitiallyPaused_RemainAvailableForRuntimeEnable()
     {
         await using var factory = new AspNetMetricsEndpointsDisabledApplication();
         using var client = factory.CreateClient();
 
         var response = await client.GetAsync("/_bdk/api/metrics/aspnet/routes");
 
-        response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var snapshot = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("snapshot").Deserialize<AspNetRouteMetricsSnapshotModel>(new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        snapshot.Routes.ShouldBeEmpty();
+        (await client.GetAsync("/api/test/ok/7")).EnsureSuccessStatusCode();
+        factory.Services.GetRequiredService<IAspNetMetricsSnapshotService>().GetSnapshot().TotalRequests.ShouldBe(0);
+        factory.Services.GetRequiredService<IMetricsControl>().Enable(MetricsActivity.Collection);
+        (await client.GetAsync("/api/test/ok/8")).EnsureSuccessStatusCode();
+        await Flush(factory.Services);
+        snapshot = (await client.GetFromJsonAsync<JsonElement>("/_bdk/api/metrics/aspnet/routes")).GetProperty("snapshot").Deserialize<AspNetRouteMetricsSnapshotModel>(new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        snapshot.Routes.ShouldHaveSingleItem().RequestCount.ShouldBe(1);
     }
 }
 
@@ -150,8 +173,11 @@ public class AspNetMetricsEndpointsWithoutRouteCaptureApplication : WebApplicati
     }
 }
 
+/// <summary>Hosts registered endpoints with collection initially paused.</summary>
+/// <example><code>await using var app = new AspNetMetricsEndpointsDisabledApplication();</code></example>
 public class AspNetMetricsEndpointsDisabledApplication : WebApplicationFactory<AspNetMetricsEndpointsTests>
 {
+    /// <inheritdoc />
     protected override IHost CreateHost(IHostBuilder builder)
     {
         var appBuilder = WebApplication.CreateBuilder();
@@ -163,6 +189,7 @@ public class AspNetMetricsEndpointsDisabledApplication : WebApplicationFactory<A
             .AddMetrics(appBuilder.Services, options => options
                 .Enabled(false)
                 .AddEndpoints());
+        appBuilder.Services.AddMetricsEndpoints(options => options.RequireAuthorization(false));
 
         var app = appBuilder.Build();
         app.UseRouting();

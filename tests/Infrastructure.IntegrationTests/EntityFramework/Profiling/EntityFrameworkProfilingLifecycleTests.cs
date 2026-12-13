@@ -66,11 +66,11 @@ public sealed class EntityFrameworkProfilingLifecycleTests
         ).Value.Session;
         var correlation = new RuntimeProfilingNodeCorrelation("node-a", startedUtc);
         var node = (
-            await harness.Store.GetOrCreateNodeAsync(
+            await harness.Store.GetOrCreateRunAsync(
                 correlation,
                 new()
                 {
-                    Identity = ProfilingIdentityFactory.CreateNode(),
+                    Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
                     Correlation = correlation,
                     HostName = "localhost",
                     ProcessId = 1234,
@@ -82,14 +82,15 @@ public sealed class EntityFrameworkProfilingLifecycleTests
             {
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                 State = RuntimeProfilingParticipationState.Accepted,
                 JoinedUtc = startedUtc,
             }
         );
         var options = new ProfilingOptions { Enabled = true, Runtime = new() { Enabled = true, FinalizationGracePeriod = TimeSpan.Zero } };
+
         var timeProvider = new FixedTimeProvider(startedUtc.AddSeconds(2));
         var finalizer = new RuntimeProfilingSessionFinalizer(harness.Store, options, timeProvider);
         var reconciler = new RuntimeProfilingStartupReconciler(

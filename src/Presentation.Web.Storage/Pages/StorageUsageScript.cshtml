@@ -1,0 +1,155 @@
+@using RazorSlices
+@inherits RazorSlice
+<script>
+(async function () {
+    const root = document.getElementById('storage-usage');
+    const files = root.dataset.feature === 'Files';
+    const documents = root.dataset.feature === 'Documents';
+    const client = document.getElementById('usage-client');
+    const scope = document.getElementById('usage-scope');
+    const collect = document.getElementById('usage-collect');
+    const params = new URLSearchParams(location.search);
+    let selectedScope = params.get('scope') || params.get('container') || '';
+    scope.value = selectedScope;
+    let selectedClient = params.get('clientId') || params.get('store') || params.get('provider') || '';
+    let latest, disposed = false, scopeInitialized = false, collectionPending = false;
+    const typeName = value => { const name = (value || '').split('[')[0].split(',')[0].trim(); return name.slice(Math.max(name.lastIndexOf('.'), name.lastIndexOf('+')) + 1); };
+    const scopeName = value => documents ? typeName(value) : value;
+    const number = value => value == null ? 'Unknown' : Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const bytes = value => value == null ? 'Unknown' : number(value / 1048576) + ' MiB';
+    const text = (id, value) => document.getElementById(id) && (document.getElementById(id).textContent = value);
+    async function draw() {
+        if (!latest || disposed) return;
+        const plotly = await window.bdkDashboard.loadPlotly();
+        if (disposed) return;
+        const theme = window.bdkDashboard.getChartTheme();
+        const points = latest.history;
+        for (const [id, fields, unit] of [['usage-items-chart', files ? [['itemCount', 'Files'], ['directoryCount', 'Directories']] : [['itemCount', 'Items']], 'items'], ['usage-bytes-chart', files ? [['payloadBytes', 'File payload']] : [['originalBytes', 'Original'], ['storedBytes', 'Stored']], 'bytes']]) {
+            const element = document.getElementById(id);
+            const layout = window.bdkDashboard.createPlotlyLayout({ uirevision: JSON.stringify([selectedClient, selectedScope]), showlegend: true, margin: { l: 56, r: 16, t: 16, b: 48 } });
+            layout.width = element.clientWidth;
+            layout.xaxis.type = 'date';
+            if (points.length === 0 && !fields.some(([name]) => latest.fields?.[name]?.some(p => p[1] !== null))) { layout.xaxis.range = [new Date(Date.now() - 24 * 3600000), new Date()]; layout.annotations = [{ text: 'No retained observations', showarrow: false, xref: 'paper', yref: 'paper', x: .5, y: .5 }]; }
+            layout.xaxis.nticks = window.innerWidth < 576 ? 3 : 6;
+            layout.yaxis.title = unit;
+            incident?.layout(element, layout);
+            await plotly.react(element, fields.map(([field, name], index) => ({
+                x: latest.fields?.[field]?.map(p => new Date(p[0]).toISOString()) ?? points.map(point => point.recordedAt || point[field].capturedAt),
+                y: latest.fields?.[field]?.map(p => p[1]) ?? points.map(point => point[field].isStale ? null : point[field].value), name, type: 'scatter', mode: 'lines+markers', connectgaps: false, line: { color: index ? theme.secondary : theme.primary } })), layout, window.bdkDashboard.plotlyConfig);
+            incident?.attach(element);
+        }
+    }
+    let pendingFilter;
+    const incident = window.bdkDashboard.bindIncidentRange?.(() => refresher.refresh());
+    const refresher = window.bdkDashboard.createRefresher({
+        onError: () => {
+            pendingFilter = null;
+            client.value = selectedClient;
+            scope.value = selectedScope;
+            incident?.rejectRange();
+        },
+        responseType: 'json', contentSelector: '#storage-usage', statusSelector: '#storage-usage-refresh-status',
+        intervalSelector: '#storage-usage-refresh-interval', refreshButtonSelector: '#storage-usage-refresh-now', storageKey: 'bdk.storage.usage.refresh:' + root.dataset.url,
+        buildUrl: () => {
+            const url = new URL(root.dataset.url, location.origin);
+            const binding = pendingFilter?.client ?? selectedClient;
+            const key = pendingFilter?.scope ?? selectedScope;
+            if (binding) url.searchParams.set('clientId', binding);
+            if (key) url.searchParams.set('scope', key);
+            return incident?.url(url.href) ?? url.href;
+        },
+        applyResponse: async (_, response) => {
+            const payload = JSON.parse(response);
+            if (!payload?.snapshot?.totals || !Array.isArray(payload.clients)) throw new Error('Invalid usage snapshot');
+            latest = payload;
+            if (pendingFilter) {
+                selectedClient = pendingFilter.client;
+                selectedScope = pendingFilter.scope;
+                pendingFilter = null;
+                const url = new URL(location.href);
+                for (const alias of ['store', 'provider', 'container']) url.searchParams.delete(alias);
+                for (const [key, value] of [['clientId', selectedClient], ['scope', selectedScope]]) {
+                    if (value) url.searchParams.set(key, value);
+                    else url.searchParams.delete(key);
+                }
+                history.replaceState(null, '', url);
+            }
+            incident?.acceptRange(latest);
+            const status = document.getElementById("usage-collection-status");
+            if (!incident && !collectionPending && (latest.stale || latest.complete === false)) { status.textContent = "Measurements " + latest.status + " · coverage may be incomplete"; status.hidden = false; }
+            else if (!collectionPending) status.hidden = true;
+            collect.disabled = collectionPending || !latest.collectionAvailable;
+            collect.title = latest.collectionAvailable ? 'Queue a snapshot for all storage in this feature' : 'Collection is unavailable, disabled, or still starting';
+            const snapshot = latest.snapshot, totals = snapshot.totals;
+            const ids = new Set([...client.options].map(option => option.value));
+            for (const binding of latest.clients) if (!ids.has(binding.clientId)) {
+                const detail = binding.locationName || (documents ? typeName(binding.documentType) : binding.documentType);
+                const option = new Option(detail ? binding.clientName + ' · ' + detail : binding.clientName, binding.clientId);
+                if (documents) option.title = binding.documentType || '';
+                client.add(option); ids.add(binding.clientId);
+            }
+            client.value = selectedClient;
+            if (documents) {
+                const selection = scopeInitialized ? scope.value : selectedScope;
+                const documentTypes = new Set([
+                    ...latest.clients.map(binding => binding.documentType),
+                    ...snapshot.scopes.map(row => row.scope),
+                    selectedScope, selection
+                ].filter(Boolean));
+                scope.replaceChildren(new Option('All document types', ''));
+                for (const value of documentTypes) {
+                    const option = new Option(typeName(value), value); option.title = value; scope.add(option);
+                }
+                scope.value = selection; scopeInitialized = true;
+            } else {
+                const suggestions = document.getElementById('usage-scope-options'); suggestions.replaceChildren();
+                for (const row of snapshot.scopes) suggestions.append(new Option(row.scope, row.scope));
+            }
+            text('usage-directories', number(totals.directoryCount.value)); text('usage-payload', bytes(totals.payloadBytes.value)); text('usage-items', number(totals.itemCount.value)); text('usage-original', bytes(totals.originalBytes.value)); text('usage-stored', bytes(totals.storedBytes.value)); text('usage-ratio', number(totals.compressionRatio));
+            text('usage-data', bytes(snapshot.physicalSize.dataBytes)); text('usage-dimensions', bytes(files ? snapshot.physicalSize.directoriesBytes : snapshot.physicalSize.dimensionsBytes)); text('usage-total', bytes(snapshot.physicalSize.totalBytes) + (snapshot.physicalSize.totalBytes == null && snapshot.physicalSize.availableSubtotal != null ? ' · ' + bytes(snapshot.physicalSize.availableSubtotal) + ' available subtotal' : ''));
+            const subtotal = snapshot.availableSubtotal;
+            document.getElementById('usage-subtotals').hidden = !snapshot.isPartial || !subtotal || (subtotal.itemCount.value == null && (!files || subtotal.directoryCount.value == null && subtotal.payloadBytes.value == null));
+            text('usage-subtotals', subtotal ? 'Available subtotal: ' + number(subtotal.itemCount.value) + (files ? ' files · ' + number(subtotal.directoryCount.value) + ' directories · ' + bytes(subtotal.payloadBytes.value) + ' payload' : ' items · ' + bytes(subtotal.originalBytes.value) + ' original · ' + bytes(subtotal.storedBytes.value) + ' stored') : '');
+            const body = document.getElementById('usage-scopes'); body.replaceChildren();
+            for (const row of snapshot.scopes) {
+                const tr = document.createElement('tr');
+                const values = files ? [scopeName(row.scope), number(row.itemCount.value), number(row.directoryCount.value), bytes(row.payloadBytes.value), row.state] : [scopeName(row.scope), number(row.itemCount.value), bytes(row.originalBytes.value), bytes(row.storedBytes.value), number(row.compressionRatio), row.state];
+                for (const value of values) { const td = document.createElement('td'); td.textContent = value; tr.append(td); }
+                if (documents) tr.firstElementChild.title = row.scope;
+                body.append(tr);
+            }
+            await draw();
+        }
+    });
+    collect.addEventListener('click', async () => {
+        if (collectionPending || collect.disabled) return;
+        collectionPending = true; collect.disabled = true;
+        const status = document.getElementById('usage-collection-status');
+        status.hidden = false; status.textContent = 'Requesting snapshot collection…';
+        try {
+            const response = await fetch(root.dataset.collectUrl, { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } });
+            const result = await response.json().catch(() => ({}));
+            if (response.status !== 202) throw new Error(result.detail || 'Snapshot collection could not be queued. Refresh the page and try again.');
+            status.textContent = result.message || 'Snapshot collection queued. Refresh measurements to see the result.';
+            document.getElementById('usage-tools').open = false;
+        } catch (error) {
+            status.textContent = error.message || 'Snapshot collection could not be queued.';
+        } finally {
+            collectionPending = false; collect.disabled = disposed || !latest?.collectionAvailable;
+        }
+    });
+    document.getElementById('usage-filters').addEventListener('submit', event => {
+        event.preventDefault();
+        pendingFilter = { client: client.value, scope: scope.value };
+        refresher.refresh();
+    });
+    document.getElementById('usage-reset').addEventListener('click', () => { client.value = ''; scope.value = ''; document.getElementById('usage-filters').requestSubmit(); });
+    let resizeFrame;
+    const redraw = () => draw().catch(() => text('storage-usage-refresh-status', 'Chart unavailable'));
+    document.addEventListener('bdk-dashboard-theme-changed', redraw);
+    const resize = new ResizeObserver(() => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(redraw); }); resize.observe(root);
+    window.addEventListener('pagehide', event => { refresher.cancel(); if (event.persisted) return; disposed = true; resize.disconnect(); cancelAnimationFrame(resizeFrame); document.removeEventListener('bdk-dashboard-theme-changed', redraw); if (window.Plotly) for (const id of ['usage-items-chart', 'usage-bytes-chart']) window.Plotly.purge(id); });
+    window.addEventListener('pageshow', event => { if (event.persisted) refresher.refresh(); });
+    refresher.refresh();
+})();
+</script>

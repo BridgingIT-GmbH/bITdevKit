@@ -18,6 +18,7 @@ public sealed class EntityFrameworkOperationProfilingWriterTests
     {
         await using var fixture = await Fixture.CreateAsync();
         var record = fixture.Record() with { Dimensions = [new() { Key = "Size", Value = new ProfilingValue(ProfilingValueType.Int64, "42") }] };
+
         var valid = fixture.Envelope(record, 1);
 
         var first = await fixture.Sut.AppendAsync([valid, fixture.Envelope(record with { Id = Guid.NewGuid(), Key = "" }, 2)]);
@@ -124,10 +125,15 @@ public sealed class EntityFrameworkOperationProfilingWriterTests
     private sealed class Fixture : IAsyncDisposable
     {
         public SqliteConnection Connection { get; init; }
+
         public ServiceProvider Services { get; init; }
+
         public EntityFrameworkProfilingStorageProvider<ProfilingTestDbContext> Sut { get; init; }
+
         public ProfilingNode Node { get; init; }
+
         public ProfilingWriterLease Lease { get; set; }
+
         public static async Task<Fixture> CreateAsync(ProfilingOptions options = null)
         {
             var connection = new SqliteConnection($"Data Source={Path.Combine(Path.GetTempPath(), $"profiling-{Guid.NewGuid():N}.db")};Pooling=False");
@@ -140,9 +146,10 @@ public sealed class EntityFrameworkOperationProfilingWriterTests
 
             var fixture = new Fixture
             {
-                Connection = connection, Services = services, Node = new ProfilingNodeIdentityProvider().GetNode(),
+                Connection = connection, Services = services, Node = new TestNodeIdentityProvider().GetNode(),
                 Sut = new(services.GetRequiredService<IServiceScopeFactory>(), options),
             };
+
             var opened = await fixture.Sut.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = fixture.Node });
             opened.IsSuccess.ShouldBeTrue();
             fixture.Lease = opened.Value;
@@ -155,7 +162,9 @@ public sealed class EntityFrameworkOperationProfilingWriterTests
             CompletedUtc = DateTimeOffset.UtcNow, Duration = TimeSpan.FromMilliseconds(10), Outcome = OperationProfilingOutcome.Completed,
             WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = TimeSpan.FromMilliseconds(10) }],
         };
+
         public ProfilingWriteEnvelope Envelope(OperationProfilingRecord record, long sequence) => new() { Record = record, CompletionSequence = sequence, Lease = this.Lease };
+
         public async ValueTask DisposeAsync()
         {
             await this.Services.DisposeAsync();

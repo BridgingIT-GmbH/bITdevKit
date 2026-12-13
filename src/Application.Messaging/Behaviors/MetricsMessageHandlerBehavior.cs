@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -45,8 +45,8 @@ public class MetricsMessageHandlerBehavior(ILoggerFactory loggerFactory, IMetric
         }
 
         var messageName = Metrics.NormalizeTypeName(message.GetType());
-        var handleSeries = Metrics.Series("messaging_handle");
-        var typedHandleSeries = Metrics.Series("messaging_handle", messageName);
+        var handleSeries = Metrics.Series("bdk_messaging_handle");
+        var typedHandleSeries = Metrics.Series("bdk_messaging_handle", messageName);
         var currentHandleSeries = Metrics.CurrentSeries(handleSeries);
         var currentTypedHandleSeries = Metrics.CurrentSeries(typedHandleSeries);
 
@@ -55,13 +55,13 @@ public class MetricsMessageHandlerBehavior(ILoggerFactory loggerFactory, IMetric
         metricsService.AddUpDownCounter(currentHandleSeries, 1);
         metricsService.AddUpDownCounter(currentTypedHandleSeries, 1);
 
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         try
         {
             await next().AnyContext(); // continue pipeline
-            metricsService.AddCounter(handleSeries + ".completed");
-            metricsService.AddCounter(typedHandleSeries + ".completed");
+            metricsService.AddCounter(handleSeries + "_completed");
+            metricsService.AddCounter(typedHandleSeries + "_completed");
         }
         catch
         {

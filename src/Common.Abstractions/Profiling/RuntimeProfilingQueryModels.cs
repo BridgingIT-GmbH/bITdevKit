@@ -13,7 +13,8 @@ public sealed record RuntimeProfilingNodeSessionData
     public RuntimeProfilingSession Session { get; init; }
 
     /// <summary>Gets the selected public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets node metadata when it was recorded.</summary>
     public ProfilingNode Node { get; init; }
@@ -60,14 +61,14 @@ public sealed record RuntimeProfilingSamplingStatus(
 
 /// <summary>Contains raw differences for two ordered same-node snapshots.</summary>
 /// <param name="SessionKey">The public session key.</param>
-/// <param name="NodeKey">The public node key.</param>
+/// <param name="RunKey">The complete public process-run key.</param>
 /// <param name="EarlierSnapshotKey">The earlier public snapshot key.</param>
 /// <param name="LaterSnapshotKey">The later public snapshot key.</param>
 /// <param name="Metrics">The fixed quantitative runtime metric rows.</param>
 /// <example><code>var cpu = comparison.Metrics.Single(x => x.Identifier == "cpu-usage");</code></example>
 public sealed record RuntimeProfilingSnapshotComparison(
     string SessionKey,
-    string NodeKey,
+    string RunKey,
     string EarlierSnapshotKey,
     string LaterSnapshotKey,
     IReadOnlyList<RuntimeProfilingSnapshotMetricDelta> Metrics

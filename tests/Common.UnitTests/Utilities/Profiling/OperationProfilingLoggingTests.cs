@@ -76,7 +76,7 @@ public sealed class OperationProfilingLoggingTests
         }
 
         var options = new ProfilingOptions();
-        var disabled = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), new OperationProfilerTests.CaptureSink(), operationLogger: operations, segmentLogger: segments);
+        var disabled = new OperationProfiler(options, new TestNodeIdentityProvider(), new OperationProfilerTests.CaptureSink(), operationLogger: operations, segmentLogger: segments);
         disabled.RunOperation("disabled", root => root.RunSegment("hidden", _ => { }));
 
         // Assert
@@ -119,7 +119,9 @@ public sealed class OperationProfilingLoggingTests
     {
         // Arrange
         var operations = new CapturingLogger<OperationProfiler> { ThrowLog = !throwsFromFilter, ThrowFilter = throwsFromFilter };
+
         var segments = new CapturingLogger<ProfilingSegmentScope> { ThrowLog = !throwsFromFilter, ThrowFilter = throwsFromFilter };
+
         var (profiler, sink, _) = Create(operations, segments);
         var expected = new InvalidOperationException("secret");
         var calls = 0;
@@ -144,11 +146,14 @@ public sealed class OperationProfilingLoggingTests
     {
         // Arrange
         var operations = new CapturingLogger<OperationProfiler> { Enabled = false };
+
         var segments = new CapturingLogger<ProfilingSegmentScope> { Enabled = false };
+
         var logger = new ProfilingLifecycleLogger(operations, segments, new OperationProfilingCaptureCounters());
         var id = Guid.NewGuid();
         var path = new ProfilingSegmentPath(["Load", "Read"]);
         var record = new OperationProfilingRecord { Id = id, Key = "root", Kind = "Service" };
+
         for (var iteration = 0; iteration < 1000; iteration++)
         {
             Observe();
@@ -182,16 +187,19 @@ public sealed class OperationProfilingLoggingTests
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 7, 10, 0, 0, TimeSpan.Zero));
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         configure?.Invoke(options.Operations);
         var sink = new OperationProfilerTests.CaptureSink();
-        return (new OperationProfiler(options, new ProfilingNodeIdentityProvider(clock), sink, clock, operationLogger: operations, segmentLogger: segments), sink, clock);
+        return (new OperationProfiler(options, new TestNodeIdentityProvider(clock), sink, clock, operationLogger: operations, segmentLogger: segments), sink, clock);
     }
 
     private sealed class CapturingLogger<T> : ILogger<T>
     {
         public bool Enabled { get; init; } = true;
         public bool ThrowFilter { get; init; }
+
         public bool ThrowLog { get; init; }
+
         public ConcurrentQueue<LogEvent> Events { get; } = new();
         public IDisposable BeginScope<TState>(TState state) => null;
         public bool IsEnabled(LogLevel logLevel) => this.ThrowFilter ? throw new InvalidOperationException("filter") : this.Enabled;

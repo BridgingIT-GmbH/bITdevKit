@@ -5,10 +5,13 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed class ProfilingSegmentScope(OperationProfiler profiler, ProfilingCaptureState capture, ProfilingInvocation invocation) : IProfilingSegmentScope
+/// <summary>Records one nested segment while preserving its operation capture boundary.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingSegmentScope(OperationProfiler profiler, ProfilingCaptureState capture, ProfilingInvocation invocation) : IProfilingSegmentScope
 {
     private int disposed;
     public IDisposable Restoration { get; set; }
+
     public bool IsRecording { get { capture?.Observe(() => { }); return invocation is { Closed: false } && capture?.IsOpen == true; } }
 
     public void Complete() => this.Declare(OperationProfilingOutcome.Completed);

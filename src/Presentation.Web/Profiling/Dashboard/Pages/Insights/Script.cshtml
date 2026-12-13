@@ -15,7 +15,7 @@
         if (!control.name) continue;
         const value = explicit ? current.searchParams.get(control.name) : saved.filters?.[control.name];
         if (typeof value !== 'string' || value.length > 128) continue;
-        if (control.tagName === 'SELECT' && value && ['kind', 'nodeId'].includes(control.name) && ![...control.options].some(option => option.value === value)) control.add(new Option(value, value));
+        if (control.tagName === 'SELECT' && value && ['kind', 'runId'].includes(control.name) && ![...control.options].some(option => option.value === value)) control.add(new Option(value, value));
         control.value = control.type === 'datetime-local' ? value.slice(0, 16) : value;
     }
     if (typeof saved.refresh === 'string' && [...interval.options].some(option => option.value === saved.refresh)) interval.value = saved.refresh;
@@ -97,7 +97,7 @@
             const heading = cell(row, '', false); heading.style.minWidth = '12rem';
             const label = document.createElement('span'); label.className = 'small operation-kind-label'; label.textContent = group.kindLabel + ' · ';
             const link = document.createElement('a'); link.textContent = (group.httpMethod ? group.httpMethod + ' ' : '') + group.name; link.title = group.key;
-            const selector = { fromUtc: value.fromUtc, toUtc: value.toUtc, startedWithin: true, key: group.key, kind: group.kind, nodeId: selection.nodeId || null, httpMethod: group.httpMethod, outcomes: [] };
+            const selector = { fromUtc: value.fromUtc, toUtc: value.toUtc, startedWithin: true, key: group.key, kind: group.kind, runId: selection.runId || null, httpMethod: group.httpMethod, outcomes: [] };
             const url = new URL(root.dataset.operationListUrl, location.href); url.searchParams.set('query', JSON.stringify(selector));
             if (current.searchParams.has('dashboardView')) url.searchParams.set('dashboardView', current.searchParams.get('dashboardView')); link.href = url; heading.append(label, link);
             cell(row, number(group.count), true, Object.entries(group.outcomes).map(([key, count]) => key + ': ' + number(count)).join(' · '));

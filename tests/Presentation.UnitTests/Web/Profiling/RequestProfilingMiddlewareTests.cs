@@ -343,7 +343,7 @@ public sealed class RequestProfilingMiddlewareTests
             if (failBusiness) { throw expected; }
 
             await http.Response.WriteAsync("business response");
-        }, provider.GetRequiredService<RequestProfilingRuntime>(), profiling, provider.GetRequiredService<IProfilingNodeIdentityProvider>(),
+        }, provider.GetRequiredService<RequestProfilingRuntime>(), profiling, provider.GetRequiredService<INodeIdentityProvider>(),
             stage == "clock" ? new FailedEntryClock() : TimeProvider.System);
 
         // Act/Assert
@@ -823,6 +823,7 @@ public sealed class RequestProfilingMiddlewareTests
         using var held = profiler.BeginOperation("held");
         using var cancellation = new CancellationTokenSource();
         var context = new DefaultHttpContext { RequestAborted = cancellation.Token };
+
         context.Request.Path = "/rejected";
         context.Request.Body = new MemoryStream("request"u8.ToArray());
         var originalRequestBody = context.Request.Body;
@@ -843,7 +844,7 @@ public sealed class RequestProfilingMiddlewareTests
             http.Features.Get<IRequestBodyPipeFeature>().ShouldBeSameAs(originalRequestFeature);
             http.Features.Get<IHttpResponseBodyFeature>().ShouldBeSameAs(originalResponse);
             await http.Response.WriteAsync("business");
-        }, runtime, profiler, services.GetRequiredService<IProfilingNodeIdentityProvider>());
+        }, runtime, profiler, services.GetRequiredService<INodeIdentityProvider>());
 
         await sut.InvokeAsync(context);
         if (abort) { cancellation.Cancel(); } // Abort after unwind must finish even without OnCompleted.
@@ -1006,6 +1007,7 @@ public sealed class RequestProfilingMiddlewareTests
         /// <summary>Creates the fixture's anonymous authentication handler.</summary>
         public ChallengeHandler(Microsoft.Extensions.Options.IOptionsMonitor<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions> options,
             Microsoft.Extensions.Logging.ILoggerFactory logger, System.Text.Encodings.Web.UrlEncoder encoder) : base(options, logger, encoder) { }
+
         /// <inheritdoc />
         protected override Task<Microsoft.AspNetCore.Authentication.AuthenticateResult> HandleAuthenticateAsync() =>
             Task.FromResult(Microsoft.AspNetCore.Authentication.AuthenticateResult.NoResult());

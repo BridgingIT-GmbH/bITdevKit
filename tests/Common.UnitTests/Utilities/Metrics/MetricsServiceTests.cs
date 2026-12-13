@@ -3,6 +3,8 @@ namespace BridgingIT.DevKit.Common.UnitTests.Utilities;
 using System.Diagnostics.Metrics;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Verifies recording instruments and optional metrics registration.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~MetricsServiceTests</code></example>
 [Collection(ProcessWideStateTestCollection.Name)]
 public class MetricsServiceTests
 {
@@ -13,14 +15,14 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        using (sut.Track("inventory_refresh", "warehouse_a"))
+        using (sut.Track("bdk_inventory_refresh", "warehouse_a"))
         {
-            recorder.CounterSum("inventory_refresh_warehouse_a").ShouldBe(1);
-            recorder.CounterSum("inventory_refresh_warehouse_a_current").ShouldBe(1);
+            recorder.CounterSum("bdk_inventory_refresh_warehouse_a").ShouldBe(1);
+            recorder.CounterSum("bdk_inventory_refresh_warehouse_a_current").ShouldBe(1);
         }
 
-        recorder.CounterSum("inventory_refresh_warehouse_a_current").ShouldBe(0);
-        recorder.HistogramCount("inventory_refresh_warehouse_a_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_inventory_refresh_warehouse_a_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_inventory_refresh_warehouse_a_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -30,9 +32,9 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        sut.IncrementFailure("inventory_refresh", "warehouse_a");
+        sut.IncrementFailure("bdk_inventory_refresh", "warehouse_a");
 
-        recorder.CounterSum("inventory_refresh_warehouse_a_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_inventory_refresh_warehouse_a_failure").ShouldBe(1);
     }
 
     [Fact]
@@ -47,11 +49,11 @@ public class MetricsServiceTests
             new("storage.outcome", "success"),
         ];
 
-        sut.AddCounter("storage_operations", 7, tags);
+        sut.AddCounter("bdk_storage_operations", 7, tags);
 
-        recorder.CounterSum("storage_operations").ShouldBe(7);
-        recorder.LastTags("storage_operations")["storage.operation"].ShouldBe("upload");
-        recorder.LastTags("storage_operations")["storage.outcome"].ShouldBe("success");
+        recorder.CounterSum("bdk_storage_operations").ShouldBe(7);
+        recorder.LastTags("bdk_storage_operations")["storage.operation"].ShouldBe("upload");
+        recorder.LastTags("bdk_storage_operations")["storage.outcome"].ShouldBe("success");
     }
 
     [Fact]
@@ -61,11 +63,11 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        sut.AddUpDownCounter("operations_current", 3);
-        sut.AddUpDownCounter("operations_current", -3);
+        sut.AddUpDownCounter("bdk_operations_current", 3);
+        sut.AddUpDownCounter("bdk_operations_current", -3);
 
-        recorder.CounterSum("operations_current").ShouldBe(0);
-        recorder.PublicationCount("operations_current").ShouldBe(1);
+        recorder.CounterSum("bdk_operations_current").ShouldBe(0);
+        recorder.PublicationCount("bdk_operations_current").ShouldBe(1);
     }
 
     [Fact]
@@ -76,11 +78,11 @@ public class MetricsServiceTests
         var sut = new MetricsService(meterFactory);
         MetricTag[] tags = [new("store", "reports")];
 
-        sut.RecordHistogram("storage_bytes", 4096L, "By", tags);
+        sut.RecordHistogram("bdk_storage_bytes", 4096L, "By", tags);
 
-        recorder.LongHistogramValues("storage_bytes").ShouldBe([4096L]);
-        recorder.Unit("storage_bytes").ShouldBe("By");
-        recorder.LastTags("storage_bytes")["store"].ShouldBe("reports");
+        recorder.LongHistogramValues("bdk_storage_bytes").ShouldBe([4096L]);
+        recorder.Unit("bdk_storage_bytes").ShouldBe("By");
+        recorder.LastTags("bdk_storage_bytes")["store"].ShouldBe("reports");
     }
 
     [Fact]
@@ -90,10 +92,10 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        sut.RecordHistogram("operation_duration", 12.5D, "ms");
+        sut.RecordHistogram("bdk_operation_duration", 12.5D, "ms");
 
-        recorder.DoubleHistogramValues("operation_duration").ShouldBe([12.5D]);
-        recorder.Unit("operation_duration").ShouldBe("ms");
+        recorder.DoubleHistogramValues("bdk_operation_duration").ShouldBe([12.5D]);
+        recorder.Unit("bdk_operation_duration").ShouldBe("ms");
     }
 
     [Fact]
@@ -104,11 +106,11 @@ public class MetricsServiceTests
         var sut = new MetricsService(meterFactory);
         var started = sut.StartTimestamp();
 
-        sut.RecordHistogramDuration("operation_duration", started);
+        sut.RecordHistogramDuration("bdk_operation_duration", started);
 
-        recorder.HistogramCount("operation_duration").ShouldBe(1);
-        recorder.DoubleHistogramValues("operation_duration").Single().ShouldBeGreaterThanOrEqualTo(0D);
-        recorder.Unit("operation_duration").ShouldBe("ms");
+        recorder.HistogramCount("bdk_operation_duration").ShouldBe(1);
+        recorder.DoubleHistogramValues("bdk_operation_duration").Single().ShouldBeGreaterThanOrEqualTo(0D);
+        recorder.Unit("bdk_operation_duration").ShouldBe("ms");
     }
 
     [Fact]
@@ -118,10 +120,10 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        Parallel.For(0, 1000, _ => sut.AddCounter("concurrent_operations"));
+        Parallel.For(0, 1000, _ => sut.AddCounter("bdk_concurrent_operations"));
 
-        recorder.CounterSum("concurrent_operations").ShouldBe(1000);
-        recorder.PublicationCount("concurrent_operations").ShouldBe(1);
+        recorder.CounterSum("bdk_concurrent_operations").ShouldBe(1000);
+        recorder.PublicationCount("bdk_concurrent_operations").ShouldBe(1);
     }
 
     [Fact]
@@ -131,12 +133,12 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        sut.AddCounter("conflicting_series");
-        sut.RecordHistogram("conflicting_series", 42D, "ms");
+        sut.AddCounter("bdk_conflicting_series");
+        sut.RecordHistogram("bdk_conflicting_series", 42D, "ms");
 
-        recorder.CounterSum("conflicting_series").ShouldBe(1);
-        recorder.HistogramCount("conflicting_series").ShouldBe(0);
-        recorder.PublicationCount("conflicting_series").ShouldBe(1);
+        recorder.CounterSum("bdk_conflicting_series").ShouldBe(1);
+        recorder.HistogramCount("bdk_conflicting_series").ShouldBe(0);
+        recorder.PublicationCount("bdk_conflicting_series").ShouldBe(1);
     }
 
     [Fact]
@@ -151,11 +153,12 @@ public class MetricsServiceTests
                 currentListener.EnableMeasurementEvents(instrument);
             }
         };
+
         listener.SetMeasurementEventCallback<long>((_, _, _, _) => throw new InvalidOperationException("listener failure"));
         listener.Start();
         var sut = new MetricsService(meterFactory);
 
-        var exception = Record.Exception(() => sut.AddCounter("listener_failure"));
+        var exception = Record.Exception(() => sut.AddCounter("bdk_listener_failure"));
 
         exception.ShouldBeNull();
     }
@@ -167,9 +170,9 @@ public class MetricsServiceTests
 
         var exception = Record.Exception(() =>
         {
-            sut.AddCounter("ignored");
-            sut.AddUpDownCounter("ignored_current", 1);
-            sut.RecordHistogram("ignored_duration", 1D, "ms");
+            sut.AddCounter("bdk_ignored");
+            sut.AddUpDownCounter("bdk_ignored_current", 1);
+            sut.RecordHistogram("bdk_ignored_duration", 1D, "ms");
         });
 
         exception.ShouldBeNull();
@@ -181,14 +184,14 @@ public class MetricsServiceTests
         using var meterFactory = new TestMeterFactory();
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
-        var scope = sut.Track("idempotent_operation");
+        var scope = sut.Track("bdk_idempotent_operation");
 
         scope.Dispose();
         scope.Dispose();
 
-        recorder.CounterSum("idempotent_operation").ShouldBe(1);
-        recorder.CounterSum("idempotent_operation_current").ShouldBe(0);
-        recorder.HistogramCount("idempotent_operation_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_idempotent_operation").ShouldBe(1);
+        recorder.CounterSum("bdk_idempotent_operation_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_idempotent_operation_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -198,12 +201,12 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
 
-        sut.SetGauge("queue_depth", 1);
-        sut.SetGauge("queue_depth", 4);
+        sut.SetGauge("bdk_queue_depth", 1);
+        sut.SetGauge("bdk_queue_depth", 4);
         recorder.CollectObservableInstruments();
 
-        recorder.CounterValues("queue_depth").ShouldBe([4L]);
-        recorder.PublicationCount("queue_depth").ShouldBe(1);
+        recorder.CounterValues("bdk_queue_depth").ShouldBe([4L]);
+        recorder.PublicationCount("bdk_queue_depth").ShouldBe(1);
     }
 
     [Fact]
@@ -212,12 +215,13 @@ public class MetricsServiceTests
         using var meterFactory = new TestMeterFactory();
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService(meterFactory);
-        MetricTag[] tags = [new(" ", "ignored"), new("operation", "read")];
+        MetricTag[] tags = [new(" ", "bdk_ignored"), new("operation", "read")];
 
-        sut.AddCounter("tag_validation", tags: tags);
+        sut.AddCounter("bdk_tag_validation", tags: tags);
 
-        recorder.LastTags("tag_validation").ShouldBe(
-            new Dictionary<string, object> { ["operation"] = "read" });
+        var recorded = recorder.LastTags("bdk_tag_validation");
+        recorded["operation"].ShouldBe("read"); recorded.ContainsKey(" ").ShouldBeFalse();
+        recorded["node_id"].ShouldBe(new NodeIdentityProvider().GetCurrent().NodeId); recorded["run_id"].ShouldBe(new NodeIdentityProvider().GetCurrent().RunId.ToString("N"));
     }
 
     [Fact]
@@ -226,15 +230,15 @@ public class MetricsServiceTests
         using var recorder = new MetricsRecorder();
         var sut = new MetricsService();
 
-        sut.AddCounter("before_dispose");
+        sut.AddCounter("bdk_before_dispose");
         sut.Dispose();
         sut.Dispose();
 
-        var exception = Record.Exception(() => sut.AddCounter("after_dispose"));
+        var exception = Record.Exception(() => sut.AddCounter("bdk_after_dispose"));
 
         exception.ShouldBeNull();
-        recorder.CounterSum("before_dispose").ShouldBe(1);
-        recorder.CounterSum("after_dispose").ShouldBe(0);
+        recorder.CounterSum("bdk_before_dispose").ShouldBe(1);
+        recorder.CounterSum("bdk_after_dispose").ShouldBe(0);
     }
 
     [Fact]
@@ -251,14 +255,19 @@ public class MetricsServiceTests
         second.ShouldBeSameAs(first);
     }
 
+    /// <summary>Disabled startup keeps the shared service available for runtime activation.</summary>
+    /// <example><code>tests.AddMetrics_WhenDisabled_RegistersPausedMetricsService();</code></example>
     [Fact]
-    public void AddMetrics_WhenDisabled_DoesNotRegisterMetricsService()
+    public void AddMetrics_WhenDisabled_RegistersPausedMetricsService()
     {
         var services = new ServiceCollection();
         services.AddMetrics(options => options.Enabled(false));
         using var provider = services.BuildServiceProvider();
 
-        provider.GetService<IMetricsService>().ShouldBeNull();
+        var sut = provider.GetRequiredService<IMetricsService>();
+        sut.IsCollectionEnabled.ShouldBeFalse();
+        sut.Enable(MetricsActivity.Collection);
+        sut.IsCollectionEnabled.ShouldBeTrue();
     }
 
     private sealed class ThrowingMeterFactory : IMeterFactory

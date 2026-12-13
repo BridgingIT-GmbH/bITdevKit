@@ -54,8 +54,8 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext> : 
             var selection = prepared.Value;
             if (selection.Empty) { return Result<OperationProfilingGroupPage>.Success(new()); }
 
-            var nodeIds = EntityFrameworkOperationProfilingFilters.Apply(context, selection.Query with { NodeId = null }, selection.Boundary.CommitWatermark).Select(root => root.NodeId).Distinct();
-            var nodes = await context.Set<ProfilingNodeEntity>().AsNoTracking().Where(node => nodeIds.Contains(node.Id))
+            var runIds = EntityFrameworkOperationProfilingFilters.Apply(context, selection.Query with { RunId = null }, selection.Boundary.CommitWatermark).Select(root => root.RunId).Distinct();
+            var nodes = await context.Set<ProfilingNodeEntity>().AsNoTracking().Where(node => runIds.Contains(node.Id))
                 .OrderBy(node => node.HostName).ThenBy(node => node.Key).Take(this.queryOptions.MaximumNodeChoices + 1).ToArrayAsync(token).ConfigureAwait(false);
             var count = await EntityFrameworkProfilingQuerySql<TContext>.CountsAsync(context, selection.Roots, selection.Query, token).ConfigureAwait(false);
             IReadOnlyList<OperationProfilingRecord> visible = [];
@@ -188,6 +188,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext> : 
                     StoreEpoch = state.StoreEpoch, CommitWatermark = state.PublicationWatermark, DeletionRevision = revision, FilterFingerprint = fingerprint,
                     FromUtc = normalized.FromUtc, ToUtc = normalized.ToUtc, ExpiresUtc = utc.Add(this.queryOptions.BoundaryLifetime),
                 };
+
                 boundary = boundary with { Signature = codec.SignBoundary(boundary) };
             }
             else if (boundary.StoreEpoch != state.StoreEpoch || boundary.CommitWatermark > state.PublicationWatermark || boundary.CommitWatermark < 0

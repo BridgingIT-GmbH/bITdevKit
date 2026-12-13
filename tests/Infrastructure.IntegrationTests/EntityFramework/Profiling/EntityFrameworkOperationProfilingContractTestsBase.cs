@@ -59,6 +59,7 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
         var kept = h.Envelope(h.Record() with { Dimensions = [Dimension("batch", 2)] }, 3);
         (await h.Store.AppendAsync([first, second, kept])).IsSuccess.ShouldBeTrue();
         var query = h.Query() with { Key = "report", Kind = "service", GroupDimensions = [new() { Key = "BATCH", Value = Dimension("batch", 1).Value }] };
+
         var clearing = h.Provider.ClearAsync(new() { DataSet = ProfilingDataSet.Operations, OperationSelection = query });
         var pending = await WaitForClearAsync(h);
         (await h.Store.AcknowledgeClearAsync(new() { ClearId = pending.Id, Lease = h.Lease, CompletionCutoff = 3 })).IsSuccess.ShouldBeTrue();
@@ -119,10 +120,12 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
         var secondRecord = (await h.Store.FindAsync(secondId)).Value;
         firstRecord.ShouldNotBeNull();
         secondRecord.ShouldNotBeNull();
-        firstRecord.NodeId.ShouldNotBe(secondRecord.NodeId);
+        firstRecord.RunId.ShouldNotBe(secondRecord.RunId);
+        firstRecord.Node.NodeId.ShouldBe(secondRecord.Node.NodeId);
         firstRecord.Duration.ShouldBe(TimeSpan.FromMilliseconds(1));
         secondRecord.Duration.ShouldBe(TimeSpan.FromMilliseconds(1));
         var query = h.Query() with { FromUtc = h.Clock.GetUtcNow().AddHours(-4), ToUtc = h.Clock.GetUtcNow().AddHours(4), PageSize = 1 };
+
         var simultaneousPages = await Task.WhenAll(h.Store.QueryAsync(query), this.peer.QueryAsync(query));
         simultaneousPages.All(page => page.IsSuccess && page.Value.TotalCount == 2).ShouldBeTrue();
         var cursor = simultaneousPages[0].Value.NextCursor;
@@ -203,6 +206,7 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
     private static ServiceProvider CreateWriterHost(EntityFrameworkProfilingStorageProvider<ProfilingProviderDbContext> provider, TimeProvider clock)
     {
         var collection = new ServiceCollection();
+        collection.AddSingleton<INodeIdentityProvider>(new TestNodeIdentityProvider(clock));
         collection.AddLogging();
         collection.AddSingleton(clock);
         collection.AddProfiling(options => options.Enabled()).WithOperationProfiling().WithProvider(_ => provider);
@@ -320,18 +324,20 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
             Count = 1, TotalDuration = TimeSpan.FromMilliseconds(1), TotalSelfDuration = TimeSpan.FromMilliseconds(1),
             MinimumDuration = TimeSpan.FromMilliseconds(1), MaximumDuration = TimeSpan.FromMilliseconds(1),
         };
+
         record = record with
         {
             Dimensions = [Dimension("tenant", "sample")],
             Measurements = [new() { Key = "items", Unit = "count", Value = value, Aggregation = MeasurementAggregation.Sum }],
             Segments = [new()
             {
-                OperationId = record.Id, NodeId = record.NodeId, Key = "Load", Path = new(["Load"]), Statistics = statistics,
+                OperationId = record.Id, RunId = record.RunId, Key = "Load", Path = new(["Load"]), Statistics = statistics,
                 Outcomes = [new() { Outcome = ProfilingSegmentOutcome.Completed, Statistics = statistics }],
                 Dimensions = [new() { Key = "source", Value = new(ProfilingValueType.String, "sql"), SampleCount = 1 }],
                 Measurements = [new() { Key = "items", Unit = "count", Aggregation = MeasurementAggregation.Sum, Value = value, SampleCount = 1, LastCompletionSequence = 1, LastCompletedUtc = h.Clock.GetUtcNow() }],
             }],
         };
+
         var appended = await h.Store.AppendAsync([h.Envelope(record, 1)]);
         appended.Value.Records.Single().Outcome.ShouldBe(ProfilingWriteOutcome.Accepted);
         var found = await this.peer.FindAsync(record.Id);
@@ -365,7 +371,8 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
     public async Task Node_ExactProcessIdentityTicks_RoundTripAboveDatabaseTimestampPrecision()
     {
         var h = await this.CreateAsync();
-        var node = h.Node with { Identity = ProfilingIdentityFactory.CreateNode(), ProcessStartedUtc = h.Clock.GetUtcNow().AddTicks(1) };
+        var node = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()), ProcessStartedUtc = h.Clock.GetUtcNow().AddTicks(1) };
+
         var lease = (await this.peer.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = node })).Value;
         var record = h.Record() with { Node = node };
 
@@ -382,7 +389,7 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
         var h = await this.CreateAsync();
         var correlation = new RuntimeProfilingNodeCorrelation("runtime-peer", h.Clock.GetUtcNow().AddSeconds(1));
 
-        var attached = await h.Provider.Runtime.GetOrCreateNodeAsync(correlation, h.Node with { Correlation = correlation });
+        var attached = await h.Provider.Runtime.GetOrCreateRunAsync(correlation, h.Node with { Correlation = correlation });
         var found = await this.peer.Runtime.FindNodeAsync(correlation);
         var record = h.Record();
         var written = await this.peer.AppendAsync([h.Envelope(record, 1)]);
@@ -443,6 +450,7 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
         var h = await this.CreateAsync();
         var duration = TimeSpan.MaxValue;
         var record = h.Record() with { Duration = duration, WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = duration }] };
+
         await h.Store.AppendAsync([h.Envelope(record, 1), h.Envelope(record with { Id = Guid.NewGuid() }, 2)]);
 
         var grouped = await h.Store.GroupAsync(h.Query() with { View = OperationProfilingView.ByCount });
@@ -459,6 +467,7 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
         var h = await this.CreateAsync();
         var duration = TimeSpan.FromTicks(9007199254740993L);
         var record = h.Record() with { Duration = duration, WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = duration }] };
+
         await h.Store.AppendAsync([h.Envelope(record, 1), h.Envelope(record with { Id = Guid.NewGuid() }, 2)]);
 
         var grouped = await h.Store.GroupAsync(h.Query() with { View = OperationProfilingView.ByCount });
@@ -641,6 +650,7 @@ public sealed class ProfilingProviderDbContext(DbContextOptions<ProfilingProvide
 {
 
     public DbSet<ProfilingHostRow> HostRows { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -653,5 +663,6 @@ public sealed class ProfilingProviderDbContext(DbContextOptions<ProfilingProvide
 public sealed class ProfilingHostRow
 {
     public int Id { get; set; }
+
     public string Value { get; set; }
 }

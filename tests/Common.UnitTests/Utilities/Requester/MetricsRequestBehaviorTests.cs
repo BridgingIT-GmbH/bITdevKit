@@ -19,18 +19,18 @@ public class MetricsRequestBehaviorTests
             CancellationToken.None);
 
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("requester_send").ShouldBe(1);
-        recorder.CounterSum("requester_send_testrequest").ShouldBe(1);
-        recorder.CounterSum("requester_handle").ShouldBe(1);
-        recorder.CounterSum("requester_handle_testrequest").ShouldBe(1);
-        recorder.CounterSum("requester_send_current").ShouldBe(0);
-        recorder.CounterSum("requester_send_testrequest_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_testrequest_current").ShouldBe(0);
-        recorder.HistogramCount("requester_send_duration").ShouldBe(1);
-        recorder.HistogramCount("requester_send_testrequest_duration").ShouldBe(1);
-        recorder.HistogramCount("requester_handle_duration").ShouldBe(1);
-        recorder.HistogramCount("requester_handle_testrequest_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_send").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_send_testrequest").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_handle").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_handle_testrequest").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_send_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_send_testrequest_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_testrequest_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_requester_send_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_requester_send_testrequest_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_requester_handle_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_requester_handle_testrequest_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -47,10 +47,10 @@ public class MetricsRequestBehaviorTests
             typeof(TestRequestHandler),
             async () =>
             {
-                recorder.CounterSum("requester_send_current").ShouldBe(1);
-                recorder.CounterSum("requester_send_testrequest_current").ShouldBe(1);
-                recorder.CounterSum("requester_handle_current").ShouldBe(1);
-                recorder.CounterSum("requester_handle_testrequest_current").ShouldBe(1);
+                recorder.CounterSum("bdk_requester_send_current").ShouldBe(1);
+                recorder.CounterSum("bdk_requester_send_testrequest_current").ShouldBe(1);
+                recorder.CounterSum("bdk_requester_handle_current").ShouldBe(1);
+                recorder.CounterSum("bdk_requester_handle_testrequest_current").ShouldBe(1);
                 await release.Task;
                 return Result<string>.Success("ok");
             },
@@ -62,10 +62,10 @@ public class MetricsRequestBehaviorTests
         var result = await task;
 
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("requester_send_current").ShouldBe(0);
-        recorder.CounterSum("requester_send_testrequest_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_testrequest_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_send_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_send_testrequest_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_testrequest_current").ShouldBe(0);
     }
 
     [Fact]
@@ -83,14 +83,14 @@ public class MetricsRequestBehaviorTests
             CancellationToken.None);
 
         result.IsFailure.ShouldBeTrue();
-        recorder.CounterSum("requester_send_failure").ShouldBe(1);
-        recorder.CounterSum("requester_send_testrequest_failure").ShouldBe(1);
-        recorder.CounterSum("requester_handle_failure").ShouldBe(1);
-        recorder.CounterSum("requester_handle_testrequest_failure").ShouldBe(1);
-        recorder.CounterSum("requester_send_current").ShouldBe(0);
-        recorder.CounterSum("requester_send_testrequest_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_current").ShouldBe(0);
-        recorder.CounterSum("requester_handle_testrequest_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_send_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_send_testrequest_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_handle_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_handle_testrequest_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_requester_send_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_send_testrequest_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_requester_handle_testrequest_current").ShouldBe(0);
     }
 
     [Fact]

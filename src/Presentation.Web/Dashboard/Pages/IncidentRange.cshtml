@@ -1,0 +1,25 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@inherits RazorSlice<string>
+<form class="d-flex flex-wrap gap-2 align-items-center mb-2" data-incident-range="@Model">
+    <label class="small" for="incident-range">History</label>
+    <select id="incident-range" class="form-select form-select-sm w-auto">
+        <option value="15m">Last 15 minutes</option>
+        <option value="1h">Last hour</option>
+        <option value="6h">Last 6 hours</option>
+        <option value="24h">Last 24 hours</option>
+        <option value="7d">Last 7 days</option>
+        <option value="custom">Custom UTC</option>
+    </select>
+    <div data-incident-custom hidden>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <label class="small" for="incident-from">From UTC</label>
+            <input id="incident-from" type="datetime-local" step="0.001" class="form-control form-control-sm w-auto mw-100" required />
+            <label class="small" for="incident-to">To UTC</label>
+            <input id="incident-to" type="datetime-local" step="0.001" class="form-control form-control-sm w-auto mw-100" required />
+            @(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new("incident-apply", "incident-reset")))
+        </div>
+    </div>
+    <span class="small text-muted" role="status" aria-live="polite" data-incident-status></span>
+    <button class="btn btn-sm btn-link p-0" type="button" data-incident-recovery hidden></button>
+</form>

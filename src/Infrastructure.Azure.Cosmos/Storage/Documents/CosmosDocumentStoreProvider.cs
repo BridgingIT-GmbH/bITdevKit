@@ -150,7 +150,7 @@ public class CosmosDocumentStoreProvider(ICosmosSqlProvider<CosmosStorageDocumen
             var isNew = current is null;
             replacingExisting = !isNew;
             current ??= new() { Id = GuidGenerator.Create($"{storageType}-{write.Key.PartitionKey}-{write.Key.RowKey}").ToString(), Type = storageType, PartitionKey = write.Key.PartitionKey, RowKey = write.Key.RowKey, CreatedDate = now };
-            current.Content = write.Content.ToArray(); current.ContentHash = write.ContentHash; current.StoredContentHash = write.StoredContentHash;
+            current.Content = write.Content.ToArray(); current.ContentLength = write.ContentLength; current.StoredContentLength = write.StoredContentLength; current.ContentHash = write.ContentHash; current.StoredContentHash = write.StoredContentHash;
             current.Properties = (DocumentPropertyValues.Clone(write.Properties) ?? DocumentPropertyValues.Clone(new PropertyBag(current.Properties))).ToDictionary(x => x.Key, x => x.Value);
             current.TransformMetadataJson = EncodeBag(write.TransformMetadata);
             if (!write.PreserveExpiration) current.ExpiresAt = write.ExpiresAt;
@@ -222,8 +222,8 @@ public class CosmosDocumentStoreProvider(ICosmosSqlProvider<CosmosStorageDocumen
         else if (query.Filter == DocumentKeyFilter.RowKeySuffixMatch) yield return x => x.RowKey.EndsWith(key.RowKey);
     }
 
-    private static StoredDocument Map(CosmosStorageDocument x) => new() { Key = new(x.PartitionKey, x.RowKey), Content = x.Content?.ToArray() ?? [], ContentHash = x.ContentHash, StoredContentHash = x.StoredContentHash, ETag = ETag(x), CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)), TransformMetadata = DecodeBag(x.TransformMetadataJson) };
-    private static DocumentInfo ToInfo(CosmosStorageDocument x) => new() { Key = new(x.PartitionKey, x.RowKey), ETag = ETag(x), ContentHash = x.ContentHash, CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)) };
+    private static StoredDocument Map(CosmosStorageDocument x) => new() { Key = new(x.PartitionKey, x.RowKey), Content = x.Content?.ToArray() ?? [], ContentLength = x.ContentLength, StoredContentLength = x.StoredContentLength, ContentHash = x.ContentHash, StoredContentHash = x.StoredContentHash, ETag = ETag(x), CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)), TransformMetadata = DecodeBag(x.TransformMetadataJson) };
+    private static DocumentInfo ToInfo(CosmosStorageDocument x) => new() { Key = new(x.PartitionKey, x.RowKey), ETag = ETag(x), ContentLength = x.ContentLength, StoredContentLength = x.StoredContentLength, ContentHash = x.ContentHash, CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)) };
     private static string ETag(CosmosStorageDocument x) => NormalizeETag(x.ETag);
     private static string NormalizeETag(string value) => value?.Trim('"');
     // send the _etag exactly as the server returned it, Cosmos quotes it but the vnext emulator does not and compares If-Match literally

@@ -35,6 +35,18 @@ public sealed class BlobStorageBuilderContext(
     private StorageAuditOptions auditOptions;
     private readonly AuditBoundaryRegistrationCatalog auditRegistrations = AuditBoundaryRegistrationCatalog.GetOrAdd(services, "BlobStorage", "Client");
 
+    /// <summary>Configures background usage collection independently of retention.</summary>
+    /// <param name="configure">The settings applied after appsettings values.</param>
+    /// <returns>The current storage builder.</returns>
+    /// <example><code>builder.WithUsageCollection(options =&gt; options.Interval(TimeSpan.FromMinutes(5)));</code></example>
+    public BlobStorageBuilderContext WithUsageCollection(Action<StorageUsageCollectionOptionsBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(new(this.Options.UsageCollection));
+        _ = this.Options.UsageCollection.Snapshot();
+        return this;
+    }
+
     /// <summary>Selects one outer audit occurrence per client call; reads require explicit local selection.</summary>
     /// <example><code>services.AddBlobStorage().WithAuditing().WithInMemoryClient("exports");</code></example>
     public BlobStorageBuilderContext WithAuditing(StorageAuditOptions options = null)

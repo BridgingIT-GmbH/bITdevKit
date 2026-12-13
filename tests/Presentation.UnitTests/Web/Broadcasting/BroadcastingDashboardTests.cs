@@ -225,9 +225,9 @@ public sealed class BroadcastingDashboardTests
                     Name = "broadcasting",
                     Counters =
                     {
-                        ["broadcasting_publish_broadcast_probe"] = 7,
-                        ["broadcasting_receiver_broadcast_probe_accepted"] = 5,
-                        ["broadcasting_receiver_broadcast_probe_rejected"] = 2,
+                        ["bdk_broadcasting_publish_broadcast_probe"] = 7,
+                        ["bdk_broadcasting_receiver_broadcast_probe_accepted"] = 5,
+                        ["bdk_broadcasting_receiver_broadcast_probe_rejected"] = 2,
                     },
                 },
             },

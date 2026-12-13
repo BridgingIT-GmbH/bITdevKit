@@ -26,26 +26,34 @@ public abstract partial class ProfilingStorageContractTestsBase
         var targets = Enumerable.Range(0, 5).Select(index =>
         {
             var record = h.Record(index % 2 == 0 ? "catalog:load" : "CATALOG:LOAD") with { Dimensions = [Dimension("batch", 1)] };
+
             return record with { Segments = [Summary(record, ["Load"])] };
         }).ToArray();
         var wrongValue = h.Record("catalog:load") with { Dimensions = [Dimension("batch", "1")] };
+
         var wrongKind = h.Record("catalog:load") with { Kind = "HttpRequest", Dimensions = [Dimension("batch", 1)] };
+
         var wrongKey = h.Record("catalog:other") with { Dimensions = [Dimension("batch", 1)] };
+
         var outside = h.Record("catalog:load") with { Dimensions = [Dimension("batch", 1)], StartedUtc = h.Clock.GetUtcNow().AddMinutes(-16).AddMilliseconds(-10), CompletedUtc = h.Clock.GetUtcNow().AddMinutes(-16) };
+
         var kept = new[] { wrongValue, wrongKind, wrongKey, outside };
+
         var old = targets.Concat(kept).Select((record, index) => h.Envelope(record, index + 1)).ToArray();
         var appended = await h.Store.AppendAsync(old);
         appended.IsSuccess.ShouldBeTrue();
         appended.Value.Records.ShouldAllBe(record => record.Outcome == ProfilingWriteOutcome.Accepted);
-        var otherNode = h.Node with { Identity = ProfilingIdentityFactory.CreateNode() };
+        var otherNode = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()) };
+
         var otherLease = (await h.Store.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = otherNode })).Value;
         var other = h.Envelope(h.Record("catalog:load") with { Node = otherNode, Dimensions = [Dimension("batch", 1)] }, 1, otherLease);
         (await h.Store.AppendAsync([other])).IsSuccess.ShouldBeTrue();
         var selection = h.Query() with
         {
-            Key = "CATALOG:LOAD", Kind = "service", NodeId = h.Node.Identity.Id, PageSize = 1,
+            Key = "CATALOG:LOAD", Kind = "service", RunId = h.Node.Identity.Id, PageSize = 1,
             GroupDimensions = [new() { Key = "BATCH", Value = Dimension("batch", 1).Value }],
         };
+
         var page = await h.Store.QueryAsync(selection);
         page.Value.TotalCount.ShouldBe(5);
         var clearing = h.Provider.ClearAsync(new() { DataSet = ProfilingDataSet.Operations, OperationSelection = selection });
@@ -101,6 +109,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var record = h.Record();
         await h.Store.AppendAsync([h.Envelope(record, 1)]);
         var query = h.Query() with { Key = "Report", Kind = "Service" };
+
         query = invalid switch
         {
             "key" => query with { Key = null }, "kind" => query with { Kind = null },
@@ -109,6 +118,7 @@ public abstract partial class ProfilingStorageContractTestsBase
             "dimension" => query with { Dimensions = [new() { Key = "batch", Operator = ProfilingDimensionOperator.Equal }] },
             _ => query,
         };
+
         var result = await h.Provider.ClearAsync(new() { DataSet = invalid == "dataset" ? ProfilingDataSet.All : ProfilingDataSet.Operations, OperationSelection = query });
         result.IsFailure.ShouldBeTrue();
         result.Errors.ShouldContain(error => error is ProfilingValidationError);
@@ -204,8 +214,11 @@ public abstract partial class ProfilingStorageContractTestsBase
         var from = h.Clock.GetUtcNow().AddSeconds(-10);
         var to = h.Clock.GetUtcNow();
         var lower = h.Record() with { StartedUtc = from.AddMinutes(-1), CompletedUtc = from };
+
         var upper = h.Record() with { StartedUtc = from, CompletedUtc = to };
+
         var before = h.Record() with { CompletedUtc = from.AddTicks(-1) };
+
         await h.Store.AppendAsync([h.Envelope(lower, 1), h.Envelope(upper, 2), h.Envelope(before, 3)]);
         var clearing = h.Provider.ClearAsync(new() { DataSet = ProfilingDataSet.Operations, FromUtc = from, ToUtc = to });
         var pending = await PendingAsync(h, h.Lease);

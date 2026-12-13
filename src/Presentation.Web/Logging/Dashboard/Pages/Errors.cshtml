@@ -17,7 +17,7 @@
 <div class="dashboard-page-toolbar">
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
         <div class="form-check form-switch m-0">
-            <input id="dashboard-errors-tail" class="form-check-input" type="checkbox" role="switch">
+            <input id="dashboard-errors-tail" class="form-check-input" type="checkbox" disabled="@filter.Incident" role="switch">
             <label class="form-check-label small" for="dashboard-errors-tail">Tail</label>
         </div>
         <span id="dashboard-errors-refresh-status" class="text-muted small">Updated @DateTimeOffset.UtcNow.ToString("HH:mm:ss 'UTC'", CultureInfo.InvariantCulture)</span>
@@ -32,7 +32,21 @@
     </div>
 </div>
 
+@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.IncidentReturn>())
 <form id="dashboard-errors-filter-form" class="card mb-2 dashboard-filter-panel" method="get">
+    @if (filter.Incident)
+    {
+        <input type="hidden" name="incident" value="true" />
+        @if (filter.RunId.HasValue)
+        {
+            <input type="hidden" name="runId" value="@(filter.RunId?.ToString("N"))" />
+        }
+        @if (filter.NodeId != null)
+        {
+            <input type="hidden" name="nodeId" value="@filter.NodeId" />
+            <div class="small text-muted mb-1">Node @filter.NodeId · entries with recorded identity only</div>
+        }
+    }
     <div class="card-body p-3">
         <div class="row g-2 align-items-end">
             <div class="col-12 col-lg-4">
@@ -43,13 +57,13 @@
                 <label class="form-label small" for="dashboard-errors-from">From UTC</label>
                 <div class="input-group input-group-sm">
                     @(await RenderPartialAsync<DateRange, DashboardDateRangeModel>(new("dashboard-errors-from", "dashboard-errors-to")))
-                    <input id="dashboard-errors-from" name="from" type="datetime-local" step="60" value="@DashboardDateTime.FormatInput(filter.StartTime)" class="form-control form-control-sm" data-dashboard-date-picker>
+                    <input id="dashboard-errors-from" name="from" type="datetime-local" step="@(filter.Incident ? "0.001" : "60")" value="@(filter.Incident ? filter.StartTime?.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fff", CultureInfo.InvariantCulture) : DashboardDateTime.FormatInput(filter.StartTime))" class="form-control form-control-sm" data-dashboard-date-picker>
                 </div>
             </div>
             <div class="col-6 col-lg-2">
                 <label class="form-label small" for="dashboard-errors-to">To UTC</label>
                 <div class="input-group input-group-sm">
-                    <input id="dashboard-errors-to" name="to" type="datetime-local" step="60" value="@DashboardDateTime.FormatInput(filter.EndTime)" class="form-control form-control-sm" data-dashboard-date-picker>
+                    <input id="dashboard-errors-to" name="to" type="datetime-local" step="@(filter.Incident ? "0.001" : "60")" value="@(filter.Incident ? filter.EndTime?.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fff", CultureInfo.InvariantCulture) : DashboardDateTime.FormatInput(filter.EndTime))" class="form-control form-control-sm" data-dashboard-date-picker>
                 </div>
             </div>
             <div class="col-12 col-lg-auto d-flex ms-auto">
@@ -98,6 +112,12 @@
                 }
             }
 
+            if (query.has('incident')) {
+                for (const [k,v] of new URL(location.href).searchParams) {
+                    if (k === 'origin' || k === 'originView' || k.startsWith('origin_')) query.set(k,v);
+                }
+            }
+
             return query;
         }
 
@@ -120,6 +140,7 @@
         }
 
         function resetFilters() {
+            if (formElement.elements.namedItem('incident')) { location.assign(location.pathname); return; }
             formElement.querySelectorAll('input').forEach(input => {
                 input.value = '';
             });

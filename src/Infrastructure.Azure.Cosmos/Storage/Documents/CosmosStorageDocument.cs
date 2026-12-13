@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -14,8 +14,17 @@ using Newtonsoft.Json;
 /// <summary>
 /// Represents cosmos storage document.
 /// </summary>
+/// <example><code>var document = new CosmosStorageDocument { Type = "invoice" };</code></example>
 public class CosmosStorageDocument
 {
+    /// <summary>Gets the original serialized payload length before transforms.</summary>
+    /// <example><code>var bytes = document.ContentLength;</code></example>
+    public long ContentLength { get; set; }
+
+    /// <summary>Gets the final stored payload length after transforms.</summary>
+    /// <example><code>var bytes = document.StoredContentLength;</code></example>
+    public long StoredContentLength { get; set; }
+
     /// <summary>
     /// Gets or sets the id.
     /// </summary>

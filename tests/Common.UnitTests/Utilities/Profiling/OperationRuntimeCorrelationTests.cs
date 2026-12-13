@@ -17,6 +17,7 @@ public sealed class OperationRuntimeCorrelationTests
         scope.Complete();
         scope.Dispose();
         var record = sink.Records.Single() with { Quality = new() { ClockDiscontinuity = true } };
+
         var store = Substitute.For<IRuntimeProfilingCorrelationStore>();
         var sut = new OperationRuntimeCorrelationService(store);
         var result = await sut.GetOverlayAsync(record);
@@ -36,10 +37,14 @@ public sealed class OperationRuntimeCorrelationTests
         scope.Dispose();
         var record = sink.Records.Single();
         var session = new RuntimeProfilingSession { Identity = ProfilingIdentityFactory.CreateRuntimeSession(), SamplingInterval = TimeSpan.FromSeconds(1) };
+
         var first = new RuntimeProfilingSnapshot { Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(), SessionId = session.Identity.Id, SessionKey = session.Identity.Key,
-            NodeId = record.NodeId, NodeKey = record.Node.Identity.Key, Sequence = 1, TimestampUtc = record.StartedUtc, CaptureStartedElapsed = TimeSpan.Zero };
+            RunId = record.RunId, RunKey = record.Node.Identity.Key, Sequence = 1, TimestampUtc = record.StartedUtc, CaptureStartedElapsed = TimeSpan.Zero };
+
         var next = first with { Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(), Sequence = 4, TimestampUtc = record.StartedUtc.AddSeconds(4), CaptureStartedElapsed = TimeSpan.FromSeconds(4), SkippedCaptureCount = 2 };
+
         var skewed = first with { Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(), Sequence = 5, TimestampUtc = record.StartedUtc.AddSeconds(3), CaptureStartedElapsed = TimeSpan.FromSeconds(5), SkippedCaptureCount = 2 };
+
         var store = Substitute.For<IRuntimeProfilingCorrelationStore>();
         store.QueryCorrelationAsync(Arg.Any<RuntimeProfilingCorrelationRequest>(), Arg.Any<CancellationToken>()).Returns(Result<RuntimeProfilingCorrelationSelection>.Success(new() { Sessions = [session], Snapshots = [first, next, skewed] }));
         var sut = new OperationRuntimeCorrelationService(store);

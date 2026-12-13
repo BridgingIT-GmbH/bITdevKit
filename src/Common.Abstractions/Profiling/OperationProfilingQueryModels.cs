@@ -116,6 +116,7 @@ public sealed record OperationProfilingQuery
     /// <summary>Gets whether the UTC window selects observed interval overlap for Runtime navigation.</summary>
     /// <example><code>var value = record.IntervalOverlap;</code></example>
     public bool IntervalOverlap { get; init; }
+
     /// <summary>Gets whether the UTC window selects operation start times, as used by the event timeline. Mutually exclusive with interval overlap.</summary>
     /// <example><code>var query = new OperationProfilingQuery { StartedWithin = true };</code></example>
     public bool StartedWithin { get; init; }
@@ -199,8 +200,12 @@ public sealed record OperationProfilingQuery
     public string KeyContains { get; init; }
 
     /// <summary>Gets an optional executing process filter.</summary>
-    /// <example><code>var value = record.NodeId;</code></example>
-    public Guid? NodeId { get; init; }
+    /// <example><code>var value = record.RunId;</code></example>
+    public Guid? RunId { get; init; }
+
+    /// <summary>Gets an optional stable logical node filter across process runs.</summary>
+    /// <example><code>var query = new OperationProfilingQuery { NodeId = "worker_a" };</code></example>
+    public string NodeId { get; init; }
 
     /// <summary>Gets lookup-only correlation filtering.</summary>
     /// <example><code>var value = record.CorrelationId;</code></example>
@@ -273,6 +278,7 @@ public sealed record OperationProfilingGroup
     /// <summary>Gets exact duration statistics for dimension grouping, or null when no analysis was requested or its bound was exceeded.</summary>
     /// <example><code>var median = group.Distribution?.P50Milliseconds;</code></example>
     public OperationProfilingDistribution Distribution { get; init; }
+
     /// <summary>Gets whether cumulative duration exceeded its representation.</summary>
     /// <example><code>if (group.DurationUnavailable) ShowUnavailable();</code></example>
     public bool DurationUnavailable { get; init; }
@@ -335,6 +341,7 @@ public sealed record OperationProfilingGroupPage
     /// <summary>Gets a safe limitation for optional dimension-group statistics; counts and visible executions remain valid.</summary>
     /// <example><code>var limitation = page.StatisticsLimitation;</code></example>
     public string StatisticsLimitation { get; init; }
+
     /// <summary>Gets contributing nodes for the selection before applying its node filter, bounded by the provider's node-choice limit.</summary>
     /// <example><code>var choices = page.Nodes;</code></example>
     public IReadOnlyList<ProfilingNode> Nodes { get; init; } = [];
@@ -480,8 +487,8 @@ public sealed record OperationProfilingComparison
 public sealed record OperationProfilingRuntimeOverlay
 {
     /// <summary>Gets the exact executing process identity.</summary>
-    /// <example><code>var value = record.NodeId;</code></example>
-    public Guid NodeId { get; init; }
+    /// <example><code>var value = record.RunId;</code></example>
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the inspected operation start in UTC.</summary>
     /// <example><code>var value = record.StartedUtc;</code></example>
@@ -604,9 +611,9 @@ public sealed record OperationProfilingHealth
     /// <example><code>var value = health.RetentionRemovals;</code></example>
     public long RetentionRemovals { get; init; }
 
-    /// <summary>Gets the node-local CountersNodeId observation.</summary>
-    /// <example><code>var value = health.CountersNodeId;</code></example>
-    public Guid CountersNodeId { get; init; }
+    /// <summary>Gets the node-local CountersRunId observation.</summary>
+    /// <example><code>var value = health.CountersRunId;</code></example>
+    public Guid CountersRunId { get; init; }
 
     /// <summary>Gets the node-local ProviderShared observation.</summary>
     /// <example><code>var value = health.ProviderShared;</code></example>

@@ -18,6 +18,28 @@ using System.Security.Cryptography;
 /// </example>
 public static class BlobBehaviorTransform
 {
+    /// <summary>Gets the reserved original-length provenance key.</summary>
+    /// <example><code>metadata[BlobBehaviorTransform.OriginalLengthKey] = length;</code></example>
+    public const string OriginalLengthKey = "bdk_original_length";
+
+    /// <summary>Reads trusted original-length metadata without decoding or consuming payloads.</summary>
+    /// <example><code>var bytes = BlobBehaviorTransform.ReadOriginalLength(metadata);</code></example>
+    public static long? ReadOriginalLength(PropertyBag metadata)
+    {
+        if (metadata is null || !metadata.TryGetValue(OriginalLengthKey, out var value))
+        {
+            return null;
+        }
+
+        if (!long.TryParse(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture),
+            System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var length) || length < 0)
+        {
+            throw new InvalidDataException("The original blob length is invalid.");
+        }
+
+        return length;
+    }
+
     /// <summary>
     /// Gets the property key used to store the compression algorithm.
     /// </summary>
@@ -247,6 +269,8 @@ public static class BlobBehaviorTransform
             Key = info.Key,
             Dimensions = info.Dimensions,
             Length = length,
+            OriginalLength = info.OriginalLength,
+            StoredLength = info.StoredLength,
             ContentType = contentType,
             ContentHash = contentHash,
             ETag = info.ETag,
@@ -317,6 +341,11 @@ public static class BlobBehaviorTransform
         }
 
         var properties = CloneProperties(update.TransformMetadata ?? currentProperties);
+        if (currentProperties.TryGetValue(OriginalLengthKey, out var originalLength))
+        {
+            properties[OriginalLengthKey] = originalLength;
+        }
+
         properties[algorithmKey] = currentProperties.Get<string>(algorithmKey);
         properties[lengthKey] = currentProperties.Get<string>(lengthKey);
         properties[contentHashKey] = currentProperties.Get<string>(contentHashKey);

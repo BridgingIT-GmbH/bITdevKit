@@ -5,7 +5,9 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed record OperationProfilingFrame(
+/// <summary>Carries one ambient operation, segment, and suppression boundary.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed record OperationProfilingFrame(
     IProfilingOperationScope Operation,
     ProfilingCaptureState Capture,
     ProfilingInvocation Invocation,
@@ -13,7 +15,9 @@ internal sealed record OperationProfilingFrame(
     OperationProfilingFrame Previous = null
 );
 
-internal sealed class OperationProfilingContext
+/// <summary>Restores asynchronous profiling context when a nested scope ends.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class OperationProfilingContext
 {
     private readonly AsyncLocal<OperationProfilingFrame> frame = new();
     /// <summary>Exposes the Current profiling observation or lifecycle value.</summary>
@@ -76,7 +80,9 @@ public interface IOperationProfilingCompletionSink
     bool TryEnqueue(OperationProfilingRecord record);
 }
 
-internal sealed class OperationProfilingCaptureCounters
+/// <summary>Retains process-local capture and publication health counters.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class OperationProfilingCaptureCounters
 {
     /// <summary>Exposes the Attempted profiling observation or lifecycle value.</summary>
     /// <example>Used by the shared profiling writer and its node-local health observations.</example>

@@ -170,8 +170,8 @@ public sealed class MetricsFileStorageBehavior(
             return await next().ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
-        this.AddCounter("filestorage_operations", 1, operation);
+        var started = metricsService.StartTimestamp();
+        this.AddCounter("bdk_filestorage_operations", 1, operation);
 
         var result = await next().ConfigureAwait(false);
         this.Record(operation, started, result, bytes?.Invoke(result) ?? 0, itemCount?.Invoke(result) ?? 0);
@@ -191,8 +191,8 @@ public sealed class MetricsFileStorageBehavior(
             return await next().ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
-        this.AddCounter("filestorage_operations", 1, operation);
+        var started = metricsService.StartTimestamp();
+        this.AddCounter("bdk_filestorage_operations", 1, operation);
 
         var result = await next().ConfigureAwait(false);
         this.Record(operation, started, result, result.IsSuccess ? bytes : 0, result.IsSuccess ? itemCount : 0);
@@ -200,23 +200,24 @@ public sealed class MetricsFileStorageBehavior(
         return result;
     }
 
-    private void Record(string operation, long started, IResult result, long bytes, long itemCount)
+    private void Record(string operation, MetricsTimestamp started, IResult result, long bytes, long itemCount)
     {
-        var elapsed = Stopwatch.GetElapsedTime(started);
-        this.AddHistogram("filestorage_operation_duration", elapsed.TotalMilliseconds, operation);
+        if (!metricsService.IsTimestampValid(started)) return;
+        var elapsed = started.Elapsed;
+        this.AddHistogram("bdk_filestorage_operation_duration", elapsed.TotalMilliseconds, operation);
 
         if (result.IsFailure)
         {
-            this.AddCounter("filestorage_operation_failures", 1, operation);
+            this.AddCounter("bdk_filestorage_operation_failures", 1, operation);
         }
 
         if (bytes > 0)
         {
-            this.AddCounter("filestorage_bytes", bytes, operation);
+            this.AddCounter("bdk_filestorage_bytes", bytes, operation);
 
             if (result.IsSuccess && (operation is "read" or "write") && elapsed.TotalSeconds > 0)
             {
-                metricsService.RecordHistogram("filestorage_bytes_per_second", bytes / elapsed.TotalSeconds, "bytes/s", this.Tags(operation));
+                metricsService.RecordHistogram("bdk_filestorage_bytes_per_second", bytes / elapsed.TotalSeconds, "bytes/s", this.Tags(operation));
             }
         }
 
@@ -227,7 +228,7 @@ public sealed class MetricsFileStorageBehavior(
 
         if (itemCount > 0)
         {
-            this.AddCounter("filestorage_items", itemCount, operation);
+            this.AddCounter("bdk_filestorage_items", itemCount, operation);
         }
     }
 

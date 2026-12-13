@@ -12,6 +12,7 @@ public class ProfilingContractArchitectureTests
     {
         // Arrange
         var contracts = new[] { typeof(IProfilingStorageProvider), typeof(IOperationProfilingStore), typeof(IOperationProfilingQueryService) };
+
         var methods = contracts.SelectMany(type => type.GetMethods()).Where(method => method.Name.EndsWith("Async"));
 
         // Act and assert
@@ -52,13 +53,13 @@ public class ProfilingContractArchitectureTests
     public void IdentityFactories_RepeatedCalls_CreateDistinctValidatedIdentities()
     {
         // Arrange
-        var identities = Enumerable.Range(0, 100).Select(_ => ProfilingIdentityFactory.CreateNode()).ToArray();
+        var identities = Enumerable.Range(0, 100).Select(_ => ProfilingRunIdentity.FromId(Guid.NewGuid())).ToArray();
 
         // Act
         var uniqueIds = identities.Select(identity => identity.Id).Distinct().Count();
 
         // Assert
         uniqueIds.ShouldBe(identities.Length);
-        identities.ShouldAllBe(identity => identity.Id != Guid.Empty && identity.Key.Length == 8);
+        identities.ShouldAllBe(identity => identity.Id != Guid.Empty && identity.Key == identity.Id.ToString("N"));
     }
 }

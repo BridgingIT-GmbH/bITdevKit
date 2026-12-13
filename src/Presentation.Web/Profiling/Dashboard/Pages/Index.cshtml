@@ -14,6 +14,7 @@
     </div>
 </div>
 
+@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.IncidentReturn>())
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.ViewNavigation, string>("runtime"))
 
 <div id="dashboard-profiling-content">
@@ -22,27 +23,6 @@
 
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.Interactions>())
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.ActionDialog>())
-
-<div class="dashboard-dialog modal fade" id="profiling-chart-focus-modal" tabindex="-1" aria-labelledby="profiling-chart-focus-title" aria-hidden="true">
-    <div class="modal-dialog profiling-chart-focus-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title h5" id="profiling-chart-focus-title">Session charts</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body profiling-chart-focus-body">
-                <section class="profiling-focused-panel" aria-labelledby="profiling-focused-memory-title">
-                    <h3 id="profiling-focused-memory-title" class="h6 mb-1">Memory History</h3>
-                    <div id="profiling-focused-memory-chart" class="profiling-focused-chart" role="img" aria-label="Focused Memory History chart"></div>
-                </section>
-                <section class="profiling-focused-panel" aria-labelledby="profiling-focused-gc-title">
-                    <h3 id="profiling-focused-gc-title" class="h6 mb-1">GC Pressure History</h3>
-                    <div id="profiling-focused-gc-chart" class="profiling-focused-chart" role="img" aria-label="Focused GC Pressure History chart"></div>
-                </section>
-            </div>
-        </div>
-    </div>
-</div>
 
 <div class="dashboard-dialog modal fade" id="profiling-snapshot-focus-modal" tabindex="-1" aria-labelledby="profiling-snapshot-focus-title" aria-hidden="true">
     <div class="modal-dialog profiling-snapshot-focus-dialog">
@@ -110,11 +90,6 @@
     .profiling-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr)); gap: .75rem; }
     .profiling-chart-panel { min-width: 0; }
     .profiling-primary-chart { width: 100%; height: 25rem; min-height: 20rem; }
-    .profiling-chart-focus-dialog { width: calc(100vw - 2rem); max-width: none; height: calc(100vh - 2rem); margin: 1rem; }
-    .profiling-chart-focus-dialog .modal-content { height: 100%; border-radius: 0; }
-    .profiling-chart-focus-body { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .65rem; min-height: 0; padding: .75rem; }
-    .profiling-focused-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; padding: .5rem; border: 1px solid var(--dashboard-panel-border, var(--bs-border-color)); }
-    .profiling-focused-chart { width: 100%; min-width: 0; min-height: 13rem; height: 100%; }
     .profiling-snapshot-focus-dialog { width: calc(100vw - 2rem); max-width: none; height: calc(100vh - 2rem); margin: 1rem; }
     .profiling-snapshot-focus-dialog .modal-content { height: 100%; border-radius: 0; }
     .profiling-snapshot-focus-content { overflow-y: auto; }
@@ -145,7 +120,7 @@
     .profiling-workbench table { font-size: .78rem; }
     .profiling-workbench code { color: var(--bs-info); }
     @@media (max-width: 1399.98px) { .profiling-vitals-grid { grid-template-columns: repeat(4, minmax(9rem, 1fr)); } .profiling-context-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @@media (max-width: 767.98px) { .profiling-session-actions { flex-basis: 100%; justify-content: flex-start; } .profiling-marker-control { flex: 1 1 14rem; width: auto; } .profiling-vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profiling-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profiling-primary-chart { height: 20rem; } .profiling-panel-header { align-items: flex-start; flex-wrap: wrap; } .profiling-snapshot-controls, .profiling-snapshot-picker { width: 100%; } .profiling-tab { min-width: 7.5rem; } .profiling-chart-focus-dialog, .profiling-snapshot-focus-dialog { width: 100vw; height: 100vh; margin: 0; } .profiling-chart-focus-body { grid-template-rows: repeat(2, minmax(18rem, 1fr)); overflow-y: auto; } .profiling-snapshot-metric-row { grid-template-columns: 1fr; gap: .2rem; } .profiling-snapshot-metric-row dd { text-align: left; } }
+    @@media (max-width: 767.98px) { .profiling-session-actions { flex-basis: 100%; justify-content: flex-start; } .profiling-marker-control { flex: 1 1 14rem; width: auto; } .profiling-vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profiling-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profiling-primary-chart { height: 20rem; } .profiling-panel-header { align-items: flex-start; flex-wrap: wrap; } .profiling-snapshot-controls, .profiling-snapshot-picker { width: 100%; } .profiling-tab { min-width: 7.5rem; } .profiling-snapshot-focus-dialog { width: 100vw; height: 100vh; margin: 0; } .profiling-snapshot-metric-row { grid-template-columns: 1fr; gap: .2rem; } .profiling-snapshot-metric-row dd { text-align: left; } }
     @@media (max-width: 420px) { .profiling-vitals-grid, .profiling-context-grid { grid-template-columns: 1fr; } }
 </style>
 
@@ -154,7 +129,7 @@
         const storage = {
             refresh: 'bdk.dashboard.profiling.refreshInterval',
             session: 'bdk.dashboard.profiling.session',
-            node: 'bdk.dashboard.profiling.node',
+            node: 'bdk.dashboard.profiling.run',
             filters: 'bdk.dashboard.profiling.filters',
             live: 'bdk.dashboard.profiling.liveAnalysis',
             tab: 'bdk.dashboard.profiling.activeTab',
@@ -175,13 +150,13 @@
             stressTimeout: null,
             copyFeedbackTimeout: null,
             copyFeedbackUntil: 0,
-            chartSpecs: null,
             chartRenderVersion: 0,
             chartRenderPromise: Promise.resolve()
         };
         const actionDialog = { action: null, busy: false, trigger: null };
 
-        const plotlyConfig = Object.freeze({ displayModeBar: true, displaylogo: false, responsive: true, scrollZoom: false });
+        // Reset the fixed 0–100 percent scale as well as the time range.
+        const gcPlotlyConfig = { ...window.bdkDashboard.plotlyConfig, doubleClick: 'reset' };
 
         const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
         const display = value => value === null || value === undefined || value === '' ? 'unavailable' : String(value);
@@ -202,7 +177,7 @@
         const profilingGlossary = Object.freeze({
             'snapshot-key': 'Readable identity of this immutable snapshot.',
             'session-key': 'Readable identity of the profiling session that owns this snapshot.',
-            'node-key': 'Readable identity of the process node that captured this snapshot.',
+            'node-key': 'Complete identity of the process run that captured this snapshot.',
             'timestamp': 'UTC date and time at which this snapshot capture began.',
             'host-name': 'Machine name reported by the process that captured this snapshot.',
             'sequence': 'The capture order within this node. A gap can indicate a skipped or failed capture.',
@@ -325,7 +300,7 @@
                 metrics: [
                     ['snapshot-key', 'Snapshot key', snapshot => snapshot.identity?.key],
                     ['session-key', 'Session key', snapshot => snapshot.sessionKey],
-                    ['node-key', 'Node key', snapshot => snapshot.nodeKey],
+                    ['node-key', 'Run key', snapshot => snapshot.runKey],
                     ['timestamp', 'Captured', snapshot => snapshot.timestampUtc, 'timestamp'],
                     ['host-name', 'Host', snapshot => snapshot.hostName],
                     ['sequence', 'Sequence', snapshot => snapshot.sequence, 'number'],
@@ -545,7 +520,7 @@
         function summarizeControl(payload, label) {
             const outcomes = payload?.nodeOutcomes || [];
             if (!outcomes.length) return label;
-            return `${label} ${outcomes.map(item => `${item.nodeKey}: ${item.outcome}`).join(' · ')}`;
+            return `${label} ${outcomes.map(item => `${item.runKey}: ${item.outcome}`).join(' · ')}`;
         }
 
         function toTimeSpan(milliseconds) {
@@ -681,10 +656,18 @@
         }
 
         function selectedContextUrl(session, node) {
+            const page = new URL(window.location.href);
             const pagePath = state.root?.dataset.pagePath || window.location.pathname;
             const url = new URL(pagePath, window.location.origin);
             if (session) url.searchParams.set('session', session);
-            if (node) url.searchParams.set('node', node);
+            if (page.searchParams.get('incident') === 'true') {
+                for (const [key,value] of page.searchParams) {
+                    if (['incident', 'fromUtc', 'toUtc', 'nodeId', 'runId', 'origin', 'originView'].includes(key) || key.startsWith('origin_')) url.searchParams.set(key, value);
+                }
+            }
+            const logicalNode = page.searchParams.get('node');
+            if (logicalNode) url.searchParams.set('node', logicalNode);
+            if (node) url.searchParams.set('run', node);
             return url;
         }
 
@@ -713,10 +696,17 @@
             const url = new URL(root?.dataset.contentPath || window.location.pathname, window.location.origin);
             const page = new URL(window.location.href);
             const session = page.searchParams.get('session') || root?.dataset.sessionKey;
-            const node = page.searchParams.get('node') || root?.dataset.nodeKey;
+            const node = page.searchParams.get('run') || root?.dataset.runKey;
             const snapshot = page.searchParams.get('snapshot');
             if (session) url.searchParams.set('session', session);
-            if (node) url.searchParams.set('node', node);
+            if (page.searchParams.get('incident') === 'true') {
+                for (const [key,value] of page.searchParams) {
+                    if (['incident', 'fromUtc', 'toUtc', 'nodeId', 'runId', 'origin', 'originView'].includes(key) || key.startsWith('origin_')) url.searchParams.set(key, value);
+                }
+            }
+            const logicalNode = page.searchParams.get('node');
+            if (logicalNode) url.searchParams.set('node', logicalNode);
+            if (node) url.searchParams.set('run', node);
             if (snapshot) url.searchParams.set('snapshot', snapshot);
             return url;
         }
@@ -771,14 +761,15 @@
             const currentRoot = document.querySelector('#profiling-dashboard-data');
             if (!nextRoot || !currentRoot) throw new Error('The Profiling refresh response is incomplete.');
 
-            const currentScope = `${currentRoot.dataset.sessionKey || ''}/${currentRoot.dataset.nodeKey || ''}`;
-            const nextScope = `${nextRoot.dataset.sessionKey || ''}/${nextRoot.dataset.nodeKey || ''}`;
+            const currentScope = `${currentRoot.dataset.sessionKey || ''}/${currentRoot.dataset.runKey || ''}`;
+            const nextScope = `${nextRoot.dataset.sessionKey || ''}/${nextRoot.dataset.runKey || ''}`;
             const contextChanged = currentScope !== nextScope;
             const snapshotChanged = (currentRoot.dataset.snapshotKey || '') !== (nextRoot.dataset.snapshotKey || '');
             synchronizeAttributes(currentRoot, nextRoot, true);
 
             synchronizeSelect(nextRoot, '#profiling-session-select', contextChanged ? nextRoot.dataset.sessionKey || '' : undefined);
-            synchronizeSelect(nextRoot, '#profiling-node-select', contextChanged ? nextRoot.dataset.nodeKey || '' : undefined);
+            synchronizeSelect(nextRoot, '#profiling-logical-node-select', nextRoot.dataset.nodeId || '');
+            synchronizeSelect(nextRoot, '#profiling-node-select', contextChanged ? nextRoot.dataset.runKey || '' : undefined);
             synchronizeSelect(nextRoot, '#profiling-snapshot-a', contextChanged ? '' : undefined);
             synchronizeSelect(nextRoot, '#profiling-snapshot-b', contextChanged ? '' : undefined);
 
@@ -814,6 +805,17 @@
             return date.toISOString();
         }
 
+        function applyIncidentBounds(...layouts) {
+            const query = new URL(location.href).searchParams;
+            if (query.get('incident') !== 'true') return;
+            const interval = [query.get('fromUtc'), query.get('toUtc')].map(toPlotlyUtcTime);
+            if (!interval.every(value => Number.isFinite(Date.parse(value)))) return;
+            for (const layout of layouts) {
+                Object.assign(layout.xaxis, { autorange: false, range: interval.slice() });
+                layout.uirevision = JSON.stringify([layout.uirevision, interval]);
+            }
+        }
+
         function annotationLayers(data, selectedSnapshotKey, selectedColor) {
             const filters = getFilters();
             const theme = window.bdkDashboard.getChartTheme();
@@ -847,7 +849,15 @@
             }
             const selectedInterval = new URL(location.href).searchParams;
             const from = selectedInterval.get('fromUtc'), to = selectedInterval.get('toUtc');
-            if (from && to && Number.isFinite(Date.parse(from)) && Number.isFinite(Date.parse(to))) {
+            if (selectedInterval.get('incident') === 'true') {
+                for (const shape of shapes.filter(item => item.type === 'rect')) {
+                    shape.x0 = toPlotlyUtcTime(Math.max(Date.parse(from), Date.parse(shape.x0)));
+                    shape.x1 = toPlotlyUtcTime(Math.min(Date.parse(to), Date.parse(shape.x1)));
+                }
+                for (const label of annotations) {
+                    if (Date.parse(label.x) < Date.parse(from)) label.x = toPlotlyUtcTime(from);
+                }
+            } else if (from && to && Number.isFinite(Date.parse(from)) && Number.isFinite(Date.parse(to))) {
                 shapes.push({ type: 'rect', xref: 'x', yref: 'paper', x0: toPlotlyUtcTime(from), x1: toPlotlyUtcTime(to), y0: 0, y1: 1, fillcolor: tint('primary', .13), line: { width: 0 }, layer: 'below' });
                 annotations.push({ x: toPlotlyUtcTime(from), y: 1, xref: 'x', yref: 'paper', text: 'Selected operation interval · UTC', showarrow: false });
             }
@@ -874,12 +884,10 @@
                 const Plotly = await window.bdkDashboard.loadPlotly();
                 if (renderVersion !== state.chartRenderVersion) return;
                 if (!data?.snapshots?.length) {
-                    state.chartSpecs = null;
                     Plotly.purge(memory);
                     Plotly.purge(gc);
                     memory.innerHTML = '<div class="profiling-empty m-3">No retained points are available.</div>';
                     gc.innerHTML = '<div class="profiling-empty m-3">No retained points are available.</div>';
-                    if (document.querySelector('#profiling-chart-focus-modal.show')) await renderFocusedChart();
                     return;
                 }
                 const points = data.snapshots;
@@ -889,7 +897,7 @@
                 const theme = window.bdkDashboard.getChartTheme();
                 const layers = annotationLayers(data, selectedSnapshotKey, window.bdkDashboard.getCssValue('--dashboard-danger-text'));
                 const memoryLayout = window.bdkDashboard.createPlotlyLayout({ margin: { l: 56, r: 22, t: 84, b: 58 }, showlegend: true, legend: { orientation: 'h', x: 0, y: -0.18 } });
-                memoryLayout.dragmode = 'zoom';
+                memoryLayout.uirevision = state.observationScope;
                 memoryLayout.yaxis.title = { text: 'MiB' };
                 memoryLayout.xaxis.hoverformat = '%Y-%m-%d %H:%M:%S.%L';
                 memoryLayout.shapes = layers.shapes;
@@ -903,13 +911,14 @@
                     trace('LOH', mb(points.map(item => item.largeObjectHeapBytes)), theme.danger, 'MiB')
                 ];
                 const gcLayout = window.bdkDashboard.createPlotlyLayout({ margin: { l: 56, r: 64, t: 84, b: 58 }, showlegend: true, legend: { orientation: 'h', x: 0, y: -0.18 } });
-                gcLayout.dragmode = 'zoom';
+                gcLayout.uirevision = state.observationScope;
                 gcLayout.yaxis.title = { text: 'Percent' };
                 gcLayout.xaxis.hoverformat = '%Y-%m-%d %H:%M:%S.%L';
                 gcLayout.yaxis.range = [0, 100];
                 gcLayout.yaxis2 = { title: { text: 'MiB/s' }, overlaying: 'y', side: 'right', rangemode: 'tozero', showgrid: false, color: theme.muted };
                 gcLayout.shapes = layers.shapes;
                 gcLayout.annotations = layers.annotations;
+                applyIncidentBounds(memoryLayout, gcLayout);
                 const gcTraces = [
                     trace('CPU', points.map(item => item.cpuUsagePercent), theme.primary),
                     trace('Memory pressure', points.map(item => item.memoryPressurePercent), theme.warning),
@@ -918,85 +927,17 @@
                     trace('GC pause', points.map(item => item.gcPausePercent), theme.success),
                     trace('Allocation rate', points.map(item => item.allocationRateBytesPerSecond === null || item.allocationRateBytesPerSecond === undefined ? null : item.allocationRateBytesPerSecond / 1048576), theme.info, 'MiB/s', 'y2')
                 ];
-                state.chartSpecs = {
-                    memory: { title: 'Memory History', ariaLabel: 'Focused Memory History chart', traces: memoryTraces, layout: memoryLayout },
-                    gc: { title: 'GC Pressure History', ariaLabel: 'Focused GC Pressure History chart', traces: gcTraces, layout: gcLayout }
-                };
                 memory.querySelectorAll(':scope > .profiling-empty').forEach(element => element.remove());
                 gc.querySelectorAll(':scope > .profiling-empty').forEach(element => element.remove());
                 await Promise.all([
-                    Plotly.react(memory, memoryTraces, memoryLayout, plotlyConfig),
-                    Plotly.react(gc, gcTraces, gcLayout, plotlyConfig)
+                    Plotly.react(memory, memoryTraces, memoryLayout, window.bdkDashboard.plotlyConfig),
+                    Plotly.react(gc, gcTraces, gcLayout, gcPlotlyConfig)
                 ]);
-                if (renderVersion === state.chartRenderVersion && document.querySelector('#profiling-chart-focus-modal.show')) await renderFocusedChart();
             } catch {
                 if (renderVersion !== state.chartRenderVersion) return;
-                state.chartSpecs = null;
                 memory.innerHTML = '<div class="alert alert-warning m-3">The chart library could not be loaded.</div>';
                 gc.innerHTML = '<div class="alert alert-warning m-3">The chart library could not be loaded.</div>';
             }
-        }
-
-        async function renderFocusedChart() {
-            const memoryTarget = document.querySelector('#profiling-focused-memory-chart');
-            const gcTarget = document.querySelector('#profiling-focused-gc-chart');
-            const memorySpec = state.chartSpecs?.memory;
-            const gcSpec = state.chartSpecs?.gc;
-            if (!memoryTarget || !gcTarget) return;
-            if (!memorySpec || !gcSpec) {
-                memoryTarget.innerHTML = '<div class="profiling-empty m-3">No chart data is available.</div>';
-                gcTarget.innerHTML = '<div class="profiling-empty m-3">No chart data is available.</div>';
-                return;
-            }
-            try {
-                const Plotly = await window.bdkDashboard.loadPlotly();
-                const timeline = memorySpec.traces?.[0]?.x || [];
-                const timelineRange = timeline.length > 1 ? [timeline[0], timeline[timeline.length - 1]] : null;
-                const createLayout = spec => ({
-                    ...spec.layout,
-                    autosize: true,
-                    margin: { ...spec.layout.margin, l: 70, r: 80, t: 66, b: 58 },
-                    xaxis: { ...spec.layout.xaxis, ...(timelineRange ? { range: timelineRange, autorange: false } : {}) }
-                });
-                await Promise.all([
-                    Plotly.react(memoryTarget, memorySpec.traces, createLayout(memorySpec), plotlyConfig),
-                    Plotly.react(gcTarget, gcSpec.traces, createLayout(gcSpec), plotlyConfig)
-                ]);
-                synchronizeFocusedTimelines(Plotly, memoryTarget, gcTarget);
-            } catch {
-                memoryTarget.innerHTML = '<div class="alert alert-warning m-3">The focused charts could not be rendered.</div>';
-                gcTarget.innerHTML = '<div class="alert alert-warning m-3">The focused charts could not be rendered.</div>';
-            }
-        }
-
-        function synchronizeFocusedTimelines(Plotly, memoryTarget, gcTarget) {
-            let synchronizing = false;
-            const synchronize = (source, target) => {
-                source.removeAllListeners?.('plotly_relayout');
-                source.on?.('plotly_relayout', changes => {
-                    if (synchronizing) return;
-                    let update = null;
-                    if (changes['xaxis.range[0]'] !== undefined && changes['xaxis.range[1]'] !== undefined) {
-                        update = { 'xaxis.range[0]': changes['xaxis.range[0]'], 'xaxis.range[1]': changes['xaxis.range[1]'], 'xaxis.autorange': false };
-                    } else if (changes['xaxis.autorange'] === true) {
-                        update = { 'xaxis.autorange': true };
-                    }
-                    if (!update) return;
-                    synchronizing = true;
-                    Promise.resolve(Plotly.relayout(target, update)).finally(() => { synchronizing = false; });
-                });
-            };
-            synchronize(memoryTarget, gcTarget);
-            synchronize(gcTarget, memoryTarget);
-        }
-
-        function openFocusedChart() {
-            const modal = document.querySelector('#profiling-chart-focus-modal');
-            if (!modal || !state.chartSpecs?.memory || !state.chartSpecs?.gc) {
-                showOutcome('No chart data is available to focus.', 'warning');
-                return;
-            }
-            window.bootstrap.Modal.getOrCreateInstance(modal).show();
         }
 
         function renderAnalysis(targetSelector, result) {
@@ -1034,12 +975,12 @@
         }
 
         async function analyzeTimeline(isAutomatic = false) {
-            if (state.analysisInFlight || !state.root?.dataset.sessionKey || !state.root?.dataset.nodeKey) return;
+            if (state.analysisInFlight || !state.root?.dataset.sessionKey || !state.root?.dataset.runKey) return;
             state.analysisInFlight = true;
             const button = document.querySelector('#profiling-analyze-now');
             if (button) button.disabled = true;
             try {
-                state.sessionAnalysis = await request(state.root.dataset.analyzePath, 'POST', { sessionKey: state.root.dataset.sessionKey, nodeKey: state.root.dataset.nodeKey });
+                state.sessionAnalysis = await request(state.root.dataset.analyzePath, 'POST', { sessionKey: state.root.dataset.sessionKey, runKey: state.root.dataset.runKey });
                 renderAnalysis('#profiling-session-analysis-result', state.sessionAnalysis);
             } catch (error) { showOutcome(error.message, 'danger'); }
             finally { state.analysisInFlight = false; if (button) button.disabled = false; }
@@ -1056,7 +997,7 @@
                 return;
             }
             validation.textContent = '';
-            const selection = { sessionKey: state.root.dataset.sessionKey, nodeKey: state.root.dataset.nodeKey, snapshotAKey: a.value, snapshotBKey: b.value };
+            const selection = { sessionKey: state.root.dataset.sessionKey, runKey: state.root.dataset.runKey, snapshotAKey: a.value, snapshotBKey: b.value };
             try {
                 [state.pairAnalysis, state.comparison] = await Promise.all([
                     request(state.root.dataset.analyzePath, 'POST', selection),
@@ -1288,7 +1229,7 @@
             state.data = decodePayload(state.root.dataset.profilingPayload);
             synchronizeCollectionControls();
             if (state.lastOutcome) showOutcome(state.lastOutcome.message, state.lastOutcome.kind);
-            const scope = `${state.root.dataset.sessionKey || ''}/${state.root.dataset.nodeKey || ''}`;
+            const scope = `${state.root.dataset.sessionKey || ''}/${state.root.dataset.runKey || ''}`;
             const latest = state.root.dataset.latestSnapshotKey || null;
             const isNew = state.observationScope === scope && state.lastObservedSnapshot !== null && latest !== null && latest !== state.lastObservedSnapshot;
             state.observationScope = scope;
@@ -1314,6 +1255,13 @@
         function bindEvents() {
             document.addEventListener('change', event => {
                 if (event.target.matches('#profiling-session-select')) selectContext(event.target.value, null);
+                if (event.target.matches('#profiling-logical-node-select')) {
+                    const url = new URL(window.location.href);
+                    if (event.target.value) url.searchParams.set('node', event.target.value); else url.searchParams.delete('node');
+                    url.searchParams.delete('run'); url.searchParams.delete('snapshot');
+                    history.replaceState({}, '', url);
+                    state.refresher?.refresh(true);
+                }
                 if (event.target.matches('#profiling-node-select')) selectContext(state.root?.dataset.sessionKey, event.target.value);
                 if (event.target.matches('#profiling-snapshot-select')) selectSnapshot(event.target.value);
                 if (event.target.matches('#profiling-live-analysis')) window.bdkDashboard.state.set(storage.live, event.target.checked ? 'true' : 'false');
@@ -1360,10 +1308,6 @@
                 }
                 const button = event.target.closest('button');
                 if (!button) return;
-                if (button.dataset.profilingChartFocus) {
-                    openFocusedChart(button.dataset.profilingChartFocus);
-                    return;
-                }
                 if (button.id === 'profiling-toggle-sessions') {
                     setSessionsExpanded(button.getAttribute('aria-expanded') !== 'true', true);
                     return;
@@ -1419,15 +1363,6 @@
                         showOutcome(copied ? 'Snapshot copied as JSON.' : 'Clipboard access was denied.', copied ? 'success' : 'danger');
                     });
                 }
-            });
-            const focusModal = document.querySelector('#profiling-chart-focus-modal');
-            focusModal?.addEventListener('shown.bs.modal', renderFocusedChart);
-            focusModal?.addEventListener('hidden.bs.modal', () => {
-                const targets = [document.querySelector('#profiling-focused-memory-chart'), document.querySelector('#profiling-focused-gc-chart')].filter(Boolean);
-                if (!targets.length) return;
-                window.bdkDashboard.loadPlotly()
-                    .then(Plotly => targets.forEach(target => Plotly.purge(target)))
-                    .catch(() => targets.forEach(target => target.replaceChildren()));
             });
             document.addEventListener('keydown', event => {
                 const tab = event.target.closest?.('[data-profiling-tab]');

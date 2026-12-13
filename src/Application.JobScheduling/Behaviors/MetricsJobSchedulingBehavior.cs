@@ -32,11 +32,11 @@ public class MetricsJobSchedulingBehavior(IMetricsService metricsService = null)
         }
 
         var jobName = Metrics.NormalizeTypeName(context.JobDetail.JobType);
-        var executeSeries = Metrics.Series("jobscheduling_execute");
-        var typedExecuteSeries = Metrics.Series("jobscheduling_execute", jobName);
+        var executeSeries = Metrics.Series("bdk_jobscheduling_execute");
+        var typedExecuteSeries = Metrics.Series("bdk_jobscheduling_execute", jobName);
         var currentExecuteSeries = Metrics.CurrentSeries(executeSeries);
         var currentTypedExecuteSeries = Metrics.CurrentSeries(typedExecuteSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(executeSeries);
         metricsService.AddCounter(typedExecuteSeries);

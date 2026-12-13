@@ -51,7 +51,7 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext> : IDocumentD
                 Id = row.Id, Type = row.Type, TypeHash = row.TypeHash,
                 PartitionKey = row.PartitionKey, PartitionKeyHash = row.PartitionKeyHash,
                 RowKey = row.RowKey, RowKeyHash = row.RowKeyHash,
-                ContentHash = row.ContentHash, DimensionsJson = row.DimensionsJson,
+                ContentLength = row.ContentLength, StoredContentLength = row.StoredContentLength, ContentHash = row.ContentHash, DimensionsJson = row.DimensionsJson,
                 PropertiesJson = row.PropertiesJson, CreatedDate = row.CreatedDate, UpdatedDate = row.UpdatedDate,
                 ExpiresAtUnixMilliseconds = row.ExpiresAtUnixMilliseconds, ConcurrencyVersion = row.ConcurrencyVersion
             }).SingleOrDefaultAsync(cancellationToken);

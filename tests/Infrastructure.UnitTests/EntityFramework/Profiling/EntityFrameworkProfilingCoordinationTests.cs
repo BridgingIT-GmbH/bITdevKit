@@ -21,7 +21,7 @@ public sealed class EntityFrameworkProfilingCoordinationTests
         await using var first = new ProfilingTestDbContext(options);
         await first.Database.EnsureCreatedAsync();
         var sut = new EntityFrameworkProfilingCoordination<ProfilingTestDbContext>(new(), "fixture", new(), new(), TimeProvider.System);
-        var node = new ProfilingNodeIdentityProvider().GetNode();
+        var node = new TestNodeIdentityProvider().GetNode();
         var attempt = Guid.NewGuid();
         var utc = DateTimeOffset.UtcNow;
         ProfilingWriterLease original;
@@ -62,7 +62,7 @@ public sealed class EntityFrameworkProfilingCoordinationTests
         await using var first = new ProfilingTestDbContext(options);
         await first.Database.EnsureCreatedAsync();
         var sut = new EntityFrameworkProfilingCoordination<ProfilingTestDbContext>(new(), "fixture", new(), new(), TimeProvider.System);
-        var node = new ProfilingNodeIdentityProvider().GetNode();
+        var node = new TestNodeIdentityProvider().GetNode();
         var utc = DateTimeOffset.UtcNow;
         ProfilingWriterLease lease;
         Guid id;

@@ -1,3 +1,5 @@
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
 @using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages
@@ -10,35 +12,538 @@
     var dashboardOptions = HttpContext.RequestServices.GetService<DashboardEndpointsOptions>() ?? new DashboardEndpointsOptions();
     var segment = HttpContext.Request.Path.Value?.TrimEnd('/').Split('/').LastOrDefault();
     var view = MetricsEndpoints.Views.Contains(segment) ? segment : "app";
-    var contentPath = DashboardPath.Combine(dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.MetricsContent) + "?view=" + view;
-    var labels = new Dictionary<string, string> { ["app"] = "App", ["dotnet"] = ".NET", ["aspnet"] = "ASP.NET", ["routes"] = "Routes" };
+    MetricsViewSelection selection;
+    DashboardIncidentRange range;
+    try
+    {
+        selection = MetricsDashboardSelection.Resolve(HttpContext, HttpContext.RequestServices.GetRequiredService<INodeIdentityProvider>());
+        range = DashboardIncidentRange.Parse(HttpContext.Request.Query, HttpContext.RequestServices.GetService<TimeProvider>() ?? TimeProvider.System, view == "database" ? "6h" : "15m");
+    }
+    catch (ArgumentException) { HttpContext.Response.StatusCode = 400; <div class="alert alert-danger">Invalid interval or node/run selection. <a href="@HttpContext.Request.Path">Reset filters</a></div> return; }
+    var health = await DashboardMetricsViewModel.ReadHealthAsync(HttpContext, selection);
+    var pathBase = HttpContext.Request.PathBase.Value;
+    var resourceId = HttpContext.Request.Query["resourceId"].FirstOrDefault();
+    var database = view == "database"
+        ? await HttpContext.RequestServices.GetRequiredService<DatabaseMetricsDashboardQueryService>().ReadSelectionAsync(resourceId, HttpContext.RequestAborted, new MetricsHistoryWindow(range.From, range.To))
+        : null;
+    if (database is not null) HttpContext.Items[typeof(DatabaseMetricsSelection)] = database;
+    resourceId ??= database?.ResourceId;
+    var pinnedQuery = MetricsDashboardSelection.Query(selection) + (DashboardIncidentRange.Requested(HttpContext.Request.Query) ? "&" + range.WriteQuery() : "") + (resourceId is null ? "" : "&resourceId=" + resourceId);
+    var contentPath = DashboardPath.Combine(pathBase, dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.MetricsContent) + "?view=" + view + "&" + pinnedQuery;
+    var catalogPath = DashboardPath.Combine(pathBase, dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.Metrics, "runs");
+    var queries = HttpContext.RequestServices.GetRequiredService<IMetricsStorageQueryService>();
+    var pageSize = HttpContext.RequestServices.GetRequiredService<MetricsStorageOptions>().NodePageSize;
+    var catalog = await queries.ReadRunsAsync(cancellationToken: HttpContext.RequestAborted);
+    var runCatalog = selection.AllNodes ? catalog : await queries.ReadRunsAsync(new(MetricsStorageStateKind.RunWriter, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), pageSize, NodeId: selection.NodeId), HttpContext.RequestAborted);
+    var clearPath = DashboardPath.Combine(pathBase, dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.Metrics, "clear");
+    var controlPath = DashboardPath.Combine(pathBase, dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.Metrics, "control");
+    var databasePath = DashboardPath.Combine(pathBase, MetricsEndpoints.BuildMetricsPath(dashboardOptions, "database"));
+    var labels = new Dictionary<string, string> { ["app"] = "App", ["dotnet"] = ".NET", ["aspnet"] = "ASP.NET", ["routes"] = "Routes", ["database"] = "Database", ["health"] = "Health" };
 }
 
 <div class="dashboard-page-toolbar">
     <div class="d-flex align-items-center gap-2">
         @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.RefreshControls, DashboardRefreshModel>(new("metrics", "Refresh metrics")))
     </div>
+    <details id="metrics-tools" class="dashboard-tools">
+        <summary class="btn btn-outline-secondary btn-sm">Tools</summary>
+        <div class="dashboard-tools-menu">
+            @if (view == "database")
+            {
+                <button id="metrics-collect" class="btn btn-outline-primary btn-sm" type="button" disabled="@(database?.CanCollect != true)"
+                        data-url="@DashboardPath.Combine(databasePath, "collect")">Collect snapshot</button>
+            }
+            <button id="metrics-collection" class="btn btn-outline-secondary btn-sm" type="button" data-control-url="@controlPath/collection">Collection</button>
+            <button id="metrics-storage" class="btn btn-outline-secondary btn-sm" type="button" data-control-url="@controlPath/storage">Storage</button>
+            <button id="metrics-clear" class="btn btn-outline-danger btn-sm" type="button" data-clear-url="@clearPath">Clear all application metrics</button>
+        </div>
+    </details>
 </div>
 <nav class="nav nav-pills mb-2" aria-label="Metrics views" data-dashboard-view="@view">
     @foreach (var item in MetricsEndpoints.Views)
     {
-        <a class="nav-link @(item == view ? "active" : "")" aria-current="@(item == view ? "page" : null)" href="@MetricsEndpoints.BuildMetricsPath(dashboardOptions, item)">@labels[item]</a>
+        <a data-incident-tab class="nav-link @(item == view ? "active" : "")" aria-current="@(item == view ? "page" : null)" href="@(DashboardPath.Combine(pathBase, MetricsEndpoints.BuildMetricsPath(dashboardOptions, item)) + "?" + pinnedQuery)">
+            @labels[item]
+            @if (item == "health")
+            {
+                <span id="metrics-health-attention" class="badge text-bg-warning ms-1" role="img" aria-label="Health needs attention" title="Health needs attention" hidden="@(!health.NeedsAttention)">!</span>
+            }
+        </a>
     }
 </nav>
+
+@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.IncidentReturn>())
+<form id="metrics-selection" class="dashboard-filter-panel mb-2" method="get" data-dashboard-view="@view" data-pinned="@pinnedQuery" data-content="@contentPath">
+    <div class="row g-2 align-items-end">
+        @if (view == "database")
+        {
+            var choices = database.Catalog?.Resources ?? [];
+            <div class="col-12 col-lg-5">
+                <label class="form-label small" for="metrics-resource">Resource · shared across nodes and runs</label>
+                <select id="metrics-resource" name="resourceId" class="form-select form-select-sm" disabled="@(choices.Count == 0)">
+                    @if (choices.Count == 0 || !choices.Any(item => item.Descriptor.ResourceId == resourceId))
+                    {
+                        <option value="@resourceId" selected>@(resourceId is null ? "No resources available" : "Selection unavailable")</option>
+                    }
+                    @foreach (var group in choices.GroupBy(item => item.Group))
+                    {
+                        <optgroup label="@group.Key">
+                        @foreach (var choice in group)
+                        {
+                            <option value="@choice.Descriptor.ResourceId" selected="@(choice.Descriptor.ResourceId == resourceId)">@choice.Label</option>
+                        }
+                        </optgroup>
+                    }
+                </select>
+            </div>
+        }
+        <div class="col-12 col-md">
+            <label class="form-label small" for="metrics-node">Node</label>
+            <select id="metrics-node" class="form-select form-select-sm" name="nodeId">
+                <option value="" selected="@selection.AllNodes">All nodes</option>
+                @foreach (var node in (catalog.IsSuccess ? catalog.Value.Runs.Select(run => run.Node.NodeId) : []).Append(selection.NodeId).Where(node => node is not null).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
+                { <option value="@node" selected="@(!selection.AllNodes && node == selection.NodeId)">@node</option> }
+            </select>
+        </div>
+        <div class="col-12 col-md">
+            <label class="form-label small" for="metrics-run">Run</label>
+            <select id="metrics-run" class="form-select form-select-sm" name="runId" disabled="@selection.AllNodes">
+                <option value="">All retained runs</option>
+                @if (runCatalog.IsSuccess)
+                {
+                    @foreach (var run in runCatalog.Value.Runs.Where(run => run.Node.NodeId == selection.NodeId))
+                    { <option value="@run.Node.RunId.ToString("N")" selected="@(run.Node.RunId == selection.RunId)">@run.Node.ProcessStartedUtc.ToString("u") · @run.Node.RunId.ToString("N")</option> }
+                }
+                @if (selection.RunId is { } selectedRun && (!runCatalog.IsSuccess || !runCatalog.Value.Runs.Any(run => run.Node.RunId == selectedRun)))
+                { <option value="@selectedRun.ToString("N")" selected>@selectedRun.ToString("N")</option> }
+            </select>
+        </div>
+        <div class="col-auto">
+            @(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new(ResetUrl: DashboardPath.Combine(pathBase, MetricsEndpoints.BuildMetricsPath(dashboardOptions, view)) + "?" + MetricsDashboardSelection.Query(new(HttpContext.RequestServices.GetRequiredService<INodeIdentityProvider>().GetCurrent().NodeId)))))
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        @if (view == "database")
+        {
+            <button id="metrics-more-resources" class="btn btn-outline-secondary btn-sm" type="button"
+                    data-url="@DashboardPath.Combine(databasePath, "resources")"
+                    data-cursor="@database.Catalog?.Cursor" disabled="@(database.Catalog?.HasMore != true)">More resources</button>
+        }
+        <button id="metrics-more-nodes" class="btn btn-outline-secondary btn-sm" type="button" data-cursor="@(catalog.IsSuccess ? catalog.Value.Cursor : null)" disabled="@(!catalog.IsSuccess || !catalog.Value.HasMore)">More nodes</button>
+        <button id="metrics-more-runs" class="btn btn-outline-secondary btn-sm" type="button" data-cursor="@(runCatalog.IsSuccess ? runCatalog.Value.Cursor : null)" disabled="@(selection.AllNodes || !runCatalog.IsSuccess || !runCatalog.Value.HasMore)">More runs</button>
+    </div>
+</form>
+@if (view is "database" or "routes" or "app")
+{
+    @(await RenderPartialAsync<IncidentRange, string>(view == "database" ? "6h" : "15m"))
+}
+@if (view is "app" or "routes")
+{
+    <div class="small text-muted mb-2">Cumulative totals for retained runs</div>
+}
+@if (view is "dotnet" or "aspnet")
+{
+    var dataPath = DashboardPath.Combine(pathBase, dashboardOptions.GroupPath, dashboardOptions.EndpointPaths.Metrics, "history") + "?view=" + view + "&" + pinnedQuery;
+    var charts = view == "dotnet" ? DashboardSystemHistory.RuntimeCharts : DashboardSystemHistory.RequestCharts;
+    <div class="mb-2">
+        @(await RenderPartialAsync<WorkloadCharts, DashboardWorkloadChartsModel>(new("metrics", dataPath, charts) { BindRefreshControls = false }))
+    </div>
+}
 
 <div id="dashboard-metrics-content">
     @(await RenderPartialAsync<Content>())
 </div>
+@if (view == "database")
+{
+    <style>
+        #metrics-database .database-measurements { container-type: inline-size; }
+        #metrics-database .database-values { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .75rem; }
+        @@container (max-width: 46rem) {
+            #metrics-database .database-values > div > span:first-child.text-muted { display: block; }
+        }
+        @@container (max-width: 32rem) {
+            #metrics-database .database-values { grid-auto-flow: row; gap: .25rem; }
+            #metrics-database .database-values > div > span:first-child.text-muted { display: inline; }
+        }
+        #metrics-database-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+        #metrics-database-charts .card { min-width: 0; }
+        #metrics-database-charts .metrics-plot { height: 260px; }
+        @@media (max-width: 767.98px) { #metrics-database-charts { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+    <div class="small text-muted mt-2" role="status" id="metrics-chart-status"></div>
+    <div id="metrics-database-charts"></div>
+}
 
 <script>
     (() => {
-        window.bdkDashboard.createRefresher({
-            contentUrl: '@contentPath',
+        let clearing = false;
+        const form = document.getElementById('metrics-selection');
+        const pinned = new URL(location.pathname + '?' + form.dataset.pinned, location.origin);
+        for (const [key, value] of new URL(location.href).searchParams) {
+            if (key === 'origin' || key === 'originView' || key.startsWith('origin_')) pinned.searchParams.set(key, value);
+        }
+        history.replaceState(null, '', pinned);
+        const resource = document.getElementById('metrics-resource'), collect = document.getElementById('metrics-collect');
+        const incident = window.bdkDashboard.incident ? window.bdkDashboard.incident :
+            window.bdkDashboard.bindIncidentRange?.(() => refresher.refresh(), true);
+        const moreResources = document.getElementById('metrics-more-resources');
+        const nodeSelect = document.getElementById('metrics-node'), runSelect = document.getElementById('metrics-run');
+        const moreNodes = document.getElementById('metrics-more-nodes'), moreRuns = document.getElementById('metrics-more-runs');
+        async function loadChoices(button, runs, restart = false) {
+            button.disabled = true;
+            const url = new URL('@catalogPath', location.origin);
+            if (runs && nodeSelect.value) url.searchParams.set('nodeId', nodeSelect.value);
+            if (!restart && button.dataset.cursor) url.searchParams.set('cursor', button.dataset.cursor);
+            try {
+                const response = await fetch(url, { cache: 'no-store' });
+                if (!response.ok) throw new Error('Node catalog unavailable.');
+                const page = await response.json();
+                const target = runs ? runSelect : nodeSelect;
+                for (const entry of page.runs) {
+                    const value = runs ? entry.node.runId.replaceAll('-', '') : entry.node.nodeId;
+                    if (!Array.from(target.options).some(option => option.value === value)) target.add(new Option(runs ? `${entry.node.processStartedUtc} · ${value}` : value, value));
+                }
+                button.dataset.cursor = page.cursor || ''; button.disabled = !page.hasMore;
+            } catch (error) { button.disabled = false; await window.bdkDashboard.showMessage({ title: 'Nodes', message: error.message }); }
+        }
+        moreNodes.addEventListener('click', () => loadChoices(moreNodes, false));
+        moreRuns.addEventListener('click', () => loadChoices(moreRuns, true));
+        nodeSelect.addEventListener('change', () => {
+            runSelect.replaceChildren(new Option('All retained runs', '')); runSelect.disabled = !nodeSelect.value;
+            moreRuns.dataset.cursor = ''; moreRuns.disabled = !nodeSelect.value;
+            if (nodeSelect.value) loadChoices(moreRuns, true, true);
+        });
+        form.addEventListener('submit', event => {
+            event.preventDefault(); const url = new URL(location.pathname, location.origin);
+            window.bdkDashboard.incident?.copyRange(url);
+            if (nodeSelect.value) { url.searchParams.set('nodeId', nodeSelect.value); if (runSelect.value) url.searchParams.set('runId', runSelect.value); }
+            else url.searchParams.set('allNodes', 'true');
+            const selected = resource?.value || new URL(location.href).searchParams.get('resourceId');
+            if (selected) url.searchParams.set('resourceId', selected);
+            refresher.cancel();
+            window.bdkMetricsGraphState?.cancel();
+            location.assign(url);
+        });
+        const refresher = window.bdkDashboard.createRefresher({
+            buildUrl: () => form.dataset.content,
             contentSelector: '#dashboard-metrics-content',
             statusSelector: '#metrics-refresh-status',
             intervalSelector: '#metrics-refresh-interval',
             refreshButtonSelector: '#metrics-refresh-now',
-            storageKey: 'bdk.dashboard.metrics.refreshInterval'
+            storageKey: 'bdk.dashboard.metrics.refreshInterval',
+            shouldRefresh: () => !clearing,
+            onSuccess: () => { syncHealth(); window.bdkMetricsGraphState?.refresh(); syncRuntimeControls(); },
+            onError: () => {
+                if (collect) collect.disabled = true;
+            }
+        });
+        const clearButton = document.getElementById('metrics-clear');
+        function syncHealth() {
+            const badge = document.getElementById('metrics-health-attention');
+            const state = document.getElementById('metrics-health-state');
+            if (badge && state) badge.hidden = state.dataset.attention !== 'true';
+        }
+        function syncRuntimeControls() {
+            const state = document.getElementById('metrics-runtime-state');
+            if (!state) return;
+            for (const activity of ['collection', 'storage']) {
+                const button = document.getElementById('metrics-' + activity);
+                if (!button) continue;
+                const enabled = state.dataset["global" + activity.charAt(0).toUpperCase() + activity.slice(1)] !== "false";
+                const scopes = Number(state.dataset[activity + 'Scopes'] || 0);
+                const label = activity === 'collection' ? 'collection' : 'storage';
+                button.textContent = `${enabled ? 'Pause' : 'Resume'} ${label} · all active nodes`;
+                button.dataset.enabled = String(!enabled);
+                button.disabled = clearing;
+            }
+            clearButton.disabled = clearing || state.dataset.storageEnabled !== 'true';
+            if (collect) {
+                const applied = document.getElementById('metrics-database')?.dataset;
+                collect.disabled = clearing || !resource.value || applied?.resourceId !== resource.value || applied?.canCollect !== 'true'
+                    || state.dataset.collectionEnabled !== 'true' || state.dataset.storageEnabled !== 'true';
+            }
+        }
+        collect?.addEventListener('click', async () => {
+            if (clearing || collect.disabled) return;
+            const selected = resource.value;
+            const status = document.getElementById('metrics-refresh-status');
+            function report(message, failed) {
+                if (resource.value !== selected) return;
+                status.textContent = message;
+                status.classList.toggle('text-danger', failed);
+                status.classList.toggle('text-muted', !failed);
+            }
+            clearing = true;
+            syncRuntimeControls();
+            refresher.cancel();
+            document.getElementById('metrics-tools').open = false;
+            try {
+                const url = new URL(collect.dataset.url, location.origin);
+                url.searchParams.set('resourceId', selected);
+                const response = await fetch(url.toString(), { method: 'POST', headers: { 'X-Requested-With': 'fetch' } });
+                if (response.status !== 202 || response.redirected) throw new Error(response.status === 409
+                    ? 'Collection is paused or the resource is inactive.' : 'The snapshot request could not be queued.');
+                const receipt = await response.json();
+                report(receipt.rejected ? `${receipt.queued} queued · ${receipt.rejected} rejected` : 'Snapshot queued', receipt.rejected > 0);
+            } catch (error) {
+                report(error.message, true);
+            } finally {
+                clearing = false;
+                syncRuntimeControls();
+                if (resource.value !== selected) await refresher.refresh();
+                else refresher.schedule();
+            }
+        });
+        for (const activity of ['collection', 'storage']) {
+            const button = document.getElementById('metrics-' + activity);
+            button?.addEventListener('click', async () => {
+                if (clearing) return;
+                clearing = true;
+                syncRuntimeControls();
+                refresher.cancel();
+                window.bdkMetricsGraphState?.cancel();
+                try {
+                    const response = await fetch(`${button.dataset.controlUrl}/${button.dataset.enabled}`, { method: 'POST', headers: { 'X-Requested-With': 'fetch' } });
+                    if (!response.ok || response.redirected) throw new Error('Metrics controls could not be updated.');
+                    const receipt = await response.json();
+                    const delivery = receipt.delivery;
+                    if (delivery) {
+                        const outcomes = (delivery.nodes || []).map(node => `${node.nodeIdentity}: ${node.outcome}${node.detail ? ' (' + node.detail + ')' : ''}`).join('\n');
+                        await window.bdkDashboard.showMessage({ title: delivery.failureCount ? 'Partial delivery' : 'Metrics controls', message: `${delivery.acceptedCount} of ${delivery.targetCount} active processes accepted the command. Local code restrictions still apply; admitted work is not drained.\n${outcomes}` });
+                    }
+                    document.getElementById('metrics-tools').open = false;
+                } catch (error) {
+                    await window.bdkDashboard.showMessage({ title: 'Metrics controls', message: error.message });
+                } finally {
+                    clearing = false;
+                    await refresher.refresh();
+                    syncRuntimeControls();
+                }
+            });
+        }
+        function initializeDatabase() {
+            const grid = document.getElementById('metrics-database-charts');
+            const status = document.getElementById('metrics-chart-status');
+            const choices = new Map(), hosts = new Map();
+            let charts = [], resourceId, version = 0, frame, disposed = false, paged = false, paging, previousChoices;
+
+            function pin(id) {
+                if (!id) return;
+                const url = new URL(location.href);
+                url.searchParams.set('resourceId', id);
+                form.dataset.pinned = url.search.slice(1);
+                history.replaceState(null, '', url);
+                const content = new URL(form.dataset.content, location.origin);
+                content.searchParams.set('resourceId', id);
+                form.dataset.content = content.toString();
+                for (const link of document.querySelectorAll('nav[data-dashboard-view] .nav-link')) {
+                    const target = new URL(link.href);
+                    target.searchParams.set('resourceId', id);
+                    link.href = target;
+                }
+            }
+
+            function updateChoices(entries, id) {
+                for (const choice of entries) choices.set(choice.resourceId, choice);
+                const current = JSON.stringify([...choices.values()]);
+                if (previousChoices === current && resource.value === id) return;
+                previousChoices = current;
+                const groups = new Map();
+                for (const item of [...choices.values()].sort((a, b) => a.label.localeCompare(b.label))) {
+                    if (!groups.has(item.group)) {
+                        const group = document.createElement('optgroup');
+                        group.label = item.group;
+                        groups.set(item.group, group);
+                    }
+                    groups.get(item.group).append(new Option(item.label, item.resourceId));
+                }
+                const placeholder = choices.has(id) ? [] : [new Option(id ? 'Selection unavailable' : 'No resources available', id || '')];
+                resource.replaceChildren(...placeholder, ...groups.values());
+                resource.value = id || '';
+                resource.disabled = !choices.size;
+            }
+
+            moreResources.addEventListener('click', async () => {
+                if (moreResources.disabled || disposed) return;
+                moreResources.disabled = true;
+                const url = new URL(moreResources.dataset.url, location.origin);
+                url.searchParams.set('cursor', moreResources.dataset.cursor);
+                const controller = new AbortController();
+                paging = controller;
+                try {
+                    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+                    if (!response.ok || response.redirected) throw new Error('Resource catalog unavailable.');
+                    const page = await response.json();
+                    if (controller.signal.aborted) return;
+                    updateChoices(page.resources, resource.value);
+                    paged = true;
+                    moreResources.dataset.cursor = page.cursor || '';
+                    moreResources.disabled = !page.hasMore;
+                } catch (error) {
+                    if (controller.signal.aborted) return;
+                    moreResources.disabled = false;
+                    await window.bdkDashboard.showMessage({ title: 'Resources', message: error.message });
+                } finally {
+                    paging = null;
+                }
+            });
+
+            function removeHost(key, host) {
+                const card = host.closest('.card');
+                host.closest('.dashboard-chart-focus')?.close();
+                window.bootstrap?.Tooltip.getInstance(card.querySelector('[data-dashboard-help]'))?.dispose();
+                window.Plotly?.purge(host);
+                card.remove();
+                hosts.delete(key);
+            }
+
+            function chartHost(chart) {
+                const key = chart.scope + '/' + chart.title;
+                const title = (chart.scope === 'instance' ? 'Instance' : 'Database') + ' · ' + chart.title;
+                if (!hosts.has(key)) {
+                    const card = document.createElement('section'), host = document.createElement('div');
+                    const heading = document.getElementById(chart.headerId).content.firstElementChild.cloneNode(true);
+                    card.className = 'card';
+                    host.className = 'metrics-plot';
+                    host.setAttribute('data-dashboard-plot', '');
+                    host.setAttribute('role', 'img');
+                    card.append(heading, host);
+                    grid.append(card);
+                    window.bootstrap?.Tooltip.getOrCreateInstance(heading.querySelector('[data-dashboard-help]'));
+                    hosts.set(key, host);
+                }
+                const host = hosts.get(key);
+                host.setAttribute('aria-label', title + ' (' + chart.unit + ')');
+                return host;
+            }
+
+            async function draw() {
+                if (disposed || document.hidden) return;
+                const current = ++version;
+                const keys = new Set(charts.map(chart => chart.scope + '/' + chart.title));
+                for (const [key, host] of hosts) if (!keys.has(key)) removeHost(key, host);
+                status.textContent = '';
+                if (!charts.length) return;
+                try {
+                    const plotly = await window.bdkDashboard.loadPlotly();
+                    if (current !== version || document.hidden) return;
+                    const theme = window.bdkDashboard.getChartTheme();
+                    const colors = [theme.primary, theme.secondary, theme.success, theme.warning];
+                    let start = Infinity, end = -Infinity;
+                    for (const chart of charts) for (const series of chart.series) for (const point of series.points) {
+                        const time = typeof point.at === 'number' ? point.at : Date.parse(point.at);
+                        start = Math.min(start, time);
+                        end = Math.max(end, time);
+                    }
+                    const padding = start === end ? 30000 : (end - start) * 0.02;
+                    // Bound the full timeline across charts without overwriting a zoom on each refresh.
+                    const bounds = { minallowed: start - padding, maxallowed: end + padding };
+                    for (const chart of charts) {
+                        if (current !== version || document.hidden) return;
+                        const host = chartHost(chart);
+                        if (!host.clientWidth) continue;
+                        const layout = window.bdkDashboard.createPlotlyLayout({ uirevision: resourceId, showlegend: true, margin: { l: 68, r: 18, t: 12, b: 72 } });
+                        layout.width = host.clientWidth;
+                        Object.assign(layout.xaxis, { type: 'date', autorangeoptions: { ...bounds }, nticks: host.clientWidth < 450 ? 3 : 5 });
+                        layout.yaxis.uirevision = resourceId + '/' + chart.unit;
+                        Object.assign(layout.yaxis, { title: { text: chart.unit }, exponentformat: 'none', separatethousands: true, automargin: true });
+                        if (chart.unit === '%') layout.yaxis.rangemode = 'tozero';
+                        const traces = chart.series.map((series, i) => ({
+                            name: series.field.label, x: series.points.map(point => new Date(point.at).toISOString()),
+                            y: series.points.map(point => point.value == null ? null : point.value / chart.divisor),
+                            hovertemplate: `%{fullData.name}: %{y:,.6~f} ${chart.unit}<extra></extra>`,
+                            type: 'scatter', mode: 'lines+markers', connectgaps: false, marker: { size: 4 },
+                            line: { color: colors[i % colors.length], width: 2, dash: ['solid', 'dash', 'dot'][i % 3] }
+                        }));
+                        incident?.layout(host, layout);
+                        await plotly.react(host, traces, layout, window.bdkDashboard.plotlyConfig);
+                        incident?.attach(host);
+                    }
+                } catch {
+                    if (current === version) status.textContent = 'History chart unavailable.';
+                }
+            }
+
+            function refresh() {
+                if (disposed) return;
+                const applied = document.getElementById('metrics-database')?.dataset;
+                const data = document.getElementById('metrics-database-data');
+                if (!applied || !data) return;
+                const payload = JSON.parse(data.textContent);
+                incident?.acceptRange(payload);
+                if (!payload.hasMore) paged = false;
+                if (!paged && !paging) {
+                    choices.clear();
+                    moreResources.dataset.cursor = payload.cursor || '';
+                    moreResources.disabled = !payload.hasMore;
+                }
+                resourceId = applied.resourceId || '';
+                if (!new URL(location.href).searchParams.has('resourceId')) pin(resourceId);
+                updateChoices(payload.choices || [], resourceId);
+                charts = payload.charts.filter(chart => chart.series.some(series => series.points.some(point => Number.isFinite(point.value))));
+                return draw();
+            }
+
+            function cancel() {
+                version++;
+                cancelAnimationFrame(frame);
+            }
+            function changeResource() {
+                refresher.cancel();
+                cancel();
+                pin(resource.value);
+                syncRuntimeControls();
+                document.getElementById('metrics-refresh-status').textContent = 'Loading selected resource…';
+                refresher.refresh();
+            }
+            const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+            const observer = new ResizeObserver(redraw);
+            observer.observe(grid);
+            function dispose() {
+                disposed = true;
+                cancel();
+                refresher.cancel();
+                paging?.abort();
+                observer.disconnect();
+                resource.removeEventListener('change', changeResource);
+                document.removeEventListener('bdk-dashboard-theme-changed', redraw);
+                document.removeEventListener('visibilitychange', redraw);
+                for (const [key, host] of hosts) removeHost(key, host);
+            }
+            resource.addEventListener('change', changeResource);
+            document.addEventListener('bdk-dashboard-theme-changed', redraw);
+            document.addEventListener('visibilitychange', redraw);
+            window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); else { cancel(); refresher.cancel(); } });
+            window.addEventListener('pageshow', event => { if (event.persisted) refresher.refresh(); });
+            window.bdkMetricsGraphState = { cancel, dispose, refresh };
+            refresh();
+        }
+
+        if (resource) initializeDatabase();
+        syncHealth();
+        syncRuntimeControls();
+        clearButton.addEventListener('click', async () => {
+            if (clearing) return;
+            clearing = true;
+            syncRuntimeControls();
+            clearButton.disabled = true;
+            refresher.cancel();
+            window.bdkMetricsGraphState?.cancel();
+            try {
+                if (!await window.bdkDashboard.confirmAction({ title: 'Clear all application metrics', message: 'Clear retained metrics, usage and history for every node, run and shared resource? Current filters do not limit this action.', confirmText: 'Clear all' })) return;
+                const response = await fetch(clearButton.dataset.clearUrl, { method: 'POST', headers: { 'X-Requested-With': 'fetch' } });
+                if (!response.ok || response.redirected) throw new Error('Metrics could not be cleared.');
+                const receipt = await response.json();
+                if (receipt.delivery?.failureCount || receipt.notification) await window.bdkDashboard.showMessage({ title: 'Metrics cleared', message: receipt.notification || 'Some nodes missed the reset notification. The durable clear fence prevents old data from returning.' });
+                document.getElementById('metrics-tools').open = false;
+            } catch (error) {
+                await window.bdkDashboard.showMessage({ title: 'Clear metrics', message: error.message });
+            } finally {
+                clearing = false;
+                clearButton.disabled = false;
+                await refresher.refresh();
+                syncRuntimeControls();
+            }
         });
     })();
 </script>

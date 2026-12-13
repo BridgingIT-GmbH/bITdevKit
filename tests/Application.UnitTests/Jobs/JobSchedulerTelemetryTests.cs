@@ -65,10 +65,10 @@ public class JobSchedulerTelemetryTests(ITestOutputHelper output) : JobScheduler
         occurrence.ShouldNotBeNull();
         occurrence.CorrelationId.ShouldBe("corr-123");
         activities.Items.ShouldContain(x => x.OperationName == "jobs.management");
-        measurements.Items.ShouldContain(x => x.Name == "jobs_executions_started");
-        measurements.Items.ShouldContain(x => x.Name == "jobs_executions_completed");
-        measurements.Items.ShouldContain(x => x.Name == "jobs_execution_duration");
-        measurements.Items.ShouldContain(x => x.Name == "jobs_occurrence_age");
+        measurements.Items.ShouldContain(x => x.Name == "bdk_jobs_executions_started");
+        measurements.Items.ShouldContain(x => x.Name == "bdk_jobs_executions_completed");
+        measurements.Items.ShouldContain(x => x.Name == "bdk_jobs_execution_duration");
+        measurements.Items.ShouldContain(x => x.Name == "bdk_jobs_occurrence_age");
         var metricTagNames = measurements.Items.SelectMany(x => x.Tags.Keys).ToHashSet(StringComparer.Ordinal);
         metricTagNames.ShouldNotContain("jobs.scheduler.instance_id");
         metricTagNames.ShouldNotContain("jobs.occurrence.id");
@@ -96,7 +96,7 @@ public class JobSchedulerTelemetryTests(ITestOutputHelper output) : JobScheduler
         result.IsSuccess.ShouldBeTrue();
         result.Value.Count.ShouldBeGreaterThan(0);
         activities.Items.ShouldContain(x => x.OperationName == "jobs.trigger.materialize");
-        measurements.Items.ShouldContain(x => x.Name == "jobs_occurrences_materialized");
+        measurements.Items.ShouldContain(x => x.Name == "bdk_jobs_occurrences_materialized");
     }
 
     [Fact]
@@ -121,7 +121,7 @@ public class JobSchedulerTelemetryTests(ITestOutputHelper output) : JobScheduler
             && Equals(x.GetTagItem("jobs.event.source"), "crm.customers")
             && Equals(x.GetTagItem("jobs.correlation.id"), "evt-corr"));
         measurements.Items.ShouldContain(x =>
-            x.Name == "jobs_events_accepted"
+            x.Name == "bdk_jobs_events_accepted"
             && Equals(x.Tags.GetValueOrDefault("jobs.event.source"), "crm.customers")
             && !x.Tags.ContainsKey("jobs.correlation.id"));
     }
@@ -148,7 +148,7 @@ public class JobSchedulerTelemetryTests(ITestOutputHelper output) : JobScheduler
             && Equals(x.GetTagItem("jobs.operation"), "enable-job")
             && Equals(x.GetTagItem("jobs.job.name"), "managed-job"));
         measurements.Items.Any(x =>
-            x.Name == "jobs_management_operations"
+            x.Name == "bdk_jobs_management_operations"
             && x.Tags.TryGetValue("jobs.operation", out var operation)
             && Equals(operation, "enable-job")).ShouldBeTrue();
     }

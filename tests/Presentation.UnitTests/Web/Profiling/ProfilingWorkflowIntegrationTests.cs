@@ -19,7 +19,7 @@ public sealed class ProfilingWorkflowIntegrationTests
     {
         // Arrange
         var registry = new SharedBroadcastRegistry();
-        await using var node = CreateNode("node-a", registry);
+        await using var node = CreateRun("node-a", registry);
         await node.StartAsync();
         await WaitForTargetsAsync(registry, 1);
         var control = node.Services.GetRequiredService<IRuntimeProfilingControlService>();
@@ -37,9 +37,9 @@ public sealed class ProfilingWorkflowIntegrationTests
             data => data.Snapshots.Count >= 2
         );
         var collected = await queries.GetSessionAsync(started.Value.Session.Identity.Key);
-        var nodeKey = collected.Value.Participations.ShouldHaveSingleItem().NodeKey;
+        var runKey = collected.Value.Participations.ShouldHaveSingleItem().RunKey;
         var analysis = await queries.EvaluateAsync(
-            new(started.Value.Session.Identity.Key, nodeKey)
+            new(started.Value.Session.Identity.Key, runKey)
         );
         var stopped = await control.StopAsync();
         var stoppedData = await WaitForSessionDataAsync(
@@ -50,7 +50,7 @@ public sealed class ProfilingWorkflowIntegrationTests
         );
         var exported = await queries.ExportSnapshotsJsonAsync(
             started.Value.Session.Identity.Key,
-            nodeKey
+            runKey
         );
         var cleared = await queries.ClearAsync(true);
         var remaining = await queries.ListSessionsAsync();
@@ -68,7 +68,7 @@ public sealed class ProfilingWorkflowIntegrationTests
         collected.IsSuccess.ShouldBeTrue();
         collected.Value.Snapshots.Count.ShouldBeGreaterThanOrEqualTo(2);
         analysis.IsSuccess.ShouldBeTrue();
-        analysis.Value.Scope.NodeKey.ShouldBe(nodeKey);
+        analysis.Value.Scope.RunKey.ShouldBe(runKey);
         analysis.Value.Scope.SnapshotCount.ShouldBeGreaterThanOrEqualTo(2);
         stopped.IsSuccess.ShouldBeTrue();
         stopped.Value.Session.State.ShouldBe(RuntimeProfilingSessionState.Stopped);
@@ -95,8 +95,8 @@ public sealed class ProfilingWorkflowIntegrationTests
         // Arrange
         var registry = new SharedBroadcastRegistry();
         var store = new SharedCapabilityProfilingStore();
-        await using var nodeA = CreateNode("node-a", registry, store);
-        await using var nodeB = CreateNode("node-b", registry, store);
+        await using var nodeA = CreateRun("node-a", registry, store);
+        await using var nodeB = CreateRun("node-b", registry, store);
         await nodeA.StartAsync();
         await WaitForTargetsAsync(registry, 1);
         var control = nodeA.Services.GetRequiredService<IRuntimeProfilingControlService>();
@@ -112,7 +112,7 @@ public sealed class ProfilingWorkflowIntegrationTests
             started.Value.Session.Identity.Key,
             value =>
                 value.Participations.Count == 2
-                && value.Snapshots.Select(item => item.NodeKey).Distinct().Count() == 2
+                && value.Snapshots.Select(item => item.RunKey).Distinct().Count() == 2
         );
 
         // Assert
@@ -132,7 +132,7 @@ public sealed class ProfilingWorkflowIntegrationTests
         data.Participations.Count(participation =>
             participation.Role == RuntimeProfilingNodeRole.AdHocContributor
         ).ShouldBe(1);
-        data.Snapshots.Select(item => item.NodeKey).Distinct().Count().ShouldBe(2);
+        data.Snapshots.Select(item => item.RunKey).Distinct().Count().ShouldBe(2);
 
         (await control.StopAsync()).IsSuccess.ShouldBeTrue();
         await nodeB.StopAsync();
@@ -145,8 +145,8 @@ public sealed class ProfilingWorkflowIntegrationTests
         // Arrange
         var registry = new SharedBroadcastRegistry();
         var store = new SharedCapabilityProfilingStore();
-        await using var nodeA = CreateNode("node-a", registry, store);
-        await using var nodeB = CreateNode("node-b", registry, store);
+        await using var nodeA = CreateRun("node-a", registry, store);
+        await using var nodeB = CreateRun("node-b", registry, store);
         await nodeA.StartAsync();
         await nodeB.StartAsync();
         await WaitForTargetsAsync(registry, 2);
@@ -199,8 +199,8 @@ public sealed class ProfilingWorkflowIntegrationTests
     {
         // Arrange
         var registry = new SharedBroadcastRegistry();
-        await using var nodeA = CreateNode("node-a", registry);
-        await using var nodeB = CreateNode("node-b", registry);
+        await using var nodeA = CreateRun("node-a", registry);
+        await using var nodeB = CreateRun("node-b", registry);
         await nodeA.StartAsync();
         await nodeB.StartAsync();
         await WaitForTargetsAsync(registry, 2);
@@ -223,7 +223,7 @@ public sealed class ProfilingWorkflowIntegrationTests
         await nodeA.StopAsync();
     }
 
-    private static WebApplication CreateNode(
+    private static WebApplication CreateRun(
         string identity,
         IBroadcastRegistryStore registry,
         IRuntimeProfilingStore store = null
@@ -231,6 +231,7 @@ public sealed class ProfilingWorkflowIntegrationTests
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");
+        builder.Services.AddSingleton<INodeIdentityProvider>(new TestNodeIdentityProvider(nodeId: NodeIdentityProvider.Normalize(identity)));
         builder.Services.AddSingleton(registry);
         if (store is not null)
         {
@@ -315,8 +316,8 @@ public sealed class ProfilingWorkflowIntegrationTests
                         Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
                         SessionId = request.Session.Identity.Id,
                         SessionKey = request.Session.Identity.Key,
-                        NodeId = request.Node.Identity.Id,
-                        NodeKey = request.Node.Identity.Key,
+                        RunId = request.Node.Identity.Id,
+                        RunKey = request.Node.Identity.Key,
                         TimestampUtc = request.Session.StartedUtc.Add(
                             request.CaptureStartedElapsed
                         ),
@@ -460,11 +461,11 @@ public sealed class ProfilingWorkflowIntegrationTests
                 cancellationToken
             );
 
-        public Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+        public Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
             RuntimeProfilingNodeCorrelation correlation,
             ProfilingNode proposedNode,
             CancellationToken cancellationToken = default
-        ) => this.inner.GetOrCreateNodeAsync(correlation, proposedNode, cancellationToken);
+        ) => this.inner.GetOrCreateRunAsync(correlation, proposedNode, cancellationToken);
 
         public Task<IResult<RuntimeProfilingNodeParticipation>> UpsertParticipationAsync(
             RuntimeProfilingNodeParticipation participation,

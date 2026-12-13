@@ -14,20 +14,20 @@ public abstract class EntityFrameworkProfilingStoreTestsBase
     protected abstract void ConfigureDatabase(DbContextOptionsBuilder options);
 
     [Fact]
-    public async Task GetOrCreateNodeAsync_CachedProcessMetadata_RoundTripsWithOriginalIdentity()
+    public async Task GetOrCreateRunAsync_CachedProcessMetadata_RoundTripsWithOriginalIdentity()
     {
         // Arrange
         await using var harness = await this.CreateHarnessAsync();
         var utc = new DateTimeOffset(2026, 10, 7, 12, 0, 0, TimeSpan.Zero);
         var correlation = new RuntimeProfilingNodeCorrelation("runtime-node", utc);
-        var node = new ProfilingNodeIdentityProvider(displayName: "worker-a", applicationVersion: "1.2.3").GetNode() with
+        var node = new TestNodeIdentityProvider(displayName: "worker-a", applicationVersion: "1.2.3").GetNode() with
         {
             ProcessStartedUtc = utc,
             Correlation = correlation
         };
 
         // Act
-        var created = await harness.First.GetOrCreateNodeAsync(correlation, node);
+        var created = await harness.First.GetOrCreateRunAsync(correlation, node);
         var found = await harness.Second.FindNodeAsync(correlation);
 
         // Assert
@@ -181,11 +181,11 @@ public abstract class EntityFrameworkProfilingStoreTestsBase
             .Session;
         var correlation = new RuntimeProfilingNodeCorrelation("node-a", startedUtc);
         var node = (
-            await harness.First.GetOrCreateNodeAsync(
+            await harness.First.GetOrCreateRunAsync(
                 correlation,
                 new ProfilingNode
                 {
-                    Identity = ProfilingIdentityFactory.CreateNode(),
+                    Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
                     Correlation = correlation,
                     HostName = "localhost",
                     ProcessId = 1234,
@@ -264,8 +264,8 @@ public abstract class EntityFrameworkProfilingStoreTestsBase
             Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             TimestampUtc = timestampUtc,
             HostName = node.HostName,
             ProcessId = node.ProcessId,

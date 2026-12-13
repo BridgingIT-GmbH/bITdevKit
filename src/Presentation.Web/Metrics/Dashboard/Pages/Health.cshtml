@@ -1,0 +1,257 @@
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web
+@using BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages
+@inherits RazorSlice<DashboardMetricsViewModel>
+
+@{
+    var owners = Model.Health.Owners;
+    var collectors = owners.SelectMany(CollectorRows)
+        .OrderByDescending(row => Problem(row.Owner, row.State))
+        .ThenBy(row => row.CollectorKey, StringComparer.Ordinal)
+        .ThenBy(row => row.Owner.ResourceId, StringComparer.Ordinal)
+        .ThenBy(row => row.Owner.NodeId, StringComparer.Ordinal)
+        .ThenBy(row => row.Owner.RunId)
+        .ToArray();
+    var writers = owners.Where(owner => owner.Report?.Writer is not null)
+        .OrderByDescending(owner => Problem(owner, owner.Report.Writer.Status.Health) ||
+            !owner.Historical && !owner.Unknown && owner.Report.Writer.Status.Health == MetricsHealthState.Unavailable)
+        .ThenBy(owner => owner.NodeId, StringComparer.Ordinal)
+        .ThenBy(owner => owner.RunId)
+        .ToArray();
+    var recordings = owners.SelectMany(owner => (owner.Report?.Recordings ?? []).Select(item => new { Owner = owner, Item = item }))
+        .OrderByDescending(row => !row.Owner.Historical && !row.Owner.Unknown && row.Item.Failure is not null)
+        .ThenBy(row => row.Item.Feature, StringComparer.Ordinal)
+        .ThenBy(row => row.Owner.NodeId, StringComparer.Ordinal)
+        .ThenBy(row => row.Owner.RunId)
+        .ToArray();
+}
+
+<div id="metrics-health" class="d-grid gap-2">
+    @if (Model.Health.Stale || !Model.Health.Complete)
+    {
+        <div class="small text-warning" role="status">@(Model.Health.Stale
+            ? "Showing cached reports. Current health is unknown."
+            : "Health reports are incomplete for this selection.")</div>
+    }
+    <section class="card overflow-hidden" aria-labelledby="metrics-collection-heading">
+        <h2 class="card-header h6 mb-0" id="metrics-collection-heading">Collection</h2>
+        @if (collectors.Length == 0)
+        {
+            <div class="card-body py-2 text-muted">No collectors reported for this selection.</div>
+        }
+        @foreach (var row in collectors)
+        {
+            var owner = row.Owner;
+            var state = State(owner, row.State);
+            var label = row.Groups.Select(group => group.Label).FirstOrDefault(name => !string.IsNullOrEmpty(name));
+            <details class="border-bottom" data-preserve-key="@Key(owner, "collector", row.CollectorKey)">
+                <summary class="px-3 py-2 text-break">
+                    <span class="badge @Badge(state) me-1">@state</span>
+                    <strong>@CollectorName(row.CollectorKey)</strong>
+                    @if (label is not null)
+                    {
+                        <span class="ms-1">@label</span>
+                    }
+                    @if (owner.ResourceId is { } resource)
+                    {
+                        <span class="small text-muted" title="@resource">· @(resource[..Math.Min(12, resource.Length)])</span>
+                    }
+                    <span class="small text-muted ms-2" title="@owner.RunId.ToString("N")">@OwnerName(owner)</span>
+                    @if (owner.Report is { } report)
+                    {
+                        <span class="small text-muted ms-2">Reported @Utc(report.ReportedAtUtc) UTC</span>
+                    }
+                </summary>
+                <div class="small text-muted px-3 pb-2 text-break">
+                    @if (owner.RunId != Guid.Empty)
+                    {
+                        <span class="me-2">Run @owner.RunId.ToString("N")</span>
+                    }
+                    @if (owner.ResourceId is not null)
+                    {
+                        <span>Resource @owner.ResourceId</span>
+                    }
+                </div>
+                @if (row.Groups.Count > 0)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle text-nowrap mb-0">
+                            <thead><tr>
+                                <th scope="col" class="ps-3">Group</th>
+                                <th scope="col">State</th>
+                                <th scope="col">Interval</th>
+                                <th scope="col">Last attempt (UTC)</th>
+                                <th scope="col">Last success (UTC)</th>
+                                <th scope="col">Next due (UTC)</th>
+                                <th scope="col" class="pe-3">Reason</th>
+                            </tr></thead>
+                            <tbody>
+                            @foreach (var group in row.Groups)
+                            {
+                                <tr>
+                                    <th scope="row" class="ps-3">@group.Key.Group</th>
+                                    <td>@State(owner, group.State)</td>
+                                    <td>@(group.Interval > TimeSpan.Zero ? Duration(group.Interval) : "—")</td>
+                                    <td>@Utc(group.LastAttemptAtUtc)</td>
+                                    <td>@Utc(group.LastSuccessAtUtc)</td>
+                                    <td>@Utc(owner.Historical || owner.Unknown ? null : group.NextDueAtUtc)</td>
+                                    <td class="pe-3">@Reason(group.Reason)</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </details>
+        }
+    </section>
+
+    <section class="card overflow-hidden" aria-labelledby="metrics-storage-heading">
+        <h2 class="card-header h6 mb-0" id="metrics-storage-heading">Storage</h2>
+        @if (writers.Length == 0)
+        {
+            <div class="card-body py-2 text-muted">No writer reports for this selection.</div>
+        }
+        @foreach (var owner in writers)
+        {
+            var status = owner.Report.Writer.Status;
+            var state = State(owner, status.Health);
+            <details class="border-bottom" data-preserve-key="@Key(owner, "writer")">
+                <summary class="px-3 py-2 text-break">
+                    <span class="badge @Badge(state) me-1">@state</span>
+                    <strong>@status.Provider</strong>
+                    <span class="small text-muted ms-2" title="@owner.RunId.ToString("N")">@OwnerName(owner)</span>
+                    <span class="small ms-2">@Number(status.Pending) pending · @ByteSize.FormatBinary(status.PendingBytes)</span>
+                    <span class="small text-muted ms-2">Reported @Utc(owner.Report.ReportedAtUtc) UTC</span>
+                </summary>
+                <div class="small text-muted px-3 pb-2 text-break">Run @owner.RunId.ToString("N")</div>
+                <div class="table-responsive">
+                    <table class="table table-sm text-nowrap mb-0 align-middle">
+                        <thead><tr>
+                            <th scope="col" class="ps-3">Oldest pending age</th>
+                            <th scope="col">In flight</th>
+                            <th scope="col">Last flush (UTC)</th>
+                            <th scope="col">Lost</th>
+                            <th scope="col">Failures</th>
+                            <th scope="col">Last failure (UTC)</th>
+                            <th scope="col" class="pe-3">Last reason</th>
+                        </tr></thead>
+                        <tbody><tr>
+                            <td class="ps-3">@(status.OldestPendingAtUtc is { } at ? Duration(owner.Report.ReportedAtUtc - at) : "—")</td>
+                            <td>@Number(status.InFlight) · @ByteSize.FormatBinary(status.InFlightBytes)</td>
+                            <td>@Utc(status.LastFlush)</td>
+                            <td>@Number(status.Dropped) <span class="small text-muted">(@Number(status.Expired) expired · @Number(status.Rejected) rejected · @Number(status.Evicted) evicted)</span></td>
+                            <td>@Number(status.FailureCount)</td>
+                            <td>@Utc(status.LastFailureAtUtc)</td>
+                            <td class="pe-3">@Reason(status.LastFailureReason ?? status.Failure)</td>
+                        </tr></tbody>
+                    </table>
+                </div>
+            </details>
+        }
+    </section>
+
+    <section class="card overflow-hidden" aria-labelledby="metrics-recording-heading">
+        <h2 class="card-header h6 mb-0" id="metrics-recording-heading">Recording</h2>
+        @if (recordings.Length == 0)
+        {
+            <div class="card-body py-2 text-muted">No recording activity for this selection.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm text-nowrap mb-0 align-middle">
+                    <thead><tr>
+                        <th scope="col" class="ps-3">Feature</th>
+                        <th scope="col">Node / run</th>
+                        <th scope="col">Last recording (UTC)</th>
+                        <th scope="col">Failures</th>
+                        <th scope="col">Last failure (UTC)</th>
+                        <th scope="col" class="pe-3">Last reason</th>
+                    </tr></thead>
+                    <tbody>
+                    @foreach (var row in recordings)
+                    {
+                        var owner = row.Owner;
+                        var item = row.Item;
+                        <tr>
+                            <th scope="row" class="ps-3">@item.Feature
+                                @if (owner.Historical || owner.Unknown || item.Failure is not null)
+                                {
+                                    var state = State(owner, MetricsHealthState.Degraded);
+                                    <span class="badge @Badge(state)">@state</span>
+                                }
+                            </th>
+                            <td title="@owner.RunId.ToString("N")">@OwnerName(owner)</td>
+                            <td>@Utc(item.LastSuccessAtUtc)</td>
+                            <td>@Number(item.FailureCount)</td>
+                            <td>@Utc(item.LastFailureAtUtc)</td>
+                            <td class="pe-3">@Reason(item.LastFailureReason)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>
+
+@functions {
+    private sealed record Collector(MetricsHealthOwner Owner, string CollectorKey, MetricsHealthState State, IReadOnlyList<MetricsGroupHealth> Groups);
+
+    private static IEnumerable<Collector> CollectorRows(MetricsHealthOwner owner)
+    {
+        if (owner.Report is null)
+        {
+            yield return new(owner, owner.Feature ?? "system", MetricsHealthState.Inactive, []);
+            yield break;
+        }
+
+        foreach (var groups in owner.Report.Groups.GroupBy(group => group.Key.Collector, StringComparer.Ordinal))
+        {
+            yield return new(owner, groups.Key, MetricsHealthPolicy.SummarizeCollector(groups),
+                groups.OrderByDescending(g => Problem(owner, g.State)).ThenBy(g => g.Key.Group, StringComparer.Ordinal).ToArray());
+        }
+    }
+
+    private string Key(MetricsHealthOwner owner, string section, string name = "") =>
+        $"{this.Model.HealthSelection}:{section}:{owner.NodeId}:{owner.RunId:N}:{owner.ResourceId}:{name}";
+
+    private static string OwnerName(MetricsHealthOwner owner) => owner.RunId == Guid.Empty
+        ? owner.NodeId ?? "No owner"
+        : $"{owner.NodeId} / {owner.RunId.ToString("N")[..8]}";
+
+    private static string CollectorName(string name) => name switch
+    {
+        "system" => "System", "database" => "Database", "instance" => "Instance", "documentstorage" => "Documents",
+        "blobstorage" => "Blobs", "filestorage" => "Files", _ => name
+    };
+
+    private static bool Problem(MetricsHealthOwner owner, MetricsHealthState state) =>
+        !owner.Historical && (owner.Unknown || state is MetricsHealthState.Stale or MetricsHealthState.Degraded);
+
+    private static string State(MetricsHealthOwner owner, MetricsHealthState state) =>
+        owner.Historical ? "Inactive · historical" : owner.Unknown ? "Unknown" :
+        state == MetricsHealthState.WarmingUp ? "Warming up" : state.ToString();
+
+    private static string Badge(string state) => state switch
+    {
+        "Healthy" => "text-bg-success", "Degraded" or "Stale" or "Unknown" => "text-bg-warning", _ => "text-bg-secondary"
+    };
+
+    private static string Number(long count) => count.ToString("N0", CultureInfo.InvariantCulture);
+
+    private static string Reason(string code) => string.IsNullOrWhiteSpace(code) ? "—" : code.Replace('-', ' ');
+
+    private static string Utc(DateTimeOffset? at) => at?.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? "—";
+
+    private static string Duration(TimeSpan elapsed) => elapsed.TotalSeconds switch
+    {
+        <= 0 => "0 s",
+        < 1 => FormattableString.Invariant($"{elapsed.TotalMilliseconds:0.##} ms"),
+        < 60 => FormattableString.Invariant($"{elapsed.TotalSeconds:0.##} s"),
+        < 3600 => FormattableString.Invariant($"{elapsed.Minutes} min {elapsed.Seconds} s"),
+        < 86400 => FormattableString.Invariant($"{elapsed.Hours} h {elapsed.Minutes} min"),
+        _ => FormattableString.Invariant($"{elapsed.Days} d {elapsed.Hours} h")
+    };
+}

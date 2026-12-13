@@ -18,6 +18,16 @@ using Microsoft.Extensions.Logging;
 /// </summary>
 public static class LogEntryServiceCollectionExtensions
 {
+    /// <summary>Enables indexed incident ownership checks for the registered SQL Server log reader.</summary>
+    /// <example><code>services.AddLogEntryServices&lt;LogsContext&gt;().WithIncidentFilters();</code></example>
+    public static LogEntryServicesBuilderContext WithIncidentFilters(this LogEntryServicesBuilderContext builder)
+    {
+        builder.Services.TryAddSingleton(new IncidentFilters());
+        return builder;
+    }
+
+    private sealed class IncidentFilters;
+
     /// <summary>
     /// Registers <see cref="ILogEntryService" />, the maintenance queue and the background maintenance service for the logging context.
     /// </summary>
@@ -55,7 +65,7 @@ public static class LogEntryServiceCollectionExtensions
         services.TryAddSingleton(sp => sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext)));
         services.TryAddScoped<ILogEntryService>(sp => new LogEntryService<TContext>(
             sp.GetRequiredService<ILogger<LogEntryService<TContext>>>(), sp.GetRequiredService<TContext>(),
-            sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext))));
+            sp.GetRequiredKeyedService<LogEntryMaintenanceQueue>(typeof(TContext)), sp.GetService<IncidentFilters>() != null));
         services.TryAddSingleton(options);
 
         if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())

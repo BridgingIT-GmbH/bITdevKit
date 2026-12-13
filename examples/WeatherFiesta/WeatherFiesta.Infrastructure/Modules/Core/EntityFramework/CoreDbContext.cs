@@ -5,6 +5,8 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 
+using BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics;
+
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Broadcasting;
@@ -25,8 +27,16 @@ using BridgingIT.DevKit.Infrastructure.Notifications;
 public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     ModuleDbContextBase(options),
     IOutboxDomainEventContext, IOrchestrationContext, IJobsContext, IMessagingContext, IQueueingContext, ILoggingContext, IFileStorageContext, IDocumentStoreContext, IBlobStoreContext, IStoragePermalinkRegistryContext, IBroadcastingContext, IAuditingDbContext, IApplicationCachingContext,
-    INotificationOutboxContext
+    INotificationOutboxContext, IMetricsDbContext
 {
+    /// <summary>Gets the durable metrics measurements and checkpoints.</summary>
+    /// <example><code>var records = context.MetricsRecords;</code></example>
+    public DbSet<MetricsRecordEntity> MetricsRecords => this.Set<MetricsRecordEntity>();
+
+    /// <summary>Gets the durable clear generation and process fence.</summary>
+    /// <example><code>var state = context.MetricsState;</code></example>
+    public DbSet<MetricsStateEntity> MetricsState => this.Set<MetricsStateEntity>();
+
     /// <inheritdoc />
     public DbSet<CacheStoreEntity> CacheStores { get; set; }
 

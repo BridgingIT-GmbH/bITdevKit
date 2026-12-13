@@ -204,7 +204,7 @@ public class AzureBlobDocumentStoreProvider : IDocumentStoreProvider, IDocumentS
             }
 
             var response = await blob.UploadAsync(BinaryData.FromBytes(write.Content), new BlobUploadOptions { Metadata = metadata, Conditions = conditions }, cancellationToken);
-            return Result<DocumentInfo>.Success(new() { Key = write.Key, ETag = response.Value.ETag.ToString(), ContentHash = write.ContentHash, CreatedAt = current?.CreatedAt ?? now, LastModifiedAt = now, ExpiresAt = write.PreserveExpiration ? current?.ExpiresAt : write.ExpiresAt, Properties = DocumentPropertyValues.Clone(write.Properties) ?? DocumentPropertyValues.Clone(current?.Properties) ?? new PropertyBag() });
+            return Result<DocumentInfo>.Success(new() { Key = write.Key, ETag = response.Value.ETag.ToString(), ContentLength = write.ContentLength, StoredContentLength = write.StoredContentLength, ContentHash = write.ContentHash, CreatedAt = current?.CreatedAt ?? now, LastModifiedAt = now, ExpiresAt = write.PreserveExpiration ? current?.ExpiresAt : write.ExpiresAt, Properties = DocumentPropertyValues.Clone(write.Properties) ?? DocumentPropertyValues.Clone(current?.Properties) ?? new PropertyBag() });
         }
         catch (RequestFailedException ex) when (ex.Status is 409 or 412) { return Result<DocumentInfo>.Failure(new DocumentStoreConflictError(ex.Message)); }
         catch (OperationCanceledException) { throw; }
@@ -232,7 +232,7 @@ public class AzureBlobDocumentStoreProvider : IDocumentStoreProvider, IDocumentS
             if (MetadataTooLarge(metadata)) return Result<DocumentInfo>.Failure(new DocumentStoreSizeLimitError("Encoded Azure Blob metadata exceeds 8 KiB."));
             var etag = string.IsNullOrWhiteSpace(update.IfMatchETag) ? current.ETag : update.IfMatchETag;
             var response = await blob.SetMetadataAsync(metadata, new BlobRequestConditions { IfMatch = new ETag(etag) }, cancellationToken);
-            return Result<DocumentInfo>.Success(new() { Key = update.Key, ETag = response.Value.ETag.ToString(), ContentHash = current.ContentHash, CreatedAt = current.CreatedAt, LastModifiedAt = DateTimeOffset.UtcNow, ExpiresAt = preserveExpiration ? current.ExpiresAt : resolvedExpiresAt, Properties = DocumentPropertyValues.Clone(update.Properties) ?? DocumentPropertyValues.Clone(current.Properties) });
+            return Result<DocumentInfo>.Success(new() { Key = update.Key, ETag = response.Value.ETag.ToString(), ContentLength = current.ContentLength, StoredContentLength = current.StoredContentLength, ContentHash = current.ContentHash, CreatedAt = current.CreatedAt, LastModifiedAt = DateTimeOffset.UtcNow, ExpiresAt = preserveExpiration ? current.ExpiresAt : resolvedExpiresAt, Properties = DocumentPropertyValues.Clone(update.Properties) ?? DocumentPropertyValues.Clone(current.Properties) });
         }
         catch (RequestFailedException ex) when (ex.Status == 404) { return Result<DocumentInfo>.Failure(new DocumentStoreNotFoundError()); }
         catch (RequestFailedException ex) when (ex.Status == 412) { return Result<DocumentInfo>.Failure(new DocumentStoreConflictError(ex.Message)); }
@@ -336,6 +336,8 @@ public class AzureBlobDocumentStoreProvider : IDocumentStoreProvider, IDocumentS
     {
         Key = key,
         Content = content,
+        ContentLength = long.Parse(metadata["bdk_original_length"], CultureInfo.InvariantCulture),
+        StoredContentLength = long.Parse(metadata["bdk_stored_length"], CultureInfo.InvariantCulture),
         ETag = etag,
         ContentHash = metadata.GetValueOrDefault(ContentHashKey),
         StoredContentHash = metadata.GetValueOrDefault(StoredHashKey),
@@ -348,7 +350,7 @@ public class AzureBlobDocumentStoreProvider : IDocumentStoreProvider, IDocumentS
 
     private static Dictionary<string, string> Metadata(StoredDocumentWrite write, StoredDocument current, DateTimeOffset now)
     {
-        var metadata = new Dictionary<string, string> { [ContentHashKey] = write.ContentHash, [StoredHashKey] = write.StoredContentHash, [CreatedKey] = (current?.CreatedAt ?? now).ToString("O", CultureInfo.InvariantCulture), [ModifiedKey] = now.ToString("O", CultureInfo.InvariantCulture), [PropertiesKey] = EncodeBag(write.Properties ?? current?.Properties), [TransformsKey] = EncodeBag(write.TransformMetadata) };
+        var metadata = new Dictionary<string, string> { ["bdk_original_length"] = write.ContentLength.ToString(CultureInfo.InvariantCulture), ["bdk_stored_length"] = write.StoredContentLength.ToString(CultureInfo.InvariantCulture), [ContentHashKey] = write.ContentHash, [StoredHashKey] = write.StoredContentHash, [CreatedKey] = (current?.CreatedAt ?? now).ToString("O", CultureInfo.InvariantCulture), [ModifiedKey] = now.ToString("O", CultureInfo.InvariantCulture), [PropertiesKey] = EncodeBag(write.Properties ?? current?.Properties), [TransformsKey] = EncodeBag(write.TransformMetadata) };
         SetDate(metadata, ExpiresKey, write.PreserveExpiration ? current?.ExpiresAt : write.ExpiresAt);
         return metadata;
     }

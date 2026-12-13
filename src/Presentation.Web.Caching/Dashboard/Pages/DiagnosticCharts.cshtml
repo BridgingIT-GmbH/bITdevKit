@@ -1,3 +1,5 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @inherits RazorSlice
 <style>
     .cache-diagnostics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-bottom:.5rem; }
@@ -5,6 +7,7 @@
     .cache-diagnostics-plot { min-width:0; height:245px; }
     @@media (max-width:767.98px) { .cache-diagnostics-grid { grid-template-columns:minmax(0,1fr); } }
 </style>
+@(await RenderPartialAsync<IncidentRange, string>("15m"))
 <div data-cache-charts>
     <div class="small text-muted mb-2" data-cache-history-window role="status">Current node · waiting for history</div>
     <div class="small fw-semibold mb-2">Overview</div>
@@ -12,9 +15,9 @@
     @foreach (var family in CacheDiagnosticsCharts.OverviewFamilies)
     {
         <section class="card" data-cache-chart="@family.Key" data-cache-chart-level="overview" data-cache-chart-metrics="@string.Join(",", family.Metrics)">
-            <div class="card-header">@family.Title @(await RenderPartialAsync<CacheHelp, string>(family.Description)) <span class="small text-muted" data-cache-chart-unit>@(family.Unit == "bytes" ? "B" : family.Unit)</span></div>
+            <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(family.Title, family.Description, family.Unit == "bytes" ? "B" : family.Unit, CanExpand: false)))</div>
             <div class="small text-muted p-2" data-cache-chart-state>No history</div>
-            <div class="cache-diagnostics-plot" data-cache-chart-plot hidden></div>
+            <div class="cache-diagnostics-plot" data-cache-chart-plot data-dashboard-plot role="img" aria-label="@family.Title" hidden></div>
         </section>
     }
     </div>
@@ -24,9 +27,9 @@
         @foreach (var family in CacheDiagnosticsCharts.Families)
         {
             <section class="card" data-cache-chart="@family.Key" data-cache-chart-level="advanced" data-cache-chart-metrics="@string.Join(",", family.Metrics)">
-                <div class="card-header">@family.Title @(await RenderPartialAsync<CacheHelp, string>(family.Description)) <span class="small text-muted" data-cache-chart-unit>@(family.Unit == "bytes" ? "B" : family.Unit)</span></div>
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(family.Title, family.Description, family.Unit == "bytes" ? "B" : family.Unit, CanExpand: false)))</div>
                 <div class="small text-muted p-2" data-cache-chart-state>No history</div>
-                <div class="cache-diagnostics-plot" data-cache-chart-plot hidden></div>
+                <div class="cache-diagnostics-plot" data-cache-chart-plot data-dashboard-plot role="img" aria-label="@family.Title" hidden></div>
             </section>
         }
         </div>
@@ -72,7 +75,12 @@
                 (typeof chart.availability === 'string' ? chart.availability : availability[chart.availability])) || 'Unavailable';
             state.hidden = false;
             host.hidden = !hasValues;
-            if (!hasValues) { if (host.classList.contains('js-plotly-plot')) plotly.purge(host); continue; }
+            card.querySelector('[data-dashboard-chart-expand]').disabled = !hasValues;
+            if (!hasValues) {
+                host.closest('.dashboard-chart-focus')?.close();
+                if (host.classList.contains('js-plotly-plot')) plotly.purge(host);
+                continue;
+            }
             state.hidden = !chart.reason && available;
             const units = [...new Set(selectedSeries.map(series => series.descriptor.unit))];
             const primaryUnit = chart.family.unit;
@@ -84,7 +92,7 @@
             const sizeUnit = byteUnit(maximumBytes);
             const divisor = 1024 ** sizeUnit;
             const displayUnit = unit => unit === 'bytes' ? byteUnits[sizeUnit] : unit;
-            card.querySelector('[data-cache-chart-unit]').textContent = displayUnit(primaryUnit);
+            card.querySelector('[data-dashboard-chart-unit]').textContent = displayUnit(primaryUnit);
             const traces = selectedSeries.map((series, index) => {
                 const byteSeries = series.descriptor.unit === 'bytes';
                 return {
@@ -103,25 +111,33 @@
             layout.width = host.clientWidth;
             layout.xaxis.type = 'date'; layout.xaxis.nticks = innerWidth < 576 ? 3 : 6;
             layout.xaxis.tickformat = '%H:%M:%S'; layout.yaxis.title = { text: displayUnit(primaryUnit) }; layout.yaxis.rangemode = 'tozero';
+            layout.yaxis.uirevision = displayUnit(primaryUnit);
             if (primaryUnit === 'bytes') { layout.yaxis.tickformat = sizeUnit === 0 ? ',.0f' : ',.2f'; layout.yaxis.automargin = true; }
             if (secondaryUnit) {
-                layout.yaxis2 = { title: { text: displayUnit(secondaryUnit) }, overlaying: 'y', side: 'right', showgrid: false, rangemode: 'tozero' };
+                layout.yaxis2 = { title: { text: displayUnit(secondaryUnit) }, uirevision: displayUnit(secondaryUnit), overlaying: 'y', side: 'right', showgrid: false, rangemode: 'tozero' };
                 if (secondaryUnit === 'bytes') { layout.yaxis2.tickformat = sizeUnit === 0 ? ',.0f' : ',.2f'; layout.yaxis2.automargin = true; }
             }
-            await plotly.react(host, traces, layout, { responsive: true, displayModeBar: false });
+            window.bdkDashboard.incident?.layout(host, layout);
+            await plotly.react(host, traces, layout, window.bdkDashboard.plotlyConfig);
+            window.bdkDashboard.incident?.attach(host);
         }
     }
     const refresher = window.bdkDashboard.createRefresher({
         responseType: 'json', contentElement: root,
-        buildUrl: () => { const url = new URL(workspace.dataset.historyPath, location.origin); url.search = location.search; return url; },
+        buildUrl: () => { const url = new URL(workspace.dataset.historyPath, location.origin); url.search = location.search; return window.bdkDashboard.incident?.url(url) ?? url; },
         statusSelector: '#application-caching-refresh-status', intervalSelector: '#application-caching-refresh-interval',
         refreshButtonSelector: '#application-caching-refresh-now',
         storageKey: 'bdk.dashboard.application-caching:' + workspace.dataset.pagePath,
         shouldRefresh: () => !disposed,
+        onError: error => {
+            window.bdkDashboard.incident?.rejectRange();
+            if (error.message === 'HTTP 409') root.querySelector('[data-cache-history-window]').textContent = 'Cache history is unavailable on this node.';
+        },
         applyResponse: async (_, text) => {
             const payload = JSON.parse(text);
             if (!Array.isArray(payload.charts) || payload.charts.length > 6) throw new Error('Invalid bounded cache history');
             latest = payload;
+            window.bdkDashboard.incident?.acceptRange(payload);
             const scope = payload.scope === 'NodeLocal' ? 'Current node' : payload.scope;
             const timestamp = value => new Date(value).toISOString().slice(0, 19).replace('T', ' ');
             root.querySelector('[data-cache-history-window]').textContent = scope + ' · ' + payload.windowMinutes + ' min · ' +
@@ -130,6 +146,7 @@
             window.bdkCachingView?.refresh();
         }
     });
+    window.bdkDashboard.bindIncidentRange?.(() => refresher.refresh());
     const redraw = () => draw().catch(() => { root.querySelector('[data-cache-history-window]').textContent = 'Charts unavailable'; });
     const toggleAdvanced = () => { version++; if (advanced.open) return redraw(); };
     advanced?.addEventListener('toggle', toggleAdvanced);

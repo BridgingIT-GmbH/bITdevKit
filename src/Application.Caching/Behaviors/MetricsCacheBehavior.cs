@@ -10,17 +10,17 @@ using System.Diagnostics.Metrics;
 
 /// <summary>Observes public operations and owned source units independently, using only bounded declared aliases.</summary>
 /// <example><code>collection.WithMetrics(); // listen to BridgingIT.DevKit.Application.Caching</code></example>
-public sealed class MetricsCacheBehavior : ICacheCollectionBehavior, ICacheLoadBehavior, ICacheTransferObserver
+public sealed class MetricsCacheBehavior(IMetricsControl control = null) : ICacheCollectionBehavior, ICacheLoadBehavior, ICacheTransferObserver
 {
     /// <summary>Gets the meter and activity source name used for opt-in export.</summary>
     public const string InstrumentationName = "BridgingIT.DevKit.Application.Caching";
 
     private static readonly Meter Meter = new(InstrumentationName);
     private static readonly ActivitySource Activities = new(InstrumentationName);
-    private static readonly Counter<long> Operations = Meter.CreateCounter<long>("cache.operations", "{operation}");
-    private static readonly Counter<long> Transfers = Meter.CreateCounter<long>("cache.source.transfers", "{transfer}");
-    private static readonly Counter<long> OwnedSources = Meter.CreateCounter<long>("cache.source.units", "{unit}");
-    private static readonly Histogram<double> Duration = Meter.CreateHistogram<double>("cache.operation.duration", "s");
+    private static readonly Counter<long> Operations = Meter.CreateCounter<long>("bdk_caching_operations", "{operation}");
+    private static readonly Counter<long> Transfers = Meter.CreateCounter<long>("bdk_caching_source_transfers", "{transfer}");
+    private static readonly Counter<long> OwnedSources = Meter.CreateCounter<long>("bdk_caching_source_units", "{unit}");
+    private static readonly Histogram<double> Duration = Meter.CreateHistogram<double>("bdk_caching_operation_duration", "s");
 
     /// <inheritdoc />
     public async ValueTask<Result<T>> ExecuteAsync<T>(CacheOperationContext context, CacheOperationContinuation<T> next, CancellationToken cancellationToken = default)
@@ -30,10 +30,10 @@ public sealed class MetricsCacheBehavior : ICacheCollectionBehavior, ICacheLoadB
             return await next(context, cancellationToken).ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        var started = this.StartTimestamp();
         using var activity = Start(context.Collection, context.Provider, context.Operation.ToString());
         var result = await next(context, cancellationToken).ConfigureAwait(false);
-        Record(Operations, context.Collection, context.Provider, context.Operation.ToString(), result.IsSuccess, started, activity);
+        this.Record(Operations, context.Collection, context.Provider, context.Operation.ToString(), result.IsSuccess, started, activity);
         return result;
     }
 
@@ -45,19 +45,19 @@ public sealed class MetricsCacheBehavior : ICacheCollectionBehavior, ICacheLoadB
             return await next(context, cancellationToken).ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        var started = this.StartTimestamp();
         // Shared work has independent lifetime; linking a follower's ambient request would give false ownership.
         using var activity = Start(context.Collection, context.Provider, "OwnedSource", true);
         var result = await next(context, cancellationToken).ConfigureAwait(false);
-        Record(OwnedSources, context.Collection, context.Provider, "OwnedSource", result.IsSuccess, started, activity);
+        this.Record(OwnedSources, context.Collection, context.Provider, "OwnedSource", result.IsSuccess, started, activity);
         return result;
     }
 
     /// <inheritdoc />
     public ICacheTransferObservationScope BeginTransfer(CacheTransferContext context) => !Transfers.Enabled && !Duration.Enabled && !Activities.HasListeners() ? null :
-        new TransferScope(context, Start(context.Collection, context.Provider, "Transfer", true));
+        new TransferScope(context, Start(context.Collection, context.Provider, "Transfer", true), this.StartTimestamp(), this.CanRecord);
 
-    private sealed class TransferScope(CacheTransferContext context, Activity activity) : ICacheTransferObservationScope
+    private sealed class TransferScope(CacheTransferContext context, Activity activity, MetricsTimestamp started, Func<MetricsTimestamp, bool> canRecord) : ICacheTransferObservationScope
     {
         public void Complete(CacheTransferObservation observation)
         {
@@ -66,8 +66,13 @@ public sealed class MetricsCacheBehavior : ICacheCollectionBehavior, ICacheLoadB
                 var success = observation.Completion.IsSuccess && observation.Completion.Value != CacheReadCompletion.Incomplete;
                 var tags = new TagList { { "cache.collection", context.Collection }, { "cache.provider", context.Provider },
                     { "cache.operation", "Transfer" }, { "cache.success", success } };
-                Transfers.Add(1, tags);
-                Duration.Record(observation.Elapsed.TotalSeconds, tags);
+
+                if (canRecord(started))
+                {
+                    Transfers.Add(1, tags);
+                    Duration.Record(observation.Elapsed.TotalSeconds, tags);
+                }
+
                 activity?.SetStatus(success ? ActivityStatusCode.Ok : ActivityStatusCode.Error);
             }
             finally { activity?.Dispose(); }
@@ -86,15 +91,29 @@ public sealed class MetricsCacheBehavior : ICacheCollectionBehavior, ICacheLoadB
         catch { return null; }
     }
 
-    private static void Record(Counter<long> counter, string collection, string provider, string operation, bool success, long started, Activity activity)
+    private void Record(Counter<long> counter, string collection, string provider, string operation, bool success, MetricsTimestamp started, Activity activity)
     {
         try
         {
             var tags = new TagList { { "cache.collection", collection }, { "cache.provider", provider }, { "cache.operation", operation }, { "cache.success", success } };
-            counter.Add(1, tags);
-            Duration.Record(Stopwatch.GetElapsedTime(started).TotalSeconds, tags);
+
+            if (this.CanRecord(started))
+            {
+                counter.Add(1, tags);
+                Duration.Record(started.Elapsed.TotalSeconds, tags);
+            }
+
             activity?.SetStatus(success ? ActivityStatusCode.Ok : ActivityStatusCode.Error);
         }
         catch { /* Exporter failures cannot change an engine outcome. */ }
     }
+
+    private MetricsTimestamp StartTimestamp()
+    {
+        var state = control?.GetState();
+        return state?.CollectionEnabled == false ? default : new(Stopwatch.GetTimestamp(), state?.CollectionVersion ?? 0);
+    }
+
+    private bool CanRecord(MetricsTimestamp started) => started.Value != 0 && control?.IsCollectionEnabled != false && started.CollectionVersion == (control?.GetState().CollectionVersion ?? 0);
+
 }

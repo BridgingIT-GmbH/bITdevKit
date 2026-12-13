@@ -500,10 +500,10 @@ public sealed class EntityFrameworkBlobStoreProviderUploadDownloadTests
 
         // Assert
         result.IsSuccess.ShouldBeTrue(string.Join(Environment.NewLine, result.Errors.Select(e => e.Message)));
-        recorder.Sum("blobstorage_ef_chunks_written").ShouldBe(5);
-        recorder.Sum("blobstorage_ef_chunk_flushes").ShouldBe(3);
-        recorder.Count("blobstorage_ef_chunks_per_flush").ShouldBe(3);
-        recorder.Count("blobstorage_ef_bytes_per_flush").ShouldBe(3);
+        recorder.Sum("bdk_blobstorage_ef_chunks_written").ShouldBe(5);
+        recorder.Sum("bdk_blobstorage_ef_chunk_flushes").ShouldBe(3);
+        recorder.Count("bdk_blobstorage_ef_chunks_per_flush").ShouldBe(3);
+        recorder.Count("bdk_blobstorage_ef_bytes_per_flush").ShouldBe(3);
         recorder.TagValues.ShouldNotContain("file.bin");
     }
 
@@ -1099,7 +1099,7 @@ public sealed class EntityFrameworkBlobStoreProviderUploadDownloadTests
             this.listener.InstrumentPublished = (instrument, listener) =>
             {
                 if (string.Equals(instrument.Meter.Name, Metrics.MeterName, StringComparison.Ordinal) &&
-                    instrument.Name.StartsWith("blobstorage_ef_", StringComparison.Ordinal))
+                    instrument.Name.StartsWith("bdk_blobstorage_ef_", StringComparison.Ordinal))
                 {
                     listener.EnableMeasurementEvents(instrument);
                 }

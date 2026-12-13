@@ -11,15 +11,20 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-internal static class StorageLoadEndpoints
+/// <summary>Maps authorized background throughput-test actions independently of metrics history reads.</summary>
+/// <example><code>StorageLoadEndpoints.Map(group, "/storage/blobs", "blobs", services);</code></example>
+public static class StorageLoadEndpoints
 {
-    internal static StorageLoadTest Map(RouteGroupBuilder group, string path, string feature, IServiceProvider services)
+    /// <summary>Maps cached test status and explicit foreground requests to the background test runner.</summary>
+    /// <example><code>var runner = StorageLoadEndpoints.Map(group, path, "blobs", services);</code></example>
+    public static StorageLoadTest Map(RouteGroupBuilder group, string path, string feature, IServiceProvider services)
     {
         var runner = new StorageLoadTest(feature, services.GetRequiredService<IServiceScopeFactory>());
         var lifetime = services.GetRequiredService<IHostApplicationLifetime>();
         lifetime.ApplicationStopping.Register(() => runner.Stop());
         lifetime.ApplicationStopped.Register(runner.Dispose);
         var prefix = path + "/diagnostics/load";
+        group.MapGet(prefix + "/status", () => Results.Json(runner.Snapshot())).ExcludeFromDescription();
         group.MapGet(prefix + "/targets", (HttpContext context) =>
         {
             var scoped = context.RequestServices;

@@ -1,9 +1,10 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
 namespace Microsoft.Extensions.Hosting;
 
+using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,15 +13,18 @@ using Serilog;
 using Serilog.Core;
 using Serilog.Debugging;
 using Serilog.Events;
+using Serilog.Extensions.Hosting;
+using EnvironmentExtensions = BridgingIT.DevKit.Presentation.EnvironmentExtensions;
 
 /// <summary>
 /// Provides extension methods for configuring Serilog logging on an <see cref="IHostBuilder"/>.
 /// </summary>
 /// <remarks>
-/// These extensions set up Serilog only if it has not already been configured (i.e. the logger is still a <c>SilentLogger</c>).
+/// These extensions set up Serilog when the global logger is silent or reloadable. Final logger creation resolves the shared node identity from application services.
 /// They also establish a <see cref="LoggingLevelSwitch"/> which enables dynamic log level changes at runtime via console commands.
 /// Optionally, OpenTelemetry forwarding can be enabled when OTLP configuration values are present.
 /// </remarks>
+/// <example><code>builder.Host.ConfigureLogging(builder.Configuration);</code></example>
 public static class HostBuilderExtensions
 {
     /// <summary>
@@ -33,6 +37,7 @@ public static class HostBuilderExtensions
     /// <param name="selfLogEnabled">If <c>true</c>, enables Serilog self-log output to <see cref="Console.Error"/> for diagnostics.</param>
     /// <param name="registerLogCommands">If <c>true</c>, registers console commands for listing, getting and setting the active log level at runtime.</param>
     /// <returns>The same <see cref="ILoggingBuilder"/> instance for chaining.</returns>
+    /// <example><code>builder.Logging.ConfigureLogging(builder.Services, builder.Configuration);</code></example>
     public static ILoggingBuilder ConfigureLogging(
         this ILoggingBuilder builder,
         IServiceCollection services,
@@ -45,54 +50,11 @@ public static class HostBuilderExtensions
         EnsureArg.IsNotNull(services, nameof(services));
         EnsureArg.IsNotNull(configuration, nameof(configuration));
 
-        if (selfLogEnabled)
+        if (selfLogEnabled) SelfLog.Enable(Console.Error);
+        if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
-            SelfLog.Enable(Console.Error);
-        }
-
-        if (Log.Logger.GetType().Name == "SilentLogger" && !EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
-        {
-            var loggerConfiguration = new LoggerConfiguration();
-            loggerConfiguration.Filter.ByExcluding("RequestPath like '/health%'");
-            loggerConfiguration.Filter.ByExcluding("RequestPath like '/api/events/raw'");
-            loggerConfiguration.Filter.ByExcluding("StartsWith(@Message, 'Execution attempt. Source')");
-
-            if (exclusionPatterns != null)
-            {
-                foreach (var exclusionPattern in exclusionPatterns)
-                {
-                    loggerConfiguration.Filter.ByExcluding(exclusionPattern);
-                }
-            }
-
-            WriteToOpenTelemetry(loggerConfiguration, configuration);
-
-            var levelSwitch = new LoggingLevelSwitch(LogEventLevel.Debug);
-            var levelConfig = configuration.GetSection("Serilog:MinimumLevel:Default");
-            if (Enum.TryParse<LogEventLevel>(levelConfig.Value, out var level))
-            {
-                levelSwitch.MinimumLevel = level;
-            }
-
-            LogLevelSwitchProvider.SetControlSwitch(levelSwitch);
-
-            var logger = loggerConfiguration
-                .ReadFrom.Configuration(configuration)
-                .MinimumLevel.ControlledBy(levelSwitch)
-                .CreateLogger();
-
-            builder.ClearProviders();
-            builder.AddSerilog(logger);
-
-            if (registerLogCommands)
-            {
-                services.AddTransient<IConsoleCommand, LogLevelListConsoleCommand>();
-                services.AddTransient<IConsoleCommand, LogLevelGetConsoleCommand>();
-                services.AddTransient<IConsoleCommand, LogLevelSetConsoleCommand>();
-            }
-
-            Log.Logger = logger;
-            Log.Logger.Information("[{LogKey}] logging configured using appsettings (MinimumLevel: {MinimumLevel}).", "LOG", levelSwitch.MinimumLevel);
+            ConfigureLoggingServices(services, configuration, logger =>
+                ConfigureLogger(logger, configuration, exclusionPatterns, configuration), registerLogCommands);
         }
 
         return builder;
@@ -110,6 +72,7 @@ public static class HostBuilderExtensions
     /// <remarks>
     /// The minimum level is controlled through a <see cref="LoggingLevelSwitch"/> whose initial value is read from <c>Serilog:MinimumLevel:Default</c> in configuration.
     /// </remarks>
+    /// <example><code>builder.Host.ConfigureLogging(builder.Configuration);</code></example>
     public static IHostBuilder ConfigureLogging(
         this IHostBuilder builder,
         IConfiguration configuration = null,
@@ -119,65 +82,12 @@ public static class HostBuilderExtensions
     {
         EnsureArg.IsNotNull(builder, nameof(builder));
 
-        if (selfLogEnabled)
+        if (selfLogEnabled) SelfLog.Enable(Console.Error);
+        if (!EnvironmentExtensions.IsBuildTimeOpenApiGeneration())
         {
-            SelfLog.Enable(Console.Error);
-        }
-
-        if (Log.Logger.GetType().Name == "SilentLogger" && !EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) // only setup serilog if not done already
-        {
-            builder.ConfigureLogging((ctx, c) =>
-            {
-                var loggerConfiguration = new LoggerConfiguration();
-                loggerConfiguration.Filter.ByExcluding("RequestPath like '/health%'"); // exclude health checks from logs
-                loggerConfiguration.Filter.ByExcluding("RequestPath like '/api/events/raw'"); // exclude otel push from logs
-                loggerConfiguration.Filter.ByExcluding("StartsWith(@Message, 'Execution attempt. Source')"); // exclude health/otel from logs
-
-                if (exclusionPatterns != null)
-                {
-                    foreach (var exclusionPattern in exclusionPatterns)
-                    {
-                        loggerConfiguration.Filter.ByExcluding(exclusionPattern);
-                    }
-                }
-
-                if (configuration != null)
-                {
-                    WriteToOpenTelemetry(loggerConfiguration, configuration);
-                }
-
-                // setup the logging level switch
-                var levelSwitch = new LoggingLevelSwitch(LogEventLevel.Debug);
-                var levelConfig = ctx.Configuration.GetSection("Serilog:MinimumLevel:Default");
-                if (Enum.TryParse<LogEventLevel>(levelConfig.Value, out var level))
-                {
-                    levelSwitch.MinimumLevel = level;
-                }
-
-                LogLevelSwitchProvider.SetControlSwitch(levelSwitch);
-
-                var logger = loggerConfiguration
-                    .ReadFrom.Configuration(ctx.Configuration)
-                    .MinimumLevel.ControlledBy(levelSwitch) // use level switch for dynamic log level control
-                    .CreateLogger();
-
-                c.ClearProviders();
-                c.AddSerilog(logger);
-                builder.UseSerilog(logger);
-
-                if (registerLogCommands)
-                {
-                    builder.ConfigureServices((HostBuilderContext _, IServiceCollection collection) =>
-                    {
-                        collection.AddTransient<IConsoleCommand, LogLevelListConsoleCommand>();
-                        collection.AddTransient<IConsoleCommand, LogLevelGetConsoleCommand>();
-                        collection.AddTransient<IConsoleCommand, LogLevelSetConsoleCommand>();
-                    });
-                }
-
-                Log.Logger = logger;
-                Log.Logger.Information("[{LogKey}] logging configured using appsettings (MinimumLevel: {MinimumLevel}).", "LOG", levelSwitch.MinimumLevel);
-            });
+            builder.ConfigureServices((context, services) =>
+                ConfigureLoggingServices(services, context.Configuration, logger =>
+                    ConfigureLogger(logger, context.Configuration, exclusionPatterns, configuration), registerLogCommands));
         }
 
         return builder;
@@ -193,8 +103,9 @@ public static class HostBuilderExtensions
     /// <param name="registerLogCommands">If <c>true</c>, registers console commands for listing, getting and setting the active log level at runtime.</param>
     /// <returns>The same <see cref="IHostBuilder"/> instance for chaining.</returns>
     /// <remarks>
-    /// This overload does not read Serilog configuration from appsettings; the caller must fully configure the logger.
+    /// This overload does not read Serilog configuration from appsettings; the caller configures sinks and optional enrichers. Canonical node enrichment is appended after the callback.
     /// </remarks>
+    /// <example><code>builder.Host.ConfigureLogging(logger => logger.WriteTo.Console());</code></example>
     public static IHostBuilder ConfigureLogging(
         this IHostBuilder builder,
         Action<LoggerConfiguration> configure,
@@ -205,47 +116,62 @@ public static class HostBuilderExtensions
         EnsureArg.IsNotNull(builder, nameof(builder));
         EnsureArg.IsNotNull(configure, nameof(configure));
 
-        if (selfLogEnabled)
-        {
-            SelfLog.Enable(Console.Error);
-        }
-
-        if (Log.Logger.GetType().Name == "SilentLogger") // only setup serilog if not done already
-        {
-            builder.ConfigureLogging((ctx, c) =>
+        if (selfLogEnabled) SelfLog.Enable(Console.Error);
+        builder.ConfigureServices((context, services) =>
+            ConfigureLoggingServices(services, context.Configuration, logger =>
             {
-                var configuration = new LoggerConfiguration();
-                configure.Invoke(configuration);
-
-                // setup the logging level switch
-                var levelSwitch = new LoggingLevelSwitch(logEventLevel);
-                LogLevelSwitchProvider.SetControlSwitch(levelSwitch);
-
-                var logger = configuration
-                    .MinimumLevel.ControlledBy(levelSwitch) // use level switch for dynamic log level control
-                    .CreateLogger();
-
-                c.ClearProviders();
-                c.AddSerilog(logger);
-                //builder.UseSerilog(logger);
-
-                if (registerLogCommands)
-                {
-                    builder.ConfigureServices((HostBuilderContext _, IServiceCollection collection) =>
-                    {
-                        collection.AddTransient<IConsoleCommand, LogLevelListConsoleCommand>();
-                        collection.AddTransient<IConsoleCommand, LogLevelGetConsoleCommand>();
-                        collection.AddTransient<IConsoleCommand, LogLevelSetConsoleCommand>();
-                    });
-                }
-
-                Log.Logger = logger;
-                Log.Logger.Information("[{LogKey}] logging configured using custom action (MinimumLevel: {MinimumLevel}).", "LOG", levelSwitch.MinimumLevel);
-            });
-        }
+                configure(logger);
+                ConfigureLevelSwitch(logger, logEventLevel);
+            }, registerLogCommands));
 
         return builder;
     }
+
+    private static void ConfigureLoggingServices(IServiceCollection services, IConfiguration configuration,
+        Action<LoggerConfiguration> configure, bool registerLogCommands)
+    {
+        if (Log.Logger.GetType().Name != "SilentLogger" && Log.Logger is not ReloadableLogger ||
+            services.Any(descriptor => descriptor.ServiceType == typeof(LoggingRegistration))) return;
+
+        services.AddSingleton(new LoggingRegistration());
+        services.AddNodeIdentity(configuration.GetSection("NodeIdentity"));
+        services.AddLogging(logging => logging.ClearProviders());
+        services.AddSerilog((provider, logger) =>
+        {
+            configure(logger);
+            logger.Enrich.WithNodeIdentity(provider.GetRequiredService<INodeIdentityProvider>());
+        });
+
+        if (registerLogCommands)
+        {
+            services.AddTransient<IConsoleCommand, LogLevelListConsoleCommand>();
+            services.AddTransient<IConsoleCommand, LogLevelGetConsoleCommand>();
+            services.AddTransient<IConsoleCommand, LogLevelSetConsoleCommand>();
+        }
+    }
+
+    private static void ConfigureLogger(LoggerConfiguration logger, IConfiguration configuration,
+        string[] exclusionPatterns, IConfiguration openTelemetryConfiguration)
+    {
+        logger.Filter.ByExcluding("RequestPath like '/health%'");
+        logger.Filter.ByExcluding("RequestPath like '/api/events/raw'");
+        logger.Filter.ByExcluding("StartsWith(@Message, 'Execution attempt. Source')");
+        foreach (var expression in exclusionPatterns ?? []) logger.Filter.ByExcluding(expression);
+        if (openTelemetryConfiguration is not null) WriteToOpenTelemetry(logger, openTelemetryConfiguration);
+        logger.ReadFrom.Configuration(configuration);
+        var level = Enum.TryParse<LogEventLevel>(configuration["Serilog:MinimumLevel:Default"], out var configuredLevel)
+            ? configuredLevel : LogEventLevel.Debug;
+        ConfigureLevelSwitch(logger, level);
+    }
+
+    private static void ConfigureLevelSwitch(LoggerConfiguration logger, LogEventLevel level)
+    {
+        var levelSwitch = new LoggingLevelSwitch(level);
+        LogLevelSwitchProvider.SetControlSwitch(levelSwitch);
+        logger.MinimumLevel.ControlledBy(levelSwitch);
+    }
+
+    private sealed class LoggingRegistration { }
 
     /// <summary>
     /// Adds an OpenTelemetry sink to the provided <see cref="LoggerConfiguration"/> when OTLP environment/configuration variables are present.

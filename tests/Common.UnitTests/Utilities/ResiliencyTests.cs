@@ -224,24 +224,26 @@ public class ResiliencyTests
         lastProgress.ProgressPercentage.ShouldBe(100);
     }
 
+    /// <summary>Reports a terminal timeout for work that cannot complete before cancellation.</summary>
+    /// <example><code>await tests.TimeoutHandler_EnforcesTimeout_ReportsProgress();</code></example>
     [Fact]
     public async Task TimeoutHandler_EnforcesTimeout_ReportsProgress()
     {
         // Arrange
-        var progress = new Progress<TimeoutHandlerProgress>(p => this.progressUpdates.Add(p));
-        var timeoutHandler = new TimeoutHandlerBuilder(TimeSpan.FromSeconds(0.1)) // Reduced timeout to 100ms
+        var progress = Substitute.For<IProgress<TimeoutHandlerProgress>>();
+        var sut = new TimeoutHandlerBuilder(TimeSpan.FromMilliseconds(100))
             .WithProgress(progress)
             .Build();
-        var cts = new CancellationTokenSource();
 
         // Act
-        await Assert.ThrowsAsync<TimeoutException>(() => timeoutHandler.ExecuteAsync(ct => this.SimulateWorkAsync(ct), cts.Token)); // Increased delay to 200ms
+        await Assert.ThrowsAsync<TimeoutException>(() => sut.ExecuteAsync<int>(async token =>
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, token);
+            return 42;
+        }));
 
         // Assert
-        this.progressUpdates.Count.ShouldBeGreaterThanOrEqualTo(1); // At least one update during timeout
-        this.progressUpdates.ShouldAllBe(p => p is TimeoutHandlerProgress);
-        var lastProgress = (TimeoutHandlerProgress)this.progressUpdates[^1];
-        lastProgress.Status.ShouldContain("timed out");
+        progress.Received().Report(Arg.Is<TimeoutHandlerProgress>(update => update.RemainingTime == TimeSpan.Zero && update.Status.Contains("timed out")));
     }
 
     //[Fact]

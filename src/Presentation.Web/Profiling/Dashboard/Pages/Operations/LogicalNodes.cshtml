@@ -1,0 +1,15 @@
+@using BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard
+@inherits RazorSlice<OperationProfilingDashboardModel>
+<option value="">All nodes</option>
+@foreach (var node in (Model.Groups?.Nodes ?? []).DistinctBy(node => node.NodeId).OrderBy(node => node.NodeId, StringComparer.Ordinal))
+{
+    <option value="@node.NodeId" selected="@(Model.Query.NodeId == node.NodeId)">@node.NodeId</option>
+}
+@if (Model.Query.NodeId is string selected && Model.Groups?.Nodes.Any(node => node.NodeId == selected) != true)
+{
+    <option value="@selected" selected>@selected</option>
+}
+@if (Model.Groups?.NodesTruncated == true)
+{
+    <option disabled>More nodes available; narrow the selection</option>
+}

@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+        <Compile Include="../Shared/Metrics/*.cs" Link="Metrics/Shared/%(Filename)%(Extension)" />
     <Compile Include="../Shared/Profiling/*.cs" Link="Utilities/Profiling/Shared/%(Filename)%(Extension)" />
   </ItemGroup>
 

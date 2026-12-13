@@ -50,26 +50,26 @@ public sealed record ProfilingDashboardClearRequest(bool Confirmed);
 
 /// <summary>Defines an exact two-snapshot comparison selection.</summary>
 /// <param name="SessionKey">The public session key.</param>
-/// <param name="NodeKey">The public node key.</param>
+/// <param name="RunKey">The public node key.</param>
 /// <param name="SnapshotAKey">The earlier public snapshot key.</param>
 /// <param name="SnapshotBKey">The later public snapshot key.</param>
 /// <example><code>var request = new ProfilingDashboardCompareRequest("sess0001", "node0001", "snap0001", "snap0002");</code></example>
 public sealed record ProfilingDashboardCompareRequest(
     string SessionKey,
-    string NodeKey,
+    string RunKey,
     string SnapshotAKey,
     string SnapshotBKey
 );
 
 /// <summary>Defines an unpersisted dashboard analysis selection.</summary>
 /// <param name="SessionKey">The public session key.</param>
-/// <param name="NodeKey">The public node key.</param>
+/// <param name="RunKey">The public node key.</param>
 /// <param name="SnapshotAKey">The optional earlier public snapshot key.</param>
 /// <param name="SnapshotBKey">The optional later public snapshot key.</param>
 /// <example><code>var request = new ProfilingDashboardAnalyzeRequest("sess0001", "node0001");</code></example>
 public sealed record ProfilingDashboardAnalyzeRequest(
     string SessionKey,
-    string NodeKey,
+    string RunKey,
     string SnapshotAKey = null,
     string SnapshotBKey = null
 );

@@ -40,7 +40,8 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
             RememberedViews = new Dictionary<string, string>
             {
                 ["explorer"] = DocumentStorageDashboardRoutes.Documents(options),
-                ["diagnostics"] = DocumentStorageDashboardRoutes.Documents(options) + "/diagnostics"
+                ["diagnostics"] = DocumentStorageDashboardRoutes.Documents(options) + "/diagnostics",
+                ["usage"] = DocumentStorageDashboardRoutes.Documents(options) + "/usage"
             },
             Card = GetCardAsync
         };

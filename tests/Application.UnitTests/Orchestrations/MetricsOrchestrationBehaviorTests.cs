@@ -26,13 +26,13 @@ public class MetricsOrchestrationBehaviorTests(ITestOutputHelper output) : Orche
         var result = await sut.ExecuteAsync(context, CancellationToken.None, () => Task.FromResult(OrchestrationOutcome.Continue()));
 
         result.Kind.ShouldBe(OrchestrationOutcomeKind.Continue);
-        recorder.CounterSum("orchestrations_activity_execute").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute.completed").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute_orderapproval_waitforapproval").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute_current").ShouldBe(0);
-        recorder.CounterSum("orchestrations_activity_execute_orderapproval_waitforapproval_current").ShouldBe(0);
-        recorder.HistogramCount("orchestrations_activity_execute_duration").ShouldBe(1);
-        recorder.HistogramCount("orchestrations_activity_execute_orderapproval_waitforapproval_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_completed").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_orderapproval_waitforapproval").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_current").ShouldBe(0);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_orderapproval_waitforapproval_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_orchestrations_activity_execute_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_orchestrations_activity_execute_orderapproval_waitforapproval_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -54,12 +54,12 @@ public class MetricsOrchestrationBehaviorTests(ITestOutputHelper output) : Orche
 
         await Should.ThrowAsync<InvalidOperationException>(() => sut.ExecuteAsync(context, CancellationToken.None, () => throw new InvalidOperationException("boom")));
 
-        recorder.CounterSum("orchestrations_activity_execute_failure").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute.completed").ShouldBe(0);
-        recorder.HistogramCount("orchestrations_activity_execute_duration").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute_orderapproval_waitforapproval_failure").ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute_current").ShouldBe(0);
-        recorder.CounterSum("orchestrations_activity_execute_orderapproval_waitforapproval_current").ShouldBe(0);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_completed").ShouldBe(0);
+        recorder.HistogramCount("bdk_orchestrations_activity_execute_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_orderapproval_waitforapproval_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_current").ShouldBe(0);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_orderapproval_waitforapproval_current").ShouldBe(0);
     }
     [Theory]
     [InlineData((OrchestrationOutcomeKind)(-1), "failed")]
@@ -78,11 +78,11 @@ public class MetricsOrchestrationBehaviorTests(ITestOutputHelper output) : Orche
 
         await sut.ExecuteAsync<MeasuredOrchestration, MeasuredData>(new MeasuredData { Outcome = outcome });
 
-        recorder.CounterSum("orchestrations_start").ShouldBe(1);
-        recorder.CounterSum("orchestrations_finish").ShouldBe(1);
-        recorder.CounterSum("orchestrations_finish." + status).ShouldBe(1);
-        recorder.CounterSum("orchestrations_activity_execute.completed").ShouldBe(status == "failed" ? 0 : 1);
-        recorder.HistogramCount("orchestrations_instance_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_start").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_finish").ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_finish_" + status).ShouldBe(1);
+        recorder.CounterSum("bdk_orchestrations_activity_execute_completed").ShouldBe(status == "failed" ? 0 : 1);
+        recorder.HistogramCount("bdk_orchestrations_instance_duration").ShouldBe(1);
     }
 
     private sealed class MeasuredData : IOrchestrationData

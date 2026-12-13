@@ -106,11 +106,12 @@ public class CoreModule : WebModuleBase
                 .UseLogger() /*.UseSimpleLogger()*/)
             .WithDbContextFactory()
             .WithHealthCheck()
+            .WithDatabaseMetrics(configuration?.GetSection("DatabaseMetrics"))
+            .WithInstanceMetrics(configuration?.GetSection("InstanceMetrics"))
             .WithDatabaseCreatorService(o => o
                 .Enabled(environment.IsLocalDevelopment())
                 .HaltOnFailure()
-                .DeleteOnStartup(environment
-                    .IsLocalDevelopment())) // Warning: This will delete the database on startup in local development environment so it can be recreated with fresh schema and seed data
+                .DeleteOnStartup(false)) // Preserve durable measurements and existing data across development restarts.
             .WithOutboxDomainEventService(o => o
                 .AutoArchiveAfter(TimeSpan.FromHours(1))
                 .ProcessingModeImmediate()

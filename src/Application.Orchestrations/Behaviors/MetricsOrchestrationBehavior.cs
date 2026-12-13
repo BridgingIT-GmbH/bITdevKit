@@ -35,14 +35,14 @@ public class MetricsOrchestrationBehavior(IMetricsService metricsService = null)
             return await next().AnyContext();
         }
 
-        var executeSeries = Metrics.Series("orchestrations_activity_execute");
+        var executeSeries = Metrics.Series("bdk_orchestrations_activity_execute");
         var typedExecuteSeries = Metrics.Series(
-            "orchestrations_activity_execute",
+            "bdk_orchestrations_activity_execute",
             context.OrchestrationName,
             context.ActivityName);
         var currentExecuteSeries = Metrics.CurrentSeries(executeSeries);
         var currentTypedExecuteSeries = Metrics.CurrentSeries(typedExecuteSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(executeSeries);
         metricsService.AddCounter(typedExecuteSeries);
@@ -52,8 +52,8 @@ public class MetricsOrchestrationBehavior(IMetricsService metricsService = null)
         try
         {
             var outcome = await next().AnyContext();
-            metricsService.AddCounter(executeSeries + ".completed");
-            metricsService.AddCounter(typedExecuteSeries + ".completed");
+            metricsService.AddCounter(executeSeries + "_completed");
+            metricsService.AddCounter(typedExecuteSeries + "_completed");
             return outcome;
         }
         catch

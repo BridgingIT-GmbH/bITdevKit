@@ -31,25 +31,32 @@ public sealed record OperationProfilingDashboardModel
     /// <summary>Gets ranked groups with complete retained counts.</summary>
     /// <example><code>var groups = model.Groups;</code></example>
     public OperationProfilingGroupPage Groups { get; init; }
+
     /// <summary>Gets an exactly looked-up occurrence, or null when not retained.</summary>
     /// <example><code>var record = model.Record;</code></example>
     public OperationProfilingRecord Record { get; init; }
+
     /// <summary>Gets independent Runtime coverage.</summary>
     /// <example><code>var coverage = model.Overlay;</code></example>
     public OperationProfilingRuntimeOverlay Overlay { get; init; }
+
     /// <summary>Gets the serving node's capture and persistence counters.</summary>
-    /// <example><code>var node = model.Health?.CountersNodeId;</code></example>
+    /// <example><code>var node = model.Health?.CountersRunId;</code></example>
     public OperationProfilingHealth Health { get; init; }
+
     /// <summary>Gets this view's refresh UTC, distinct from publication UTC.</summary>
     /// <example><code>var refreshed = model.RefreshedUtc;</code></example>
     [System.Text.Json.Serialization.JsonConverter(typeof(ProfilingUtcJsonConverter))]
     public DateTimeOffset RefreshedUtc { get; init; }
+
     /// <summary>Gets whether the Requests adapter fixes HTTP kind.</summary>
     /// <example><code>var requests = model.RequestsOnly;</code></example>
     public bool RequestsOnly { get; init; }
+
     /// <summary>Gets a safe unavailable or validation message for HTML rendering.</summary>
     /// <example><code>var error = model.Error;</code></example>
     public string Error { get; init; }
+
     /// <summary>Gets the consistent HTTP status for an unavailable view.</summary>
     /// <example><code>context.Response.StatusCode = model.StatusCode;</code></example>
     public int StatusCode { get; init; } = 200;
@@ -151,6 +158,7 @@ public sealed class OperationProfilingViewModelBuilder(IOperationProfilingQueryS
             "NOTIFIER" or "NOTIFIERHANDLER" => "notifier:",
             _ => null,
         };
+
         var name = key;
         if (prefix is not null && key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
         {
@@ -216,5 +224,6 @@ public sealed class OperationProfilingViewModelBuilder(IOperationProfilingQueryS
     };
 
     private DateTimeOffset Now() { try { return (clock ?? TimeProvider.System).GetUtcNow().ToUniversalTime(); } catch (Exception) { return DateTimeOffset.UtcNow; } }
+
     private OperationProfilingDashboardModel Unavailable(OperationProfilingQuery query, bool requestsOnly) => new() { Query = query, RequestsOnly = requestsOnly, Error = "Profiling is not registered in this host.", StatusCode = 503, RefreshedUtc = this.Now() };
 }

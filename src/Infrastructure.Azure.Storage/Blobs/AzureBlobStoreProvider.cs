@@ -164,7 +164,9 @@ public partial class AzureBlobStoreProvider : IBlobStoreProvider, IBlobStoreRete
             return Result<StoredBlobInfo>.Failure(validation);
         }
 
-        var metadataResult = ToMetadata(upload.Properties, upload.TransformMetadata);
+        var transforms = upload.TransformMetadata?.Clone() ?? new PropertyBag();
+        if (upload.OriginalLength.HasValue) transforms[BlobBehaviorTransform.OriginalLengthKey] = upload.OriginalLength.Value;
+        var metadataResult = ToMetadata(upload.Properties, transforms);
         if (metadataResult.IsFailure)
         {
             return Result<StoredBlobInfo>.Failure(metadataResult);
@@ -575,6 +577,7 @@ public partial class AzureBlobStoreProvider : IBlobStoreProvider, IBlobStoreRete
     {
         Key = properties.Key,
         Length = properties.Length,
+        OriginalLength = BlobBehaviorTransform.ReadOriginalLength(ReadBag(properties.Metadata, TransformsMetadataKey)) ?? properties.Length,
         ContentType = string.IsNullOrWhiteSpace(properties.HttpHeaders?.ContentType)
             ? null
             : ContentTypeExtensions.FromMimeType(properties.HttpHeaders.ContentType),

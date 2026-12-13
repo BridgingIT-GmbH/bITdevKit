@@ -37,124 +37,135 @@ public interface IMetricsSnapshotService
 /// var messaging = snapshot.Features["messaging"];
 /// </code>
 /// </example>
-public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
+public partial class MetricsSnapshotService : IMetricsSnapshotService, IMetricsStorageSource, IClearableMetricsSnapshotService, IDisposable
 {
     private static readonly HashSet<string> BaseSuccessSeries =
     [
-        "messaging_publish",
-        "messaging_handle",
-        "domainevents_create",
-        "requester_send",
-        "requester_handle",
-        "notifier_publish",
-        "notifier_handle",
-        "queueing_enqueue",
-        "queueing_handle",
-        "repositories_read",
-        "repositories_write",
-        "repositories_delete",
-        "activeentity_read",
-        "activeentity_write",
-        "activeentity_delete",
-        "jobscheduling_execute",
-        "jobs_executions_completed",
-        "jobs_occurrences_materialized",
-        "jobs_events_accepted",
-        "orchestrations_activity_execute",
-        "orchestrations_finish",
-        "composition_interception_operations",
-        "blobstorage_operations",
-        "filestorage_operations",
-        "document.operations",
-        "bdk.storage.permalinks.operations",
-        "bdk.storage.permalinks.downloads",
-        "bdk.storage.permalinks.sync.events"
+        "bdk_messaging_publish",
+        "bdk_messaging_handle",
+        "bdk_domainevents_create",
+        "bdk_requester_send",
+        "bdk_requester_handle",
+        "bdk_notifier_publish",
+        "bdk_notifier_handle",
+        "bdk_queueing_enqueue",
+        "bdk_queueing_handle",
+        "bdk_repositories_read",
+        "bdk_repositories_write",
+        "bdk_repositories_delete",
+        "bdk_activeentity_read",
+        "bdk_activeentity_write",
+        "bdk_activeentity_delete",
+        "bdk_jobscheduling_execute",
+        "bdk_jobs_executions_completed",
+        "bdk_jobs_occurrences_materialized",
+        "bdk_jobs_events_accepted",
+        "bdk_orchestrations_activity_execute",
+        "bdk_orchestrations_finish",
+        "bdk_composition_interception_operations",
+        "bdk_blobstorage_operations",
+        "bdk_filestorage_operations",
+        "bdk_documentstorage_operations",
+        "bdk_storagepermalinks_operations",
+        "bdk_storagepermalinks_downloads",
+        "bdk_storagepermalinks_sync_events"
     ];
 
     private static readonly HashSet<string> BaseFailureSeries =
     [
-        "messaging_publish_failure",
-        "messaging_handle_failure",
-        "requester_send_failure",
-        "requester_handle_failure",
-        "notifier_publish_failure",
-        "notifier_handle_failure",
-        "queueing_enqueue_failure",
-        "queueing_handle_failure",
-        "repositories_read_failure",
-        "repositories_write_failure",
-        "repositories_delete_failure",
-        "activeentity_read_failure",
-        "activeentity_write_failure",
-        "activeentity_delete_failure",
-        "jobscheduling_execute_failure",
-        "jobs_executions_failed",
-        "jobs_executions_retried",
-        "jobs_executions_timedout",
-        "jobs_executions_cancelled",
-        "jobs_executions_interrupted",
-        "orchestrations_activity_execute_failure",
-        "orchestrations_finish_failure",
-        "composition_interception_operation_failures",
-        "blobstorage_operation_failures",
-        "filestorage_operation_failures",
-        "document.operation.failures"
+        "bdk_messaging_publish_failure",
+        "bdk_messaging_handle_failure",
+        "bdk_requester_send_failure",
+        "bdk_requester_handle_failure",
+        "bdk_notifier_publish_failure",
+        "bdk_notifier_handle_failure",
+        "bdk_queueing_enqueue_failure",
+        "bdk_queueing_handle_failure",
+        "bdk_repositories_read_failure",
+        "bdk_repositories_write_failure",
+        "bdk_repositories_delete_failure",
+        "bdk_activeentity_read_failure",
+        "bdk_activeentity_write_failure",
+        "bdk_activeentity_delete_failure",
+        "bdk_jobscheduling_execute_failure",
+        "bdk_jobs_executions_failed",
+        "bdk_jobs_executions_retried",
+        "bdk_jobs_executions_timedout",
+        "bdk_jobs_executions_cancelled",
+        "bdk_jobs_executions_interrupted",
+        "bdk_orchestrations_activity_execute_failure",
+        "bdk_orchestrations_finish_failure",
+        "bdk_composition_interception_operation_failures",
+        "bdk_blobstorage_operation_failures",
+        "bdk_filestorage_operation_failures",
+        "bdk_documentstorage_operation_failures"
     ];
 
     private static readonly HashSet<string> BaseCurrentSeries =
     [
-        "messaging_publish_current",
-        "messaging_handle_current",
-        "requester_send_current",
-        "requester_handle_current",
-        "notifier_publish_current",
-        "notifier_handle_current",
-        "queueing_enqueue_current",
-        "queueing_handle_current",
-        "repositories_read_current",
-        "repositories_write_current",
-        "repositories_delete_current",
-        "jobscheduling_execute_current",
-        "jobs_executions_active",
-        "orchestrations_activity_execute_current",
-        "composition_interception_operations_current",
-        "blobstorage_uploads_active",
-        "blobstorage_uploads_queued",
-        "bdk.storage.permalinks.sync.queue.depth"
+        "bdk_messaging_publish_current",
+        "bdk_messaging_handle_current",
+        "bdk_requester_send_current",
+        "bdk_requester_handle_current",
+        "bdk_notifier_publish_current",
+        "bdk_notifier_handle_current",
+        "bdk_queueing_enqueue_current",
+        "bdk_queueing_handle_current",
+        "bdk_repositories_read_current",
+        "bdk_repositories_write_current",
+        "bdk_repositories_delete_current",
+        "bdk_jobscheduling_execute_current",
+        "bdk_jobs_executions_active",
+        "bdk_orchestrations_activity_execute_current",
+        "bdk_composition_interception_operations_current",
+        "bdk_blobstorage_uploads_active",
+        "bdk_blobstorage_uploads_queued",
+        "bdk_storagepermalinks_sync_queue_depth"
     ];
 
+    private readonly IMetricsControl control;
+    private readonly MetricsResourceCoordinator resources;
     private readonly MeterListener listener = new();
-    private readonly ConcurrentDictionary<string, double> counters = new(StringComparer.Ordinal);
+    private MetricAccumulators accumulators = new();
+    private long accumulationVersion;
+    private readonly ConcurrentDictionary<string, double> currentCounters = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, double> gauges = new(StringComparer.Ordinal);
-    private readonly ConcurrentDictionary<string, HistogramAccumulator> histograms = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, string> units = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, MetricInstrumentKind> instruments = new(StringComparer.Ordinal);
     private readonly DateTimeOffset processStartedAtUtc = new(Process.GetCurrentProcess().StartTime.ToUniversalTime());
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MetricsSnapshotService"/> class.
+    /// Starts an application-metrics listener with local collection controls and cached shared-resource authority.
     /// </summary>
-    public MetricsSnapshotService()
+    /// <param name="control">Optional shared runtime collection controls.</param>
+    /// <param name="resources">The cached collector authority used to fence shared gauge observations.</param>
+    /// <example><code>using var snapshots = new MetricsSnapshotService(control);</code></example>
+    public MetricsSnapshotService(IMetricsControl control = null, MetricsResourceCoordinator resources = null)
     {
+        this.control = control;
+        this.resources = resources;
         this.listener.InstrumentPublished = (instrument, listener) =>
         {
-            if (!string.Equals(instrument.Meter.Name, BridgingIT.DevKit.Common.Metrics.MeterName, StringComparison.Ordinal))
+            if (!string.Equals(instrument.Meter.Name, BridgingIT.DevKit.Common.Metrics.MeterName, StringComparison.Ordinal)
+                || DatabaseMetricCatalog.IsInstrument(instrument.Name))
             {
                 return;
             }
 
             this.instruments[instrument.Name] = GetInstrumentKind(instrument);
             this.units[instrument.Name] = instrument.Unit ?? string.Empty;
+            // Typed usage snapshots have their own durable source. Do not invoke gauge callbacks whose values we discard.
+            if (IsStorageUsageSeries(instrument.Name)) return;
             listener.EnableMeasurementEvents(instrument);
         };
 
-        this.listener.SetMeasurementEventCallback<byte>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<short>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<int>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<long>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<float>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<double>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement));
-        this.listener.SetMeasurementEventCallback<decimal>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, (double)measurement));
+        this.listener.SetMeasurementEventCallback<byte>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<short>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<int>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<long>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<float>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<double>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, measurement, tags));
+        this.listener.SetMeasurementEventCallback<decimal>((instrument, measurement, tags, state) => this.RecordMeasurement(instrument, (double)measurement, tags));
         this.listener.Start();
     }
 
@@ -162,17 +173,19 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
     public MetricsSnapshotModel GetSnapshot()
     {
         this.CollectObservableInstruments();
+        var current = Volatile.Read(ref this.accumulators);
 
         var capturedAtUtc = DateTimeOffset.UtcNow;
         var snapshot = new MetricsSnapshotModel
         {
             CapturedAtUtc = capturedAtUtc,
             Meter = BridgingIT.DevKit.Common.Metrics.MeterName,
+            AccumulationVersion = Interlocked.Read(ref this.accumulationVersion),
             ProcessStartedAtUtc = this.processStartedAtUtc,
             UptimeSeconds = Math.Max(0, (capturedAtUtc - this.processStartedAtUtc).TotalSeconds)
         };
 
-        foreach (var pair in this.counters.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+        foreach (var pair in current.Counters.Concat(this.currentCounters).OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             var featureName = GetFeatureName(pair.Key);
             if (featureName is null)
@@ -203,7 +216,7 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             feature.Current[pair.Key] = pair.Value;
         }
 
-        foreach (var pair in this.histograms.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+        foreach (var pair in current.Histograms.OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             var featureName = GetFeatureName(pair.Key);
             if (featureName is null)
@@ -215,6 +228,7 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             var value = pair.Value.GetSnapshot();
             var unit = this.units.GetValueOrDefault(pair.Key, string.Empty);
             var multiplier = unit switch { "s" => 1000d, "ms" => 1d, "us" or "µs" => .001d, "ns" => .000001d, _ => 0d };
+
             var target = multiplier > 0 ? feature.Durations : feature.Histograms;
             target[pair.Key] = new BdkHistogramSnapshotModel
             {
@@ -226,6 +240,11 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             };
         }
 
+        return CompleteSnapshot(snapshot);
+    }
+
+    private static MetricsSnapshotModel CompleteSnapshot(MetricsSnapshotModel snapshot, bool preserveCurrentTotals = false)
+    {
         foreach (var feature in snapshot.Features.Values)
         {
             feature.SuccessTotal = feature.Counters
@@ -234,7 +253,7 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             feature.FailureTotal = feature.Counters
                 .Where(pair => BaseFailureSeries.Contains(pair.Key))
                 .Sum(pair => pair.Value);
-            feature.CurrentTotal = feature.Current
+            if (!preserveCurrentTotals) feature.CurrentTotal = feature.Current
                 .Where(pair => BaseCurrentSeries.Contains(pair.Key))
                 .Sum(pair => pair.Value);
             feature.TopThroughput = feature.Counters
@@ -298,9 +317,18 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             .ThenBy(model => model.Name, StringComparer.Ordinal)
             .Take(10)
             .ToList();
-        snapshot.AvailableMetrics = this.BuildAvailableMetrics(snapshot.Features);
+        snapshot.AvailableMetrics = BuildAvailableMetrics(snapshot.Features);
 
         return snapshot;
+    }
+
+    /// <summary>Discards accumulated counters and histograms while preserving live gauges and active-work counters.</summary>
+    /// <example><code>snapshotService.Clear();</code></example>
+    public void Clear()
+    {
+        Interlocked.Exchange(ref this.accumulators, new MetricAccumulators());
+        this.gauges.Clear(); this.ownedGauges.Clear();
+        Interlocked.Increment(ref this.accumulationVersion);
     }
 
     /// <summary>
@@ -316,96 +344,14 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
         if (!features.TryGetValue(featureName, out var feature))
         {
             feature = new BdkFeatureSnapshotModel { Name = featureName };
+
             features[featureName] = feature;
         }
 
         return feature;
     }
 
-    private static string GetFeatureName(string series)
-    {
-        if (series.StartsWith("messages_", StringComparison.Ordinal) || series.StartsWith("messaging_", StringComparison.Ordinal))
-        {
-            return "messaging";
-        }
-
-        if (series.StartsWith("domainevents_", StringComparison.Ordinal))
-        {
-            return "domain";
-        }
-
-        if (series.StartsWith("requester_", StringComparison.Ordinal))
-        {
-            return "requester";
-        }
-
-        if (series.StartsWith("notifier_", StringComparison.Ordinal))
-        {
-            return "notifier";
-        }
-
-        if (series.StartsWith("queueing_", StringComparison.Ordinal))
-        {
-            return "queueing";
-        }
-
-        if (series.StartsWith("broadcasting_", StringComparison.Ordinal))
-        {
-            return "broadcasting";
-        }
-
-        if (series.StartsWith("repositories_", StringComparison.Ordinal))
-        {
-            return "repositories";
-        }
-
-        if (series.StartsWith("activeentity_", StringComparison.Ordinal))
-        {
-            return "activeentity";
-        }
-
-        if (series.StartsWith("jobscheduling_", StringComparison.Ordinal))
-        {
-            return "jobscheduling";
-        }
-
-        if (series.StartsWith("jobs_", StringComparison.Ordinal))
-        {
-            return "jobs";
-        }
-
-        if (series.StartsWith("orchestrations_", StringComparison.Ordinal))
-        {
-            return "orchestrations";
-        }
-
-        if (series.StartsWith("composition_", StringComparison.Ordinal))
-        {
-            return "composition";
-        }
-
-        if (series.StartsWith("blobstorage_", StringComparison.Ordinal))
-        {
-            return "blobstorage";
-        }
-
-        if (series.StartsWith("filestorage_", StringComparison.Ordinal))
-        {
-            return "filestorage";
-        }
-
-        if (series.StartsWith("document.", StringComparison.Ordinal))
-        {
-            return "documentstorage";
-        }
-
-        if (series.StartsWith("bdk.storage.permalinks.", StringComparison.Ordinal))
-        {
-            return "storagepermalinks";
-        }
-
-        return null;
-    }
+    private static string GetFeatureName(string series) => MetricsFeatureNames.Resolve(series);
 
     private static MetricInstrumentKind GetInstrumentKind(Instrument instrument)
     {
@@ -432,24 +378,18 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
 
     private static bool IsCurrentSeries(string series) =>
         series.EndsWith("_current", StringComparison.Ordinal) ||
-        series.EndsWith(".active", StringComparison.Ordinal);
+        series.EndsWith("_active", StringComparison.Ordinal);
 
     private static bool IsFailureSeries(string series) =>
         series.EndsWith("_failure", StringComparison.Ordinal) ||
         series.EndsWith("_failures", StringComparison.Ordinal) ||
-        series.EndsWith(".failed", StringComparison.Ordinal) ||
-        series.EndsWith(".failures", StringComparison.Ordinal) ||
-        series.EndsWith(".retried", StringComparison.Ordinal) ||
-        series.EndsWith(".timedout", StringComparison.Ordinal) ||
-        series.EndsWith(".cancelled", StringComparison.Ordinal) ||
-        series.EndsWith(".interrupted", StringComparison.Ordinal) ||
         series.EndsWith("_failed", StringComparison.Ordinal) ||
         series.EndsWith("_retried", StringComparison.Ordinal) ||
         series.EndsWith("_timedout", StringComparison.Ordinal) ||
         series.EndsWith("_cancelled", StringComparison.Ordinal) ||
         series.EndsWith("_interrupted", StringComparison.Ordinal);
 
-    private List<BdkMetricDescriptorModel> BuildAvailableMetrics(Dictionary<string, BdkFeatureSnapshotModel> features)
+    private static List<BdkMetricDescriptorModel> BuildAvailableMetrics(Dictionary<string, BdkFeatureSnapshotModel> features)
     {
         return features
             .OrderBy(pair => pair.Key, StringComparer.Ordinal)
@@ -465,32 +405,77 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
             .ToList();
     }
 
-    private void RecordMeasurement<T>(Instrument instrument, T measurement)
+    private static bool IsStorageUsageSeries(string name) =>
+        name.StartsWith("bdk_filestorage_usage_", StringComparison.Ordinal) ||
+        name.StartsWith("bdk_blobstorage_usage_", StringComparison.Ordinal) ||
+        name.StartsWith("bdk_documentstorage_usage_", StringComparison.Ordinal);
+
+    private void RecordMeasurement<T>(Instrument instrument, T measurement, ReadOnlySpan<KeyValuePair<string, object>> tags)
         where T : struct, IConvertible
     {
+        if (DatabaseMetricCatalog.IsInstrument(instrument.Name)) return;
+        if (IsStorageUsageSeries(instrument.Name))
+        {
+            var feature = false;
+            foreach (var tag in tags)
+            {
+                if (tag.Key == "scope_kind" && tag.Value is "feature") feature = true;
+            }
+
+            if (!feature) return;
+        }
+
         if (!this.instruments.TryGetValue(instrument.Name, out var kind))
         {
             return;
         }
 
+        if (this.control?.IsCollectionEnabled == false && kind != MetricInstrumentKind.UpDownCounter) return;
         var numericValue = Convert.ToDouble(measurement);
+        if (!double.IsFinite(numericValue)) return;
         if (kind == MetricInstrumentKind.ObservableGauge)
         {
+            string resource = null, token = null; long fence = 0, generation = 0;
+            foreach (var tag in tags)
+            {
+                if (tag.Key == "resource_id") resource = tag.Value as string;
+                else if (tag.Key == "resource_lease_token") token = tag.Value as string;
+                else if (tag.Key == "resource_lease_fence" && tag.Value is long f) fence = f;
+                else if (tag.Key == "metrics_generation" && tag.Value is long g) generation = g;
+            }
+
+            if (resource is not null)
+            {
+                // Typed usage captures preserve the real measurement time, rather than the Meter poll time.
+                if (instrument.Name.Contains("storage_usage_", StringComparison.Ordinal)) return;
+                if (MetricsStorageIdentity.IsKey(resource) && Guid.TryParseExact(token, "N", out var parsed) && fence > 0 && generation > 0)
+                    this.ownedGauges[(resource, instrument.Name)] = new(resource, parsed, fence, generation, DateTimeOffset.UtcNow, new(instrument.Name, (int)kind, instrument.Unit ?? "", 0, numericValue, 0));
+                return;
+            }
+
             this.gauges[instrument.Name] = numericValue;
             return;
         }
 
-        if (kind == MetricInstrumentKind.Histogram)
+        if (kind == MetricInstrumentKind.UpDownCounter)
         {
-            this.histograms.GetOrAdd(instrument.Name, _ => new HistogramAccumulator()).Add(numericValue);
+            this.currentCounters.AddOrUpdate(instrument.Name, numericValue, (_, current) => current + numericValue);
             return;
         }
 
-        this.counters.AddOrUpdate(instrument.Name, numericValue, (_, current) => current + numericValue);
+        var retained = Volatile.Read(ref this.accumulators);
+        if (kind == MetricInstrumentKind.Histogram)
+        {
+            retained.Histograms.GetOrAdd(instrument.Name, _ => new HistogramAccumulator()).Add(numericValue);
+            return;
+        }
+
+        retained.Counters.AddOrUpdate(instrument.Name, numericValue, (_, current) => current + numericValue);
     }
 
     private void CollectObservableInstruments()
     {
+        if (this.control?.IsCollectionEnabled == false) return;
         try
         {
             this.listener.RecordObservableInstruments();
@@ -512,6 +497,12 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
         ObservableGauge
     }
 
+    private sealed class MetricAccumulators
+    {
+        public readonly ConcurrentDictionary<string, double> Counters = new(StringComparer.Ordinal);
+        public readonly ConcurrentDictionary<string, HistogramAccumulator> Histograms = new(StringComparer.Ordinal);
+    }
+
     private sealed class HistogramAccumulator
     {
         private readonly Lock syncLock = new();
@@ -529,6 +520,18 @@ public class MetricsSnapshotService : IMetricsSnapshotService, IDisposable
                 {
                     this.max = value;
                 }
+            }
+        }
+
+        /// <summary>Merges a prior aggregate without replaying individual observations.</summary>
+        /// <example><code>histogram.Restore(2, 45, 30);</code></example>
+        public void Restore(long count, double sum, double max)
+        {
+            lock (this.syncLock)
+            {
+                this.max = this.count == 0 ? max : Math.Max(this.max, max);
+                this.count += count;
+                this.sum += sum;
             }
         }
 

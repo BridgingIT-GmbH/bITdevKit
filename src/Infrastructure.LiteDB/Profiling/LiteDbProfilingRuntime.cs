@@ -37,11 +37,11 @@ public sealed partial class LiteDbProfilingStorageProvider
         private readonly Dictionary<Guid, ProfilingNode> nodes = [];
         private readonly Dictionary<NodeCorrelationKey, Guid> nodeCorrelations = [];
         private readonly Dictionary<
-            (Guid SessionId, Guid NodeId),
+            (Guid SessionId, Guid RunId),
             RuntimeProfilingNodeParticipation
         > participations = [];
         private readonly Dictionary<
-            (Guid SessionId, Guid NodeId),
+            (Guid SessionId, Guid RunId),
             RuntimeProfilingContext
         > runtimeContexts = [];
         private readonly Dictionary<Guid, RuntimeProfilingSnapshot> snapshots = [];
@@ -90,20 +90,20 @@ public sealed partial class LiteDbProfilingStorageProvider
         {
             lock (this.sync)
             {
-                if (operationReferenced || this.participations.Values.Any(value => value.NodeId == id)
-                    || this.runtimeContexts.Values.Any(value => value.NodeId == id) || this.snapshots.Values.Any(value => value.NodeId == id)
-                    || this.segments.Values.Any(value => value.NodeId == id) || this.markers.Values.Any(value => value.NodeId == id)
-                    || this.metricObservations.Values.Any(value => value.NodeId == id))
+                if (operationReferenced || this.participations.Values.Any(value => value.RunId == id)
+                    || this.runtimeContexts.Values.Any(value => value.RunId == id) || this.snapshots.Values.Any(value => value.RunId == id)
+                    || this.segments.Values.Any(value => value.RunId == id) || this.markers.Values.Any(value => value.RunId == id)
+                    || this.metricObservations.Values.Any(value => value.RunId == id))
                 {
                     return;
                 }
 
                 this.nodes.Remove(id);
-                RemoveValuesWhere(this.nodeCorrelations, nodeId => nodeId == id);
+                RemoveValuesWhere(this.nodeCorrelations, runId => runId == id);
             }
         }
 
-        private static bool SameProcess(ProfilingNode left, ProfilingNode right) => left.Identity == right.Identity
+        private static bool SameProcess(ProfilingNode left, ProfilingNode right) => left.Identity == right.Identity && left.NodeId == right.NodeId
             && left.HostName == right.HostName && left.ProcessId == right.ProcessId && left.ProcessStartedUtc == right.ProcessStartedUtc
             && left.ApplicationVersion == right.ApplicationVersion && left.DisplayName == right.DisplayName;
 
@@ -317,6 +317,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     Note = NormalizeOptional(metadata.Note),
                     IsPinned = metadata.IsPinned,
                 };
+
                 this.StoreSession(updated);
 
                 return Success(Clone(updated));
@@ -371,6 +372,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     State = nextState,
                     CompletedUtc = IsTerminal(nextState) ? transitionedUtc : session.CompletedUtc,
                 };
+
                 this.StoreSession(updated);
 
                 return Success(Clone(updated));
@@ -390,7 +392,7 @@ public sealed partial class LiteDbProfilingStorageProvider
         }
 
         /// <inheritdoc />
-        public Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+        public Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
             RuntimeProfilingNodeCorrelation correlation,
             ProfilingNode proposedNode,
             CancellationToken cancellationToken = default
@@ -418,6 +420,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 if (this.nodes.TryGetValue(proposedNode.Identity.Id, out var operationNode) && operationNode.Correlation is null && SameProcess(operationNode, proposedNode))
                 {
                     var attached = operationNode with { Correlation = correlation };
+
                     this.nodes[attached.Identity.Id] = attached;
                     this.nodeCorrelations.Add(correlationKey, attached.Identity.Id);
                     return Success(Clone(attached));
@@ -459,8 +462,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var validation = this.ValidateSessionNodeRecord(
                     participation?.SessionId ?? Guid.Empty,
                     participation?.SessionKey,
-                    participation?.NodeId ?? Guid.Empty,
-                    participation?.NodeKey
+                    participation?.RunId ?? Guid.Empty,
+                    participation?.RunKey
                 );
                 if (validation is not null)
                 {
@@ -478,7 +481,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     );
                 }
 
-                var key = (participation.SessionId, participation.NodeId);
+                var key = (participation.SessionId, participation.RunId);
                 if (this.participations.TryGetValue(key, out var existing))
                 {
                     if (
@@ -517,15 +520,15 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var validation = this.ValidateSessionNodeRecord(
                     context?.SessionId ?? Guid.Empty,
                     context?.SessionKey,
-                    context?.NodeId ?? Guid.Empty,
-                    context?.NodeKey
+                    context?.RunId ?? Guid.Empty,
+                    context?.RunKey
                 );
                 if (validation is not null)
                 {
                     return Failure<RuntimeProfilingContext>(validation);
                 }
 
-                var key = (context.SessionId, context.NodeId);
+                var key = (context.SessionId, context.RunId);
                 if (this.runtimeContexts.TryGetValue(key, out var existing))
                 {
                     return existing == context
@@ -556,8 +559,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var validation = this.ValidateSessionNodeRecord(
                     snapshot?.SessionId ?? Guid.Empty,
                     snapshot?.SessionKey,
-                    snapshot?.NodeId ?? Guid.Empty,
-                    snapshot?.NodeKey
+                    snapshot?.RunId ?? Guid.Empty,
+                    snapshot?.RunKey
                 );
                 if (validation is not null)
                 {
@@ -593,7 +596,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     this.snapshotKeys.ContainsKey(snapshot.Identity.Key)
                     || this.snapshots.Values.Any(x =>
                         x.SessionId == snapshot.SessionId
-                        && x.NodeId == snapshot.NodeId
+                        && x.RunId == snapshot.RunId
                         && x.Sequence == snapshot.Sequence
                     )
                 )
@@ -623,7 +626,7 @@ public sealed partial class LiteDbProfilingStorageProvider
             {
                 if (marker is not null && marker.Scope == ProfilingMarkerScope.Node)
                 {
-                    var referenceError = this.ValidateSessionNodeRecord(marker.SessionId, marker.SessionKey, marker.NodeId ?? Guid.Empty, marker.NodeKey);
+                    var referenceError = this.ValidateSessionNodeRecord(marker.SessionId, marker.SessionKey, marker.RunId ?? Guid.Empty, marker.RunKey);
                     if (referenceError is not null)
                     {
                         return Failure<ProfilingMarker>(referenceError);
@@ -664,12 +667,13 @@ public sealed partial class LiteDbProfilingStorageProvider
                 }
 
                 if (!Enum.IsDefined(marker.Scope) || string.IsNullOrWhiteSpace(marker.Kind) || marker.Kind.Length > 128
-                    || marker.Scope == ProfilingMarkerScope.Session && (marker.NodeId is not null || marker.NodeKey is not null))
+                    || marker.Scope == ProfilingMarkerScope.Session && (marker.RunId is not null || marker.RunKey is not null))
                 {
                     return Failure<ProfilingMarker>(new ProfilingValidationError("A bounded marker kind and valid scope are required."));
                 }
 
                 var normalized = marker with { Name = marker.Name.Trim() };
+
                 return this.AddImmutable(this.markers, normalized.Id, normalized, "marker");
             }
         }
@@ -687,8 +691,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var validation = this.ValidateSessionNodeRecord(
                     segment?.SessionId ?? Guid.Empty,
                     segment?.SessionKey,
-                    segment?.NodeId ?? Guid.Empty,
-                    segment?.NodeKey
+                    segment?.RunId ?? Guid.Empty,
+                    segment?.RunKey
                 );
                 if (validation is not null)
                 {
@@ -707,7 +711,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     if (
                         !this.segments.TryGetValue(parentId, out var parent)
                         || parent.SessionId != segment.SessionId
-                        || parent.NodeId != segment.NodeId
+                        || parent.RunId != segment.RunId
                     )
                     {
                         return Failure<ProfilingSegment>(
@@ -749,7 +753,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     existing.Outcome != null
                     || normalized.Outcome == null
                     || existing.SessionId != normalized.SessionId
-                    || existing.NodeId != normalized.NodeId
+                    || existing.RunId != normalized.RunId
                     || existing.StartedUtc != normalized.StartedUtc
                     || !string.Equals(existing.Name, normalized.Name, StringComparison.Ordinal)
                     || normalized.EndedUtc < normalized.StartedUtc
@@ -781,8 +785,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var validation = this.ValidateSessionNodeRecord(
                     observation?.SessionId ?? Guid.Empty,
                     observation?.SessionKey,
-                    observation?.NodeId ?? Guid.Empty,
-                    observation?.NodeKey
+                    observation?.RunId ?? Guid.Empty,
+                    observation?.RunKey
                 );
                 if (validation is not null)
                 {
@@ -807,7 +811,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     && (
                         !this.segments.TryGetValue(segmentId, out var segment)
                         || segment.SessionId != observation.SessionId
-                        || segment.NodeId != observation.NodeId
+                        || segment.RunId != observation.RunId
                     )
                 )
                 {
@@ -823,6 +827,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     MetricIdentifier = observation.MetricIdentifier.Trim(),
                     Unit = NormalizeOptional(observation.Unit),
                 };
+
                 return this.AddImmutable(
                     this.metricObservations,
                     normalized.Id,
@@ -852,10 +857,10 @@ public sealed partial class LiteDbProfilingStorageProvider
                 var sessionId = session.Identity.Id;
                 var sessionParticipations = this
                     .participations.Values.Where(x => x.SessionId == sessionId)
-                    .OrderBy(x => x.NodeKey, StringComparer.Ordinal)
+                    .OrderBy(x => x.RunKey, StringComparer.Ordinal)
                     .Select(Clone)
                     .ToArray();
-                var nodeIds = sessionParticipations.Select(x => x.NodeId).ToHashSet();
+                var runIds = sessionParticipations.Select(x => x.RunId).ToHashSet();
 
                 return Success(
                     new RuntimeProfilingSessionData
@@ -863,19 +868,19 @@ public sealed partial class LiteDbProfilingStorageProvider
                         Session = Clone(session),
                         Participations = sessionParticipations,
                         Nodes = this
-                            .nodes.Values.Where(x => nodeIds.Contains(x.Identity.Id))
+                            .nodes.Values.Where(x => runIds.Contains(x.Identity.Id))
                             .OrderBy(x => x.Identity.Key, StringComparer.Ordinal)
                             .Select(Clone)
                             .ToArray(),
                         RuntimeContexts = this
                             .runtimeContexts.Values.Where(x => x.SessionId == sessionId)
-                            .OrderBy(x => x.NodeKey, StringComparer.Ordinal)
+                            .OrderBy(x => x.RunKey, StringComparer.Ordinal)
                             .Select(Clone)
                             .ToArray(),
                         Snapshots = this
                             .snapshots.Values.Where(x => x.SessionId == sessionId)
                             .OrderBy(x => x.TimestampUtc)
-                            .ThenBy(x => x.NodeKey, StringComparer.Ordinal)
+                            .ThenBy(x => x.RunKey, StringComparer.Ordinal)
                             .ThenBy(x => x.Sequence)
                             .ToArray(),
                         Markers = this
@@ -934,14 +939,14 @@ public sealed partial class LiteDbProfilingStorageProvider
                 foreach (var participation in data.Participations)
                 {
                     this.participations.Add(
-                        (participation.SessionId, participation.NodeId),
+                        (participation.SessionId, participation.RunId),
                         Clone(participation)
                     );
                 }
 
                 foreach (var context in data.RuntimeContexts)
                 {
-                    this.runtimeContexts.Add((context.SessionId, context.NodeId), Clone(context));
+                    this.runtimeContexts.Add((context.SessionId, context.RunId), Clone(context));
                 }
 
                 foreach (var snapshot in data.Snapshots)
@@ -1189,7 +1194,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 || string.IsNullOrWhiteSpace(correlation.BroadcastNodeIdentity)
                 || proposedNode is null
                 || proposedNode.Identity.Id == Guid.Empty
-                || !IsPublicKey(proposedNode.Identity.Key)
+                || !IsPublicKey(proposedNode.Identity.Key, 32)
                 || proposedNode.ProcessId <= 0
             )
             {
@@ -1211,8 +1216,8 @@ public sealed partial class LiteDbProfilingStorageProvider
         private IResultError ValidateSessionNodeRecord(
             Guid sessionId,
             string sessionKey,
-            Guid nodeId,
-            string nodeKey
+            Guid runId,
+            string runKey
         )
         {
             if (
@@ -1224,8 +1229,8 @@ public sealed partial class LiteDbProfilingStorageProvider
             }
 
             if (
-                !this.nodes.TryGetValue(nodeId, out var node)
-                || !string.Equals(node.Identity.Key, nodeKey, StringComparison.Ordinal)
+                !this.nodes.TryGetValue(runId, out var node)
+                || !string.Equals(node.Identity.Key, runKey, StringComparison.Ordinal)
             )
             {
                 return new NotFoundError("The profiling node was not found.");
@@ -1257,8 +1262,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                 || !Enum.IsDefined(marker.Scope) || string.IsNullOrWhiteSpace(marker.Kind) || marker.Kind.Length > 128
                 || string.IsNullOrWhiteSpace(marker.Name) || marker.Name.Trim().Length > 100
                 || marker.TimestampUtc.Offset != TimeSpan.Zero || marker.TimestampUtc < session.StartedUtc || marker.TimestampUtc > session.EndsUtc
-                || marker.Scope == ProfilingMarkerScope.Session && (marker.NodeId is not null || marker.NodeKey is not null)
-                || marker.Scope == ProfilingMarkerScope.Node && (marker.NodeId is null || string.IsNullOrWhiteSpace(marker.NodeKey)))
+                || marker.Scope == ProfilingMarkerScope.Session && (marker.RunId is not null || marker.RunKey is not null)
+                || marker.Scope == ProfilingMarkerScope.Node && (marker.RunId is null || string.IsNullOrWhiteSpace(marker.RunKey)))
                 || data.Markers.Select(marker => marker.Id).Distinct().Count() != data.Markers.Count)
             {
                 return new ProfilingValidationError("Imported markers must have unique identities, bounded labels and valid explicit scopes.");
@@ -1269,7 +1274,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 nodes.Any(node => node is null)
                 || nodes.Any(node =>
                     node.Identity.Id == Guid.Empty
-                    || !IsPublicKey(node.Identity.Key)
+                    || !IsPublicKey(node.Identity.Key, 32)
                     || node.Correlation is null
                     || this.nodes.ContainsKey(node.Identity.Id)
                     || this.nodes.Values.Any(existing => existing.Identity.Key == node.Identity.Key)
@@ -1287,11 +1292,11 @@ public sealed partial class LiteDbProfilingStorageProvider
                 );
             }
 
-            var nodeIds = nodes.Select(node => node.Identity.Id).ToHashSet();
-            var nodeKeys = nodes.ToDictionary(node => node.Identity.Id, node => node.Identity.Key);
+            var runIds = nodes.Select(node => node.Identity.Id).ToHashSet();
+            var runKeys = nodes.ToDictionary(node => node.Identity.Id, node => node.Identity.Key);
             bool HasValidNode(Guid id, string key) =>
-                nodeIds.Contains(id)
-                && nodeKeys.TryGetValue(id, out var expected)
+                runIds.Contains(id)
+                && runKeys.TryGetValue(id, out var expected)
                 && string.Equals(expected, key, StringComparison.Ordinal);
             bool HasValidSession(Guid id, string key) =>
                 id == session.Identity.Id
@@ -1301,19 +1306,19 @@ public sealed partial class LiteDbProfilingStorageProvider
                 data.Participations.SafeNull().Any(item =>
                     item is null
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId, item.NodeKey)
+                    || !HasValidNode(item.RunId, item.RunKey)
                 )
                 || data.RuntimeContexts.SafeNull().Any(item =>
                     item is null
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId, item.NodeKey)
+                    || !HasValidNode(item.RunId, item.RunKey)
                 )
                 || data.Snapshots.SafeNull().Any(item =>
                     item is null
                     || item.Identity.Id == Guid.Empty
                     || !IsPublicKey(item.Identity.Key)
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId, item.NodeKey)
+                    || !HasValidNode(item.RunId, item.RunKey)
                     || this.snapshots.ContainsKey(item.Identity.Id)
                     || this.snapshotKeys.ContainsKey(item.Identity.Key)
                 )
@@ -1328,21 +1333,21 @@ public sealed partial class LiteDbProfilingStorageProvider
                     || item.Id == Guid.Empty
                     || this.markers.ContainsKey(item.Id)
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId ?? Guid.Empty, item.NodeKey)
+                    || !HasValidNode(item.RunId ?? Guid.Empty, item.RunKey)
                 )
                 || data.Segments.SafeNull().Any(item =>
                     item is null
                     || item.Id == Guid.Empty
                     || this.segments.ContainsKey(item.Id)
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId, item.NodeKey)
+                    || !HasValidNode(item.RunId, item.RunKey)
                 )
                 || data.MetricObservations.SafeNull().Any(item =>
                     item is null
                     || item.Id == Guid.Empty
                     || this.metricObservations.ContainsKey(item.Id)
                     || !HasValidSession(item.SessionId, item.SessionKey)
-                    || !HasValidNode(item.NodeId, item.NodeKey)
+                    || !HasValidNode(item.RunId, item.RunKey)
                 )
             )
             {
@@ -1353,14 +1358,14 @@ public sealed partial class LiteDbProfilingStorageProvider
 
             var snapshots = data.Snapshots.SafeNull().ToArray();
             var segments = data.Segments.SafeNull().ToArray();
-            var segmentNodes = segments.ToDictionary(item => item.Id, item => item.NodeId);
+            var segmentNodes = segments.ToDictionary(item => item.Id, item => item.RunId);
             if (
                 snapshots.Select(item => item.Identity.Id).Distinct().Count() != snapshots.Length
                 || snapshots.Select(item => item.Identity.Key).Distinct(StringComparer.Ordinal).Count()
                     != snapshots.Length
-                || data.Participations.SafeNull().Select(item => (item.SessionId, item.NodeId)).Distinct().Count()
+                || data.Participations.SafeNull().Select(item => (item.SessionId, item.RunId)).Distinct().Count()
                     != data.Participations.SafeNull().Count()
-                || data.RuntimeContexts.SafeNull().Select(item => (item.SessionId, item.NodeId)).Distinct().Count()
+                || data.RuntimeContexts.SafeNull().Select(item => (item.SessionId, item.RunId)).Distinct().Count()
                     != data.RuntimeContexts.SafeNull().Count()
                 || segments.Select(item => item.Id).Distinct().Count() != segments.Length
                 || data.Markers.SafeNull().Where(marker => marker.Scope == ProfilingMarkerScope.Session).Select(item => item.Id).Distinct().Count()
@@ -1371,11 +1376,11 @@ public sealed partial class LiteDbProfilingStorageProvider
                     != data.MetricObservations.SafeNull().Count()
                 || segments.Any(item =>
                     item.ParentSegmentId is { } parent
-                    && (!segmentNodes.TryGetValue(parent, out var parentNode) || parentNode != item.NodeId)
+                    && (!segmentNodes.TryGetValue(parent, out var parentNode) || parentNode != item.RunId)
                 )
                 || data.MetricObservations.SafeNull().Any(item =>
                     item.SegmentId is { } segment
-                    && (!segmentNodes.TryGetValue(segment, out var segmentNode) || segmentNode != item.NodeId)
+                    && (!segmentNodes.TryGetValue(segment, out var segmentNode) || segmentNode != item.RunId)
                 )
             )
             {
@@ -1430,12 +1435,12 @@ public sealed partial class LiteDbProfilingStorageProvider
         private void DeleteSession(RuntimeProfilingSession session)
         {
             var sessionId = session.Identity.Id;
-            var referencedNodes = this.participations.Values.Where(value => value.SessionId == sessionId).Select(value => value.NodeId)
-                .Concat(this.runtimeContexts.Values.Where(value => value.SessionId == sessionId).Select(value => value.NodeId))
-                .Concat(this.snapshots.Values.Where(value => value.SessionId == sessionId).Select(value => value.NodeId))
-                .Concat(this.segments.Values.Where(value => value.SessionId == sessionId).Select(value => value.NodeId))
-                .Concat(this.metricObservations.Values.Where(value => value.SessionId == sessionId).Select(value => value.NodeId))
-                .Concat(this.markers.Values.Where(value => value.SessionId == sessionId && value.NodeId.HasValue).Select(value => value.NodeId.Value)).ToHashSet();
+            var referencedNodes = this.participations.Values.Where(value => value.SessionId == sessionId).Select(value => value.RunId)
+                .Concat(this.runtimeContexts.Values.Where(value => value.SessionId == sessionId).Select(value => value.RunId))
+                .Concat(this.snapshots.Values.Where(value => value.SessionId == sessionId).Select(value => value.RunId))
+                .Concat(this.segments.Values.Where(value => value.SessionId == sessionId).Select(value => value.RunId))
+                .Concat(this.metricObservations.Values.Where(value => value.SessionId == sessionId).Select(value => value.RunId))
+                .Concat(this.markers.Values.Where(value => value.SessionId == sessionId && value.RunId.HasValue).Select(value => value.RunId.Value)).ToHashSet();
             this.invalidSessionIds.Add(sessionId);
             this.invalidSessionKeys.Add(session.Identity.Key);
             this.sessions.Remove(sessionId);
@@ -1520,8 +1525,8 @@ public sealed partial class LiteDbProfilingStorageProvider
         private static DateTimeOffset TerminalTimestamp(RuntimeProfilingSession session) =>
             session.CompletedUtc ?? session.EndsUtc;
 
-        private static bool IsPublicKey(string value) =>
-            value?.Length == 8
+        private static bool IsPublicKey(string value, int length = 8) =>
+            value?.Length == length
             && value.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9');
 
         private static string NormalizeOptional(string value) =>

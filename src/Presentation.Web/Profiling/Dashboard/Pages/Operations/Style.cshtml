@@ -43,7 +43,8 @@
 .operation-wall-bucket:hover .operation-wall-tip,.operation-wall-bucket:focus-visible .operation-wall-tip { display: block; }
 .operation-parallel { background-image: repeating-linear-gradient(45deg,transparent,transparent 4px,color-mix(in srgb,var(--bs-body-color) 25%,transparent) 4px,color-mix(in srgb,var(--bs-body-color) 25%,transparent) 8px); }
 .operation-runtime-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.operation-runtime-charts > div { min-width: 0; height: 260px; }
+.operation-runtime-charts > .card { min-width: 0; }
+.operation-runtime-charts [data-dashboard-plot] { height: 260px; }
 @@media (max-width: 767.98px) {
     .operation-runtime-charts { grid-template-columns: minmax(0, 1fr); }
 }

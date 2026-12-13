@@ -14,9 +14,15 @@ using Microsoft.EntityFrameworkCore;
 /// <example><code>public DbSet&lt;ProfilingNodeEntity&gt; ProfilingNodes { get; set; }</code></example>
 [Table("__Profiling_Nodes")]
 [Index(nameof(Key), IsUnique = true)]
+[Index(nameof(NodeId), nameof(Id))]
 [Index(nameof(BroadcastNodeIdentity), nameof(ProcessStartedUtc), IsUnique = true)]
 public sealed class ProfilingNodeEntity
 {
+    /// <summary>Gets or sets the stable logical node identity for this process run.</summary>
+    /// <example><code>entity.NodeId = "worker_a";</code></example>
+    [MaxLength(128)]
+    public string NodeId { get; set; } = string.Empty;
+
     private DateTimeOffset processStartedUtc;
     private DateTimeOffset executionStartedUtc;
 
@@ -26,7 +32,7 @@ public sealed class ProfilingNodeEntity
 
     /// <summary>Gets or sets the readable node key.</summary>
     [Required]
-    [MaxLength(8)]
+    [MaxLength(32)]
     public string Key { get; set; }
 
     /// <summary>Gets or sets the private Broadcast node identity.</summary>
@@ -87,7 +93,7 @@ public sealed class ProfilingNodeEntity
 /// <summary>Represents one node's mutable participation in a profiling session.</summary>
 /// <example><code>public DbSet&lt;RuntimeProfilingParticipationEntity&gt; ProfilingParticipations { get; set; }</code></example>
 [Table("__Profiling_RuntimeParticipations")]
-[PrimaryKey(nameof(SessionId), nameof(NodeId))]
+[PrimaryKey(nameof(SessionId), nameof(RunId))]
 [Index(nameof(SessionId), nameof(State))]
 public sealed class RuntimeProfilingParticipationEntity
 {
@@ -96,8 +102,9 @@ public sealed class RuntimeProfilingParticipationEntity
     /// <summary>Gets or sets the session identifier.</summary>
     public Guid SessionId { get; set; }
 
-    /// <summary>Gets or sets the node identifier.</summary>
-    public Guid NodeId { get; set; }
+    /// <summary>Gets or sets the exact process-run identifier.</summary>
+    /// <example><code>var runId = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the node role.</summary>
     [Required]
@@ -158,7 +165,7 @@ public sealed class RuntimeProfilingParticipationEntity
 
     /// <summary>Gets or sets the participating node.</summary>
     [Required]
-    [ForeignKey(nameof(NodeId))]
+    [ForeignKey(nameof(RunId))]
     [DeleteBehavior(DeleteBehavior.Restrict)]
     public ProfilingNodeEntity Node { get; set; }
 
@@ -168,14 +175,15 @@ public sealed class RuntimeProfilingParticipationEntity
 }
 
 /// <summary>Represents immutable runtime context owned by a profiling session JSON document.</summary>
-/// <example><code>session.RuntimeContexts.Add(new RuntimeProfilingRuntimeContextEntity { NodeId = nodeId });</code></example>
+/// <example><code>session.RuntimeContexts.Add(new RuntimeProfilingRuntimeContextEntity { RunId = runId });</code></example>
 public sealed class RuntimeProfilingRuntimeContextEntity
 {
     /// <summary>Gets or sets the session identifier.</summary>
     public Guid SessionId { get; set; }
 
-    /// <summary>Gets or sets the node identifier.</summary>
-    public Guid NodeId { get; set; }
+    /// <summary>Gets or sets the exact process-run identifier.</summary>
+    /// <example><code>var runId = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets application name.</summary>
     [MaxLength(256)]

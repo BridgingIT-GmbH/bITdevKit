@@ -134,8 +134,10 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>(IServiceScop
 
     /// <summary>Creates immutable metadata for the configured EF engine.</summary>
     /// <param name="databaseProvider">The EF provider name, resolved without backend access.</param>
+    /// <example><code>var capabilities = EntityFrameworkDocumentStoreProvider&lt;ArchiveContext&gt;.CreateCapabilities(databaseProvider);</code></example>
     public static DocumentStoreProviderCapabilities CreateCapabilities(string databaseProvider = null) => new()
     {
+        UsageCollection = StorageUsageProviderProfile.CapabilitiesFor(databaseProvider),
         Dimensions = CreateDimensionsCapabilities(databaseProvider),
         SupportsFilterModel = CreateDimensionsCapabilities(databaseProvider).SupportsQueries,
         FullMatch = DocumentQuerySupport.SupportedEfficiently,
@@ -738,7 +740,7 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>(IServiceScop
     private static void ApplyWrite(StorageDocument entity, StoredDocumentWrite write, DateTimeOffset now)
     {
         entity.Content = write.Content.ToArray();
-        entity.ContentHash = write.ContentHash;
+        entity.ContentLength = write.ContentLength; entity.StoredContentLength = write.StoredContentLength; entity.ContentHash = write.ContentHash;
         entity.StoredContentHash = write.StoredContentHash;
         if (write.Properties is not null)
         {
@@ -763,9 +765,16 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>(IServiceScop
         {
             await using var scope = this.dimensionScopes.CreateAsyncScope();
             var context = scope.ServiceProvider.GetRequiredService<TContext>();
-            var entity = await Exact(context, type, update.Key).SingleOrDefaultAsync(cancellationToken);
+            var entity = await Exact(context, type, update.Key).AsNoTracking().Select(row => new StorageDocument
+            {
+                Id = row.Id, Type = row.Type, TypeHash = row.TypeHash, PartitionKey = row.PartitionKey, PartitionKeyHash = row.PartitionKeyHash,
+                RowKey = row.RowKey, RowKeyHash = row.RowKeyHash, ContentLength = row.ContentLength, StoredContentLength = row.StoredContentLength,
+                ContentHash = row.ContentHash, DimensionsJson = row.DimensionsJson, PropertiesJson = row.PropertiesJson,
+                CreatedDate = row.CreatedDate, UpdatedDate = row.UpdatedDate, ExpiresAtUnixMilliseconds = row.ExpiresAtUnixMilliseconds, ConcurrencyVersion = row.ConcurrencyVersion
+            }).SingleOrDefaultAsync(cancellationToken);
             if (entity is null) return Result<DocumentInfo>.Failure(new DocumentStoreNotFoundError());
             if (!Matches(entity, update.IfMatchETag)) return Result<DocumentInfo>.Failure(new DocumentStoreConflictError("The document ETag changed."));
+            context.Attach(entity);
             if (update.Properties is not null) entity.Properties = update.Properties.ToDictionary(x => x.Key, x => x.Value);
             if (!preserveExpiration) entity.ExpiresAtUnixMilliseconds = ToUnixTimeMilliseconds(resolvedExpiresAt);
             entity.UpdatedDate = DateTimeOffset.UtcNow;
@@ -948,7 +957,7 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>(IServiceScop
         Dimensions = ReadDimensions(x.DimensionsJson),
         Key = new(x.PartitionKey, x.RowKey),
         Content = x.Content ?? [],
-        ContentHash = x.ContentHash,
+        ContentLength = x.ContentLength, StoredContentLength = x.StoredContentLength, ContentHash = x.ContentHash,
         StoredContentHash = x.StoredContentHash,
         ETag = x.ConcurrencyVersion.ToString("N"),
         CreatedAt = x.CreatedDate,
@@ -957,7 +966,7 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>(IServiceScop
         Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)),
         TransformMetadata = new PropertyBag(x.TransformMetadata)
     };
-    private static DocumentInfo ToInfo(StorageDocument x) => new() { Dimensions = ReadDimensions(x.DimensionsJson), Key = new(x.PartitionKey, x.RowKey), ETag = x.ConcurrencyVersion.ToString("N"), ContentHash = x.ContentHash, CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = FromUnixTimeMilliseconds(x.ExpiresAtUnixMilliseconds), Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)) };
+    private static DocumentInfo ToInfo(StorageDocument x) => new() { Dimensions = ReadDimensions(x.DimensionsJson), Key = new(x.PartitionKey, x.RowKey), ETag = x.ConcurrencyVersion.ToString("N"), ContentLength = x.ContentLength, StoredContentLength = x.StoredContentLength, ContentHash = x.ContentHash, CreatedAt = x.CreatedDate, LastModifiedAt = x.UpdatedDate ?? x.CreatedDate, ExpiresAt = FromUnixTimeMilliseconds(x.ExpiresAtUnixMilliseconds), Properties = DocumentPropertyValues.Clone(new PropertyBag(x.Properties)) };
     private static long? ToUnixTimeMilliseconds(DateTimeOffset? value) => value?.ToUnixTimeMilliseconds();
     private static DateTimeOffset? FromUnixTimeMilliseconds(long? value) => value is null ? null : DateTimeOffset.FromUnixTimeMilliseconds(value.Value);
     private static IResultError MapError(Exception ex) => ex is DbUpdateConcurrencyException ? new DocumentStoreConflictError("The document ETag changed.") : new DocumentStoreProviderError("Entity Framework document operation failed.", ex);

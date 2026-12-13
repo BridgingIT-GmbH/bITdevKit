@@ -29,9 +29,9 @@ public class EntityBulkInserterMetricsBehavior<TEntity>(
             return await inner.InsertAsync(items, cancellationToken).AnyContext();
         }
 
-        var series = Metrics.Series("bulk_inserter_insert");
+        var series = Metrics.Series("bdk_bulk_inserter_insert");
         var typedSeries = Metrics.Series(series, Metrics.NormalizeTypeName(typeof(TEntity)));
-        var started = Metrics.StartTimestamp();
+        var started = metricsService.StartTimestamp();
         metricsService.AddCounter(series);
         metricsService.AddCounter(typedSeries);
         metricsService.AddUpDownCounter(Metrics.CurrentSeries(series), 1);

@@ -28,7 +28,7 @@ using Microsoft.Extensions.DependencyInjection;
 ///     .WithEntityFrameworkProvider&lt;AppDbContext&gt;();
 /// </code>
 /// </example>
-internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(IServiceScopeFactory scopeFactory)
+public sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(IServiceScopeFactory scopeFactory)
     : IRuntimeProfilingStore, IRuntimeProfilingCorrelationStore
     where TContext : DbContext, IProfilingDbContext
 {
@@ -330,7 +330,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
     }
 
     /// <inheritdoc />
-    public async Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+    public async Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
         RuntimeProfilingNodeCorrelation correlation,
         ProfilingNode proposedNode,
         CancellationToken cancellationToken = default
@@ -367,7 +367,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         {
                             if (shared.Id != proposedNode.Identity.Id || shared.Key != proposedNode.Identity.Key || shared.BroadcastNodeIdentity is not null
                                 || shared.ProcessId != proposedNode.ProcessId || shared.ExecutionStartedUtcTicks != proposedNode.ProcessStartedUtc.UtcTicks
-                                || shared.HostName != proposedNode.HostName || shared.DisplayName != proposedNode.DisplayName || shared.ApplicationVersion != proposedNode.ApplicationVersion)
+                                || shared.NodeId != proposedNode.NodeId || shared.HostName != proposedNode.HostName || shared.DisplayName != proposedNode.DisplayName || shared.ApplicationVersion != proposedNode.ApplicationVersion)
                             {
                                 return Failure<ProfilingNode>(new ProfilingValidationError("The profiling node identity is already in use."));
                             }
@@ -406,8 +406,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         context,
                         participation?.SessionId ?? Guid.Empty,
                         participation?.SessionKey,
-                        participation?.NodeId ?? Guid.Empty,
-                        participation?.NodeKey,
+                        participation?.RunId ?? Guid.Empty,
+                        participation?.RunKey,
                         token
                     )
                     .ConfigureAwait(false);
@@ -433,7 +433,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     .Set<RuntimeProfilingParticipationEntity>().SingleOrDefaultAsync(
                         x =>
                             x.SessionId == participation.SessionId
-                            && x.NodeId == participation.NodeId,
+                            && x.RunId == participation.RunId,
                         token
                     )
                     .ConfigureAwait(false);
@@ -491,8 +491,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         context,
                         runtimeContext?.SessionId ?? Guid.Empty,
                         runtimeContext?.SessionKey,
-                        runtimeContext?.NodeId ?? Guid.Empty,
-                        runtimeContext?.NodeKey,
+                        runtimeContext?.RunId ?? Guid.Empty,
+                        runtimeContext?.RunKey,
                         token
                     )
                     .ConfigureAwait(false);
@@ -502,7 +502,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                 }
 
                 var existing = resolved.Session.RuntimeContexts.SingleOrDefault(x =>
-                    x.NodeId == runtimeContext.NodeId
+                    x.RunId == runtimeContext.RunId
                 );
                 if (existing is not null)
                 {
@@ -542,8 +542,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         context,
                         snapshot?.SessionId ?? Guid.Empty,
                         snapshot?.SessionKey,
-                        snapshot?.NodeId ?? Guid.Empty,
-                        snapshot?.NodeKey,
+                        snapshot?.RunId ?? Guid.Empty,
+                        snapshot?.RunKey,
                         token
                     )
                     .ConfigureAwait(false);
@@ -595,7 +595,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                             x =>
                                 x.Key == snapshot.Identity.Key
                                 || x.SessionId == snapshot.SessionId
-                                    && x.NodeId == snapshot.NodeId
+                                    && x.RunId == snapshot.RunId
                                     && x.Sequence == snapshot.Sequence,
                             token
                         )
@@ -669,14 +669,14 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         }
 
                         if (!Enum.IsDefined(marker.Scope) || string.IsNullOrWhiteSpace(marker.Kind) || marker.Kind.Length > 128
-                            || marker.Scope == ProfilingMarkerScope.Session && (marker.NodeId is not null || marker.NodeKey is not null))
+                            || marker.Scope == ProfilingMarkerScope.Session && (marker.RunId is not null || marker.RunKey is not null))
                         {
                             return Failure<ProfilingMarker>(new ProfilingValidationError("A bounded marker kind and valid scope are required."));
                         }
 
                         if (marker.Scope == ProfilingMarkerScope.Node)
                         {
-                            var reference = await ResolveSessionNodeReferenceAsync(context, marker.SessionId, marker.SessionKey, marker.NodeId ?? Guid.Empty, marker.NodeKey, token).ConfigureAwait(false);
+                            var reference = await ResolveSessionNodeReferenceAsync(context, marker.SessionId, marker.SessionKey, marker.RunId ?? Guid.Empty, marker.RunKey, token).ConfigureAwait(false);
                             if (reference.Error is not null)
                             {
                                 return Failure<ProfilingMarker>(reference.Error);
@@ -684,10 +684,11 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         }
 
                         var normalized = marker with { Name = marker.Name.Trim() };
+
                         var existing = session.Markers.SingleOrDefault(x => x.Id == marker.Id);
                         if (existing is not null)
                         {
-                            var model = ProfilingEntityMapper.ToModel(existing, session.Key, normalized.NodeKey);
+                            var model = ProfilingEntityMapper.ToModel(existing, session.Key, normalized.RunKey);
                             return model == normalized
                                 ? Success(model)
                                 : Failure<ProfilingMarker>(
@@ -725,8 +726,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         context,
                         segment?.SessionId ?? Guid.Empty,
                         segment?.SessionKey,
-                        segment?.NodeId ?? Guid.Empty,
-                        segment?.NodeKey,
+                        segment?.RunId ?? Guid.Empty,
+                        segment?.RunKey,
                         token
                     )
                     .ConfigureAwait(false);
@@ -748,7 +749,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     if (
                         parent is null
                         || parent.SessionId != segment.SessionId
-                        || parent.NodeId != segment.NodeId
+                        || parent.RunId != segment.RunId
                     )
                     {
                         return Failure<ProfilingSegment>(
@@ -764,6 +765,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     Name = segment.Name.Trim(),
                     Tags = NormalizeStrings(segment.Tags),
                 };
+
                 var entity = resolved.Session.Segments.SingleOrDefault(x => x.Id == segment.Id);
                 if (entity is null)
                 {
@@ -808,7 +810,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     entity.Outcome != null
                     || normalized.Outcome == null
                     || entity.SessionId != normalized.SessionId
-                    || entity.NodeId != normalized.NodeId
+                    || entity.RunId != normalized.RunId
                     || entity.StartedUtc != normalized.StartedUtc
                     || !string.Equals(entity.Name, normalized.Name, StringComparison.Ordinal)
                     || normalized.EndedUtc < normalized.StartedUtc
@@ -857,8 +859,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         context,
                         observation?.SessionId ?? Guid.Empty,
                         observation?.SessionKey,
-                        observation?.NodeId ?? Guid.Empty,
-                        observation?.NodeKey,
+                        observation?.RunId ?? Guid.Empty,
+                        observation?.RunKey,
                         token
                     )
                     .ConfigureAwait(false);
@@ -891,7 +893,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     if (
                         segment is null
                         || segment.SessionId != observation.SessionId
-                        || segment.NodeId != observation.NodeId
+                        || segment.RunId != observation.RunId
                     )
                     {
                         return Failure<ProfilingMetricObservation>(
@@ -907,6 +909,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                     MetricIdentifier = observation.MetricIdentifier.Trim(),
                     Unit = NormalizeOptional(observation.Unit),
                 };
+
                 var existing = await context
                     .Set<RuntimeProfilingMetricObservationEntity>().AsNoTracking()
                     .SingleOrDefaultAsync(x => x.Id == observation.Id, token)
@@ -975,34 +978,34 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             .Where(x => x.SessionId == session.Id)
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
-        var nodeIds = participations
-            .Select(x => x.NodeId)
-            .Concat(session.RuntimeContexts.Select(x => x.NodeId))
-            .Concat(snapshots.Select(x => x.NodeId))
-            .Concat(session.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Select(x => x.NodeId.Value))
-            .Concat(session.Segments.Select(x => x.NodeId))
-            .Concat(observations.Select(x => x.NodeId))
+        var runIds = participations
+            .Select(x => x.RunId)
+            .Concat(session.RuntimeContexts.Select(x => x.RunId))
+            .Concat(snapshots.Select(x => x.RunId))
+            .Concat(session.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Select(x => x.RunId.Value))
+            .Concat(session.Segments.Select(x => x.RunId))
+            .Concat(observations.Select(x => x.RunId))
             .Distinct()
             .ToArray();
         var nodes = await context
             .Set<ProfilingNodeEntity>().AsNoTracking()
-            .Where(x => nodeIds.Contains(x.Id))
+            .Where(x => runIds.Contains(x.Id))
             .OrderBy(x => x.Key)
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
-        var nodeKeys = nodes.ToDictionary(x => x.Id, x => x.Key);
+        var runKeys = nodes.ToDictionary(x => x.Id, x => x.Key);
 
         return Success(
             new RuntimeProfilingSessionData
             {
                 Session = ProfilingEntityMapper.ToModel(session),
                 Participations = participations
-                    .OrderBy(x => nodeKeys.GetValueOrDefault(x.NodeId), StringComparer.Ordinal)
+                    .OrderBy(x => runKeys.GetValueOrDefault(x.RunId), StringComparer.Ordinal)
                     .Select(x =>
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId)
+                            runKeys.GetValueOrDefault(x.RunId)
                         )
                     )
                     .ToArray(),
@@ -1012,19 +1015,19 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId)
+                            runKeys.GetValueOrDefault(x.RunId)
                         )
                     )
                     .ToArray(),
                 Snapshots = snapshots
                     .OrderBy(x => x.TimestampUtc)
-                    .ThenBy(x => x.NodeId)
+                    .ThenBy(x => x.RunId)
                     .ThenBy(x => x.Sequence)
                     .Select(x =>
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId)
+                            runKeys.GetValueOrDefault(x.RunId)
                         )
                     )
                     .ToArray(),
@@ -1037,7 +1040,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId ?? Guid.Empty)
+                            runKeys.GetValueOrDefault(x.RunId ?? Guid.Empty)
                         )
                     )
                     .ToArray()) ],
@@ -1047,7 +1050,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId)
+                            runKeys.GetValueOrDefault(x.RunId)
                         )
                     )
                     .ToArray(),
@@ -1057,7 +1060,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                         ProfilingEntityMapper.ToModel(
                             x,
                             session.Key,
-                            nodeKeys.GetValueOrDefault(x.NodeId)
+                            runKeys.GetValueOrDefault(x.RunId)
                         )
                     )
                     .ToArray(),
@@ -1091,8 +1094,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
 
                         var sessionId = data.Session.Identity.Id;
                         var sessionKey = data.Session.Identity.Key;
-                        var nodeIds = data.Nodes.Select(item => item.Identity.Id).ToArray();
-                        var nodeKeys = data.Nodes.Select(item => item.Identity.Key).ToArray();
+                        var runIds = data.Nodes.Select(item => item.Identity.Id).ToArray();
+                        var runKeys = data.Nodes.Select(item => item.Identity.Key).ToArray();
                         var snapshotIds = data.Snapshots
                             .Select(item => item.Identity.Id)
                             .ToArray();
@@ -1114,8 +1117,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                             ).ConfigureAwait(false)
                             || await context.Set<ProfilingNodeEntity>().AnyAsync(
                                 item =>
-                                    nodeIds.Contains(item.Id)
-                                    || nodeKeys.Contains(item.Key),
+                                    runIds.Contains(item.Id)
+                                    || runKeys.Contains(item.Key),
                                 token
                             ).ConfigureAwait(false)
                             || await context.Set<RuntimeProfilingSnapshotEntity>().AnyAsync(
@@ -1521,24 +1524,24 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             || !Enum.IsDefined(marker.Scope) || string.IsNullOrWhiteSpace(marker.Kind) || marker.Kind.Length > 128
             || string.IsNullOrWhiteSpace(marker.Name) || marker.Name.Trim().Length > 100
             || marker.TimestampUtc.Offset != TimeSpan.Zero || marker.TimestampUtc < session.StartedUtc || marker.TimestampUtc > session.EndsUtc
-            || marker.Scope == ProfilingMarkerScope.Session && (marker.NodeId is not null || marker.NodeKey is not null)
-            || marker.Scope == ProfilingMarkerScope.Node && (marker.NodeId is null || string.IsNullOrWhiteSpace(marker.NodeKey)))
+            || marker.Scope == ProfilingMarkerScope.Session && (marker.RunId is not null || marker.RunKey is not null)
+            || marker.Scope == ProfilingMarkerScope.Node && (marker.RunId is null || string.IsNullOrWhiteSpace(marker.RunKey)))
             || data.Markers.Select(marker => marker.Id).Distinct().Count() != data.Markers.Count)
         {
             return new ProfilingValidationError("Imported markers must have unique identities, bounded labels and valid explicit scopes.");
         }
 
-        var nodeIds = data.Nodes.Select(item => item.Identity.Id).ToHashSet();
-        var nodeKeys = data.Nodes.ToDictionary(item => item.Identity.Id, item => item.Identity.Key);
+        var runIds = data.Nodes.Select(item => item.Identity.Id).ToHashSet();
+        var runKeys = data.Nodes.ToDictionary(item => item.Identity.Id, item => item.Identity.Key);
         if (
-            nodeIds.Contains(Guid.Empty)
+            runIds.Contains(Guid.Empty)
             || data.Nodes.Any(item =>
                 item is null
-                || !IsPublicKey(item.Identity.Key)
+                || !IsPublicKey(item.Identity.Key, 32)
                 || item.Correlation is null
             )
-            || nodeIds.Count != data.Nodes.Count
-            || nodeKeys.Values.Distinct(StringComparer.Ordinal).Count() != data.Nodes.Count
+            || runIds.Count != data.Nodes.Count
+            || runKeys.Values.Distinct(StringComparer.Ordinal).Count() != data.Nodes.Count
         )
         {
             return new ProfilingValidationError(
@@ -1549,27 +1552,27 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
         bool ValidSession(Guid id, string key) =>
             id == session.Identity.Id && string.Equals(key, session.Identity.Key, StringComparison.Ordinal);
         bool ValidNode(Guid id, string key) =>
-            nodeIds.Contains(id)
-            && nodeKeys.TryGetValue(id, out var expected)
+            runIds.Contains(id)
+            && runKeys.TryGetValue(id, out var expected)
             && string.Equals(key, expected, StringComparison.Ordinal);
 
         if (
             data.Participations.Any(item =>
                 item is null
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId, item.NodeKey)
+                || !ValidNode(item.RunId, item.RunKey)
             )
             || data.RuntimeContexts.Any(item =>
                 item is null
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId, item.NodeKey)
+                || !ValidNode(item.RunId, item.RunKey)
             )
             || data.Snapshots.Any(item =>
                 item is null
                 || item.Identity.Id == Guid.Empty
                 || !IsPublicKey(item.Identity.Key)
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId, item.NodeKey)
+                || !ValidNode(item.RunId, item.RunKey)
             )
             || data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Session).Any(item =>
                 item is null || item.Id == Guid.Empty || !ValidSession(item.SessionId, item.SessionKey)
@@ -1578,19 +1581,19 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
                 item is null
                 || item.Id == Guid.Empty
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId ?? Guid.Empty, item.NodeKey)
+                || !ValidNode(item.RunId ?? Guid.Empty, item.RunKey)
             )
             || data.Segments.Any(item =>
                 item is null
                 || item.Id == Guid.Empty
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId, item.NodeKey)
+                || !ValidNode(item.RunId, item.RunKey)
             )
             || data.MetricObservations.Any(item =>
                 item is null
                 || item.Id == Guid.Empty
                 || !ValidSession(item.SessionId, item.SessionKey)
-                || !ValidNode(item.NodeId, item.NodeKey)
+                || !ValidNode(item.RunId, item.RunKey)
             )
         )
         {
@@ -1599,11 +1602,11 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             );
         }
 
-        var segmentNodes = data.Segments.ToDictionary(item => item.Id, item => item.NodeId);
+        var segmentNodes = data.Segments.ToDictionary(item => item.Id, item => item.RunId);
         if (
-            data.Participations.Select(item => item.NodeId).Distinct().Count()
+            data.Participations.Select(item => item.RunId).Distinct().Count()
                 != data.Participations.Count
-            || data.RuntimeContexts.Select(item => item.NodeId).Distinct().Count()
+            || data.RuntimeContexts.Select(item => item.RunId).Distinct().Count()
                 != data.RuntimeContexts.Count
             || data.Snapshots.Select(item => item.Identity.Id).Distinct().Count()
                 != data.Snapshots.Count
@@ -1612,11 +1615,11 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             || segmentNodes.Count != data.Segments.Count
             || data.Segments.Any(item =>
                 item.ParentSegmentId is { } parent
-                && (!segmentNodes.TryGetValue(parent, out var nodeId) || nodeId != item.NodeId)
+                && (!segmentNodes.TryGetValue(parent, out var runId) || runId != item.RunId)
             )
             || data.MetricObservations.Any(item =>
                 item.SegmentId is { } segment
-                && (!segmentNodes.TryGetValue(segment, out var nodeId) || nodeId != item.NodeId)
+                && (!segmentNodes.TryGetValue(segment, out var runId) || runId != item.RunId)
             )
         )
         {
@@ -1667,8 +1670,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
         TContext context,
         Guid sessionId,
         string sessionKey,
-        Guid nodeId,
-        string nodeKey,
+        Guid runId,
+        string runKey,
         CancellationToken cancellationToken
     )
     {
@@ -1689,7 +1692,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
 
         var node = await context
             .Set<ProfilingNodeEntity>().SingleOrDefaultAsync(
-                x => x.Id == nodeId && x.Key == nodeKey,
+                x => x.Id == runId && x.Key == runKey,
                 cancellationToken
             )
             .ConfigureAwait(false);
@@ -1706,8 +1709,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
         TContext context,
         Guid sessionId,
         string sessionKey,
-        Guid nodeId,
-        string nodeKey,
+        Guid runId,
+        string runKey,
         CancellationToken cancellationToken
     )
     {
@@ -1728,7 +1731,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
 
         var node = await context
             .Set<ProfilingNodeEntity>().AsNoTracking()
-            .Where(x => x.Id == nodeId && x.Key == nodeKey)
+            .Where(x => x.Id == runId && x.Key == runKey)
             .Select(x => new NodeReference(x.Id, x.Key))
             .SingleOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false);
@@ -1782,7 +1785,7 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             || string.IsNullOrWhiteSpace(correlation.BroadcastNodeIdentity)
             || proposedNode is null
             || proposedNode.Identity.Id == Guid.Empty
-            || !IsPublicKey(proposedNode.Identity.Key)
+            || !IsPublicKey(proposedNode.Identity.Key, 32)
             || proposedNode.ProcessId <= 0
         )
         {
@@ -1802,8 +1805,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
         left.Id == right.Id
         && left.SessionId == right.SessionId
         && left.SessionKey == right.SessionKey
-        && left.NodeId == right.NodeId
-        && left.NodeKey == right.NodeKey
+        && left.RunId == right.RunId
+        && left.RunKey == right.RunKey
         && left.Name == right.Name
         && left.StartedUtc == right.StartedUtc
         && left.EndedUtc == right.EndedUtc
@@ -1843,8 +1846,8 @@ internal sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(ISe
             _ => 2,
         };
 
-    private static bool IsPublicKey(string value) =>
-        value?.Length == 8
+    private static bool IsPublicKey(string value, int length = 8) =>
+        value?.Length == length
         && value.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9');
 
     private static bool ContainsDatabaseConflict(Exception exception) =>

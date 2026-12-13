@@ -3,7 +3,6 @@
 
 namespace BridgingIT.DevKit.Application.Storage;
 
-using System.Diagnostics;
 using BridgingIT.DevKit.Common;
 
 /// <summary>
@@ -21,14 +20,14 @@ public sealed class StoragePermalinkMetrics
     /// </summary>
     public const string MeterName = Metrics.MeterName;
 
-    private const string OperationsName = "bdk.storage.permalinks.operations";
-    private const string OperationDurationName = "bdk.storage.permalinks.operation.duration";
-    private const string DownloadsName = "bdk.storage.permalinks.downloads";
-    private const string DownloadDurationName = "bdk.storage.permalinks.download.duration";
-    private const string SyncEventsName = "bdk.storage.permalinks.sync.events";
-    private const string SyncDurationName = "bdk.storage.permalinks.sync.duration";
-    private const string SyncRetriesName = "bdk.storage.permalinks.sync.retries";
-    private const string QueueDepthName = "bdk.storage.permalinks.sync.queue.depth";
+    private const string OperationsName = "bdk_storagepermalinks_operations";
+    private const string OperationDurationName = "bdk_storagepermalinks_operation_duration";
+    private const string DownloadsName = "bdk_storagepermalinks_downloads";
+    private const string DownloadDurationName = "bdk_storagepermalinks_download_duration";
+    private const string SyncEventsName = "bdk_storagepermalinks_sync_events";
+    private const string SyncDurationName = "bdk_storagepermalinks_sync_duration";
+    private const string SyncRetriesName = "bdk_storagepermalinks_sync_retries";
+    private const string QueueDepthName = "bdk_storagepermalinks_sync_queue_depth";
     private readonly IMetricsService metricsService;
     private long queueDepth;
 
@@ -44,24 +43,24 @@ public sealed class StoragePermalinkMetrics
     /// <summary>
     /// Starts an operation timing measurement.
     /// </summary>
-    public long Start() => Stopwatch.GetTimestamp();
+    public MetricsTimestamp Start() => this.metricsService?.StartTimestamp() ?? default;
 
     /// <summary>
     /// Records one completed registry or maintenance operation.
     /// </summary>
-    public void RecordOperation(string operation, long started, IResult result, StorageResourceKind? kind = null, string provider = null) =>
+    public void RecordOperation(string operation, MetricsTimestamp started, IResult result, StorageResourceKind? kind = null, string provider = null) =>
         this.Record(OperationsName, OperationDurationName, operation, started, Outcome(result), kind, provider);
 
     /// <summary>
     /// Records one permalink download request.
     /// </summary>
-    public void RecordDownload(long started, string outcome, StorageResourceKind? kind = null)
+    public void RecordDownload(MetricsTimestamp started, string outcome, StorageResourceKind? kind = null)
     {
         var tags = Tags("download", outcome, kind, null);
         this.metricsService?.AddCounter(DownloadsName, tags: tags);
-        this.metricsService?.RecordHistogram(
+        if (this.metricsService?.IsTimestampValid(started) == true) this.metricsService.RecordHistogram(
             DownloadDurationName,
-            Stopwatch.GetElapsedTime(started).TotalMilliseconds,
+            started.Elapsed.TotalMilliseconds,
             "ms",
             tags);
     }
@@ -69,15 +68,15 @@ public sealed class StoragePermalinkMetrics
     /// <summary>
     /// Records a synchronization event state.
     /// </summary>
-    public void RecordSync(StorageResourceChangedNotification notification, string outcome, long? started = null, string provider = null)
+    public void RecordSync(StorageResourceChangedNotification notification, string outcome, MetricsTimestamp? started = null, string provider = null)
     {
         var tags = Tags(notification.ChangeKind.ToString().ToLowerInvariant(), outcome, notification.Location.Kind, provider);
         this.metricsService?.AddCounter(SyncEventsName, tags: tags);
         if (started.HasValue)
         {
-            this.metricsService?.RecordHistogram(
+            if (this.metricsService?.IsTimestampValid(started.Value) == true) this.metricsService.RecordHistogram(
                 SyncDurationName,
-                Stopwatch.GetElapsedTime(started.Value).TotalMilliseconds,
+                started.Value.Elapsed.TotalMilliseconds,
                 "ms",
                 tags);
         }
@@ -113,16 +112,16 @@ public sealed class StoragePermalinkMetrics
         string counterName,
         string histogramName,
         string operation,
-        long started,
+        MetricsTimestamp started,
         string outcome,
         StorageResourceKind? kind,
         string provider)
     {
         var tags = Tags(operation, outcome, kind, provider);
         this.metricsService?.AddCounter(counterName, tags: tags);
-        this.metricsService?.RecordHistogram(
+        if (this.metricsService?.IsTimestampValid(started) == true) this.metricsService.RecordHistogram(
             histogramName,
-            Stopwatch.GetElapsedTime(started).TotalMilliseconds,
+            started.Elapsed.TotalMilliseconds,
             "ms",
             tags);
     }

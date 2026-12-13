@@ -6,10 +6,14 @@
 namespace Microsoft.Extensions.DependencyInjection;
 
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Application.Storage;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 /// <summary>
 /// Extension methods for registering FileStorageFactory and related dependencies with IServiceCollection.
 /// </summary>
+/// <example><code>services.AddFileStorage();</code></example>
 public static partial class ServiceCollectionExtensions
 {
     /// <summary>
@@ -21,6 +25,7 @@ public static partial class ServiceCollectionExtensions
     /// </summary>
     /// <param name="services">The IServiceCollection to register with.</param>
     /// <param name="configure">Optional action to configure initial providers at registration time.</param>
+    /// <param name="configuration">Optional configuration containing FileStorage:UsageCollection settings.</param>
     /// <returns>The file storage builder context for chaining additional feature configuration.</returns>
     /// <example>
     /// <code><![CDATA[
@@ -93,8 +98,15 @@ public static partial class ServiceCollectionExtensions
     ///   ```
     /// ]]></code>
     /// </example>
-    public static FileStorageBuilderContext AddFileStorage(this IServiceCollection services, Action<FileStorageProviderFactory> configure = null)
+    public static FileStorageBuilderContext AddFileStorage(this IServiceCollection services, Action<FileStorageProviderFactory> configure = null, IConfiguration configuration = null)
     {
+        var options = new FileStorageOptions();
+        configuration?.GetSection("FileStorage:UsageCollection").Bind(options.UsageCollection);
+        _ = options.UsageCollection.Snapshot();
+        services.Replace(ServiceDescriptor.Singleton(options));
+        services.AddStorageUsageSnapshots();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IStorageUsageProviderSource, FileStorageUsageProviderSource>());
+        services.AddBackgroundWorker<FileStorageUsageCollectionService, FileStorageUsageCollectionService>();
         var auditRegistrations = AuditBoundaryRegistrationCatalog.GetOrAdd(services, "FileStorage", "Client");
         auditRegistrations.Select("Client", configure is null ? "omitted" : "unknown");
         //services.AddLogging();

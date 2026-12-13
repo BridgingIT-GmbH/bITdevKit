@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Presentation.Web.Logging.Dashboard;
 
 using System.Globalization;
 using BridgingIT.DevKit.Application.Utilities;
+using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.WebUtilities;
@@ -39,8 +40,28 @@ public static class LogEntriesDashboard
     public static LogEntriesDashboardFilter CreateFilter(HttpContext httpContext)
     {
         var query = httpContext.Request.Query;
+        var incident = query.ContainsKey("incident");
+        var node = query["nodeId"].FirstOrDefault();
+        var run = query["runId"].FirstOrDefault();
+        Guid? runId = null;
+        if (incident || node != null || run != null)
+        {
+            if (query["incident"].ToString() != "true" || query["nodeId"].Count > 1 || query["runId"].Count > 1 ||
+                query["from"].Count != 1 || query["to"].Count != 1 || query.ContainsKey("allNodes") ||
+                run != null && !Guid.TryParseExact(run, "N", out _))
+                throw new ArgumentException("Invalid log incident selection.");
+            runId = run == null ? null : Guid.ParseExact(run, "N");
+            if (node != null || runId.HasValue) new MetricsViewSelection(node, runId).Validate();
+            var range = new QueryCollection(new Dictionary<string, Microsoft.Extensions.Primitives.StringValues>
+            {
+                ["fromUtc"] = query["from"], ["toUtc"] = query["to"]
+            });
+            DashboardIncidentRange.Parse(range, TimeProvider.System);
+        }
+
         var filter = new LogEntriesDashboardFilter
         {
+            NodeId = node, RunId = runId, Incident = incident,
             SearchText = EmptyToNull(query["q"].ToString()),
             Level = query.ContainsKey("level") ? ParseLevel(query["level"].ToString()) : DefaultLevel,
             PageSize = ParsePageSize(query["pageSize"].ToString()),
@@ -68,6 +89,7 @@ public static class LogEntriesDashboard
     {
         return new LogEntryQueryRequest
         {
+            NodeId = filter.NodeId, RunId = filter.RunId, EndTimeExclusive = filter.Incident,
             StartTime = filter.StartTime,
             EndTime = filter.EndTime,
             Level = filter.Level,
@@ -95,6 +117,9 @@ public static class LogEntriesDashboard
     {
         var values = new Dictionary<string, string>
         {
+            ["nodeId"] = filter.NodeId,
+            ["runId"] = filter.RunId?.ToString("N"),
+            ["incident"] = filter.Incident ? "true" : null,
             ["q"] = filter.SearchText,
             ["level"] = filter.Level?.ToString() ?? "All",
             ["pageSize"] = filter.PageSize.ToString(CultureInfo.InvariantCulture),
@@ -305,6 +330,18 @@ public static class LogEntriesDashboard
 /// </summary>
 public sealed class LogEntriesDashboardFilter
 {
+    /// <summary>Gets the exact node for an incident, or null for all nodes.</summary>
+    /// <example><code>var node = filter.NodeId;</code></example>
+    public string NodeId { get; init; }
+
+    /// <summary>Gets the optional process run.</summary>
+    /// <example><code>var run = filter.RunId;</code></example>
+    public Guid? RunId { get; init; }
+
+    /// <summary>Gets whether this selection excludes its upper boundary.</summary>
+    /// <example><code>var fixedRange = filter.Incident;</code></example>
+    public bool Incident { get; init; }
+
     /// <summary>
     /// Gets or sets the search text.
     /// </summary>

@@ -233,9 +233,17 @@ builder.Services.AddLogEntryServices<CoreDbContext>(o => o
 
 // ===============================================================================================
 // Configure Metrics and Telemetry
+// Logging, Metrics, and Profiling resolve this same identity when the host builds.
+builder.Services.AddNodeIdentity(builder.Configuration.GetSection("NodeIdentity"));
 builder.Services.AddMetrics(o => o
         .Enabled()
-        .AddEndpoints());
+        .AddEndpoints()
+        .WithStorage(builder.Configuration.GetSection("Metrics:Storage"), storage =>
+        {
+            if (EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) storage.Enabled(false);
+        })
+        .WithEntityFramework<CoreDbContext>()
+        .WithBroadcastingControls());
 builder.Services.AddAppOpenTelemetry(builder.Configuration, builder.Environment);
 
 builder.Services.ConfigureJson();

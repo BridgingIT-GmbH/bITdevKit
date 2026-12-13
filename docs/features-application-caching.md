@@ -1099,6 +1099,8 @@ The optional named-provider breaker counts consecutive infrastructure failures, 
 
 `CacheBackgroundControl` exposes current node-local refresh/warm-up pause state. `CacheDiagnosticsQueryService` reports declared collections, node-local execution observations, owned memory, effective policy, and provider quota/breaker observations. It never initializes an unused native provider or opens payloads to produce a dashboard count.
 
+Cache Diagnostics keeps history in the serving process. Leave **Node** set to **Serving node** to follow the host that handles each request, or select its name and choose **Apply** to pin that node. If a refresh reaches another node, the dashboard reports that the selected history is unavailable. Pinning does not route requests to a different host.
+
 Diagnostics distinguish positive hits, negative hits, misses, actual source invocations, joins, active owners/waiters, validation and payload work, decode/compression outcomes, and source versus downstream HTTP transfer completion. Metric labels use declared aliases and controlled outcome names; keys, payloads, connection strings, native paths, and request principals are excluded.
 
 History is explicitly enabled. It retains actual timestamps, duration-weighted counter rates, current gauges, and last actual sampled quantiles. Quantiles are calculated from bounded actual duration samples, not fabricated from averages. `LookupHitRatio` is a percentage of positive plus negative lookup hits over hits plus misses since process observations began; it is unavailable before any lookup outcomes. It is not a fleet ratio or a ratio inferred from the displayed chart window.

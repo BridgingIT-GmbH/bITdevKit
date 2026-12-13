@@ -69,8 +69,8 @@ public sealed class ProfilingWriterEntity
     public Guid AttemptId { get; set; }
 
     /// <summary>Gets or sets the live cached process identity.</summary>
-    /// <example><code>var value = entity.NodeId;</code></example>
-    public Guid NodeId { get; set; }
+    /// <example><code>var value = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the shared live process descriptor.</summary>
     /// <example><code>var value = entity.Node;</code></example>

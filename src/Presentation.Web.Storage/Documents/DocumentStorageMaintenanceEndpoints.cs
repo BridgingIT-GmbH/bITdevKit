@@ -191,6 +191,7 @@ public sealed partial class DocumentStorageMaintenanceEndpoints(DocumentStorageM
         ETag = info.ETag,
         ContentHash = info.ContentHash,
         ContentLength = info.ContentLength,
+        StoredContentLength = info.StoredContentLength,
         CreatedAt = info.CreatedAt,
         LastModifiedAt = info.LastModifiedAt,
         ExpiresAt = info.ExpiresAt,

@@ -1,0 +1,12 @@
+@using BridgingIT.DevKit.Application.Storage
+@using BridgingIT.DevKit.Presentation.Web.Storage.Models
+@inherits RazorSlice
+@implements IUsesLayout<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages._DashboardLayout, DashboardLayoutModel>
+@{
+    var options = HttpContext.RequestServices.GetService<DashboardEndpointsOptions>() ?? new DashboardEndpointsOptions();
+    var root = DocumentStorageDashboardRoutes.Documents(options);
+}
+@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Storage.Pages.StorageUsageContent, StorageUsageDashboardModel>(new(root, StorageUsageFeature.Documents)))
+@functions {
+    public DashboardLayoutModel LayoutModel => new() { Title = "Documents" };
+}

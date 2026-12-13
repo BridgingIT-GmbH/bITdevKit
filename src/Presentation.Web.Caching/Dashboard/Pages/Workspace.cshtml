@@ -81,8 +81,21 @@
 }
 @if (view == "diagnostics")
 {
+    var servingNode = HttpContext.RequestServices.GetRequiredService<INodeIdentityProvider>().GetCurrent().NodeId;
+    var pinnedNode = HttpContext.Request.Query["nodeId"].ToString();
     <form id="cache-diagnostics-filters" class="dashboard-filter-panel" method="get">
         <div class="row g-2 align-items-end">
+            <div class="col-12 col-md">
+                <label for="cache-node" class="form-label small mb-1">Node</label>
+                <select id="cache-node" name="nodeId" class="form-select form-select-sm">
+                    <option value="" selected="@(pinnedNode.Length == 0)">Serving node</option>
+                    <option value="@servingNode" selected="@(pinnedNode == servingNode)">@servingNode</option>
+                    @if (pinnedNode.Length > 0 && pinnedNode != servingNode)
+                    {
+                        <option value="@pinnedNode" selected>@pinnedNode (unavailable here)</option>
+                    }
+                </select>
+            </div>
             @if (collection is null)
             {
                 <div class="col"><label for="cache-scope" class="form-label small mb-1">Collection scope</label><select id="cache-scope" name="collection" class="form-select form-select-sm"><option value="">Node aggregate</option>@foreach (var binding in collections) { <option value="@binding.Name" selected="@(binding.Name == HttpContext.Request.Query["collection"])">@binding.Name</option> }</select></div>

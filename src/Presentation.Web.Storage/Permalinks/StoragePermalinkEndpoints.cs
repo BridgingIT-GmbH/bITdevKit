@@ -85,7 +85,7 @@ public sealed class StoragePermalinkEndpoints(
         }
     }
 
-    private async Task<HttpResult> DownloadBlobAsync(HttpContext context, StoragePermalinkEntry entry, long started, CancellationToken cancellationToken)
+    private async Task<HttpResult> DownloadBlobAsync(HttpContext context, StoragePermalinkEntry entry, MetricsTimestamp started, CancellationToken cancellationToken)
     {
         var blobFactory = context.RequestServices.GetService<IBlobStoreClientFactory>();
         if (blobFactory is null) return this.ProviderUnavailable(entry, started);
@@ -111,7 +111,7 @@ public sealed class StoragePermalinkEndpoints(
             outcome => metrics.RecordDownload(started, outcome, entry.Location.Kind));
     }
 
-    private async Task<HttpResult> DownloadDocumentAsync(HttpContext context, StoragePermalinkEntry entry, long started, CancellationToken cancellationToken)
+    private async Task<HttpResult> DownloadDocumentAsync(HttpContext context, StoragePermalinkEntry entry, MetricsTimestamp started, CancellationToken cancellationToken)
     {
         var documentFactory = context.RequestServices.GetService<IDocumentStoreClientFactory>();
         var accessor = documentFactory?.Create(entry.Location.RegistrationName);
@@ -122,7 +122,7 @@ public sealed class StoragePermalinkEndpoints(
         return Results.File(Encoding.UTF8.GetBytes(result.Value), "application/json; charset=utf-8", CreateDocumentDownloadFileName(entry.Location.Path));
     }
 
-    private async Task<HttpResult> DownloadFileAsync(HttpContext context, StoragePermalinkEntry entry, long started, CancellationToken cancellationToken)
+    private async Task<HttpResult> DownloadFileAsync(HttpContext context, StoragePermalinkEntry entry, MetricsTimestamp started, CancellationToken cancellationToken)
     {
         var fileFactory = context.RequestServices.GetService<IFileStorageProviderFactory>();
         if (fileFactory is null) return this.ProviderUnavailable(entry, started);
@@ -160,20 +160,20 @@ public sealed class StoragePermalinkEndpoints(
         }, contentType: contentType, fileDownloadName: Path.GetFileName(entry.Location.Path));
     }
 
-    private HttpResult StorageFailure(StoragePermalinkEntry entry, long started, Result result)
+    private HttpResult StorageFailure(StoragePermalinkEntry entry, MetricsTimestamp started, Result result)
     {
         var notFound = result.Errors.Any(x => x is BlobStoreNotFoundError or DocumentStoreNotFoundError or NotFoundError);
         metrics.RecordDownload(started, notFound ? "target_not_found" : "failure", entry.Location.Kind);
         return notFound ? Results.NotFound() : Results.Problem("The permalink target could not be downloaded.", statusCode: (int)HttpStatusCode.InternalServerError);
     }
 
-    private HttpResult ProviderUnavailable(StoragePermalinkEntry entry, long started)
+    private HttpResult ProviderUnavailable(StoragePermalinkEntry entry, MetricsTimestamp started)
     {
         metrics.RecordDownload(started, "provider_unavailable", entry.Location.Kind);
         return Results.NotFound();
     }
 
-    private HttpResult Unsupported(StoragePermalinkEntry entry, long started)
+    private HttpResult Unsupported(StoragePermalinkEntry entry, MetricsTimestamp started)
     {
         metrics.RecordDownload(started, "unsupported", entry.Location.Kind);
         return Results.Problem("The permalink storage kind is unsupported.", statusCode: (int)HttpStatusCode.InternalServerError);

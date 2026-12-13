@@ -27,6 +27,7 @@ public static class OperationProfilingDashboardQuery
             { throw new ArgumentException("Oversized selector."); }
 
             var query = new OperationProfilingQuery { PageSize = 100, View = OperationProfilingView.Recent };
+
             if (Value("query") is string document)
             { query = JsonSerializer.Deserialize<OperationProfilingQuery>(document, json) ?? throw new ArgumentException("Empty selector."); }
 
@@ -34,7 +35,7 @@ public static class OperationProfilingDashboardQuery
             {
                 Key = input.ContainsKey("key") ? null : query.Key, KeyContains = String("key", query.KeyContains), Kind = String("kind", query.Kind), Cursor = String("cursor", query.Cursor),
                 FromUtc = input.ContainsKey("fromUtc") ? Date("fromUtc") : query.FromUtc, ToUtc = input.ContainsKey("toUtc") ? Date("toUtc") : query.ToUtc,
-                NodeId = input.ContainsKey("nodeId") ? Id("nodeId") : query.NodeId, Id = input.ContainsKey("id") ? Id("id") : query.Id, ParentOperationId = input.ContainsKey("parentOperationId") ? Id("parentOperationId") : query.ParentOperationId,
+                NodeId = String("nodeId", query.NodeId), RunId = input.ContainsKey("runId") ? Id("runId") : query.RunId, Id = input.ContainsKey("id") ? Id("id") : query.Id, ParentOperationId = input.ContainsKey("parentOperationId") ? Id("parentOperationId") : query.ParentOperationId,
                 CorrelationId = String("correlationId", query.CorrelationId), ApplicationVersion = String("applicationVersion", query.ApplicationVersion),
                 HttpMethod = String("method", query.HttpMethod), Route = String("route", query.Route),
                 HttpStatusCode = Value("status") is string status ? int.Parse(status, CultureInfo.InvariantCulture) : query.HttpStatusCode,
@@ -54,11 +55,22 @@ public static class OperationProfilingDashboardQuery
                 HasSegmentFailures = Value("segmentFailures") is string failures ? bool.Parse(failures) : query.HasSegmentFailures,
                 IntervalOverlap = Value("overlap") is string overlap ? bool.Parse(overlap) : query.IntervalOverlap,
             };
+
             query = query with
             {
                 GroupingDimensions = query.GroupingDimensions?.Where(key => !ProfilingDimensionKeys.IsExecutionIdentifier(key)).ToArray(),
                 GroupDimensions = query.GroupDimensions?.Where(predicate => !ProfilingDimensionKeys.IsExecutionIdentifier(predicate?.Key)).ToArray(),
             };
+
+            if (ProfilingIncident.Read(input) is { } incident)
+            {
+                query = query with
+                {
+                    FromUtc = incident.From, ToUtc = incident.To, NodeId = incident.Owner.NodeId, RunId = incident.Owner.RunId,
+                    IntervalOverlap = true, StartedWithin = false
+                };
+            }
+
             if (requestsOnly) { query = query with { Kind = OperationProfilingKind.HttpRequest.ToString() }; }
 
             return Result<OperationProfilingQuery>.Success(query);

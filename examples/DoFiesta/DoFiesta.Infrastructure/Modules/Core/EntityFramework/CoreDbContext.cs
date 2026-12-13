@@ -5,6 +5,9 @@
 
 namespace BridgingIT.DevKit.Examples.DoFiesta.Infrastructure;
 
+using BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics;
+using BridgingIT.DevKit.Infrastructure.EntityFramework.Broadcasting;
+
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Caching;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Orchestrations;
@@ -30,8 +33,26 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     ILoggingContext,
     IChangeHistoryContext,
     IAuditingDbContext,
-    IApplicationCachingContext
+    IApplicationCachingContext,
+    IMetricsDbContext,
+    IBroadcastingContext
 {
+    /// <summary>Gets active process registrations for application-wide controls.</summary>
+    /// <example><code>var nodes = context.BroadcastNodeRegistrations;</code></example>
+    public DbSet<BroadcastNodeRegistrationEntity> BroadcastNodeRegistrations { get; set; }
+
+    /// <summary>Gets the configured scopes associated with Broadcast registrations.</summary>
+    /// <example><code>var scopes = context.BroadcastNodeScopes;</code></example>
+    public DbSet<BroadcastNodeScopeEntity> BroadcastNodeScopes { get; set; }
+
+    /// <summary>Gets the durable metrics measurements and checkpoints.</summary>
+    /// <example><code>var records = context.MetricsRecords;</code></example>
+    public DbSet<MetricsRecordEntity> MetricsRecords => this.Set<MetricsRecordEntity>();
+
+    /// <summary>Gets the durable clear generation and process fence.</summary>
+    /// <example><code>var state = context.MetricsState;</code></example>
+    public DbSet<MetricsStateEntity> MetricsState => this.Set<MetricsStateEntity>();
+
     public DbSet<TodoItem> TodoItems { get; set; }
 
     public DbSet<Subscription> Subscriptions { get; set; }

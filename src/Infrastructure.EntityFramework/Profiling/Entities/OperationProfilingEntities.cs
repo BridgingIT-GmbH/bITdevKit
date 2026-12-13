@@ -9,6 +9,7 @@ using BridgingIT.DevKit.Common;
 
 /// <summary>Persists one immutable operation graph with portable indexed query projections.</summary>
 /// <example><code>var entity = new OperationProfilingEntity();</code></example>
+[Microsoft.EntityFrameworkCore.Index(nameof(NodeId), nameof(CompletedUtcTicks), nameof(Id))]
 public sealed class OperationProfilingEntity
 {
     /// <summary>Gets or sets the immutable operation occurrence identity.</summary>
@@ -20,12 +21,19 @@ public sealed class OperationProfilingEntity
     public byte[] CanonicalIdBytes { get; set; }
 
     /// <summary>Gets or sets the shared cached process owner.</summary>
-    /// <example><code>var value = entity.NodeId;</code></example>
-    public Guid NodeId { get; set; }
+    /// <example><code>var value = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
+
+    /// <summary>Gets or sets the stable logical node producing the operation.</summary>
+    /// <example><code>entity.NodeId = "worker_a";</code></example>
+    [System.ComponentModel.DataAnnotations.MaxLength(128)]
+    public string NodeId { get; set; } = string.Empty;
 
     /// <summary>Gets or sets the immutable readable node key for one-read graph reconstruction.</summary>
-    /// <example><code>var value = entity.NodeKey;</code></example>
-    public string NodeKey { get; set; }
+    /// <example><code>var value = entity.RunKey;</code></example>
+    [System.ComponentModel.DataAnnotations.Required]
+    [System.ComponentModel.DataAnnotations.MaxLength(32)]
+    public string RunKey { get; set; }
 
     /// <summary>Gets or sets the non-cascading shared process descriptor.</summary>
     /// <example><code>var value = entity.Node;</code></example>
@@ -174,8 +182,8 @@ public sealed class OperationProfilingSegmentEntity
     public OperationProfilingEntity Operation { get; set; }
 
     /// <summary>Gets or sets the cached process identity.</summary>
-    /// <example><code>var value = entity.NodeId;</code></example>
-    public Guid NodeId { get; set; }
+    /// <example><code>var value = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the first admitted leaf label.</summary>
     /// <example><code>var value = entity.Key;</code></example>

@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Dashboard;
 
+using System.Text.RegularExpressions;
 using BridgingIT.DevKit.Application.Messaging;
 using BridgingIT.DevKit.Presentation;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
@@ -160,8 +161,18 @@ public class DashboardPagingTests
         html.ShouldContain("data-dashboard-view");
         html.ShouldContain($"/ops/{route.Split('/')[0]}/diagnostics");
         html.ShouldNotContain("href=\"/_bdk/dashboard/");
-        if (diagnostics) html.ShouldContain("-realtime-graph\"");
-        else html.ShouldNotContain("-realtime-graph\"");
+        if (diagnostics)
+        {
+            html.ShouldContain("-realtime-graph\"");
+            var plots = route is "jobs/diagnostics" or "orchestrations/diagnostics" ? 5 : 4;
+            Regex.Count(html, "data-dashboard-chart-expand=\"").ShouldBe(plots);
+            Regex.Count(html, "data-dashboard-help data-bs-toggle=\"tooltip\"").ShouldBeGreaterThanOrEqualTo(plots);
+        }
+        else
+        {
+            html.ShouldNotContain("-realtime-graph\"");
+            html.ShouldNotContain("data-dashboard-chart-expand=\"");
+        }
     }
 
     /// <summary>A continuation uses strict identity seeking rather than increasing Take or shifting an offset.</summary>

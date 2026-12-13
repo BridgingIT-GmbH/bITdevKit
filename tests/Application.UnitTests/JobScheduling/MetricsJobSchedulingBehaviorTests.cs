@@ -18,12 +18,12 @@ public class MetricsJobSchedulingBehaviorTests
 
         await sut.Execute(context, () => Task.CompletedTask);
 
-        recorder.CounterSum("jobscheduling_execute").ShouldBe(1);
-        recorder.CounterSum("jobscheduling_execute_testquartzjob").ShouldBe(1);
-        recorder.CounterSum("jobscheduling_execute_current").ShouldBe(0);
-        recorder.CounterSum("jobscheduling_execute_testquartzjob_current").ShouldBe(0);
-        recorder.HistogramCount("jobscheduling_execute_duration").ShouldBe(1);
-        recorder.HistogramCount("jobscheduling_execute_testquartzjob_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_jobscheduling_execute").ShouldBe(1);
+        recorder.CounterSum("bdk_jobscheduling_execute_testquartzjob").ShouldBe(1);
+        recorder.CounterSum("bdk_jobscheduling_execute_current").ShouldBe(0);
+        recorder.CounterSum("bdk_jobscheduling_execute_testquartzjob_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_jobscheduling_execute_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_jobscheduling_execute_testquartzjob_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -38,10 +38,10 @@ public class MetricsJobSchedulingBehaviorTests
 
         await Should.ThrowAsync<InvalidOperationException>(() => sut.Execute(context, () => throw new InvalidOperationException("boom")));
 
-        recorder.CounterSum("jobscheduling_execute_failure").ShouldBe(1);
-        recorder.CounterSum("jobscheduling_execute_testquartzjob_failure").ShouldBe(1);
-        recorder.CounterSum("jobscheduling_execute_current").ShouldBe(0);
-        recorder.CounterSum("jobscheduling_execute_testquartzjob_current").ShouldBe(0);
+        recorder.CounterSum("bdk_jobscheduling_execute_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_jobscheduling_execute_testquartzjob_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_jobscheduling_execute_current").ShouldBe(0);
+        recorder.CounterSum("bdk_jobscheduling_execute_testquartzjob_current").ShouldBe(0);
     }
 
     private sealed class TestQuartzJob : IJob

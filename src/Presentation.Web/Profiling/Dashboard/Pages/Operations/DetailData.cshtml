@@ -1,3 +1,4 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.Operations
 @using Microsoft.AspNetCore.Http
 @using DashboardEndpoints = BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.DashboardEndpoints
@@ -29,7 +30,7 @@ else
         <dt class="col-sm-3">Outcome</dt><dd class="col-sm-9">@record.Outcome @if (!string.IsNullOrEmpty(OperationProfilingViewModelBuilder.Quality(record))) { <span class="text-warning" title="@record.Quality.IncompleteReason">· @OperationProfilingViewModelBuilder.Quality(record)</span> }</dd>
         <dt class="col-sm-3">UTC interval</dt><dd class="col-sm-9">@OperationProfilingViewModelBuilder.Utc(record.StartedUtc) → @OperationProfilingViewModelBuilder.Utc(record.CompletedUtc)</dd>
         <dt class="col-sm-3">Duration</dt><dd class="col-sm-9">@OperationProfilingViewModelBuilder.Duration(record.Duration)</dd>
-        <dt class="col-sm-3">Node</dt><dd class="col-sm-9"><span title="Node ID: @record.NodeId · Key: @record.Node.Identity.Key · Host: @record.Node.HostName · Version: @record.Node.ApplicationVersion">@(record.Node.DisplayName ?? record.Node.HostName)</span></dd>
+        <dt class="col-sm-3">Node</dt><dd class="col-sm-9"><span title="Node ID: @record.RunId · Key: @record.Node.Identity.Key · Host: @record.Node.HostName · Version: @record.Node.ApplicationVersion">@(record.Node.DisplayName ?? record.Node.HostName)</span></dd>
         @if (!string.IsNullOrWhiteSpace(record.CorrelationId)) { <dt class="col-sm-3">Correlation</dt><dd class="col-sm-9">@(await RenderPartialAsync<CorrelationLink, string>(record.CorrelationId))</dd> }
         @if (record.Http is { } http)
         {
@@ -56,7 +57,7 @@ else
         @foreach (var measurement in record.Measurements) { <tr><td>Operation measurement</td><td>@measurement.Key</td><td>@measurement.Value?.Type: @measurement.Value?.Scalar</td><td>@measurement.Unit / @measurement.Aggregation</td></tr> }
         @foreach (var source in record.Sources) { @foreach (var field in source.Fields) { <tr><td>@source.Kind v@source.SchemaVersion</td><td>@field.Key</td><td>@field.Value.Type: @field.Value.Scalar</td><td></td></tr> } }
     </tbody></table></details>
-    <details class="mb-3" data-preserve-key="capture-details"><summary>Capture details</summary><div class="small mt-2">Rejected metadata: @record.Quality.RejectedMetadataCount · Rejected segments: @record.Quality.RejectedSegmentCount · Last local flush UTC: @OperationProfilingViewModelBuilder.Utc(Model.Health?.LastSuccessfulFlushUtc ?? default)</div><div class="small">Node ID: @record.NodeId</div></details>
+    <details class="mb-3" data-preserve-key="capture-details"><summary>Capture details</summary><div class="small mt-2">Rejected metadata: @record.Quality.RejectedMetadataCount · Rejected segments: @record.Quality.RejectedSegmentCount · Last local flush UTC: @OperationProfilingViewModelBuilder.Utc(Model.Health?.LastSuccessfulFlushUtc ?? default)</div><div class="small">Node ID: @record.RunId</div></details>
     <div class="d-flex align-items-center justify-content-between gap-2 mb-2"><h3 class="h6 mb-0">Segments @(await RenderPartialAsync<ProfilingHelp, string>("Repeated and nested invocations are grouped by their full segment path. Percentages use operation duration as their denominator; repeated or parallel work can exceed 100%."))</h3><div class="btn-group btn-group-sm" role="group" aria-label="Segment timing display"><button class="btn btn-outline-secondary active" type="button" data-segment-timing-mode="duration" aria-pressed="true" title="Show segment durations" aria-label="Show segment durations">Duration</button><button class="btn btn-outline-secondary" type="button" data-segment-timing-mode="percentage" aria-pressed="false" title="Show percentages of operation duration" aria-label="Show segment percentages">%</button></div></div>
     <div class="table-responsive"><table class="table table-sm operation-segments"><thead><tr><th>Segment</th><th>Count</th><th>Total @(await RenderPartialAsync<ProfilingHelp, string>("Sum of all invocation durations, including child segments. Repetition and parallel work can make this exceed operation duration."))</th><th>Self @(await RenderPartialAsync<ProfilingHelp, string>("Sum of invocation time excluding time covered by child segments. Each child interval is subtracted once, including overlaps."))</th><th>Mean @(await RenderPartialAsync<ProfilingHelp, string>("Total divided by invocation count. Self mean is available in Details."))</th><th>Min / max</th><th>Details</th></tr></thead><tbody>
     @foreach (var segment in record.Segments.OrderBy(value => value.Path.ComparisonKey, StringComparer.Ordinal))
@@ -87,10 +88,24 @@ else
         @if (overlay.Samples.Count > 0)
         {
             var payload = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(overlay, new JsonSerializerOptions(JsonSerializerDefaults.Web))));
-            <div class="operation-runtime-charts" data-runtime-overlay="@payload"><div class="operation-runtime-cpu" aria-label="Process CPU percent by UTC"></div><div class="operation-runtime-memory" aria-label="Process memory MiB by UTC"></div><div class="operation-runtime-allocation" aria-label="Process allocation MiB per second by UTC"></div><div class="operation-runtime-gc" aria-label="Process GC collection counts by UTC"></div></div>
+            <div class="operation-runtime-charts" data-runtime-overlay="@payload">
+                @foreach (var chart in new[]
+                {
+                    (Key: "cpu", Title: "Process CPU", Unit: "%", Help: "CPU usage across the process. The shaded interval marks the selected execution."),
+                    (Key: "memory", Title: "Process memory", Unit: "MiB", Help: "Working set and managed memory across the process. The shaded interval marks the selected execution."),
+                    (Key: "allocation", Title: "Process allocation", Unit: "MiB/s", Help: "Managed memory allocated per second across the process. A sample can extend beyond the shaded execution interval."),
+                    (Key: "gc", Title: "GC collections", Unit: "count", Help: "Cumulative process collections by generation. A step indicates a collection between samples.")
+                })
+                {
+                    <section class="card">
+                        <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(chart.Title, chart.Help, chart.Unit + " · UTC")))</div>
+                        <div class="operation-runtime-@chart.Key" data-dashboard-plot role="img" aria-label="@chart.Title in @chart.Unit by UTC"></div>
+                    </section>
+                }
+            </div>
         }
         <details data-preserve-key="runtime-coverage"><summary>Sample coverage</summary>
-        @foreach (var window in overlay.Participations) { <p class="small"><a href="@(runtimePath + QueryString.Create(new Dictionary<string,string> { ["session"] = window.SessionKey, ["node"] = window.NodeKey }))">Session @window.SessionKey</a>: @OperationProfilingViewModelBuilder.Utc(window.JoinedUtc) → @(window.CompletedUtc is DateTimeOffset completed ? OperationProfilingViewModelBuilder.Utc(completed) : "Still collecting") · @window.State</p> }
+        @foreach (var window in overlay.Participations) { <p class="small"><a href="@(runtimePath + QueryString.Create(new Dictionary<string,string> { ["session"] = window.SessionKey, ["node"] = window.RunKey }))">Session @window.SessionKey</a>: @OperationProfilingViewModelBuilder.Utc(window.JoinedUtc) → @(window.CompletedUtc is DateTimeOffset completed ? OperationProfilingViewModelBuilder.Utc(completed) : "Still collecting") · @window.State</p> }
         <table class="table table-sm"><thead><tr><th>Snapshot</th><th>UTC</th><th>Relation</th><th>Actual rate interval UTC</th><th>Limitations</th></tr></thead><tbody>@foreach (var sample in overlay.Samples) { <tr><td>@sample.Snapshot.Identity.Key</td><td>@OperationProfilingViewModelBuilder.Utc(sample.Snapshot.TimestampUtc)</td><td>@sample.Relation</td><td>@(sample.MetricIntervalFromUtc is DateTimeOffset from ? OperationProfilingViewModelBuilder.Utc(from) : "Unavailable") → @(sample.MetricIntervalToUtc is DateTimeOffset to ? OperationProfilingViewModelBuilder.Utc(to) : "Unavailable")</td><td>@(sample.SamplingGap ? "Sampling gap" : "") @(sample.ClockDiscontinuity ? "Clock discontinuity" : "")</td></tr> }</tbody></table>
         @foreach (var gap in overlay.Gaps) { <p class="small text-warning">@gap.SessionKey: @OperationProfilingViewModelBuilder.Utc(gap.FromUtc) → @OperationProfilingViewModelBuilder.Utc(gap.ToUtc) · @gap.Reason</p> }
         </details>

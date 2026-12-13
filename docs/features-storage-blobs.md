@@ -286,27 +286,37 @@ If SQL Server ends a transaction before rollback, the EF provider reports and cl
 
 If the EF provider cannot confirm a commit for an upload, overwrite, expired-row replacement, property update, or dimension update, it returns `BlobStoreIndeterminateOperationError` and automatic retry stops. Each upload batch item reports its own outcome. Read the key and confirm the stored version before deciding whether to replay a mutation. An explicit delete against an absent key succeeds. A conditional retry against a replacement version still checks its ETag.
 
+## Usage snapshots
+
+[Storage usage snapshots](features-storage-usage.md) collect catalog inventory and physical allocation in independent background workers. Collection is enabled by default on SQL Server and PostgreSQL. SQLite and in-memory aggregate collection are unsupported. Snapshots and bounded history stay in process memory; dashboard refreshes read the cache only.
+
+Open **Usage** to view container estimates, original and stored payload sizes, database allocation, and count and size histories. The example uses fictional invoice and export containers.
+
+Choose **Tools > Collect snapshot** to request a background collection for Blob Storage. Refresh the cached view manually or on an interval to see the result. The request covers the feature, including when a client or container filter is selected.
+
+[![Blob usage showing container estimates, an unknown preview scope, database allocation, and count and payload growth](assets/dashboard/storage/blobs-usage.png)](assets/dashboard/storage/blobs-usage.png)
+
 ## Metrics
 
 `WithMetricsBehavior()` emits these instruments through the `bdk` meter, all tagged with `operation` and `store` only:
 
 | Instrument | Type | Meaning |
 |---|---|---|
-| `blobstorage_operations` | counter | Completed operations. |
-| `blobstorage_operation_duration` | histogram (ms) | Operation duration. |
-| `blobstorage_operation_failures` | counter | Failed operations. |
-| `blobstorage_bytes` | counter | Cumulative bytes, taken from the blob metadata length. |
-| `blobstorage_bytes_per_second` | histogram (`By/s`) | Transfer rate of one successful upload or download. |
-| `blobstorage_list_items` | counter | Items returned by list operations. |
+| `bdk_blobstorage_operations` | counter | Completed operations. |
+| `bdk_blobstorage_operation_duration` | histogram (ms) | Operation duration. |
+| `bdk_blobstorage_operation_failures` | counter | Failed operations. |
+| `bdk_blobstorage_bytes` | counter | Cumulative bytes, taken from the blob metadata length. |
+| `bdk_blobstorage_bytes_per_second` | histogram (`By/s`) | Transfer rate of one successful upload or download. |
+| `bdk_blobstorage_list_items` | counter | Items returned by list operations. |
 
-`blobstorage_bytes_per_second` is recorded for `upload` and `download` only, and only when bytes and elapsed time are both greater than zero. Failed and empty transfers are skipped. The `operation` tag separates write rates from read rates.
+`bdk_blobstorage_bytes_per_second` is recorded for `upload` and `download` only, and only when bytes and elapsed time are both greater than zero. Failed and empty transfers are skipped. The `operation` tag separates write rates from read rates.
 
 - **Upload:** bytes are the stored length and the duration is the whole call, including any wait for upload admission. The rate is lower than raw provider throughput while uploads queue.
 - **Download of an in-memory result** (every EF blob up to `ChunkSize`): recorded when the download method returns, using the content length.
 - **Streaming download** (larger blobs, Azure): the behavior wraps the content stream, counts the bytes the caller actually reads, and records once when the download is disposed. The duration is the time to open the stream plus the time spent inside reads, so a slow consumer does not lower the rate. A stream disposed without reading records nothing.
 - **Batched reads** (`DownloadBytesManyAsync`): each key records its own sample, and each sample includes the wait on the shared batch read. Treat the per-key rate as a lower bound. The aggregate rate of a batch is higher.
 
-The metrics service gives `By/s` histograms explicit bucket boundaries from 1 KB/s to 1 GB/s. Without them the default OpenTelemetry boundaries (up to 10,000) would put every sample in the overflow bucket. Use the rate of the `blobstorage_bytes` counter for sustained throughput and the histogram for the per-transfer distribution.
+The metrics service gives `By/s` histograms explicit bucket boundaries from 1 KB/s to 1 GB/s. Without them the default OpenTelemetry boundaries (up to 10,000) would put every sample in the overflow bucket. Use the rate of the `bdk_blobstorage_bytes` counter for sustained throughput and the histogram for the per-transfer distribution.
 
 ## Tracing
 
@@ -359,7 +369,7 @@ The first registered behavior is outermost. The shown order means operation metr
 
 Admission is deliberately process-local. With `N` application nodes, aggregate possible active uploads are approximately `N × MaxConcurrentUploads`; size database connection pools and server capacity accordingly.
 
-Admission decrements the active count and the `blobstorage_uploads_active` metric before returning a permit. Both stay within `MaxConcurrentUploads` for each named store.
+Admission decrements the active count and the `bdk_blobstorage_uploads_active` metric before returning a permit. Both stay within `MaxConcurrentUploads` for each named store.
 
 The EF provider groups chunks inside the existing per-blob transaction. It flushes when either `ChunkFlushCount` or `MaxPendingChunkBytes` is reached, then detaches the flushed chunk entities. A final partial group is always flushed. Count four is default-on; use `ChunkFlushCount = 1` only when explicitly requiring one save per chunk. Approximate pending content memory per active upload is bounded by:
 

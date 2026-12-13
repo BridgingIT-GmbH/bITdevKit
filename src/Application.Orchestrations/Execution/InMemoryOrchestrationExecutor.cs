@@ -2070,20 +2070,20 @@ public class InMemoryOrchestrationExecutor : IOrchestrationExecutor, IOrchestrat
 
     private void RecordOrchestrationStarted(string orchestrationName)
     {
-        var series = Metrics.Series("orchestrations_start");
+        var series = Metrics.Series("bdk_orchestrations_start");
         this.metricsService?.AddCounter(series);
-        this.metricsService?.AddCounter(Metrics.Series("orchestrations_start", orchestrationName));
+        this.metricsService?.AddCounter(Metrics.Series("bdk_orchestrations_start", orchestrationName));
     }
 
     private void RecordOrchestrationFinished<TData>(OrchestrationContext<TData> context)
         where TData : class, IOrchestrationData
     {
-        var series = Metrics.Series("orchestrations_finish");
-        var typedSeries = Metrics.Series("orchestrations_finish", context.OrchestrationName, context.Status.ToString());
+        var series = Metrics.Series("bdk_orchestrations_finish");
+        var typedSeries = Metrics.Series("bdk_orchestrations_finish", context.OrchestrationName, context.Status.ToString());
         this.metricsService?.AddCounter(series);
         this.metricsService?.AddCounter(typedSeries);
-        this.metricsService?.AddCounter(series + "." + context.Status.ToString().ToLowerInvariant());
-        this.metricsService?.RecordHistogram("orchestrations_instance_duration",
+        this.metricsService?.AddCounter(series + "_" + context.Status.ToString().ToLowerInvariant());
+        this.metricsService?.RecordHistogram("bdk_orchestrations_instance_duration",
             Math.Max(0D, ((context.CompletedUtc ?? this.clock.UtcNow) - context.StartedUtc).TotalMilliseconds), "ms");
 
         if (context.Status == OrchestrationStatus.Failed)

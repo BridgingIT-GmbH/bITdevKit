@@ -1,0 +1,77 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@using RazorSlices
+@using BridgingIT.DevKit.Presentation.Web.Storage.Models
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using Microsoft.AspNetCore.Http
+@inherits RazorSlice<StorageUsageDashboardModel>
+@{
+    var files = Model.Feature == BridgingIT.DevKit.Application.Storage.StorageUsageFeature.Files;
+    var documents = Model.Feature == BridgingIT.DevKit.Application.Storage.StorageUsageFeature.Documents;
+    var explorerQuery = QueryString.Create(HttpContext.Request.Query.SelectMany(pair => pair.Value.Select(value => new KeyValuePair<string, string>(pair.Key, value))));
+}
+<div id="storage-usage" data-url="@(Model.RootPath + "/usage/data")" data-collect-url="@(Model.RootPath + "/usage/collect")" data-feature="@Model.Feature">
+    <div class="dashboard-page-toolbar">
+        @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.RefreshControls, DashboardRefreshModel>(new("storage-usage", "Refresh cached usage", true)))
+        <details id="usage-tools" class="dashboard-tools">
+            <summary class="btn btn-outline-secondary btn-sm">Tools</summary>
+            <div class="dashboard-tools-menu">
+                <button id="usage-collect" class="btn btn-outline-secondary btn-sm" type="button" title="Queue a snapshot for all storage in this feature" disabled>Collect snapshot</button>
+            </div>
+        </details>
+    </div>
+    <nav class="nav nav-pills mb-2" aria-label="Storage views" data-dashboard-view="usage">
+        <a class="nav-link" href="@(Model.RootPath + explorerQuery)">Explorer</a>
+        <a class="nav-link active" aria-current="page" href="@(Model.RootPath + "/usage")">Usage</a>
+        <a class="nav-link" href="@(Model.RootPath + "/diagnostics" + explorerQuery)">Diagnostics</a>
+    </nav>
+    <form id="usage-filters" class="dashboard-filter-panel mb-3"><div class="row g-2 align-items-end">
+        <div class="col-12 col-md-5"><label for="usage-client" class="form-label small">@(files ? "Registered provider" : "Registered client")</label><select id="usage-client" class="form-select form-select-sm"><option value="">@(files ? "All providers" : "All clients")</option></select></div>
+        <div class="col-12 col-md-5">
+            <label for="usage-scope" class="form-label small">@(files ? "Exact location" : documents ? "Exact document type" : "Exact container")</label>
+            @if (documents)
+            {
+                <select id="usage-scope" class="form-select form-select-sm"><option value="">All document types</option></select>
+            }
+            else
+            {
+                <input id="usage-scope" class="form-control form-control-sm" list="usage-scope-options" maxlength="256"><datalist id="usage-scope-options"></datalist>
+            }
+        </div>
+        <div class="col-auto">@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.FilterActions, DashboardFilterActionsModel>(new("usage-apply", "usage-reset", Submit: true)))</div>
+    </div></form>
+    <p id="usage-subtotals" class="small text-body-secondary" hidden></p>
+    @(await RenderPartialAsync<IncidentRange, string>("6h"))
+    <p id="usage-collection-status" class="small text-body-secondary" role="status" aria-live="polite" hidden></p>
+    <div class="small text-muted mb-1">Latest snapshot</div>
+    <div class="row g-2 mb-3">
+        @foreach (var field in files ? new[] { ("items", "Estimated files"), ("directories", "Estimated directories"), ("payload", "File payload bytes") } : new[] { ("items", "Estimated items"), ("original", "Original payload"), ("stored", "Stored payload"), ("ratio", "Stored / original") })
+        {
+            <div class="col-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="small text-body-secondary">@field.Item2</div><div class="fs-4" id="@("usage-" + field.Item1)">Unknown</div></div></div></div>
+        }
+    </div>
+    <div class="card mb-3"><div class="card-body row g-2">
+        <div class="col-12 col-md-4">@(files ? "File metadata, contents and indexes" : "Data and indexes") <span id="usage-data" class="d-block">Unknown</span></div>
+        <div class="col-12 col-md-4">@(files ? "Directories and indexes" : "Dimensions, names and indexes") <span id="usage-dimensions" class="d-block">Unknown</span></div>
+        <div class="col-12 col-md-4">Total <span id="usage-total" class="d-block">Unknown</span></div>
+    </div></div>
+    <div class="row g-2 mb-3">
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Estimated item history", files
+                    ? "Estimated file and directory counts at each snapshot for the selected scope."
+                    : "Estimated number of stored items at each snapshot for the selected scope. Expired items can remain until deletion.")))</div>
+                <div id="usage-items-chart" data-dashboard-plot role="img" aria-label="Estimated items over time" style="height:280px;min-width:0"></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Estimated payload history", files
+                    ? "Estimated size of file contents in bytes. Database indexes and directory metadata are excluded."
+                    : "Estimated original and stored payload bytes at each snapshot. Compare the lines to see the effect of compression.")))</div>
+                <div id="usage-bytes-chart" data-dashboard-plot role="img" aria-label="@(files ? "File payload bytes over time" : "Original and stored payload bytes over time")" style="height:280px;min-width:0"></div>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive"><table class="table table-sm" aria-label="Usage by scope"><thead><tr><th>Scope</th><th>Items</th>@if (files) { <th>Directories</th><th>Payload bytes</th> } else { <th>Original bytes</th><th>Stored bytes</th><th>Ratio</th> }<th>State</th></tr></thead><tbody id="usage-scopes"></tbody></table></div>
+</div>
+@(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Storage.Pages.StorageUsageScript>())

@@ -19,6 +19,7 @@ public static class ProfilingServiceCollectionExtensions
     public static ProfilingBuilderContext AddProfiling(this IServiceCollection services, Action<ProfilingOptionsBuilder> configure = null)
     {
         ArgumentNullException.ThrowIfNull(services);
+        services.AddNodeIdentity();
         var state = services.FirstOrDefault(d => d.ServiceType == typeof(ProfilingRegistrationState))?.ImplementationInstance as ProfilingRegistrationState;
         if (state is null)
         {
@@ -287,7 +288,7 @@ public static class ProfilingServiceCollectionExtensions
         services.TryAddSingleton<IOperationProfilingStore>(provider => provider.GetRequiredService<IProfilingStorageProvider>().Operations);
         services.TryAddSingleton<OperationProfilingCompletionQueue>();
         services.TryAddSingleton<IOperationProfilingCompletionSink>(provider => provider.GetRequiredService<OperationProfilingCompletionQueue>());
-        services.TryAddSingleton<OperationProfiler>(provider => new(options, provider.GetRequiredService<IProfilingNodeIdentityProvider>(),
+        services.TryAddSingleton<OperationProfiler>(provider => new(options, provider.GetRequiredService<INodeIdentityProvider>(),
             provider.GetRequiredService<IOperationProfilingCompletionSink>(), provider.GetService<TimeProvider>(), provider.GetService<IProfilingSafeErrorPolicy>(),
             () => provider.GetService<RuntimeProfilingActiveSessionContext>()?.Current?.Session,
             provider.GetService<ILogger<OperationProfiler>>(), provider.GetService<ILogger<ProfilingSegmentScope>>()));
@@ -295,8 +296,6 @@ public static class ProfilingServiceCollectionExtensions
         services.TryAddSingleton<OperationProfilingHealthState>();
         services.TryAddSingleton<IOperationProfilingQueryService, OperationProfilingQueryService>();
         services.TryAddSingleton<IOperationProfilingHealthSource>(provider => provider.GetRequiredService<OperationProfilingHealthState>());
-        services.TryAddSingleton<IProfilingNodeIdentityProvider>(provider => new ProfilingNodeIdentityProvider(
-            provider.GetService<TimeProvider>() ?? TimeProvider.System, options.NodeDisplayName, options.ApplicationVersion));
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, ProfilingConfigurationValidationService>());
 
         services.TryAddSingleton<IRuntimeProfilingControlService>(provider => new RuntimeProfilingControlService(
@@ -345,24 +344,33 @@ public static class ProfilingServiceCollectionExtensions
     }
 }
 
-internal sealed class ProfilingRegistrationState
+/// <summary>Retains shared feature registration choices before options are frozen.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingRegistrationState
 {
     public ProfilingOptions Options { get; } = new();
     public bool RuntimeConfigured { get; set; }
+
     public bool OperationsConfigured { get; set; }
+
     public Type ExplicitProvider { get; set; }
+
     public List<ServiceDescriptor> OperationDescriptors { get; } = [];
     public List<ServiceDescriptor> RuntimeDescriptors { get; } = [];
     public List<BroadcastHandlerRegistration> RuntimeHandlers { get; } = [];
 }
 
-internal static class ProfilingRegistrationStateExtensions
+/// <summary>Retrieves the shared profiling registration state for feature composition.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public static class ProfilingRegistrationStateExtensions
 {
     public static ProfilingRegistrationState GetRegistrationState(this IServiceCollection services) =>
         services.First(d => d.ServiceType == typeof(ProfilingRegistrationState)).ImplementationInstance as ProfilingRegistrationState;
 }
 
-internal sealed class ProfilingConfigurationValidationService(ProfilingOptions options) : IHostedService
+/// <summary>Validates profiling configuration before collection starts.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingConfigurationValidationService(ProfilingOptions options) : IHostedService
 {
     public Task StartAsync(CancellationToken cancellationToken)
     {

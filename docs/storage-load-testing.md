@@ -14,14 +14,14 @@ The test emits standard DevKit metrics through `IMetricsService` on the `bdk` me
 
 | Instrument | Meaning |
 | --- | --- |
-| `storage_load_bytes` | Successfully transferred payload bytes |
-| `storage_load_items` | Successfully completed reads and writes |
-| `storage_load_duration` | Successful full-transfer latency in milliseconds |
-| `storage_load_bytes_per_second` | Speed of individual successful transfers |
-| `storage_load_errors` | Workload failures |
-| `storage_load_cleanup_failures` | Failed cleanup attempts |
+| `bdk_storage_load_bytes` | Successfully transferred payload bytes |
+| `bdk_storage_load_items` | Successfully completed reads and writes |
+| `bdk_storage_load_duration` | Successful full-transfer latency in milliseconds |
+| `bdk_storage_load_bytes_per_second` | Speed of individual successful transfers |
+| `bdk_storage_load_errors` | Workload failures |
+| `bdk_storage_load_cleanup_failures` | Failed cleanup attempts |
 
-Transfer metrics use only `feature` and `operation` tags. Keys, run identifiers, and payloads are never metric dimensions. Test metrics are combined with normal `blobstorage_*`, `document.*`, and `filestorage_*` traffic in the charts. Passive file metrics include read/write item counts and `filestorage_bytes_per_second`; passive stream-open timings can precede actual stream consumption.
+Transfer metrics use only `feature` and `operation` tags. Keys, run identifiers, and payloads are never metric dimensions. Test metrics are combined with normal `bdk_blobstorage_*`, `document.*`, and `bdk_filestorage_*` traffic in the charts. Passive file metrics include read/write item counts and `bdk_filestorage_bytes_per_second`; passive stream-open timings can precede actual stream consumption.
 
 This is an instrumented diagnostic workload, not a cold-cache or provider performance qualification. Network latency, cache state, other application traffic and metrics collection affect the result. Dashboard history is bounded to 15 minutes and resets when the host restarts.
 
@@ -40,3 +40,9 @@ Deleting an item does not erase provider-managed logs, history, versions, filesy
 Load and cleanup actions use the dashboard's configured authorization and group path. They require same-origin requests with the dashboard's load-action header. There are no provider-specific credentials or paths in the controls. The selected provider must permit temporary reads, writes, metadata inspection where applicable, and deletion.
 
 See the [dashboard guide](features-presentation-dashboard.md), [Blob Storage](features-storage-blobs.md), [Document Storage](features-storage-documents.md), and [File Storage](features-storage-files.md).
+
+## Inventory snapshots and traffic measurements
+
+[Storage usage snapshots](features-storage-usage.md) describe cached inventory estimates, payload bytes, and database allocation. The Diagnostics traffic test measures operations, throughput, and latency. It does not collect usage snapshots or establish sampler scale safety.
+
+Usage collection runs in independent hosted workers without Jobs. Each process retains bounded local history. Dashboard refresh reads this cache and never starts a collection. SQL Server and PostgreSQL use catalog metadata; unsupported providers have no aggregate scan fallback. Scoped native sampling requires separate provider/layout/scale qualification.

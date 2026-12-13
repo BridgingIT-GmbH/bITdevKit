@@ -50,7 +50,7 @@
         const from = control(side, 'from').value, to = control(side, 'to').value;
         return { ...extraFilters[side], key: selected.key, kind: selected.kind,
             fromUtc: from ? from + 'Z' : null, toUtc: to ? to + 'Z' : null,
-            nodeId: control(side, 'node').value || null, applicationVersion: control(side, 'version').value || null,
+            runId: control(side, 'node').value || null, applicationVersion: control(side, 'version').value || null,
             dimensions: dimensionRows(side).filter(item => item.key).map(item => item.operator === 'Equal' ? item : { key: item.key, operator: item.operator }) };
     }
     function dimension(side, saved = {}) {
@@ -163,7 +163,7 @@
             return { ...item, value: { ...item.value, scalar } };
         });
         return { ...extraFilters[side], key: selected.key, kind: content.dataset.requestsOnly.toLowerCase() === 'true' ? 'HttpRequest' : selected.kind,
-            fromUtc: from.toISOString(), toUtc: to.toISOString(), nodeId: control(side, 'node').value || null,
+            fromUtc: from.toISOString(), toUtc: to.toISOString(), runId: control(side, 'node').value || null,
             applicationVersion: control(side, 'version').value || null, dimensions };
     }
     function notice(text, tone = 'warning') {
@@ -244,9 +244,9 @@
     function seed(side, selector, group = '') {
         const raw = normalize(selector);
         const filters = { ...raw };
-        for (const key of ['key', 'keyContains', 'kind', 'fromUtc', 'toUtc', 'nodeId', 'applicationVersion', 'dimensions', 'groupingDimensions', 'cursor', 'boundary', 'view', 'pageSize']) delete filters[key];
+        for (const key of ['key', 'keyContains', 'kind', 'fromUtc', 'toUtc', 'runId', 'applicationVersion', 'dimensions', 'groupingDimensions', 'cursor', 'boundary', 'view', 'pageSize']) delete filters[key];
         applySide(side, { from: raw.fromUtc ? utcInput(raw.fromUtc) : control(side, 'from').value,
-            to: raw.toUtc ? utcInput(raw.toUtc, true) : control(side, 'to').value, node: raw.nodeId || '', version: raw.applicationVersion || '',
+            to: raw.toUtc ? utcInput(raw.toUtc, true) : control(side, 'to').value, node: raw.runId || '', version: raw.applicationVersion || '',
             dimensions: (raw.dimensions || []).map(item => dimensionTools.predicate(item)), group, filters });
     }
     function open(button, supplied = null) {

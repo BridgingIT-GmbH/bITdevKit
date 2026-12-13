@@ -40,6 +40,8 @@ public sealed partial class BlobStorageReadEndpoints
             Dimensions = info.Dimensions,
             Name = info.Key?.Name,
             Length = info.Length,
+            OriginalLength = info.OriginalLength,
+            StoredLength = info.StoredLength,
             ContentType = info.ContentType?.MimeType(),
             ContentHash = info.ContentHash,
             ETag = info.ETag,

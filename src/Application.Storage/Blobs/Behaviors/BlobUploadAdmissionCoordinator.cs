@@ -286,25 +286,25 @@ public sealed class BlobUploadAdmissionCoordinator : IBlobUploadAdmissionCoordin
         public void IncrementActive()
         {
             Interlocked.Increment(ref this.active);
-            this.RecordMetric("blobstorage_uploads_active", 1);
+            this.RecordMetric("bdk_blobstorage_uploads_active", 1);
         }
 
         public void DecrementActive()
         {
             Interlocked.Decrement(ref this.active);
-            this.RecordMetric("blobstorage_uploads_active", -1);
+            this.RecordMetric("bdk_blobstorage_uploads_active", -1);
         }
 
         public void IncrementQueued()
         {
             Interlocked.Increment(ref this.queued);
-            this.RecordMetric("blobstorage_uploads_queued", 1);
+            this.RecordMetric("bdk_blobstorage_uploads_queued", 1);
         }
 
         public void DecrementQueued()
         {
             Interlocked.Decrement(ref this.queued);
-            this.RecordMetric("blobstorage_uploads_queued", -1);
+            this.RecordMetric("bdk_blobstorage_uploads_queued", -1);
         }
 
         public BlobUploadAdmissionSnapshot CreateSnapshot() =>

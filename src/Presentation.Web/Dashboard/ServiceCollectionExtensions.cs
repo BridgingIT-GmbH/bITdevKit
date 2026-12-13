@@ -17,11 +17,14 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Tokens;
 
+/// <summary>Registers dashboard pages, shared history, and dashboard authentication.</summary>
+/// <example><code>services.AddDashboard(options => options.WithGroupPath("/ops"));</code></example>
 public static partial class ServiceCollectionExtensions
 {
     /// <summary>
     /// Add the dashboard endpoints to the service collection with the specified configuration.
     /// </summary>
+    /// <example><code>services.AddDashboard(options => options.AllowAnonymous());</code></example>
     public static IServiceCollection AddDashboard(
         this IServiceCollection services,
         Action<DashboardEndpointsOptionsBuilder> configure)
@@ -37,6 +40,17 @@ public static partial class ServiceCollectionExtensions
 
         // Register services for the dashboard endpoints
         services.AddSingleton(options);
+        services.TryAddSingleton<MetricsDashboardQueryService>();
+        services.TryAddSingleton<DatabaseMetricsDashboardQueryService>();
+        services.TryAddSingleton<MetricsHealthDashboardQueryService>();
+        services.AddMetricsStorageSource("system_metrics", sp => sp.GetRequiredService<DashboardSystemHistory>());
+        services.TryAddSingleton(provider => new DashboardSystemHistory(
+            provider.GetService<IDotNetMetricsSnapshotService>(),
+            provider.GetService<IAspNetMetricsSnapshotService>(),
+            timeProvider: provider.GetService<TimeProvider>(),
+            logger: provider.GetService<Microsoft.Extensions.Logging.ILogger<DashboardSystemHistory>>(),
+            control: provider.GetService<IMetricsControl>(),
+            health: provider.GetService<MetricsHealthRegistry>()));
         services.TryAddSingleton<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.OperationProfilingViewModelBuilder>();
         services.AddSingleton<IAuthorizationMiddlewareResultHandler, DashboardAuthorizationMiddlewareResultHandler>();
         services.AddSignalR();
@@ -49,6 +63,7 @@ public static partial class ServiceCollectionExtensions
         //{
         //    services.AddSingleton(options.PageGenerator);
         //}
+
         //else
         //{
         //    services.AddSingleton<IPageGenerator, PageGenerator>();
@@ -247,6 +262,7 @@ public static partial class ServiceCollectionExtensions
             }
         }
     }
+
     // Optional DevKit web plugins may be present in the host dependency graph
     // before their first method is invoked. Load only these trusted runtime
     // assemblies so discovery does not depend on service-registration order.

@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -39,13 +39,17 @@ public static partial class ServiceCollectionExtensions
         EnsureArg.IsNotNull(services, nameof(services));
 
         var options = new DocumentStorageOptions();
+        configuration?.GetSection("DocumentStorage:UsageCollection").Bind(options.UsageCollection);
         configure?.Invoke(options);
+        _ = options.UsageCollection.Snapshot();
 
         services.Replace(ServiceDescriptor.Singleton(options));
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddScoped<IDocumentStorageDiagnosticsService, DocumentStorageDiagnosticsService>();
         services.TryAddDocumentStorageMcpHandler();
         services.AddBackgroundWorker<DocumentStorageMaintenanceService, IDocumentStorageMaintenanceQueue>();
+        services.AddStorageUsageSnapshots();
+        services.AddBackgroundWorker<DocumentStorageUsageCollectionService, DocumentStorageUsageCollectionService>();
 
         if (options.IsEnabled)
         {

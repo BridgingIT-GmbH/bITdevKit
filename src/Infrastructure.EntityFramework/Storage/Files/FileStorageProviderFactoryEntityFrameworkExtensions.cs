@@ -5,11 +5,14 @@
 
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework;
 
+using BridgingIT.DevKit.Application.Storage;
+using BridgingIT.DevKit.Infrastructure.EntityFramework.Storage;
 using static BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory;
 
 /// <summary>
 /// Provides file-storage factory extensions for the Entity Framework backed provider.
 /// </summary>
+/// <example><code>builder.UseEntityFramework&lt;ArchiveContext&gt;("archive");</code></example>
 public static class FileStorageProviderFactoryEntityFrameworkExtensions
 {
     /// <summary>
@@ -20,6 +23,7 @@ public static class FileStorageProviderFactoryEntityFrameworkExtensions
     /// <param name="locationName">The logical name for the storage location.</param>
     /// <param name="description">An optional human-readable description.</param>
     /// <param name="configure">An optional callback used to customize provider runtime options.</param>
+    /// <param name="usageConfigure">Optional physical database identity settings for usage collection aliases.</param>
     /// <returns>The builder for method chaining.</returns>
     /// <example>
     /// <code>
@@ -44,7 +48,8 @@ public static class FileStorageProviderFactoryEntityFrameworkExtensions
         this FileStorageBuilder builder,
         string locationName,
         string description = null,
-        Action<EntityFrameworkFileStorageOptionsBuilder> configure = null)
+        Action<EntityFrameworkFileStorageOptionsBuilder> configure = null,
+        Action<EntityFrameworkStorageUsageOptions> usageConfigure = null)
         where TContext : DbContext, IFileStorageContext
     {
         ArgumentNullException.ThrowIfNull(builder);
@@ -54,6 +59,10 @@ public static class FileStorageProviderFactoryEntityFrameworkExtensions
             throw new ArgumentException("Location name cannot be null or whitespace.", nameof(locationName));
         }
 
+        var usage = new EntityFrameworkStorageUsageOptions();
+        usageConfigure?.Invoke(usage);
+        if (usage.PhysicalStoreId is not null && string.IsNullOrWhiteSpace(usage.PhysicalStoreId)) throw new ArgumentException("Physical store identity cannot be empty.");
+        usage = new() { PhysicalStoreId = usage.PhysicalStoreId?.Trim() };
         var optionsBuilder = new EntityFrameworkFileStorageOptionsBuilder();
         configure?.Invoke(optionsBuilder);
         var options = optionsBuilder.Build();
@@ -69,6 +78,10 @@ public static class FileStorageProviderFactoryEntityFrameworkExtensions
                 description,
                 options);
         };
+
+        builder.UsageLocationName = locationName;
+        builder.UsageProviderFactory = services => new EntityFrameworkStorageUsageProvider<TContext>(services.GetRequiredService<IServiceScopeFactory>(), StorageUsageStoreIdentity.For(services), StorageUsageFeature.Files, usage,
+            [new() { ClientId = builder.ProviderName, ClientName = builder.ProviderName, LocationName = locationName }]);
 
         return builder;
     }

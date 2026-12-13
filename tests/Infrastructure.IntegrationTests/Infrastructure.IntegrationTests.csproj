@@ -11,6 +11,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="../Shared/Metrics/*.cs" Link="Metrics/Shared/%(Filename)%(Extension)" />
         <ProjectReference Include="../../src/Infrastructure.FileSystem/Infrastructure.FileSystem.csproj" />
         <Compile Include="../Infrastructure.UnitTests/FileSystem/FileSystemShareTests.cs" Link="FileSystem/FileSystemShareTests.cs" />
         <Compile Include="../Infrastructure.FileSystem.Probes/QualificationConfiguration.cs" Link="FileSystem/QualificationConfiguration.cs" />
@@ -100,6 +101,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../Shared/Storage/DocumentStoreConcurrencyContractTests.cs" Link="Storage/DocumentStoreConcurrencyContractTests.cs" />
+    <Compile Include="../Shared/Storage/StorageSizeMetadataContractTests.cs" Link="Storage/StorageSizeMetadataContractTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../Domain.UnitTests/Domain/Model/Catalog/CatalogItem.cs;../Domain.UnitTests/Domain/Model/Catalog/CatalogItemId.cs;../Domain.UnitTests/Domain/Model/Catalog/Sku.cs" Link="EntityFramework/DomainModel/Reference/%(Filename)%(Extension)" />

@@ -15,9 +15,13 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.DependencyInjection;
 
+/// <summary>Checks storage diagnostics and controlled throughput measurements.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~StorageDashboardMetricsTests</code></example>
 [Collection(ProcessWideStateTestCollection.Name)]
 public sealed class StorageDashboardMetricsTests
 {
+    /// <summary>Storage charts follow the selected node independently of the explorer filters.</summary>
+    /// <example><code>await suite.Diagnostics_CustomDashboardRoot_RendersChartsAndExposesData("blobs");</code></example>
     [Theory]
     [InlineData("blobs")]
     [InlineData("documents")]
@@ -37,7 +41,7 @@ public sealed class StorageDashboardMetricsTests
         const string filter = """{"name":"Region","operator":"Equal","operand":{"type":"string","value":"Western Europe"}}""";
         var explorer = "/ops/storage/" + feature;
         var context = feature == "blobs" ? "store=reports&container=weather&prefix=demo%2F" : "clientId=test&partitionKey=demo";
-        var response = await client.GetAsync(explorer + "/diagnostics?" + context + "&dimensionFilter=" + Uri.EscapeDataString(filter) + "&continuationToken=next");
+        var response = await client.GetAsync(explorer + "/diagnostics?nodeId=worker_b&" + context + "&dimensionFilter=" + Uri.EscapeDataString(filter) + "&continuationToken=next");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         html.ShouldContain("storage-throughput-chart");
@@ -58,7 +62,9 @@ public sealed class StorageDashboardMetricsTests
             query.ShouldNotContainKey("continuationToken");
         }
 
-        html.ShouldContain("/ops/storage/" + feature + "/diagnostics/data");
+        html.ShouldContain("id=\"diagnostics-node\"");
+        html.ShouldContain("<option value=\"worker_b\" selected");
+        html.ShouldContain("/ops/storage/" + feature + "/diagnostics/data?nodeId=worker_b");
         var data = await client.GetAsync("/ops/storage/" + feature + "/diagnostics/data");
         data.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await data.Content.ReadAsStringAsync());
@@ -96,6 +102,7 @@ public sealed class StorageDashboardMetricsTests
             workers = 1,
             readPercent = 50
         };
+
         var denied = await client.PostAsJsonAsync(path + "/load/run", settings);
         denied.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
         client.DefaultRequestHeaders.Add("X-BDK-Storage-Load", "1");
@@ -103,6 +110,7 @@ public sealed class StorageDashboardMetricsTests
         {
             Content = JsonContent.Create(settings)
         };
+
         foreign.Headers.Add("Origin", "https://foreign.invalid");
         (await client.SendAsync(foreign)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
         var response = await client.PostAsJsonAsync(path + "/load/run", settings);
@@ -112,16 +120,17 @@ public sealed class StorageDashboardMetricsTests
         result.RootElement.GetProperty("cleanupPending").GetInt32().ShouldBe(0);
         result.RootElement.GetProperty("readBytes").GetInt64().ShouldBeGreaterThan(0);
         result.RootElement.GetProperty("writeBytes").GetInt64().ShouldBeGreaterThan(0);
-        var metrics = await client.GetFromJsonAsync<JsonElement>(path + "/data");
-        metrics.GetProperty("load").GetProperty("phase").GetString().ShouldBe("Completed");
-        metrics.GetProperty("samples").ValueKind.ShouldBe(JsonValueKind.Array);
+        var metrics = await client.GetFromJsonAsync<JsonElement>(path + "/load/status");
+        metrics.GetProperty("phase").GetString().ShouldBe("Completed");
+        var observations = await client.GetFromJsonAsync<JsonElement>(path + "/data");
+        observations.GetProperty("samples").ValueKind.ShouldBe(JsonValueKind.Array);
         (await blobs.ExistsAsync(new("reports", "keep"))).Value.ShouldBeTrue();
     }
 
     [Theory]
-    [InlineData("blobs", "blobstorage_", "download", "upload")]
-    [InlineData("documents", "document.", "get-many", "upsert-many")]
-    [InlineData("files", "filestorage_", "read", "write")]
+    [InlineData("blobs", "bdk_blobstorage_", "download", "upload")]
+    [InlineData("documents", "bdk_documentstorage_", "get-many", "upsert-many")]
+    [InlineData("files", "bdk_filestorage_", "read", "write")]
     public void Snapshot_GroupsTransfersIntoCompletedIntervals(string feature, string prefix, string read, string write)
     {
         var clock = new TestClock();
@@ -138,7 +147,7 @@ public sealed class StorageDashboardMetricsTests
         var speed = meter.CreateHistogram<double>(prefix + "bytes_per_second");
         speed.Record(4 * 1048576, new KeyValuePair<string, object>("operation", read));
         speed.Record(8 * 1048576, new KeyValuePair<string, object>("operation", write));
-        var duration = meter.CreateHistogram<double>(prefix + (feature == "documents" ? "operation.duration" : "operation_duration"));
+        var duration = meter.CreateHistogram<double>(prefix + "operation_duration");
         duration.Record(2, new KeyValuePair<string, object>("operation", read));
         duration.Record(3, new KeyValuePair<string, object>("operation", write));
         var before = JsonSerializer.SerializeToElement(sut.Snapshot());
@@ -167,11 +176,11 @@ public sealed class StorageDashboardMetricsTests
         var clock = new TestClock();
         using var sut = new StorageDashboardMetrics("files", clock);
         using var meter = new Meter(BridgingIT.DevKit.Common.Metrics.MeterName);
-        var bytes = meter.CreateCounter<long>("storage_load_bytes");
+        var bytes = meter.CreateCounter<long>("bdk_storage_load_bytes");
         clock.Advance(1);
         bytes.Add(1048576, new KeyValuePair<string, object>("feature", "files"), new KeyValuePair<string, object>("operation", "read"));
         bytes.Add(2097152, new KeyValuePair<string, object>("feature", "blobs"), new KeyValuePair<string, object>("operation", "read"));
-        meter.CreateCounter<long>("filestorage_bytes").Add(3145728, new KeyValuePair<string, object>("operation", "read"));
+        meter.CreateCounter<long>("bdk_filestorage_bytes").Add(3145728, new KeyValuePair<string, object>("operation", "read"));
         clock.Advance(1);
         var snapshot = JsonSerializer.SerializeToElement(sut.Snapshot());
         snapshot.GetProperty("samples")[1].GetProperty("readMiBPerSecond").GetDouble().ShouldBe(4);
@@ -185,7 +194,7 @@ public sealed class StorageDashboardMetricsTests
         clock.AdvanceMilliseconds(250);
         using var sut = new StorageDashboardMetrics("blobs", clock);
         using var meter = new Meter(BridgingIT.DevKit.Common.Metrics.MeterName);
-        meter.CreateCounter<long>("blobstorage_bytes").Add(3 * 1048576, new KeyValuePair<string, object>("operation", "upload"));
+        meter.CreateCounter<long>("bdk_blobstorage_bytes").Add(3 * 1048576, new KeyValuePair<string, object>("operation", "upload"));
         clock.AdvanceMilliseconds(750);
         var snapshot = JsonSerializer.SerializeToElement(sut.Snapshot());
         snapshot.GetProperty("samples")[0].GetProperty("writeMiBPerSecond").GetDouble().ShouldBe(4);

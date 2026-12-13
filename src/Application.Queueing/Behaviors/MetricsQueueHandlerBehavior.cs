@@ -34,11 +34,11 @@ public class MetricsQueueHandlerBehavior(IMetricsService metricsService = null) 
         }
 
         var messageName = Metrics.NormalizeTypeName(message.GetType());
-        var handleSeries = Metrics.Series("queueing_handle");
-        var typedHandleSeries = Metrics.Series("queueing_handle", messageName);
+        var handleSeries = Metrics.Series("bdk_queueing_handle");
+        var typedHandleSeries = Metrics.Series("bdk_queueing_handle", messageName);
         var currentHandleSeries = Metrics.CurrentSeries(handleSeries);
         var currentTypedHandleSeries = Metrics.CurrentSeries(typedHandleSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(handleSeries);
         metricsService.AddCounter(typedHandleSeries);
@@ -48,8 +48,8 @@ public class MetricsQueueHandlerBehavior(IMetricsService metricsService = null) 
         try
         {
             await next().AnyContext();
-            metricsService.AddCounter(handleSeries + ".completed");
-            metricsService.AddCounter(typedHandleSeries + ".completed");
+            metricsService.AddCounter(handleSeries + "_completed");
+            metricsService.AddCounter(typedHandleSeries + "_completed");
         }
         catch
         {

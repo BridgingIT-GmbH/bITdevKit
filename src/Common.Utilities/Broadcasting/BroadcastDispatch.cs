@@ -273,7 +273,7 @@ public sealed class BroadcastLocalDispatcher(
                 catch (Exception exception)
                 {
                     metrics?.Increment(
-                        "broadcasting_handler_failure",
+                        "bdk_broadcasting_handler_failure",
                         Metrics.NormalizePart(accepted.Registration.TypeName)
                     );
                     if (logger is not null)

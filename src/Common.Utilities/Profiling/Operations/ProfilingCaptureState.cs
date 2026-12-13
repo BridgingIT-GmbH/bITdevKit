@@ -5,7 +5,9 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed class ProfilingCaptureState
+/// <summary>Owns one bounded operation capture and its exact producing run.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingCaptureState
 {
     private readonly object sync = new();
     private readonly OperationProfiler profiler;
@@ -57,10 +59,15 @@ internal sealed class ProfilingCaptureState
     }
 
     public Guid Id { get; }
+
     public long ChargedBytes { get; set; }
+
     public Guid? RuntimeSessionId { get; set; }
+
     public string RuntimeSessionKey { get; set; }
+
     public IProfilingOperationScope Operation { get; set; }
+
     public bool IsOpen { get { lock (this.sync) { return !this.closed; } } }
 
     public void Observe(Action observation)
@@ -156,6 +163,7 @@ internal sealed class ProfilingCaptureState
         }
 
         target[canonical] = new ProfilingDimension { Key = previous?.Key ?? name, Value = scalar };
+
         if (invocation is not null)
         {
             invocation.ChargedBytes += delta;
@@ -190,6 +198,7 @@ internal sealed class ProfilingCaptureState
         }
 
         target[canonical] = new ProfilingMeasurement { Key = previous?.Key ?? name, Value = scalar, Unit = unit, Aggregation = aggregation };
+
         if (invocation is not null)
         {
             invocation.Aggregations[canonical] = aggregation;
@@ -275,6 +284,7 @@ internal sealed class ProfilingCaptureState
         var normalized = metadata with { Method = method, Path = path, Route = route, ApplicationRequestId = applicationRequestId,
             CorrelationId = correlation, QueryString = query, QueryStringTruncated = metadata.QueryStringTruncated || q,
             Scheme = scheme, Host = host, Protocol = protocol, RequestContentType = requestType, ResponseContentType = responseType };
+
         var delta = HttpCharge(normalized) - (this.http is null ? 0 : HttpCharge(this.http));
         if (!this.Charge(delta))
         {
@@ -497,6 +507,7 @@ internal sealed class ProfilingCaptureState
                 },
                 EstimatedPayloadBytes = this.ChargedBytes,
             };
+
             this.profiler.Lifecycle.StopOperation(record);
             this.profiler.Publish(record);
         }
@@ -539,6 +550,7 @@ internal sealed class ProfilingCaptureState
             OperationProfilingOutcome.Failed => ProfilingSegmentOutcome.Failed,
             _ => ProfilingSegmentOutcome.Incomplete,
         };
+
         if (outcome == ProfilingSegmentOutcome.Incomplete)
         {
             this.incompleteSegments++;
@@ -558,9 +570,12 @@ internal sealed class ProfilingCaptureState
 
     private bool Charge(long delta) => this.profiler.TryCharge(this, delta);
     private void RejectMetadata() { this.rejectedMetadata++; this.partial = true; }
+
     private void RejectSegment(ProfilingInvocation parent) { this.rejectedSegments++; this.partial = true; if (parent is not null) { parent.Summary.Partial = true; } }
+
     private long DeadlineTimestamp() => checked(this.started + (long)(this.options.MaxRecordingDuration.TotalSeconds * this.profiler.Clock.TimestampFrequency));
     private static int Rank(OperationProfilingOutcome value) => value switch { OperationProfilingOutcome.Aborted => 4, OperationProfilingOutcome.Failed => 3, OperationProfilingOutcome.Canceled => 2, _ => 1 };
+
     private static long HttpCharge(HttpRequestProfilingMetadata value) => 384 + ProfilingValueValidator.Charge(value.Method) + ProfilingValueValidator.Charge(value.Path) + ProfilingValueValidator.Charge(value.Route)
         + ProfilingValueValidator.Charge(value.ApplicationRequestId) + ProfilingValueValidator.Charge(value.SamplingStrategyKey) + ProfilingValueValidator.Charge(value.SamplingConfigurationKey)
         + 2 * ProfilingValueValidator.Charge(value.CorrelationId) + ProfilingValueValidator.Charge(value.QueryString) + ProfilingValueValidator.Charge(value.Scheme)
@@ -571,6 +586,7 @@ internal sealed class ProfilingCaptureState
     private ProfilingFailureDescriptor SafeFailure(ProfilingFailureDescriptor descriptor)
     {
         descriptor ??= new ProfilingFailureDescriptor { Source = "Application", Code = "Failed" };
+
         var source = descriptor.Source ?? "Application";
         var code = descriptor.Code ?? "Failed";
         var type = descriptor.ExceptionType;
@@ -586,6 +602,7 @@ internal sealed class ProfilingCaptureState
         var message = ProfilingValueValidator.Clip(descriptor.Message, this.options.MaxFailureLength, out var m);
         this.truncated |= m;
         var safe = new ProfilingFailureDescriptor { Source = source, Code = code, ExceptionType = type, Message = message };
+
         if (!this.Charge(FailureCharge(safe)))
         {
             this.RejectMetadata();
@@ -596,7 +613,9 @@ internal sealed class ProfilingCaptureState
     }
 }
 
-internal sealed class ProfilingInvocation(ProfilingSegmentAccumulator summary, ProfilingInvocation parent, long started, long sequence = 0)
+/// <summary>Tracks one segment invocation within an operation capture.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingInvocation(ProfilingSegmentAccumulator summary, ProfilingInvocation parent, long started, long sequence = 0)
 {
     private int activeChildren;
     private long coverageStart;
@@ -606,8 +625,11 @@ internal sealed class ProfilingInvocation(ProfilingSegmentAccumulator summary, P
     public long Started { get; } = started;
     public long Sequence { get; } = sequence;
     public bool Closed { get; set; }
+
     public OperationProfilingOutcome? Outcome { get; set; }
+
     public ProfilingFailureDescriptor Failure { get; set; }
+
     public long ChargedBytes { get; set; } = 192;
     public Dictionary<string, ProfilingDimension> Dimensions { get; private set; } = new(StringComparer.Ordinal);
     public Dictionary<string, ProfilingMeasurement> Measurements { get; private set; } = new(StringComparer.Ordinal);

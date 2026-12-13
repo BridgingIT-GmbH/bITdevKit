@@ -56,7 +56,12 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Dashboard Blobs",
             "Shows registered blob storage clients with blob listing, upload, download, and delete actions.");
 
-        var metrics = new StorageDashboardMetrics("blobs");
+        group.MapDashboardPage<Pages.Usage>(BlobsPath + "/usage", "_bdk.Dashboard.Storage.Blobs.Usage", "Dashboard Blobs Usage", "Shows cached storage counts, payload sizes, allocation, and history.");
+        BridgingIT.DevKit.Presentation.Web.Storage.StorageUsageEndpoints.Map(group, BlobsPath, StorageUsageFeature.Blobs);
+
+        var metrics = new StorageDashboardMetrics("blobs", timeProvider: app.ServiceProvider.GetService<TimeProvider>(), control: app.ServiceProvider.GetService<IMetricsControl>());
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metrics);
+        app.ServiceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostApplicationLifetime>()
             .ApplicationStopping.Register(metrics.Dispose);
         group.MapDashboardPage<Pages.Diagnostics>(
@@ -65,7 +70,7 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Dashboard Blobs Diagnostics",
             "Shows recent storage transfer throughput and item counts.");
         var load = StorageLoadEndpoints.Map(group, BlobsPath, "blobs", app.ServiceProvider);
-        group.MapGet(BlobsPath + "/diagnostics/data", () => Results.Json(metrics.Snapshot(load.Snapshot())))
+        group.MapGet(BlobsPath + "/diagnostics/data", (Delegate)((Microsoft.AspNetCore.Http.HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "transfers_blobstorage")))
             .ExcludeFromDescription();
 
         group.MapDashboardPage<Pages.Content>(

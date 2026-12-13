@@ -45,9 +45,9 @@ public class JobMetricsBehaviorTests
         else if (path == "cancelled") await Should.ThrowAsync<OperationCanceledException>(() => sut.HandleAsync(context, next, cancellation.Token));
         else await sut.HandleAsync(context, next);
 
-        recorder.CounterSum("jobs_executions_started").ShouldBe(1);
-        recorder.CounterSum("jobs_executions_" + counter).ShouldBe(1);
-        recorder.CounterSum("jobs_executions_active").ShouldBe(0);
-        recorder.HistogramCount("jobs_execution_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_jobs_executions_started").ShouldBe(1);
+        recorder.CounterSum("bdk_jobs_executions_" + counter).ShouldBe(1);
+        recorder.CounterSum("bdk_jobs_executions_active").ShouldBe(0);
+        recorder.HistogramCount("bdk_jobs_execution_duration").ShouldBe(1);
     }
 }

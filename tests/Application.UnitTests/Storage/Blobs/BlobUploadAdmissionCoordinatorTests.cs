@@ -42,7 +42,7 @@ public class BlobUploadAdmissionCoordinatorTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Meter == meter && instrument.Name == "blobstorage_uploads_active")
+            if (instrument.Meter == meter && instrument.Name == "bdk_blobstorage_uploads_active")
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }
@@ -263,7 +263,7 @@ public class BlobUploadAdmissionCoordinatorTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Name is "blobstorage_uploads_active" or "blobstorage_uploads_queued")
+            if (instrument.Name is "bdk_blobstorage_uploads_active" or "bdk_blobstorage_uploads_queued")
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }

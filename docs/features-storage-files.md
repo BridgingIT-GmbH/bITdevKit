@@ -1016,3 +1016,44 @@ STR job: scan completed (location=inbound, eventCount=5)
 ## Dashboard throughput tests
 
 The Diagnostics tab provides read/write throughput tests and live metric charts for the configured providers. See [Storage dashboard throughput tests](storage-load-testing.md) for controls, measurement semantics, and temporary-item cleanup.
+
+
+### Usage snapshots
+
+The Usage tab reads the same cached snapshot service as Document Storage and Blob Storage. EF SQL Server and PostgreSQL collectors report catalog file and directory counts and database allocation. SQLite and the in-memory, filesystem, network, and Azure providers report aggregate collection as unsupported.
+
+Choose **Tools > Collect snapshot** to request a background collection for File Storage. Refresh the cached view manually or on an interval to see the result. The request covers the feature, including when a provider or location filter is selected.
+
+The example shows fictional documents and attachments locations, with file and directory estimates and payload growth across successive collections.
+
+[![File usage showing file and directory estimates, payload growth, and separate file and directory database allocations](assets/dashboard/storage/files-usage.png)](assets/dashboard/storage/files-usage.png)
+
+```csharp
+services.AddFileStorage(factory =>
+{
+	factory.RegisterProvider("archive", provider => provider
+		.UseEntityFramework<ArchiveDbContext>("invoices")
+		.WithLifetime(ServiceLifetime.Singleton));
+	factory.RegisterProvider("archive-alias", provider => provider
+		.UseEntityFramework<ArchiveDbContext>("invoices")
+		.WithLifetime(ServiceLifetime.Singleton));
+}, configuration: configuration)
+.WithUsageCollection(usage => usage
+	.Enabled(true)
+	.Interval(TimeSpan.FromMinutes(5)));
+
+var snapshot = snapshots.GetSnapshot(StorageUsageFeature.Files);
+var archive = snapshots.GetSnapshot(StorageUsageFeature.Files, clientId: "archive");
+```
+
+`ArchiveDbContext` implements `IFileStorageContext` as described above. Both provider registrations share one physical location measurement and history. Feature totals also include unregistered locations stored in those mapped tables.
+
+Counts distinguish files from directories. Directory counts include persisted roots and implicit parents. Payload bytes describe the stored file, including archive bytes. Pre-compression size and compression ratio are unavailable. Folder and subtree totals are not collected.
+
+Physical allocation has two groups: file metadata, contents, and indexes; and directory rows and indexes. File Monitoring event/history tables are excluded. Provider and location views show the shared physical feature allocation.
+
+The dedicated `FileStorageUsageCollectionService` inherits `BackgroundWorkerService` and needs neither Jobs nor File Monitoring. Defaults are enabled, a five-minute interval after each completed cycle, a 30-second startup delay plus up to ten seconds jitter, and a ten-second per-store deadline. Configure independently under `FileStorage:UsageCollection` or `.WithUsageCollection(...)`. Reads and dashboard refreshes never collect data.
+
+Scoped payload and location estimates use separate bounded sampling profiles qualified through one million files on SQL Server 2022 and PostgreSQL 16. Runtime version, layout, isolation, and permissions can still limit a capture to catalog observations. Unsampled fields remain unknown. No collection performs a full file-table scan or reads file contents. Failed attempts retain older measurements with their observation times and stale flags. History stays in memory for up to 24 hours, 512 points per scope, and 1,000 location histories per feature.
+
+See [Storage usage snapshots](features-storage-usage.md) for all settings, quality semantics, provider limits, history bounds, and `bdk_filestorage_usage_*` gauges.

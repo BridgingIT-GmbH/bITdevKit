@@ -42,11 +42,11 @@ public class MetricsNotificationBehavior<TRequest, TResponse>(ILoggerFactory log
         }
 
         var notificationName = Metrics.NormalizeTypeName(typeof(TRequest));
-        var publishSeries = Metrics.Series("notifier_publish");
-        var typedPublishSeries = Metrics.Series("notifier_publish", notificationName);
+        var publishSeries = Metrics.Series("bdk_notifier_publish");
+        var typedPublishSeries = Metrics.Series("bdk_notifier_publish", notificationName);
         var currentPublishSeries = Metrics.CurrentSeries(publishSeries);
         var currentTypedPublishSeries = Metrics.CurrentSeries(typedPublishSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(publishSeries);
         metricsService.AddCounter(typedPublishSeries);

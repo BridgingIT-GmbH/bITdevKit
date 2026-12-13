@@ -152,9 +152,20 @@ builder.Services.AddDashboard(o => o
     .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Auditing.Dashboard.DashboardEndpoints>()
     .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Caching.Dashboard.DashboardEndpoints>());
 builder.Services.AddEntitiesDashboard(o => o.EditRoles.Add(Role.Administrators));
+builder.Services.AddBroadcasting(o => o.Enabled(builder.Environment.IsDevelopment()).StartupDelay("00:00:10").Scopes("default"))
+    .WithEntityFrameworkRegistry<CoreDbContext>()
+    .WithHttpTransport(o => o.SharedSecret(builder.Configuration["Broadcasting:SharedSecret"]));
+// Logging, Metrics, and Profiling resolve this same identity when the host builds.
+builder.Services.AddNodeIdentity(builder.Configuration.GetSection("NodeIdentity"));
 MetricsServiceCollectionExtensions.AddMetrics(
     builder.Services, o => o
-        .Enabled());
+        .Enabled()
+        .WithStorage(builder.Configuration.GetSection("Metrics:Storage"), storage =>
+        {
+            if (EnvironmentExtensions.IsBuildTimeOpenApiGeneration()) storage.Enabled(false);
+        })
+        .WithEntityFramework<CoreDbContext>()
+        .WithBroadcastingControls());
 builder.Services.AddAppOpenTelemetry(builder.Configuration, builder.Environment);
 
 builder.Services.ConfigureJson();
@@ -191,6 +202,7 @@ builder.Services.AddResponseProblemDetails(o =>
 //               Title = "Domain Error",
 //               Status = StatusCodes.Status422UnprocessableEntity,
 //               Extensions = { ["code"] = ex.Code }
+
 //           });
 
 //    // Exception filtering
@@ -203,6 +215,7 @@ builder.Services.AddResponseProblemDetails(o =>
 //        problem.Extensions["correlationId"] = ctx.TraceIdentifier;
 //        problem.Extensions["timestamp"] = DateTimeOffset.UtcNow;
 //    };
+
 //});
 builder.Services.AddAppOpenApi();
 

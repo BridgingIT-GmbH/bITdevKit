@@ -395,8 +395,8 @@ public class RepositoryDomainEventMetricsBehavior<TEntity> : IGenericRepository<
 
         foreach (var domainEvent in domainEvents.GetAll())
         {
-            this.metricsService.AddCounter(Metrics.Series("domainevents_create"));
-            this.metricsService.AddCounter(Metrics.Series("domainevents_create", Metrics.NormalizeTypeName(domainEvent.GetType())));
+            this.metricsService.AddCounter(Metrics.Series("bdk_domainevents_create"));
+            this.metricsService.AddCounter(Metrics.Series("bdk_domainevents_create", Metrics.NormalizeTypeName(domainEvent.GetType())));
         }
     }
 }

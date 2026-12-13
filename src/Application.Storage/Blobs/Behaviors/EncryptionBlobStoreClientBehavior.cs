@@ -133,6 +133,11 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
 
             transformed.Position = 0;
             var properties = BlobBehaviorTransform.CloneProperties(upload.TransformMetadata);
+            if (!properties.Contains(BlobBehaviorTransform.OriginalLengthKey))
+            {
+                properties[BlobBehaviorTransform.OriginalLengthKey] = copy.Length;
+            }
+
             properties[BlobBehaviorTransform.EncryptionAlgorithmKey] = Algorithm;
             properties[BlobBehaviorTransform.EncryptionLengthKey] = copy.Length.ToString(CultureInfo.InvariantCulture);
             properties[BlobBehaviorTransform.EncryptionContentTypeKey] = upload.ContentType?.ToString() ?? string.Empty;
@@ -380,6 +385,8 @@ public sealed class EncryptionBlobStoreClientBehavior : IBlobStoreClient
                 Key = mapped.Key,
                 Dimensions = mapped.Dimensions,
                 Length = copy.Length,
+                OriginalLength = mapped.OriginalLength,
+                StoredLength = mapped.StoredLength,
                 ContentType = mapped.ContentType,
                 ContentHash = copy.ContentHash,
                 ETag = mapped.ETag,

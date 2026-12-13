@@ -70,7 +70,7 @@ OpenTelemetry, Aspire, Azure Monitor, AI evaluation, automatic concurrency tunin
 | Measurement | A named numeric value with an explicit unit. An absent measurement is different from zero. |
 | Request sampling | Selection of eligible HTTP requests for operation capture, before their work starts. It is separate from the runtime snapshot sampling interval. |
 
-An operation ID identifies one occurrence. A correlation ID can relate several operations. A key identifies a class of work. These values are separate. Operation IDs are opaque GUIDs. Active segment handles distinguish simultaneous invocations internally, but operation storage exposes summaries rather than a GUID for every invocation. The existing readable runtime `SessionKey`, `NodeKey`, and `SnapshotKey` conventions remain lookup identities, not grouping dimensions.
+An operation ID identifies one occurrence. A correlation ID can relate several operations. A key identifies a class of work. These values are separate. Operation IDs are opaque GUIDs. Active segment handles distinguish simultaneous invocations internally, but operation storage exposes summaries rather than a GUID for every invocation. The existing readable runtime `SessionKey`, `RunKey`, and `SnapshotKey` conventions remain lookup identities, not grouping dimensions.
 
 A segment belongs to exactly one runtime session or one operation, and to one node. A parent segment has the same owner and node. An operation's summaries stay owned by that operation when runtime sampling is active. Temporal correlation never transfers ownership. Runtime interval records needed by its existing exports remain a runtime concern; operation summaries do not imply reconstructable trace events.
 
@@ -108,7 +108,7 @@ Shared infrastructure covers cached node identity, application version, clocks, 
 | --- | --- |
 | `ProfilingOptions`, `ProfilingBuilderContext` | Feature enablement and composition, with separate `Runtime`, `Operations`, and `Requests` options. |
 | `ProfilingNode` | Shared process identity and application metadata. |
-| `IProfilingNodeIdentityProvider` | Cached local process identity, independent of Runtime and Broadcast; Runtime attaches its Broadcast correlation to that same identity. |
+| `INodeIdentityProvider` | Feature-neutral cached NodeRun shared with Metrics; stable logical NodeId and independent process RunId. |
 | `RuntimeProfilingSession`, `RuntimeProfilingSnapshot` | Runtime sampling records. |
 | `IRuntimeProfilingControlService`, `IRuntimeProfilingQueryService` | Runtime lifecycle and queries. |
 | `IRuntimeProfilingMeasurementService`, `IRuntimeProfilingEvaluationService` | Runtime-owned measurements and evaluation. Runtime export services also use the `RuntimeProfiling` prefix. |
@@ -259,7 +259,7 @@ This mapping defines the resulting contracts, not a compatibility layer. Runtime
 | `IProfilingBroadcastService`, its handlers and Broadcast messages | Runtime-prefixed profiling adapters/messages; continue to use the existing Broadcast registration, target selection, transport, participation, delivery, and finalization mechanisms. The general Broadcast feature is unchanged. |
 | `ProfilingCollector`, snapshot probe, active-session context, reconciler, finalizer, runtime context factory | Runtime-prefixed implementations registered by enabled Runtime Profiling only. Keep bounded collection, missed/failed snapshot reporting, startup reconciliation, and terminal-session consistency. |
 | `ProfilingSession`, `ProfilingSnapshot`, participation/runtime-context records | `RuntimeProfilingSession`, `RuntimeProfilingSnapshot`, and Runtime-prefixed supporting records. Existing readable session/node/snapshot keys and runtime evidence remain available. |
-| `ProfilingNode`, node identity resolution tied to Broadcast | Shared `ProfilingNode` and cached `IProfilingNodeIdentityProvider`. A Runtime adapter attaches private Broadcast correlation as described in section 7.1; Operations uses the same node without Broadcast. |
+| `ProfilingNode`, node identity resolution tied to Broadcast | Shared `ProfilingNode` and cached `INodeIdentityProvider`. A Runtime adapter attaches private Broadcast correlation as described in section 7.1; Operations uses the same node without Broadcast. |
 | `ProfilingSegment`, `ParentSegmentId` | Retain `ProfilingSegment` and `ParentSegmentId`: one Runtime-owned interval per invocation, preserving its session, node, timing, parent, and collection-ended quality. Runtime intervals are not replaced by operation aggregates. |
 | `ProfilingSegmentOutcome` | Runtime segment state is separately open/closed; an open interval has no terminal outcome. `Success` maps to `Completed`, `Failure` to `Failed`, `Cancellation` to `Canceled`, and `Interruption` to `Incomplete`. Closed segment outcomes use the common terminal vocabulary. |
 | `ProfilingPhaseMarker`, `ProfilingActionMarker` | `ProfilingMarker` with explicit session-wide or node-specific scope, marker kind, label, and UTC timestamp. A session-wide marker has no invented node. An instantaneous marker never becomes a duration-bearing segment. |
@@ -279,7 +279,7 @@ Keep the existing Runtime defaults unless this specification overrides them: 1-s
 
 EF hosts implement the final `IProfilingDbContext`, call `ConfigureProfiling()` from model setup, and provide host-owned migrations. The mapping includes Runtime segments/markers, operation roots/summaries/typed metadata, shared nodes, and the writer/clear coordination rows in section 8.7. Common recording/query contracts expose none of those EF entities. Every repository-owned example context, migration, seed/fixture, and test uses the final model; `WithEntityFrameworkProvider` alone does not create or migrate tables at application startup.
 
-This unused feature adopts a deliberate breaking storage/serialization revision. Existing disposable profiling tables can be rebuilt through an explicit host migration/reset; unrelated application tables are preserved and startup never silently deletes an old schema. Runtime archives use format `bitdevkit.profiling.archive`, version 2, with `Segments`, scoped `Markers`, and updated parent/metric references. Version 1 import returns an unsupported-version result before mutation; no silent interpretation of old fields or names is allowed. Import still remaps identities and never links imported evidence to live local operations. Raw Runtime JSON and Perfetto output use the final segment/marker vocabulary and retain their export purpose. No operation export is introduced.
+This feature adopts a breaking storage and serialization revision. Configure a fresh Profiling schema explicitly. Preserve unrelated application tables. Startup never deletes an old schema. Runtime archives use format `bitdevkit.profiling.archive`, version 3, with separate logical node and process-run identity, `Segments`, scoped `Markers`, and updated parent/metric references. Older archive versions return an unsupported-version result before mutation. Import remaps run identities and never links imported evidence to live local operations. Raw Runtime JSON and Perfetto output use the final segment/marker vocabulary and retain their export purpose. No operation export is introduced.
 
 ## 3. Data and lifecycle contracts
 
@@ -290,7 +290,7 @@ This unused feature adopts a deliberate breaking storage/serialization revision.
 | Field group | Recorded information |
 | --- | --- |
 | Identity | `Id`, stable `Key`, optional display name, `Kind`, correlation ID, optional parent operation ID. |
-| Execution | `NodeId`, `NodeKey`, bounded node/host display name, process ID, application version, and process-start UTC context. |
+| Execution | Logical string `NodeId`, GUID `RunId`, full `RunKey`, bounded node/host display name, process ID, application version, and process-start UTC context. |
 | Time | `StartedUtc`, `CompletedUtc`, monotonic elapsed duration, and same-process timing offsets when available. |
 | Result | Outcome, bounded safe failure information, and a separate indication of observed failed, canceled, or incomplete segment invocations. |
 | Enrichment | Typed dimensions, named measurements, and bounded source metadata. |
@@ -1052,25 +1052,23 @@ Timing covers only the downstream handler pipeline; it excludes publish/enqueue,
 
 Successful Task completion is `Completed`; thrown exceptions are `Failed`; an `OperationCanceledException` is `Canceled` only when its token matches the supplied requested handler cancellation token. Profiling preserves exactly-once next invocation and original exceptions. Existing broker completion/status, retry, timeout, acknowledgement and dead-letter behavior remain owned by that broker. Capture metadata, startup, completion, failure recording, disposal and boundary restoration isolate recoverable observation faults. All writes use the shared completion queue and periodic writer.
 
-Records retain the recorder's cached executing-process node, never a node from producer properties. The existing dashboard node GUID filter applies to operations, groups and distributions from the selected provider. Shared EF history supports several nodes; in-memory history is local to one process. Node identity changes on process restart. Key/dimension grouping does not implicitly group by node.
+Records retain the recorder's cached logical node and exact process run. Producer properties cannot replace either identity. Separate logical `NodeId` and process `RunId` filters apply to operations, groups, and distributions from the selected provider. Shared EF history supports several nodes. In-memory history is local to its store. Restart changes the RunId while preserving the logical NodeId. Key/dimension grouping does not implicitly group by node or run.
 
 ## 7. Runtime correlation and timing analysis
 
 ### 7.1 Shared identity and time
 
-Both datasets use the same cached `ProfilingNode` identity for a process lifetime. `IProfilingNodeIdentityProvider` creates one local GUID and readable `NodeKey` without I/O, caches process-start UTC and process ID, and supplies bounded application/host display metadata. The node display name defaults to the host name and can be configured through shared Profiling options. Display names are not unique identities; two processes on the same host have different node IDs, and a restart always receives a new one.
+Metrics and Profiling consume feature-neutral `INodeIdentityProvider.GetCurrent()`. It returns an immutable NodeRun containing stable normalized logical NodeId, full process GUID RunId, bounded host/display/version metadata, PID, and actual process-start UTC. Machine name supplies the default NodeId; `AddNodeIdentity(section, configure)` supports explicit configuration independently of both features. Two concurrent runs can share a logical node. Restart retains NodeId and creates a new RunId.
 
-Every operation carries its executing `NodeId` and `NodeKey`. Lists show the node display name/key, details show host, process ID, and process-start UTC, and filtering/grouping can select the node ID. Segment summaries inherit their owning operation's node. An operation is local to one process; independent work on another node gets its own operation and can carry a correlation ID, without introducing a distributed operation trace.
+Profiling maps the descriptor to ProfilingNode. Process foreign keys, writer admission, Runtime participant identity, and operation correlation use RunId. RunKey is the complete 32-character GUID key. NodeId remains an indexed logical filter, separate from the optional exact-run filter. Node display names are labels, not identity. Segments inherit their operation's run.
 
-Node persistence is performed by background writer registration or the existing runtime control path, never by `BeginOperation` or a segment call. Registration upserts the cached identity idempotently before accepting dependent records. Database unavailability does not prevent application startup or business execution; recording/persistence availability and any loss follow the bounded writer rules in section 8.7. Startup validation errors such as invalid options or a broken DI graph still fail normally.
+MCP query, insights, and comparison schemas expose independent `nodeId` and `runId` filters. Execution summaries include both identities. Runtime console analysis and snapshot export select an exact process with `--run`; the value is its complete RunKey.
 
-Runtime keeps its current Broadcast registry, targeting, and control behavior. The Runtime adapter associates its Broadcast process registration with the already cached profiling node. Attaching that private correlation must reuse the existing `NodeId`/`NodeKey`, including when Operations persisted the node first. It does not create a second profiling node or expose Broadcast registration values in the dashboard. Operation-only hosts need no Broadcast registration, runtime session, or runtime collector. A Runtime-only host initializes the same local identity through Runtime setup.
+Background writer registration upserts cached metadata before dependent records. BeginOperation and segment recording perform no provider I/O. Unavailability follows the bounded writer rules. Invalid startup options and broken DI remain startup errors.
 
-The core keeps a process-local view of active runtime collection. An operation may record `RuntimeSessionIdAtStart` and `RuntimeSessionKeyAtStart` when that node participates in a session. These are navigation hints, not ownership or a required foreign key.
+Runtime keeps its existing Broadcast registry, target snapshots, and operational authorization. Its adapter attaches private Broadcast correlation to the same cached RunId, including when Operations registered it first. It never generates a second process identity. Operations-only hosts need no Runtime or Broadcast registration. Runtime-only hosts initialize the same shared identity.
 
-The authoritative relationship is the same node plus overlapping observed intervals. An operation may begin before a session, span several sessions, or have no runtime evidence. Correlation uses each node's actual collection window, including partial participation and manual stops.
-
-All dates are UTC. Durations and segment offsets use a monotonic clock. Same-process timing offsets support correlation when available. Clock discontinuities are visible limitations rather than negative elapsed durations or fabricated sample coverage.
+Runtime session hints are navigation aids. Authoritative correlation requires the exact RunId and overlapping observed collection windows. A logical node match is insufficient. UTC dates and monotonic durations retain their existing clock limitations. Archive schema version 3 and `/runs/{runKey}/` snapshot URLs use full run identity. Unsupported older archives are rejected; no migration is required.
 
 ### 7.2 Overlay contract
 
@@ -1080,7 +1078,7 @@ Segment summaries do not retain when every invocation occurred. The UI therefore
 
 For an operation interval `[start, end)`, queries return matching runtime sessions and samples inside the interval. Nearest samples before and after it can be returned as explicitly labeled surrounding context. Interval-derived metrics describe their actual sample interval, which can extend beyond a short operation. A zero-duration operation is treated as a timestamped observation. Reverse overlap queries include operations that start before the selected range but finish within or after it.
 
-Built-in Runtime store facets implement `IRuntimeProfilingCorrelationStore.QueryCorrelationAsync` for bounded provider-side selection. The selector requires the node GUID/key, hostname, PID, and exact cached process-start UTC; names alone never identify a process. It reads actual participation windows plus interval samples and nearest surrounding observations, bounding session/participation metadata as well as snapshots. EF indexes lossless UTC tick projections for snapshot and participation intervals; it does not deserialize entire session histories to perform correlation. A custom Runtime facet without this optional capability returns explicit unavailable correlation instead of an unbounded fallback scan.
+Built-in Runtime store facets implement `IRuntimeProfilingCorrelationStore.QueryCorrelationAsync` for bounded provider-side selection. The selector requires the exact RunId, logical NodeId, hostname, PID, and cached process-start UTC. Names alone never identify a process. It reads actual participation windows, interval samples, and nearest surrounding observations. Bounds apply to participation metadata and snapshots. EF indexes lossless UTC tick projections for snapshot and participation intervals. It does not deserialize entire session histories to perform correlation. A custom Runtime facet without this optional capability returns explicit unavailable correlation instead of an unbounded fallback scan.
 
 The overlay reports observed coverage, sampling gaps, and unavailable evidence. It does not stretch a nearby snapshot across a gap or attribute a process spike to the selected operation. Runtime may be idle while operation capture remains enabled.
 
@@ -1339,7 +1337,7 @@ The purpose of this contract is simple: if node A has a completed operation wait
 
 #### Writer identity and completion order
 
-The provider owns a persistent store-epoch identifier, a monotonically increasing writer-registration generation, and a bounded registry of active writer leases. An empty/rebuilt store receives a new epoch. Each background writer opens a lease with its cached node descriptor; a lease has a unique writer ID/token, the store epoch, its registration generation, and provider-authoritative expiry. Node identity and writer identity differ: a node represents the process, while a lease can be replaced after an outage without changing that process's node ID.
+The provider owns a persistent store-epoch identifier, a monotonically increasing writer-registration generation, and a bounded registry of active writer leases. An empty/rebuilt store receives a new epoch. Each background writer opens a lease with its cached node/run descriptor. A lease contains a unique writer ID/token, the store epoch, its registration generation, and provider-authoritative expiry. The logical NodeId survives restarts. RunId identifies one process execution. A replacement writer lease after an outage changes neither identity.
 
 Within a lease, completed immutable operation records receive strictly increasing `CompletionSequence` values. Sequence assignment and publication to the bounded queue share one short in-memory synchronization boundary. A clear acknowledgement reads that same boundary. The sequence orders publication of completed diagnostic records, not HTTP arrival, business start, or UTC timestamps. Queue rejection can leave sequence gaps; it never reuses a number. Each write envelope retains its original lease, node, operation ID, completion sequence, and immutable record through every attempt. Providers store the write identity alongside the root for later clearing.
 
@@ -1598,7 +1596,7 @@ As a developer investigating a slow operation, I can inspect runtime activity on
 - Runtime-to-operation navigation applies the selected node and interval. Another node, a process restart, or an imported archive cannot produce a false identity match.
 - Process metrics are never labeled as per-operation CPU or memory. Independent retention does not cascade-delete the other dataset.
 - Operations start in a host with no Broadcast or Runtime registration and report their cached process/node identity. An initial database outage does not fail the application; writer-unavailable loss is visible. A combined host uses the same node when Runtime later participates, without a duplicate identity or a request-path registration call.
-- Runtime Broadcast commands, collection/finalization, pinning, metrics, evaluation, and exports preserve the behavior mapped in section 2.4. Runtime markers remain instantaneous and runtime segments remain intervals; operation summaries never replace either. Version 2 archives round-trip and remap references; version 1 fails validation before import mutation.
+- Runtime Broadcast commands, collection/finalization, pinning, metrics, evaluation, and exports preserve the behavior mapped in section 2.4. Runtime markers remain instantaneous and runtime segments remain intervals; operation summaries never replace either. Version 3 archives round-trip and remap references. Older versions fail validation before import mutation.
 
 ### 10.7 Failures and cleanup
 
@@ -1678,3 +1676,9 @@ This specification defines the shared final vocabulary and behavior. Runtime and
 The specified scope and observable contracts are ready for implementation. This status applies to the specification, not to completed code or verified throughput. Recording lifetime, identity, grouping, HTTP ownership, provider coordination, and dashboard query boundaries have explicit decisions and defaults. No new product decision is required to choose behavior for those cases.
 
 Before the implementation is accepted, compile the documented fluent/DI/scope examples against the actual public API, run the provider conformance suite on in-memory, SQLite, SQL Server, and PostgreSQL stores, exercise the full HTTP middleware pipeline and optional feature registrations, and measure the workload defined in section 10.11. Include the lifecycle-expiry, retention/retry, cross-node clear, and paging race cases above. A failed performance or correctness check requires an implementation fix or an explicit specification amendment; it must not silently weaken the contract. Existing Runtime Broadcast and export regression checks remain required.
+
+## Metrics incident selection
+
+An incident carries `incident=true` and fixed UTC bounds. Requests and Operations use interval overlap. A retained operation qualifies when it starts before the upper bound and completes after the lower bound. Include a zero-duration operation at the lower bound. Requests enforce HTTP kind. Apply the optional node, run, method and route before paging. Existing completion-based queries retain their normal behavior outside incidents.
+
+Runtime filters retained sessions by overlap and verifies node participation before choosing a run. Map the metrics run GUID to `ProfilingNode.Identity.Id`, then use its profiling key. If several sessions qualify, offer a chooser. If discovery exceeds 32 candidates, request a narrower interval. When the selection is empty, do not fall back to another capture. Clip snapshots, markers and metric observations by the same half-open interval. Keep the recorded session times and original durations. Following a link never starts a new session.

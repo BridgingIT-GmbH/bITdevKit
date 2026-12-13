@@ -17,23 +17,29 @@ public sealed class ProfilingMarkerEntity
     /// <summary>Gets or sets the marker identity.</summary>
     /// <example><code>var id = marker.Id;</code></example>
     public Guid Id { get; set; }
+
     /// <summary>Gets or sets the owning session identity.</summary>
     /// <example><code>var id = marker.SessionId;</code></example>
     public Guid SessionId { get; set; }
+
     /// <summary>Gets or sets an optional real node identity.</summary>
-    /// <example><code>var id = marker.NodeId;</code></example>
-    public Guid? NodeId { get; set; }
+    /// <example><code>var id = marker.RunId;</code></example>
+    public Guid? RunId { get; set; }
+
     /// <summary>Gets or sets annotation scope.</summary>
     /// <example><code>var scope = marker.Scope;</code></example>
     public ProfilingMarkerScope Scope { get; set; }
+
     /// <summary>Gets or sets the stable bounded kind.</summary>
     /// <example><code>marker.Kind = "Annotation";</code></example>
     [Required, MaxLength(128)]
     public string Kind { get; set; }
+
     /// <summary>Gets or sets the plain label.</summary>
     /// <example><code>marker.Name = "Baseline";</code></example>
     [Required, MaxLength(100)]
     public string Name { get; set; }
+
     /// <summary>Gets or sets observation UTC.</summary>
     /// <example><code>var utc = marker.TimestampUtc;</code></example>
     public DateTimeOffset TimestampUtc { get; set; }
@@ -49,8 +55,9 @@ public sealed class RuntimeProfilingSegmentEntity
     /// <summary>Gets or sets the session identifier.</summary>
     public Guid SessionId { get; set; }
 
-    /// <summary>Gets or sets the node identifier.</summary>
-    public Guid NodeId { get; set; }
+    /// <summary>Gets or sets the exact process-run identifier.</summary>
+    /// <example><code>var runId = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the segment name.</summary>
     [Required]
@@ -116,7 +123,7 @@ public sealed class RuntimeProfilingSegmentTagEntity
 /// <summary>Represents one immutable custom profiling metric observation.</summary>
 /// <example><code>public DbSet&lt;RuntimeProfilingMetricObservationEntity&gt; ProfilingMetricObservations { get; set; }</code></example>
 [Table("__Profiling_RuntimeMetricObservations")]
-[Index(nameof(SessionId), nameof(NodeId), nameof(TimestampUtc))]
+[Index(nameof(SessionId), nameof(RunId), nameof(TimestampUtc))]
 [Index(nameof(SessionId), nameof(MetricIdentifier), nameof(TimestampUtc))]
 public sealed class RuntimeProfilingMetricObservationEntity
 {
@@ -127,8 +134,9 @@ public sealed class RuntimeProfilingMetricObservationEntity
     /// <summary>Gets or sets the session identifier.</summary>
     public Guid SessionId { get; set; }
 
-    /// <summary>Gets or sets the node identifier.</summary>
-    public Guid NodeId { get; set; }
+    /// <summary>Gets or sets the exact process-run identifier.</summary>
+    /// <example><code>var runId = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the optional ambient segment identifier.</summary>
     public Guid? SegmentId { get; set; }
@@ -161,7 +169,7 @@ public sealed class RuntimeProfilingMetricObservationEntity
 
     /// <summary>Gets or sets the producing node.</summary>
     [Required]
-    [ForeignKey(nameof(NodeId))]
+    [ForeignKey(nameof(RunId))]
     [DeleteBehavior(DeleteBehavior.Restrict)]
     public ProfilingNodeEntity Node { get; set; }
 }

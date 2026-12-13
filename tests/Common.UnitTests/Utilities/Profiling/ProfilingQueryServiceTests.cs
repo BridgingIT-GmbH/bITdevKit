@@ -45,7 +45,7 @@ public class ProfilingQueryServiceTests
         nodeResult.IsSuccess.ShouldBeTrue();
         nodeResult.Value.Snapshots.Count.ShouldBe(2);
         nodeResult.Value.LatestSnapshot.Identity.Key.ShouldBe("snap0002");
-        nodeResult.Value.RuntimeContext.NodeKey.ShouldBe(fixture.ExpectedNode.Identity.Key);
+        nodeResult.Value.RuntimeContext.RunKey.ShouldBe(fixture.ExpectedNode.Identity.Key);
         nodeResult.Value.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Session).ShouldHaveSingleItem();
         nodeResult.Value.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).ShouldHaveSingleItem();
         nodeResult.Value.Segments.ShouldHaveSingleItem();
@@ -79,7 +79,7 @@ public class ProfilingQueryServiceTests
         );
         var unknownNode = await sut.GetNodeSessionAsync(
             fixture.Session.Identity.Key,
-            "node9999"
+            "993f54c20c108454b586595000f55e4a"
         );
 
         // Assert
@@ -89,7 +89,7 @@ public class ProfilingQueryServiceTests
     }
 
     [Fact]
-    public async Task GetNodeSessionAsync_SerializedReadModel_ContainsNoInternalGuids()
+    public async Task GetNodeSessionAsync_SerializedReadModel_ExposesRunWithoutPrivateSessionIds()
     {
         // Arrange
         var fixture = await CreateFixtureAsync();
@@ -107,9 +107,9 @@ public class ProfilingQueryServiceTests
 
         // Assert
         json.ShouldNotContain(fixture.Session.Identity.Id.ToString());
-        json.ShouldNotContain(fixture.ExpectedNode.Identity.Id.ToString());
+        json.ShouldContain(fixture.ExpectedNode.Identity.Id.ToString());
         json.ShouldNotContain("\"sessionId\"");
-        json.ShouldNotContain("\"nodeId\"");
+        json.ShouldContain("\"runId\"");
         json.ShouldNotContain("\"parentSegmentId\"");
         json.ShouldNotContain("\"segmentId\"");
     }
@@ -170,7 +170,7 @@ public class ProfilingQueryServiceTests
         var first = selectedDocument.RootElement[0];
         first.GetProperty("identity").GetProperty("key").GetString().ShouldBe("snap0001");
         first.TryGetProperty("sessionId", out _).ShouldBeFalse();
-        first.TryGetProperty("nodeId", out _).ShouldBeFalse();
+        first.TryGetProperty("runId", out _).ShouldBeFalse();
         first.GetProperty("identity").TryGetProperty("id", out _).ShouldBeFalse();
         selectedNode.Value.ShouldNotContain(fixture.Session.Identity.Id.ToString());
         selectedNode.Value.ShouldNotContain(fixture.ExpectedNode.Identity.Id.ToString());
@@ -287,6 +287,7 @@ public class ProfilingQueryServiceTests
             Identity = new(Guid.NewGuid(), "sess0001"),
             Name = "restart",
         };
+
         control
             .RestartAsync("sess0001", Arg.Any<CancellationToken>())
             .Returns(Result<RuntimeProfilingControlResult>.Success(new(session, true, [])));
@@ -303,7 +304,7 @@ public class ProfilingQueryServiceTests
             new(
                 RuntimeProfilingEvaluationMode.NodeSession,
                 "sess0001",
-                "node0001",
+                "2650fecf78a475964f7cb65abe6975f8",
                 [],
                 null,
                 null,
@@ -331,7 +332,7 @@ public class ProfilingQueryServiceTests
         (await sut.DeleteUnpinnedSessionsAsync()).Value.ShouldBe(2);
         (await sut.ClearAsync(true)).Value.ShouldBe(new ProfilingClearResult(3, 12));
         (
-            await sut.EvaluateAsync(new RuntimeProfilingEvaluationRequest("sess0001", "node0001"))
+            await sut.EvaluateAsync(new RuntimeProfilingEvaluationRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8"))
         ).Value.ShouldBe(evaluationResult);
 
         // Assert
@@ -353,7 +354,7 @@ public class ProfilingQueryServiceTests
         // Act
         var list = await sut.ListSessionsAsync();
         var restart = await sut.RestartAsync("sess0001");
-        var evaluation = await sut.EvaluateAsync(new("sess0001", "node0001"));
+        var evaluation = await sut.EvaluateAsync(new("sess0001", "2650fecf78a475964f7cb65abe6975f8"));
 
         // Assert
         list.Errors.ShouldContain(x => x is ProfilingUnavailableError);
@@ -381,13 +382,13 @@ public class ProfilingQueryServiceTests
                 )
             )
         ).Value.Session;
-        var expected = await CreateNodeAsync(
+        var expected = await CreateRunAsync(
             store,
             "broadcast-expected",
-            "node0001",
+            "2650fecf78a475964f7cb65abe6975f8",
             1001
         );
-        var adHoc = await CreateNodeAsync(store, "broadcast-adhoc", "node0002", 1002);
+        var adHoc = await CreateRunAsync(store, "broadcast-adhoc", "b0f6efc83d5147a39cba34144da07342", 1002);
         await store.UpsertParticipationAsync(
             CreateParticipation(
                 session,
@@ -466,12 +467,13 @@ public class ProfilingQueryServiceTests
             Id = Guid.NewGuid(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = expected.Identity.Id,
-            NodeKey = expected.Identity.Key,
+            RunId = expected.Identity.Id,
+            RunKey = expected.Identity.Key,
             Name = "operation",
             StartedUtc = StartedUtc.AddMilliseconds(500),
             Outcome = null,
         };
+
         await store.UpsertSegmentAsync(segment);
         await store.AddMetricObservationAsync(
             new()
@@ -479,8 +481,8 @@ public class ProfilingQueryServiceTests
                 Id = Guid.NewGuid(),
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = expected.Identity.Id,
-                NodeKey = expected.Identity.Key,
+                RunId = expected.Identity.Id,
+                RunKey = expected.Identity.Key,
                 SegmentId = segment.Id,
                 MetricIdentifier = "tests.counter",
                 Kind = ProfilingMetricKind.Counter,
@@ -492,20 +494,20 @@ public class ProfilingQueryServiceTests
         return new(store, session, expected, adHoc);
     }
 
-    private static async Task<ProfilingNode> CreateNodeAsync(
+    private static async Task<ProfilingNode> CreateRunAsync(
         IRuntimeProfilingStore store,
         string broadcastIdentity,
-        string nodeKey,
+        string runKey,
         int processId
     )
     {
         var correlation = new RuntimeProfilingNodeCorrelation(broadcastIdentity, StartedUtc);
         return (
-            await store.GetOrCreateNodeAsync(
+            await store.GetOrCreateRunAsync(
                 correlation,
                 new()
                 {
-                    Identity = new(Guid.NewGuid(), nodeKey),
+                    Identity = ProfilingRunIdentity.FromId(Guid.ParseExact(runKey, "N")),
                     Correlation = correlation,
                     HostName = "test-host",
                     ProcessId = processId,
@@ -526,8 +528,8 @@ public class ProfilingQueryServiceTests
         {
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             Role = role,
             State = RuntimeProfilingParticipationState.Collecting,
             JoinedUtc = StartedUtc,
@@ -544,8 +546,8 @@ public class ProfilingQueryServiceTests
         {
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             ApplicationName = "Tests",
             RuntimeDescription = ".NET",
             ProcessStartedUtc = StartedUtc,
@@ -567,8 +569,8 @@ public class ProfilingQueryServiceTests
             Identity = new(Guid.NewGuid(), snapshotKey),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             TimestampUtc = StartedUtc.Add(scheduledElapsed),
             HostName = node.HostName,
             ProcessId = node.ProcessId,

@@ -8,7 +8,9 @@ namespace BridgingIT.DevKit.Common;
 using System.Security.Cryptography;
 using System.Text.Json;
 
-internal sealed class ProfilingOperationQueryCodec(OperationProfilingOptions options, ProfilingQueryOptions queryOptions, TimeProvider clock, byte[] secret)
+/// <summary>Validates operation selections and binds continuations to their query boundary.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingOperationQueryCodec(OperationProfilingOptions options, ProfilingQueryOptions queryOptions, TimeProvider clock, byte[] secret)
 {
     private readonly OperationProfilingOptions options = options;
     private readonly ProfilingQueryOptions queryOptions = queryOptions;
@@ -84,7 +86,7 @@ internal sealed class ProfilingOperationQueryCodec(OperationProfilingOptions opt
 
         return query with
         {
-            FromUtc = from, ToUtc = to, Kind = Key(query.Kind), Key = Key(query.Key), KeyContains = Key(query.KeyContains), SegmentKey = Key(query.SegmentKey), HttpMethod = Key(query.HttpMethod), Route = Key(query.Route, this.options.MaxStringLength),
+            NodeId = query.NodeId is null ? null : NodeIdentityProvider.Normalize(query.NodeId), FromUtc = from, ToUtc = to, Kind = Key(query.Kind), Key = Key(query.Key), KeyContains = Key(query.KeyContains), SegmentKey = Key(query.SegmentKey), HttpMethod = Key(query.HttpMethod), Route = Key(query.Route, this.options.MaxStringLength),
             SamplingStrategyKey = Key(query.SamplingStrategyKey), SamplingConfigurationKey = Key(query.SamplingConfigurationKey),
             CorrelationId = Value(query.CorrelationId), ApplicationRequestId = Value(query.ApplicationRequestId), ApplicationVersion = Value(query.ApplicationVersion),
             SegmentPath = query.SegmentPath is null ? null : new ProfilingSegmentPath(query.SegmentPath.Components.Select(c => Key(c)).ToArray()),
@@ -134,4 +136,6 @@ internal sealed class ProfilingOperationQueryCodec(OperationProfilingOptions opt
         && CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(left), Encoding.ASCII.GetBytes(right));
 }
 
-internal sealed record ProfilingPageCursor(long SortValue, string Identity, string Target, ProfilingQueryBoundary Boundary);
+/// <summary>Carries an ordered operation position and its query-bound paging boundary.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed record ProfilingPageCursor(long SortValue, string Identity, string Target, ProfilingQueryBoundary Boundary);

@@ -7,6 +7,8 @@ namespace BridgingIT.DevKit.Common.UnitTests.Utilities;
 
 using System.Globalization;
 
+/// <summary>Verifies binary byte conversions and display units.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~ByteSizeTests</code></example>
 [UnitTest("Common")]
 public class ByteSizeTests
 {
@@ -116,6 +118,20 @@ public class ByteSizeTests
 
         // Act & Assert
         Should.Throw<OverflowException>(() => ByteSize.Megabytes(value));
+    }
+
+    /// <summary>Fractional rates select a shared scale without rounding at unit boundaries.</summary>
+    /// <example><code>new ByteSizeTests().GetBinaryScale_FractionalRate_ReturnsUnitAndDivisor(1023.9, 1, "B");</code></example>
+    [Theory]
+    [InlineData(0.001, 1L, "B")]
+    [InlineData(1023.9, 1L, "B")]
+    [InlineData(1024.1, 1024L, "KiB")]
+    [InlineData(-1572864.5, 1048576L, "MiB")]
+    public void GetBinaryScale_FractionalRate_ReturnsUnitAndDivisor(double rate, long divisor, string unit)
+    {
+        var sut = ByteSize.GetBinaryScale(rate);
+
+        sut.ShouldBe((divisor, unit));
     }
 
     /// <summary>Signed sizes select binary units and round midpoint fractions away from zero without padding.</summary>

@@ -34,14 +34,14 @@ public class MetricsMessageBehaviorsTests
             new object(),
             () => throw new InvalidOperationException("boom")));
 
-        recorder.CounterSum("messaging_handle").ShouldBe(1);
-        recorder.CounterSum("messaging_handle_testmessage").ShouldBe(1);
-        recorder.CounterSum("messaging_handle_failure").ShouldBe(1);
-        recorder.CounterSum("messaging_handle.completed").ShouldBe(0);
-        recorder.CounterSum("messaging_handle_testmessage_failure").ShouldBe(1);
-        recorder.CounterSum("messaging_handle_current").ShouldBe(0);
-        recorder.CounterSum("messaging_handle_testmessage_current").ShouldBe(0);
-        recorder.HistogramCount("messaging_handle_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_testmessage").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_completed").ShouldBe(0);
+        recorder.CounterSum("bdk_messaging_handle_testmessage_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_messaging_handle_testmessage_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_messaging_handle_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -64,16 +64,16 @@ public class MetricsMessageBehaviorsTests
             });
 
         await entered.Task;
-        recorder.CounterSum("messaging_handle_current").ShouldBe(1);
-        recorder.CounterSum("messaging_handle_testmessage_current").ShouldBe(1);
-        recorder.CounterSum("messaging_handle.completed").ShouldBe(0);
+        recorder.CounterSum("bdk_messaging_handle_current").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_testmessage_current").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_completed").ShouldBe(0);
         release.SetResult();
         await task;
-        recorder.CounterSum("messaging_handle.completed").ShouldBe(1);
-        recorder.CounterSum("messaging_handle_testmessage.completed").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_completed").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_handle_testmessage_completed").ShouldBe(1);
 
-        recorder.CounterSum("messaging_handle_current").ShouldBe(0);
-        recorder.CounterSum("messaging_handle_testmessage_current").ShouldBe(0);
+        recorder.CounterSum("bdk_messaging_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_messaging_handle_testmessage_current").ShouldBe(0);
     }
 
     [Theory]
@@ -88,11 +88,11 @@ public class MetricsMessageBehaviorsTests
             () => fails ? Task.FromException(new InvalidOperationException("failure")) : Task.CompletedTask);
         if (fails) await Should.ThrowAsync<InvalidOperationException>(Run);
         else await Run();
-        recorder.CounterSum("messaging_publish").ShouldBe(1);
-        recorder.CounterSum("messaging_publish.completed").ShouldBe(fails ? 0 : 1);
-        recorder.CounterSum("messaging_publish_failure").ShouldBe(fails ? 1 : 0);
-        recorder.CounterSum("messaging_publish_current").ShouldBe(0);
-        recorder.HistogramCount("messaging_publish_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_publish").ShouldBe(1);
+        recorder.CounterSum("bdk_messaging_publish_completed").ShouldBe(fails ? 0 : 1);
+        recorder.CounterSum("bdk_messaging_publish_failure").ShouldBe(fails ? 1 : 0);
+        recorder.CounterSum("bdk_messaging_publish_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_messaging_publish_duration").ShouldBe(1);
     }
 
     [Theory]
@@ -119,11 +119,11 @@ public class MetricsMessageBehaviorsTests
             await sut.Handle(message, CancellationToken.None, new object(), () => Task.CompletedTask);
         }
 
-        recorder.CounterSum("messaging_handle").ShouldBe(cancel ? 1 : 2);
-        recorder.CounterSum("messaging_handle.completed").ShouldBe(cancel ? 0 : 2);
-        recorder.CounterSum("messaging_handle_failure").ShouldBe(cancel ? 1 : 0);
-        recorder.CounterSum("messaging_handle_current").ShouldBe(0);
-        recorder.HistogramCount("messaging_handle_duration").ShouldBe(cancel ? 1 : 2);
+        recorder.CounterSum("bdk_messaging_handle").ShouldBe(cancel ? 1 : 2);
+        recorder.CounterSum("bdk_messaging_handle_completed").ShouldBe(cancel ? 0 : 2);
+        recorder.CounterSum("bdk_messaging_handle_failure").ShouldBe(cancel ? 1 : 0);
+        recorder.CounterSum("bdk_messaging_handle_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_messaging_handle_duration").ShouldBe(cancel ? 1 : 2);
     }
 
     private sealed class TestMessage : MessageBase;

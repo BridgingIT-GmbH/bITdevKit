@@ -95,6 +95,7 @@ nav:
               - Document Storage: reference/features-storage-documents.md
               - Storage Permalinks: reference/features-storage-permalinks.md
               - FileStorage: reference/features-storage-files.md
+              - Storage usage snapshots: reference/features-storage-usage.md
               - Filesystem storage providers: reference/storage-filesystem-providers.md
               - Filesystem deployment qualification: reference/storage-filesystem-qualification.md
               - Storage dashboard throughput tests: reference/storage-load-testing.md

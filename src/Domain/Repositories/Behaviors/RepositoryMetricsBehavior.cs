@@ -33,7 +33,7 @@ public class RepositoryMetricsBehavior<TEntity>(
     /// <inheritdoc />
     public Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "insert", cancellationToken, () => this.Inner.InsertAsync(entity, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "insert", cancellationToken, () => this.Inner.InsertAsync(entity, cancellationToken));
     }
 
     /// <inheritdoc />
@@ -41,145 +41,145 @@ public class RepositoryMetricsBehavior<TEntity>(
         IEnumerable<TEntity> entities,
         CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "insert_set", cancellationToken, () => this.Inner.InsertSetAsync(entities, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "insert_set", cancellationToken, () => this.Inner.InsertSetAsync(entities, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "update", cancellationToken, () => this.Inner.UpdateAsync(entity, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "update", cancellationToken, () => this.Inner.UpdateAsync(entity, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> UpdateSetAsync(Action<IEntityUpdateSet<TEntity>> set, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(set, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(set, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> UpdateSetAsync(ISpecification<TEntity> specification, Action<IEntityUpdateSet<TEntity>> set, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(specification, set, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(specification, set, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> UpdateSetAsync(IEnumerable<ISpecification<TEntity>> specifications, Action<IEntityUpdateSet<TEntity>> set, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(specifications, set, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "update_set", cancellationToken, () => this.Inner.UpdateSetAsync(specifications, set, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<(TEntity entity, RepositoryActionResult action)> UpsertAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_write", "upsert", cancellationToken, () => this.Inner.UpsertAsync(entity, cancellationToken));
+        return this.TrackAsync("bdk_repositories_write", "upsert", cancellationToken, () => this.Inner.UpsertAsync(entity, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<RepositoryActionResult> DeleteAsync(object id, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_delete", "delete", cancellationToken, () => this.Inner.DeleteAsync(id, cancellationToken));
+        return this.TrackAsync("bdk_repositories_delete", "delete", cancellationToken, () => this.Inner.DeleteAsync(id, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<RepositoryActionResult> DeleteAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_delete", "delete", cancellationToken, () => this.Inner.DeleteAsync(entity, cancellationToken));
+        return this.TrackAsync("bdk_repositories_delete", "delete", cancellationToken, () => this.Inner.DeleteAsync(entity, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> DeleteSetAsync(IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> DeleteSetAsync(ISpecification<TEntity> specification, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(specification, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(specification, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> DeleteSetAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(specifications, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_delete", "delete_set", cancellationToken, () => this.Inner.DeleteSetAsync(specifications, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<TEntity> FindOneAsync(object id, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(id, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(id, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<TEntity> FindOneAsync(ISpecification<TEntity> specification, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(specification, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(specification, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<TEntity> FindOneAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(specifications, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_one", cancellationToken, () => this.Inner.FindOneAsync(specifications, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<bool> ExistsAsync(object id, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "exists", cancellationToken, () => this.Inner.ExistsAsync(id, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "exists", cancellationToken, () => this.Inner.ExistsAsync(id, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TEntity>> FindAllAsync(IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TEntity>> FindAllAsync(ISpecification<TEntity> specification, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(specification, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(specification, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TEntity>> FindAllAsync(IEnumerable<ISpecification<TEntity>> specifications, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(specifications, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "find_all", cancellationToken, () => this.Inner.FindAllAsync(specifications, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TProjection>> ProjectAllAsync<TProjection>(Expression<Func<TEntity, TProjection>> projection, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(projection, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(projection, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TProjection>> ProjectAllAsync<TProjection>(ISpecification<TEntity> specification, Expression<Func<TEntity, TProjection>> projection, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(specification, projection, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(specification, projection, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<IEnumerable<TProjection>> ProjectAllAsync<TProjection>(IEnumerable<ISpecification<TEntity>> specifications, Expression<Func<TEntity, TProjection>> projection, IFindOptions<TEntity> options = null, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(specifications, projection, options, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "project_all", cancellationToken, () => this.Inner.ProjectAllAsync(specifications, projection, options, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> CountAsync(ISpecification<TEntity> specification, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(specification, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(specification, cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> CountAsync(CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(cancellationToken));
     }
 
     /// <inheritdoc />
     public Task<long> CountAsync(IEnumerable<ISpecification<TEntity>> specifications, CancellationToken cancellationToken = default)
     {
-        return this.TrackAsync("repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(specifications, cancellationToken));
+        return this.TrackAsync("bdk_repositories_read", "count", cancellationToken, () => this.Inner.CountAsync(specifications, cancellationToken));
     }
 
     private async Task<TResult> TrackAsync<TResult>(string family, string operation, CancellationToken cancellationToken, Func<Task<TResult>> action)
@@ -193,7 +193,7 @@ public class RepositoryMetricsBehavior<TEntity>(
         var typedSeries = Metrics.Series(family, this.entityName, operation);
         var currentSeries = Metrics.CurrentSeries(series);
         var currentTypedSeries = Metrics.CurrentSeries(typedSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(series);
         metricsService.AddCounter(typedSeries);

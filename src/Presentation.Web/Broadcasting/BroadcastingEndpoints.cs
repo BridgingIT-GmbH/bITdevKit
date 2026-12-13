@@ -70,7 +70,7 @@ public sealed class BroadcastingEndpoints(
                 .ConfigureAwait(false)
         )
         {
-            metrics?.Increment("broadcasting_authentication", "rejected");
+            metrics?.Increment("bdk_broadcasting_authentication", "rejected");
             if (logger is not null)
             {
                 BroadcastingTypedLogger.LogAuthenticationRejected(logger, "UTL");
@@ -86,7 +86,7 @@ public sealed class BroadcastingEndpoints(
             );
         }
 
-        metrics?.Increment("broadcasting_authentication", "accepted");
+        metrics?.Increment("bdk_broadcasting_authentication", "accepted");
         var bodyLimit = httpOptions.GetRequestBodyLimit(broadcastingOptions.MaximumPayloadBytes);
         var bodySizeFeature = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
         if (bodySizeFeature is { IsReadOnly: false })

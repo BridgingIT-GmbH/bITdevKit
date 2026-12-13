@@ -21,8 +21,8 @@ public class MetricsTests
     [Fact]
     public void Series_WhenPartsAreProvided_AppendsNormalizedSuffixes()
     {
-        var result = Metrics.Series("orchestrations_activity_execute", "Order Approval", "Wait For Signal");
+        var result = Metrics.Series("bdk_orchestrations_activity_execute", "Order Approval", "Wait For Signal");
 
-        result.ShouldBe("orchestrations_activity_execute_order_approval_wait_for_signal");
+        result.ShouldBe("bdk_orchestrations_activity_execute_order_approval_wait_for_signal");
     }
 }

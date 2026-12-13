@@ -1,29 +1,25 @@
 ---
 created: 2026-05-25
+updated: 2026-12-12
+version: 2
 status: implemented
 ---
 
 # Design Specification: Application Metrics Feature and Metrics API
 
-> This design document specifies the complete devkit metrics feature. It covers metric creation across application features through optional behaviors and the existing global orchestration behavior pipeline, read-only HTTP endpoints in `Presentation.Web` for dashboard-oriented live metric consumption, and an operations page in the DoFiesta app that consumes those APIs for live dashboards.
+> This design document specifies the complete devkit metrics feature. It covers metric creation across application features through optional behaviors and the existing global orchestration behavior pipeline, read-only HTTP endpoints in `Presentation.Web` for dashboard-oriented durable metric consumption, and an operations page in a fictional ledger application that consumes those APIs for node-specific dashboards.
 
 [TOC]
 
 ## 1. Introduction
 
-The devkit already emits a small set of runtime metrics:
-
-- messaging publish counters from `Application.Messaging`
-- messaging handler counters from `Application.Messaging`
-- domain event creation counters from `Domain.Repositories`
-
-Those metrics prove the value of lightweight, behavior-driven runtime telemetry, but the current coverage is incomplete. Important application flows such as requester, notifier, queueing, job scheduling, and orchestrations do not yet expose a consistent built-in metrics model. At the same time, there is no first-class HTTP surface for dashboards that want to read live totals from inside the application itself, and there is no reference UI that demonstrates how applications should consume those metrics.
+DevKit records operation counts, traffic, current work, and durations across application features. Node and process-run identity separate concurrent producers. A configured provider retains observations for dashboard queries, while resource ownership prevents duplicate shared inventory.
 
 This specification defines one complete metrics feature with three capability areas:
 
 - runtime metric creation across devkit features
-- live metrics consumption through read-only endpoints in `Presentation.Web`
-- a DoFiesta operations page that visualizes those metrics through polling dashboards
+- durable metrics views through read-only endpoints in `Presentation.Web`
+- a application operations page that visualizes those metrics through polling dashboards
 
 The feature is intended to remain lightweight, additive, and aligned with the existing behavior-based composition style used across the devkit.
 
@@ -55,7 +51,7 @@ Requester, notifier, queueing, job scheduling, and orchestration metrics shall b
 
 The metric model shall support:
 
-- live totals
+- retained totals
 - failure totals
 - latency visualization
 - top-N charts
@@ -84,17 +80,17 @@ The devkit metrics API shall complement, not replace:
 
 ## 3. Non-goals
 
-### 3.1 No server-side metric history store
+### 3.1 No replacement of external telemetry platforms
 
-The application shall not persist metric history for charts in the metrics API or the DoFiesta operations page. Historical charts are built client-side by polling live snapshots and appending points over time.
+Optional app-owned storage preserves the existing accumulated measurements and graph history. It does not provide cluster-wide analytics or replace an external telemetry platform. The durable contract is specified in [Metrics storage](spec-common-metrics-storage.md).
 
 ### 3.2 Controlled low-cardinality tags
 
 Feature telemetry may use stable, low-cardinality tags such as operation, provider, store, outcome, and status. Paths, payload values, identifiers with unbounded cardinality, and sensitive values must not be emitted. Existing name-encoded metric families remain supported.
 
-### 3.3 No cluster-wide aggregation
+### 3.3 Application-scoped node views
 
-All runtime metrics in this feature are process-local. Cross-instance aggregation remains the responsibility of external observability tooling.
+Recording belongs to the current process run. Shared EF providers support retained cross-node queries for the same application database. The API selects logical NodeId, optional exact RunId, or All nodes and includes every shared application resource once. Tenancy, external telemetry backends, and historical rollups remain outside scope.
 
 ### 3.4 No replacement of persisted operational query models
 
@@ -115,14 +111,14 @@ The metrics API shall be implemented inside the existing `src/Presentation.Web` 
 The complete metrics feature has three connected capability areas:
 
 - runtime metric creation through built-in optional behaviors and execution hooks
-- live metrics consumption through read-only endpoints in `src/Presentation.Web/Metrics`
-- a DoFiesta operations page that consumes those endpoints as a reference dashboard implementation
+- durable metrics views through read-only endpoints in `src/Presentation.Web/Metrics`
+- a application operations page that consumes those endpoints as a reference dashboard implementation
 
 These capability areas are specified together because they depend on each other conceptually:
 
 - emitted metrics define what the API can expose
 - the API defines what dashboards can poll
-- the DoFiesta operations page validates that the overall contract is useful in a real application
+- the application operations page validates that the overall contract is useful in a real application
 
 ---
 
@@ -138,18 +134,18 @@ The meter name remains:
 
 ### 5.2 Existing metric families
 
-The following existing metrics remain unchanged:
+The existing messaging and domain event families use these canonical instrument names:
 
-- `messaging_publish`
-- `messaging_publish_{message}`
-- `messaging_publish_failure`
-- `messaging_publish_{message}_failure`
-- `messaging_handle`
-- `messaging_handle_{message}`
-- `messaging_handle_failure`
-- `messaging_handle_{message}_failure`
-- `domainevents_create`
-- `domainevents_create_{event}`
+- `bdk_messaging_publish`
+- `bdk_messaging_publish_{message}`
+- `bdk_messaging_publish_failure`
+- `bdk_messaging_publish_{message}_failure`
+- `bdk_messaging_handle`
+- `bdk_messaging_handle_{message}`
+- `bdk_messaging_handle_failure`
+- `bdk_messaging_handle_{message}_failure`
+- `bdk_domainevents_create`
+- `bdk_domainevents_create_{event}`
 
 ---
 
@@ -187,17 +183,23 @@ Where a feature uses the devkit `Result` pattern, failure metrics should count b
 
 Where a feature does not use `Result`, failure metrics are exception-based.
 
-### 6.5 Snapshots are cumulative since process start
+### 6.5 Snapshot accumulation periods
 
-The metrics API returns point-in-time cumulative values. A dashboard builds a time series by polling and appending those snapshots.
+Each run accumulates counters and histograms independently until clear. Durable queries sum the latest retained additive contribution from every selected run once, and combine duration sum/count/max. Non-additive runtime and active-work values remain separate per run. No startup hydration imports old counters into the new process.
+
+Runtime and HTTP charts read bounded background history sampled once per second. Dashboard polling reads that history without appending observations.
 
 ### 6.6 Metric names must be stable and normalized
 
 Dynamic metric name fragments must be transformed into a stable lower-case representation. The implementation shall not rely on raw CLR names that include unstable punctuation or generic formatting artifacts.
 
+Every emitted DevKit instrument name shall follow `bdk_<feature>_<measurement>` with underscores as separators and no dots. The storage feature names are `documentstorage`, `blobstorage`, `filestorage`, and `storagepermalinks`. The shared service normalizes names before instrument reuse, and direct instrument owners supply the same canonical names.
+
 ### 6.7 The API is read-only
 
 The metrics API introduces no write, reset, archive, or mutation endpoints.
+
+Dashboard maintenance uses `POST /_bdk/dashboard/metrics/clear`, beneath the configured dashboard group and its authorization rules. The action requires the same-origin `X-Requested-With: fetch` header. It advances the selected provider generation and clears every registered aggregate, diagnostic history, and typed storage usage source, including pending writes and recent caches. Collection continues with existing instruments and preserves live gauges and requests in progress. Custom snapshot sources support clearing through `IClearableMetricsSnapshotService`.
 
 ---
 
@@ -242,6 +244,8 @@ services.AddMetrics(options => options.Enabled());
 
 When `IMetricsService` is not registered, optional metric behaviors and runtime hooks remain operational no-ops.
 
+`Enabled(false)` selects an initially paused collection state while retaining services for runtime activation. `IMetricsService` implements `IMetricsControl` with independent collection and storage flags, nested disposable pauses, and an asynchronous pause that waits for admitted background work. The Metrics Tools menu exposes both switches across all tabs. See the [runtime storage contract](spec-common-metrics-storage.md#runtime-collection-and-storage-state).
+
 Naming responsibilities include:
 
 - normalize `CustomerCreatedNotification` -> `customercreatednotification`
@@ -283,7 +287,7 @@ It shall emit:
 - failure metrics for thrown exceptions and failed `Result` responses
 - duration histograms for send and handle
 
-The explicit `requester_handle_*` family is required even though requester resolves a single logical handler. This keeps the metric model consistent with other features and avoids special-casing requester in dashboards.
+The explicit `bdk_requester_handle_*` family is required even though requester resolves a single logical handler. This keeps the metric model consistent with other features and avoids special-casing requester in dashboards.
 
 #### 7.5.2 Notifier metrics behaviors
 
@@ -434,58 +438,58 @@ They shall not include state name in the metric family.
 
 | Feature | Metric family |
 | --- | --- |
-| Messaging publish | `messaging_publish*` |
-| Messaging handle | `messaging_handle*` |
-| Domain events | `domainevents_create*` |
+| Messaging publish | `bdk_messaging_publish*` |
+| Messaging handle | `bdk_messaging_handle*` |
+| Domain events | `bdk_domainevents_create*` |
 
 #### 7.9.2 New counters
 
 #### Requester counters
 
-- `requester_send`
-- `requester_send_{request}`
-- `requester_send_failure`
-- `requester_send_{request}_failure`
-- `requester_handle`
-- `requester_handle_{request}`
-- `requester_handle_failure`
-- `requester_handle_{request}_failure`
+- `bdk_requester_send`
+- `bdk_requester_send_{request}`
+- `bdk_requester_send_failure`
+- `bdk_requester_send_{request}_failure`
+- `bdk_requester_handle`
+- `bdk_requester_handle_{request}`
+- `bdk_requester_handle_failure`
+- `bdk_requester_handle_{request}_failure`
 
 #### Notifier counters
 
-- `notifier_publish`
-- `notifier_publish_{notification}`
-- `notifier_publish_failure`
-- `notifier_publish_{notification}_failure`
-- `notifier_handle`
-- `notifier_handle_{notification}`
-- `notifier_handle_failure`
-- `notifier_handle_{notification}_failure`
+- `bdk_notifier_publish`
+- `bdk_notifier_publish_{notification}`
+- `bdk_notifier_publish_failure`
+- `bdk_notifier_publish_{notification}_failure`
+- `bdk_notifier_handle`
+- `bdk_notifier_handle_{notification}`
+- `bdk_notifier_handle_failure`
+- `bdk_notifier_handle_{notification}_failure`
 
 #### Queueing counters
 
-- `queueing_enqueue`
-- `queueing_enqueue_{message}`
-- `queueing_enqueue_failure`
-- `queueing_enqueue_{message}_failure`
-- `queueing_handle`
-- `queueing_handle_{message}`
-- `queueing_handle_failure`
-- `queueing_handle_{message}_failure`
+- `bdk_queueing_enqueue`
+- `bdk_queueing_enqueue_{message}`
+- `bdk_queueing_enqueue_failure`
+- `bdk_queueing_enqueue_{message}_failure`
+- `bdk_queueing_handle`
+- `bdk_queueing_handle_{message}`
+- `bdk_queueing_handle_failure`
+- `bdk_queueing_handle_{message}_failure`
 
 #### Job scheduling counters
 
-- `jobscheduling_execute`
-- `jobscheduling_execute_{job}`
-- `jobscheduling_execute_failure`
-- `jobscheduling_execute_{job}_failure`
+- `bdk_jobscheduling_execute`
+- `bdk_jobscheduling_execute_{job}`
+- `bdk_jobscheduling_execute_failure`
+- `bdk_jobscheduling_execute_{job}_failure`
 
 #### Orchestration counters
 
-- `orchestrations_activity_execute`
-- `orchestrations_activity_execute_{orchestration}_{activity}`
-- `orchestrations_activity_execute_failure`
-- `orchestrations_activity_execute_{orchestration}_{activity}_failure`
+- `bdk_orchestrations_activity_execute`
+- `bdk_orchestrations_activity_execute_{orchestration}_{activity}`
+- `bdk_orchestrations_activity_execute_failure`
+- `bdk_orchestrations_activity_execute_{orchestration}_{activity}_failure`
 
 #### 7.9.3 New duration metrics
 
@@ -493,34 +497,34 @@ The following histogram families shall be added with unit `ms`.
 
 #### Requester duration metrics
 
-- `requester_send_duration`
-- `requester_send_{request}_duration`
-- `requester_handle_duration`
-- `requester_handle_{request}_duration`
+- `bdk_requester_send_duration`
+- `bdk_requester_send_{request}_duration`
+- `bdk_requester_handle_duration`
+- `bdk_requester_handle_{request}_duration`
 
 #### Notifier duration metrics
 
-- `notifier_publish_duration`
-- `notifier_publish_{notification}_duration`
-- `notifier_handle_duration`
-- `notifier_handle_{notification}_duration`
+- `bdk_notifier_publish_duration`
+- `bdk_notifier_publish_{notification}_duration`
+- `bdk_notifier_handle_duration`
+- `bdk_notifier_handle_{notification}_duration`
 
 #### Queueing duration metrics
 
-- `queueing_enqueue_duration`
-- `queueing_enqueue_{message}_duration`
-- `queueing_handle_duration`
-- `queueing_handle_{message}_duration`
+- `bdk_queueing_enqueue_duration`
+- `bdk_queueing_enqueue_{message}_duration`
+- `bdk_queueing_handle_duration`
+- `bdk_queueing_handle_{message}_duration`
 
 #### Job scheduling duration metrics
 
-- `jobscheduling_execute_duration`
-- `jobscheduling_execute_{job}_duration`
+- `bdk_jobscheduling_execute_duration`
+- `bdk_jobscheduling_execute_{job}_duration`
 
 #### Orchestration duration metrics
 
-- `orchestrations_activity_execute_duration`
-- `orchestrations_activity_execute_{orchestration}_{activity}_duration`
+- `bdk_orchestrations_activity_execute_duration`
+- `bdk_orchestrations_activity_execute_{orchestration}_{activity}_duration`
 
 #### 7.9.4 Metric semantics by feature
 
@@ -626,18 +630,18 @@ The docs must show:
 
 ### 7.12 Acceptance criteria
 
-1. When requester metrics behavior is registered and a request succeeds, then `requester_send*` and `requester_handle*` counters increase.
-2. When requester handling returns a failed `Result`, then the corresponding `requester_*_failure` counters increase.
-3. When notifier metrics behaviors are registered and a notification is published to multiple handlers, then `notifier_publish*` increases once and `notifier_handle*` increases once per handler execution.
-4. When a notifier handler returns a failed `Result`, then `notifier_handle_failure*` increases.
+1. When requester metrics behavior is registered and a request succeeds, then `bdk_requester_send*` and `bdk_requester_handle*` counters increase.
+2. When requester handling returns a failed `Result`, then the corresponding `bdk_requester_*_failure` counters increase.
+3. When notifier metrics behaviors are registered and a notification is published to multiple handlers, then `bdk_notifier_publish*` increases once and `bdk_notifier_handle*` increases once per handler execution.
+4. When a notifier handler returns a failed `Result`, then `bdk_notifier_handle_failure*` increases.
 5. When queueing metrics behaviors are registered and a message is enqueued and processed successfully, then enqueue and handle counters increase.
-6. When a queue handler throws, then `queueing_handle_failure*` increases.
-7. When job scheduling metrics behavior is registered and a job executes, then `jobscheduling_execute*` counters increase and duration histograms record execution time.
-8. When a job returns a failed `Result` or throws, then `jobscheduling_execute_failure*` increases.
+6. When a queue handler throws, then `bdk_queueing_handle_failure*` increases.
+7. When job scheduling metrics behavior is registered and a job executes, then `bdk_jobscheduling_execute*` counters increase and duration histograms record execution time.
+8. When a job returns a failed `Result` or throws, then `bdk_jobscheduling_execute_failure*` increases.
 9. When orchestration metrics behavior is registered, then normal, signal, and compensation activities emit execution metrics.
 10. When an orchestration activity retries, then each retry attempt increases the execution counter.
 11. When duration metrics are enabled by the registered behaviors, then the corresponding histograms record values in milliseconds.
-12. Existing `messages_*`, `messaging_*`, and `domainevents_*` metrics remain unchanged.
+12. Messaging and domain event instruments use the canonical `bdk_messages_*`, `bdk_messaging_*`, and `bdk_domainevents_*` names.
 
 ---
 
@@ -649,7 +653,7 @@ This API is intentionally:
 
 - read-only
 - polling-friendly
-- process-local
+- owned by the current application, with optional durable accumulated state
 - curated rather than raw
 
 The metrics API is implemented inside:
@@ -691,51 +695,35 @@ Returns links or route values for:
 
 - `GET /_bdk/api/metrics/bdk`
 
-Returns live cumulative snapshots of devkit-emitted metrics from the `bdk` meter.
+Returns the latest retained additive contributions and owner-specific current values from the `bdk` meter.
 
 #### 8.2.3 .NET runtime metrics endpoint
 
 - `GET /_bdk/api/metrics/dotnet`
 
-Returns curated process and CLR runtime metrics.
+Returns curated process and CLR runtime snapshots separately for each selected run.
 
 #### 8.2.4 ASP.NET Core metrics endpoint
 
 - `GET /_bdk/api/metrics/aspnet`
 
-Returns curated HTTP/server metrics.
+Returns additive HTTP totals and weighted latency, with current work and rates separate by run.
 
 #### 8.2.5 Dashboard overview endpoint
 
 - `GET /_bdk/api/metrics/overview`
 
-Returns a composed home-dashboard snapshot that combines selected values from:
-
-- `bdk`
-- `dotnet`
-- `aspnet`
+Returns a dashboard projection of the selected App aggregates, including feature summaries, throughput, failures, and duration highlights.
 
 The overview endpoint is a convenience read model. It does not replace the separate source endpoints.
 
-### 8.3 Polling contract
+### 8.3 Refresh contract
 
-The metrics API is optimized for charts that poll at intervals.
+Every snapshot response contains `selection`, `snapshot`, and `coverage`. The selection pins a logical node, optional exact run, or All nodes. Coverage reports the clear generation, query time, completeness, stale state, missing sources, provider capabilities, examined headers, bytes, pages, and continuation tokens.
 
-Each snapshot response shall include:
+Clients refresh persisted views at a configurable interval. A refresh reads bounded provider queries or their short cache; it never creates measurements or forces publication. Observation timestamps belong to the producing run or resource. Repeated refreshes may return the same observation while the background flush is pending.
 
-- `capturedAtUtc`
-- `processStartedAtUtc`
-- `uptimeSeconds`
-
-Dashboard behavior is expected to be:
-
-1. call an endpoint at a fixed interval
-2. append the returned snapshot as a chart point
-3. derive deltas or rates from successive cumulative totals where needed
-
-If `processStartedAtUtc` changes, or if a cumulative total decreases unexpectedly, the client should treat that as a new series origin caused by restart or reset.
-
-No server-side history, rolling buckets, or retained chart samples are required.
+The built-in charts read retained original-resolution history. Custom clients can retain a bounded window, but must deduplicate observation timestamps and reset rate baselines at a run, collection epoch, or clear boundary.
 
 ### 8.4 `bdk` metrics snapshot service
 
@@ -748,23 +736,23 @@ This service listens to the `"bdk"` meter and tracks current cumulative values i
 
 The endpoint groups emitted metrics by feature prefix:
 
-- `messages_` and `messaging_` -> `messaging`
-- `domainevents_` -> `domain`
-- `requester_` -> `requester`
-- `notifier_` -> `notifier`
-- `queueing_` -> `queueing`
-- `repositories_` -> `repositories`
-- `activeentity_` -> `activeentity`
-- `jobscheduling_` -> `jobscheduling`
-- `jobs_` -> `jobs`
-- `orchestrations_` -> `orchestrations`
-- `composition_` -> `composition`
-- `blobstorage_` -> `blobstorage`
-- `filestorage_` -> `filestorage`
-- `document.` -> `documentstorage`
-- `bdk.storage.permalinks.` -> `storagepermalinks`
+- `bdk_messages_` and `bdk_messaging_` -> `messaging`
+- `bdk_domainevents_` -> `domain`
+- `bdk_requester_` -> `requester`
+- `bdk_notifier_` -> `notifier`
+- `bdk_queueing_` -> `queueing`
+- `bdk_repositories_` -> `repositories`
+- `bdk_activeentity_` -> `activeentity`
+- `bdk_jobscheduling_` -> `jobscheduling`
+- `bdk_jobs_` -> `jobs`
+- `bdk_orchestrations_` -> `orchestrations`
+- `bdk_composition_` -> `composition`
+- `bdk_blobstorage_` -> `blobstorage`
+- `bdk_filestorage_` -> `filestorage`
+- `bdk_documentstorage_` -> `documentstorage`
+- `bdk_storagepermalinks_` -> `storagepermalinks`
 
-The listener shall actively collect observable instruments when a snapshot is requested. Observable gauges represent the latest observed value and must not be accumulated across successive snapshot reads.
+The background capture worker collects observable instruments. Dashboard and REST reads project retained observations without invoking the listener. Observable gauges represent the latest observed value and must not be accumulated across successive snapshot reads.
 
 #### 8.4.1 `bdk` response shape
 
@@ -838,8 +826,7 @@ It should combine:
 - key devkit throughput totals
 - failure hot spots
 - slowest current latency families
-- basic runtime health
-- basic HTTP activity
+- per-owner current values
 
 Recommended overview sections:
 
@@ -886,27 +873,56 @@ The default exposure should be conservative and match existing system endpoint e
 ### 8.10 Acceptance criteria
 
 1. When metrics endpoints are registered, then `/_bdk/api/metrics` returns discovery links for `bdk`, `dotnet`, `aspnet`, and `overview`.
-2. When `GET /_bdk/api/metrics/bdk` is called, then it returns current cumulative devkit metrics grouped by feature.
+2. When `GET /_bdk/api/metrics/bdk` is called, then it returns selected retained devkit contributions grouped by feature.
 3. When `GET /_bdk/api/metrics/dotnet` is called, then it returns curated runtime/process values without exposing raw instrument internals.
 4. When `GET /_bdk/api/metrics/aspnet` is called after HTTP traffic occurs, then request-oriented counters increase accordingly.
-5. When `GET /_bdk/api/metrics/overview` is called, then it returns a composed dashboard snapshot based on the three underlying metric families.
-6. When a dashboard polls these endpoints over time, then it can build historical charts by appending successive snapshots without relying on server-side retained history.
+5. When `GET /_bdk/api/metrics/overview` is called, then it returns a projection of the selected App aggregates.
+6. When a dashboard polls these endpoints over time, then it reads retained history with original timestamps and explicit gaps.
 7. When the process restarts, then the response metadata allows clients to detect a new series origin.
 
 ---
 
-## 9. DoFiesta operations page
+### Database gauges
+
+The [database collector](../features-metrics.md#database-metrics) publishes observable gauges on the `bdk` meter. Prefix database suffixes with `bdk_database_` and instance suffixes with `bdk_database_instance_`. For example, `bdk_database_read_bytes_per_second` measures one SQL Server database and `bdk_database_instance_read_bytes_per_second` measures PostgreSQL relation reads across the cluster.
+
+| Suffixes | Unit | Provider and scope |
+|---|---|---|
+| `cpu_utilization_percent` | % | SQL Server instance CPU cores used as a percentage of effective capacity |
+| `cpu_time_ms` | ms per interval | SQL Server instance user plus kernel CPU |
+| `cpu_cores` | cores | SQL Server instance CPU time divided by measured elapsed time |
+| `read_bytes_per_second`, `write_bytes_per_second` | By/s | SQL Server database files or PostgreSQL instance relations |
+| `read_operations_per_second`, `write_operations_per_second` | operations/s | Same I/O scopes |
+| `read_latency_ms`, `write_latency_ms` | ms per operation | Same I/O scopes with matching timing and operation counters |
+| `data_allocated_bytes`, `data_used_bytes`, `data_free_bytes` | By | SQL Server database data files |
+| `log_allocated_bytes`, `log_used_bytes`, `log_free_bytes` | By | SQL Server database log files and usable log space |
+| `blocks_read_per_second`, `buffer_hits_per_second` | blocks/s | PostgreSQL database block reads and cache hits |
+| `block_read_time_ms`, `block_write_time_ms` | ms per interval | PostgreSQL database when timing is available |
+| `size_bytes` | By | PostgreSQL database file size |
+| `page_allocated_bytes`, `page_free_bytes`, `page_occupied_bytes` | By | SQLite database pages |
+
+The Database dashboard charts `cpu_utilization_percent` and `cpu_cores`. The collector keeps `cpu_time_ms` in history and exports it as a gauge. Each percentage stores its effective `CpuCapacityCores` in the snapshot. The value is `min(100, 100 × cpu_cores / CpuCapacityCores)`.
+
+Each SQL Server instance sample counts `VISIBLE ONLINE` schedulers in `sys.dm_os_schedulers`, including in containers. The effective capacity is the lower of the positive scheduler count and the optional `CpuCapacityCores` limit. If only one value is available, the collector uses it. If both are missing, it omits the percentage from the gauges. A capacity change requires two readings at the new capacity before the percentage resumes. See [CPU capacity settings](../features-metrics.md#interpret-measurements) for container quotas.
+
+Callbacks read the current owner's cache only. Tags include `provider`, `scope_kind`, `resource_id`, `resource_lease_token`, `resource_lease_fence` and `metrics_generation`. Resource ownership suppresses the process's `node_id` and `run_id` tags on these observations. The App listener excludes these instruments to avoid recording the same series twice.
+
+Only available, fresh values are exported. First observations, counter resets, lost authority and control transitions require a new baseline. A zero operation delta gives zero throughput and a gap in mean latency. The default CPU and I/O interval is 30 seconds. Database sizes default to five minutes. Each resource has a three-second collection budget by default.
+
+The Database dashboard uses its own authorized routes under the configured Metrics dashboard path. `GET database/resources` pages descriptors. `POST database/collect` accepts one opaque resource ID and requires the dashboard action header. HTTP 202 acknowledges queue admission. The worker publishes the result later. Existing application metrics JSON endpoints retain their previous scope.
+
+## 9. application operations page
 
 The metrics feature includes a real application-facing operations experience that consumes the metrics endpoints.
 
-The initial target is the DoFiesta example application. Its purpose is twofold:
+A fictional ledger application illustrates the operations page. Its purpose is twofold:
 
-- provide a useful live operations dashboard for the sample app
+- provide an operations dashboard for the sample app
 - serve as the canonical reference implementation for how an application should consume the metrics API
 
 ### 9.1 Scope
 
-The DoFiesta operations page lives in the application UI layer and does not introduce new metric sources. It consumes:
+The application operations page lives in the application UI layer and does not introduce new metric sources. It consumes:
 
 - `/_bdk/api/metrics/overview`
 - `/_bdk/api/metrics/bdk`
@@ -916,20 +932,20 @@ The DoFiesta operations page lives in the application UI layer and does not intr
 It is responsible for:
 
 - choosing polling intervals
-- storing sampled snapshots in browser memory
-- appending new points to charts
-- detecting process restarts
+- rendering bounded retained history with original timestamps
+- preserving explicit node and run selection
+- keeping rate calculations within run and collection boundaries
 - presenting cards, charts, and rankings in an operator-friendly layout
 
 It is not responsible for:
 
 - emitting new server-side metrics
-- storing dashboard history on the server
+- implementing its own metrics provider
 - introducing a second metrics API
 
 ### 9.2 UX goals
 
-The DoFiesta operations page should make the metrics immediately understandable to developers and operators.
+The application operations page should make the metrics immediately understandable to developers and operators.
 
 It should support:
 
@@ -968,34 +984,13 @@ The top section should present high-signal summary cards, for example:
 
 These cards should be sourced primarily from the `overview` endpoint.
 
-### 9.5 Charts and polling behavior
+### 9.5 Charts and refresh behavior
 
-Charts are built by polling and appending snapshots in the browser.
+Charts refresh bounded retained history at the selected interval. Keep the explicit Node/Run selection in every request. Separate non-additive series by run and shared-resource series by resource. Display partial coverage when page, byte, time, or series limits are reached.
 
-The page should:
+### 9.6 Derived metrics
 
-- poll the API at a fixed interval
-- append each successful response as a new chart point
-- retain only a bounded in-memory window on the client
-- reset the current chart series when `processStartedAtUtc` changes
-
-Recommended initial behavior:
-
-- default polling interval in the low-seconds range
-- client-side rolling window sized for an operations session rather than long-term retention
-
-Exact values can remain configurable at implementation time.
-
-### 9.6 Derived client-side metrics
-
-The page may derive additional chart series from cumulative totals, including:
-
-- per-interval increments
-- failure rate over the current sample window
-- requests per interval
-- moving-average latency lines
-
-These values must be derived client-side from polled snapshots and must not require new endpoints.
+Additive totals combine the latest retained contribution from each selected run once. Duration means combine sums and counts. Ratios derive from compatible totals. Rates use compatible observations within one run and collection epoch, with a new baseline after a pause or clear. Missing values remain unavailable.
 
 ### 9.7 Restart and gap handling
 
@@ -1007,13 +1002,13 @@ The page must handle:
 
 Expected behavior:
 
-- restart detection starts a new series
+- restart detection resets rate baselines and preserves restored retained history
 - transient polling failures do not wipe the whole dashboard
 - the UI shows stale or delayed data state clearly when polling is interrupted
 
 ### 9.8 Separation of concerns
 
-The DoFiesta operations page should keep the metric families visually separated:
+The application operations page should keep the metric families visually separated:
 
 - devkit business/runtime metrics from `/bdk`
 - process/runtime health from `/dotnet`
@@ -1023,7 +1018,7 @@ The page may unify them in the overall layout, but it should not blur their mean
 
 ### 9.9 Acceptance criteria
 
-1. When the DoFiesta operations page loads, then it retrieves the overview snapshot and renders summary cards.
+1. When the application operations page loads, then it retrieves the overview snapshot and renders summary cards.
 2. When polling continues successfully, then charts append new points without requiring a full page reload.
 3. When `processStartedAtUtc` changes, then the UI starts a new chart series instead of continuing the old one.
 4. When the metrics API is briefly unavailable, then the page keeps existing chart history and shows that live updates are temporarily stale.
@@ -1061,13 +1056,13 @@ Add endpoint and snapshot service tests that verify:
 - response shape stability
 - `.NET` and `ASP.NET Core` snapshots changing in response to real workload
 
-### 10.3 DoFiesta operations page tests
+### 10.3 application operations page tests
 
 Add UI and integration tests that verify:
 
-- the DoFiesta operations page loads and requests the metrics endpoints
+- the application operations page loads and requests the metrics endpoints
 - polling appends new points over time
-- restart metadata resets chart series
+- restart metadata resets derivative baselines while restored points retain their original timestamps
 - temporary endpoint failures show a degraded live-state indication without breaking the page
 - overview cards, feature charts, and platform charts render from realistic seeded snapshots
 
@@ -1075,7 +1070,7 @@ Add UI and integration tests that verify:
 
 ## 11. Documentation and examples
 
-The feature should be documented as one complete capability with three connected areas: metric creation, metrics API exposure, and DoFiesta dashboard consumption.
+The feature should be documented as one complete capability with three connected areas: metric creation, metrics API exposure, and dashboard consumption.
 
 ### 11.1 Metrics creation docs
 
@@ -1096,15 +1091,15 @@ Document:
 - restart semantics
 - separation between `bdk`, `.NET`, and `ASP.NET` metrics
 
-### 11.3 DoFiesta operations page docs and example application
+### 11.3 application operations page docs and example application
 
-Document the DoFiesta operations page as:
+Document the application operations page as:
 
 - the reference consumer of the metrics API
 - an example of client-side polling and chart assembly
 - a practical guide for applications that want to build their own operations dashboards
 
-The DoFiesta implementation should be showcased in docs and screenshots once available.
+Documentation examples and captures use a fictional ledger domain.
 
 ### 11.4 Example applications
 
@@ -1113,7 +1108,7 @@ At least one example application should demonstrate:
 - registration of the new metrics behaviors
 - OpenTelemetry metric export
 - metrics endpoint registration in `Presentation.Web`
-- dashboard consumption in DoFiesta
+- dashboard consumption in an application
 
 ---
 
@@ -1121,12 +1116,9 @@ At least one example application should demonstrate:
 
 The following items are intentionally left out of the initial design:
 
-- server-side metric retention for charts
 - arbitrary query language over metrics
 - tag-based filtering and grouping
-- cluster aggregation
 - alert rule management
-- metric reset endpoints
 - Prometheus-specific endpoint design
 - correlation joins between live runtime metrics and persisted business query data
 
@@ -1138,11 +1130,39 @@ This specification establishes:
 
 - behavior-driven metric creation for messaging, requester, notifier, queueing, job scheduling, and orchestrations
 - read-only metrics endpoints inside `Presentation.Web`
-- a DoFiesta operations page as the reference dashboard consumer
+- a application operations page as the reference dashboard consumer
 - no new metrics web package
 - separate endpoints for `bdk`, `.NET`, and `ASP.NET Core`
-- client-side history through polling and append
-- explicit `requester_handle_*` support
+- provider-backed original-resolution history through bounded queries and a short cache
+- explicit `bdk_requester_handle_*` support
 - additive duration metrics to make dashboards materially more useful
 
-The result is a single coherent metrics feature that is useful through standard .NET observability tooling, dashboard-ready through a focused `Presentation.Web` read API, and demonstrably consumable through a real DoFiesta operations experience.
+The standard .NET Meter export and provider-backed dashboard views share the same recorded observations.
+
+## Durable storage
+
+[Metrics storage version 2](spec-common-metrics-storage.md) defines provider contracts beneath collection and aggregation. The in-memory default, EF SQL Server/PostgreSQL/SQLite implementation, and separate native LiteDB implementation share the same logical behavior. EF entities carry their own annotations, and the context interface requires two explicit sets without a metrics `OnModelCreating` call.
+
+Default flush is ten seconds, retention is seven days from original observation, and indexed cleanup runs every five minutes. Preserve one-second graph samples and usage collection cadence. The existing pages query retained run contributions and original history through bounded provider seeks and a short cache. Process statistics and active work remain per-run observations.
+
+## Node-aware durable API
+
+The shared NodeRun descriptor supplies normalized logical NodeId, full process RunId, and bounded operational metadata. Metrics and Profiling resolve one descriptor; either feature works independently. There is no compatibility conversion for the preceding identity or metrics schema.
+
+Snapshot responses contain `selection`, `snapshot`, and `coverage`. Filters use `nodeId`, optional full 32-character `runId`, or `allNodes=true`. Default selection resolves the serving logical node once; dashboard URLs then preserve it across tabs, refresh, and load-balanced requests. Exact-run membership is validated before measurement seeks.
+
+App and HTTP additive totals use latest per-run checkpoints. Duration averages use sum/count, and maxima use maximum. Runtime snapshots and request concurrency are returned per run. Shared inventory and database allocation use resource ownership and appear once in every selection, even when only another node configured the resource. Unknown and incomplete inputs remain explicit.
+
+All selected views, including local views, use bounded indexed queries. Refresh never collects feature tables, forces a flush, or overlays unflushed local totals. Original one-second points remain separate by run and pause epoch. Storage pause serves only previously cached stale selections or an unavailable response.
+
+Dashboard switches require optional `WithBroadcastingControls()`. Commands target a fixed active registration snapshot and return per-process delivery outcomes. Global overrides are transient; new runs use startup settings. Code disables and scopes remain local and cannot be lifted by global resume. Control delivery does not require metrics-provider I/O.
+
+Clear commits the application-wide generation fence before Broadcasting local resets. Every node, run, resource, and history is included regardless of current filters. A writer that missed notification resets before acknowledging the new generation. Clear preserves pause state and refuses storage-paused mutation. Existing authorization, same-origin validation, and action-header checks apply to every control POST.
+
+## Dashboard history selection
+
+Unqualified history requests keep the legacy response. A chart may specify `range=15m`, `1h`, `6h`, `24h` or `7d`, or supply `fromUtc` and `toUtc` together. `DashboardIncidentRange.Parse` rejects duplicate selectors, mixed forms, invalid precision, inverted ranges and durations longer than a week. UTC form fields and ISO timestamps with offsets normalize to millisecond UTC. Rolling requests end at the current whole second.
+
+Use `nodeId` and an optional 32-digit hexadecimal `runId`, or `allNodes=true`. The response distinguishes independent owners. In a windowed chart, `ownerSeries[].fields` maps instrument names to arrays of `[unixMilliseconds, value]` pairs. A null value breaks the line. Time axes can differ between fields. The `coverage` object describes the resolved interval, resolution, last observation, stream counts, reasons, staleness and `complete`, `partial` or `empty` coverage. A paused store can only reuse the matching cached selection. Current checkpoints describe present state even when history is pinned.
+
+An investigation URL always pins both bounds. Its origin is an allowlisted dashboard key. The server reconstructs the path from the registered page. The client cannot supply an arbitrary return URL. Existing dashboard authorization applies on each request.

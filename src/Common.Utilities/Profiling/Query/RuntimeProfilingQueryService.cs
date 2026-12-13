@@ -19,7 +19,7 @@ using System.Text.Json;
 /// <param name="store">The optional configured profiling store.</param>
 /// <param name="controlService">The optional shared lifecycle service.</param>
 /// <param name="evaluationService">The optional deterministic evaluation service.</param>
-/// <example><code>var data = await queries.GetNodeSessionAsync(sessionKey, nodeKey, cancellationToken);</code></example>
+/// <example><code>var data = await queries.GetNodeSessionAsync(sessionKey, runKey, cancellationToken);</code></example>
 public sealed class RuntimeProfilingQueryService(
     ProfilingOptions options,
     IRuntimeProfilingStore store = null,
@@ -66,13 +66,13 @@ public sealed class RuntimeProfilingQueryService(
     /// <inheritdoc />
     public async Task<IResult<RuntimeProfilingNodeSessionData>> GetNodeSessionAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         CancellationToken cancellationToken = default
     )
     {
         var selectionResult = await this.LoadNodeSelectionAsync(
                 sessionKey,
-                nodeKey,
+                runKey,
                 cancellationToken
             )
             .ConfigureAwait(false);
@@ -101,22 +101,22 @@ public sealed class RuntimeProfilingQueryService(
             new()
             {
                 Session = selection.Data.Session,
-                NodeKey = nodeKey,
+                RunKey = runKey,
                 Node = selection.Node,
                 Participation = participation,
                 RuntimeContext = selection.RuntimeContext,
                 LatestSnapshot = latestSnapshot,
                 Snapshots = selection.Snapshots,
                 Markers = [ ..(selection.Data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Session)), ..(selection
-                    .Data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Where(x => x.NodeId == selection.NodeId)
+                    .Data.Markers.Where(marker => marker.Scope == ProfilingMarkerScope.Node).Where(x => x.RunId == selection.RunId)
                     .OrderBy(x => x.TimestampUtc)
                     .ToArray()) ],
                 Segments = selection
-                    .Data.Segments.Where(x => x.NodeId == selection.NodeId)
+                    .Data.Segments.Where(x => x.RunId == selection.RunId)
                     .OrderBy(x => x.StartedUtc)
                     .ToArray(),
                 MetricObservations = selection
-                    .Data.MetricObservations.Where(x => x.NodeId == selection.NodeId)
+                    .Data.MetricObservations.Where(x => x.RunId == selection.RunId)
                     .OrderBy(x => x.TimestampUtc)
                     .ToArray(),
                 SamplingStatus = new(
@@ -205,12 +205,12 @@ public sealed class RuntimeProfilingQueryService(
     /// <inheritdoc />
     public async Task<IResult<string>> ExportSnapshotsJsonAsync(
         string sessionKey,
-        string nodeKey = null,
+        string runKey = null,
         CancellationToken cancellationToken = default
     )
     {
         IReadOnlyList<RuntimeProfilingSnapshot> snapshots;
-        if (string.IsNullOrWhiteSpace(nodeKey))
+        if (string.IsNullOrWhiteSpace(runKey))
         {
             var dataResult = await this.GetSessionAsync(sessionKey, cancellationToken)
                 .ConfigureAwait(false);
@@ -221,13 +221,13 @@ public sealed class RuntimeProfilingQueryService(
 
             snapshots = dataResult
                 .Value.Snapshots.OrderBy(x => x.TimestampUtc)
-                .ThenBy(x => x.NodeKey, StringComparer.Ordinal)
+                .ThenBy(x => x.RunKey, StringComparer.Ordinal)
                 .ThenBy(x => x.Sequence)
                 .ToArray();
         }
         else
         {
-            var nodeResult = await this.GetNodeSessionAsync(sessionKey, nodeKey, cancellationToken)
+            var nodeResult = await this.GetNodeSessionAsync(sessionKey, runKey, cancellationToken)
                 .ConfigureAwait(false);
             if (nodeResult.IsFailure)
             {
@@ -243,7 +243,7 @@ public sealed class RuntimeProfilingQueryService(
     /// <inheritdoc />
     public async Task<IResult<RuntimeProfilingSnapshotComparison>> CompareSnapshotsAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotAKey,
         string snapshotBKey,
         CancellationToken cancellationToken = default
@@ -270,7 +270,7 @@ public sealed class RuntimeProfilingQueryService(
 
         var selectionResult = await this.LoadNodeSelectionAsync(
                 sessionKey,
-                nodeKey,
+                runKey,
                 cancellationToken
             )
             .ConfigureAwait(false);
@@ -289,7 +289,7 @@ public sealed class RuntimeProfilingQueryService(
         {
             return Failure<RuntimeProfilingSnapshotComparison>(
                 new NotFoundError(
-                    $"One or both selected snapshots were not found for node '{nodeKey}' in session '{sessionKey}'."
+                    $"One or both selected snapshots were not found for node '{runKey}' in session '{sessionKey}'."
                 )
             );
         }
@@ -309,7 +309,7 @@ public sealed class RuntimeProfilingQueryService(
         return Result<RuntimeProfilingSnapshotComparison>.Success(
             new(
                 sessionKey,
-                nodeKey,
+                runKey,
                 snapshotAKey,
                 snapshotBKey,
                 CreateMetricDeltas(snapshotA, snapshotB)
@@ -332,14 +332,14 @@ public sealed class RuntimeProfilingQueryService(
 
     private async Task<IResult<NodeSelection>> LoadNodeSelectionAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         CancellationToken cancellationToken
     )
     {
-        var nodeKeyError = ValidateKey("node", nodeKey);
-        if (nodeKeyError is not null)
+        var runKeyError = ValidateKey("node", runKey);
+        if (runKeyError is not null)
         {
-            return Failure<NodeSelection>(nodeKeyError);
+            return Failure<NodeSelection>(runKeyError);
         }
 
         var dataResult = await this.GetSessionAsync(sessionKey, cancellationToken)
@@ -350,33 +350,33 @@ public sealed class RuntimeProfilingQueryService(
         }
 
         var data = dataResult.Value;
-        var node = data.Nodes.SingleOrDefault(x => x.Identity.Key == nodeKey);
-        var participation = data.Participations.SingleOrDefault(x => x.NodeKey == nodeKey);
-        var runtimeContext = data.RuntimeContexts.SingleOrDefault(x => x.NodeKey == nodeKey);
-        var firstSnapshot = data.Snapshots.FirstOrDefault(x => x.NodeKey == nodeKey);
-        var nodeId =
+        var node = data.Nodes.SingleOrDefault(x => x.Identity.Key == runKey);
+        var participation = data.Participations.SingleOrDefault(x => x.RunKey == runKey);
+        var runtimeContext = data.RuntimeContexts.SingleOrDefault(x => x.RunKey == runKey);
+        var firstSnapshot = data.Snapshots.FirstOrDefault(x => x.RunKey == runKey);
+        var runId =
             node?.Identity.Id
-            ?? participation?.NodeId
-            ?? runtimeContext?.NodeId
-            ?? firstSnapshot?.NodeId;
-        if (nodeId is null)
+            ?? participation?.RunId
+            ?? runtimeContext?.RunId
+            ?? firstSnapshot?.RunId;
+        if (runId is null)
         {
             return Failure<NodeSelection>(
                 new NotFoundError(
-                    $"Profiling node '{nodeKey}' was not found in session '{sessionKey}'."
+                    $"Profiling node '{runKey}' was not found in session '{sessionKey}'."
                 )
             );
         }
 
         var snapshots = data
-            .Snapshots.Where(x => x.NodeId == nodeId.Value)
+            .Snapshots.Where(x => x.RunId == runId.Value)
             .OrderBy(x => x.Sequence)
             .ThenBy(x => x.CaptureStartedElapsed)
             .ThenBy(x => x.Identity.Key, StringComparer.Ordinal)
             .ToArray();
 
         return Result<NodeSelection>.Success(
-            new(data, nodeId.Value, node, participation, runtimeContext, snapshots)
+            new(data, runId.Value, node, participation, runtimeContext, snapshots)
         );
     }
 
@@ -386,7 +386,7 @@ public sealed class RuntimeProfilingQueryService(
         : null;
 
     private static IResultError ValidateKey(string kind, string value) =>
-        IsReadableKey(value) ? null : new ProfilingInvalidKeyError(kind);
+        (kind is "node" or "run" ? Guid.TryParseExact(value, "N", out _) : IsReadableKey(value)) ? null : new ProfilingInvalidKeyError(kind);
 
     private static bool IsReadableKey(string value) =>
         value?.Length == 8
@@ -743,7 +743,7 @@ public sealed class RuntimeProfilingQueryService(
 
     private sealed record NodeSelection(
         RuntimeProfilingSessionData Data,
-        Guid NodeId,
+        Guid RunId,
         ProfilingNode Node,
         RuntimeProfilingNodeParticipation Participation,
         RuntimeProfilingContext RuntimeContext,

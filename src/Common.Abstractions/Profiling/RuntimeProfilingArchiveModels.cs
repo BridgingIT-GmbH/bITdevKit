@@ -17,7 +17,7 @@ public static class RuntimeProfilingArchiveFormat
 
     /// <summary>Gets the only supported archive version.</summary>
     /// <example><code>var version = RuntimeProfilingArchiveFormat.Version;</code></example>
-    public const int Version = 2;
+    public const int Version = 3;
 
     /// <summary>Gets the maximum accepted or produced archive size.</summary>
     /// <example><code>var limit = RuntimeProfilingArchiveFormat.MaximumSizeBytes;</code></example>
@@ -111,11 +111,11 @@ public sealed record RuntimeProfilingArchiveMetricObservation(
 
 /// <summary>Reports the fresh readable identities created by one archive import.</summary>
 /// <param name="SessionKey">The new imported session key.</param>
-/// <param name="NodeKeys">Source-to-imported node key mappings.</param>
+/// <param name="RunKeys">Source-to-imported process-run key mappings.</param>
 /// <param name="SnapshotKeys">Source-to-imported snapshot key mappings.</param>
 /// <example><code>var importedSession = result.SessionKey;</code></example>
 public sealed record RuntimeProfilingArchiveImportResult(
     string SessionKey,
-    IReadOnlyDictionary<string, string> NodeKeys,
+    IReadOnlyDictionary<string, string> RunKeys,
     IReadOnlyDictionary<string, string> SnapshotKeys
 );

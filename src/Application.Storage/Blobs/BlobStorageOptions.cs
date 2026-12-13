@@ -18,6 +18,10 @@ using Microsoft.Extensions.DependencyInjection;
 public sealed class BlobStorageOptions
 {
     private readonly StorageMaintenanceServiceOptions maintenanceService = new();
+
+    /// <summary>Gets independent usage-collection settings.</summary>
+    /// <example><code>options.UsageCollection.Interval = TimeSpan.FromMinutes(5);</code></example>
+    public StorageUsageCollectionOptions UsageCollection { get; } = new();
     private readonly Dictionary<string, BlobPayloadRegistration> payloadTypes = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>

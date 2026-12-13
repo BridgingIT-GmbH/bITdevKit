@@ -18,6 +18,15 @@ public abstract class DocumentStoreConcurrencyContractTests
     /// <summary>Creates an isolated provider using the implementing test project's normal fixture.</summary>
     protected abstract IDocumentStoreProvider CreateProvider();
 
+    /// <summary>Verifies persisted original and stored lengths across the normal provider pipeline.</summary>
+    /// <example><code>await tests.SizeMetadata_PreservesLengths("plain");</code></example>
+    [Theory]
+    [InlineData("plain")]
+    [InlineData("compression")]
+    [InlineData("encryption")]
+    [InlineData("combined")]
+    public async Task SizeMetadata_PreservesLengths(string mode) => await BridgingIT.DevKit.Shared.Storage.StorageSizeMetadataContractTests.VerifyDocumentAsync(this.CreateProvider(), mode);
+
     /// <summary>Verifies that key variants address the same document and version across provider operations.</summary>
     /// <example><code>await tests.UpsertAsync_WithEquivalentKeySpellings_UsesOneDocument();</code></example>
     [Fact]

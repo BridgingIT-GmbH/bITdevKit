@@ -809,8 +809,8 @@ the resulting broadcast identifier, aggregate acceptance counts, and immediate p
 shall not accept arbitrary CLR type names or payload JSON. The probe handler shall perform no
 application work.
 
-The dashboard shall derive its process-local counters from the `broadcasting_publish_*` and
-`broadcasting_receiver_*_accepted` series exposed under the shared metrics snapshot's `broadcasting`
+The dashboard shall derive its process-local counters from the `bdk_broadcasting_publish_*` and
+`bdk_broadcasting_receiver_*_accepted` series exposed under the shared metrics snapshot's `broadcasting`
 feature group. `Accepted locally` means the receiver validated and admitted the broadcast to the
 bounded local handler queue; it shall not be labelled as processed or completed.
 

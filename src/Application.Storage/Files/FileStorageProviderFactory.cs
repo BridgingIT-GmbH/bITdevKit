@@ -15,8 +15,10 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Factory for creating and managing file storage providers with various configurations and behaviors.
 /// </summary>
+/// <example><code>var provider = factory.CreateProvider("archive");</code></example>
 public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFileStorageProviderFactory
 {
+    private readonly List<FileStorageUsageRegistration> usageRegistrations = [];
     private readonly IServiceProvider serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
     private readonly IServiceScopeFactory scopeFactory = serviceProvider.GetRequiredService<IServiceScopeFactory>();
     private readonly ConcurrentDictionary<string, (ServiceLifetime Lifetime, Func<IServiceProvider, IFileStorageProvider> ProviderFactory, List<Func<IFileStorageProvider, IServiceProvider, IFileStorageProvider>> Behaviors)> providerConfigs = new(StringComparer.OrdinalIgnoreCase);
@@ -25,6 +27,10 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
     /// <summary>Gets source configuration metadata supplied by the registration builder, without resolving other sources.</summary>
     /// <example><code>var declarations = factory.AuditRegistrations?.Registrations;</code></example>
     public AuditBoundaryRegistrationCatalog AuditRegistrations { get; init; }
+
+    /// <summary>Gets immutable diagnostics declarations without constructing file providers.</summary>
+    /// <example><code>var registrations = factory.GetUsageRegistrations();</code></example>
+    public IReadOnlyList<FileStorageUsageRegistration> GetUsageRegistrations() => Array.AsReadOnly(this.usageRegistrations.ToArray());
 
     /// <summary>
     /// Gets the registered provider names known to the factory.
@@ -86,6 +92,7 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
     /// <summary>
     /// Registers a new file storage provider with the specified name and configuration.
     /// </summary>
+    /// <example><code>factory.RegisterProvider("archive", provider => provider.UseInMemory("invoices"));</code></example>
     public IFileStorageProviderFactory RegisterProvider(string name, Action<FileStorageBuilder> configure)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -102,6 +109,7 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
         configure?.Invoke(builder);
 
         this.providerConfigs.TryAdd(name, (builder.Lifetime, builder.ProviderFactory, builder.Behaviors));
+        this.usageRegistrations.Add(new() { Binding = new() { ClientId = name, ClientName = name, LocationName = builder.UsageLocationName }, CreateProvider = builder.UsageProviderFactory });
 
         return this;
     }
@@ -182,10 +190,12 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
     /// <summary>
     /// Builder for configuring file storage providers and their behaviors.
     /// </summary>
+    /// <example><code>builder.UseInMemory("archive");</code></example>
     public class FileStorageBuilder(FileStorageProviderFactory factory, string providerName)
     {
         private readonly FileStorageProviderFactory factory = factory ?? throw new ArgumentNullException(nameof(factory));
         private readonly string providerName = providerName ?? throw new ArgumentNullException(nameof(providerName));
+        private Func<IServiceProvider, IFileStorageProvider> providerFactory;
         private bool auditing;
         private ServiceLifetime lifetime = ServiceLifetime.Scoped;
         private readonly List<Func<IFileStorageProvider, IServiceProvider, IFileStorageProvider>> behaviors = [];
@@ -198,7 +208,25 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
         /// <summary>
         /// Gets or sets the factory function to create the provider instance.
         /// </summary>
-        public Func<IServiceProvider, IFileStorageProvider> ProviderFactory;
+        /// <example><code>builder.ProviderFactory = services => new InMemoryFileStorageProvider("archive");</code></example>
+        public Func<IServiceProvider, IFileStorageProvider> ProviderFactory
+        {
+            get => this.providerFactory;
+            set
+            {
+                this.providerFactory = value;
+                this.UsageProviderFactory = null;
+                this.UsageLocationName = null;
+            }
+        }
+
+        /// <summary>Gets or sets the persisted location represented by this registration.</summary>
+        /// <example><code>builder.UsageLocationName = "archive";</code></example>
+        public string UsageLocationName { get; set; }
+
+        /// <summary>Gets or sets an optional read-only diagnostics adapter factory.</summary>
+        /// <example><code>builder.UsageProviderFactory = services => adapter;</code></example>
+        public Func<IServiceProvider, IStorageUsageProvider> UsageProviderFactory { get; set; }
 
         /// <summary>
         /// Gets the service lifetime for the provider.
@@ -213,9 +241,11 @@ public class FileStorageProviderFactory(IServiceProvider serviceProvider) : IFil
         /// <summary>
         /// Configures an in-memory file storage provider.
         /// </summary>
+        /// <example><code>builder.UseInMemory("archive");</code></example>
         public FileStorageBuilder UseInMemory(string locationName)
         {
             this.ProviderFactory = (sp) => new InMemoryFileStorageProvider(locationName);
+            this.UsageLocationName = locationName;
             return this;
         }
 

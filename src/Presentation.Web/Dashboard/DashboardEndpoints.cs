@@ -20,6 +20,7 @@ using IResult = Microsoft.AspNetCore.Http.IResult;
 /// Represents dashboard endpoints.
 /// </summary>
 /// <param name="options">The options controlling the operation.</param>
+/// <example><code>services.AddDashboard(options => options.AllowAnonymous());</code></example>
 public class DashboardEndpoints(
     //ILogger<DashboardEndpoints> logger,
     DashboardEndpointsOptions options) : EndpointsBase, IDashboardEndpoints
@@ -83,12 +84,9 @@ public class DashboardEndpoints(
         group.MapDashboardPage<Pages.SystemDiagnostics>(
             options.EndpointPaths.SystemDiagnostics,
             "_bdk.Dashboard.SystemDiagnostics", "System Diagnostics", "Shows runtime and HTTP diagnostic charts.");
-        var systemHistory = new DashboardSystemHistory(
-            app.ServiceProvider.GetService<IDotNetMetricsSnapshotService>(),
-            app.ServiceProvider.GetService<IAspNetMetricsSnapshotService>(),
-            logger: app.ServiceProvider.GetService<ILogger<DashboardSystemHistory>>());
+        var systemHistory = app.ServiceProvider.GetRequiredService<DashboardSystemHistory>();
         app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(systemHistory.Dispose);
-        group.MapGet(options.EndpointPaths.SystemDiagnosticsData, () => Results.Json(systemHistory.Snapshot()))
+        group.MapGet(options.EndpointPaths.SystemDiagnosticsData, (Delegate)((HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "system_metrics")))
             .WithName("_bdk.Dashboard.SystemDiagnosticsData").ExcludeFromDescription();
 
         group.MapDashboardPage<Pages.SystemProcess>(

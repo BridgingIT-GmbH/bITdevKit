@@ -68,6 +68,7 @@ public sealed class BlobStoreClientBehaviorTests
             }),
             List = _ => Result<BlobPage>.Success(new BlobPage())
         };
+
         var sut = new LoggingBlobStoreClientBehavior(loggerFactory, inner, "reports");
 
         // Act
@@ -122,8 +123,8 @@ public sealed class BlobStoreClientBehaviorTests
         await sut.UploadAsync(new BlobUpload { Key = new BlobKey("reports", "a.bin"), Content = new MemoryStream(new byte[4096]) });
 
         // Assert
-        recorder.CounterSum("blobstorage_items").ShouldBe(1);
-        var rates = recorder.HistogramValues("blobstorage_bytes_per_second");
+        recorder.CounterSum("bdk_blobstorage_items").ShouldBe(1);
+        var rates = recorder.HistogramValues("bdk_blobstorage_bytes_per_second");
         rates.Count.ShouldBe(1);
         rates.Single().ShouldBeGreaterThan(0);
         rates.Single().ShouldBeLessThan(4096 / 0.015); // 20 ms delay bounds the rate
@@ -151,8 +152,8 @@ public sealed class BlobStoreClientBehaviorTests
         await using var download = (await sut.DownloadAsync(new BlobKey("reports", "a.bin"))).Value;
 
         // Assert
-        recorder.CounterSum("blobstorage_items").ShouldBe(1);
-        recorder.HistogramValues("blobstorage_bytes_per_second").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_items").ShouldBe(1);
+        recorder.HistogramValues("bdk_blobstorage_bytes_per_second").Count.ShouldBe(1);
         download.Content.ShouldBeOfType<MemoryStream>();
     }
 
@@ -179,15 +180,15 @@ public sealed class BlobStoreClientBehaviorTests
         var download = (await sut.DownloadAsync(new BlobKey("reports", "a.bin"))).Value;
         using var target = new MemoryStream();
         await download.Content.CopyToAsync(target);
-        var recordedBeforeDispose = recorder.HistogramCount("blobstorage_bytes_per_second");
+        var recordedBeforeDispose = recorder.HistogramCount("bdk_blobstorage_bytes_per_second");
         await download.DisposeAsync();
         await download.DisposeAsync();
 
         // Assert
         target.ToArray().ShouldBe(content);
         recordedBeforeDispose.ShouldBe(0);
-        recorder.HistogramValues("blobstorage_bytes_per_second").Count.ShouldBe(1);
-        recorder.HistogramValues("blobstorage_bytes_per_second").Single().ShouldBeGreaterThan(0);
+        recorder.HistogramValues("bdk_blobstorage_bytes_per_second").Count.ShouldBe(1);
+        recorder.HistogramValues("bdk_blobstorage_bytes_per_second").Single().ShouldBeGreaterThan(0);
     }
 
     [Fact]
@@ -212,7 +213,7 @@ public sealed class BlobStoreClientBehaviorTests
         await (await sut.DownloadAsync(new BlobKey("reports", "a.bin"))).Value.DisposeAsync();
 
         // Assert
-        recorder.HistogramCount("blobstorage_bytes_per_second").ShouldBe(0);
+        recorder.HistogramCount("bdk_blobstorage_bytes_per_second").ShouldBe(0);
     }
 
     [Fact]
@@ -234,7 +235,7 @@ public sealed class BlobStoreClientBehaviorTests
         await sut.DownloadAsync(new BlobKey("reports", "missing.bin"));
 
         // Assert
-        recorder.HistogramCount("blobstorage_bytes_per_second").ShouldBe(0);
+        recorder.HistogramCount("bdk_blobstorage_bytes_per_second").ShouldBe(0);
     }
 
     [Fact]
@@ -257,6 +258,7 @@ public sealed class BlobStoreClientBehaviorTests
                     [
                         new BlobInfo { Key = new BlobKey("reports", "a.txt") },
                         new BlobInfo { Key = new BlobKey("reports", "b.txt") }
+
                     ]
                 }),
                 Exists = _ => Result<bool>.Failure(new BlobStoreSizeLimitExceededError(12, 10))
@@ -280,13 +282,13 @@ public sealed class BlobStoreClientBehaviorTests
         await metrics.ExistsAsync(new BlobKey("reports", "missing.txt"));
 
         // Assert
-        recorder.CounterSum("blobstorage_operations").ShouldBe(3);
-        recorder.HistogramCount("blobstorage_operation_duration").ShouldBe(3);
-        recorder.CounterSum("blobstorage_operation_failures").ShouldBe(1);
-        recorder.CounterSum("blobstorage_bytes").ShouldBe(7);
-        recorder.CounterSum("blobstorage_list_items").ShouldBe(2);
-        recorder.CounterSum("blobstorage_size_limit_failures").ShouldBe(1);
-        recorder.AllTagKeys.ShouldBeSubsetOf(["operation", "store"]);
+        recorder.CounterSum("bdk_blobstorage_operations").ShouldBe(3);
+        recorder.HistogramCount("bdk_blobstorage_operation_duration").ShouldBe(3);
+        recorder.CounterSum("bdk_blobstorage_operation_failures").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_bytes").ShouldBe(7);
+        recorder.CounterSum("bdk_blobstorage_list_items").ShouldBe(2);
+        recorder.CounterSum("bdk_blobstorage_size_limit_failures").ShouldBe(1);
+        recorder.AllTagKeys.ShouldBeSubsetOf(["operation", "store", "node_id", "run_id"]);
         recorder.AllTagValues.ShouldNotContain("secret/blob/name.txt");
         recorder.AllTagValues.ShouldNotContain("raw-continuation-token");
         recorder.AllTagValues.ShouldNotContain("tenant-42");
@@ -308,6 +310,7 @@ public sealed class BlobStoreClientBehaviorTests
                 ? Result<bool>.Failure(new BlobStoreProviderError("transient", isTransient: true))
                 : Result<bool>.Success(true)
         };
+
         var retry = new RetryBlobStoreClientBehavior(
             retryInner,
             new RetryBlobStoreClientBehaviorOptions { Attempts = 2, Backoff = TimeSpan.Zero },
@@ -331,8 +334,8 @@ public sealed class BlobStoreClientBehaviorTests
         await metricsWithTimeout.ExistsAsync(new BlobKey("reports", "slow"));
 
         // Assert
-        recorder.CounterSum("blobstorage_retries").ShouldBe(1);
-        recorder.CounterSum("blobstorage_timeouts").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_retries").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_timeouts").ShouldBe(1);
     }
 
     [Fact]
@@ -343,11 +346,12 @@ public sealed class BlobStoreClientBehaviorTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Name.StartsWith("blobstorage_", StringComparison.Ordinal))
+            if (instrument.Name.StartsWith("bdk_blobstorage_", StringComparison.Ordinal))
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }
         };
+
         listener.SetMeasurementEventCallback<long>((_, _, _, _) =>
             throw new InvalidOperationException("simulated metric listener failure"));
         listener.SetMeasurementEventCallback<double>((_, _, _, _) =>
@@ -404,8 +408,8 @@ public sealed class BlobStoreClientBehaviorTests
 
         // Assert
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("blobstorage_upload_admissions").ShouldBe(1);
-        recorder.HistogramCount("blobstorage_upload_admission_wait").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_upload_admissions").ShouldBe(1);
+        recorder.HistogramCount("bdk_blobstorage_upload_admission_wait").ShouldBe(1);
         recorder.AllTagValues.ShouldNotContain("file.bin");
     }
 
@@ -423,6 +427,7 @@ public sealed class BlobStoreClientBehaviorTests
             MaxQueuedUploads = 1,
             QueueWaitTimeout = TimeSpan.FromMinutes(5)
         };
+
         await using var active = await coordinator.AcquireAsync(
             "reports",
             admissionOptions,
@@ -460,8 +465,8 @@ public sealed class BlobStoreClientBehaviorTests
         // Assert
         result.HasError<BlobStoreTimeoutError>().ShouldBeTrue();
         innerAttempts.ShouldBe(0);
-        recorder.CounterSum("blobstorage_timeouts").ShouldBe(1);
-        recorder.CounterSum("blobstorage_upload_admission_cancellations").ShouldBe(0);
+        recorder.CounterSum("bdk_blobstorage_timeouts").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_upload_admission_cancellations").ShouldBe(0);
         coordinator.GetSnapshots().Single().QueuedUploads.ShouldBe(0);
     }
 
@@ -478,6 +483,7 @@ public sealed class BlobStoreClientBehaviorTests
             MaxQueuedUploads = 1,
             QueueWaitTimeout = TimeSpan.FromMinutes(5)
         };
+
         await using var active = await coordinator.AcquireAsync(
             "reports",
             admissionOptions,
@@ -504,8 +510,8 @@ public sealed class BlobStoreClientBehaviorTests
 
         // Assert
         await operation.ShouldThrowAsync<OperationCanceledException>();
-        recorder.CounterSum("blobstorage_upload_admission_cancellations").ShouldBe(1);
-        recorder.CounterSum("blobstorage_timeouts").ShouldBe(0);
+        recorder.CounterSum("bdk_blobstorage_upload_admission_cancellations").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_timeouts").ShouldBe(0);
         coordinator.GetSnapshots().Single().QueuedUploads.ShouldBe(0);
     }
 
@@ -521,6 +527,7 @@ public sealed class BlobStoreClientBehaviorTests
             MaxConcurrentUploads = 1,
             MaxQueuedUploads = 0
         };
+
         var retryTracker = new RetryUploadTracker(coordinator);
         var admission = new UploadConcurrencyBlobStoreClientBehavior(
             new ScriptedBlobStoreClient
@@ -560,9 +567,9 @@ public sealed class BlobStoreClientBehaviorTests
         retryTracker.ActiveUploads.ShouldBe([1, 1]);
         activeDuringBackoff.ShouldBe(0);
         coordinator.GetSnapshots().Single().ActiveUploads.ShouldBe(0);
-        recorder.CounterSum("blobstorage_retries").ShouldBe(1);
-        recorder.CounterSum("blobstorage_upload_admissions").ShouldBe(2);
-        recorder.HistogramCount("blobstorage_upload_admission_wait").ShouldBe(2);
+        recorder.CounterSum("bdk_blobstorage_retries").ShouldBe(1);
+        recorder.CounterSum("bdk_blobstorage_upload_admissions").ShouldBe(2);
+        recorder.HistogramCount("bdk_blobstorage_upload_admission_wait").ShouldBe(2);
     }
 
     [Fact]
@@ -576,6 +583,7 @@ public sealed class BlobStoreClientBehaviorTests
                 ? Result<bool>.Failure(new BlobStoreProviderError("transient", isTransient: true))
                 : Result<bool>.Success(true)
         };
+
         var sut = new RetryBlobStoreClientBehavior(
             inner,
             new RetryBlobStoreClientBehaviorOptions { Attempts = 2, Backoff = TimeSpan.Zero });
@@ -607,6 +615,7 @@ public sealed class BlobStoreClientBehaviorTests
             "mixed" => Result.Failure(transient).WithError(permanent),
             _ => Result.Failure()
         };
+
         var attempts = 0;
         var inner = Substitute.For<IBlobStoreClient>();
         inner.DeleteAsync(Arg.Any<BlobKey>(), Arg.Any<BlobDeleteOptions>(), Arg.Any<CancellationToken>())
@@ -638,6 +647,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<bool>.Failure(error);
             }
         };
+
         var sut = new RetryBlobStoreClientBehavior(
             inner,
             new RetryBlobStoreClientBehaviorOptions { Attempts = 3, Backoff = TimeSpan.Zero });
@@ -668,6 +678,7 @@ public sealed class BlobStoreClientBehaviorTests
                     : Result<BlobInfo>.Success(new BlobInfo { Key = upload.Key, Length = 3 });
             }
         };
+
         var sut = new RetryBlobStoreClientBehavior(
             inner,
             new RetryBlobStoreClientBehaviorOptions { Attempts = 2, Backoff = TimeSpan.Zero });
@@ -697,6 +708,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<BlobInfo>.Failure(new BlobStoreProviderError("transient", isTransient: true));
             }
         };
+
         var sut = new RetryBlobStoreClientBehavior(
             inner,
             new RetryBlobStoreClientBehaviorOptions { Attempts = 3, Backoff = TimeSpan.Zero });
@@ -738,6 +750,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<bool>.Success(true);
             }
         };
+
         var timeProvider = new FakeTimeProvider();
         var sut = new TimeoutBlobStoreClientBehavior(
             inner,
@@ -768,6 +781,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<bool>.Success(true);
             }
         };
+
         var sut = new TimeoutBlobStoreClientBehavior(
             inner,
             new TimeoutBlobStoreClientBehaviorOptions { Timeout = TimeSpan.FromSeconds(1) });
@@ -807,6 +821,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<bool>.Success(true);
             }
         };
+
         var sut = new TimeoutBlobStoreClientBehavior(
             inner,
             new TimeoutBlobStoreClientBehaviorOptions { Timeout = TimeSpan.FromMilliseconds(20) });
@@ -838,6 +853,7 @@ public sealed class BlobStoreClientBehaviorTests
                 return Result<bool>.Success(true);
             }
         };
+
         var timeProvider = new FakeTimeProvider();
         var sut = new TimeoutBlobStoreClientBehavior(
             inner,
@@ -859,6 +875,7 @@ public sealed class BlobStoreClientBehaviorTests
     {
         var completion = new TaskCompletionSource<Result<bool>>(TaskCreationOptions.RunContinuationsAsynchronously);
         var inner = new ScriptedBlobStoreClient { ExistsHandlerAsync = (_, _) => completion.Task };
+
         var clock = new CountingTimeProvider();
         var sut = new TimeoutBlobStoreClientBehavior(inner, timeProvider: clock);
 
@@ -891,6 +908,7 @@ public sealed class BlobStoreClientBehaviorTests
                 throw new InvalidOperationException("Expected the deadline to cancel the operation.");
             }
         };
+
         var timeout = TimeSpan.FromSeconds(1);
         var sut = new TimeoutBlobStoreClientBehavior(inner, new() { Timeout = timeout }, timeProvider: clock);
 
@@ -1217,7 +1235,7 @@ public sealed class BlobStoreClientBehaviorTests
             this.listener.InstrumentPublished = (instrument, meterListener) =>
             {
                 if (string.Equals(instrument.Meter.Name, Metrics.MeterName, StringComparison.Ordinal) &&
-                    instrument.Name.StartsWith("blobstorage_", StringComparison.Ordinal))
+                    instrument.Name.StartsWith("bdk_blobstorage_", StringComparison.Ordinal))
                 {
                     meterListener.EnableMeasurementEvents(instrument);
                 }

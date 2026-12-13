@@ -320,12 +320,22 @@ These registrations resolve `IOperationProfiler` optionally and do not install P
 
 Returned streams, lazy enumerables and metadata delegates remain caller/provider-owned. `ReadFile`, `OpenWriteFile` and blob download timings end when the storage method returns; later stream consumption or disposal is outside that timing. Profiling does not inspect, wrap, consume or dispose content streams.
 
-### Executing nodes and per-node analysis
+### Executing nodes and runs
 
-Every operation stores the cached executing-process `ProfilingNode`: its GUID and readable key, hostname, display name, process ID, process-start UTC and application version. Consumer records describe the node that ran the handler; producer metadata never substitutes for it. Segments belong to their operation's node. Node GUIDs distinguish separate processes on one host and change after a restart; a display name is not a unique identity.
+Metrics and Profiling use the same feature-neutral `INodeIdentityProvider.GetCurrent()` descriptor. `NodeId` is the normalized logical node and defaults to the machine name. Its full GUID `RunId` changes on process restart. Two concurrent processes can share a NodeId and still have independent records, writer admission, and process metadata.
 
-The Operations and Requests dashboards have a **Node** selector showing contributing node names. Node keys, IDs, hostnames and versions appear in tooltips. It filters that node's records, groups and distributions. Choices come from retained operations within the selection before applying the node filter, including nodes outside the visible page. Runtime navigation uses the same node identity plus UTC interval overlap. Shared EF storage can retain records from several nodes for these views. The default in-memory provider contains only the current process's history. Grouping still uses operation keys and explicitly selected dimensions; node selection is an exact filter, not an implicit grouping dimension.
+```csharp
+services.AddNodeIdentity(configuration.GetSection("NodeIdentity"), identity =>
+    identity.NodeId("ledger_worker_a").DisplayName("Ledger worker A"));
+```
 
+Operations store both identities, full `RunKey`, bounded host/display/version metadata, PID, and actual process-start UTC. Consumers record their executing run. Segments inherit the operation's run. Operations and Requests offer a logical **Node** filter and separate **Run** filter. Retained metadata keeps historical runs selectable.
+
+Profiling MCP queries, insights, and comparisons accept independent `nodeId` and `runId` filters. Execution summaries return both values. Runtime console analysis and snapshot export use `--run` with the full process-run key.
+
+Runtime correlation requires the exact RunId and overlapping UTC collection windows. Logical node equality alone never correlates processes. Runtime archive snapshot routes use `/runs/{runKey}/`; run keys contain the complete 32-character GUID representation. Archives use the new identity layout and reject older formats explicitly. Either Metrics or Profiling can be omitted without disabling the shared identity service. [Presentation Logging](features-presentation-logging.md#node-and-run-correlation) uses the same descriptor and full run key, so logs can be matched to the producing run and UTC interval.
+
+The captures below may show the former process-as-node selector. Current pages distinguish logical nodes and runs. Grouping still follows operation keys and explicitly selected dimensions.
 
 ### Sampling, persistence and limits
 
@@ -443,10 +453,10 @@ The screenshots show recorded sample activity. Select an image to open it at ful
 
 ### <img class="bdk-doc-icon" src="assets/features/profiling-runtime.svg" width="24" height="24" alt=""> Runtime snapshots and analysis
 
-A selected Runtime session and node can be shared with readable eight-character keys:
+A Runtime link uses the eight-character session key and the full process-run key:
 
 ```text
-/_bdk/dashboard/profiling/runtime?session=a1b2c3d4&node=e5f6g7h8
+/_bdk/dashboard/profiling/runtime?session=a1b2c3d4&run=a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
 ```
 
 The dashboard groups the workflow into four tabs:
@@ -478,7 +488,7 @@ The dashboard overview also has separate **Operations** and **Requests** cards. 
 
 1. **Start a session.** Enter a short **Name**, choose the sampling interval and maximum duration, and select the green start control. The control becomes a red stop control while collection is running. Use **History** when you want to inspect an existing session instead.
 2. **Reproduce one focused scenario.** Exercise the code path you want to investigate. Add markers before transitions such as warm-up, workload, and recovery so those moments are visible on the charts.
-3. **Inspect the evidence.** In **Overview**, choose the contributing **Node** and follow the snapshot cards and charts. Select a snapshot to mark it on both charts and inspect its values. The focus actions enlarge both charts or show every metric from the selected snapshot.
+3. **Inspect the evidence.** In **Overview**, choose the contributing **Node** and follow the snapshot cards and charts. Select a snapshot to mark it on both charts and inspect its values. Expand either chart to examine it on its own, or expand the snapshot to see every metric.
 4. **Compare or evaluate.** Use **Comparison** for a bounded earlier-versus-later question. Use **Analysis** for trends across the complete selected-node timeline. Read data-quality limitations first, then review each KPI, signal, supporting evidence, and suggested action.
 5. **Preserve or investigate a useful run.** Stop the session, add metadata or pin it when needed, then use the download action next to **History** for an importable archive or the activity action for a Perfetto trace. Imported archive JSON reappears in History and can be inspected and evaluated normally. A Perfetto trace is for visualization only. Use **Copy JSON** when only the selected snapshot is needed.
 6. **Clean up deliberately.** The overflow menu imports sessions and contains deletion operations. Delete the selected terminal session, remove all unpinned sessions, or clear all Profiling data. Each action opens a compact confirmation dialog. Errors stay in the dialog so you can retry or cancel.
@@ -505,7 +515,9 @@ Periodic refresh is state-preserving. It patches collection status, metrics, cha
 
 Chart timelines and snapshot selectors display UTC, matching the stored and exported timestamps. Every snapshot option includes its sequence, UTC date and time to the second, and readable snapshot key. Segment and action labels reserve additional space above the plotting area so their rotated text remains visible.
 
-The charts use Plotly's standard interaction controls, including area-selection zoom, pan, autoscale, and reset. Mouse-wheel zoom is disabled so scrolling over a chart does not unexpectedly change its time range. The chart focus action opens both charts together on the same timeline.
+Hover over the info icon or focus it with the keyboard to read what each chart measures. Select the expand icon on Memory History or GC Pressure History to enlarge just that chart. Drag across a time range to zoom in. The selected range stays in place during refreshes and when you open or close the expanded view. Double-click the plot to reset the range. Mouse-wheel zoom and the Plotly toolbar are disabled.
+
+In execution details, expand any one of the CPU, memory, allocation or garbage collection charts. Press Escape to return to the same execution.
 
 Profiling dashboard routes inherit the dashboard's authentication and authorization policy. Do not expose the dashboard anonymously. There is intentionally no evaluation export, copy, or download route.
 
@@ -627,10 +639,10 @@ Register commands with `.AddConsoleCommands()`. The primary group is `profiling 
 | `profiling runtime snapshot --name checkpoint` | Capture immediately; when idle, create one terminal standalone snapshot session. |
 | `profiling runtime gc` | Request one normal deployment-wide `GC.Collect()` action. |
 | `profiling runtime mark --name "load started"` | Add a shared instantaneous marker to the active session. |
-| `profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8` | Analyze the complete available timeline for one selected node. |
-| `profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8 --snapshot-a i9j0k1l2 --snapshot-b m3n4o5p6` | Analyze exactly two ordered snapshots. |
-| `profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8 --json` | Write the computed evaluation contract as JSON without persisting it. |
-| `profiling runtime export --session a1b2c3d4 --output run.json` | Export a complete terminal session archive. Add paired `--node` and `--snapshot` to export one snapshot. |
+| `profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4` | Analyze the complete available timeline for one selected process run. |
+| `profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4 --snapshot-a i9j0k1l2 --snapshot-b m3n4o5p6` | Analyze exactly two ordered snapshots. |
+| `profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4 --json` | Write the computed evaluation contract as JSON without persisting it. |
+| `profiling runtime export --session a1b2c3d4 --output run.json` | Export a complete terminal session archive. Add paired `--run` and `--snapshot` to export one snapshot. |
 | `profiling runtime export --session a1b2c3d4 --format perfetto --output run.perfetto.json` | Export a complete terminal session as a one-way Perfetto visualization trace. |
 | `profiling runtime export --session a1b2c3d4 --output run.json --overwrite` | Explicitly replace an existing archive after a successful temporary-file write. |
 | `profiling runtime import --file run.json` | Import an archive as a fresh terminal session and report its new key. |
@@ -679,14 +691,14 @@ Use `IRuntimeProfilingQueryService` for stored data, raw comparisons, raw snapsh
 
 ```csharp
 var evaluation = await queries.EvaluateAsync(
-    new RuntimeProfilingEvaluationRequest(sessionKey, nodeKey),
+    new RuntimeProfilingEvaluationRequest(sessionKey, runKey),
     cancellationToken);
 
 var pair = await queries.EvaluateAsync(
-    new RuntimeProfilingEvaluationRequest(sessionKey, nodeKey, snapshotAKey, snapshotBKey),
+    new RuntimeProfilingEvaluationRequest(sessionKey, runKey, snapshotAKey, snapshotBKey),
     cancellationToken);
 
-var rawJson = await queries.ExportSnapshotsJsonAsync(sessionKey, nodeKey, cancellationToken);
+var rawJson = await queries.ExportSnapshotsJsonAsync(sessionKey, runKey, cancellationToken);
 ```
 
 Use `IRuntimeProfilingArchiveService` for round-trippable archives. Callers own the streams; the service never accepts a filesystem path:
@@ -695,7 +707,7 @@ Use `IRuntimeProfilingArchiveService` for round-trippable archives. Callers own 
 await archives.ExportSessionAsync(sessionKey, destination, cancellationToken);
 await archives.ExportSnapshotAsync(
     sessionKey,
-    nodeKey,
+    runKey,
     snapshotKey,
     destination,
     cancellationToken);
@@ -771,7 +783,7 @@ The consuming application creates, reviews, and deploys its own EF migration usi
 
 Recoverable operation-observation failures are isolated from application execution, including clocks, metadata, logging, middleware callbacks, and background worker setup/shutdown. Helpers invoke business delegates once and preserve their return value, exception, and cancellation. Unexpected inconsistent capture is discarded and its recording budget released; diagnostic failures remain visible in health counters. Process-fatal failures and application code used to compute metadata remain outside this guarantee.
 
-## Session and node semantics
+## Session and run semantics
 
 - Start freezes one exact Broadcast target snapshot. Only nodes that accept that start command are expected participants.
 - A later manual snapshot targets all currently registered nodes. A late node contributes as an ad-hoc participant and does not change the expected set.
@@ -819,7 +831,7 @@ Raw JSON export contains normal immutable runtime snapshots only. A selected nod
 
 Evaluation JSON produced by `profiling runtime analyze --json` is computed command output, not a persisted or downloadable dashboard artifact.
 
-Portable archives are a separate fixed JSON contract for durable local transfer. Format `bitdevkit.profiling.archive`, version `2`, supports complete terminal sessions and individual immutable snapshots up to 25 MiB. Version 1 input is rejected before mutation. Import generates fresh eight-character lowercase session, node, and snapshot keys, validates the complete graph before one atomic provider mutation, and never restores private Broadcast identities. Re-importing creates another independent terminal copy. Archives use the application-owned Runtime model and do not require a dedicated archive table.
+Portable archives use format `bitdevkit.profiling.archive`, version `3`, for durable local transfer. They support complete terminal sessions and individual immutable snapshots up to 25 MiB. Older versions are rejected before mutation. Import generates fresh eight-character session and snapshot keys and full process-run keys. It preserves logical node labels, validates the complete graph before one atomic provider mutation, and excludes private Broadcast identities. Re-importing creates another independent terminal copy. Archives use the application-owned Runtime model and require no dedicated archive table.
 
 Perfetto export is a separate, one-way Trace Event JSON representation for visual investigation. It includes session and runtime context, readable keys, snapshot counters, shared markers, node actions, measured segments, and custom metric counters. It excludes internal GUIDs and computed evaluation results. Perfetto JSON is not accepted by `profiling runtime import`; use the portable archive when a session must be restored to History.
 
@@ -836,10 +848,16 @@ Perfetto export is a separate, one-way Trace Event JSON representation for visua
 
 This feature adopts the final names and schema without compatibility aliases. Rename the old `IProfilingControlService`, `IProfilingQueryService`, measurement, archive and related Runtime-only contracts to their `IRuntimeProfiling...` equivalents. Rename old Phase/PhaseMarker APIs to timed Segment and instantaneous Marker APIs. Move Runtime options into `WithRuntimeProfiling`. In-memory storage is the default; select `WithEntityFrameworkProvider<TContext>` for persistent storage.
 
-Runtime archives use version 2. Version 1 input is rejected before any mutation; there is no implicit conversion. JSON snapshot/terminal-session and Perfetto exports remain Runtime features. Operations do not add export endpoints. Review and apply the application-owned EF migration for the final root JSON, indexed segment/dimension projections and coordination schema before enabling the EF provider.
+Runtime archives use version 3. Older versions are rejected before any mutation. JSON snapshot/terminal-session and Perfetto exports remain Runtime features. Operations do not add export endpoints. Configure a fresh Profiling schema for the run identity fields, indexed projections, and coordination state before enabling the EF provider. Existing layouts are not converted automatically.
 
 ## Related features
 
 - [Presentation Dashboard](./features-presentation-dashboard.md)
 - [Console Commands](./features-presentation-console-commands.md)
 - [Common Observability Tracing](./common-observability-tracing.md)
+
+## Investigate a metrics interval
+
+On **Metrics → Routes**, select a route to open **Requests** for its HTTP method and route template. The link carries the applied UTC interval, logical node, and optional process run. Both **Requests** and **Operations** include captures that overlap an incident interval. Captures may be sampled or truncated. Their count can differ from cumulative Metrics totals.
+
+**Runtime** checks overlapping sessions and the participating process identities. A matching run ID resolves to the profiling run key. Choose a session or run when several match. If no capture matches, narrow the interval or check retention. Opening an incident never starts a capture. The chart uses observations from the selected interval. Session totals and recorded segment durations still refer to the original capture.

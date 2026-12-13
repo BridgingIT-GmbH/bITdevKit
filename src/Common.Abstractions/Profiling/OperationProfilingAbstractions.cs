@@ -12,6 +12,7 @@ public interface IOperationProfiler
     /// <summary>Gets the current execution boundary, including closed or suppressed boundaries.</summary>
     /// <example><code>var operation = profiling.Current;</code></example>
     IProfilingOperationScope Current { get; }
+
     /// <summary>Begins an independent root while restoring prior ownership when disposed.</summary>
     /// <example><code>using var operation = profiling.BeginOperation("Refresh", OperationProfilingKind.Service);</code></example>
     IProfilingOperationScope BeginOperation(string key, OperationProfilingKind kind = OperationProfilingKind.Custom);
@@ -45,6 +46,7 @@ public interface IProfilingRecordingScope : IDisposable
     /// <summary>Gets whether the scope can still accept observations.</summary>
     /// <example><code>if (scope.IsRecording) { scope.SetDimension("source", "catalog"); }</code></example>
     bool IsRecording { get; }
+
     /// <summary>Declares normal observed completion.</summary>
     /// <example><code>scope.Complete();</code></example>
     void Complete();
@@ -72,6 +74,7 @@ public interface IProfilingOperationScope : IProfilingRecordingScope
     /// <summary>Gets the selected occurrence ID even when admission rejects recording.</summary>
     /// <example><code>var id = operation.Id;</code></example>
     Guid Id { get; }
+
     /// <summary>Changes this root's logical grouping key.</summary>
     /// <example><code>operation.SetKey("catalog:refresh");</code></example>
     void SetKey(string key);
@@ -116,13 +119,4 @@ public interface IProfilingSafeErrorPolicy
     /// <summary>Returns safe bounded classification and optionally a sanitized message.</summary>
     /// <example><code>var descriptor = policy.Classify(exception);</code></example>
     ProfilingFailureDescriptor Classify(Exception exception);
-}
-
-/// <summary>Supplies one cached process identity without storage or Broadcast access.</summary>
-/// <example><code>var node = identities.GetNode();</code></example>
-public interface IProfilingNodeIdentityProvider
-{
-    /// <summary>Returns the immutable cached process descriptor without I/O.</summary>
-    /// <example><code>var node = identities.GetNode();</code></example>
-    ProfilingNode GetNode();
 }

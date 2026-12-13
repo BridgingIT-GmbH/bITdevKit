@@ -7,7 +7,9 @@ namespace BridgingIT.DevKit.Common;
 
 using Microsoft.Extensions.Logging;
 
-internal sealed class OperationProfiler : IOperationProfiler
+/// <summary>Creates bounded operation scopes using the shared producing run identity.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class OperationProfiler : IOperationProfiler
 {
     private readonly object sync = new();
     private readonly Dictionary<Guid, ProfilingCaptureState> active = [];
@@ -22,7 +24,7 @@ internal sealed class OperationProfiler : IOperationProfiler
 
     public OperationProfiler(
         ProfilingOptions options,
-        IProfilingNodeIdentityProvider nodes,
+        INodeIdentityProvider nodes,
         IOperationProfilingCompletionSink sink,
         TimeProvider timeProvider = null,
         IProfilingSafeErrorPolicy errors = null,
@@ -37,7 +39,7 @@ internal sealed class OperationProfiler : IOperationProfiler
         this.enabled = options.OperationEnabled;
         this.options = options.Operations.Snapshot();
         this.activeBudget = new("profiling-active", this.options.MaxActiveBytes);
-        this.node = nodes.GetNode();
+        this.node = nodes.GetCurrent().ToProfilingNode();
         this.sink = sink;
         this.Clock = timeProvider ?? TimeProvider.System;
         this.errors = errors;
@@ -46,10 +48,13 @@ internal sealed class OperationProfiler : IOperationProfiler
     }
 
     public TimeProvider Clock { get; }
+
     public ProfilingLifecycleLogger Lifecycle { get; }
+
     public OperationProfilingCaptureCounters Counters { get; } = new();
     public IProfilingOperationScope Current => this.context.Current?.Operation;
     public int ActiveCount { get { lock (this.sync) { return this.active.Count; } } }
+
     public long ActiveBytes { get { lock (this.sync) { return this.activeBudget.Used; } } }
 
     public IProfilingOperationScope BeginOperation(string key, OperationProfilingKind kind = OperationProfilingKind.Custom) =>

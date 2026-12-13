@@ -5,14 +5,59 @@
 
 namespace Microsoft.Extensions.DependencyInjection;
 
+using Microsoft.Extensions.Configuration;
+using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 /// <summary>
-/// Provides SQLite specific health check extensions for EF Core DbContext registrations.
+/// Configures SQLite health checks and database metrics on the EF Core registration.
 /// </summary>
+/// <example><code>services.AddSqliteDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics();</code></example>
 public static class DbContextBuilderContextExtensions
 {
+    /// <summary>Enables database measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddSqliteDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(m => m.Enabled());</code></example>
+    public static SqliteDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this SqliteDbContextBuilderContext<TContext> context, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithDatabaseMetrics(null, configure);
+
+    /// <summary>Binds database monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddSqliteDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics(configuration.GetSection("DatabaseMetrics"));</code></example>
+    public static SqliteDbContextBuilderContext<TContext> WithDatabaseMetrics<TContext>(
+        this SqliteDbContextBuilderContext<TContext> context, IConfiguration section, Action<DatabaseMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "sqlite", "database",
+            DatabaseMetricsRegistration.ConfigureDatabase(section, configure),
+            () => SqliteDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new SqliteDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
+    /// <summary>Enables instance measurements for this registration and applies optional fluent settings.</summary>
+    /// <example><code>services.AddSqliteDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(m => m.Enabled());</code></example>
+    public static SqliteDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this SqliteDbContextBuilderContext<TContext> context, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext => context.WithInstanceMetrics(null, configure);
+
+    /// <summary>Binds instance monitoring settings and returns the original provider builder.</summary>
+    /// <example><code>services.AddSqliteDbContext&lt;CatalogDbContext&gt;(connectionString).WithInstanceMetrics(configuration.GetSection("InstanceMetrics"));</code></example>
+    public static SqliteDbContextBuilderContext<TContext> WithInstanceMetrics<TContext>(
+        this SqliteDbContextBuilderContext<TContext> context, IConfiguration section, Action<InstanceMetricsOptionsBuilder> configure = null)
+        where TContext : DbContext
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var connectionString = context.ConnectionString;
+        DatabaseMetricsRegistration.Register(context.Services, "sqlite", "instance",
+            DatabaseMetricsRegistration.ConfigureInstance(section, configure),
+            () => SqliteDatabaseMetricsReader.ResolveIdentity(connectionString),
+            () => new SqliteDatabaseMetricsReader(connectionString));
+        return context;
+    }
+
     /// <summary>
     /// Registers the standard EF Core DbContext health probe for the configured SQLite context.
     /// </summary>

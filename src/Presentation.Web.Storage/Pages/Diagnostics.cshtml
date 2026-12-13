@@ -1,8 +1,15 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using RazorSlices
 @using Microsoft.AspNetCore.Http
+@using Microsoft.Extensions.DependencyInjection
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web
 @inherits RazorSlice<string>
 
 @{
+    var selection = MetricsDashboardSelection.Resolve(HttpContext, HttpContext.RequestServices.GetRequiredService<INodeIdentityProvider>());
+    var pinnedQuery = MetricsDashboardSelection.Query(selection);
     var feature = Model.Split('/').Last();
     var targetLabel = feature switch
     {
@@ -22,7 +29,7 @@
         .SelectMany(pair => pair.Value.Select(value => new KeyValuePair<string, string>(pair.Key, value))));
 }
 
-<div id="storage-diagnostics" data-url="@(Model + "/diagnostics/data")" data-load-url="@(Model + "/diagnostics/load")" data-feature="@feature">
+<div id="storage-diagnostics" data-url="@(Model + "/diagnostics/data?" + pinnedQuery)" data-load-url="@(Model + "/diagnostics/load")" data-feature="@feature">
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 py-2 mb-2 border-bottom">
         <div class="d-flex align-items-center gap-2">
             <span id="storage-metrics-status" class="small text-muted" role="status">Loading metrics</span>
@@ -38,6 +45,7 @@
     </div>
     <nav class="nav nav-pills mb-2" aria-label="Storage views" data-dashboard-view="diagnostics">
         <a class="nav-link" href="@(Model + explorerQuery)">Explorer</a>
+        <a class="nav-link" href="@(Model + "/usage" + explorerQuery)">Usage</a>
         <a class="nav-link active" aria-current="page" href="@(Model + "/diagnostics" + explorerQuery)">Diagnostics</a>
     </nav>
     <details id="storage-load-panel" class="card mb-2">
@@ -81,29 +89,31 @@
             <div id="storage-load-error" class="small text-danger mt-1" role="alert" hidden></div>
         </div>
     </details>
+    @(await RenderPartialAsync<ChartNodeSelector, MetricsViewSelection>(selection))
+    @(await RenderPartialAsync<IncidentRange, string>("15m"))
     <div class="row g-2">
         <div class="col-12 col-xl-6">
             <div class="card">
-                <div class="card-header">Transfer speed <span class="text-muted small">MiB/s &middot; average per transfer</span></div>
-                <div id="storage-speed-chart" role="img" aria-label="Measured read and write transfer speed" style="height:300px;min-width:0"></div>
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Transfer speed", "Mean transfer speed of individual reads and writes. Idle time between transfers has no effect on this value.", "MiB/s · average per transfer")))</div>
+                <div id="storage-speed-chart" data-node-metric data-dashboard-plot role="img" aria-label="Measured read and write transfer speed" style="height:300px;min-width:0"></div>
             </div>
         </div>
         <div class="col-12 col-xl-6">
             <div class="card">
-                <div class="card-header">Operation latency <span class="text-muted small">ms &middot; average</span></div>
-                <div id="storage-latency-chart" role="img" aria-label="Read and write operation latency" style="height:300px;min-width:0"></div>
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Operation latency", "Mean elapsed time for one read or write during the sample interval.", "ms · average")))</div>
+                <div id="storage-latency-chart" data-node-metric data-dashboard-plot role="img" aria-label="Read and write operation latency" style="height:300px;min-width:0"></div>
             </div>
         </div>
         <div class="col-12 col-xl-6">
             <div class="card">
-                <div class="card-header">Transfer throughput <span class="text-muted small">MiB/s</span></div>
-                <div id="storage-throughput-chart" role="img" aria-label="Read and write throughput over time" style="height:300px;min-width:0"></div>
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Transfer throughput", "Total data read and written per second over the entire interval, including time between transfers.", "MiB/s")))</div>
+                <div id="storage-throughput-chart" data-node-metric data-dashboard-plot role="img" aria-label="Read and write throughput over time" style="height:300px;min-width:0"></div>
             </div>
         </div>
         <div class="col-12 col-xl-6">
             <div class="card">
-                <div class="card-header">Items read / written <span class="text-muted small">items/s</span></div>
-                <div id="storage-items-chart" role="img" aria-label="Items read and written over time" style="height:300px;min-width:0"></div>
+                <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new("Items read / written", "Number of items read and written per second. Compare with throughput to spot changes in item size.", "items/s")))</div>
+                <div id="storage-items-chart" data-node-metric data-dashboard-plot role="img" aria-label="Items read and written over time" style="height:300px;min-width:0"></div>
             </div>
         </div>
     </div>
@@ -111,6 +121,8 @@
 <script>
 (() => {
     const root = document.getElementById('storage-diagnostics');
+    const incident = window.bdkDashboard.bindIncidentRange?.(() => refresher.refresh());
+    const node = window.bdkDashboard.bindChartNode(root, () => refresher.refresh());
     const loadPanel = document.getElementById('storage-load-panel');
     const loadPanelStorageKey = 'bdk:storage:throughput-test:' + root.dataset.url;
     loadPanel.open = window.bdkDashboard.state.get(loadPanelStorageKey) === 'true';
@@ -244,29 +256,27 @@
         const plotly = await window.bdkDashboard.loadPlotly();
         if (disposed) return;
         const theme = window.bdkDashboard.getChartTheme();
-        const samples = latest.samples;
-        const x = samples.map(sample => sample.at);
-        for (const [id, fields, unit] of [
-            ['storage-speed-chart', ['readSpeedMiBPerSecond', 'writeSpeedMiBPerSecond'], 'MiB/s'],
-            ['storage-latency-chart', ['readLatencyMs', 'writeLatencyMs'], 'ms'],
+        for (const [id, fields, unit, markers] of [
+            ['storage-speed-chart', ['readSpeedMiBPerSecond', 'writeSpeedMiBPerSecond'], 'MiB/s', true],
+            ['storage-latency-chart', ['readLatencyMs', 'writeLatencyMs'], 'ms', true],
             ['storage-throughput-chart', ['readMiBPerSecond', 'writeMiBPerSecond'], 'MiB/s'],
             ['storage-items-chart', ['readItems', 'writeItems'], 'items/s']
         ]) {
-            const layout = window.bdkDashboard.createPlotlyLayout({ showlegend: true, margin: { l: 56, r: 16, t: 16, b: 60 } });
+            const series = fields.map((instrumentName, index) => ({ instrumentName, label: index === 0 ? 'Read' : 'Write', markers }));
+            const traces = window.bdkDashboard.metricTraces(latest, series, [theme.primary, theme.secondary]);
+            const layout = window.bdkDashboard.createPlotlyLayout({ uirevision: root.dataset.url, showlegend: true, margin: { l: 56, r: 16, t: 16, b: 60 } });
             layout.width = document.getElementById(id).clientWidth;
             layout.xaxis.type = 'date';
-            if (x.length === 0) layout.xaxis.range = [new Date(Date.now() - 15 * 60 * 1000), new Date()];
+            if (!traces.some(trace => trace.x.length)) layout.xaxis.range = [new Date(Date.now() - 15 * 60 * 1000), new Date()];
             layout.xaxis.nticks = window.innerWidth < 576 ? 3 : 6;
             layout.xaxis.tickformat = '%H:%M:%S';
             layout.xaxis.tickangle = 0;
             layout.yaxis.title = unit;
             if (id === 'storage-items-chart') layout.yaxis.tickformat = '~g';
-            await plotly.react(document.getElementById(id), fields.map((field, index) => ({
-                x, y: samples.map(sample => sample[field]), type: 'scatter', mode: id === 'storage-speed-chart' || id === 'storage-latency-chart' ? 'lines+markers' : 'lines',
-                marker: { size: 4 },
-                name: index === 0 ? 'Read' : 'Write',
-                line: { color: index === 0 ? theme.primary : theme.secondary, dash: index === 0 ? 'solid' : 'dash' }
-            })), layout, { responsive: true, displayModeBar: false });
+            const host = document.getElementById(id);
+            incident?.layout(host, layout);
+            await plotly.react(host, traces, layout, window.bdkDashboard.plotlyConfig);
+            incident?.attach(host);
         }
     }
     const refresher = window.bdkDashboard.createRefresher({
@@ -276,10 +286,19 @@
         intervalSelector: '#storage-metrics-interval',
         refreshButtonSelector: '#storage-metrics-refresh',
         storageKey: 'bdk.storage.diagnostics.refresh:' + root.dataset.url,
-        buildUrl: () => root.dataset.url,
+        buildUrl: () => incident?.url(node.buildUrl()) ?? node.buildUrl(),
+        onError: () => { node.reject(); incident?.rejectRange(); },
+        formatUpdatedAt: at => incident ? 'Updated ' + at.toISOString().slice(11, 19) + ' UTC' : latest?.stale ? 'Stale measurements' : latest?.complete === false ? 'Partial history' :
+            latest?.sourceStatus || 'Updated ' + at.toISOString().slice(11, 19) + ' UTC',
         applyResponse: async (_, response) => {
-            latest = JSON.parse(response);
-            updateRun(latest.load);
+            const payload = JSON.parse(response);
+            if (!Array.isArray(payload.samples)) throw new Error('Invalid metrics snapshot');
+            node.accept();
+            latest = payload;
+            incident?.acceptRange(payload);
+            if (loadPanel.open || ownsRun) {
+                try { const response = await fetch(root.dataset.loadUrl + '/status', { cache: 'no-store' }); if (response.ok) updateRun(await response.json()); } catch { }
+            }
             await draw();
         }
     });

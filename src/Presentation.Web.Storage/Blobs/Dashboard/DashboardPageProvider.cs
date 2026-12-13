@@ -40,7 +40,8 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
             RememberedViews = new Dictionary<string, string>
             {
                 ["explorer"] = BlobStorageDashboardRoutes.BuildBlobsPath(options),
-                ["diagnostics"] = BlobStorageDashboardRoutes.BuildBlobsPath(options) + "/diagnostics"
+                ["diagnostics"] = BlobStorageDashboardRoutes.BuildBlobsPath(options) + "/diagnostics",
+                ["usage"] = BlobStorageDashboardRoutes.BuildBlobsPath(options) + "/usage"
             },
             Card = GetCardAsync
         };

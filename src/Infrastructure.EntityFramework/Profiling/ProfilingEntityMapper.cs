@@ -93,6 +93,7 @@ public static partial class ProfilingEntityMapper
         new()
         {
             Id = node.Identity.Id,
+            NodeId = node.NodeId,
             Key = node.Identity.Key,
             BroadcastNodeIdentity = correlation?.BroadcastNodeIdentity.Trim(),
             ProcessStartedUtc = correlation?.ProcessStartedUtc ?? node.ProcessStartedUtc,
@@ -108,7 +109,8 @@ public static partial class ProfilingEntityMapper
     public static ProfilingNode ToModel(ProfilingNodeEntity entity) =>
         new()
         {
-            Identity = new ProfilingNodeIdentity(entity.Id, entity.Key),
+            Identity = new ProfilingRunIdentity(entity.Id, entity.Key),
+            NodeId = entity.NodeId,
             Correlation = entity.BroadcastNodeIdentity is null ? null : new RuntimeProfilingNodeCorrelation(
                 entity.BroadcastNodeIdentity,
                 new DateTimeOffset(entity.ProcessStartedUtcTicks, TimeSpan.Zero)
@@ -126,7 +128,7 @@ public static partial class ProfilingEntityMapper
         new()
         {
             SessionId = model.SessionId,
-            NodeId = model.NodeId,
+            RunId = model.RunId,
             Role = model.Role,
             State = model.State,
             JoinedUtc = model.JoinedUtc,
@@ -138,18 +140,18 @@ public static partial class ProfilingEntityMapper
         };
 
     /// <summary>Maps a durable participation row and readable keys to its model.</summary>
-    /// <example><code>var participation = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
+    /// <example><code>var participation = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
     public static RuntimeProfilingNodeParticipation ToModel(
         RuntimeProfilingParticipationEntity entity,
         string sessionKey,
-        string nodeKey
+        string runKey
     ) =>
         new()
         {
             SessionId = entity.SessionId,
             SessionKey = sessionKey,
-            NodeId = entity.NodeId,
-            NodeKey = nodeKey,
+            RunId = entity.RunId,
+            RunKey = runKey,
             Role = entity.Role,
             State = entity.State,
             JoinedUtc = new(entity.JoinedUtcTicks, TimeSpan.Zero),
@@ -166,7 +168,7 @@ public static partial class ProfilingEntityMapper
         new()
         {
             SessionId = model.SessionId,
-            NodeId = model.NodeId,
+            RunId = model.RunId,
             ApplicationName = model.ApplicationName,
             ApplicationVersion = model.ApplicationVersion,
             RuntimeDescription = model.RuntimeDescription,
@@ -181,18 +183,18 @@ public static partial class ProfilingEntityMapper
         };
 
     /// <summary>Maps a durable runtime-context row and readable keys to its model.</summary>
-    /// <example><code>var context = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
+    /// <example><code>var context = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
     public static RuntimeProfilingContext ToModel(
         RuntimeProfilingRuntimeContextEntity entity,
         string sessionKey,
-        string nodeKey
+        string runKey
     ) =>
         new()
         {
             SessionId = entity.SessionId,
             SessionKey = sessionKey,
-            NodeId = entity.NodeId,
-            NodeKey = nodeKey,
+            RunId = entity.RunId,
+            RunKey = runKey,
             ApplicationName = entity.ApplicationName,
             ApplicationVersion = entity.ApplicationVersion,
             RuntimeDescription = entity.RuntimeDescription,
@@ -214,7 +216,7 @@ public static partial class ProfilingEntityMapper
             Id = model.Identity.Id,
             Key = model.Identity.Key,
             SessionId = model.SessionId,
-            NodeId = model.NodeId,
+            RunId = model.RunId,
             TimestampUtc = model.TimestampUtc,
             HostName = model.HostName,
             ProcessId = model.ProcessId,
@@ -281,19 +283,19 @@ public static partial class ProfilingEntityMapper
         };
 
     /// <summary>Maps a durable snapshot row and readable keys to its model.</summary>
-    /// <example><code>var snapshot = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
+    /// <example><code>var snapshot = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
     public static RuntimeProfilingSnapshot ToModel(
         RuntimeProfilingSnapshotEntity entity,
         string sessionKey,
-        string nodeKey
+        string runKey
     ) =>
         new()
         {
             Identity = new RuntimeProfilingSnapshotIdentity(entity.Id, entity.Key),
             SessionId = entity.SessionId,
             SessionKey = sessionKey,
-            NodeId = entity.NodeId,
-            NodeKey = nodeKey,
+            RunId = entity.RunId,
+            RunKey = runKey,
             TimestampUtc = new(entity.TimestampUtcTicks, TimeSpan.Zero),
             HostName = entity.HostName,
             ProcessId = entity.ProcessId,
@@ -363,16 +365,16 @@ public static partial class ProfilingEntityMapper
     /// <example><code>var entity = ProfilingEntityMapper.ToEntity(marker);</code></example>
     public static ProfilingMarkerEntity ToEntity(ProfilingMarker model) => new()
     {
-        Id = model.Id, SessionId = model.SessionId, NodeId = model.NodeId,
+        Id = model.Id, SessionId = model.SessionId, RunId = model.RunId,
         Scope = model.Scope, Kind = model.Kind, Name = model.Name, TimestampUtc = model.TimestampUtc
     };
 
     /// <summary>Maps an owned marker to its scoped public record.</summary>
-    /// <example><code>var marker = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
-    public static ProfilingMarker ToModel(ProfilingMarkerEntity entity, string sessionKey, string nodeKey = null) => new()
+    /// <example><code>var marker = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
+    public static ProfilingMarker ToModel(ProfilingMarkerEntity entity, string sessionKey, string runKey = null) => new()
     {
-        Id = entity.Id, SessionId = entity.SessionId, NodeId = entity.NodeId,
-        SessionKey = sessionKey, NodeKey = nodeKey, Scope = entity.Scope,
+        Id = entity.Id, SessionId = entity.SessionId, RunId = entity.RunId,
+        SessionKey = sessionKey, RunKey = runKey, Scope = entity.Scope,
         Kind = entity.Kind, Name = entity.Name, TimestampUtc = entity.TimestampUtc
     };
 
@@ -383,7 +385,7 @@ public static partial class ProfilingEntityMapper
         {
             Id = model.Id,
             SessionId = model.SessionId,
-            NodeId = model.NodeId,
+            RunId = model.RunId,
             Name = model.Name,
             StartedUtc = model.StartedUtc,
             EndedUtc = model.EndedUtc,
@@ -399,19 +401,19 @@ public static partial class ProfilingEntityMapper
         };
 
     /// <summary>Maps a durable segment row and readable keys to its model.</summary>
-    /// <example><code>var segment = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
+    /// <example><code>var segment = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
     public static ProfilingSegment ToModel(
         RuntimeProfilingSegmentEntity entity,
         string sessionKey,
-        string nodeKey
+        string runKey
     ) =>
         new()
         {
             Id = entity.Id,
             SessionId = entity.SessionId,
             SessionKey = sessionKey,
-            NodeId = entity.NodeId,
-            NodeKey = nodeKey,
+            RunId = entity.RunId,
+            RunKey = runKey,
             Name = entity.Name,
             StartedUtc = entity.StartedUtc,
             EndedUtc = entity.EndedUtc,
@@ -451,7 +453,7 @@ public static partial class ProfilingEntityMapper
         {
             Id = model.Id,
             SessionId = model.SessionId,
-            NodeId = model.NodeId,
+            RunId = model.RunId,
             SegmentId = model.SegmentId,
             MetricIdentifier = model.MetricIdentifier,
             Kind = model.Kind,
@@ -461,19 +463,19 @@ public static partial class ProfilingEntityMapper
         };
 
     /// <summary>Maps a durable metric-observation row and readable keys to its model.</summary>
-    /// <example><code>var observation = ProfilingEntityMapper.ToModel(entity, sessionKey, nodeKey);</code></example>
+    /// <example><code>var observation = ProfilingEntityMapper.ToModel(entity, sessionKey, runKey);</code></example>
     public static ProfilingMetricObservation ToModel(
         RuntimeProfilingMetricObservationEntity entity,
         string sessionKey,
-        string nodeKey
+        string runKey
     ) =>
         new()
         {
             Id = entity.Id,
             SessionId = entity.SessionId,
             SessionKey = sessionKey,
-            NodeId = entity.NodeId,
-            NodeKey = nodeKey,
+            RunId = entity.RunId,
+            RunKey = runKey,
             SegmentId = entity.SegmentId,
             MetricIdentifier = entity.MetricIdentifier,
             Kind = entity.Kind,

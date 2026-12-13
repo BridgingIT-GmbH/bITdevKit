@@ -9,6 +9,7 @@ using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using BridgingIT.DevKit.Application.Caching;
+using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web.Caching;
 using BridgingIT.DevKit.Presentation.Web.Caching.Dashboard;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
@@ -21,6 +22,7 @@ using Microsoft.Extensions.Hosting;
 using CachePageProvider = BridgingIT.DevKit.Presentation.Web.Caching.Dashboard.DashboardPageProvider;
 
 /// <summary>Checks the public cache presentation behavior.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~CacheDashboardTests</code></example>
 public class CacheDashboardTests
 {
     /// <summary>A feature opt-in resolves safely when the host omits or disables its Dashboard, without publishing pages or granting scope.</summary>
@@ -466,6 +468,27 @@ public class CacheDashboardTests
         var html = await fixture.Client.GetStringAsync(path);
 
         AssertAccessibleHelp(html);
+    }
+
+    /// <summary>A pinned cache chart never substitutes observations from another serving node.</summary>
+    /// <example><code>await suite.Diagnostics_PinnedNode_RejectsOtherLocalHistory("/ops/caching");</code></example>
+    [Theory]
+    [InlineData("/ops/caching")]
+    [InlineData("/ops/caching/collections/items")]
+    public async Task Diagnostics_PinnedNode_RejectsOtherLocalHistory(string path)
+    {
+        await using var fixture = await Fixture.CreateAsync();
+        var sut = fixture.Client;
+        var local = fixture.App.Services.GetRequiredService<INodeIdentityProvider>().GetCurrent().NodeId;
+
+        var page = await sut.GetStringAsync(path + "/diagnostics?nodeId=" + local);
+        page.ShouldContain("id=\"cache-node\"");
+        page.ShouldContain($"<option value=\"{local}\" selected");
+        (await sut.GetAsync(path + "/history?nodeId=" + local)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await sut.GetAsync(path + "/history?nodeId=another_worker")).StatusCode.ShouldBe(HttpStatusCode.Conflict);
+        var fragment = await sut.GetStringAsync(path + "/diagnostics/content?nodeId=another_worker");
+        fragment.ShouldContain("data-dashboard-query-error");
+        fragment.ShouldNotContain("data-cache-footprint=");
     }
 
     /// <summary>Verifies history returns six bounded families and explicit disabled availability.</summary>

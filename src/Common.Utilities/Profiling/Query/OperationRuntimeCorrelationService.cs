@@ -16,8 +16,9 @@ public sealed class OperationRuntimeCorrelationService(IRuntimeProfilingCorrelat
         ArgumentNullException.ThrowIfNull(operation);
         var overlay = new OperationProfilingRuntimeOverlay
         {
-            OperationId = operation.Id, NodeId = operation.Node.Identity.Id, StartedUtc = operation.StartedUtc, CompletedUtc = operation.CompletedUtc,
+            OperationId = operation.Id, RunId = operation.Node.Identity.Id, StartedUtc = operation.StartedUtc, CompletedUtc = operation.CompletedUtc,
         };
+
         if (operation.CompletedUtc < operation.StartedUtc || operation.Quality.ClockDiscontinuity)
         { return Result<OperationProfilingRuntimeOverlay>.Success(overlay with { ClockDiscontinuity = true, Limitation = "OperationClockDiscontinuity" }); }
 

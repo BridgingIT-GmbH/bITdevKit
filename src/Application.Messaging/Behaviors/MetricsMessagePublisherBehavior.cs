@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -43,8 +43,8 @@ public class MetricsMessagePublisherBehavior(ILoggerFactory loggerFactory, IMetr
         }
 
         var messageName = Metrics.NormalizeTypeName(message.GetType());
-        var publishSeries = Metrics.Series("messaging_publish");
-        var typedPublishSeries = Metrics.Series("messaging_publish", messageName);
+        var publishSeries = Metrics.Series("bdk_messaging_publish");
+        var typedPublishSeries = Metrics.Series("bdk_messaging_publish", messageName);
         var currentPublishSeries = Metrics.CurrentSeries(publishSeries);
         var currentTypedPublishSeries = Metrics.CurrentSeries(typedPublishSeries);
 
@@ -53,13 +53,13 @@ public class MetricsMessagePublisherBehavior(ILoggerFactory loggerFactory, IMetr
         metricsService.AddUpDownCounter(currentPublishSeries, 1);
         metricsService.AddUpDownCounter(currentTypedPublishSeries, 1);
 
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         try
         {
             await next().AnyContext(); // continue pipeline
-            metricsService.AddCounter(publishSeries + ".completed");
-            metricsService.AddCounter(typedPublishSeries + ".completed");
+            metricsService.AddCounter(publishSeries + "_completed");
+            metricsService.AddCounter(typedPublishSeries + "_completed");
         }
         catch
         {

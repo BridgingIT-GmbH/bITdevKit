@@ -5,7 +5,9 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed class ProfilingSegmentAccumulator(Guid operationId, Guid nodeId, string key, string displayName,
+/// <summary>Combines bounded segment invocations within one operation and producing run.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingSegmentAccumulator(Guid operationId, Guid runId, string key, string displayName,
     ProfilingSegmentPath path, ProfilingSegmentPath parentPath, OperationProfilingOptions options)
 {
     private readonly DurationAccumulator statistics = new();
@@ -93,7 +95,7 @@ internal sealed class ProfilingSegmentAccumulator(Guid operationId, Guid nodeId,
     public ProfilingSegmentSummary Freeze() => new()
     {
         OperationId = operationId,
-        NodeId = nodeId,
+        RunId = runId,
         Key = this.Key,
         DisplayName = displayName,
         Path = this.Path,
@@ -112,6 +114,7 @@ internal sealed class ProfilingSegmentAccumulator(Guid operationId, Guid nodeId,
         private long count;
         private bool mixed;
         public void Add(ProfilingValue value) { this.count++; this.mixed |= value != initial; }
+
         public ProfilingSegmentDimensionSummary Freeze(long total) => new()
         {
             Key = key, Value = this.mixed ? null : initial, SampleCount = this.count, Mixed = this.mixed, Partial = this.count != total,
@@ -125,6 +128,7 @@ internal sealed class ProfilingSegmentAccumulator(Guid operationId, Guid nodeId,
         private long minimum = long.MaxValue;
         private long maximum;
         public long Count { get; private set; }
+
         public bool Unavailable { get; private set; }
 
         public void Add(TimeSpan duration, TimeSpan selfDuration)
@@ -151,7 +155,9 @@ internal sealed class ProfilingSegmentAccumulator(Guid operationId, Guid nodeId,
     }
 }
 
-internal sealed class ProfilingMeasurementAccumulator(ProfilingMeasurement definition)
+/// <summary>Combines observed measurements using their declared aggregation semantics.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingMeasurementAccumulator(ProfilingMeasurement definition)
 {
     private readonly Reduction all = new(definition);
     private readonly Dictionary<ProfilingSegmentOutcome, Reduction> outcomes = [];
@@ -195,8 +201,11 @@ internal sealed class ProfilingMeasurementAccumulator(ProfilingMeasurement defin
         private ProfilingValue selected;
         private ProfilingValue sum;
         public long Count { get; private set; }
+
         public long Sequence { get; private set; }
+
         public DateTimeOffset Utc { get; private set; }
+
         public bool Unavailable { get; private set; }
 
         public void Add(ProfilingValue value, long sequence, DateTimeOffset utc, bool compatible)
@@ -238,6 +247,7 @@ internal sealed class ProfilingMeasurementAccumulator(ProfilingMeasurement defin
             MeasurementAggregation.Average => this.sum is null ? null : ProfilingValueCodec.Divide(this.sum, this.Count),
             _ => this.selected,
         };
+
         public ProfilingValue SumValue() => this.Unavailable ? null : this.sum;
     }
 }

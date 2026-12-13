@@ -34,7 +34,7 @@ public class ProfilingRuntimeBenchmarks
     {
         var startedUtc = DateTimeOffset.UtcNow;
         this.session = CreateSession(startedUtc);
-        this.node = CreateNode(startedUtc);
+        this.node = CreateRun(startedUtc);
         this.captureRequest = new RuntimeProfilingCaptureRequest(
             this.session,
             this.node,
@@ -96,10 +96,10 @@ public class ProfilingRuntimeBenchmarks
             Duration = TimeSpan.FromMinutes(1),
         };
 
-    private static ProfilingNode CreateNode(DateTimeOffset processStartedUtc) =>
+    private static ProfilingNode CreateRun(DateTimeOffset processStartedUtc) =>
         new()
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = new RuntimeProfilingNodeCorrelation("profiling-benchmark", processStartedUtc),
             HostName = Environment.MachineName,
             ProcessId = Environment.ProcessId,
@@ -199,11 +199,12 @@ public class ProfilingInMemoryStoreBenchmarks
         var sessionIdentity = ProfilingIdentityFactory.CreateRuntimeSession();
         this.node = new ProfilingNode
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = new RuntimeProfilingNodeCorrelation("profiling-benchmark", startedUtc),
             HostName = Environment.MachineName,
             ProcessId = Environment.ProcessId,
         };
+
         this.sessionRequest = new RuntimeProfilingSessionCreateRequest(
             sessionIdentity,
             "benchmark",
@@ -219,9 +220,9 @@ public class ProfilingInMemoryStoreBenchmarks
             {
                 Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
                 SessionId = sessionIdentity.Id,
-                NodeId = this.node.Identity.Id,
+                RunId = this.node.Identity.Id,
                 SessionKey = sessionIdentity.Key,
-                NodeKey = this.node.Identity.Key,
+                RunKey = this.node.Identity.Key,
                 TimestampUtc = startedUtc.AddMilliseconds(sequence),
                 HostName = this.node.HostName,
                 ProcessId = this.node.ProcessId,
@@ -241,7 +242,7 @@ public class ProfilingInMemoryStoreBenchmarks
     {
         var store = new InMemoryRuntimeProfilingStore();
         await store.GetOrCreateActiveSessionAsync(this.sessionRequest).ConfigureAwait(false);
-        await store.GetOrCreateNodeAsync(this.node.Correlation, this.node).ConfigureAwait(false);
+        await store.GetOrCreateRunAsync(this.node.Correlation, this.node).ConfigureAwait(false);
 
         var stored = 0;
         foreach (var snapshot in this.snapshots)

@@ -262,7 +262,9 @@ public sealed class BlobStorageMaintenanceServiceTests
         var initialDelay = TimeSpan.FromSeconds(custom ? 7 : 15);
         var interval = custom ? TimeSpan.FromMinutes(5) : TimeSpan.FromHours(1);
         var builder = Host.CreateApplicationBuilder();
-        builder.Services.AddSingleton<TimeProvider>(clock);
+        // Only the maintenance worker under test uses this scheduling clock.
+        builder.Services.AddSingleton(sp => ActivatorUtilities.CreateInstance<BlobStorageMaintenanceService>(sp, clock));
+        builder.Services.AddMetricsStorage(configure: options => options.Enabled(false));
         var feature = builder.Services.AddBlobStorage();
         if (custom)
         {

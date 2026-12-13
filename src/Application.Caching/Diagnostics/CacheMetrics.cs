@@ -10,16 +10,21 @@ using System.Diagnostics.Metrics;
 
 /// <summary>Exports bounded intrinsic facts through the DevKit metrics service and standard cache instruments.</summary>
 /// <param name="metrics">The optional existing DevKit exporter.</param>
+/// <param name="control">Optional shared collection admission independent of export.</param>
+/// <param name="timeProvider">The observation clock used to exclude paused duration intervals.</param>
 /// <example><code>var metrics = new CacheMetrics(existingMetricsService);</code></example>
-public sealed class CacheMetrics(IMetricsService metrics = null)
+public sealed class CacheMetrics(IMetricsService metrics = null, IMetricsControl control = null, TimeProvider timeProvider = null)
 {
     /// <summary>The stable cache meter and ActivitySource identity.</summary>
     public const string InstrumentationName = "BridgingIT.DevKit.Application.Caching";
 
+    private readonly IMetricsControl control = control ?? metrics;
+    private readonly TimeProvider clock = timeProvider ?? TimeProvider.System;
+
     private static readonly Meter Meter = new(InstrumentationName);
     private static readonly ActivitySource Activities = new(InstrumentationName);
-    private static readonly string[] CounterNames = Enum.GetNames<CacheObservationKind>().Select(name => "cache.fact." + name).ToArray();
-    private static readonly string[] DurationNames = Enum.GetNames<CacheLatencyKind>().Select(name => "cache.duration." + name).ToArray();
+    private static readonly string[] CounterNames = Enum.GetNames<CacheObservationKind>().Select(name => "bdk_caching_fact_" + name.ToLowerInvariant()).ToArray();
+    private static readonly string[] DurationNames = Enum.GetNames<CacheLatencyKind>().Select(name => "bdk_caching_duration_" + name.ToLowerInvariant()).ToArray();
     private static readonly Counter<long>[] Counters = CounterNames.Select(name => Meter.CreateCounter<long>(name, "{event}")).ToArray();
     private static readonly Histogram<double>[] Durations = DurationNames.Select(name => Meter.CreateHistogram<double>(name, "s")).ToArray();
 
@@ -29,6 +34,7 @@ public sealed class CacheMetrics(IMetricsService metrics = null)
     /// <param name="tags">Only startup-declared bounded aliases and controlled strategy values.</param>
     public void Record(CacheObservationKind kind, long value, ReadOnlySpan<MetricTag> tags)
     {
+        if (this.control?.IsCollectionEnabled == false) return;
         try
         {
             metrics?.AddCounter(CounterNames[(int)kind], value, tags);
@@ -46,6 +52,10 @@ public sealed class CacheMetrics(IMetricsService metrics = null)
     /// <param name="tags">Only startup-declared bounded aliases and controlled strategy values.</param>
     public void RecordDuration(CacheLatencyKind kind, double seconds, ReadOnlySpan<MetricTag> tags)
     {
+        if (this.control?.IsCollectionEnabled == false || !double.IsFinite(seconds) || seconds < 0) return;
+        var now = this.clock.GetUtcNow();
+        var elapsed = TimeSpan.FromSeconds(Math.Min(seconds, (now - DateTimeOffset.MinValue).TotalSeconds));
+        if (this.control?.WasCollectionPaused(now - elapsed, now) == true) return;
         try
         {
             metrics?.RecordHistogram(DurationNames[(int)kind], seconds, "s", tags);

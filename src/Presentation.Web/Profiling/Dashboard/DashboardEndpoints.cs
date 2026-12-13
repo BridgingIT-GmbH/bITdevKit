@@ -44,7 +44,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
     private const string ExportPath = "/profiling/runtime/export";
     private const string SessionArchivePath = "/profiling/runtime/archive/sessions/{sessionKey}";
     private const string SessionPerfettoPath = "/profiling/runtime/export/perfetto/sessions/{sessionKey}";
-    private const string SnapshotArchivePath = "/profiling/runtime/archive/sessions/{sessionKey}/nodes/{nodeKey}/snapshots/{snapshotKey}";
+    private const string SnapshotArchivePath = "/profiling/runtime/archive/sessions/{sessionKey}/runs/{runKey}/snapshots/{snapshotKey}";
     private const string ArchiveImportPath = "/profiling/runtime/archive/import";
 
     /// <inheritdoc />
@@ -72,8 +72,8 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
         );
 
         group
-            .MapGet(DataPath, (HttpContext context, string session = null, string node = null) =>
-                this.GetDataAsync(context, session, node)
+            .MapGet(DataPath, (HttpContext context, string session = null, string run = null) =>
+                this.GetDataAsync(context, session, run)
             )
             .WithName("_bdk.Dashboard.ProfilingData")
             .Produces<ProfilingDashboardDataResponse>()
@@ -91,8 +91,8 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
             .Produces<IReadOnlyList<RuntimeProfilingSession>>()
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
         group
-            .MapGet(ExportPath, (HttpContext context, string session, string node = null) =>
-                this.ExportAsync(context, session, node)
+            .MapGet(ExportPath, (HttpContext context, string session, string run = null) =>
+                this.ExportAsync(context, session, run)
             )
             .WithName("_bdk.Dashboard.ProfilingExport")
             .Produces<string>(StatusCodes.Status200OK, "application/json")
@@ -120,8 +120,8 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
             .ProducesProblem(StatusCodes.Status409Conflict)
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
         group
-            .MapGet(SnapshotArchivePath, (string sessionKey, string nodeKey, string snapshotKey, HttpContext context) =>
-                this.ExportSnapshotArchiveAsync(sessionKey, nodeKey, snapshotKey, context)
+            .MapGet(SnapshotArchivePath, (string sessionKey, string runKey, string snapshotKey, HttpContext context) =>
+                this.ExportSnapshotArchiveAsync(sessionKey, runKey, snapshotKey, context)
             )
             .WithName("_bdk.Dashboard.ProfilingSnapshotArchive")
             .Produces(StatusCodes.Status200OK, contentType: "application/json")
@@ -220,14 +220,14 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
     /// <summary>Builds the Profiling page path with optional shareable selections.</summary>
     /// <param name="options">The dashboard options.</param>
     /// <param name="sessionKey">The optional public session key.</param>
-    /// <param name="nodeKey">The optional public node key.</param>
+    /// <param name="runKey">The optional public node key.</param>
     /// <returns>The absolute page path.</returns>
     /// <example><code>var path = DashboardEndpoints.BuildProfilingPath(options, "sess0001", "node0001");</code></example>
     public static string BuildProfilingPath(
         DashboardEndpointsOptions options,
         string sessionKey = null,
-        string nodeKey = null
-    ) => BuildSelectionPath(options, ProfilingPath, sessionKey, nodeKey);
+        string runKey = null
+    ) => BuildSelectionPath(options, ProfilingPath, sessionKey, runKey);
 
     /// <summary>Builds the Profiling content path.</summary>
     /// <example><code>var path = DashboardEndpoints.BuildContentPath(options);</code></example>
@@ -235,8 +235,8 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
 
     /// <summary>Builds the Profiling data path with optional selected public keys.</summary>
     /// <example><code>var path = DashboardEndpoints.BuildDataPath(options, "sess0001", "node0001");</code></example>
-    public static string BuildDataPath(DashboardEndpointsOptions options, string sessionKey = null, string nodeKey = null) =>
-        BuildSelectionPath(options, DataPath, sessionKey, nodeKey);
+    public static string BuildDataPath(DashboardEndpointsOptions options, string sessionKey = null, string runKey = null) =>
+        BuildSelectionPath(options, DataPath, sessionKey, runKey);
 
     /// <summary>Builds the Profiling status path.</summary>
     /// <example><code>var path = DashboardEndpoints.BuildStatusPath(options);</code></example>
@@ -304,8 +304,8 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
 
     /// <summary>Builds the raw-snapshot JSON export path.</summary>
     /// <example><code>var path = DashboardEndpoints.BuildExportPath(options, "sess0001", "node0001");</code></example>
-    public static string BuildExportPath(DashboardEndpointsOptions options, string sessionKey, string nodeKey = null) =>
-        BuildSelectionPath(options, ExportPath, sessionKey, nodeKey);
+    public static string BuildExportPath(DashboardEndpointsOptions options, string sessionKey, string runKey = null) =>
+        BuildSelectionPath(options, ExportPath, sessionKey, runKey);
 
     /// <summary>Builds the complete-session portable archive path.</summary>
     /// <example><code>var path = DashboardEndpoints.BuildSessionArchivePath(options, "sess0001");</code></example>
@@ -324,14 +324,14 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
     public static string BuildSnapshotArchivePath(
         DashboardEndpointsOptions options,
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotKey
     ) =>
         BuildPath(
             options,
             SnapshotArchivePath
                 .Replace("{sessionKey}", Uri.EscapeDataString(sessionKey ?? string.Empty), StringComparison.Ordinal)
-                .Replace("{nodeKey}", Uri.EscapeDataString(nodeKey ?? string.Empty), StringComparison.Ordinal)
+                .Replace("{runKey}", Uri.EscapeDataString(runKey ?? string.Empty), StringComparison.Ordinal)
                 .Replace("{snapshotKey}", Uri.EscapeDataString(snapshotKey ?? string.Empty), StringComparison.Ordinal)
         );
 
@@ -546,7 +546,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
             : ToHttpResult(
                 await queries.CompareSnapshotsAsync(
                     request.SessionKey,
-                    request.NodeKey,
+                    request.RunKey,
                     request.SnapshotAKey,
                     request.SnapshotBKey,
                     context.RequestAborted
@@ -566,7 +566,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
             ? Unavailable("Profiling queries are not registered.")
             : ToHttpResult(
                 await queries.EvaluateAsync(
-                    new(request.SessionKey, request.NodeKey, request.SnapshotAKey, request.SnapshotBKey),
+                    new(request.SessionKey, request.RunKey, request.SnapshotAKey, request.SnapshotBKey),
                     context.RequestAborted
                 ).ConfigureAwait(false)
             );
@@ -612,7 +612,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
 
     private async Task<IResult> ExportSnapshotArchiveAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotKey,
         HttpContext context
     )
@@ -627,7 +627,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
         var result = await archives
             .ExportSnapshotAsync(
                 sessionKey,
-                nodeKey,
+                runKey,
                 snapshotKey,
                 stream,
                 context.RequestAborted
@@ -781,7 +781,7 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
         DashboardEndpointsOptions options,
         string relativePath,
         string sessionKey,
-        string nodeKey
+        string runKey
     )
     {
         var values = new List<KeyValuePair<string, string>>();
@@ -790,9 +790,9 @@ public sealed partial class DashboardEndpoints(DashboardEndpointsOptions options
             values.Add(new("session", sessionKey));
         }
 
-        if (!string.IsNullOrWhiteSpace(nodeKey))
+        if (!string.IsNullOrWhiteSpace(runKey))
         {
-            values.Add(new("node", nodeKey));
+            values.Add(new("run", runKey));
         }
 
         var path = BuildPath(options, relativePath);

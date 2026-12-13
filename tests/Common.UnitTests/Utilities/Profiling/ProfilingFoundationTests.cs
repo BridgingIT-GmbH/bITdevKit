@@ -46,7 +46,7 @@ public class ProfilingFoundationTests
         services.ShouldNotContain(d => d.ServiceType == typeof(IRuntimeProfilingBroadcastService));
         services.ShouldNotContain(d => d.ServiceType == typeof(IRuntimeProfilingCollector));
         services.ShouldNotContain(d => d.ServiceType == typeof(IBroadcastRegistryStore));
-        provider.GetRequiredService<IProfilingNodeIdentityProvider>().GetNode().ShouldNotBeNull();
+        provider.GetRequiredService<INodeIdentityProvider>().GetCurrent().ToProfilingNode().ShouldNotBeNull();
     }
 
     [Fact]
@@ -174,9 +174,9 @@ public class ProfilingFoundationTests
         provider.GetServices<IRuntimeProfilingStore>().ShouldHaveSingleItem();
         provider.GetRequiredService<IRuntimeProfilingStore>().ShouldBeOfType<InMemoryRuntimeProfilingStore>();
         provider
-            .GetServices<IProfilingNodeIdentityProvider>()
+            .GetServices<INodeIdentityProvider>()
             .ShouldHaveSingleItem()
-            .ShouldBeOfType<ProfilingNodeIdentityProvider>();
+            .ShouldBeOfType<NodeIdentityProvider>();
         provider
             .GetServices<IRuntimeProfilingContextFactory>()
             .ShouldHaveSingleItem()
@@ -299,7 +299,7 @@ public class ProfilingFoundationTests
     {
         // Act
         var session = ProfilingIdentityFactory.CreateRuntimeSession();
-        var node = ProfilingIdentityFactory.CreateNode();
+        var node = ProfilingRunIdentity.FromId(Guid.NewGuid());
         var snapshot = ProfilingIdentityFactory.CreateRuntimeSnapshot();
 
         // Assert
@@ -355,7 +355,7 @@ public class ProfilingFoundationTests
         // Arrange
         var node = new ProfilingNode
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = new RuntimeProfilingNodeCorrelation(
                 "private-host:1234",
                 DateTimeOffset.Parse("2026-08-07T10:00:00Z")
@@ -409,7 +409,7 @@ public class ProfilingFoundationTests
     private static void AssertIdentity(Guid id, string key)
     {
         id.ShouldNotBe(Guid.Empty);
-        key.Length.ShouldBe(8);
+        key.Length.ShouldBeOneOf(8, 32);
         key.All(character =>
                 character >= 'a' && character <= 'z' || character >= '0' && character <= '9'
             )

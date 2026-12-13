@@ -82,19 +82,22 @@
         }
 
         var filter = LogEntriesDashboard.CreateFilter(HttpContext);
+        var request = LogEntriesDashboard.CreateRequest(filter);
 
         try
         {
-            result.Response = await service.QueryAsync(LogEntriesDashboard.CreateRequest(filter), HttpContext.RequestAborted);
+            result.Response = await service.QueryAsync(request, HttpContext.RequestAborted);
         }
         catch (Exception ex)
         {
-            result.Errors.Add(ex.Message);
+            result.Errors.Add(filter.Incident ? "Incident log query unavailable." : ex.Message);
         }
 
         try
         {
-            result.Statistics = await service.GetStatisticsAsync(filter.StartTime, filter.EndTime, null, HttpContext.RequestAborted);
+            result.Statistics = filter.Incident
+                ? await ((ILogEntryIncidentQueries)service).GetIncidentStatisticsAsync(request, HttpContext.RequestAborted)
+                : await service.GetStatisticsAsync(filter.StartTime, filter.EndTime, null, HttpContext.RequestAborted);
         }
         catch
         {

@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -27,6 +27,14 @@ using System.Text.Json;
 [Index(nameof(TypeHash), nameof(Type), nameof(Id), nameof(ExpiresAtUnixMilliseconds))]
 public class StorageDocument
 {
+    /// <summary>Gets the original serialized payload length before transforms.</summary>
+    /// <example><code>var bytes = document.ContentLength;</code></example>
+    public long ContentLength { get; set; }
+
+    /// <summary>Gets the final stored payload length after transforms.</summary>
+    /// <example><code>var bytes = document.StoredContentLength;</code></example>
+    public long StoredContentLength { get; set; }
+
     /// <summary>Gets or sets the original-name, typed Dimensions snapshot.</summary>
     [Column("Dimensions")]
     public string DimensionsJson { get; set; }

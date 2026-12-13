@@ -127,7 +127,7 @@ public abstract class ProfilingConsoleCommandBase(
         foreach (var outcome in result.NodeOutcomes)
         {
             table.AddRow(
-                Markup.Escape(outcome.NodeKey),
+                Markup.Escape(outcome.RunKey),
                 FormatOutcome(outcome.Outcome),
                 outcome.Duration is null
                     ? "-"

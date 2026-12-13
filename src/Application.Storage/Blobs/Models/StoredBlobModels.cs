@@ -20,6 +20,10 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed class StoredBlobUpload
 {
+    /// <summary>Gets the trusted original size supplied by transforming clients, or null for a raw stream.</summary>
+    /// <example><code>var bytes = info.OriginalLength;</code></example>
+    public long? OriginalLength { get; init; }
+
     /// <summary>Gets independently supplied or persisted Dimensions.</summary>
     public BlobDimensions Dimensions { get; init; }
 
@@ -113,6 +117,10 @@ public sealed class StoredBlobUpload
 /// </example>
 public sealed class StoredBlobInfo
 {
+    /// <summary>Gets the original payload length before transforms.</summary>
+    /// <example><code>var bytes = info.OriginalLength;</code></example>
+    public long OriginalLength { get; init; }
+
     /// <summary>Gets independently supplied or persisted Dimensions.</summary>
     public BlobDimensions Dimensions { get; init; } = BlobDimensions.Empty;
 

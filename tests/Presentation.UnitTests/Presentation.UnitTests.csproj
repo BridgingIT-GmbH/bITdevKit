@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -67,6 +67,7 @@
     <ProjectReference Include="..\..\src\Presentation.Web\Presentation.Web.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Web.Client\Presentation.Web.Client.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Configuration\Presentation.Configuration.csproj" />
+    <ProjectReference Include="..\..\src\Presentation.Serilog\Presentation.Serilog.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Cli\Presentation.Cli.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Web.Auditing\Presentation.Web.Auditing.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Web.Caching\Presentation.Web.Caching.csproj" />
@@ -85,4 +86,7 @@
                       LogicalName="BridgingIT.DevKit.Presentation.UnitTests.DocumentationOnly/docs/features-only.md" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="../Shared/Profiling/TestNodeIdentityProvider.cs" Link="Profiling/Shared/TestNodeIdentityProvider.cs" />
+  </ItemGroup>
 </Project>

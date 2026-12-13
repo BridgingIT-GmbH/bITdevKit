@@ -49,9 +49,9 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 return Result<OperationProfilingTimeline>.Failure(new ProfilingQueryLimitError());
             }
 
-            var nodeIds = EntityFrameworkOperationProfilingFilters.Apply(context, selection.Query with { NodeId = null }, selection.Boundary.CommitWatermark)
-                .Select(root => root.NodeId).Distinct();
-            var nodes = await context.Set<ProfilingNodeEntity>().AsNoTracking().Where(node => nodeIds.Contains(node.Id))
+            var runIds = EntityFrameworkOperationProfilingFilters.Apply(context, selection.Query with { RunId = null }, selection.Boundary.CommitWatermark)
+                .Select(root => root.RunId).Distinct();
+            var nodes = await context.Set<ProfilingNodeEntity>().AsNoTracking().Where(node => runIds.Contains(node.Id))
                 .OrderBy(node => node.HostName).ThenBy(node => node.Key).Take(this.queryOptions.MaximumNodeChoices + 1).ToArrayAsync(token).ConfigureAwait(false);
             if (!await ValidRevisionAsync(context, selection.Boundary, token).ConfigureAwait(false)) { return Result<OperationProfilingTimeline>.Failure(new ProfilingQueryBoundaryError()); }
 

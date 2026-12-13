@@ -1,0 +1,90 @@
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using Microsoft.Extensions.DependencyInjection
+@inherits RazorSlice<MetricsViewSelection>
+@{
+    var services = HttpContext.RequestServices;
+    var options = services.GetRequiredService<DashboardEndpointsOptions>();
+    var catalogPath = DashboardPath.Combine(HttpContext.Request.PathBase.Value, options.GroupPath, options.EndpointPaths.Metrics, "runs");
+    var catalog = await services.GetRequiredService<IMetricsStorageQueryService>().ReadRunsAsync(cancellationToken: HttpContext.RequestAborted);
+    var local = services.GetRequiredService<INodeIdentityProvider>().GetCurrent().NodeId;
+    var nodes = (catalog.IsSuccess ? catalog.Value.Runs.Select(run => run.Node.NodeId) : [])
+        .Append(local).Append(Model.NodeId).Where(node => node is not null).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
+}
+<div class="d-flex flex-wrap gap-2 align-items-center mb-2" data-chart-node-picker>
+    <label class="small" for="diagnostics-node">Node</label>
+    <select id="diagnostics-node" class="form-select form-select-sm w-auto" style="max-width:min(22rem,100%)" name="nodeId">
+        <option value="" selected="@Model.AllNodes">All nodes</option>
+        @foreach (var node in nodes)
+        {
+            <option value="@node" selected="@(node == Model.NodeId)">@node</option>
+        }
+    </select>
+    @if (!catalog.IsSuccess || catalog.Value.HasMore)
+    {
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-more-chart-nodes="@catalogPath"
+                data-cursor="@(catalog.IsSuccess ? catalog.Value.Cursor : null)">@(catalog.IsSuccess ? "More nodes" : "Retry loading nodes")</button>
+    }
+</div>
+<script>
+window.bdkDashboard.bindChartNode = function(root, refresh) {
+    const select = root.querySelector('#diagnostics-node');
+    const more = root.querySelector('[data-more-chart-nodes]');
+    more?.addEventListener('click', async () => {
+        more.disabled = true;
+        const url = new URL(more.dataset.moreChartNodes, location.origin);
+        if (more.dataset.cursor) url.searchParams.set('cursor', more.dataset.cursor);
+        try {
+            const response = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' } });
+            if (!response.ok || response.redirected) throw new Error();
+            const page = await response.json();
+            const known = new Set(Array.from(select.options, option => option.value));
+            for (const { node } of page.runs) {
+                if (!known.has(node.nodeId)) select.add(new Option(node.nodeId, node.nodeId));
+                known.add(node.nodeId);
+            }
+            more.dataset.cursor = page.cursor || '';
+            more.hidden = !page.hasMore;
+            more.textContent = 'More nodes';
+        } catch {
+            more.textContent = 'Retry loading nodes';
+        } finally {
+            more.disabled = false;
+        }
+    });
+
+    let pending;
+    function pin() {
+        const page = new URL(location.href);
+        const selection = new URL(root.dataset.url, location.origin).searchParams;
+        for (const key of ['nodeId', 'runId', 'allNodes']) {
+            if (selection.has(key)) page.searchParams.set(key, selection.get(key));
+            else page.searchParams.delete(key);
+        }
+        history.replaceState(history.state, '', page);
+    }
+    pin();
+    select.addEventListener('change', () => {
+        const url = new URL(root.dataset.url, location.origin);
+        url.searchParams.delete('runId');
+        url.searchParams.delete(select.value ? 'allNodes' : 'nodeId');
+        if (select.value) url.searchParams.set('nodeId', select.value);
+        else url.searchParams.set('allNodes', 'true');
+        pending = url.pathname + url.search;
+        refresh();
+    });
+    return {
+        buildUrl: () => pending ?? root.dataset.url,
+        accept() {
+            if (!pending) return;
+            root.dataset.url = pending;
+            pending = null;
+            pin();
+        },
+        reject() {
+            pending = null;
+            select.value = new URL(root.dataset.url, location.origin).searchParams.get('nodeId') || '';
+        }
+    };
+};
+</script>

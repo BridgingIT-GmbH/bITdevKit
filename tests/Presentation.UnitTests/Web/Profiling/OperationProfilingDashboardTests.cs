@@ -215,8 +215,8 @@ public sealed class OperationProfilingDashboardTests
         var selected = await client.GetFromJsonAsync<JsonElement>("/admin/profiling/insights/data?key=WEATHER&kind=Job&fromUtc=" + Uri.EscapeDataString(DateTimeOffset.UtcNow.AddHours(-1).ToString("O")));
         selected.GetProperty("count").GetInt32().ShouldBe(1);
         var node = json.GetProperty("nodes")[0].GetProperty("id").GetGuid();
-        (await client.GetFromJsonAsync<JsonElement>("/admin/profiling/insights/data?nodeId=" + node)).GetProperty("count").GetInt32().ShouldBe(2);
-        (await client.GetFromJsonAsync<JsonElement>("/admin/profiling/insights/data?nodeId=" + Guid.NewGuid())).GetProperty("count").GetInt32().ShouldBe(0);
+        (await client.GetFromJsonAsync<JsonElement>("/admin/profiling/insights/data?runId=" + node)).GetProperty("count").GetInt32().ShouldBe(2);
+        (await client.GetFromJsonAsync<JsonElement>("/admin/profiling/insights/data?runId=" + Guid.NewGuid())).GetProperty("count").GetInt32().ShouldBe(0);
     }
 
     /// <summary>Invalid filters return safe validation responses.</summary>
@@ -225,7 +225,7 @@ public sealed class OperationProfilingDashboardTests
     [InlineData("rank=invalid")]
     [InlineData("limit=0")]
     [InlineData("limit=501")]
-    [InlineData("nodeId=invalid")]
+    [InlineData("runId=invalid")]
     [InlineData("fromUtc=invalid")]
     [InlineData("toUtc=0001-01-01T00:00Z")]
     [InlineData("fromUtc=2026-10-12T12:00Z&toUtc=2026-10-12T11:00Z")]
@@ -283,8 +283,8 @@ public sealed class OperationProfilingDashboardTests
         Capture(app, "unrelated", OperationProfilingKind.Service);
         await writer.TickAsync();
         using var client = app.GetTestClient();
-        var node = app.Services.GetRequiredService<IProfilingNodeIdentityProvider>().GetNode().Identity.Id;
-        var parameters = "key=WEATHER:WORK&kind=SERVICE&nodeId=" + node;
+        var node = app.Services.GetRequiredService<INodeIdentityProvider>().GetCurrent().ToProfilingNode().Identity.Id;
+        var parameters = "key=WEATHER:WORK&kind=SERVICE&runId=" + node;
         var timeline = await client.GetFromJsonAsync<OperationProfilingTimeline>("/admin/profiling/timeline/data?" + parameters);
         timeline.TotalCount.ShouldBe(40);
         var projection = await client.GetFromJsonAsync<JsonElement>("/admin/profiling/timeline/data?" + parameters);
@@ -301,7 +301,7 @@ public sealed class OperationProfilingDashboardTests
         next.GetProperty("records").GetArrayLength().ShouldBe(15);
         next.GetProperty("hasMore").GetBoolean().ShouldBeFalse();
         (await client.GetFromJsonAsync<OperationProfilingTimeline>("/admin/profiling/timeline/data?kind=Job")).TotalCount.ShouldBe(1);
-        (await client.GetFromJsonAsync<OperationProfilingTimeline>("/admin/profiling/timeline/data?nodeId=" + Guid.NewGuid())).TotalCount.ShouldBe(0);
+        (await client.GetFromJsonAsync<OperationProfilingTimeline>("/admin/profiling/timeline/data?runId=" + Guid.NewGuid())).TotalCount.ShouldBe(0);
     }
 
     /// <summary>Invalid windows and unbounded cluster selection fail with useful validation messages.</summary>
@@ -311,7 +311,7 @@ public sealed class OperationProfilingDashboardTests
     [InlineData("buckets=257")]
     [InlineData("buckets=invalid")]
     [InlineData("fromUtc=2026-10-12T13:00Z&toUtc=2026-10-12T12:00Z")]
-    [InlineData("nodeId=invalid")]
+    [InlineData("runId=invalid")]
     public async Task Timeline_InvalidInputs_ReturnBadRequest(string selection)
     {
         await using var app = await CreateAsync();
@@ -360,6 +360,7 @@ public sealed class OperationProfilingDashboardTests
                 GroupingDimensions = [key.ToUpperInvariant(), "cityId"],
                 GroupDimensions = [new() { Key = key, Value = new(ProfilingValueType.String, "old-instance") }],
             };
+
             var normalized = OperationProfilingDashboardQuery.Read(new QueryCollection(new Dictionary<string, StringValues> { ["query"] = JsonSerializer.Serialize(old) }));
             normalized.IsSuccess.ShouldBeTrue();
             normalized.Value.GroupingDimensions.ShouldBe(new[] { "cityId" });
@@ -438,6 +439,7 @@ public sealed class OperationProfilingDashboardTests
             Key = group.Key, Kind = group.Kind, FromUtc = groups.Boundary.FromUtc, ToUtc = groups.Boundary.ToUtc, PageSize = 1,
             GroupDimensions = [new() { Key = "batch", Value = group.Dimensions.Single().Value }],
         };
+
         var deletion = client.PostAsJsonAsync(path + "/groups/delete", new ProfilingDashboardGroupDeleteRequest { Confirmed = true, Selection = selector });
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         while (!deletion.IsCompleted)
@@ -475,11 +477,13 @@ public sealed class OperationProfilingDashboardTests
         var id = Capture(app, "catalog:load", OperationProfilingKind.Service);
         await app.Services.GetRequiredService<OperationProfilingWriterService>().TickAsync();
         var query = new OperationProfilingQuery { Key = "catalog:load", Kind = "Service", FromUtc = DateTimeOffset.UtcNow.AddMinutes(-15), ToUtc = DateTimeOffset.UtcNow.AddMinutes(1) };
+
         query = invalid switch
         {
             "key" => query with { Key = null }, "kind" => query with { Kind = null },
             "window" => query with { FromUtc = null, ToUtc = null }, "cursor" => query with { Cursor = "page" }, _ => query,
         };
+
         var response = await app.GetTestClient().PostAsJsonAsync("/admin/profiling/operations/groups/delete", new ProfilingDashboardGroupDeleteRequest { Confirmed = invalid != "confirmation", Selection = query });
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await app.Services.GetRequiredService<IOperationProfilingStore>().FindAsync(id)).Value.ShouldNotBeNull();
@@ -883,14 +887,17 @@ public sealed class OperationProfilingDashboardTests
             Key = "catalog:list", Kind = "HttpRequest", FromUtc = DateTimeOffset.UtcNow.AddMinutes(-15), ToUtc = DateTimeOffset.UtcNow.AddMinutes(1),
             Dimensions = [new() { Key = "category", Value = new(ProfilingValueType.String, "baseline") }],
         };
+
         var candidate = baseline with { Dimensions = [new() { Key = "category", Value = new(ProfilingValueType.String, "comparison") }] };
+
         candidate = condition switch
         {
-            "node" => candidate with { NodeId = Guid.NewGuid() },
+            "node" => candidate with { RunId = Guid.NewGuid() },
             "time" => candidate with { FromUtc = baseline.FromUtc.Value.AddMinutes(-15), ToUtc = baseline.FromUtc },
             "version" => candidate with { ApplicationVersion = "unrecorded-version" },
             _ => candidate,
         };
+
         var url = "/admin/profiling/operations/api/analysis?query=" + Uri.EscapeDataString(JsonSerializer.Serialize(baseline))
             + "&candidate=" + Uri.EscapeDataString(JsonSerializer.Serialize(candidate));
 
@@ -955,6 +962,7 @@ public sealed class OperationProfilingDashboardTests
             var value = group.Dimensions.SingleOrDefault()?.Value;
             var query = new OperationProfilingQuery { Key = group.Key, Kind = group.Kind, FromUtc = grouped.Boundary.FromUtc, ToUtc = grouped.Boundary.ToUtc,
                 GroupDimensions = [new() { Key = "cache", Value = value, Operator = value is null ? ProfilingDimensionOperator.Missing : ProfilingDimensionOperator.Equal }] };
+
             var exact = await client.GetFromJsonAsync<OperationProfilingDistribution>("/admin/profiling/operations/api/analysis?query=" + Uri.EscapeDataString(JsonSerializer.Serialize(query)));
             group.Distribution.P50Milliseconds.ShouldBe(exact.P50Milliseconds);
             group.Distribution.P95Milliseconds.ShouldBe(exact.P95Milliseconds);

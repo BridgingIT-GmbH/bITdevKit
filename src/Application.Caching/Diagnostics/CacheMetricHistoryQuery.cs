@@ -11,7 +11,16 @@ namespace BridgingIT.DevKit.Application.Caching;
 /// <param name="Window">A positive displayed window within retained history, or the configured default.</param>
 /// <param name="MaximumPoints">Maximum returned points per series, never more than the configured ceiling or 180.</param>
 /// <example><code>var history = await metrics.QueryAsync(new("cards", Window: TimeSpan.FromMinutes(15)), token);</code></example>
-public sealed record CacheMetricHistoryQuery(string Collection = null, IReadOnlyList<string> Series = null, TimeSpan? Window = null, int MaximumPoints = 180);
+public sealed record CacheMetricHistoryQuery(string Collection = null, IReadOnlyList<string> Series = null, TimeSpan? Window = null, int MaximumPoints = 180)
+{
+    /// <summary>Gets the inclusive lower bound of an optional fixed UTC interval.</summary>
+    /// <example><code>var start = query.FromUtc;</code></example>
+    public DateTimeOffset? FromUtc { get; init; }
+
+    /// <summary>Gets the exclusive upper bound applied before downsampling.</summary>
+    /// <example><code>var end = query.ToUtc;</code></example>
+    public DateTimeOffset? ToUtc { get; init; }
+}
 
 /// <summary>Identifies one configured diagnostic series with explicit unit, scope and aggregation semantics.</summary>
 /// <param name="Id">The bounded declared series identifier.</param>

@@ -168,7 +168,7 @@ public sealed class ProfilingDashboardEndpointsTests
         {
             await client.GetAsync("/_bdk/dashboard/profiling/runtime/status"),
             await client.GetAsync("/_bdk/dashboard/profiling/runtime/sessions"),
-            await client.GetAsync("/_bdk/dashboard/profiling/runtime/data?session=sess0001&node=node0001"),
+            await client.GetAsync("/_bdk/dashboard/profiling/runtime/data?session=sess0001&run=2650fecf78a475964f7cb65abe6975f8"),
             await client.PostAsJsonAsync(
                 "/_bdk/dashboard/profiling/runtime/start",
                 new ProfilingDashboardStartRequest(
@@ -202,14 +202,14 @@ public sealed class ProfilingDashboardEndpointsTests
             ),
             await client.PostAsJsonAsync(
                 "/_bdk/dashboard/profiling/runtime/compare",
-                new ProfilingDashboardCompareRequest("sess0001", "node0001", "snap0001", "snap0002")
+                new ProfilingDashboardCompareRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8", "snap0001", "snap0002")
             ),
             await client.PostAsJsonAsync(
                 "/_bdk/dashboard/profiling/runtime/analyze",
-                new ProfilingDashboardAnalyzeRequest("sess0001", "node0001")
+                new ProfilingDashboardAnalyzeRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8")
             ),
             await client.GetAsync(
-                "/_bdk/dashboard/profiling/runtime/export?session=sess0001&node=node0001"
+                "/_bdk/dashboard/profiling/runtime/export?session=sess0001&run=2650fecf78a475964f7cb65abe6975f8"
             ),
         };
 
@@ -245,7 +245,7 @@ public sealed class ProfilingDashboardEndpointsTests
         await queries.Received().ListSessionsAsync(Arg.Any<CancellationToken>());
         await queries
             .Received(1)
-            .GetNodeSessionAsync("sess0001", "node0001", Arg.Any<CancellationToken>());
+            .GetNodeSessionAsync("sess0001", "2650fecf78a475964f7cb65abe6975f8", Arg.Any<CancellationToken>());
         await queries.Received(1).RestartAsync("sess0001", Arg.Any<CancellationToken>());
         await queries
             .Received(1)
@@ -268,7 +268,7 @@ public sealed class ProfilingDashboardEndpointsTests
             .Received(1)
             .CompareSnapshotsAsync(
                 "sess0001",
-                "node0001",
+                "2650fecf78a475964f7cb65abe6975f8",
                 "snap0001",
                 "snap0002",
                 Arg.Any<CancellationToken>()
@@ -276,12 +276,12 @@ public sealed class ProfilingDashboardEndpointsTests
         await queries
             .Received(1)
             .EvaluateAsync(
-                new RuntimeProfilingEvaluationRequest("sess0001", "node0001"),
+                new RuntimeProfilingEvaluationRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8"),
                 Arg.Any<CancellationToken>()
             );
         await queries
             .Received(1)
-            .ExportSnapshotsJsonAsync("sess0001", "node0001", Arg.Any<CancellationToken>());
+            .ExportSnapshotsJsonAsync("sess0001", "2650fecf78a475964f7cb65abe6975f8", Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -347,7 +347,7 @@ public sealed class ProfilingDashboardEndpointsTests
         var response = await app.GetTestClient()
             .PostAsJsonAsync(
                 "/_bdk/dashboard/profiling/runtime/analyze",
-                new ProfilingDashboardAnalyzeRequest("sess0001", "node0001", "snap0001")
+                new ProfilingDashboardAnalyzeRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8", "snap0001")
             );
 
         // Assert
@@ -412,7 +412,7 @@ public sealed class ProfilingDashboardEndpointsTests
 
         // Act
         var export = await client.GetAsync(
-            "/_bdk/dashboard/profiling/runtime/export?session=sess0001&node=node0001"
+            "/_bdk/dashboard/profiling/runtime/export?session=sess0001&run=2650fecf78a475964f7cb65abe6975f8"
         );
         var forbiddenEvaluationExport = await client.GetAsync(
             "/_bdk/dashboard/profiling/runtime/analyze/export"
@@ -463,7 +463,7 @@ public sealed class ProfilingDashboardEndpointsTests
         archives
             .ExportSnapshotAsync(
                 "sess0001",
-                "node0001",
+                "2650fecf78a475964f7cb65abe6975f8",
                 "snap0001",
                 Arg.Any<Stream>(),
                 Arg.Any<CancellationToken>()
@@ -498,7 +498,7 @@ public sealed class ProfilingDashboardEndpointsTests
             "/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001"
         );
         var snapshot = await client.GetAsync(
-            "/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001/nodes/node0001/snapshots/snap0001"
+            "/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001/runs/2650fecf78a475964f7cb65abe6975f8/snapshots/snap0001"
         );
         var trace = await client.GetAsync(
             "/_bdk/dashboard/profiling/runtime/export/perfetto/sessions/sess0001"
@@ -597,8 +597,8 @@ public sealed class ProfilingDashboardEndpointsTests
         var options = new DashboardEndpointsOptionsBuilder().Build();
 
         // Act
-        var page = ProfilingDashboardEndpoints.BuildProfilingPath(options, "sess0001", "node0001");
-        var data = ProfilingDashboardEndpoints.BuildDataPath(options, "sess0001", "node0001");
+        var page = ProfilingDashboardEndpoints.BuildProfilingPath(options, "sess0001", "2650fecf78a475964f7cb65abe6975f8");
+        var data = ProfilingDashboardEndpoints.BuildDataPath(options, "sess0001", "2650fecf78a475964f7cb65abe6975f8");
         var metadata = ProfilingDashboardEndpoints.BuildMetadataPath(options, "sess0001");
         var sessionArchive = ProfilingDashboardEndpoints.BuildSessionArchivePath(
             options,
@@ -611,22 +611,22 @@ public sealed class ProfilingDashboardEndpointsTests
         var snapshotArchive = ProfilingDashboardEndpoints.BuildSnapshotArchivePath(
             options,
             "sess0001",
-            "node0001",
+            "2650fecf78a475964f7cb65abe6975f8",
             "snap0001"
         );
         var archiveImport = ProfilingDashboardEndpoints.BuildArchiveImportPath(options);
         var stress = ProfilingDashboardEndpoints.BuildStressPath(options);
 
         // Assert
-        page.ShouldBe("/_bdk/dashboard/profiling/runtime?session=sess0001&node=node0001");
-        data.ShouldBe("/_bdk/dashboard/profiling/runtime/data?session=sess0001&node=node0001");
+        page.ShouldBe("/_bdk/dashboard/profiling/runtime?session=sess0001&run=2650fecf78a475964f7cb65abe6975f8");
+        data.ShouldBe("/_bdk/dashboard/profiling/runtime/data?session=sess0001&run=2650fecf78a475964f7cb65abe6975f8");
         metadata.ShouldBe("/_bdk/dashboard/profiling/runtime/sessions/sess0001/metadata");
         sessionArchive.ShouldBe("/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001");
         sessionPerfetto.ShouldBe(
             "/_bdk/dashboard/profiling/runtime/export/perfetto/sessions/sess0001"
         );
         snapshotArchive.ShouldBe(
-            "/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001/nodes/node0001/snapshots/snap0001"
+            "/_bdk/dashboard/profiling/runtime/archive/sessions/sess0001/runs/2650fecf78a475964f7cb65abe6975f8/snapshots/snap0001"
         );
         archiveImport.ShouldBe("/_bdk/dashboard/profiling/runtime/archive/import");
         stress.ShouldBe("/_bdk/dashboard/profiling/runtime/stress");
@@ -738,7 +738,7 @@ public sealed class ProfilingDashboardEndpointsTests
                     new()
                     {
                         Session = session,
-                        NodeKey = "node0001",
+                        RunKey = "2650fecf78a475964f7cb65abe6975f8",
                         SamplingStatus = new(1, 0, 0, TimeSpan.FromMilliseconds(2), TimeSpan.Zero),
                     }
                 )
@@ -779,7 +779,7 @@ public sealed class ProfilingDashboardEndpointsTests
             )
             .Returns(
                 Result<RuntimeProfilingSnapshotComparison>.Success(
-                    new("sess0001", "node0001", "snap0001", "snap0002", [])
+                    new("sess0001", "2650fecf78a475964f7cb65abe6975f8", "snap0001", "snap0002", [])
                 )
             );
         queries
@@ -805,7 +805,7 @@ public sealed class ProfilingDashboardEndpointsTests
             new(
                 RuntimeProfilingEvaluationMode.NodeSession,
                 "sess0001",
-                "node0001",
+                "2650fecf78a475964f7cb65abe6975f8",
                 [],
                 null,
                 null,

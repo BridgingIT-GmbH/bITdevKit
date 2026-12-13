@@ -1,4 +1,4 @@
-﻿// MIT-License
+// MIT-License
 // Copyright BridgingIT GmbH - All Rights Reserved
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file at https://github.com/bridgingit/bitdevkit/license
@@ -15,7 +15,7 @@ using Microsoft.OpenApi;
 /// </summary>
 /// <remarks>
 /// <para>
-/// The .NET 9 OpenAPI generator creates incomplete schemas for types that are only referenced
+/// The .NET OpenAPI generator creates incomplete schemas for types that are only referenced
 /// indirectly (e.g., <see cref="FilterCriteria"/> is only used inside <c>List&lt;FilterCriteria&gt;</c>).
 /// This transformer enhances these incomplete schemas with their full definitions during schema generation.
 /// </para>
@@ -30,6 +30,7 @@ using Microsoft.OpenApi;
 /// </list>
 /// </para>
 /// </remarks>
+/// <example><code>options.AddSchemaTransformer&lt;FilterModelSchemaTransformer&gt;();</code></example>
 public sealed class FilterModelSchemaTransformer : IOpenApiSchemaTransformer
 {
     /// <summary>
@@ -43,12 +44,13 @@ public sealed class FilterModelSchemaTransformer : IOpenApiSchemaTransformer
     /// This method is called during the OpenAPI schema generation phase for each type discovered.
     /// It dispatches to specific completion methods based on the type being transformed.
     /// </remarks>
+    /// <example><code>await transformer.TransformAsync(schema, context, cancellationToken);</code></example>
     public Task TransformAsync(
         OpenApiSchema schema,
         OpenApiSchemaTransformerContext context,
         CancellationToken cancellationToken)
     {
-        var type = context.JsonTypeInfo.Type;
+        var type = Nullable.GetUnderlyingType(context.JsonTypeInfo.Type) ?? context.JsonTypeInfo.Type;
 
         if (type == typeof(FilterModel))
         {
@@ -408,6 +410,7 @@ public sealed class FilterModelSchemaTransformer : IOpenApiSchemaTransformer
                 Description = "Arguments for the specification"
             }
         };
+
         schema.Required = new HashSet<string> { "name" };
     }
 

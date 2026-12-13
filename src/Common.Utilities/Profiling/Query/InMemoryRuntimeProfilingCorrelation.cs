@@ -19,7 +19,7 @@ sealed partial class InMemoryRuntimeProfilingStore
             if (!this.nodes.TryGetValue(request.Node.Identity.Id, out var node) || !OperationRuntimeCorrelationService.MatchesNode(node, request.Node))
             { return Task.FromResult<IResult<RuntimeProfilingCorrelationSelection>>(Result<RuntimeProfilingCorrelationSelection>.Success(new())); }
 
-            var participations = this.participations.Values.Where(value => value.NodeId == node.Identity.Id
+            var participations = this.participations.Values.Where(value => value.RunId == node.Identity.Id
                 && value.JoinedUtc <= request.ToUtc && (value.CompletedUtc is null || value.CompletedUtc >= request.FromUtc))
                 .Take(request.MaximumSnapshots + 1).ToArray();
             if (participations.Length > request.MaximumSnapshots) { return Limit(); }
@@ -32,7 +32,7 @@ sealed partial class InMemoryRuntimeProfilingStore
                 if (!this.sessions.TryGetValue(participation.SessionId, out var session)) { continue; }
 
                 sessions.Add(session);
-                var source = this.snapshots.Values.Where(value => value.NodeId == participation.NodeId && value.SessionId == participation.SessionId
+                var source = this.snapshots.Values.Where(value => value.RunId == participation.RunId && value.SessionId == participation.SessionId
                     && value.TimestampUtc >= participation.JoinedUtc && (participation.CompletedUtc is null || value.TimestampUtc <= participation.CompletedUtc));
                 var inside = source.Where(value => OperationRuntimeCorrelationService.Relation(value.TimestampUtc, request.FromUtc, request.ToUtc) == "Inside")
                     .Take(request.MaximumSnapshots - snapshots.Count + 1).ToArray();

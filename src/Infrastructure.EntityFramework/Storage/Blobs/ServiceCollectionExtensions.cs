@@ -28,6 +28,7 @@ public static partial class ServiceCollectionExtensions
     /// <param name="context">The blob-storage builder context.</param>
     /// <param name="configure">The optional per-client blob-store options callback.</param>
     /// <param name="lifetime">The optional client lifetime override.</param>
+    /// <param name="usageConfigure">Optional usage identity settings for aliases of the same physical store.</param>
     /// <returns>The current blob-storage builder context.</returns>
     /// <example>
     /// <code>
@@ -38,12 +39,13 @@ public static partial class ServiceCollectionExtensions
     public static BlobStorageBuilderContext WithEntityFrameworkClient<TContext>(
         this BlobStorageBuilderContext context,
         Action<BlobStoreOptions> configure = null,
-        ServiceLifetime? lifetime = null)
+        ServiceLifetime? lifetime = null,
+        Action<EntityFrameworkStorageUsageOptions> usageConfigure = null)
         where TContext : DbContext, IBlobStoreContext
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        return context.WithEntityFrameworkClient<TContext>("default", configure, lifetime);
+        return context.WithEntityFrameworkClient<TContext>("default", configure, lifetime, usageConfigure);
     }
 
     /// <summary>
@@ -54,6 +56,7 @@ public static partial class ServiceCollectionExtensions
     /// <param name="name">The unique store/client name.</param>
     /// <param name="configure">The optional per-client blob-store options callback.</param>
     /// <param name="lifetime">The optional client lifetime override.</param>
+    /// <param name="usageConfigure">Optional usage identity settings for aliases of the same physical store.</param>
     /// <returns>The current blob-storage builder context.</returns>
     /// <example>
     /// <code>
@@ -65,7 +68,8 @@ public static partial class ServiceCollectionExtensions
         this BlobStorageBuilderContext context,
         string name,
         Action<BlobStoreOptions> configure = null,
-        ServiceLifetime? lifetime = null)
+        ServiceLifetime? lifetime = null,
+        Action<EntityFrameworkStorageUsageOptions> usageConfigure = null)
         where TContext : DbContext, IBlobStoreContext
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -75,6 +79,13 @@ public static partial class ServiceCollectionExtensions
         {
             throw new InvalidOperationException(
                 $"Blob storage Entity Framework context '{typeof(TContext).Name}' must implement {nameof(IBlobStoreContext)}.");
+        }
+
+        if (context.Options.IsEnabled)
+        {
+            var usage = new EntityFrameworkStorageUsageOptions();
+            usageConfigure?.Invoke(usage);
+            EntityFrameworkStorageUsageRegistration.Register<TContext>(context.Services, StorageUsageFeature.Blobs, new() { ClientId = name, ClientName = name }, usage);
         }
 
         return context.RegisterClient(

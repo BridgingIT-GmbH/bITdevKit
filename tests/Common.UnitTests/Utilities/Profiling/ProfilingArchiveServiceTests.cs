@@ -69,7 +69,7 @@ public sealed class ProfilingArchiveServiceTests
             .ParentSegmentId.ShouldBe(imported.Segments.Single(item => item.ParentSegmentId is null).Id);
         imported.MetricObservations.Single().SegmentId.ShouldNotBeNull();
         imported.Nodes.Single().Identity.Key.ShouldBe(
-            importResult.Value.NodeKeys[source.Node.Identity.Key]
+            importResult.Value.RunKeys[source.Node.Identity.Key]
         );
         imported.Snapshots.ShouldAllBe(item =>
             item.Identity.Key == importResult.Value.SnapshotKeys[
@@ -200,11 +200,11 @@ public sealed class ProfilingArchiveServiceTests
         ).Value.Session;
         var correlation = new RuntimeProfilingNodeCorrelation("broadcast-test-node", startedUtc.AddMinutes(-1));
         var node = (
-            await store.GetOrCreateNodeAsync(
+            await store.GetOrCreateRunAsync(
                 correlation,
                 new()
                 {
-                    Identity = ProfilingIdentityFactory.CreateNode(),
+                    Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
                     Correlation = correlation,
                     HostName = "test-host",
                     ProcessId = 1234,
@@ -216,8 +216,8 @@ public sealed class ProfilingArchiveServiceTests
             {
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                 State = terminal
                     ? RuntimeProfilingParticipationState.Completed
@@ -232,8 +232,8 @@ public sealed class ProfilingArchiveServiceTests
             {
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 ApplicationName = "Tests",
                 RuntimeDescription = ".NET",
                 ProcessStartedUtc = startedUtc.AddMinutes(-1),
@@ -248,8 +248,8 @@ public sealed class ProfilingArchiveServiceTests
                 Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 TimestampUtc = timestamp,
                 HostName = node.HostName,
                 ProcessId = node.ProcessId,
@@ -260,6 +260,7 @@ public sealed class ProfilingArchiveServiceTests
                 CpuUsagePercent = 10 + sequence,
                 ManagedMemoryBytes = 1024 * sequence,
             };
+
             (await store.AddSnapshotAsync(snapshot)).IsSuccess.ShouldBeTrue();
             snapshots.Add(snapshot);
         }
@@ -271,18 +272,20 @@ public sealed class ProfilingArchiveServiceTests
                 Id = Guid.NewGuid(),
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Name = "parent",
                 StartedUtc = startedUtc.AddSeconds(1),
                 Outcome = null,
             };
+
             var child = parent with
             {
                 Id = Guid.NewGuid(),
                 Name = "child",
                 ParentSegmentId = parent.Id,
             };
+
             (await store.UpsertSegmentAsync(parent)).IsSuccess.ShouldBeTrue();
             (await store.UpsertSegmentAsync(child)).IsSuccess.ShouldBeTrue();
             (await store.UpsertSegmentAsync(parent with
@@ -303,8 +306,8 @@ public sealed class ProfilingArchiveServiceTests
                     Id = Guid.NewGuid(),
                     SessionId = session.Identity.Id,
                     SessionKey = session.Identity.Key,
-                    NodeId = node.Identity.Id,
-                    NodeKey = node.Identity.Key,
+                    RunId = node.Identity.Id,
+                    RunKey = node.Identity.Key,
                     SegmentId = child.Id,
                     MetricIdentifier = "tests.counter",
                     Kind = ProfilingMetricKind.Counter,

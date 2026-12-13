@@ -34,7 +34,8 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
             RememberedViews = new Dictionary<string, string>
             {
                 ["explorer"] = DashboardEndpoints.BuildFilesPath(options),
-                ["diagnostics"] = DashboardEndpoints.BuildFilesPath(options) + "/diagnostics"
+                ["diagnostics"] = DashboardEndpoints.BuildFilesPath(options) + "/diagnostics",
+                ["usage"] = DashboardEndpoints.BuildFilesPath(options) + "/usage"
             },
             Card = GetCardAsync
         };

@@ -12,7 +12,9 @@ using Microsoft.EntityFrameworkCore;
 
 // Every mutation is made inside an operation-owned relational transaction after acquiring
 // the singleton row. Its database lock, rather than a process-local semaphore, is the scope boundary.
-internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingStorageOptions options, string providerScope,
+/// <summary>Coordinates relational profiling writers and clear fences within short transactions.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingStorageOptions options, string providerScope,
     OperationProfilingOptions operationOptions, ProfilingQueryOptions queryOptions, TimeProvider clock)
     where TContext : DbContext, IProfilingDbContext
 {
@@ -66,13 +68,14 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
             if (row is null)
             {
                 row = new() { Id = writer.Lease.WriterId };
+
                 context.Set<ProfilingWriterEntity>().Add(row);
             }
 
             row.AttemptId = writer.AttemptId;
             row.Token = writer.Lease.Token;
             row.StoreEpoch = writer.Lease.StoreEpoch;
-            row.NodeId = writer.Lease.NodeId;
+            row.RunId = writer.Lease.RunId;
             row.Generation = writer.Lease.Generation;
             row.ExpiresUtcTicks = writer.Lease.ExpiresUtc.UtcTicks;
             row.SettledThrough = writer.Lease.SettledThrough;
@@ -87,6 +90,7 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
             if (row is null)
             {
                 row = new() { Id = clear.Id };
+
                 context.Set<ProfilingClearEntity>().Add(row);
             }
 
@@ -116,7 +120,7 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
     internal static ProfilingWriterLease Lease(ProfilingWriterEntity entity) => new()
     {
         WriterId = entity.Id, Token = entity.Token, StoreEpoch = entity.StoreEpoch, Generation = entity.Generation,
-        NodeId = entity.NodeId, ExpiresUtc = Utc(entity.ExpiresUtcTicks), SettledThrough = entity.SettledThrough,
+        RunId = entity.RunId, ExpiresUtc = Utc(entity.ExpiresUtcTicks), SettledThrough = entity.SettledThrough,
     };
 
     internal static DateTimeOffset Utc(long ticks) => new(ticks, TimeSpan.Zero);
@@ -133,6 +137,7 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
         // Existing stores retain the original array format; selected clears use the same column with an eligibility document.
         var document = entity.EligibleWritersJson.TrimStart().StartsWith("[", StringComparison.Ordinal)
             ? new ClearEligibility { Writers = JsonSerializer.Deserialize<ProfilingWriterLease[]>(entity.EligibleWritersJson) }
+
             : JsonSerializer.Deserialize<ClearEligibility>(entity.EligibleWritersJson);
         var eligible = document?.Writers ?? throw new ArgumentException("Stored clear eligibility is absent.");
         var selection = document.OperationSelection;
@@ -160,6 +165,7 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
             RemovedOperations = entity.RemovedOperationCount, RemovedSummaries = entity.RemovedSummaryCount,
             RemovedRuntimeSessions = entity.RemovedRuntimeSessionCount, RemovedSnapshots = entity.RemovedSnapshotCount,
         };
+
         foreach (var entry in acknowledgements)
         {
             clear.Cutoffs.Add(entry.Key, entry.Value);
@@ -173,6 +179,7 @@ internal sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingSt
         /// <summary>Gets the original eligible writer leases.</summary>
         /// <example><code>var writers = document.Writers;</code></example>
         public ProfilingWriterLease[] Writers { get; init; }
+
         /// <summary>Gets the optional frozen operation selection for selective deletion.</summary>
         /// <example><code>var selection = document.OperationSelection;</code></example>
         public OperationProfilingQuery OperationSelection { get; init; }

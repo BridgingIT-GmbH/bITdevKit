@@ -193,12 +193,14 @@ else
         }
         catch (Exception ex)
         {
-            result.Errors.Add(ex.Message);
+            result.Errors.Add(filter.Incident ? "Incident log query unavailable." : ex.Message);
         }
 
         try
         {
-            result.Statistics = await service.GetStatisticsAsync(filter.StartTime, filter.EndTime, null, HttpContext.RequestAborted);
+            result.Statistics = filter.Incident
+                ? await ((ILogEntryIncidentQueries)service).GetIncidentStatisticsAsync(request, HttpContext.RequestAborted)
+                : await service.GetStatisticsAsync(filter.StartTime, filter.EndTime, null, HttpContext.RequestAborted);
         }
         catch
         {
@@ -245,6 +247,7 @@ else
     {
         var request = new LogEntryQueryRequest
         {
+            NodeId = filter.NodeId, RunId = filter.RunId, EndTimeExclusive = filter.Incident,
             StartTime = filter.StartTime,
             EndTime = filter.EndTime,
             PageSize = RelatedLogPageSize,
@@ -302,6 +305,7 @@ else
         {
             Level = null,
             PageSize = source.PageSize,
+            NodeId = source.NodeId, RunId = source.RunId, Incident = source.Incident,
             StartTime = source.StartTime,
             EndTime = source.EndTime,
             CorrelationId = string.Equals(name, "correlationId", StringComparison.Ordinal) ? value : null,

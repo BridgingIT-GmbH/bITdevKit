@@ -698,12 +698,13 @@ public sealed class RuntimeProfilingControlService(
             {
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                 State = RuntimeProfilingParticipationState.Accepted,
                 JoinedUtc = timeProvider.GetUtcNow(),
             };
+
             var upsertResult = await store
                 .UpsertParticipationAsync(participation, cancellationToken)
                 .ConfigureAwait(false);
@@ -717,7 +718,7 @@ public sealed class RuntimeProfilingControlService(
                 .ConfigureAwait(false);
             var existing = dataResult.IsSuccess
                 ? dataResult.Value.Participations.FirstOrDefault(item =>
-                    item.NodeId == node.Identity.Id
+                    item.RunId == node.Identity.Id
                     && item.Role == RuntimeProfilingNodeRole.ExpectedParticipant
                 )
                 : null;

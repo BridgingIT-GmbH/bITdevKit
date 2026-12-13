@@ -1,7 +1,19 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using System.Text.Json
+@using Microsoft.Extensions.DependencyInjection
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
 @inherits RazorSlice<DashboardWorkloadChartsModel>
 @{
+    var dataUrl = Model.DataUrl;
+    MetricsViewSelection selection = null;
+    if (HttpContext.RequestServices.GetService<INodeIdentityProvider>() is { } identities)
+    {
+        selection = MetricsDashboardSelection.Resolve(HttpContext, identities);
+        var query = MetricsDashboardSelection.Query(selection);
+        if (!dataUrl.Contains("nodeId=", StringComparison.Ordinal) && !dataUrl.Contains("allNodes=", StringComparison.Ordinal)) dataUrl += (dataUrl.Contains('?') ? "&" : "?") + query;
+    }
     var charts = JsonSerializer.Serialize(Model.Charts, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
 }
 <style>
@@ -10,21 +22,30 @@
     .dashboard-workload-canvas { height: 245px; min-width: 0; }
     @@media (max-width: 767.98px) { .dashboard-workload-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
-<div id="@(Model.Prefix + "-realtime-graph")" data-workload-charts data-prefix="@Model.Prefix" data-url="@Model.DataUrl" data-charts="@charts" data-history-url="@Model.HistoryUrl" data-history-unit="@Model.HistoryUnit" data-history-series="@JsonSerializer.Serialize(Model.HistorySeries ?? ["completed", "failed", "running"])">
-    <div class="small text-muted mb-2" title="Measurements from this application process since collection started. Register the feature metric behaviors to observe activity.">Local process · last 15 minutes <span data-workload-state></span></div>
+<div id="@(Model.Prefix + "-realtime-graph")" data-workload-charts data-prefix="@Model.Prefix" data-url="@dataUrl" data-charts="@charts" data-history-url="@Model.HistoryUrl" data-history-unit="@Model.HistoryUnit" data-history-series="@JsonSerializer.Serialize(Model.HistorySeries ?? ["completed", "failed", "running"])">
+    @if (Model.BindRefreshControls && selection is not null)
+    {
+        @(await RenderPartialAsync<ChartNodeSelector, MetricsViewSelection>(selection))
+    }
+    @(await RenderPartialAsync<IncidentRange, string>("15m"))
+    <span data-workload-state hidden></span>
     <div class="dashboard-workload-grid">
     @for (var i = 0; i < Model.Charts.Count; i++)
     {
+        var chart = Model.Charts[i];
+        var help = chart.Description ?? $"{string.Join(", ", chart.Series.Select(series => series.Label))} measured in {chart.Unit}.";
         <section class="card">
-            <div class="card-header">@Model.Charts[i].Title <span class="small text-muted">@Model.Charts[i].Unit</span></div>
-            <div class="dashboard-workload-canvas" id="@(Model.Prefix + "-metric-chart-" + i)" data-workload-chart="@i"></div>
+            <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(chart.Title, help, chart.Unit)))</div>
+            <div class="dashboard-workload-canvas" id="@(Model.Prefix + "-metric-chart-" + i)" data-workload-chart="@i" data-node-metric data-dashboard-plot role="img" aria-label="@chart.Title"></div>
         </section>
     }
     </div>
     @if (Model.HistoryUrl is not null)
     {
         <details class="card mt-2" data-workload-history data-preserve-key="@(Model.Prefix + "-retained-history")">
-            <summary class="card-header" title="Counts from retained @Model.HistoryUnit. Retention and archival can change these counts.">@Model.HistoryTitle</summary>
+            <summary class="card-header">
+                @(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(Model.HistoryTitle, $"Counts of retained {Model.HistoryUnit} in each time bucket. Archiving or deleting records can change past counts.")))
+            </summary>
             <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 p-2">
                 <span class="small text-muted" data-history-status>@Model.HistoryUnit per bucket</span>
                 <div class="btn-group btn-group-sm" role="group" aria-label="Retained history window">
@@ -34,7 +55,7 @@
                 </div>
                 <button class="btn btn-outline-secondary btn-sm" type="button" data-history-refresh title="Refresh retained history" aria-label="Refresh retained history"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
             </div>
-            <div class="dashboard-workload-canvas" id="@(Model.Prefix + "-history-graph")"></div>
+            <div class="dashboard-workload-canvas" id="@(Model.Prefix + "-history-graph")" data-dashboard-plot role="img" aria-label="@Model.HistoryTitle"></div>
         </details>
     }
 </div>
@@ -42,20 +63,21 @@
 (() => {
     const root = document.getElementById('@(Model.Prefix + "-realtime-graph")');
     const prefix = root.dataset.prefix;
+    const bindRefreshControls = @JsonSerializer.Serialize(Model.BindRefreshControls);
     const definitions = JSON.parse(root.dataset.charts);
     const ownerKey = 'bdk' + prefix.charAt(0).toUpperCase() + prefix.slice(1) + 'GraphState';
     window[ownerKey]?.dispose();
     let latest, history, historyController, resizeFrame, disposed = false, renderVersion = 0, historyWindow = 'day';
     const historyPanel = root.querySelector('[data-workload-history]');
-    const interval = document.getElementById(prefix + '-refresh-interval');
+    const interval = bindRefreshControls ? document.getElementById(prefix + '-refresh-interval') : null;
     const storageKey = 'bdk.dashboard.' + prefix + '.diagnostics.refreshInterval';
     try { if (interval && window.bdkDashboard.state.get(storageKey) === null) interval.value = '1000'; } catch { }
 
-    async function render(host, traces, unit) {
+    async function render(host, traces, unit, uirevision = root.dataset.url) {
         if (disposed || !host || !host.clientWidth) return;
         const plotly = await window.bdkDashboard.loadPlotly();
         if (disposed) return;
-        const layout = window.bdkDashboard.createPlotlyLayout({ showlegend: true, margin: { l: 58, r: 16, t: 16, b: 62 } });
+        const layout = window.bdkDashboard.createPlotlyLayout({ uirevision, showlegend: true, margin: { l: 58, r: 16, t: 16, b: 62 } });
         layout.width = host.clientWidth;
         layout.xaxis.type = 'date';
         layout.xaxis.nticks = innerWidth < 576 ? 3 : 6;
@@ -63,7 +85,9 @@
         layout.yaxis.title = { text: unit };
         layout.yaxis.rangemode = 'tozero';
         if (!traces.some(trace => trace.x.length)) layout.xaxis.range = [new Date(Date.now() - 900000), new Date()];
-        await plotly.react(host, traces, layout, { responsive: true, displayModeBar: false });
+        if (incident && host.hasAttribute('data-node-metric')) incident?.layout(host, layout);
+        await plotly.react(host, traces, layout, window.bdkDashboard.plotlyConfig);
+        if (incident && host.hasAttribute('data-node-metric')) incident?.attach(host);
     }
 
     async function draw() {
@@ -71,15 +95,11 @@
         const version = ++renderVersion;
         const theme = window.bdkDashboard.getChartTheme();
         const colors = [theme.primary, theme.secondary, theme.danger, theme.warning, theme.success, theme.info];
-        const samples = latest.samples;
         for (let i = 0; i < definitions.length; i++) {
             if (disposed || version !== renderVersion) return;
             const chart = definitions[i];
-            await render(root.querySelector(`[data-workload-chart="${i}"]`), chart.series.map((series, index) => ({
-                x: samples.map(sample => sample.at), y: samples.map(sample => sample.values[series.instrumentName]),
-                name: series.label, type: 'scatter', mode: series.isDuration ? 'lines+markers' : 'lines', connectgaps: false,
-                marker: { size: 4 }, line: { color: colors[index % colors.length], width: 2, dash: index === 1 ? 'dash' : 'solid' }
-            })), chart.unit);
+            const traces = window.bdkDashboard.metricTraces(latest, chart.series, colors);
+            await render(root.querySelector(`[data-workload-chart="${i}"]`), traces, chart.unit);
         }
         if (historyPanel?.open && history) await drawHistory();
     }
@@ -91,7 +111,7 @@
             x: history.buckets.map(bucket => bucket.startUtc), y: history.buckets.map(bucket => bucket[key] || 0),
             name: key.charAt(0).toUpperCase() + key.slice(1), type: 'scatter', mode: 'lines',
             line: { color: [theme.success, theme.danger, theme.primary, theme.warning, theme.secondary][index], width: 2 }
-        })), root.dataset.historyUnit + ' / bucket');
+        })), root.dataset.historyUnit + ' / bucket', historyWindow);
     }
 
     async function loadHistory() {
@@ -111,16 +131,25 @@
         }
     }
 
+    const incident = window.bdkDashboard.bindIncidentRange?.(() => refresher.refresh());
+    const node = bindRefreshControls && window.bdkDashboard.bindChartNode?.(root, () => refresher.refresh());
     const refresher = window.bdkDashboard.createRefresher({
-        responseType: 'json', contentElement: root, contentUrl: root.dataset.url,
-        statusSelector: '#' + prefix + '-refresh-status', intervalSelector: '#' + prefix + '-refresh-interval',
-        refreshButtonSelector: '#' + prefix + '-refresh-now', storageKey,
+        responseType: 'json', contentElement: root, contentUrl: root.dataset.url, buildUrl: () => {
+            const path = node?.buildUrl?.() ?? root.dataset.url;
+            return incident?.url(path) ?? path;
+        },
+        onError: () => { node?.reject?.(); incident?.rejectRange(); },
+        statusSelector: bindRefreshControls ? '#' + prefix + '-refresh-status' : null,
+        intervalSelector: bindRefreshControls ? '#' + prefix + '-refresh-interval' : null,
+        refreshButtonSelector: bindRefreshControls ? '#' + prefix + '-refresh-now' : null, storageKey,
         shouldRefresh: () => !disposed,
         applyResponse: async (_, text) => {
             const payload = JSON.parse(text);
             if (!Array.isArray(payload.samples)) throw new Error('Invalid metrics snapshot');
+            if (node) node.accept();
             latest = payload;
-            root.querySelector('[data-workload-state]').textContent = !payload.enabled ? '· Metrics unavailable' : payload.sourceStatus ? '· ' + payload.sourceStatus : !payload.observed ? '· Awaiting measurements' : '';
+            incident?.acceptRange(payload);
+            root.querySelector('[data-workload-state]').textContent = incident && (payload.sourceStatus || payload.coverage) ? '' : !payload.enabled ? '· Metrics unavailable' : payload.sourceStatus ? '· ' + payload.sourceStatus : !payload.observed ? '· Awaiting measurements' : '';
             await draw();
         }
     });
@@ -142,7 +171,7 @@
     document.addEventListener('bdk-dashboard-theme-changed', redraw);
     window.addEventListener('pagehide', event => { refresher.cancel(); historyController?.abort(); if (!event.persisted) dispose(); });
     window.addEventListener('pageshow', event => { if (event.persisted) { refresher.refresh(); if (historyPanel?.open) loadHistory(); } });
-    window[ownerKey] = { dispose, refresh: () => refresher.refresh() };
+    window[ownerKey] = { dispose, cancel: () => { renderVersion++; refresher.cancel(); }, refresh: () => refresher.refresh() };
     refresher.refresh();
 })();
 </script>

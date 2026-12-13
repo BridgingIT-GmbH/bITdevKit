@@ -1673,6 +1673,235 @@
         }
       }
     },
+    "/_bdk/api/notifications": {
+      "get": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.History",
+        "operationId": "_bdk.Notifications.History",
+        "parameters": [
+          {
+            "name": "Type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "State",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/NotificationDeliveryState"
+            }
+          },
+          {
+            "name": "Archive",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Until",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Summary",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Take",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "IncludeTotal",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/_bdk/api/notifications/stats": {
+      "get": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Stats",
+        "operationId": "_bdk.Notifications.Stats",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/_bdk/api/notifications/{id}": {
+      "get": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Details",
+        "operationId": "_bdk.Notifications.Details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Purge",
+        "operationId": "_bdk.Notifications.Purge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/_bdk/api/notifications/{id}/retry": {
+      "post": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Retry",
+        "operationId": "_bdk.Notifications.Retry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/_bdk/api/notifications/{id}/resolve": {
+      "post": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Resolve",
+        "operationId": "_bdk.Notifications.Resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "resolution",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/NotificationResolution"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/_bdk/api/notifications/{id}/archive": {
+      "post": {
+        "tags": [
+          "_bdk.Notifications"
+        ],
+        "summary": "_bdk.Notifications.Archive",
+        "operationId": "_bdk.Notifications.Archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/_bdk/api/system": {
       "get": {
         "tags": [
@@ -2744,13 +2973,40 @@
             ]
           },
           "direction": {
-            "$ref": "#/components/schemas/OrderDirection"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/OrderDirection"
+              }
+            ]
           }
         }
       },
       "IFormFile": {
         "type": "string",
         "format": "binary"
+      },
+      "NotificationDeliveryState": {
+        "enum": [
+          "Pending",
+          "Leased",
+          "Accepted",
+          "PartiallyAccepted",
+          "Failed",
+          "Unknown",
+          "Canceled",
+          "Expired",
+          "Resolved",
+          null
+        ]
+      },
+      "NotificationResolution": {
+        "enum": [
+          "ConfirmedAccepted",
+          "ClosedWithoutResend"
+        ]
       },
       "OrderDirection": {
         "examples": [
@@ -3385,6 +3641,9 @@
     },
     {
       "name": "Core.TodoItem.ChangeHistory"
+    },
+    {
+      "name": "_bdk.Notifications"
     },
     {
       "name": "_bdk.System"

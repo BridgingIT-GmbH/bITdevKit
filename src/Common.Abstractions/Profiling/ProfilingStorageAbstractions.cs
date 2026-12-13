@@ -162,8 +162,8 @@ public sealed record ProfilingWriterLease
     public long Generation { get; init; }
 
     /// <summary>Gets the executing process identity.</summary>
-    /// <example><code>var value = record.NodeId;</code></example>
-    public Guid NodeId { get; init; }
+    /// <example><code>var value = record.RunId;</code></example>
+    public Guid RunId { get; init; }
 
     /// <summary>Gets authoritative expiry UTC.</summary>
     /// <example><code>var value = record.ExpiresUtc;</code></example>
@@ -398,12 +398,15 @@ public interface IProfilingStorageProvider
     /// <summary>Gets explicit backend identity, scope and optional capabilities.</summary>
     /// <example><code>var scope = provider.Capabilities.Scope;</code></example>
     ProfilingProviderCapabilities Capabilities { get; }
+
     /// <summary>Gets the Runtime lifecycle store.</summary>
     /// <example><code>var sessions = await provider.Runtime.ListSessionsAsync();</code></example>
     IRuntimeProfilingStore Runtime { get; }
+
     /// <summary>Gets operation persistence and queries.</summary>
     /// <example><code>var record = await provider.Operations.FindAsync(id, cancellationToken);</code></example>
     IOperationProfilingStore Operations { get; }
+
     /// <summary>Fences queued and remote late writes before clearing selected complete root graphs.</summary>
     /// <example><code>var result = await provider.ClearAsync(new ProfilingClearRequest(), cancellationToken);</code></example>
     Task<IResult<ProfilingClearResult>> ClearAsync(ProfilingClearRequest request, CancellationToken cancellationToken = default);

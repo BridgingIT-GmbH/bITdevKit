@@ -5,7 +5,9 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal static class ProfilingValueValidator
+/// <summary>Validates bounded profiling keys, dimensions, and measurements.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public static class ProfilingValueValidator
 {
     public static bool IsKey(string value, int maximum) =>
         !string.IsNullOrWhiteSpace(value) && value.Length <= maximum && IsUnicode(value);

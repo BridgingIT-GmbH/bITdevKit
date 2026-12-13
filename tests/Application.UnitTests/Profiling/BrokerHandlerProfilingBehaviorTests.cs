@@ -62,12 +62,14 @@ public sealed class BrokerHandlerProfilingBehaviorTests
             }
 
             var restored = new TestQueueMessage { Properties = RoundTrip(message.Properties) };
+
             publishChild = async () =>
             {
                 var child = new TestQueueMessage();
                 await sut.Enqueue(child);
                 childProperties = child.Properties;
             };
+
             using (CorrelationId.BeginScope("worker-correlation"))
             {
                 QueueProcessingResult? result = null;
@@ -102,6 +104,7 @@ public sealed class BrokerHandlerProfilingBehaviorTests
                 await sut.Publish(child);
                 childProperties = child.Properties;
             };
+
             using (CorrelationId.BeginScope("worker-correlation"))
             {
                 bool? result = null;
@@ -135,6 +138,7 @@ public sealed class BrokerHandlerProfilingBehaviorTests
         properties[Constants.CorrelationIdKey].ShouldBeOfType<JsonElement>();
         object message = queue
             ? new TestQueueMessage { Properties = properties }
+
             : new TestMessage(properties);
         var id = Guid.Empty;
         await Handle(
@@ -345,15 +349,17 @@ public sealed class BrokerHandlerProfilingBehaviorTests
     {
         using var services = await Services();
         var profiling = services.GetRequiredService<IOperationProfiler>();
-        var producerNodeId = Guid.NewGuid();
+        var producerRunId = Guid.NewGuid();
         var properties = new Dictionary<string, object>
         {
             [Constants.CorrelationIdKey] = "producer-correlation",
-            ["nodeId"] = producerNodeId,
+            ["runId"] = producerRunId,
             ["secret"] = "private message payload",
         };
+
         object message = queue
             ? new TestQueueMessage { Properties = properties }
+
             : new TestMessage(properties);
         var id = Guid.Empty;
         var calls = 0;
@@ -376,9 +382,9 @@ public sealed class BrokerHandlerProfilingBehaviorTests
         record.CorrelationId.ShouldBe("producer-correlation");
         record.Outcome.ShouldBe(OperationProfilingOutcome.Completed);
         record.Node.ShouldBe(
-            services.GetRequiredService<IProfilingNodeIdentityProvider>().GetNode()
+            services.GetRequiredService<INodeIdentityProvider>().GetCurrent().ToProfilingNode()
         );
-        record.Node.Identity.Id.ShouldNotBe(producerNodeId);
+        record.Node.Identity.Id.ShouldNotBe(producerRunId);
         record.Node.HostName.ShouldNotBeNullOrWhiteSpace();
         record.Node.ProcessId.ShouldBe(Environment.ProcessId);
         record.Node.ProcessStartedUtc.Offset.ShouldBe(TimeSpan.Zero);
@@ -392,10 +398,10 @@ public sealed class BrokerHandlerProfilingBehaviorTests
             .Value.Scalar.ShouldBe(typeof(Handler).FullName);
         record.Dimensions.ShouldNotContain(d => d.Value.Scalar.Contains("private"));
         var queries = services.GetRequiredService<IOperationProfilingQueryService>();
-        var consumer = await queries.QueryAsync(new() { NodeId = record.Node.Identity.Id });
+        var consumer = await queries.QueryAsync(new() { RunId = record.Node.Identity.Id });
         consumer.IsSuccess.ShouldBeTrue();
         consumer.Value.Records.ShouldHaveSingleItem().Id.ShouldBe(id);
-        var producer = await queries.QueryAsync(new() { NodeId = producerNodeId });
+        var producer = await queries.QueryAsync(new() { RunId = producerRunId });
         producer.IsSuccess.ShouldBeTrue();
         producer.Value.Records.ShouldBeEmpty();
         profiling.Current.ShouldBeNull();
@@ -612,8 +618,10 @@ public sealed class BrokerHandlerProfilingBehaviorTests
                 ? new string('x', 129)
                 : new UnprintableValue(),
         };
+
         object message = queue
             ? new TestQueueMessage { Properties = properties }
+
             : new TestMessage(properties);
         var id = Guid.Empty;
         await Handle(
@@ -826,7 +834,7 @@ public sealed class BrokerHandlerProfilingBehaviorTests
         );
         record.Segments.ShouldHaveSingleItem().Key.ShouldBe("Read");
         record.Node.ShouldBe(
-            services.GetRequiredService<IProfilingNodeIdentityProvider>().GetNode()
+            services.GetRequiredService<INodeIdentityProvider>().GetCurrent().ToProfilingNode()
         );
         if (owner is not null)
         {

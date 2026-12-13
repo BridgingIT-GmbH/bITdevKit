@@ -638,6 +638,22 @@ Archiving changes lifecycle membership without rewriting evidence. Removal delet
 
 After an operator-controlled restore, `RotateStoreEpochAsync(expectedEpoch)` changes the durable position epoch through a compare-and-set operation and invalidates prior cursors. Keep the existing audit retention and integrity policies when operating these APIs.
 
+## Metrics
+
+Select native metrics persistence after registering the database owner:
+
+```csharp
+services.AddMetrics(o => o
+	.WithStorage(configuration.GetSection("Metrics:Storage"))
+	.WithLiteDb());
+```
+
+The provider declares only `records` and `state` under the managed `metrics` namespace. Top-level scalar headers and compound-order indexes support exact stream history, owner checkpoints, run/resource catalogs, expiry, and retired-generation cleanup. Values and typed source metadata remain versioned JSON. Queries use native range access and bounded projections rather than enumerating the keyed collection.
+
+Durable queries include retained runs without importing their counters into a new process. Non-additive runtime values stay separate per run. Native Direct-mode LiteDB exposes local-store capabilities only and does not coordinate independent files or provide shared cross-process collection. The global clear action advances a generation before resetting caches and rejects earlier queued writes. Physical deletion proceeds in bounded background batches.
+
+The shared defaults are a ten-second flush, seven-day retention, and five-minute sweep. See [Metrics](features-metrics.md#durable-storage) for setup and failure behavior, and the [storage contract](specs/spec-common-metrics-storage.md) for all resource limits. Metrics persistence does not enable LiteDB usage sampling.
+
 ## Profiling
 
 Select native storage through the existing profiling builder:
@@ -655,7 +671,7 @@ Capture capabilities remain explicit builder choices. `WithLiteDbProvider` repla
 
 The provider persists complete runtime sessions, nodes, participation, context, snapshots, markers, segments, and metric observations. Operation records retain their complete child summaries, typed dimensions, measurements, quality, and failures. The storage codec preserves private identifiers and correlations omitted from response JSON. Returned operation graphs retain immutable collections.
 
-Writer attempts, lease tokens, generation, expiry, and settled completion sequences survive reopening. Admission enforces lease ownership, occurrence and sequence identity, batch budgets, retention, and replay fences. Duplicate admissions return their original publication watermark. Runtime and Operation records preserve shared process-node identity during maintenance.
+Writer attempts, lease tokens, generation, expiry, and settled completion sequences survive reopening. Admission enforces lease ownership, occurrence and sequence identity, batch budgets, retention, and replay fences. Duplicate admissions return their original publication watermark. Runtime and Operation records preserve logical NodeId and exact process RunId during maintenance.
 
 ### Queries, clear, and maintenance
 

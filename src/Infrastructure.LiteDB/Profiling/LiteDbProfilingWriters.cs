@@ -35,7 +35,7 @@ public sealed partial class LiteDbProfilingStorageProvider
             {
                 var lease = registration?.Lease;
                 if (registration is null || registration.AttemptId == Guid.Empty || lease is null || lease.WriterId == Guid.Empty || lease.Token == Guid.Empty || lease.StoreEpoch != epoch
-                    || lease.Generation <= 0 || lease.Generation > generation || lease.NodeId == Guid.Empty || lease.ExpiresUtc.Offset != TimeSpan.Zero || lease.SettledThrough < 0
+                    || lease.Generation <= 0 || lease.Generation > generation || lease.RunId == Guid.Empty || lease.ExpiresUtc.Offset != TimeSpan.Zero || lease.SettledThrough < 0
                     || !identities.Add(lease.WriterId) || !attempts.Add(registration.AttemptId) || !tokens.Add(lease.Token))
                 {
                     throw new ArgumentException("An original writer registration contains invalid persistent state.");
@@ -67,7 +67,7 @@ public sealed partial class LiteDbProfilingStorageProvider
 
             if (this.attempts.TryGetValue(request.AttemptId, out var known) && this.writers.TryGetValue(known, out var previous))
             {
-                return previous.Lease.NodeId == request.Node.Identity.Id && previous.Lease.ExpiresUtc > utc && !previous.Retired
+                return previous.Lease.RunId == request.Node.Identity.Id && previous.Lease.ExpiresUtc > utc && !previous.Retired
                     ? Result<ProfilingWriterLease>.Success(previous.Lease)
                     : Result<ProfilingWriterLease>.Failure(new ProfilingUnavailableError("The original writer attempt is no longer active."));
             }
@@ -81,8 +81,9 @@ public sealed partial class LiteDbProfilingStorageProvider
             var lease = new ProfilingWriterLease
             {
                 WriterId = Guid.NewGuid(), Token = Guid.NewGuid(), StoreEpoch = epoch, Generation = checked(++this.Generation),
-                NodeId = request.Node.Identity.Id, ExpiresUtc = utc.Add(request.LeaseDuration),
+                RunId = request.Node.Identity.Id, ExpiresUtc = utc.Add(request.LeaseDuration),
             };
+
             this.writers.Add(lease.WriterId, new Writer(request.AttemptId, lease));
             this.attempts.Add(request.AttemptId, lease.WriterId);
             return Result<ProfilingWriterLease>.Success(lease);
@@ -92,7 +93,7 @@ public sealed partial class LiteDbProfilingStorageProvider
         {
             if (lease is null || lease.StoreEpoch != epoch || !this.writers.TryGetValue(lease.WriterId, out var writer)
                 || writer.Retired || writer.Lease.ExpiresUtc <= utc || writer.Lease.Token != lease.Token
-                || writer.Lease.Generation != lease.Generation || writer.Lease.NodeId != lease.NodeId)
+                || writer.Lease.Generation != lease.Generation || writer.Lease.RunId != lease.RunId)
             {
                 return null;
             }
@@ -114,6 +115,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 SettledThrough = Math.Max(writer.Lease.SettledThrough, request.SettledThrough),
                 ExpiresUtc = utc.Add(request.LeaseDuration),
             };
+
             return new() { Active = true, Lease = writer.Lease, PendingClears = pending };
         }
 
@@ -136,7 +138,7 @@ public sealed partial class LiteDbProfilingStorageProvider
         public bool ReplayProtected(ProfilingWriteEnvelope envelope, DateTimeOffset utc) =>
             this.Find(envelope.Lease, utc) is { } writer && envelope.CompletionSequence > writer.Lease.SettledThrough;
 
-        public bool ReferencesNode(Guid id, DateTimeOffset utc) => this.writers.Values.Any(writer => !writer.Retired && writer.Lease.ExpiresUtc > utc && writer.Lease.NodeId == id);
+        public bool ReferencesNode(Guid id, DateTimeOffset utc) => this.writers.Values.Any(writer => !writer.Retired && writer.Lease.ExpiresUtc > utc && writer.Lease.RunId == id);
 
         public void Prune(DateTimeOffset utc)
         {
@@ -144,7 +146,7 @@ public sealed partial class LiteDbProfilingStorageProvider
             {
                 this.writers.Remove(writer.Lease.WriterId);
                 this.attempts.Remove(writer.AttemptId);
-                released?.Invoke(writer.Lease.NodeId);
+                released?.Invoke(writer.Lease.RunId);
             }
         }
 

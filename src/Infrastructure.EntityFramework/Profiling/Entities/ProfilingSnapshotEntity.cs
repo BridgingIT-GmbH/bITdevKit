@@ -13,8 +13,8 @@ using Microsoft.EntityFrameworkCore;
 /// <example><code>public DbSet&lt;RuntimeProfilingSnapshotEntity&gt; ProfilingSnapshots { get; set; }</code></example>
 [Table("__Profiling_RuntimeSnapshots")]
 [Index(nameof(Key), IsUnique = true)]
-[Index(nameof(SessionId), nameof(NodeId), nameof(Sequence), IsUnique = true)]
-[Index(nameof(SessionId), nameof(NodeId), nameof(TimestampUtc))]
+[Index(nameof(SessionId), nameof(RunId), nameof(Sequence), IsUnique = true)]
+[Index(nameof(SessionId), nameof(RunId), nameof(TimestampUtc))]
 public sealed class RuntimeProfilingSnapshotEntity
 {
     private DateTimeOffset timestampUtc;
@@ -30,8 +30,9 @@ public sealed class RuntimeProfilingSnapshotEntity
     /// <summary>Gets or sets the session identifier.</summary>
     public Guid SessionId { get; set; }
 
-    /// <summary>Gets or sets the node identifier.</summary>
-    public Guid NodeId { get; set; }
+    /// <summary>Gets or sets the exact process-run identifier.</summary>
+    /// <example><code>var runId = entity.RunId;</code></example>
+    public Guid RunId { get; set; }
 
     /// <summary>Gets or sets the capture timestamp.</summary>
     [Required]
@@ -244,7 +245,7 @@ public sealed class RuntimeProfilingSnapshotEntity
 
     /// <summary>Gets or sets the producing node.</summary>
     [Required]
-    [ForeignKey(nameof(NodeId))]
+    [ForeignKey(nameof(RunId))]
     [DeleteBehavior(DeleteBehavior.Restrict)]
     public ProfilingNodeEntity Node { get; set; }
 }

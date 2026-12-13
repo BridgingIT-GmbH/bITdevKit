@@ -1,0 +1,26 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Common
+@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.WebUtilities
+@inherits RazorSlice
+@{
+    var input = HttpContext.Request.Query;
+    var origin = input["origin"].FirstOrDefault();
+    string back = null;
+    if (origin != null && input["origin"].Count == 1 && input["originView"].Count <= 1)
+    {
+        try
+        {
+            var path = DashboardIncidentLinks.BuildReturn(HttpContext, origin, input["originView"].FirstOrDefault());
+            if (path != null && DashboardIncidentLinks.ReturnQuery(input) is { } query)
+            {
+                back = path + "?" + query;
+            }
+        }
+        catch (ArgumentException) { back = null; }
+    }
+}
+@if (back != null)
+{
+    <a class="btn btn-link btn-sm px-0 mb-1" href="@back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to metrics</a>
+}

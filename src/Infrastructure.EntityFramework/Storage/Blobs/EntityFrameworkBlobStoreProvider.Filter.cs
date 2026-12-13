@@ -38,7 +38,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext>
                 .Select(blob => new
                 {
                     blob.NameHash,
-                    Info = new BlobInfoProjection(blob.Container, blob.Name, blob.Length, blob.ContentTypeMimeType, blob.ContentHash,
+                    Info = new BlobInfoProjection(blob.OriginalLength, blob.Container, blob.Name, blob.Length, blob.ContentTypeMimeType, blob.ContentHash,
                         blob.ETag, blob.CreatedAt, blob.LastModifiedAt, blob.ExpiresAt, blob.PropertiesJson, blob.TransformMetadataJson, blob.DimensionsJson)
                 }).ToListAsync(cancellationToken).ConfigureAwait(false);
 

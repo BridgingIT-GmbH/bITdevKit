@@ -27,11 +27,13 @@ public abstract partial class ProfilingStorageContractTestsBase
         }
 
         var query = h.Query() with { View = view, PageSize = 1 };
+
         var seen = new HashSet<Guid>();
         ProfilingQueryBoundary boundary = null;
         foreach (var size in new[] { 1, 2, 500, 100 })
         {
             query = query with { PageSize = size };
+
             var page = await h.Store.GroupAsync(query);
             page.IsSuccess.ShouldBeTrue();
             page.Value.TotalOperationCount.ShouldBe(603);
@@ -59,9 +61,12 @@ public abstract partial class ProfilingStorageContractTestsBase
         (await h.Store.AppendAsync([h.Envelope(original, 1)])).IsSuccess.ShouldBeTrue();
         h.Clock.Advance(TimeSpan.FromSeconds(1));
         var query = h.Query() with { View = OperationProfilingView.Recent, Key = "Report", ToUtc = null, PageSize = 1 };
+
         var initial = (await h.Store.GroupAsync(query)).Value;
         var delayed = original with { Id = Guid.NewGuid(), StartedUtc = original.StartedUtc.AddMinutes(-1), CompletedUtc = original.CompletedUtc.AddMinutes(-1) };
+
         var sameTime = original with { Id = Guid.NewGuid() };
+
         (await h.Store.AppendAsync([h.Envelope(delayed, 2), h.Envelope(sameTime, 3), h.Envelope(h.Record("Other"), 4)])).IsSuccess.ShouldBeTrue();
         h.Clock.Advance(TimeSpan.FromSeconds(1));
         var tail = query with { AfterCommitWatermark = initial.Boundary.CommitWatermark };
@@ -137,6 +142,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         var end = h.Clock.GetUtcNow().AddHours(-1);
         OperationProfilingRecord At(DateTimeOffset time) => h.Record() with { StartedUtc = time.AddMilliseconds(-10), CompletedUtc = time };
+
         var selected = At(end.AddMinutes(-1));
         (await h.Store.AppendAsync([h.Envelope(selected, 1), h.Envelope(At(end.AddMinutes(-16)), 2), h.Envelope(At(end), 3)])).IsSuccess.ShouldBeTrue();
 
@@ -175,9 +181,11 @@ public abstract partial class ProfilingStorageContractTestsBase
     {
         var h = await this.CreateAsync();
         var keys = new[] { "catalog:load", "CATALOG:list", "other", "quote'_%:load", "caf\u00e9:load", "\u4101B" };
+
         (await h.Store.AppendAsync(keys.Select((key, index) => h.Envelope(h.Record(key), index + 1)).ToArray())).IsSuccess.ShouldBeTrue();
 
         var query = h.Query() with { KeyContains = "ALOG:", PageSize = 1 };
+
         var first = await h.Store.QueryAsync(query);
         first.IsSuccess.ShouldBeTrue();
         first.Value.Records.Count.ShouldBe(1);
@@ -213,11 +221,12 @@ public abstract partial class ProfilingStorageContractTestsBase
     public async Task Groups_NodeFilter_ReturnsAllContributingNodesWithinPublicationBoundary(OperationProfilingView view)
     {
         var h = await this.CreateAsync();
-        var otherNode = h.Node with { Identity = new(Guid.NewGuid(), "zzzzzzzz"), HostName = "other-node", Correlation = null };
+        var otherNode = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.ParseExact("c129db8be8904b40ac21c9cf5d9f5c0e", "N")), HostName = "other-node", Correlation = null };
+
         var otherLease = await h.Store.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = otherNode });
         otherLease.IsSuccess.ShouldBeTrue();
         (await h.Store.AppendAsync([h.Envelope(h.Record(), 1), h.Envelope(h.Record() with { Node = otherNode }, 1, otherLease.Value)])).IsSuccess.ShouldBeTrue();
-        var query = h.Query() with { View = view, PageSize = 1, NodeId = h.Node.Identity.Id };
+        var query = h.Query() with { View = view, PageSize = 1, RunId = h.Node.Identity.Id };
 
         var page = await h.Store.GroupAsync(query);
 
@@ -226,9 +235,10 @@ public abstract partial class ProfilingStorageContractTestsBase
         page.Value.Nodes.Select(node => node.Identity.Id).Order().ShouldBe(new[] { h.Node.Identity.Id, otherNode.Identity.Id }.Order());
         page.Value.NodesTruncated.ShouldBeFalse();
         (await h.Store.AppendAsync([h.Envelope(h.Record("Other") with { Node = otherNode }, 2, otherLease.Value)])).IsSuccess.ShouldBeTrue();
-        var absent = await h.Store.GroupAsync(query with { Key = "Other", NodeId = null });
+        var absent = await h.Store.GroupAsync(query with { Key = "Other", RunId = null });
         absent.Value.Nodes.Select(node => node.Identity.Id).ShouldBe([otherNode.Identity.Id]);
-        var lateNode = h.Node with { Identity = new(Guid.NewGuid(), "xxxxxxxx"), HostName = "late-node", Correlation = null };
+        var lateNode = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.ParseExact("4cf0c1012276f46af31e44d2fbb03ae7", "N")), HostName = "late-node", Correlation = null };
+
         var lateLease = await h.Store.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = lateNode });
         (await h.Store.AppendAsync([h.Envelope(h.Record() with { Node = lateNode }, 1, lateLease.Value)])).IsSuccess.ShouldBeTrue();
         (await h.Store.GroupAsync(query)).Value.Nodes.Count.ShouldBe(3);
@@ -245,7 +255,8 @@ public abstract partial class ProfilingStorageContractTestsBase
         var options = new ProfilingOptions();
         options.Queries.MaximumNodeChoices = 1;
         var h = await this.CreateAsync(options);
-        var otherNode = h.Node with { Identity = new(Guid.NewGuid(), "yyyyyyyy"), HostName = "other-node", Correlation = null };
+        var otherNode = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.ParseExact("e8172d9cdbd45be38f3ae1a952ce2fdf", "N")), HostName = "other-node", Correlation = null };
+
         var lease = await h.Store.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = otherNode });
         (await h.Store.AppendAsync([h.Envelope(h.Record(), 1), h.Envelope(h.Record() with { Node = otherNode }, 1, lease.Value)])).IsSuccess.ShouldBeTrue();
 
@@ -269,8 +280,10 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         await h.Store.AppendAsync([h.Envelope(h.Record(), 1), h.Envelope(h.Record(), 2)]);
         var query = h.Query() with { PageSize = 1 };
+
         var page = await h.Store.QueryAsync(query);
         var next = query with { Cursor = page.Value.NextCursor };
+
         switch (change)
         {
             case "key": next = next with { Key = "other" }; break;
@@ -295,6 +308,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         await h.Store.AppendAsync([h.Envelope(h.Record() with { CompletedUtc = h.Clock.GetUtcNow().AddSeconds(-1) }, 1), h.Envelope(h.Record() with { CompletedUtc = h.Clock.GetUtcNow().AddSeconds(-2) }, 2)]);
         var query = new OperationProfilingQuery { PageSize = 1 };
+
         var page = await h.Store.QueryAsync(query);
         h.Clock.Advance(TimeSpan.FromMinutes(1));
 
@@ -317,12 +331,14 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var ids = new[] { Guid.Parse("ffffffff-0000-0000-0000-000000000000"), Guid.Parse("00000001-ffff-ffff-ffff-ffffffffffff"), Guid.Parse("00000000-0000-0000-0000-000000000001") };
+
         for (var index = 0; index < ids.Length; index++)
         {
             await h.Store.AppendAsync([h.Envelope(h.Record() with { Id = ids[index] }, index + 1)]);
         }
 
         var query = h.Query() with { View = view, PageSize = 1 };
+
         var actual = new List<Guid>();
 
         // Act
@@ -351,8 +367,11 @@ public abstract partial class ProfilingStorageContractTestsBase
         var parentA = Summary(record, ["Load"]);
         var parentB = Summary(record, ["Save"]);
         var load = Summary(record, ["Load", "Read"]) with { Dimensions = [SegmentDimension("source", "sql")] };
+
         var save = Summary(record, ["Save", "Read"]) with { Dimensions = [SegmentDimension("source", "cache")] };
+
         record = record with { Segments = [parentA, parentB, load, save] };
+
         await h.Store.AppendAsync([h.Envelope(record, 1)]);
         ProfilingValue.TryCreate("cache", out var cache);
         ProfilingValue.TryCreate("sql", out var sql);
@@ -375,8 +394,10 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         var absent = h.Record();
         var empty = h.Record() with { Dimensions = [Dimension("label", "")] };
+
         var mixed = h.Record();
         mixed = mixed with { Segments = [Summary(mixed, ["Read"]) with { Dimensions = [new() { Key = "label", Mixed = true, SampleCount = 2 }] }] };
+
         await h.Store.AppendAsync([h.Envelope(absent, 1), h.Envelope(empty, 2), h.Envelope(mixed, 3)]);
 
         // Act
@@ -399,9 +420,11 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var values = new object[] { 1L, 1m, 1d, "1", "", null };
+
         for (var index = 0; index < values.Length; index++)
         {
             var record = h.Record() with { Dimensions = values[index] is null ? [] : [Dimension("workload", values[index])] };
+
             await h.Store.AppendAsync([h.Envelope(record, index + 1)]);
         }
 
@@ -421,6 +444,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var http = h.Record() with { Kind = "HttpRequest", Http = new() { Method = "GET", Path = "/reports/1", Route = "/reports/{id}", StatusCode = 201, ApplicationRequestId = "request-1", SamplingStrategyKey = "All", SamplingConfigurationKey = "default" } };
+
         var service = h.Record();
         await h.Store.AppendAsync([h.Envelope(http, 1), h.Envelope(service, 2)]);
 
@@ -441,7 +465,9 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         var noParent = h.Record();
         noParent = noParent with { Segments = [Summary(noParent, ["Load", "Read"])] };
+
         var http = h.Record() with { Http = new() { ResponseBytes = -1 } };
+
         var duplicate = h.Record() with { Dimensions = [Dimension("Key", 1), Dimension("key", 2)] };
 
         // Act
@@ -454,7 +480,7 @@ public abstract partial class ProfilingStorageContractTestsBase
 
     protected static ProfilingSegmentSummary Summary(OperationProfilingRecord root, string[] path) => new()
     {
-        OperationId = root.Id, NodeId = root.NodeId, Key = path[^1], Path = new(path), ParentPath = path.Length > 1 ? new(path[..^1]) : null,
+        OperationId = root.Id, RunId = root.RunId, Key = path[^1], Path = new(path), ParentPath = path.Length > 1 ? new(path[..^1]) : null,
         Statistics = new() { Count = 1, TotalDuration = TimeSpan.FromMilliseconds(1), TotalSelfDuration = TimeSpan.FromMilliseconds(1), MinimumDuration = TimeSpan.FromMilliseconds(1), MaximumDuration = TimeSpan.FromMilliseconds(1) },
         Outcomes = [new() { Outcome = ProfilingSegmentOutcome.Completed, Statistics = new() { Count = 1, TotalDuration = TimeSpan.FromMilliseconds(1), TotalSelfDuration = TimeSpan.FromMilliseconds(1), MinimumDuration = TimeSpan.FromMilliseconds(1), MaximumDuration = TimeSpan.FromMilliseconds(1) } }],
     };

@@ -21,4 +21,7 @@ public static class DocumentStorageDashboardRoutes
     public static string Download(DashboardEndpointsOptions options) => DashboardPath.Combine(options?.GroupPath, DownloadPath);
     /// <summary>Builds the mutation action base route.</summary>
     public static string Actions(DashboardEndpointsOptions options) => DashboardPath.Combine(options?.GroupPath, ActionsPath);
+    /// <summary>Builds the cached Usage page route under the configured dashboard prefix.</summary>
+    /// <example><code>var path = DocumentStorageDashboardRoutes.Usage(options);</code></example>
+    public static string Usage(DashboardEndpointsOptions options) => DashboardPath.Combine(options?.GroupPath, "/storage/documents/usage");
 }

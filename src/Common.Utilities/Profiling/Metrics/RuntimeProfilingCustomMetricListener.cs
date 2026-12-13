@@ -13,7 +13,7 @@ using Microsoft.Extensions.Hosting;
 /// Captures bounded observations from the existing DevKit meter during local profiling collection.
 /// </summary>
 /// <remarks>
-/// The listener introduces no application-facing metric API. Measurements with tags are rejected
+/// The listener introduces no application-facing metric API. Only matching node/run identity tags are admitted; arbitrary dimensions are rejected
 /// to avoid high-cardinality persistence, and each session accepts a fixed maximum of stable
 /// instrument identifiers.
 /// </remarks>
@@ -100,6 +100,7 @@ public sealed class RuntimeProfilingCustomMetricListener : IHostedService, IDisp
                 }
             },
         };
+
         this.listener.SetMeasurementEventCallback<long>(
             (instrument, measurement, tags, _) => this.OnMeasurement(instrument, measurement, tags)
         );
@@ -184,15 +185,20 @@ public sealed class RuntimeProfilingCustomMetricListener : IHostedService, IDisp
     {
         try
         {
+            var active = this.activeSessionContext.Current;
+            if (active is null) return;
             if (!tags.IsEmpty)
             {
-                return;
-            }
+                if (tags.Length != 2) return;
+                var nodeMatches = false; var runMatches = false;
+                foreach (var tag in tags)
+                {
+                    if (tag.Key == "node_id") nodeMatches = tag.Value as string == active.Node.NodeId;
+                    else if (tag.Key == "run_id") runMatches = tag.Value as string == active.Node.RunId.ToString("N");
+                    else return;
+                }
 
-            var active = this.activeSessionContext.Current;
-            if (active is null)
-            {
-                return;
+                if (!nodeMatches || !runMatches) return;
             }
 
             var now = this.timeProvider.GetUtcNow();
@@ -231,7 +237,7 @@ public sealed class RuntimeProfilingCustomMetricListener : IHostedService, IDisp
             Guid? segmentId =
                 ambient is not null
                 && ambient.SessionId == active.Session.Identity.Id
-                && ambient.NodeId == active.Node.Identity.Id
+                && ambient.RunId == active.Node.Identity.Id
                     ? ambient.SegmentId
                     : null;
             this.queue.Writer.TryWrite(
@@ -241,8 +247,8 @@ public sealed class RuntimeProfilingCustomMetricListener : IHostedService, IDisp
                         Id = Guid.NewGuid(),
                         SessionId = active.Session.Identity.Id,
                         SessionKey = active.Session.Identity.Key,
-                        NodeId = active.Node.Identity.Id,
-                        NodeKey = active.Node.Identity.Key,
+                        RunId = active.Node.Identity.Id,
+                        RunKey = active.Node.Identity.Key,
                         SegmentId = segmentId,
                         MetricIdentifier = instrument.Name,
                         Kind = kind.Value,

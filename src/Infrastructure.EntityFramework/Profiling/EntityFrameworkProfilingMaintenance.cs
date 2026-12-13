@@ -352,13 +352,13 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
 
     private static async Task PruneNodesAsync(TContext context, int maximum, CancellationToken token)
     {
-        var unused = await context.Set<ProfilingNodeEntity>().Where(node => !context.Set<OperationProfilingEntity>().Any(root => root.NodeId == node.Id)
-            && !context.Set<ProfilingWriterEntity>().Any(writer => writer.NodeId == node.Id)
-            && !context.Set<RuntimeProfilingParticipationEntity>().Any(participation => participation.NodeId == node.Id)
-            && !context.Set<RuntimeProfilingSnapshotEntity>().Any(snapshot => snapshot.NodeId == node.Id)
-            && !context.Set<RuntimeProfilingMetricObservationEntity>().Any(observation => observation.NodeId == node.Id)
-            && !context.Set<RuntimeProfilingSessionEntity>().Any(session => session.RuntimeContexts.Any(runtime => runtime.NodeId == node.Id)
-                || session.Markers.Any(marker => marker.NodeId == node.Id) || session.Segments.Any(segment => segment.NodeId == node.Id)))
+        var unused = await context.Set<ProfilingNodeEntity>().Where(node => !context.Set<OperationProfilingEntity>().Any(root => root.RunId == node.Id)
+            && !context.Set<ProfilingWriterEntity>().Any(writer => writer.RunId == node.Id)
+            && !context.Set<RuntimeProfilingParticipationEntity>().Any(participation => participation.RunId == node.Id)
+            && !context.Set<RuntimeProfilingSnapshotEntity>().Any(snapshot => snapshot.RunId == node.Id)
+            && !context.Set<RuntimeProfilingMetricObservationEntity>().Any(observation => observation.RunId == node.Id)
+            && !context.Set<RuntimeProfilingSessionEntity>().Any(session => session.RuntimeContexts.Any(runtime => runtime.RunId == node.Id)
+                || session.Markers.Any(marker => marker.RunId == node.Id) || session.Segments.Any(segment => segment.RunId == node.Id)))
             .Select(node => node.Id).Take(maximum).ToArrayAsync(token).ConfigureAwait(false);
         if (unused.Length > 0)
         {

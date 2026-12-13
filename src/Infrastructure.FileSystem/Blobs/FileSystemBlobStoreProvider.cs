@@ -92,6 +92,7 @@ public sealed class FileSystemBlobStoreProvider : IBlobStoreProvider, IBlobStore
 
             var info = new StoredBlobInfo
             {
+                OriginalLength = upload.OriginalLength ?? staged.Length,
                 Key = upload.Key,
                 Length = staged.Length,
                 ContentHash = staged.Hash,
@@ -212,7 +213,7 @@ public sealed class FileSystemBlobStoreProvider : IBlobStoreProvider, IBlobStore
             {
                 Key = current.Blob.Key,
                 Length = current.Length,
-                ContentHash = current.Blob.ContentHash,
+                OriginalLength = current.Blob.OriginalLength, ContentHash = current.Blob.ContentHash,
                 ContentType = update.ContentType,
                 ETag = Guid.NewGuid().ToString("N"),
                 CreatedAt = current.Blob.CreatedAt,

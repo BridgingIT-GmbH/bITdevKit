@@ -42,7 +42,7 @@ public partial class EntityFrameworkDocumentStoreProvider<TContext>
                     PartitionKeyHash = document.PartitionKeyHash,
                     RowKeyHash = document.RowKeyHash,
                     ConcurrencyVersion = document.ConcurrencyVersion,
-                    ContentHash = document.ContentHash,
+                    ContentLength = document.ContentLength, StoredContentLength = document.StoredContentLength, ContentHash = document.ContentHash,
                     CreatedDate = document.CreatedDate,
                     UpdatedDate = document.UpdatedDate,
                     ExpiresAtUnixMilliseconds = document.ExpiresAtUnixMilliseconds,

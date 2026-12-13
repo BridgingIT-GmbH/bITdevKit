@@ -24,7 +24,7 @@
         <div class="col-md-3"><label class="form-label small" for="insights-kind">Kind</label><select id="insights-kind" name="kind" class="form-select form-select-sm"><option value="">All kinds</option>@foreach(var kind in kinds) { <option value="@kind">@BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.OperationProfilingViewModelBuilder.KindLabel(kind)</option> }</select></div>
         <div class="col-md-4"><label class="form-label small" for="operation-from">From UTC</label><div class="input-group input-group-sm">@(await RenderPartialAsync<DateRange, DashboardDateRangeModel>(new("operation-from", "operation-to")))<input id="operation-from" name="fromUtc" type="datetime-local" step="60" class="form-control form-control-sm" /></div></div>
         <div class="col-md-4"><label class="form-label small" for="operation-to">To UTC</label><input id="operation-to" name="toUtc" type="datetime-local" step="60" class="form-control form-control-sm" /></div>
-        <div class="col-md-4"><label class="form-label small" for="operation-node">Node</label><select id="operation-node" name="nodeId" class="form-select form-select-sm"><option value="">All nodes</option></select></div>
+        <div class="col-md-4"><label class="form-label small" for="operation-node">Node</label><select id="operation-node" name="runId" class="form-select form-select-sm"><option value="">All nodes</option></select></div>
         <div class="col-12 d-flex justify-content-end gap-2">@(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new(ResetId: "insights-reset")))</div>
     </div>
 </form>

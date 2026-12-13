@@ -152,8 +152,8 @@ public class ProfilingControlServiceTests
         )
             .Value
             .Session;
-        var expected = await CreateNodeAsync(store, "node-a");
-        var adHoc = await CreateNodeAsync(store, "node-b");
+        var expected = await CreateRunAsync(store, "node-a");
+        var adHoc = await CreateRunAsync(store, "node-b");
         await store.UpsertParticipationAsync(
             CreateParticipation(
                 session,
@@ -387,9 +387,9 @@ public class ProfilingControlServiceTests
         foreach (var registration in registrations)
         {
             var correlation = new RuntimeProfilingNodeCorrelation(registration.NodeIdentity, registration.ProcessStartedUtc);
-            store.GetOrCreateNodeAsync(correlation, new ProfilingNode
+            store.GetOrCreateRunAsync(correlation, new ProfilingNode
             {
-                Identity = ProfilingIdentityFactory.CreateNode(), Correlation = correlation,
+                Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()), Correlation = correlation,
                 HostName = "test", ProcessId = 1
             }).GetAwaiter().GetResult();
         }
@@ -401,13 +401,14 @@ public class ProfilingControlServiceTests
         {
             Targets = registrations,
         };
+
         return new(
             new(
                 options,
                 time,
                 store,
                 broadcasts,
-                new RuntimeProfilingNodeRegistrationAdapter(store, new ProfilingNodeIdentityProvider()),
+                new RuntimeProfilingNodeRegistrationAdapter(store, new TestNodeIdentityProvider()),
                 broadcastingOptions
             ),
             store,
@@ -441,16 +442,16 @@ public class ProfilingControlServiceTests
             Duration = TimeSpan.FromMinutes(1),
         };
 
-    private static async Task<ProfilingNode> CreateNodeAsync(
+    private static async Task<ProfilingNode> CreateRunAsync(
         IRuntimeProfilingStore store,
         string identity
     ) =>
         (
-            await store.GetOrCreateNodeAsync(
+            await store.GetOrCreateRunAsync(
                 new(identity, StartUtc),
                 new()
                 {
-                    Identity = ProfilingIdentityFactory.CreateNode(),
+                    Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
                     Correlation = new(identity, StartUtc),
                     HostName = "test",
                     ProcessId = 1,
@@ -468,8 +469,8 @@ public class ProfilingControlServiceTests
         {
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             Role = role,
             State = state,
             JoinedUtc = StartUtc,
@@ -628,11 +629,11 @@ public class ProfilingControlServiceTests
                 cancellationToken
             );
 
-        public Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+        public Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
             RuntimeProfilingNodeCorrelation correlation,
             ProfilingNode proposedNode,
             CancellationToken cancellationToken = default
-        ) => this.inner.GetOrCreateNodeAsync(correlation, proposedNode, cancellationToken);
+        ) => this.inner.GetOrCreateRunAsync(correlation, proposedNode, cancellationToken);
 
         public Task<IResult<RuntimeProfilingNodeParticipation>> UpsertParticipationAsync(
             RuntimeProfilingNodeParticipation participation,

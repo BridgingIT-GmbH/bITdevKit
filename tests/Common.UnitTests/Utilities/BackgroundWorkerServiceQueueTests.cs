@@ -302,7 +302,7 @@ public class BackgroundWorkerServiceQueueTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Meter.Name == Metrics.MeterName && instrument.Name.StartsWith("bdk.background.worker.", StringComparison.Ordinal))
+            if (instrument.Meter.Name == Metrics.MeterName && instrument.Name.StartsWith("bdk_background_worker_", StringComparison.Ordinal))
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }
@@ -352,14 +352,14 @@ public class BackgroundWorkerServiceQueueTests
         sut.GetWorkStatus(active.RequestId).Outcome.ShouldBe(BackgroundWorkOutcome.TimedOut);
         sut.GetWorkStatus(pending.RequestId).Outcome.ShouldBe(BackgroundWorkOutcome.Expired);
         sut.GetStatus().LastWorkOutcome.ShouldBe(BackgroundWorkOutcome.TimedOut);
-        await WaitUntilAsync(() => measurements.Contains(("bdk.background.worker.completed", "expired")));
-        measurements.Count(item => item == ("bdk.background.worker.completed", "timedout")).ShouldBe(1);
-        measurements.Count(item => item == ("bdk.background.worker.completed", "expired")).ShouldBe(1);
-        measurements.Count(item => item.Name == "bdk.background.worker.duration").ShouldBe(1);
-        measurements.Count(item => item.Name == "bdk.background.worker.queue.wait").ShouldBe(1);
-        gauges.ShouldContain(("bdk.background.worker.active", 1));
-        gauges.ShouldContain(("bdk.background.worker.queue.depth", 1));
-        gauges.ShouldContain(("bdk.background.worker.queue.capacity", 2));
+        await WaitUntilAsync(() => measurements.Contains(("bdk_background_worker_completed", "expired")));
+        measurements.Count(item => item == ("bdk_background_worker_completed", "timedout")).ShouldBe(1);
+        measurements.Count(item => item == ("bdk_background_worker_completed", "expired")).ShouldBe(1);
+        measurements.Count(item => item.Name == "bdk_background_worker_duration").ShouldBe(1);
+        measurements.Count(item => item.Name == "bdk_background_worker_queue_wait").ShouldBe(1);
+        gauges.ShouldContain(("bdk_background_worker_active", 1));
+        gauges.ShouldContain(("bdk_background_worker_queue_depth", 1));
+        gauges.ShouldContain(("bdk_background_worker_queue_capacity", 2));
         await sut.StopAsync(default);
         sut.Dispose();
         gauges.Clear();
@@ -646,7 +646,7 @@ public class BackgroundWorkerServiceQueueTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Meter.Name == Metrics.MeterName && instrument.Name == "bdk.background.worker.completed")
+            if (instrument.Meter.Name == Metrics.MeterName && instrument.Name == "bdk_background_worker_completed")
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }

@@ -75,5 +75,6 @@
 
   <ItemGroup>
     <Compile Include="../Shared/Storage/DocumentStoreConcurrencyContractTests.cs" Link="Storage/DocumentStoreConcurrencyContractTests.cs" />
+    <Compile Include="../Shared/Storage/StorageSizeMetadataContractTests.cs" Link="Storage/StorageSizeMetadataContractTests.cs" />
   </ItemGroup>
 </Project>

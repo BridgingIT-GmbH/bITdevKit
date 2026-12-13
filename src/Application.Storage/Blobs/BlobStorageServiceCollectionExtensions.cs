@@ -44,7 +44,9 @@ public static partial class ServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
 
         var options = new BlobStorageOptions();
+        configuration?.GetSection("BlobStorage:UsageCollection").Bind(options.UsageCollection);
         configure?.Invoke(options);
+        _ = options.UsageCollection.Snapshot();
 
         if (options.PayloadTypes.Count > 0)
         {
@@ -72,6 +74,8 @@ public static partial class ServiceCollectionExtensions
         services.TryAddBlobStorageMcpHandler();
         services.TryAddSingleton(TimeProvider.System);
         services.AddBackgroundWorker<BlobStorageMaintenanceService, IBlobStorageMaintenanceQueue>();
+        services.AddStorageUsageSnapshots();
+        services.AddBackgroundWorker<BlobStorageUsageCollectionService, BlobStorageUsageCollectionService>();
 
         return new BlobStorageBuilderContext(services, options, configuration);
     }

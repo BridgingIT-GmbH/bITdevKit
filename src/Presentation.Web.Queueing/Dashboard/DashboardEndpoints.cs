@@ -30,10 +30,14 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
 
     internal static readonly IReadOnlyList<DashboardWorkloadChart> DiagnosticsCharts =
     [
-        new("Enqueue rate", "messages/s", [new("queueing_enqueue", "Attempts"), new("queueing_enqueue.completed", "Succeeded")]),
-        new("Handler execution rate", "handler calls/s", [new("queueing_handle", "Attempts"), new("queueing_handle.completed", "Succeeded")]),
-        new("Failure rates", "operations/s", [new("queueing_enqueue_failure", "Enqueue failures"), new("queueing_handle_failure", "Handler failures")]),
-        new("Operation latency", "ms", [new("queueing_enqueue_duration", "Enqueue mean", true), new("queueing_handle_duration", "Handler mean", true)]),
+        new("Enqueue rate", "messages/s", [new("bdk_queueing_enqueue", "Attempts"), new("bdk_queueing_enqueue_completed", "Succeeded")])
+            { Description = "Enqueue attempts and successful enqueues per second. Processing can occur later." },
+        new("Handler execution rate", "handler calls/s", [new("bdk_queueing_handle", "Attempts"), new("bdk_queueing_handle_completed", "Succeeded")])
+            { Description = "Handler attempts and successful returns per second. Retries contribute additional attempts." },
+        new("Failure rates", "operations/s", [new("bdk_queueing_enqueue_failure", "Enqueue failures"), new("bdk_queueing_handle_failure", "Handler failures")])
+            { Description = "Failed enqueues and failed handler calls per second. A message can enter the queue successfully and fail during handling." },
+        new("Operation latency", "ms", [new("bdk_queueing_enqueue_duration", "Enqueue mean", true), new("bdk_queueing_handle_duration", "Handler mean", true)])
+            { Description = "Mean time per enqueue and per handler call during each sample interval." },
     ];
 
     /// <inheritdoc />
@@ -69,11 +73,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Dashboard Queueing Content",
             "Shows the refreshable queueing dashboard content fragment.");
 
-        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series));
+        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series), timeProvider: app.ServiceProvider.GetService<TimeProvider>(), feature: "queueing", control: app.ServiceProvider.GetService<IMetricsControl>(), metricsAvailable: app.ServiceProvider.GetService<IMetricsService>() is not null);
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metricHistory);
+        app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricHistory.Dispose);
-        group.MapGet(QueueingRealtimeDataPath, (HttpContext context) => Results.Json(metricHistory.Snapshot(
-            context.RequestServices.GetService<IMetricsService>() is not null &&
-            context.RequestServices.GetService<MetricsOptions>()?.Enabled != false)))
+        group.MapGet(QueueingRealtimeDataPath, (Delegate)((HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "diagnostics_queueing")))
             .WithName("_bdk.Dashboard.Queueing.RealtimeData").WithSummary("Measured queueing throughput and latency").ExcludeFromDescription();
 
         if (IsAliveEnabled(app))

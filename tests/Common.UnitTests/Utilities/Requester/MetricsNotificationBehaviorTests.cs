@@ -19,12 +19,12 @@ public class MetricsNotificationBehaviorTests
             CancellationToken.None);
 
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("notifier_publish").ShouldBe(1);
-        recorder.CounterSum("notifier_publish_testnotification").ShouldBe(1);
-        recorder.CounterSum("notifier_publish_current").ShouldBe(0);
-        recorder.CounterSum("notifier_publish_testnotification_current").ShouldBe(0);
-        recorder.HistogramCount("notifier_publish_duration").ShouldBe(1);
-        recorder.HistogramCount("notifier_publish_testnotification_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_publish").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_publish_testnotification").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_publish_current").ShouldBe(0);
+        recorder.CounterSum("bdk_notifier_publish_testnotification_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_notifier_publish_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_notifier_publish_testnotification_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -43,14 +43,14 @@ public class MetricsNotificationBehaviorTests
 
         result.IsFailure.ShouldBeTrue();
         sut.IsHandlerSpecific().ShouldBeTrue();
-        recorder.CounterSum("notifier_handle").ShouldBe(1);
-        recorder.CounterSum("notifier_handle_testnotification").ShouldBe(1);
-        recorder.CounterSum("notifier_handle_failure").ShouldBe(1);
-        recorder.CounterSum("notifier_handle_testnotification_failure").ShouldBe(1);
-        recorder.CounterSum("notifier_handle_current").ShouldBe(0);
-        recorder.CounterSum("notifier_handle_testnotification_current").ShouldBe(0);
-        recorder.HistogramCount("notifier_handle_duration").ShouldBe(1);
-        recorder.HistogramCount("notifier_handle_testnotification_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_handle").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_handle_testnotification").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_handle_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_handle_testnotification_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_notifier_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_notifier_handle_testnotification_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_notifier_handle_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_notifier_handle_testnotification_duration").ShouldBe(1);
     }
 
     private sealed class TestNotification : NotificationBase;

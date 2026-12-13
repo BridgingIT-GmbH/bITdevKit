@@ -66,11 +66,14 @@ public record DocumentInfo
     public string ContentHash { get; init; }
 
     /// <summary>
-    /// Gets the logical serialized size in bytes before payload transforms, or zero when the operation does not know it
-    /// (for example a properties-only update).
+    /// Gets the logical serialized size in bytes before payload transforms, including on metadata-only results.
     /// </summary>
     /// <example><code>var bytes = info.ContentLength;</code></example>
     public long ContentLength { get; init; }
+
+    /// <summary>Gets the final stored payload length after transforms.</summary>
+    /// <example><code>var bytes = info.StoredContentLength;</code></example>
+    public long StoredContentLength { get; init; }
 
     /// <summary>Gets the UTC timestamp at which the physical document was first created.</summary>
     /// <example><code>var createdAt = info.CreatedAt;</code></example>
@@ -201,6 +204,14 @@ public sealed record DocumentBatchResult<T>
 /// <example><code>var bytes = stored.Content;</code></example>
 public sealed record StoredDocument
 {
+    /// <summary>Gets the original serialized payload length before transforms.</summary>
+    /// <example><code>var bytes = document.ContentLength;</code></example>
+    public long ContentLength { get; init; }
+
+    /// <summary>Gets the final stored payload length after transforms.</summary>
+    /// <example><code>var bytes = document.StoredContentLength;</code></example>
+    public long StoredContentLength { get; init; }
+
     /// <summary>Gets independently supplied or persisted Dimensions.</summary>
     public DocumentDimensions Dimensions { get; init; } = DocumentDimensions.Empty;
 
@@ -254,6 +265,14 @@ public sealed record StoredDocument
 /// <example><code>var write = new StoredDocumentWrite { Key = key, Content = bytes };</code></example>
 public sealed record StoredDocumentWrite
 {
+    /// <summary>Gets the original serialized payload length before transforms.</summary>
+    /// <example><code>var bytes = document.ContentLength;</code></example>
+    public long ContentLength { get; init; }
+
+    /// <summary>Gets the final stored payload length after transforms.</summary>
+    /// <example><code>var bytes = document.StoredContentLength;</code></example>
+    public long StoredContentLength { get; init; }
+
     /// <summary>Gets independently supplied or persisted Dimensions.</summary>
     public DocumentDimensions Dimensions { get; init; }
 

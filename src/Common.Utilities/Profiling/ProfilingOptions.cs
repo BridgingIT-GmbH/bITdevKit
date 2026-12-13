@@ -13,14 +13,6 @@ public sealed class ProfilingOptions
     /// <example><code>var value = options.Enabled;</code></example>
     public bool Enabled { get; set; }
 
-    /// <summary>Gets or sets the bounded local process display name.</summary>
-    /// <example><code>var value = options.NodeDisplayName;</code></example>
-    public string NodeDisplayName { get; set; }
-
-    /// <summary>Gets or sets the bounded application version override.</summary>
-    /// <example><code>var value = options.ApplicationVersion;</code></example>
-    public string ApplicationVersion { get; set; }
-
     /// <summary>Gets or sets independent runtime capture settings.</summary>
     /// <example><code>var value = options.Runtime;</code></example>
     public RuntimeProfilingOptions Runtime { get; set; } = new();
@@ -68,11 +60,6 @@ public sealed class ProfilingOptions
             throw new InvalidOperationException("Request Profiling requires explicitly enabled Operation Profiling.");
         }
 
-        if (this.NodeDisplayName?.Length > 128 || this.ApplicationVersion?.Length > 128)
-        {
-            throw new InvalidOperationException("Profiling node metadata cannot exceed 128 characters.");
-        }
-
         this.Runtime.Validate();
         this.Operations.Validate();
         this.Queries.Validate();
@@ -81,7 +68,7 @@ public sealed class ProfilingOptions
 }
 
 /// <summary>Configures master enablement and shared process metadata.</summary>
-/// <example><code>options.Enabled().Node("worker-1");</code></example>
+/// <example><code>options.Enabled();</code></example>
 public sealed class ProfilingOptionsBuilder(ProfilingOptions target)
 {
     /// <summary>Sets the master capture flag.</summary>
@@ -92,14 +79,6 @@ public sealed class ProfilingOptionsBuilder(ProfilingOptions target)
         return this;
     }
 
-    /// <summary>Sets bounded cached local process metadata.</summary>
-    /// <example><code>options.Node("worker-1", "2.0.0");</code></example>
-    public ProfilingOptionsBuilder Node(string displayName, string applicationVersion = null)
-    {
-        target.NodeDisplayName = displayName;
-        target.ApplicationVersion = applicationVersion;
-        return this;
-    }
 }
 
 /// <summary>Records whether an adapter capability is configured and enabled.</summary>

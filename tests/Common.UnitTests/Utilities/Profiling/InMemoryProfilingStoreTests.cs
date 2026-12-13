@@ -8,25 +8,26 @@ namespace BridgingIT.DevKit.Common.UnitTests.Utilities.Profiling;
 public class InMemoryProfilingStoreTests
 {
     [Fact]
-    public async Task GetOrCreateNodeAsync_SameBroadcastProcess_ReturnsStableProfilingNode()
+    public async Task GetOrCreateRunAsync_SameBroadcastProcess_ReturnsStableProfilingNode()
     {
         // Arrange
         var sut = new InMemoryRuntimeProfilingStore();
         var processStartedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var correlation = new RuntimeProfilingNodeCorrelation("node-a", processStartedUtc);
-        var firstProposal = CreateNode(correlation);
-        var secondProposal = CreateNode(correlation);
+        var firstProposal = CreateRun(correlation);
+        var secondProposal = CreateRun(correlation);
 
         // Act
-        var first = await sut.GetOrCreateNodeAsync(correlation, firstProposal);
-        var second = await sut.GetOrCreateNodeAsync(correlation, secondProposal);
+        var first = await sut.GetOrCreateRunAsync(correlation, firstProposal);
+        var second = await sut.GetOrCreateRunAsync(correlation, secondProposal);
         var restartedCorrelation = correlation with
         {
             ProcessStartedUtc = processStartedUtc.AddMinutes(1),
         };
-        var restarted = await sut.GetOrCreateNodeAsync(
+
+        var restarted = await sut.GetOrCreateRunAsync(
             restartedCorrelation,
-            CreateNode(restartedCorrelation)
+            CreateRun(restartedCorrelation)
         );
 
         // Assert
@@ -134,9 +135,9 @@ public class InMemoryProfilingStoreTests
             .Value
             .Session;
         var node = (
-            await sut.GetOrCreateNodeAsync(
+            await sut.GetOrCreateRunAsync(
                 new("node-a", startedUtc),
-                CreateNode(new("node-a", startedUtc))
+                CreateRun(new("node-a", startedUtc))
             )
         ).Value;
         await sut.TryTransitionSessionAsync(
@@ -169,7 +170,7 @@ public class InMemoryProfilingStoreTests
             .Value
             .Session;
         var correlation = new RuntimeProfilingNodeCorrelation("node-a", startedUtc);
-        var node = (await sut.GetOrCreateNodeAsync(correlation, CreateNode(correlation))).Value;
+        var node = (await sut.GetOrCreateRunAsync(correlation, CreateRun(correlation))).Value;
         await sut.TryTransitionSessionAsync(
             session.Identity.Id,
             [RuntimeProfilingSessionState.Running],
@@ -219,10 +220,10 @@ public class InMemoryProfilingStoreTests
             []
         );
 
-    private static ProfilingNode CreateNode(RuntimeProfilingNodeCorrelation correlation) =>
+    private static ProfilingNode CreateRun(RuntimeProfilingNodeCorrelation correlation) =>
         new()
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = correlation,
             HostName = "host",
             ProcessId = 1234,
@@ -239,8 +240,8 @@ public class InMemoryProfilingStoreTests
             Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             TimestampUtc = timestampUtc,
             Sequence = sequence,
             HostName = node.HostName,

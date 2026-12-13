@@ -41,9 +41,9 @@ public sealed class RuntimeProfilingContextFactory : IRuntimeProfilingContextFac
         return new RuntimeProfilingContext
         {
             SessionId = session.Identity.Id,
-            NodeId = node.Identity.Id,
+            RunId = node.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeKey = node.Identity.Key,
+            RunKey = node.Identity.Key,
             ApplicationName = values.ApplicationName,
             ApplicationVersion = values.ApplicationVersion,
             RuntimeDescription = values.RuntimeDescription,

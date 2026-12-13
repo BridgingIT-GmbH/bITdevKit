@@ -23,9 +23,18 @@ using Xunit.Abstractions;
 [Collection(nameof(TestEnvironmentCollection))] // https://xunit.net/docs/shared-context#collection-fixture
 public class LogEntryServiceTests : IDisposable
 {
+    /// <summary>Isolates the SQL log schema from unrelated application mappings.</summary>
+    /// <example><code>using var context = new LogTestContext(options);</code></example>
+    public sealed class LogTestContext(DbContextOptions<LogTestContext> options) : DbContext(options), ILoggingContext
+    {
+        /// <inheritdoc />
+        /// <example><code>var rows = context.LogEntries.AsNoTracking();</code></example>
+        public DbSet<LogEntry> LogEntries { get; set; }
+    }
+
     private readonly TestEnvironmentFixture fixture;
     private readonly ITestOutputHelper output;
-    private readonly StubDbContext context;
+    private readonly LogTestContext context;
     private readonly ServiceProvider serviceProvider;
 
     public LogEntryServiceTests(ITestOutputHelper output, TestEnvironmentFixture fixture)
@@ -38,18 +47,87 @@ public class LogEntryServiceTests : IDisposable
         var services = new ServiceCollection();
         services.AddLogging(builder => builder.AddProvider(new XunitLoggerProvider(output)));
         services.AddSingleton<LogEntryMaintenanceQueue>();
-        services.AddScoped<ILogEntryService, LogEntryService<StubDbContext>>();
-        //this.fixture.Services.AddHostedService<LogEntryPurgeService<StubDbContext>>();
+        services.AddScoped<ILogEntryService, LogEntryService<LogTestContext>>();
+        //this.fixture.Services.AddHostedService<LogEntryPurgeService<LogTestContext>>();
 
-        services.AddSqlServerDbContext<StubDbContext>(connectionString);
+        services.AddSqlServerDbContext<LogTestContext>(connectionString);
         this.serviceProvider = services.BuildServiceProvider();
 
-        var options = new DbContextOptionsBuilder<StubDbContext>()
+        var options = new DbContextOptionsBuilder<LogTestContext>()
             .UseSqlServer(connectionString)
             .Options;
-        this.context = new StubDbContext(options);
+        this.context = new LogTestContext(options);
         this.context.Database.EnsureCreated();
         this.context.SaveChanges();
+    }
+
+    [Fact]
+    public async Task IncidentFilters_RequireIndexedIdentity_AndRespectExclusiveEnd()
+    {
+        var sut = new LogEntryService<LogTestContext>(this.serviceProvider.GetRequiredService<ILogger<LogEntryService<LogTestContext>>>(),
+            this.context, new LogEntryMaintenanceQueue(), true);
+        (await sut.GetCapabilitiesAsync()).ShouldBeFalse();
+        var directory = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null && !System.IO.File.Exists(System.IO.Path.Combine(directory.FullName, "bITdevKit.slnx")))
+            directory = directory.Parent;
+        var schema = this.context.Model.FindEntityType(typeof(LogEntry)).GetSchema() ?? "dbo";
+        var template = await System.IO.File.ReadAllTextAsync(System.IO.Path.Combine(directory.FullName,
+            "src/Infrastructure.EntityFramework.SqlServer/Logging/EnableIncidentFilters.sql"));
+        var script = template.Replace("DECLARE @schema sysname = NULL;", "DECLARE @schema sysname = N'" + schema.Replace("'", "''") + "';");
+        var secondary = template.Replace("DECLARE @schema sysname = NULL;", "DECLARE @schema sysname = N'reporting';");
+        await this.context.Database.ExecuteSqlRawAsync("CREATE SCHEMA reporting");
+        await this.context.Database.ExecuteSqlRawAsync("SELECT TOP (0) * INTO reporting.__Logging_LogEntries FROM __Logging_LogEntries");
+        await this.context.Database.ExecuteSqlRawAsync(secondary);
+        await this.context.Database.ExecuteSqlRawAsync(secondary);
+        await this.context.Database.ExecuteSqlRawAsync(script);
+        await this.context.Database.ExecuteSqlRawAsync(script);
+
+        sut = new(this.serviceProvider.GetRequiredService<ILogger<LogEntryService<LogTestContext>>>(), this.context, new LogEntryMaintenanceQueue(), true);
+        (await sut.GetCapabilitiesAsync()).ShouldBeTrue();
+        var from = DateTimeOffset.FromUnixTimeMilliseconds(1760103000123);
+        var run = Guid.NewGuid();
+        foreach (var name in new[] { "included", "other", "previous", "legacy", "end" })
+            this.context.LogEntries.Add(new LogEntry { Message = name, Level = "Error", TimeStamp = name == "end" ? from.AddSeconds(1) : from });
+        await this.context.SaveChangesAsync();
+        var table = "[" + schema.Replace("]", "]]") + "].[__Logging_LogEntries]";
+        var update = "UPDATE " + table + " SET NodeId=CASE WHEN Message='other' THEN 'worker_b' ELSE 'worker_a' END, "
+            + "RunId=CASE WHEN Message='previous' THEN {0} ELSE {1} END WHERE Message <> 'legacy'";
+        await this.context.Database.ExecuteSqlRawAsync(update, Guid.NewGuid().ToString("N"), run.ToString("N"));
+        var request = new LogEntryQueryRequest { StartTime = from, EndTime = from.AddSeconds(1), EndTimeExclusive = true };
+        (await sut.QueryAsync(request)).Items.Count.ShouldBe(4);
+        request.NodeId = "worker_a";
+        (await sut.QueryAsync(request)).Items.Count.ShouldBe(2);
+        request.RunId = run;
+        (await sut.QueryAsync(request)).Items.Single().Message.ShouldBe("included");
+        (await sut.GetIncidentStatisticsAsync(request)).LevelCounts[LogLevel.Error].ShouldBe(1);
+        LogEntryService<LogTestContext> CreateService() =>
+            new(this.serviceProvider.GetRequiredService<ILogger<LogEntryService<LogTestContext>>>(), this.context, new LogEntryMaintenanceQueue(), true);
+        await this.context.Database.OpenConnectionAsync();
+        try
+        {
+            await this.context.Database.ExecuteSqlRawAsync("""
+                CREATE USER incident_reporter WITHOUT LOGIN;
+                GRANT VIEW DEFINITION TO incident_reporter;
+                EXECUTE AS USER = 'incident_reporter';
+                """);
+            (await CreateService().GetCapabilitiesAsync()).ShouldBeFalse();
+        }
+        finally
+        {
+            await this.context.Database.ExecuteSqlRawAsync("REVERT");
+            await this.context.Database.CloseConnectionAsync();
+        }
+
+        await this.context.Database.ExecuteSqlRawAsync("DROP INDEX IX_Logging_LogEntries_Node_Time_Id ON __Logging_LogEntries");
+        var missing = CreateService();
+        (await missing.GetCapabilitiesAsync()).ShouldBeFalse();
+        await Should.ThrowAsync<NotSupportedException>(() => missing.QueryAsync(request));
+        await this.context.Database.ExecuteSqlRawAsync("""
+            DROP INDEX IX_Logging_LogEntries_Node_Run_Time_Id ON __Logging_LogEntries;
+            ALTER TABLE __Logging_LogEntries ALTER COLUMN NodeId nvarchar(32) NULL;
+            """);
+        (await CreateService().GetCapabilitiesAsync()).ShouldBeFalse();
+        await Should.ThrowAsync<Microsoft.Data.SqlClient.SqlException>(() => this.context.Database.ExecuteSqlRawAsync(script));
     }
 
     [Fact]

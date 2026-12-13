@@ -553,7 +553,7 @@ The dashboard shall present exactly two primary runtime charts:
 - **Memory History:** a time series of managed memory, heap size, private memory, working set, committed memory, and LOH size
 - **GC Pressure History:** a time series of CPU usage, memory pressure, heap fragmentation, LOH fragmentation, GC pause, and allocation rate
 
-The charts shall use the dashboard's standard charting technology and shall be optimized for short diagnostic windows. Standard Plotly interaction controls shall remain available, including drag zoom, wheel zoom, box selection, pan, autoscale, and reset. Named session segments shall be rendered as markers or highlighted time ranges so runtime changes can be related to measured code sections.
+Each runtime chart shall include a keyboard-accessible info button and an expand button. The expanded view shall show only the selected chart. Dragging shall zoom the selected range. Double-clicking shall reset it. The Plotly toolbar and wheel zoom shall remain disabled. Named session segments shall be rendered as markers or highlighted time ranges so runtime changes can be related to measured code sections.
 
 The chart X axes, segment ranges, phase markers, action markers, and every snapshot selector shall render in the browser's local time while persisted timestamps and API contracts remain UTC. Snapshot options shall show the sequence, full local date and time including milliseconds, and readable snapshot key. Rotated marker labels shall have sufficient top margin and positioning headroom to remain visible rather than being clipped by the plot boundary.
 

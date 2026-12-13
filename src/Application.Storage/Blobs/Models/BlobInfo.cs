@@ -20,6 +20,14 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed class BlobInfo
 {
+    /// <summary>Gets the original payload length before all transforms.</summary>
+    /// <example><code>var bytes = info.OriginalLength;</code></example>
+    public long OriginalLength { get; init; }
+
+    /// <summary>Gets the final persisted payload length after all transforms.</summary>
+    /// <example><code>var bytes = info.StoredLength;</code></example>
+    public long StoredLength { get; init; }
+
     /// <summary>Gets optional explicitly queryable Dimensions.</summary>
     public BlobDimensions Dimensions { get; init; } = BlobDimensions.Empty;
 

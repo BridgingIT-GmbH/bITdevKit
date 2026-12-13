@@ -3,7 +3,9 @@
 
 namespace BridgingIT.DevKit.Application.Storage;
 
-internal static class BlobStoredModelMapper
+/// <summary>Maps detached blob metadata across the client/provider boundary.</summary>
+/// <example><code>BlobStoreClient clients use this mapper for metadata snapshots.</code></example>
+public static class BlobStoredModelMapper
 {
     internal static BlobUpload Snapshot(BlobUpload value) => value is null ? null : new()
     {
@@ -31,9 +33,12 @@ internal static class BlobStoredModelMapper
         TransformMetadata = BlobPropertyValues.Clone(value.TransformMetadata)
     };
 
-    internal static StoredBlobUpload ToStored(BlobUpload value) => new()
+    /// <summary>Copies scalar transform provenance into the provider write boundary.</summary>
+    /// <example><code>var write = BlobStoredModelMapper.ToStored(upload);</code></example>
+    public static StoredBlobUpload ToStored(BlobUpload value) => new()
     {
         Key = value.Key,
+        OriginalLength = BlobBehaviorTransform.ReadOriginalLength(value.TransformMetadata),
         Dimensions = value.Dimensions,
         Content = value.Content,
         ContentType = value.ContentType,
@@ -61,6 +66,8 @@ internal static class BlobStoredModelMapper
         Key = value.Key,
         Dimensions = value.Dimensions,
         Length = value.Length,
+        OriginalLength = value.OriginalLength,
+        StoredLength = value.Length,
         ContentType = value.ContentType,
         ContentHash = value.ContentHash,
         ETag = value.ETag,
@@ -76,6 +83,8 @@ internal static class BlobStoredModelMapper
         Key = value.Key,
         Dimensions = value.Dimensions,
         Length = value.Length,
+        OriginalLength = value.OriginalLength,
+        StoredLength = value.StoredLength,
         ContentType = value.ContentType,
         ContentHash = value.ContentHash,
         ETag = value.ETag,

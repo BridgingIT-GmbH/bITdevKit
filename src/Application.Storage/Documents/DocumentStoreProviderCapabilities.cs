@@ -27,6 +27,10 @@ namespace BridgingIT.DevKit.Application.Storage;
 /// </example>
 public sealed class DocumentStoreProviderCapabilities
 {
+    /// <summary>Gets optional aggregate usage capabilities; actual captures can be narrower.</summary>
+    /// <example><code>var canCollect = capabilities.UsageCollection.SupportsItemCount;</code></example>
+    public StorageUsageCapabilities UsageCollection { get; init; } = StorageUsageCapabilities.Unsupported;
+
     /// <summary>Gets whether the provider supports bounded FilterModel queries.</summary>
     public bool SupportsFilterModel { get; init; }
 

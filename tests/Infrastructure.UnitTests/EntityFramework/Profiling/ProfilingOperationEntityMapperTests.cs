@@ -27,6 +27,7 @@ public sealed class ProfilingOperationEntityMapperTests
                 RequestContentType = "application/json", ResponseContentType = "text/plain", StatusCode = 200,
             },
         };
+
         var entity = ProfilingEntityMapper.ToOperationEntity(new() { Lease = new() { WriterId = Guid.NewGuid() }, CompletionSequence = 1, Record = record }, 1);
 
         var restored = ProfilingEntityMapper.ToOperationModel(entity, new OperationProfilingOptions());
@@ -36,13 +37,14 @@ public sealed class ProfilingOperationEntityMapperTests
     }
 
     [Fact]
-    public void Mapping_ImmutableGraph_RestoresNodeIdentityAndLosslessTypedValues()
+    public void Mapping_ImmutableGraph_RestoresRunIdentityAndLosslessTypedValues()
     {
         // Arrange
         var record = CreateRecord();
         ProfilingValue.TryCreate(long.MaxValue, out var integer);
         ProfilingValue.TryCreate(1m, out var number);
         record = record with { Dimensions = [new() { Key = "rows", Value = integer }, new() { Key = "scale", Value = number }] };
+
         var envelope = new ProfilingWriteEnvelope { Lease = new() { WriterId = Guid.NewGuid(), Generation = 2 }, CompletionSequence = 12, Record = record };
 
         // Act
@@ -69,12 +71,14 @@ public sealed class ProfilingOperationEntityMapperTests
         var record = CreateRecord();
         ProfilingValue.TryCreate("sql", out var sql);
         var statistics = new ProfilingDurationStatistics { Count = 2, TotalDuration = TimeSpan.FromMilliseconds(5), MinimumDuration = TimeSpan.FromMilliseconds(2), MaximumDuration = TimeSpan.FromMilliseconds(3) };
+
         var segment = new ProfilingSegmentSummary
         {
-            OperationId = record.Id, NodeId = record.NodeId, Key = "Read", Path = new(["Read"]), Statistics = statistics,
+            OperationId = record.Id, RunId = record.RunId, Key = "Read", Path = new(["Read"]), Statistics = statistics,
             Outcomes = [new() { Outcome = ProfilingSegmentOutcome.Completed, Statistics = statistics }],
             Dimensions = [new() { Key = "source", Value = sql, SampleCount = 2 }],
         };
+
         record = record with { Segments = [segment] };
 
         // Act
@@ -112,7 +116,7 @@ public sealed class ProfilingOperationEntityMapperTests
     public void NodeMapping_OperationOnly_HasNoBroadcastCorrelation()
     {
         // Arrange
-        var node = new ProfilingNodeIdentityProvider().GetNode();
+        var node = new TestNodeIdentityProvider().GetNode();
 
         // Act
         var entity = ProfilingEntityMapper.ToEntity(null, node);
@@ -130,7 +134,7 @@ public sealed class ProfilingOperationEntityMapperTests
         var utc = new DateTimeOffset(2026, 10, 8, 10, 0, 0, TimeSpan.Zero);
         return new()
         {
-            Id = Guid.NewGuid(), Key = "Report", Kind = "Service", Node = new ProfilingNodeIdentityProvider().GetNode(),
+            Id = Guid.NewGuid(), Key = "Report", Kind = "Service", Node = new TestNodeIdentityProvider().GetNode(),
             StartedUtc = utc.AddMilliseconds(-10), CompletedUtc = utc, Duration = TimeSpan.FromMilliseconds(10), Outcome = OperationProfilingOutcome.Completed,
             WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = TimeSpan.FromMilliseconds(10) }],
         };

@@ -11,9 +11,9 @@ using BridgingIT.DevKit.Common;
 using Spectre.Console;
 
 /// <summary>Computes an unpersisted deterministic profiling evaluation.</summary>
-/// <example><code>profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8</code></example>
+/// <example><code>profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code></example>
 public sealed class ProfilingAnalyzeConsoleCommand()
-    : ProfilingConsoleCommandBase("analyze", "Analyze one node timeline or two selected snapshots")
+    : ProfilingConsoleCommandBase("analyze", "Analyze one process-run timeline or two selected snapshots")
 {
     private static readonly JsonSerializerOptions SerializerOptions =
         DefaultJsonSerializerOptions.Create();
@@ -23,10 +23,10 @@ public sealed class ProfilingAnalyzeConsoleCommand()
     [ConsoleCommandOption("session", Alias = "s", Description = "Public session key", Required = true)]
     public string SessionKey { get; set; }
 
-    /// <summary>Gets or sets the required public node key.</summary>
-    /// <example><code>command.NodeKey = "e5f6g7h8";</code></example>
-    [ConsoleCommandOption("node", Alias = "n", Description = "Public node key", Required = true)]
-    public string NodeKey { get; set; }
+    /// <summary>Gets or sets the required complete process-run key.</summary>
+    /// <example><code>command.RunKey = "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4";</code></example>
+    [ConsoleCommandOption("run", Alias = "r", Description = "Complete process-run key", Required = true)]
+    public string RunKey { get; set; }
 
     /// <summary>Gets or sets the optional earlier public snapshot key.</summary>
     /// <example><code>command.SnapshotAKey = "i9j0k1l2";</code></example>
@@ -69,7 +69,7 @@ public sealed class ProfilingAnalyzeConsoleCommand()
             .EvaluateAsync(
                 new RuntimeProfilingEvaluationRequest(
                     this.SessionKey,
-                    this.NodeKey,
+                    this.RunKey,
                     this.SnapshotAKey,
                     this.SnapshotBKey
                 ),
@@ -99,7 +99,7 @@ public sealed class ProfilingAnalyzeConsoleCommand()
             .AddColumn("Value");
         summary.AddRow("Mode", Markup.Escape(result.Scope.Mode.ToString()));
         summary.AddRow("Session", Markup.Escape(result.Scope.SessionKey));
-        summary.AddRow("Node", Markup.Escape(result.Scope.NodeKey));
+        summary.AddRow("Run", Markup.Escape(result.Scope.RunKey));
         summary.AddRow("Snapshots", result.Scope.SnapshotCount.ToString(CultureInfo.InvariantCulture));
         summary.AddRow("Sufficiency", Markup.Escape(result.DataQuality.Sufficiency.ToString()));
         summary.AddRow("Provisional", result.Scope.Provisional ? "Yes" : "No");

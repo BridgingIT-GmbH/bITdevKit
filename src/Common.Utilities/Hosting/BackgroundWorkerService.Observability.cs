@@ -153,17 +153,17 @@ public abstract partial class BackgroundWorkerService
         {
             this.worker = worker;
             this.serviceName = worker.GetType().Name;
-            this.completed = this.meter.CreateCounter<long>("bdk.background.worker.completed");
-            this.duration = this.meter.CreateHistogram<double>("bdk.background.worker.duration", "ms");
-            this.meter.CreateObservableGauge("bdk.background.worker.active",
+            this.completed = this.meter.CreateCounter<long>("bdk_background_worker_completed");
+            this.duration = this.meter.CreateHistogram<double>("bdk_background_worker_duration", "ms");
+            this.meter.CreateObservableGauge("bdk_background_worker_active",
                 () => new Measurement<int>(worker.GetStatus().ActiveWorkCount, this.ServiceTag()));
             if (worker.queue is not null)
             {
-                this.admissions = this.meter.CreateCounter<long>("bdk.background.worker.queue.admissions");
-                this.queueWait = this.meter.CreateHistogram<double>("bdk.background.worker.queue.wait", "ms");
-                this.meter.CreateObservableGauge("bdk.background.worker.queue.depth",
+                this.admissions = this.meter.CreateCounter<long>("bdk_background_worker_queue_admissions");
+                this.queueWait = this.meter.CreateHistogram<double>("bdk_background_worker_queue_wait", "ms");
+                this.meter.CreateObservableGauge("bdk_background_worker_queue_depth",
                     () => new Measurement<int>(worker.GetStatus().QueueDepth.GetValueOrDefault(), this.ServiceTag()));
-                this.meter.CreateObservableGauge("bdk.background.worker.queue.capacity",
+                this.meter.CreateObservableGauge("bdk_background_worker_queue_capacity",
                     () => new Measurement<int>(worker.options.QueueCapacity.GetValueOrDefault(), this.ServiceTag()));
             }
         }

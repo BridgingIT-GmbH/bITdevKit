@@ -43,8 +43,8 @@ public sealed partial class LiteDbProfilingStorageProvider
                     case "runtime.sessionKeys": this.sessionKeys.Add(row.Key.Deserialize<string>(JsonOptions), row.Value.Deserialize<Guid>(JsonOptions)); break;
                     case "runtime.nodes": this.nodes.Add(row.Key.Deserialize<Guid>(JsonOptions), row.Value.Deserialize<ProfilingNode>(JsonOptions)); break;
                     case "runtime.nodeCorrelations": this.nodeCorrelations.Add(row.Key.Deserialize<NodeCorrelationKey>(JsonOptions), row.Value.Deserialize<Guid>(JsonOptions)); break;
-                    case "runtime.participations": this.participations.Add(row.Key.Deserialize<(Guid SessionId, Guid NodeId)>(JsonOptions), row.Value.Deserialize<RuntimeProfilingNodeParticipation>(JsonOptions)); break;
-                    case "runtime.runtimeContexts": this.runtimeContexts.Add(row.Key.Deserialize<(Guid SessionId, Guid NodeId)>(JsonOptions), row.Value.Deserialize<RuntimeProfilingContext>(JsonOptions)); break;
+                    case "runtime.participations": this.participations.Add(row.Key.Deserialize<(Guid SessionId, Guid RunId)>(JsonOptions), row.Value.Deserialize<RuntimeProfilingNodeParticipation>(JsonOptions)); break;
+                    case "runtime.runtimeContexts": this.runtimeContexts.Add(row.Key.Deserialize<(Guid SessionId, Guid RunId)>(JsonOptions), row.Value.Deserialize<RuntimeProfilingContext>(JsonOptions)); break;
                     case "runtime.snapshots": this.snapshots.Add(row.Key.Deserialize<Guid>(JsonOptions), row.Value.Deserialize<RuntimeProfilingSnapshot>(JsonOptions)); break;
                     case "runtime.snapshotKeys": this.snapshotKeys.Add(row.Key.Deserialize<string>(JsonOptions), row.Value.Deserialize<Guid>(JsonOptions)); break;
                     case "runtime.markers": this.markers.Add(row.Key.Deserialize<Guid>(JsonOptions), row.Value.Deserialize<ProfilingMarker>(JsonOptions)); break;
@@ -80,13 +80,14 @@ public sealed partial class LiteDbProfilingStorageProvider
             {
                 var stored = row.Value.Deserialize<StoredOperation>(JsonOptions);
                 stored = stored with { Envelope = stored.Envelope with { Record = ProfilingRecordSnapshot.Copy(stored.Envelope.Record, this.options) } };
+
                 var id = stored.Envelope.Record.Id;
                 this.records.Add(id, stored);
                 this.sequences.Add((stored.Envelope.Lease.WriterId, stored.Envelope.CompletionSequence), id);
                 this.completionOrder.Add(stored);
                 this.retainedBytes = checked(this.retainedBytes + stored.Envelope.Record.EstimatedPayloadBytes);
-                this.nodeOwners.TryGetValue(stored.Envelope.Record.NodeId, out var owners);
-                this.nodeOwners[stored.Envelope.Record.NodeId] = checked(owners + 1);
+                this.nodeOwners.TryGetValue(stored.Envelope.Record.RunId, out var owners);
+                this.nodeOwners[stored.Envelope.Record.RunId] = checked(owners + 1);
             }
 
             this.runtime.RestoreRows(materialized.Where(row => row.Kind != "operation"));
@@ -217,6 +218,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 State = this.State, SealedUtc = this.SealedUtc, CompletedUtc = this.CompletedUtc, RemovedOperations = this.RemovedOperations,
                 RemovedSummaries = this.RemovedSummaries, RemovedRuntimeSessions = this.RemovedRuntimeSessions, RemovedSnapshots = this.RemovedSnapshots
             };
+
             foreach (var pair in this.Cutoffs) clear.Cutoffs.Add(pair.Key, pair.Value);
             return clear;
         }

@@ -43,6 +43,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
             MaximumGroupingDimensions = options.Queries.MaximumGroupingDimensions, MaximumOverlaySnapshots = options.Queries.MaximumOverlaySnapshots,
             Timeout = options.Queries.Timeout, BoundaryLifetime = options.Queries.BoundaryLifetime,
         };
+
         this.clock = clock ?? TimeProvider.System;
         // Reading connection metadata does not open it, create tables, or migrate the host database.
         using var scope = scopes.CreateScope();
@@ -50,6 +51,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
         var connection = context.Database.GetDbConnection();
         var scopeId = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes($"{context.Database.ProviderName}\n{connection.DataSource}\n{connection.Database}")));
         this.Capabilities = new() { Name = "EntityFramework", Scope = "database:" + scopeId, Shared = true, OperationRetention = new() { MaximumCount = this.options.MaximumRetainedOperations, MaximumBytes = this.options.MaximumRetainedBytes == long.MaxValue ? null : this.options.MaximumRetainedBytes, MaximumAge = this.options.MaximumOperationAge } };
+
         this.runtime = new(scopes);
         this.runtime.SharedClear = token => this.ClearAsync(new() { DataSet = ProfilingDataSet.Runtime }, token);
         this.unitOfWork = new(scopes, new(this.storageOptions, this.Capabilities.Scope, this.options, this.queryOptions, this.clock));
@@ -144,9 +146,9 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
             var identities = stored.ToDictionary(root => root.Id);
             var sequences = stored.ToDictionary(root => (root.WriterId, root.Sequence));
             var nodes = new Dictionary<Guid, ProfilingNodeEntity>();
-            var nodeIds = inputs.Where(input => input.Frozen is not null).Select(input => input.Frozen.NodeId).Distinct().ToArray();
-            var nodeKeys = inputs.Where(input => input.Frozen is not null).Select(input => input.Frozen.NodeKey).Distinct().ToArray();
-            foreach (var node in await context.Set<ProfilingNodeEntity>().Where(node => nodeIds.Contains(node.Id) || nodeKeys.Contains(node.Key)).ToListAsync(token).ConfigureAwait(false))
+            var runIds = inputs.Where(input => input.Frozen is not null).Select(input => input.Frozen.RunId).Distinct().ToArray();
+            var runKeys = inputs.Where(input => input.Frozen is not null).Select(input => input.Frozen.RunKey).Distinct().ToArray();
+            foreach (var node in await context.Set<ProfilingNodeEntity>().Where(node => runIds.Contains(node.Id) || runKeys.Contains(node.Key)).ToListAsync(token).ConfigureAwait(false))
             {
                 nodes.Add(node.Id, node);
             }
@@ -161,9 +163,11 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 var input = inputs[index];
                 var envelope = input.Envelope;
                 var disposition = new ProfilingRecordWriteResult { OperationId = envelope?.Record?.Id ?? Guid.Empty, CompletionSequence = envelope?.CompletionSequence ?? 0 };
-                if (envelope?.Record is null || envelope.CompletionSequence <= 0 || envelope.Record.NodeId != envelope.Lease?.NodeId)
+
+                if (envelope?.Record is null || envelope.CompletionSequence <= 0 || envelope.Record.RunId != envelope.Lease?.RunId)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "InvalidEnvelope" };
+
                     continue;
                 }
 
@@ -171,12 +175,14 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 if (writer is null)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.StaleWriter };
+
                     continue;
                 }
 
                 if (frame.Clears.Fenced(envelope))
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.Cleared };
+
                     continue;
                 }
 
@@ -184,19 +190,23 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 {
                     results[index] = original.WriterId == envelope.Lease.WriterId && original.Sequence == envelope.CompletionSequence
                         ? disposition with { Outcome = ProfilingWriteOutcome.AlreadyStored, CommitWatermark = original.Publication }
+
                         : disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "OperationIdentityConflict" };
+
                     continue;
                 }
 
                 if (envelope.CompletionSequence <= writer.Lease.SettledThrough)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.AlreadySettled };
+
                     continue;
                 }
 
                 if (sequences.ContainsKey((envelope.Lease.WriterId, envelope.CompletionSequence)))
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "SequenceIdentityConflict" };
+
                     continue;
                 }
 
@@ -204,12 +214,14 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 if (record is null)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "InvalidRecord" };
+
                     continue;
                 }
 
                 if (record.EstimatedPayloadBytes > this.options.BatchBytes - batchBytes)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.CapacityRejected, SafeCode = "BatchPayload" };
+
                     continue;
                 }
 
@@ -217,19 +229,22 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 if (record.CompletedUtc < utc.Subtract(this.options.MaximumOperationAge))
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.RetentionRejected, SafeCode = "RetentionAge" };
+
                     continue;
                 }
 
                 var nodeResult = ResolveNode(record.Node, nodes.Values);
                 if (nodeResult.IsFailure)
                 {
-                    results[index] = disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "NodeIdentityConflict" };
+                    results[index] = disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "RunIdentityConflict" };
+
                     continue;
                 }
 
                 if (record.EstimatedPayloadBytes > this.options.MaximumRetainedBytes)
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.CapacityRejected, SafeCode = "RetentionCapacity" };
+
                     continue;
                 }
 
@@ -253,6 +268,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 if (NeedsRoom(frame.State, this.options.MaximumRetainedOperations - 1, this.options.MaximumRetainedBytes - record.EstimatedPayloadBytes))
                 {
                     results[index] = disposition with { Outcome = ProfilingWriteOutcome.CapacityRejected, SafeCode = "RetentionCapacity" };
+
                     continue;
                 }
 
@@ -264,6 +280,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
                 }
 
                 record = record with { Node = ProfilingEntityMapper.ToModel(nodeEntity) };
+
                 var publication = checked(++frame.State.PublicationWatermark);
                 var entity = ProfilingEntityMapper.ToOperationEntity(envelope with { Record = record }, publication);
                 context.Set<OperationProfilingEntity>().Add(entity);
@@ -297,7 +314,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
 
     private static Result<ProfilingNodeEntity> ResolveNode(ProfilingNode node, IEnumerable<ProfilingNodeEntity> candidates)
     {
-        if (node is null || node.Identity.Id == Guid.Empty || node.Identity.Key?.Length != 8
+        if (node is null || node.Identity.Id == Guid.Empty || node.Identity.Key?.Length != 32
             || !node.Identity.Key.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9') || node.ProcessId <= 0
             || node.ProcessStartedUtc.Offset != TimeSpan.Zero || node.HostName?.Length > 128 || node.DisplayName?.Length > 128 || node.ApplicationVersion?.Length > 128)
         {
@@ -306,7 +323,7 @@ public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
 
         var existing = candidates.FirstOrDefault(candidate => candidate.Id == node.Identity.Id || candidate.Key == node.Identity.Key);
         if (existing is not null && (existing.Id != node.Identity.Id || existing.Key != node.Identity.Key || existing.ProcessId != node.ProcessId
-            || existing.ExecutionStartedUtcTicks != node.ProcessStartedUtc.UtcTicks || existing.HostName != node.HostName || existing.DisplayName != node.DisplayName || existing.ApplicationVersion != node.ApplicationVersion))
+            || existing.ExecutionStartedUtcTicks != node.ProcessStartedUtc.UtcTicks || existing.NodeId != node.NodeId || existing.HostName != node.HostName || existing.DisplayName != node.DisplayName || existing.ApplicationVersion != node.ApplicationVersion))
         {
             return Result<ProfilingNodeEntity>.Failure(new ProfilingValidationError("The profiling process identity conflicts with its stored descriptor."));
         }

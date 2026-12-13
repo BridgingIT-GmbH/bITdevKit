@@ -14,14 +14,14 @@ public class MetricsQueueingBehaviorTests
 
         await sut.Enqueue(new TestQueueMessage(), CancellationToken.None, () => Task.CompletedTask);
 
-        recorder.CounterSum("queueing_enqueue").ShouldBe(1);
-        recorder.CounterSum("queueing_enqueue.completed").ShouldBe(1);
-        recorder.CounterSum("queueing_enqueue_testqueuemessage.completed").ShouldBe(1);
-        recorder.CounterSum("queueing_enqueue_testqueuemessage").ShouldBe(1);
-        recorder.CounterSum("queueing_enqueue_current").ShouldBe(0);
-        recorder.CounterSum("queueing_enqueue_testqueuemessage_current").ShouldBe(0);
-        recorder.HistogramCount("queueing_enqueue_duration").ShouldBe(1);
-        recorder.HistogramCount("queueing_enqueue_testqueuemessage_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue_completed").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue_testqueuemessage_completed").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue_testqueuemessage").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue_current").ShouldBe(0);
+        recorder.CounterSum("bdk_queueing_enqueue_testqueuemessage_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_queueing_enqueue_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_queueing_enqueue_testqueuemessage_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -37,15 +37,15 @@ public class MetricsQueueingBehaviorTests
             new object(),
             () => throw new InvalidOperationException("boom")));
 
-        recorder.CounterSum("queueing_handle").ShouldBe(1);
-        recorder.CounterSum("queueing_handle_testqueuemessage").ShouldBe(1);
-        recorder.CounterSum("queueing_handle_failure").ShouldBe(1);
-        recorder.CounterSum("queueing_handle.completed").ShouldBe(0);
-        recorder.CounterSum("queueing_handle_testqueuemessage_failure").ShouldBe(1);
-        recorder.CounterSum("queueing_handle_current").ShouldBe(0);
-        recorder.CounterSum("queueing_handle_testqueuemessage_current").ShouldBe(0);
-        recorder.HistogramCount("queueing_handle_duration").ShouldBe(1);
-        recorder.HistogramCount("queueing_handle_testqueuemessage_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_handle").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_handle_testqueuemessage").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_handle_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_handle_completed").ShouldBe(0);
+        recorder.CounterSum("bdk_queueing_handle_testqueuemessage_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_handle_current").ShouldBe(0);
+        recorder.CounterSum("bdk_queueing_handle_testqueuemessage_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_queueing_handle_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_queueing_handle_testqueuemessage_duration").ShouldBe(1);
     }
 
     [Theory]
@@ -60,11 +60,11 @@ public class MetricsQueueingBehaviorTests
             () => fails ? Task.FromException(new InvalidOperationException("failure")) : Task.CompletedTask);
         if (fails) await Should.ThrowAsync<InvalidOperationException>(Run);
         else await Run();
-        recorder.CounterSum("queueing_enqueue").ShouldBe(1);
-        recorder.CounterSum("queueing_enqueue.completed").ShouldBe(fails ? 0 : 1);
-        recorder.CounterSum("queueing_enqueue_failure").ShouldBe(fails ? 1 : 0);
-        recorder.CounterSum("queueing_enqueue_current").ShouldBe(0);
-        recorder.HistogramCount("queueing_enqueue_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue").ShouldBe(1);
+        recorder.CounterSum("bdk_queueing_enqueue_completed").ShouldBe(fails ? 0 : 1);
+        recorder.CounterSum("bdk_queueing_enqueue_failure").ShouldBe(fails ? 1 : 0);
+        recorder.CounterSum("bdk_queueing_enqueue_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_queueing_enqueue_duration").ShouldBe(1);
     }
 
     [Theory]
@@ -91,11 +91,11 @@ public class MetricsQueueingBehaviorTests
             await sut.Handle(message, CancellationToken.None, new object(), () => Task.CompletedTask);
         }
 
-        recorder.CounterSum("queueing_handle").ShouldBe(cancel ? 1 : 2);
-        recorder.CounterSum("queueing_handle.completed").ShouldBe(cancel ? 0 : 2);
-        recorder.CounterSum("queueing_handle_failure").ShouldBe(cancel ? 1 : 0);
-        recorder.CounterSum("queueing_handle_current").ShouldBe(0);
-        recorder.HistogramCount("queueing_handle_duration").ShouldBe(cancel ? 1 : 2);
+        recorder.CounterSum("bdk_queueing_handle").ShouldBe(cancel ? 1 : 2);
+        recorder.CounterSum("bdk_queueing_handle_completed").ShouldBe(cancel ? 0 : 2);
+        recorder.CounterSum("bdk_queueing_handle_failure").ShouldBe(cancel ? 1 : 0);
+        recorder.CounterSum("bdk_queueing_handle_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_queueing_handle_duration").ShouldBe(cancel ? 1 : 2);
     }
 
     private sealed class TestQueueMessage : QueueMessageBase;

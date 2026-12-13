@@ -6,6 +6,8 @@
 namespace BridgingIT.DevKit.Presentation.Web;
 
 using System.Net;
+using BridgingIT.DevKit.Common;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -24,11 +26,7 @@ using IResult = Microsoft.AspNetCore.Http.IResult;
 /// </code>
 /// </example>
 public class MetricsEndpoints(
-    MetricsEndpointsOptions options = null,
-    IMetricsSnapshotService bdkSnapshotService = null,
-    IDotNetMetricsSnapshotService dotNetSnapshotService = null,
-    IAspNetMetricsSnapshotService aspNetSnapshotService = null,
-    ILogger<MetricsEndpoints> logger = null) : EndpointsBase
+    MetricsEndpointsOptions options = null) : EndpointsBase
 {
     private readonly MetricsEndpointsOptions options = options ?? new MetricsEndpointsOptions();
 
@@ -49,42 +47,42 @@ public class MetricsEndpoints(
 
         if (this.options.BdkEnabled)
         {
-            group.MapGet("bdk", this.GetBdkMetrics)
+            group.MapGet("bdk", (Delegate)((HttpContext context) => this.ReadDurableAsync(context, "app")))
                 .WithName("_bdk.Metrics.GetBdk")
-                .Produces<MetricsSnapshotModel>()
+                .Produces<MetricsApiResponse<MetricsSnapshotModel>>()
                 .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
                 .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable);
         }
 
         if (this.options.DotNetEnabled)
         {
-            group.MapGet("dotnet", this.GetDotNetMetrics)
+            group.MapGet("dotnet", (Delegate)((HttpContext context) => this.ReadDurableAsync(context, "dotnet")))
                 .WithName("_bdk.Metrics.GetDotNet")
-                .Produces<DotNetMetricsSnapshotModel>()
+                .Produces<MetricsApiResponse<IReadOnlyList<MetricsRunRuntime>>>()
                 .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
                 .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable);
         }
 
         if (this.options.AspNetEnabled)
         {
-            group.MapGet("aspnet", this.GetAspNetMetrics)
+            group.MapGet("aspnet", (Delegate)((HttpContext context) => this.ReadDurableAsync(context, "aspnet")))
                 .WithName("_bdk.Metrics.GetAspNet")
-                .Produces<AspNetMetricsSnapshotModel>()
+                .Produces<MetricsApiResponse<MetricsHttpSnapshot>>()
                 .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
                 .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable);
 
-            group.MapGet("aspnet/routes", this.GetAspNetRouteMetrics)
+            group.MapGet("aspnet/routes", (Delegate)((HttpContext context) => this.ReadDurableAsync(context, "routes")))
                 .WithName("_bdk.Metrics.GetAspNetRoutes")
-                .Produces<AspNetRouteMetricsSnapshotModel>()
+                .Produces<MetricsApiResponse<AspNetRouteMetricsSnapshotModel>>()
                 .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
                 .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable);
         }
 
         if (this.options.OverviewEnabled)
         {
-            group.MapGet("overview", this.GetOverview)
+            group.MapGet("overview", (Delegate)((HttpContext context) => this.ReadDurableAsync(context, "overview")))
                 .WithName("_bdk.Metrics.GetOverview")
-                .Produces<MetricsOverviewSnapshotModel>()
+                .Produces<MetricsApiResponse<MetricsOverviewSnapshotModel>>()
                 .Produces<ProblemDetails>((int)HttpStatusCode.InternalServerError)
                 .Produces<ProblemDetails>((int)HttpStatusCode.ServiceUnavailable);
         }
@@ -124,197 +122,26 @@ public class MetricsEndpoints(
         return Results.Ok(result);
     }
 
-    /// <summary>
-    /// Returns the current devkit metrics snapshot.
-    /// </summary>
-    /// <returns>The snapshot response.</returns>
-    public IResult GetBdkMetrics()
+    private async Task<IResult> ReadDurableAsync(HttpContext context, string view)
     {
-        if (bdkSnapshotService is null)
-        {
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.ServiceUnavailable,
-                Title = "Metrics Service Unavailable",
-                Detail = "The devkit metrics snapshot service is not registered."
-            });
-        }
-
         try
         {
-            return Results.Ok(bdkSnapshotService.GetSnapshot());
-        }
-        catch (Exception ex)
-        {
-            logger?.LogError(ex, "Failed to retrieve devkit metrics snapshot.");
-            return Results.Problem(new ProblemDetails
+            var selection = MetricsDashboardSelection.Resolve(context, context.RequestServices.GetRequiredService<INodeIdentityProvider>());
+            var result = await context.RequestServices.GetRequiredService<MetricsDashboardQueryService>().ReadAsync(selection, context.RequestAborted);
+            if (!result.IsSuccess) return Results.Problem("Durable metrics unavailable.", statusCode: StatusCodes.Status503ServiceUnavailable);
+            var value = result.Value;
+            context.Response.Headers.CacheControl = "no-store";
+            object snapshot = view switch
             {
-                Status = (int)HttpStatusCode.InternalServerError,
-                Title = "Metrics Retrieval Failed",
-                Detail = "An error occurred while retrieving the devkit metrics snapshot."
-            });
-        }
-    }
-
-    /// <summary>
-    /// Returns the current .NET runtime metrics snapshot.
-    /// </summary>
-    /// <returns>The snapshot response.</returns>
-    public IResult GetDotNetMetrics()
-    {
-        if (dotNetSnapshotService is null)
-        {
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.ServiceUnavailable,
-                Title = "Metrics Service Unavailable",
-                Detail = "The .NET metrics snapshot service is not registered."
-            });
-        }
-
-        try
-        {
-            return Results.Ok(dotNetSnapshotService.GetSnapshot());
-        }
-        catch (Exception ex)
-        {
-            logger?.LogError(ex, "Failed to retrieve .NET metrics snapshot.");
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.InternalServerError,
-                Title = ".NET Metrics Retrieval Failed",
-                Detail = "An error occurred while retrieving the .NET metrics snapshot."
-            });
-        }
-    }
-
-    /// <summary>
-    /// Returns the current ASP.NET metrics snapshot.
-    /// </summary>
-    /// <returns>The snapshot response.</returns>
-    public IResult GetAspNetMetrics()
-    {
-        if (aspNetSnapshotService is null)
-        {
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.ServiceUnavailable,
-                Title = "Metrics Service Unavailable",
-                Detail = "The ASP.NET metrics snapshot service is not registered."
-            });
-        }
-
-        try
-        {
-            return Results.Ok(aspNetSnapshotService.GetSnapshot());
-        }
-        catch (Exception ex)
-        {
-            logger?.LogError(ex, "Failed to retrieve ASP.NET metrics snapshot.");
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.InternalServerError,
-                Title = "ASP.NET Metrics Retrieval Failed",
-                Detail = "An error occurred while retrieving the ASP.NET metrics snapshot."
-            });
-        }
-    }
-
-    /// <summary>
-    /// Returns the current ASP.NET route metrics snapshot.
-    /// </summary>
-    /// <returns>The snapshot response.</returns>
-    public IResult GetAspNetRouteMetrics()
-    {
-        if (aspNetSnapshotService is null)
-        {
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.ServiceUnavailable,
-                Title = "Metrics Service Unavailable",
-                Detail = "The ASP.NET metrics snapshot service is not registered."
-            });
-        }
-
-        try
-        {
-            return Results.Ok(aspNetSnapshotService.GetRouteSnapshot());
-        }
-        catch (Exception ex)
-        {
-            logger?.LogError(ex, "Failed to retrieve ASP.NET route metrics snapshot.");
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.InternalServerError,
-                Title = "ASP.NET Route Metrics Retrieval Failed",
-                Detail = "An error occurred while retrieving the ASP.NET route metrics snapshot."
-            });
-        }
-    }
-
-    /// <summary>
-    /// Returns the dashboard-oriented overview projection of the devkit metrics snapshot.
-    /// </summary>
-    /// <returns>The overview response.</returns>
-    public IResult GetOverview()
-    {
-        if (bdkSnapshotService is null)
-        {
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.ServiceUnavailable,
-                Title = "Metrics Service Unavailable",
-                Detail = "The devkit metrics snapshot service is not registered."
-            });
-        }
-
-        try
-        {
-            var snapshot = bdkSnapshotService.GetSnapshot();
-            var overview = new MetricsOverviewSnapshotModel
-            {
-                CapturedAtUtc = snapshot.CapturedAtUtc,
-                ProcessStartedAtUtc = snapshot.ProcessStartedAtUtc,
-                UptimeSeconds = snapshot.UptimeSeconds,
-                TopFailures = snapshot.TopFailures,
-                TopThroughput = snapshot.TopThroughput,
-                TopCurrent = snapshot.TopCurrent,
-                LatencyHighlights = snapshot.LatencyHighlights,
-                SummaryCards = new Dictionary<string, double>(StringComparer.Ordinal)
-                {
-                    ["totalSuccess"] = snapshot.Features.Values.Sum(feature => feature.SuccessTotal),
-                    ["totalFailure"] = snapshot.Features.Values.Sum(feature => feature.FailureTotal),
-                    ["totalCurrent"] = snapshot.Features.Values.Sum(feature => feature.CurrentTotal),
-                    ["featureCount"] = snapshot.Features.Count,
-                    ["latencySeriesCount"] = snapshot.Features.Values.Sum(feature => feature.Durations.Count)
-                }
+                "dotnet" => value.Runtimes,
+                "aspnet" => new MetricsHttpSnapshot(value.Http, value.Requests),
+                "routes" => value.Routes,
+                "overview" => MetricsDashboardQueryService.BuildOverview(value.App),
+                _ => value.App
             };
 
-            foreach (var feature in snapshot.Features.OrderBy(pair => pair.Key, StringComparer.Ordinal))
-            {
-                overview.Features[feature.Key] = new MetricsOverviewFeatureModel
-                {
-                    Name = feature.Value.Name,
-                    SuccessTotal = feature.Value.SuccessTotal,
-                    FailureTotal = feature.Value.FailureTotal,
-                    CurrentTotal = feature.Value.CurrentTotal,
-                    TopThroughput = feature.Value.TopThroughput.FirstOrDefault(),
-                    TopCurrent = feature.Value.TopCurrent.FirstOrDefault(),
-                    SlowestSeries = feature.Value.LatencyHighlights.FirstOrDefault()
-                };
-            }
-
-            return Results.Ok(overview);
+            return Results.Json(new MetricsApiResponse<object>(selection, snapshot, MetricsApiCoverage.From(value.Coverage)));
         }
-        catch (Exception ex)
-        {
-            logger?.LogError(ex, "Failed to retrieve metrics overview snapshot.");
-            return Results.Problem(new ProblemDetails
-            {
-                Status = (int)HttpStatusCode.InternalServerError,
-                Title = "Metrics Overview Failed",
-                Detail = "An error occurred while retrieving the metrics overview snapshot."
-            });
-        }
+        catch (ArgumentException) { return Results.BadRequest("Invalid node/run selection."); }
     }
 }

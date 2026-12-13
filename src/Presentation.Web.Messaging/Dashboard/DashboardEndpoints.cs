@@ -30,10 +30,14 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
 
     internal static readonly IReadOnlyList<DashboardWorkloadChart> DiagnosticsCharts =
     [
-        new("Publication rate", "messages/s", [new("messaging_publish", "Attempts"), new("messaging_publish.completed", "Succeeded")]),
-        new("Handler execution rate", "handler calls/s", [new("messaging_handle", "Attempts"), new("messaging_handle.completed", "Succeeded")]),
-        new("Failure rates", "operations/s", [new("messaging_publish_failure", "Publication failures"), new("messaging_handle_failure", "Handler failures")]),
-        new("Operation latency", "ms", [new("messaging_publish_duration", "Publication mean", true), new("messaging_handle_duration", "Handler mean", true)]),
+        new("Publication rate", "messages/s", [new("bdk_messaging_publish", "Attempts"), new("bdk_messaging_publish_completed", "Succeeded")])
+            { Description = "Publish attempts and successful publications per second. One publication can reach several handlers." },
+        new("Handler execution rate", "handler calls/s", [new("bdk_messaging_handle", "Attempts"), new("bdk_messaging_handle_completed", "Succeeded")])
+            { Description = "Handler calls and successful returns per second. Each subscriber contributes its own calls." },
+        new("Failure rates", "operations/s", [new("bdk_messaging_publish_failure", "Publication failures"), new("bdk_messaging_handle_failure", "Handler failures")])
+            { Description = "Failed publications and failed handler calls per second. A publication can succeed even when a handler later fails." },
+        new("Operation latency", "ms", [new("bdk_messaging_publish_duration", "Publication mean", true), new("bdk_messaging_handle_duration", "Handler mean", true)])
+            { Description = "Mean time per publication and per handler call during each sample interval." },
     ];
 
     /// <inheritdoc />
@@ -69,11 +73,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Dashboard Messaging Content",
             "Shows the refreshable messaging dashboard content fragment.");
 
-        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series));
+        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series), timeProvider: app.ServiceProvider.GetService<TimeProvider>(), feature: "messaging", control: app.ServiceProvider.GetService<IMetricsControl>(), metricsAvailable: app.ServiceProvider.GetService<IMetricsService>() is not null);
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metricHistory);
+        app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricHistory.Dispose);
-        group.MapGet(MessagingRealtimeDataPath, (HttpContext context) => Results.Json(metricHistory.Snapshot(
-            context.RequestServices.GetService<IMetricsService>() is not null &&
-            context.RequestServices.GetService<MetricsOptions>()?.Enabled != false)))
+        group.MapGet(MessagingRealtimeDataPath, (Delegate)((HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "diagnostics_messaging")))
             .WithName("_bdk.Dashboard.Messaging.RealtimeData").WithSummary("Measured messaging throughput and latency").ExcludeFromDescription();
 
         if (IsAliveEnabled(app))

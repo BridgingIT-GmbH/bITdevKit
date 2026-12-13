@@ -235,9 +235,9 @@ Built-in page keys:
 | Queueing | `queueing` | [Queueing](features-queueing.md#dashboard-guide) | [Queueing](assets/dashboard/11-queueing-queueing.png) |
 | Broadcasting | `broadcasting` | [Broadcasting](features-broadcasting.md#dashboard-guide) | [Broadcasting](assets/dashboard/21-broadcasting-broadcasting.png) |
 | Orchestrations | `orchestrations` | [Orchestrations](features-orchestrations.md#dashboard-guide) | [Orchestrations](assets/dashboard/12-orchestrations-orchestrations.png) |
-| Files | `storage.files` | [File Storage](features-storage-files.md#dashboard-guide) | [Files](assets/dashboard/13-storage-files-files.png) |
-| Documents | `storage.documents` | [Document Storage](features-storage-documents.md#dashboard-and-diagnostics) | [Documents](assets/dashboard/14-storage-documents-documents.png) |
-| Blobs | `storage.blobs` | [Blob Storage](features-storage-blobs.md#dashboard) | [Blobs](assets/dashboard/19-storage-blobs-blobs.png) |
+| Files | `storage.files` | [File Storage](features-storage-files.md#dashboard-guide) | [Explorer](assets/dashboard/13-storage-files-files.png), [Usage](assets/dashboard/storage/files-usage.png) |
+| Documents | `storage.documents` | [Document Storage](features-storage-documents.md#dashboard-and-diagnostics) | [Explorer](assets/dashboard/14-storage-documents-documents.png), [Usage](assets/dashboard/storage/documents-usage.png) |
+| Blobs | `storage.blobs` | [Blob Storage](features-storage-blobs.md#dashboard) | [Explorer](assets/dashboard/19-storage-blobs-blobs.png), [Usage](assets/dashboard/storage/blobs-usage.png) |
 | Permalinks | `storage.permalinks` | [Storage Permalinks](features-storage-permalinks.md#dashboard-guide) | [Permalinks](assets/dashboard/20-storage-permalinks-permalinks.png) |
 | Change History | `change-history` | [Change History](features-domain-change-history.md#dashboard-guide) | [Unconfigured state](assets/dashboard/22-change-history-unavailable.png) |
 | Entities | `entities` | [Entities dashboard](features-presentation-dashboard-entities.md) | – |
@@ -427,6 +427,9 @@ The dashboard shell uses fixed built-in routes below the configured `GroupPath`.
 | Worker dialog content fragment | `/_bdk/dashboard/services/{workerId}/content` |
 | Metrics page | `/_bdk/dashboard/metrics` |
 | Metrics content fragment | `/_bdk/dashboard/metrics/content` |
+| Database metrics | `/_bdk/dashboard/metrics/database` |
+| Database resource catalog | `/_bdk/dashboard/metrics/database/resources` |
+| Request a database snapshot | `POST /_bdk/dashboard/metrics/database/collect` |
 | Identity page | `/_bdk/dashboard/identity` |
 | Identity client credentials login | `/_bdk/dashboard/identity/client-credentials/login` |
 | File storage explorer | `/_bdk/dashboard/storage/files` |
@@ -487,6 +490,16 @@ The [page index](#getting-started) links each feature's dashboard guide and full
 
 Dashboard actions use compact, themed confirmation and message dialogs. Cancel, Close or Escape dismisses a confirmation without executing the action. A confirmation opened from a details dialog returns to those details when dismissed.
 
+### Metric charts
+
+Use **Node** on the Diagnostics tab of System, Jobs, Messaging, Queueing, Orchestrations, Blobs, Documents or Files to choose a node. The same selector is available when you expand one of these charts. The selection applies to all recent measurements on the page and stays in the URL. Storage usage and retained job and orchestration counts keep their shared scope.
+
+Each metric appears once in the legend. For example, the Messaging publication chart shows **Attempts** and **Succeeded** even after several restarts. Select an entry to hide or show that metric across runs. When **All nodes** shows data from multiple nodes, hover over a point to identify its node.
+
+Drag across a chart to zoom in on a range. Double-click the plot to show the full range, including samples received while you were zoomed in. Zoom applies to that chart alone and survives refreshes. Changing the selected node, resource, storage scope or history window resets the range.
+
+Select the expand icon on the right to open the chart on its own. Use **Close** or press Escape to return to the card. Both views share the same zoom and refresh schedule. Hover over the info icon beside either title or focus it with the keyboard to read what the chart measures. The Plotly toolbar and mouse-wheel zoom are disabled.
+
 ### Quick date/time ranges
 
 Logs, Errors, Change History, Operations and Requests offer a **Quick range** clock icon immediately before the From UTC input. Open its menu to choose a preset. Choose Last minute, Last 5 or 15 minutes, Last hour, Last 6 hours, Last day, Last week or Last 30 days. The control fills **From UTC** with the selected interval before now and clears **To UTC**. An empty end includes new records on refresh. From UTC remains fixed until you edit it or choose a preset again. The pickers show only hours and minutes, with seconds defaulting to `00`; recorded timestamps and timings retain their precision. Select **Apply** to use the range. Day and week mean the previous 24 hours and 7 days, including across daylight-saving changes.
@@ -507,7 +520,11 @@ The System overview illustration below predates moving the charts to Diagnostics
 
 ### <img class="bdk-doc-icon" src="assets/features/metrics.svg" width="24" height="24" alt=""> Metrics
 
-The metrics page is server-rendered and reads in-process snapshot services directly. It does not call the metrics JSON endpoints. The page has its own content fragment endpoint and refresh controls for updating only the metrics body.
+The Metrics page reads retained measurements through the configured Metrics provider. Its refresh controls update the content fragment while keeping the selected tab, node and run.
+
+Open [Database](features-metrics.md#database-metrics) to select a database or server instance. A database view separates its measurements from the related server's counters. SQLite files appear under their host. Shared resources appear once even if multiple nodes can collect them.
+
+**Tools → Collect snapshot** queues a background read for the selected resource and any enabled parent instance. Refresh after publication to see new values. The dashboard enforces the same action and access checks as the other Metrics tools. An inactive resource retains its history until expiry and cannot accept requests.
 
 Metrics remain optional. Registering the dashboard does not automatically register metrics; applications opt into metrics separately.
 
@@ -883,3 +900,13 @@ Growing lists keep Load more below the results beside Rows per load and show the
 Jobs has Jobs, Occurrences and Diagnostics views. Messaging and Queueing have Operations and Diagnostics. Graphs load and poll only inside Diagnostics. Diagnostic session statistics retain their own scope and do not imply the operational filters have been applied to them.
 
 Editors keep unsaved values after failures. Escape, Cancel and the close button offer a discard decision in the existing dialog; clicking the backdrop leaves a dirty editor open. Read-only dialogs provide Close. Refresh status uses an explicit UTC time.
+
+## Chart investigation controls
+
+`DashboardIncidentRange.Parse` validates the dashboard time selector. Choose a rolling preset or supply a pair of UTC timestamps up to seven days apart. The time inputs use UTC even when the browser is in a different time zone. The range is independent of the refresh interval.
+
+Drag to zoom and double-click to reset the viewport. The expand button moves the selected plot into a dialog and preserves the zoom. To query or share an exact interval, choose **Custom UTC** under **History** and select **Apply**. The address bar then contains both bounds.
+
+Cache diagnostics use the serving process's retained samples. A seven-day request cannot recover samples from another node or from before the local retention cutoff. Job and orchestration execution counts retain their separate bucket controls.
+
+Follow [the incident walkthrough](features-metrics.md#investigate-a-spike) for a worked example.

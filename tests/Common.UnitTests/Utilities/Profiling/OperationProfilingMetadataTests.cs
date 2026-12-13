@@ -260,8 +260,9 @@ public sealed class OperationProfilingMetadataTests
         var policy = Substitute.For<IProfilingSafeErrorPolicy>();
         policy.Classify(Arg.Any<Exception>()).Returns(_ => throw new InvalidOperationException("sanitizer"));
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var sink = new OperationProfilerTests.CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink, errors: policy);
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), sink, errors: policy);
 
         // Act
         using (var root = profiler.BeginOperation("root"))

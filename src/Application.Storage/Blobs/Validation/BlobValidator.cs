@@ -154,7 +154,7 @@ public static class BlobValidator
     /// <param name="options">The size limits.</param>
     /// <returns>The input validation result.</returns>
     /// <example><code>var result = BlobValidator.Validate(upload, options);</code></example>
-    public static Result Validate(StoredBlobUpload upload, BlobStoreOptions options = null) => Validate(upload is null ? null : new BlobUpload
+    public static Result Validate(StoredBlobUpload upload, BlobStoreOptions options = null) => upload?.OriginalLength is < 0 ? Result.Failure(new BlobStoreValidationError("Original payload length cannot be negative.")) : Validate(upload is null ? null : new BlobUpload
     {
         Key = upload.Key, Content = upload.Content, ContentType = upload.ContentType,
         ExpectedContentHash = upload.ExpectedContentHash, ExpiresAt = upload.ExpiresAt,

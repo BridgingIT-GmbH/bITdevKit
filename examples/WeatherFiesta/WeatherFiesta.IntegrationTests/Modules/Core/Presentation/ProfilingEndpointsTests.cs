@@ -130,6 +130,7 @@ public sealed class ProfilingEndpointsTests(
             TestData.LondonCityGuid.ToString(),
             TestData.ParisCityGuid.ToString(),
         };
+
         using var denied = await this.client.PostAsJsonAsync("/api/core/cities/compare", cities);
         denied.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         var failedRecord = await this.WaitForRecordAsync(GetId(denied));
@@ -189,6 +190,7 @@ public sealed class ProfilingEndpointsTests(
             "/profiling/operations/api/groups",
             "/profiling/operations/api/health",
         };
+
         foreach (var route in routes)
         {
             var url = "/_bdk/dashboard" + route;
@@ -291,7 +293,7 @@ public sealed class ProfilingEndpointsTests(
         profiling.Current.ShouldBeSameAs(producer);
         producer.Complete();
         producer.Dispose();
-        var node = services.GetRequiredService<IProfilingNodeIdentityProvider>().GetNode();
+        var node = services.GetRequiredService<INodeIdentityProvider>().GetCurrent().ToProfilingNode();
         var queries = services.GetRequiredService<IOperationProfilingQueryService>();
         OperationProfilingRecord record = null;
         await WaitUntilAsync(async () =>
@@ -301,7 +303,7 @@ public sealed class ProfilingEndpointsTests(
                 {
                     Key = key,
                     CorrelationId = correlation,
-                    NodeId = node.Identity.Id,
+                    RunId = node.Identity.Id,
                 }
             );
             selected.IsSuccess.ShouldBeTrue();
@@ -372,7 +374,7 @@ public sealed class ProfilingEndpointsTests(
             overlay.Value.Sessions.ShouldContain(value =>
                 value.Identity.Id == started.Value.Session.Identity.Id
             );
-            overlay.Value.Snapshots.ShouldAllBe(value => value.NodeId == record.Node.Identity.Id);
+            overlay.Value.Snapshots.ShouldAllBe(value => value.RunId == record.Node.Identity.Id);
             using var detail = await SendDashboardAsync(
                 this.client,
                 $"/_bdk/dashboard/profiling/operations/{record.Id}",

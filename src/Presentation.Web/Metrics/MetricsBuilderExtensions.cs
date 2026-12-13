@@ -7,9 +7,11 @@ namespace Microsoft.Extensions.DependencyInjection;
 
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web;
+
 /// <summary>
 /// Provides backward-compatible web endpoint integration for the shared metrics builder context.
 /// </summary>
+/// <example><code>services.AddMetrics(o => o.AddEndpoints());</code></example>
 public static class MetricsBuilderExtensions
 {
     /// <summary>
@@ -36,7 +38,7 @@ public static class MetricsBuilderExtensions
 
         context.Options.EndpointsEnabled = enabled;
 
-        if (!enabled || !context.Options.Enabled)
+        if (!enabled)
         {
             return context;
         }

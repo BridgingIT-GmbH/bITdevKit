@@ -22,7 +22,7 @@
         if (!control.name) continue;
         const value = explicit ? current.searchParams.get(control.name) : saved.filters?.[control.name];
         if (typeof value !== 'string' || value.length > 128) continue;
-        if (control.tagName === 'SELECT' && value && ['kind', 'nodeId'].includes(control.name) && ![...control.options].some(option => option.value === value)) control.add(new Option(value, value));
+        if (control.tagName === 'SELECT' && value && ['kind', 'runId'].includes(control.name) && ![...control.options].some(option => option.value === value)) control.add(new Option(value, value));
         control.value = control.type === 'datetime-local' ? value.slice(0, 16) : value;
     }
     if (![...document.getElementById('timeline-resolution').options].some(option => option.selected)) document.getElementById('timeline-resolution').value = 'hour';

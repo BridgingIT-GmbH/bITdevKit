@@ -66,6 +66,11 @@ We use the **MADR (Markdown Architectural Decision Records)** format for consist
 | [ADR-0044](0044-independent-storage-dimensions.md) | Add Feature-Owned Storage Dimensions | Accepted |
 | [ADR-0045](0045-bounded-attempt-all-blob-upload-batches.md) | Coordinate Bounded Blob Upload Batches | Accepted |
 | [ADR-0046](0046-shared-http-problem-details.md) | Use a Shared HTTP Problem Details Format | Accepted |
+| [ADR-0047](0047-storage-usage-snapshots.md) | Collect Bounded Storage Usage Snapshots | Accepted |
+| [ADR-0048](0048-file-storage-usage-snapshots.md) | File Storage Usage Snapshots | Accepted |
+| [ADR-0049](0049-durable-metrics-storage.md) | Durable Metrics Storage | Partially superseded by ADR-0050 |
+| [ADR-0050](0050-node-specific-metrics.md) | Node-Specific Metrics | Accepted |
+| [ADR-0051](0051-metrics-history-windows.md) | Bounded metrics history windows | Accepted |
 
 ## When to Write an ADR
 

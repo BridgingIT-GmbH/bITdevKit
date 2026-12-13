@@ -19,6 +19,10 @@ public sealed class DocumentStorageOptions
 {
     private readonly StorageMaintenanceServiceOptions maintenanceService = new();
 
+    /// <summary>Gets independent usage-collection settings.</summary>
+    /// <example><code>options.UsageCollection.Interval = TimeSpan.FromMinutes(5);</code></example>
+    public StorageUsageCollectionOptions UsageCollection { get; } = new();
+
     /// <summary>
     /// Gets a value indicating whether document-storage client registration is enabled.
     /// </summary>

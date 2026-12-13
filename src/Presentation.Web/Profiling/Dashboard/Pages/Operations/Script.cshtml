@@ -19,7 +19,7 @@
             const value = remembered.filters[control.name];
             if (!control.name || typeof value !== 'string' || value.length > 16384) continue;
             if (control.name === 'limit' && ![...control.options].some(option => option.value === value)) { control.value = '50'; continue; }
-            if (control.tagName === 'SELECT' && value && ![...control.options].some(option => option.value === value) && ['nodeId', 'kind'].includes(control.name)) control.add(new Option(value, value));
+            if (control.tagName === 'SELECT' && value && ![...control.options].some(option => option.value === value) && ['nodeId', 'runId', 'kind'].includes(control.name)) control.add(new Option(value, value));
             control.value = control.type === 'datetime-local' ? value.slice(0, 16) : value;
         }
     }
@@ -86,6 +86,13 @@
             url.searchParams.set(key, (key === 'fromUtc' || key === 'toUtc') && value ? value + 'Z' : value);
         });
         else current.searchParams.forEach((value, key) => url.searchParams.set(key, value));
+        if (current.searchParams.get('incident') === 'true') {
+            for (const key of ['nodeId', 'runId']) if (!url.searchParams.get(key)) url.searchParams.delete(key);
+            if (url.searchParams.has('runId')) url.searchParams.set('runId', url.searchParams.get('runId').replaceAll('-', '').toLowerCase());
+            url.searchParams.set('incident', 'true');
+            url.searchParams.set('overlap', 'true');
+            for (const [k,v] of current.searchParams) if (k === 'origin' || k === 'originView' || k.startsWith('origin_')) url.searchParams.set(k,v);
+        }
         return url;
     }
     let appliedSelection = readSelectionUrl().toString();
@@ -104,13 +111,16 @@
         return url;
     }
     function synchronizeNodes() {
+        const logical = document.getElementById('operation-logical-node');
+        const logicalSource = content.querySelector('template[data-operation-logical-node-options]');
+        if (logical && logicalSource) { const selectedNode = logical.value; logical.replaceChildren(logicalSource.content.cloneNode(true)); logical.value = selectedNode; }
         const select = document.getElementById('operation-node');
         const source = content.querySelector('template[data-operation-node-options]');
         if (!select || !source) return;
         const selected = select.value;
         select.replaceChildren(source.content.cloneNode(true));
         if (selected && ![...select.options].some(option => option.value === selected)) {
-            select.add(new Option(`Node ${selected.replaceAll('-', '').slice(0, 8)}`, selected));
+            select.add(new Option(`Run ${selected.replaceAll('-', '').slice(0, 8)}`, selected));
         }
         select.value = selected;
     }
@@ -176,14 +186,14 @@
         const groups = new Map();
         overlay.samples.forEach(sample => { const key = sample.snapshot.sessionKey; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(sample); });
         const specifications = [
-            ['.operation-runtime-cpu', 'Process CPU (%) · UTC', '%', [['cpuUsagePercent','CPU',1]]],
-            ['.operation-runtime-memory', 'Process memory (MiB) · UTC', 'MiB', [['workingSetBytes','Working set',1048576],['managedMemoryBytes','Managed',1048576]]],
-            ['.operation-runtime-allocation', 'Process allocation (MiB/s; sample interval) · UTC', 'MiB/s', [['allocationRateBytesPerSecond','Allocation rate',1048576]]],
-            ['.operation-runtime-gc', 'Process cumulative GC collections · UTC', 'collections', [['gen0CollectionCount','Gen 0',1],['gen1CollectionCount','Gen 1',1],['gen2CollectionCount','Gen 2',1]]]
+            ['.operation-runtime-cpu', '%', [['cpuUsagePercent','CPU',1]]],
+            ['.operation-runtime-memory', 'MiB', [['workingSetBytes','Working set',1048576],['managedMemoryBytes','Managed',1048576]]],
+            ['.operation-runtime-allocation', 'MiB/s', [['allocationRateBytesPerSecond','Allocation rate',1048576]]],
+            ['.operation-runtime-gc', 'collections', [['gen0CollectionCount','Gen 0',1],['gen1CollectionCount','Gen 1',1],['gen2CollectionCount','Gen 2',1]]]
         ];
-        for (const [selector,title,unit,metrics] of specifications) {
+        for (const [selector,unit,metrics] of specifications) {
             const traces = [];
-            for (const [session,samples] of groups) for (let metricIndex = 0; metricIndex < metrics.length; metricIndex++) {
+            for (const samples of groups.values()) for (let metricIndex = 0; metricIndex < metrics.length; metricIndex++) {
                 const [field,label,scale] = metrics[metricIndex];
                 const x = [], y = [], text = [];
                 samples.forEach(sample => {
@@ -191,13 +201,13 @@
                     x.push(sample.snapshot.timestampUtc); y.push(sample.snapshot[field] == null ? null : sample.snapshot[field] / scale);
                     text.push(sample.relation + (field === 'allocationRateBytesPerSecond' ? `<br>Rate interval:<br>${timestamp(sample.metricIntervalFromUtc)}<br>→ ${timestamp(sample.metricIntervalToUtc)}` : ''));
                 });
-                traces.push({ x, y, text, name: groups.size > 1 ? `${label} · ${session}` : label, mode: 'lines+markers', connectgaps: false, hovertemplate: `%{fullData.name}: %{y:.2f} ${unit}<br>%{text}<extra></extra>`, line: { color: colors[metricIndex % colors.length] } });
+                traces.push({ x, y, text, name: label, legendgroup: field, showlegend: traces.length < metrics.length, mode: 'lines+markers', connectgaps: false, hovertemplate: `%{fullData.name}: %{y:.2f} ${unit}<br>%{text}<extra></extra>`, line: { color: colors[metricIndex % colors.length] } });
             }
-            const baseLayout = window.bdkDashboard.createPlotlyLayout({ margin: { l: 55, r: 20, t: 45, b: 85 }, legend: { orientation: 'h', x: 0, y: -0.4 } });
-            const layout = { ...baseLayout, title: { text: title }, xaxis: { ...baseLayout.xaxis, type: 'date', hoverformat: '%Y-%m-%d %H:%M:%S.%L UTC' },
+            const baseLayout = window.bdkDashboard.createPlotlyLayout({ margin: { l: 55, r: 20, t: 16, b: 65 }, legend: { orientation: 'h', x: 0, y: -0.2 } });
+            const layout = { ...baseLayout, xaxis: { ...baseLayout.xaxis, type: 'date', hoverformat: '%Y-%m-%d %H:%M:%S.%L UTC' },
                 shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: overlay.startedUtc, x1: overlay.completedUtc, y0: 0, y1: 1, fillcolor: `rgba(${window.bdkDashboard.getCssValue('--bs-primary-rgb')},.13)`, line: { width: 0 }, layer: 'below' }] };
             if (!host.isConnected) return;
-            await Plotly.react(host.querySelector(selector), traces, layout, { responsive: true, displaylogo: false });
+            await Plotly.react(host.querySelector(selector), traces, layout, window.bdkDashboard.plotlyConfig);
         }
     }
     let detailController = null;
@@ -498,7 +508,7 @@
         const url = new URL(appliedSelection);
         const normalize = window.bdkOperationDimensions.normalize;
         const query = normalize(JSON.parse(url.searchParams.get('query') || '{}'));
-        for (const name of ['kind', 'correlationId', 'applicationVersion', 'fromUtc', 'toUtc', 'nodeId']) if (url.searchParams.has(name)) query[name] = url.searchParams.get(name) || null;
+        for (const name of ['kind', 'correlationId', 'applicationVersion', 'fromUtc', 'toUtc', 'nodeId', 'runId']) if (url.searchParams.has(name)) query[name] = url.searchParams.get(name) || null;
         if (content.dataset.requestsOnly?.toLowerCase() === 'true') query.kind = 'HttpRequest';
         if (url.searchParams.has('key')) { query.keyContains = url.searchParams.get('key') || null; query.key = null; }
         query.cursor = query.boundary = null;

@@ -98,13 +98,16 @@ public sealed class EntityFrameworkOperationProfilingModelTests
         await connection.OpenAsync();
         await using var sut = new ProfilingTestDbContext(new DbContextOptionsBuilder<ProfilingTestDbContext>().UseSqlite(connection).Options);
         await sut.Database.EnsureCreatedAsync();
-        var node = new ProfilingNodeEntity { Id = Guid.NewGuid(), Key = "node0001", ProcessId = 1 };
+        var node = new ProfilingNodeEntity { Id = Guid.NewGuid(), Key = "2650fecf78a475964f7cb65abe6975f8", ProcessId = 1 };
+
         var root = new OperationProfilingEntity
         {
-            Id = Guid.NewGuid(), Node = node, NodeId = node.Id, NodeKey = node.Key, Key = "Report", Kind = "Service", CanonicalIdBytes = new byte[32],
+            Id = Guid.NewGuid(), Node = node, RunId = node.Id, RunKey = node.Key, Key = "Report", Kind = "Service", CanonicalIdBytes = new byte[32],
             KeyBytes = [1], KindBytes = [2], KeyHash = new byte[32], KindHash = new byte[32], BaseGroupBytes = [3], RecordJson = "{}", CommitWatermark = 1,
         };
+
         var segment = new OperationProfilingSegmentEntity { Id = Guid.NewGuid(), Key = "Read", KeyBytes = [1], KeyHash = new byte[32], PathBytes = [1], PathHash = new byte[32], SummaryJson = "{}" };
+
         root.Segments.Add(segment);
         root.Dimensions.Add(new() { Id = Guid.NewGuid(), Key = "tenant", KeyBytes = [1], KeyHash = new byte[32], ScopeHash = new byte[32], Segment = segment });
         sut.Set<OperationProfilingEntity>().Add(root);

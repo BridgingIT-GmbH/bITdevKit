@@ -712,4 +712,3 @@ public Result<Customer> PromoteToAdult(DateTime promotedAt)
 | **`Register`** | Queues a Domain Event at declaration position for registration at the end of `Apply` when changes occurred. Events queued before a false `When` are still registered. Provides `EntityChangeContext` access to old values. |
 | **`OnChanged`** | Queues an action for the end of `Apply` when changes occurred. Actions run after event registration. An exception returns a failure but does not undo state or registered events. |
 | **`Apply`** | Executes operations in declaration order, registers queued events, runs `OnChanged` actions when changes occurred, and returns a `Result<TEntity>`. |
-

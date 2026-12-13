@@ -1,0 +1,16 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@inherits RazorSlice<DashboardChartHeaderModel>
+<span class="dashboard-chart-header">
+    <span class="text-break">
+        @Model.Title @(await RenderPartialAsync<InfoTooltip, string>(Model.Help))
+        @if (Model.Unit is not null)
+        {
+            <span class="small text-muted" data-dashboard-chart-unit>@Model.Unit</span>
+        }
+    </span>
+    <button class="btn btn-outline-secondary btn-sm flex-shrink-0" type="button" data-dashboard-chart-expand="@Model.Title"
+            disabled="@(!Model.CanExpand)" aria-haspopup="dialog" title="Expand chart" aria-label="Expand @Model.Title chart">
+        <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+    </button>
+</span>

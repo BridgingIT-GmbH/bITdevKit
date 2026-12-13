@@ -12,7 +12,7 @@ namespace BridgingIT.DevKit.Common;
 /// Evaluation reads stored observations once and never mutates profiling state. The same input
 /// under the same application build produces a structurally equal result.
 /// </remarks>
-/// <example><code>var result = await evaluator.EvaluateAsync(new(sessionKey, nodeKey), cancellationToken);</code></example>
+/// <example><code>var result = await evaluator.EvaluateAsync(new(sessionKey, runKey), cancellationToken);</code></example>
 public sealed partial class RuntimeProfilingEvaluator(
     ProfilingOptions options,
     IRuntimeProfilingStore store = null
@@ -74,7 +74,7 @@ public sealed partial class RuntimeProfilingEvaluator(
                 new(
                     selection.Value.Mode,
                     request.SessionKey,
-                    request.NodeKey,
+                    request.RunKey,
                     selection.Value.Mode is RuntimeProfilingEvaluationMode.TwoSnapshots
                         ? selection.Value.Snapshots.Select(x => x.Identity.Key).ToArray()
                         : [],
@@ -103,7 +103,7 @@ public sealed partial class RuntimeProfilingEvaluator(
             return new ProfilingInvalidKeyError("session");
         }
 
-        if (!IsReadableKey(request.NodeKey))
+        if (!IsReadableKey(request.RunKey))
         {
             return new ProfilingInvalidKeyError("node");
         }
@@ -150,25 +150,25 @@ public sealed partial class RuntimeProfilingEvaluator(
         }
 
         var participation = data.Participations.SingleOrDefault(x =>
-            string.Equals(x.NodeKey, request.NodeKey, StringComparison.Ordinal)
+            string.Equals(x.RunKey, request.RunKey, StringComparison.Ordinal)
         );
         var runtimeContext = data.RuntimeContexts.SingleOrDefault(x =>
-            string.Equals(x.NodeKey, request.NodeKey, StringComparison.Ordinal)
+            string.Equals(x.RunKey, request.RunKey, StringComparison.Ordinal)
         );
         var nodeExists =
             participation is not null
             || runtimeContext is not null
             || data.Nodes.Any(x =>
-                string.Equals(x.Identity.Key, request.NodeKey, StringComparison.Ordinal)
+                string.Equals(x.Identity.Key, request.RunKey, StringComparison.Ordinal)
             )
             || data.Snapshots.Any(x =>
-                string.Equals(x.NodeKey, request.NodeKey, StringComparison.Ordinal)
+                string.Equals(x.RunKey, request.RunKey, StringComparison.Ordinal)
             );
         if (!nodeExists)
         {
             return SelectionFailure(
                 new NotFoundError(
-                    $"Profiling node '{request.NodeKey}' was not found in session '{request.SessionKey}'."
+                    $"Profiling node '{request.RunKey}' was not found in session '{request.SessionKey}'."
                 )
             );
         }
@@ -176,7 +176,7 @@ public sealed partial class RuntimeProfilingEvaluator(
         var nodeSnapshots = data
             .Snapshots.Where(x =>
                 string.Equals(x.SessionKey, request.SessionKey, StringComparison.Ordinal)
-                && string.Equals(x.NodeKey, request.NodeKey, StringComparison.Ordinal)
+                && string.Equals(x.RunKey, request.RunKey, StringComparison.Ordinal)
             )
             .OrderBy(x => x.Sequence)
             .ThenBy(x => x.CaptureStartedElapsed)
@@ -244,10 +244,10 @@ public sealed partial class RuntimeProfilingEvaluator(
         RuntimeProfilingEvaluationRequest request
     ) =>
         string.Equals(snapshot.SessionKey, request.SessionKey, StringComparison.Ordinal)
-        && string.Equals(snapshot.NodeKey, request.NodeKey, StringComparison.Ordinal);
+        && string.Equals(snapshot.RunKey, request.RunKey, StringComparison.Ordinal);
 
     private static bool IsReadableKey(string value) =>
-        value?.Length == 8
+        value?.Length is 8 or 32
         && value.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9');
 
     private static Result<RuntimeProfilingEvaluationResult> Failure(IResultError error) =>

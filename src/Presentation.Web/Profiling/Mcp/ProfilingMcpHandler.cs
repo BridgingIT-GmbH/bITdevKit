@@ -18,9 +18,10 @@ public sealed class ProfilingMcpHandler(IServiceProvider services) : IMcpHandler
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
+
     private static readonly string[] FilterNames =
     [
-        "fromUtc", "toUtc", "kind", "key", "keyContains", "nodeId", "applicationVersion", "correlationId",
+        "fromUtc", "toUtc", "kind", "key", "keyContains", "nodeId", "runId", "applicationVersion", "correlationId",
         "outcomes", "httpMethod", "httpStatusCode", "hasSegmentFailures", "dimensions", "segmentPath",
         "segmentDimensions", "segmentOutcomes", "groupingDimensions"
     ];
@@ -32,6 +33,7 @@ public sealed class ProfilingMcpHandler(IServiceProvider services) : IMcpHandler
         new("profiling.details", McpToolset.Diagnostics, "profiling", "Inspects one retained execution and its aggregate segments.") { ArgumentSchema = ProfilingMcpSchemas.Details() },
         new("profiling.insights", McpToolset.Diagnostics, "profiling", "Ranks exact retained operation hotspots.") { ArgumentSchema = ProfilingMcpSchemas.Insights() },
         new("profiling.compare", McpToolset.Diagnostics, "profiling", "Compares independent selections of the same logical operation.") { ArgumentSchema = ProfilingMcpSchemas.Compare() }
+
     ];
 
     /// <inheritdoc />
@@ -232,7 +234,7 @@ public sealed class ProfilingMcpHandler(IServiceProvider services) : IMcpHandler
     {
         record.Id, record.Key, record.Kind, record.DisplayName, record.StartedUtc, record.CompletedUtc,
         durationMilliseconds = record.Duration.TotalMilliseconds, outcome = record.Outcome.ToString(), record.CorrelationId, record.ParentOperationId,
-        record.NodeId, nodeName = record.Node?.DisplayName ?? record.Node?.HostName, applicationVersion = record.Node?.ApplicationVersion,
+        record.NodeId, record.RunId, nodeName = record.Node?.DisplayName ?? record.Node?.HostName, applicationVersion = record.Node?.ApplicationVersion,
         httpMethod = record.Http?.Method, route = record.Http?.Route, httpStatusCode = record.Http?.StatusCode,
         record.Quality, segmentCount = record.Segments.Count,
         hasSegmentFailures = record.Segments.Any(segment => segment.Outcomes.Any(outcome => outcome.Outcome == ProfilingSegmentOutcome.Failed && outcome.Statistics.Count > 0))
@@ -326,6 +328,7 @@ public sealed class ProfilingMcpHandler(IServiceProvider services) : IMcpHandler
             ProfilingQueryBoundaryError => "profiling_boundary_invalid",
             _ => "profiling_unavailable"
         };
+
         return McpResponse.Unavailable(code, "Profiling evidence could not be read.", code switch
         {
             "profiling_limit_exceeded" => "Narrow the date range or filters; exact analysis is never silently sampled.",

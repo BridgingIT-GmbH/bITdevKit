@@ -42,7 +42,8 @@ public static class ProfilingMcpSchemas
             ["kind"] = String("Operation kind, including HttpRequest, Job, Pipeline, FileStorage, DocumentStorage or BlobStorage."),
             ["key"] = String("Exact logical operation key; use the route template for HTTP requests."),
             ["keyContains"] = String("Case-insensitive substring of the logical operation key."),
-            ["nodeId"] = Guid("Executing process node id."),
+            ["nodeId"] = new { type = "string", maxLength = 128, description = "Exact normalized logical node identity across retained process runs." },
+            ["runId"] = Guid("Exact executing process-run identifier."),
             ["applicationVersion"] = String("Exact captured application version."),
             ["correlationId"] = String("Lookup-only correlation id."),
             ["outcomes"] = new { type = "array", description = "Root outcomes. Query and insights default to all; comparison defaults to Completed. Empty array means all.", maxItems = 5, items = Enum("Root outcome.", "Completed", "Failed", "Canceled", "Aborted", "Incomplete") },
@@ -123,9 +124,14 @@ public static class ProfilingMcpSchemas
     }
 
     private static object String(string description) => new { type = "string", description };
+
     private static object Bool(string description) => new { type = "boolean", description };
+
     private static object Integer(string description) => new { type = "integer", description, minimum = 1 };
+
     private static object DateTime(string description) => new { type = "string", format = "date-time", description };
+
     private static object Guid(string description) => new { type = "string", format = "uuid", description };
+
     private static object Enum(string description, params string[] values) => new { type = "string", description, @enum = values };
 }

@@ -75,6 +75,7 @@ public sealed class RuntimeProfilingSnapshotProbe : IRuntimeProfilingSnapshotPro
             var key = new ProfilingRateKey(request.Session.Identity.Id, request.Node.Identity.Id);
             var elapsed =
                 this.previous is { Key: { } previousKey }
+
                 && previousKey == key
                 && captureTimestamp > this.previous.Timestamp
                     ? (TimeSpan?)
@@ -176,9 +177,9 @@ public sealed class RuntimeProfilingSnapshotProbe : IRuntimeProfilingSnapshotPro
         {
             Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
             SessionId = request.Session.Identity.Id,
-            NodeId = request.Node.Identity.Id,
+            RunId = request.Node.Identity.Id,
             SessionKey = request.Session.Identity.Key,
-            NodeKey = request.Node.Identity.Key,
+            RunKey = request.Node.Identity.Key,
             TimestampUtc = timestampUtc,
             HostName = request.Node.HostName,
             ProcessId = request.Node.ProcessId,
@@ -299,7 +300,7 @@ public sealed class RuntimeProfilingSnapshotProbe : IRuntimeProfilingSnapshotPro
     private static long? Subtract(long? total, long? available) =>
         total is >= 0 && available is >= 0 && total >= available ? total - available : null;
 
-    private sealed record ProfilingRateKey(Guid SessionId, Guid NodeId);
+    private sealed record ProfilingRateKey(Guid SessionId, Guid RunId);
 
     private sealed record ProfilingRateSample(
         ProfilingRateKey Key,
@@ -574,6 +575,7 @@ public sealed class SystemRuntimeProfilingRuntimeSnapshotSource : IRuntimeProfil
 
     private static GCMemoryInfo? SelectNewerGen2(GCMemoryInfo? current, GCMemoryInfo? candidate) =>
         candidate is { Index: > 0, Generation: 2 }
+
         && (current is null || candidate.Value.Index > current.Value.Index)
             ? candidate
             : current;
@@ -640,6 +642,7 @@ public sealed class SystemRuntimeProfilingRuntimeSnapshotSource : IRuntimeProfil
             {
                 Length = checked((uint)Marshal.SizeOf<MemoryStatus>()),
             };
+
             if (!GlobalMemoryStatusEx(ref status))
             {
                 return new PhysicalMemoryValues(null, null);

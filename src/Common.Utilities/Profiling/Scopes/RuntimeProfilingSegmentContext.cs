@@ -76,29 +76,29 @@ public sealed class RuntimeProfilingAmbientSegment
     internal RuntimeProfilingAmbientSegment(
         Guid segmentId,
         Guid sessionId,
-        Guid nodeId,
+        Guid runId,
         string sessionKey,
-        string nodeKey
+        string runKey
     )
     {
         this.SegmentId = segmentId;
         this.SessionId = sessionId;
-        this.NodeId = nodeId;
+        this.RunId = runId;
         this.SessionKey = sessionKey;
-        this.NodeKey = nodeKey;
+        this.RunKey = runKey;
     }
 
     internal Guid SegmentId { get; }
 
     internal Guid SessionId { get; }
 
-    internal Guid NodeId { get; }
+    internal Guid RunId { get; }
 
     /// <summary>Gets the public session key.</summary>
     /// <example><code>var sessionKey = segment.SessionKey;</code></example>
     public string SessionKey { get; }
 
-    /// <summary>Gets the public node key.</summary>
-    /// <example><code>var nodeKey = segment.NodeKey;</code></example>
-    public string NodeKey { get; }
+    /// <summary>Gets the complete public process-run key.</summary>
+    /// <example><code>var runKey = segment.RunKey;</code></example>
+    public string RunKey { get; }
 }

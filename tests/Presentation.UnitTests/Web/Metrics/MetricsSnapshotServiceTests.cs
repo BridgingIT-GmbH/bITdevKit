@@ -6,9 +6,113 @@
 namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Metrics;
 
 using BridgingIT.DevKit.Presentation.Web;
+using System.Diagnostics.Metrics;
 
+/// <summary>Verifies canonical feature classification, histogram units, and current gauge observations.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~MetricsSnapshotServiceTests</code></example>
 public class MetricsSnapshotServiceTests
 {
+    /// <summary>Usage callbacks run only for external listeners; the dashboard persists typed usage snapshots separately.</summary>
+    /// <example><code>snapshotService.GetSnapshot();</code></example>
+    [Theory]
+    [InlineData("blobstorage")]
+    [InlineData("documentstorage")]
+    [InlineData("filestorage")]
+    public void GetSnapshot_UsageGauge_DoesNotPollDuplicateSource(string feature)
+    {
+        using var sut = new MetricsSnapshotService();
+        using var meter = new Meter(BridgingIT.DevKit.Common.Metrics.MeterName);
+        var calls = 0;
+        var name = $"bdk_{feature}_usage_test_{Guid.NewGuid():N}";
+        var gauge = meter.CreateObservableGauge(name, () => { calls++; return 42L; });
+
+        sut.GetSnapshot();
+        sut.Capture(DateTimeOffset.UtcNow);
+
+        calls.ShouldBe(0);
+        using var external = new MeterListener();
+        external.InstrumentPublished = (instrument, listener) =>
+        {
+            if (ReferenceEquals(instrument, gauge)) listener.EnableMeasurementEvents(instrument);
+        };
+        var observed = 0L;
+        external.SetMeasurementEventCallback<long>((_, value, _, _) => observed = value);
+        external.Start();
+        external.RecordObservableInstruments();
+        calls.ShouldBe(1);
+        observed.ShouldBe(42);
+    }
+
+    /// <summary>Clearing drops cached readings from observers that no longer publish current values.</summary>
+    /// <example><code>registration.Dispose(); snapshotService.Clear();</code></example>
+    [Fact]
+    public void Clear_DisposedGauge_RemovesRetiredReading()
+    {
+        var name = "bdk_blobstorage_gauge_" + Guid.NewGuid().ToString("N");
+        using var sut = new MetricsSnapshotService();
+        using var metrics = new MetricsService();
+        var registration = metrics.RegisterObservableGauge(name, () => [new(42)]);
+        sut.GetSnapshot().Features["blobstorage"].Current[name].ShouldBe(42);
+        registration.Dispose();
+
+        sut.Clear();
+
+        sut.GetSnapshot().AvailableMetrics.ShouldNotContain(metric => metric.Name == name);
+    }
+
+    /// <summary>Clearing retained values keeps active work accurate and allows existing instruments to record fresh values.</summary>
+    /// <example><code>snapshotService.Clear();</code></example>
+    [Fact]
+    public void Clear_ExistingInstruments_ResetAggregatesAndPreserveCurrentValues()
+    {
+        var suffix = Guid.NewGuid().ToString("N");
+        var total = "bdk_blobstorage_reset_" + suffix;
+        var duration = total + "_duration";
+        var current = total + "_active";
+        var gauge = total + "_gauge";
+        using var sut = new MetricsSnapshotService();
+        using var metrics = new MetricsService();
+        metrics.AddCounter(total, 10);
+        metrics.RecordHistogram(duration, 25, "ms");
+        metrics.AddUpDownCounter(current, 1);
+        metrics.SetGauge(gauge, 42);
+
+        sut.Clear();
+        var cleared = sut.GetSnapshot().Features["blobstorage"];
+
+        cleared.Counters.ShouldNotContainKey(total);
+        cleared.Durations.ShouldNotContainKey(duration);
+        cleared.Current[current].ShouldBe(1);
+        cleared.Current[gauge].ShouldBe(42);
+        metrics.AddCounter(total, 2);
+        metrics.RecordHistogram(duration, 5, "ms");
+        metrics.AddUpDownCounter(current, -1);
+        var resumed = sut.GetSnapshot().Features["blobstorage"];
+        resumed.Counters[total].ShouldBe(2);
+        resumed.Durations[duration].Count.ShouldBe(1);
+        resumed.Durations[duration].Average.ShouldBe(5);
+        resumed.Durations[duration].Unit.ShouldBe("ms");
+        resumed.Current[current].ShouldBe(0);
+    }
+
+    /// <summary>Concurrent recording and clearing leave a fresh accumulator usable after reset.</summary>
+    /// <example><code>await Task.WhenAll(record, clear);</code></example>
+    [Fact]
+    public async Task Clear_ConcurrentRecording_ContinuesAfterReset()
+    {
+        var name = "bdk_blobstorage_reset_" + Guid.NewGuid().ToString("N");
+        using var sut = new MetricsSnapshotService();
+        using var metrics = new MetricsService();
+        await Task.WhenAll(
+            Task.Run(() => Parallel.For(0, 1000, _ => metrics.AddCounter(name))),
+            Task.Run(() => Parallel.For(0, 100, _ => sut.Clear())));
+
+        sut.Clear();
+        metrics.AddCounter(name, 3);
+
+        sut.GetSnapshot().Features["blobstorage"].Counters[name].ShouldBe(3);
+    }
+
     [Theory]
     [InlineData("s", 2, 2000)]
     [InlineData("ms", 2, 2)]
@@ -17,8 +121,8 @@ public class MetricsSnapshotServiceTests
     public void GetSnapshot_MixedHistogramUnits_NormalizesOnlyDurations(string unit, double value, double expected)
     {
         var suffix = Guid.NewGuid().ToString("N");
-        var duration = $"blobstorage_duration_{suffix}";
-        var rate = $"blobstorage_rate_{suffix}";
+        var duration = $"bdk_blobstorage_duration_{suffix}";
+        var rate = $"bdk_blobstorage_rate_{suffix}";
         using var sut = new MetricsSnapshotService();
         using var metrics = new MetricsService();
         metrics.RecordHistogram(duration, value, unit);
@@ -41,9 +145,9 @@ public class MetricsSnapshotServiceTests
     {
         // Arrange
         var suffix = Guid.NewGuid().ToString("N");
-        var publishedName = $"broadcasting_publish_snapshot_{suffix}";
-        var acceptedName = $"broadcasting_receiver_snapshot_{suffix}_accepted";
-        var durationName = $"broadcasting_delivery_duration_snapshot_{suffix}_accepted";
+        var publishedName = $"bdk_broadcasting_publish_snapshot_{suffix}";
+        var acceptedName = $"bdk_broadcasting_receiver_snapshot_{suffix}_accepted";
+        var durationName = $"bdk_broadcasting_delivery_duration_snapshot_{suffix}_accepted";
         using var snapshotService = new MetricsSnapshotService();
         using var metricsService = new MetricsService();
 
@@ -66,11 +170,11 @@ public class MetricsSnapshotServiceTests
     {
         // Arrange
         var suffix = Guid.NewGuid().ToString("N");
-        var blobName = $"blobstorage_snapshot_{suffix}";
-        var fileName = $"filestorage_snapshot_{suffix}";
-        var documentName = $"document.snapshot.{suffix}";
-        var permalinkName = $"bdk.storage.permalinks.snapshot.{suffix}";
-        var compositionName = $"composition_snapshot_{suffix}";
+        var blobName = $"bdk_blobstorage_snapshot_{suffix}";
+        var fileName = $"bdk_filestorage_snapshot_{suffix}";
+        var documentName = $"bdk_documentstorage_snapshot_{suffix}";
+        var permalinkName = $"bdk_storagepermalinks_snapshot_{suffix}";
+        var compositionName = $"bdk_composition_snapshot_{suffix}";
         using var snapshotService = new MetricsSnapshotService();
         using var metricsService = new MetricsService();
 
@@ -94,7 +198,7 @@ public class MetricsSnapshotServiceTests
     public void GetSnapshot_WhenGaugeChanges_ReportsLatestValueWithoutAccumulating()
     {
         // Arrange
-        var gaugeName = $"bdk.storage.permalinks.sync.queue.depth.{Guid.NewGuid():N}";
+        var gaugeName = $"bdk_storagepermalinks_sync_queue_depth_{Guid.NewGuid():N}";
         using var snapshotService = new MetricsSnapshotService();
         using var metricsService = new MetricsService();
 
@@ -117,9 +221,9 @@ public class MetricsSnapshotServiceTests
         using var metricsService = new MetricsService();
 
         // Act
-        metricsService.AddCounter("blobstorage_operations", 2);
-        metricsService.AddCounter("blobstorage_operation_failures");
-        metricsService.AddUpDownCounter("blobstorage_uploads_active", 3);
+        metricsService.AddCounter("bdk_blobstorage_operations", 2);
+        metricsService.AddCounter("bdk_blobstorage_operation_failures");
+        metricsService.AddUpDownCounter("bdk_blobstorage_uploads_active", 3);
         var snapshot = snapshotService.GetSnapshot();
 
         // Assert
@@ -128,6 +232,6 @@ public class MetricsSnapshotServiceTests
         feature.FailureTotal.ShouldBe(1);
         feature.CurrentTotal.ShouldBe(3);
         feature.TopFailures.ShouldContain(metric =>
-            metric.Name == "blobstorage_operation_failures" && metric.Value == 1);
+            metric.Name == "bdk_blobstorage_operation_failures" && metric.Value == 1);
     }
 }

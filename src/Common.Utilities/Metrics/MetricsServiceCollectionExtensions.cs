@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 /// <summary>
 /// Provides dependency injection helpers for the devkit metrics feature.
 /// </summary>
+/// <example><code>services.AddMetrics();</code></example>
 public static class MetricsServiceCollectionExtensions
 {
     /// <summary>
@@ -28,29 +29,32 @@ public static class MetricsServiceCollectionExtensions
     /// </example>
     public static MetricsBuilderContext AddMetrics(
         this IServiceCollection services,
-        Action<MetricsOptionsBuilder> configure = null)
+        Action<MetricsBuilderContext> configure = null)
     {
         ArgumentNullException.ThrowIfNull(services);
 
         var options = services.FirstOrDefault(x => x.ServiceType == typeof(MetricsOptions))?.ImplementationInstance as MetricsOptions
             ?? new MetricsOptions();
-        var builder = new MetricsOptionsBuilder(options);
-        configure?.Invoke(builder);
-
         services.TryAddSingleton(options);
+        var context = new MetricsBuilderContext(services, options);
+        configure?.Invoke(context);
 
-        if (options.Enabled)
+        services.TryAddSingleton<IMetricsService, MetricsService>();
+        TryAddWebMetricsServices(services);
+        if (options.EndpointsEnabled) TryAddWebMetricsEndpoints(services);
+
+        services.AddMetricsStorage();
+        RegisterSource("app_metrics", "BridgingIT.DevKit.Presentation.Web.IMetricsSnapshotService");
+        RegisterSource("http_metrics", "BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService");
+        RegisterSource("system_metrics", "BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory");
+
+        return context;
+
+        void RegisterSource(string key, string name)
         {
-            services.TryAddSingleton<IMetricsService, MetricsService>();
-            TryAddWebMetricsServices(services);
-
-            if (options.EndpointsEnabled)
-            {
-                TryAddWebMetricsEndpoints(services);
-            }
+            var type = ResolvePresentationWebType(name);
+            if (type is not null) services.AddMetricsStorageSource(key, sp => sp.GetService(type) as IMetricsStorageSource);
         }
-
-        return new MetricsBuilderContext(services, options);
     }
 
     private static void TryAddWebMetricsServices(IServiceCollection services)
@@ -63,6 +67,10 @@ public static class MetricsServiceCollectionExtensions
         var aspNetSnapshotInterface = ResolvePresentationWebType("BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService");
         var aspNetSnapshotType = ResolvePresentationWebType("BridgingIT.DevKit.Presentation.Web.AspNetMetricsSnapshotService");
 
+        var durableQuery = ResolvePresentationWebType("BridgingIT.DevKit.Presentation.Web.MetricsDashboardQueryService");
+        var systemHistory = ResolvePresentationWebType("BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory");
+        TryAddSingleton(services, durableQuery, durableQuery);
+        TryAddSingleton(services, systemHistory, systemHistory);
         TryAddSingleton(services, metricsSnapshotInterface, metricsSnapshotType);
         TryAddSingleton(services, dotNetSnapshotInterface, dotNetSnapshotType);
         TryAddSingleton(services, aspNetTrackerType, aspNetTrackerType);

@@ -54,6 +54,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                 MaximumMaintenanceRoots = options.Storage.MaximumMaintenanceRoots, MaintenanceTimeBudget = options.Storage.MaintenanceTimeBudget,
                 ClearPreparationTimeout = options.Storage.ClearPreparationTimeout
             };
+
             this.storageOptions.Validate();
             this.queryOptions = new ProfilingQueryOptions
             {
@@ -63,14 +64,16 @@ public sealed partial class LiteDbProfilingStorageProvider
                 MaximumGroupingDimensions = options.Queries.MaximumGroupingDimensions, MaximumOverlaySnapshots = options.Queries.MaximumOverlaySnapshots,
                 Timeout = options.Queries.Timeout, BoundaryLifetime = options.Queries.BoundaryLifetime,
             };
+
             this.queryOptions.Validate();
             this.clock = clock ?? TimeProvider.System;
             this.queryCodec = new(this.options, this.queryOptions, this.clock, this.querySecret);
             this.Capabilities = new() { Name = "LiteDB", Scope = scope, Shared = false, OperationRetention = new() { MaximumCount = this.options.MaximumRetainedOperations, MaximumBytes = this.options.MaximumRetainedBytes, MaximumAge = this.options.MaximumOperationAge } };
+
             this.runtime = new RuntimeState(this.sync);
-            this.writers = new(this.epoch, this.storageOptions.MaximumWriterLeases, nodeId => this.runtime.ReleaseSharedNode(nodeId, this.nodeOwners.ContainsKey(nodeId)));
+            this.writers = new(this.epoch, this.storageOptions.MaximumWriterLeases, runId => this.runtime.ReleaseSharedNode(runId, this.nodeOwners.ContainsKey(runId)));
             this.clears = new(this.storageOptions, this.Capabilities.Scope, query => this.queryCodec.Normalize(query, null));
-            this.runtime.OperationNodeReferenced = nodeId => this.nodeOwners.ContainsKey(nodeId) || this.writers.ReferencesNode(nodeId, this.clock.GetUtcNow());
+            this.runtime.OperationNodeReferenced = runId => this.nodeOwners.ContainsKey(runId) || this.writers.ReferencesNode(runId, this.clock.GetUtcNow());
             this.runtime.RootDeleted = () => this.deletionRevision = checked(this.deletionRevision + 1);
             this.Restore(state);
         }
@@ -162,7 +165,8 @@ public sealed partial class LiteDbProfilingStorageProvider
         private ProfilingRecordWriteResult AppendOne(ProfilingWriteEnvelope envelope, ref long batchBytes)
         {
             var disposition = new ProfilingRecordWriteResult { OperationId = envelope?.Record?.Id ?? Guid.Empty, CompletionSequence = envelope?.CompletionSequence ?? 0 };
-            if (envelope?.Record is null || envelope.CompletionSequence <= 0 || envelope.Record.NodeId != envelope.Lease?.NodeId)
+
+            if (envelope?.Record is null || envelope.CompletionSequence <= 0 || envelope.Record.RunId != envelope.Lease?.RunId)
             {
                 return disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "InvalidEnvelope" };
             }
@@ -220,7 +224,7 @@ public sealed partial class LiteDbProfilingStorageProvider
 
             if (this.runtime.RegisterOperationNode(record.Node, validateOnly: true).IsFailure)
             {
-                return disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "NodeIdentityConflict" };
+                return disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "RunIdentityConflict" };
             }
 
             if (!this.MakeRoom(record.EstimatedPayloadBytes, utc))
@@ -231,18 +235,20 @@ public sealed partial class LiteDbProfilingStorageProvider
             var sharedNode = this.runtime.RegisterOperationNode(record.Node);
             if (sharedNode.IsFailure)
             {
-                return disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "NodeIdentityConflict" };
+                return disposition with { Outcome = ProfilingWriteOutcome.PermanentFailure, SafeCode = "RunIdentityConflict" };
             }
 
             record = record with { Node = sharedNode.Value };
+
             var owned = envelope with { Record = record };
+
             var position = checked(++this.watermark);
             var storedRoot = new StoredOperation(owned, position);
             this.records.Add(record.Id, storedRoot);
             this.completionOrder.Add(storedRoot);
             this.sequences.Add((envelope.Lease.WriterId, envelope.CompletionSequence), record.Id);
             this.retainedBytes += record.EstimatedPayloadBytes;
-            this.nodeOwners[record.NodeId] = this.nodeOwners.GetValueOrDefault(record.NodeId) + 1;
+            this.nodeOwners[record.RunId] = this.nodeOwners.GetValueOrDefault(record.RunId) + 1;
             return disposition with { Outcome = ProfilingWriteOutcome.Accepted, CommitWatermark = position };
         }
 
@@ -434,18 +440,18 @@ public sealed partial class LiteDbProfilingStorageProvider
             this.sequences.Remove((record.Envelope.Lease.WriterId, record.Envelope.CompletionSequence));
             this.retainedBytes -= record.Envelope.Record.EstimatedPayloadBytes;
             this.deletionRevision = checked(this.deletionRevision + 1);
-            var nodeId = record.Envelope.Record.NodeId;
-            var owners = this.nodeOwners[nodeId] - 1;
+            var runId = record.Envelope.Record.RunId;
+            var owners = this.nodeOwners[runId] - 1;
             if (owners == 0)
             {
-                this.nodeOwners.Remove(nodeId);
+                this.nodeOwners.Remove(runId);
             }
             else
             {
-                this.nodeOwners[nodeId] = owners;
+                this.nodeOwners[runId] = owners;
             }
 
-            this.runtime.ReleaseSharedNode(nodeId, owners > 0 || this.writers.ReferencesNode(nodeId, this.clock.GetUtcNow()));
+            this.runtime.ReleaseSharedNode(runId, owners > 0 || this.writers.ReferencesNode(runId, this.clock.GetUtcNow()));
         }
 
         private static Task<IResult<T>> Completed<T>(Result<T> result) => Task.FromResult<IResult<T>>(result);

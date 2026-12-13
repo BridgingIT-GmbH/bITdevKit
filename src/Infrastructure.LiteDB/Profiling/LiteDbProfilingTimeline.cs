@@ -45,7 +45,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     return Failure<OperationProfilingTimeline>(new ProfilingQueryLimitError());
                 }
 
-                var nodes = this.records.Values.Where(value => value.CommitWatermark <= boundary.CommitWatermark && Matches(value.Envelope.Record, normalized with { NodeId = null }))
+                var nodes = this.records.Values.Where(value => value.CommitWatermark <= boundary.CommitWatermark && Matches(value.Envelope.Record, normalized with { RunId = null }))
                     .Select(value => value.Envelope.Record.Node).DistinctBy(node => node.Identity.Id)
                     .OrderBy(node => node.HostName, StringComparer.Ordinal).ThenBy(node => node.Identity.Key, StringComparer.Ordinal)
                     .Take(this.queryOptions.MaximumNodeChoices + 1).ToArray();

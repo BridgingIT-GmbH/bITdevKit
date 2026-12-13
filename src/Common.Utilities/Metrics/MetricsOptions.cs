@@ -8,52 +8,41 @@ namespace BridgingIT.DevKit.Common;
 /// <summary>
 /// Configures the shared devkit metrics feature.
 /// </summary>
+/// <example><code>var options = new MetricsOptions { Enabled = true };</code></example>
 public class MetricsOptions
 {
     /// <summary>
-    /// Gets or sets a value indicating whether metrics are enabled.
+    /// Gets or sets the initial collection state; runtime controls can enable or pause collection later.
     /// </summary>
+    /// <example><code>var enabled = options.Enabled;</code></example>
     public bool Enabled { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether metrics endpoints should be registered.
     /// </summary>
+    /// <example><code>var endpoints = options.EndpointsEnabled;</code></example>
     public bool EndpointsEnabled { get; set; }
-}
 
-/// <summary>
-/// Provides fluent configuration for <see cref="MetricsOptions"/>.
-/// </summary>
-public class MetricsOptionsBuilder
-{
-    internal MetricsOptionsBuilder(MetricsOptions target)
+    private int? explicitMultiplier;
+    private int configuredMultiplier = 2;
+
+    /// <summary>Gets or sets the number of expected intervals allowed before a scheduled group becomes stale.</summary>
+    /// <example><code>var options = new MetricsOptions { StaleIntervalMultiplier = 3 };</code></example>
+    public int StaleIntervalMultiplier
     {
-        this.Target = target ?? throw new ArgumentNullException(nameof(target));
+        get => this.explicitMultiplier ?? this.configuredMultiplier;
+        set
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
+            this.explicitMultiplier = value;
+        }
     }
 
-    internal MetricsOptions Target { get; }
-
-    /// <summary>
-    /// Enables or disables the metrics feature.
-    /// </summary>
-    /// <param name="enabled">Indicates whether metrics should be enabled.</param>
-    /// <returns>The current builder.</returns>
-    public MetricsOptionsBuilder Enabled(bool enabled = true)
+    /// <summary>Applies the configuration default while preserving an explicit code override.</summary>
+    /// <example><code>options.ConfigureStaleIntervalMultiplier(3);</code></example>
+    public void ConfigureStaleIntervalMultiplier(int value)
     {
-        this.Target.Enabled = enabled;
-
-        return this;
-    }
-
-    /// <summary>
-    /// Enables or disables metrics endpoint registration.
-    /// </summary>
-    /// <param name="enabled">Indicates whether the metrics endpoints should be registered.</param>
-    /// <returns>The current builder.</returns>
-    public MetricsOptionsBuilder AddEndpoints(bool enabled = true)
-    {
-        this.Target.EndpointsEnabled = enabled;
-
-        return this;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
+        this.configuredMultiplier = value;
     }
 }

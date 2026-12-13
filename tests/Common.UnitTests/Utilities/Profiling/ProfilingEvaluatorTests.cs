@@ -10,7 +10,7 @@ using System.Text.Json;
 public class RuntimeProfilingEvaluatorTests
 {
     private const string SessionKey = "sess0001";
-    private const string NodeKey = "node0001";
+    private const string RunKey = "2650fecf78a475964f7cb65abe6975f8";
     private const long MiB = 1024 * 1024;
 
     [Fact]
@@ -53,17 +53,18 @@ public class RuntimeProfilingEvaluatorTests
 
         // Act
         var missingSecond = await evaluator.EvaluateAsync(
-            new(SessionKey, NodeKey, first.Identity.Key)
+            new(SessionKey, RunKey, first.Identity.Key)
         );
         var reversed = await evaluator.EvaluateAsync(
-            new(SessionKey, NodeKey, second.Identity.Key, first.Identity.Key)
+            new(SessionKey, RunKey, second.Identity.Key, first.Identity.Key)
         );
         var otherNodeData = data with
         {
-            Snapshots = [first, second with { NodeKey = "node0002", NodeId = Guid.NewGuid() }],
+            Snapshots = [first, second with { RunKey = "b0f6efc83d5147a39cba34144da07342", RunId = Guid.NewGuid() }],
         };
+
         var otherNode = await CreateEvaluator(otherNodeData)
-            .EvaluateAsync(new(SessionKey, NodeKey, first.Identity.Key, second.Identity.Key));
+            .EvaluateAsync(new(SessionKey, RunKey, first.Identity.Key, second.Identity.Key));
 
         // Assert
         missingSecond.IsFailure.ShouldBeTrue();
@@ -84,7 +85,9 @@ public class RuntimeProfilingEvaluatorTests
             SpanSeconds = 5,
             CpuInterval = _ => 75,
         };
+
         var insufficientSpan = insufficientCount with { SnapshotCount = 5, SpanSeconds = 4.999 };
+
         var sufficient = insufficientSpan with { SpanSeconds = 5 };
 
         // Act
@@ -106,6 +109,7 @@ public class RuntimeProfilingEvaluatorTests
         // Arrange
         var baseScenario = HighConfidenceScenario();
         var belowCount = baseScenario with { SnapshotCount = 9 };
+
         var belowSpan = baseScenario with { SpanSeconds = 9.999 };
 
         // Act
@@ -188,11 +192,13 @@ public class RuntimeProfilingEvaluatorTests
         {
             TotalAllocatedBytes = snapshots[4].TotalAllocatedBytes - 1,
         };
+
         var resetData = data with { Snapshots = snapshots };
+
         var missingCpu = new Scenario { IncludeCpu = false, CpuInterval = _ => 90 };
 
         // Act
-        var reset = await CreateEvaluator(resetData).EvaluateAsync(new(SessionKey, NodeKey));
+        var reset = await CreateEvaluator(resetData).EvaluateAsync(new(SessionKey, RunKey));
         var missing = await EvaluateAsync(missingCpu);
 
         // Assert
@@ -243,7 +249,7 @@ public class RuntimeProfilingEvaluatorTests
     {
         // Arrange
         var evaluator = CreateEvaluator(BuildData(HighConfidenceScenario()));
-        var request = new RuntimeProfilingEvaluationRequest(SessionKey, NodeKey);
+        var request = new RuntimeProfilingEvaluationRequest(SessionKey, RunKey);
 
         // Act
         var first = await evaluator.EvaluateAsync(request);
@@ -265,7 +271,7 @@ public class RuntimeProfilingEvaluatorTests
         var evaluator = new RuntimeProfilingEvaluator(new ProfilingOptions { Enabled = true, Runtime = new() { Enabled = true } }, store);
 
         // Act
-        var result = await evaluator.EvaluateAsync(new(SessionKey, NodeKey));
+        var result = await evaluator.EvaluateAsync(new(SessionKey, RunKey));
 
         // Assert
         result.IsSuccess.ShouldBeTrue();
@@ -302,7 +308,9 @@ public class RuntimeProfilingEvaluatorTests
     {
         // Arrange
         var running = new Scenario { State = RuntimeProfilingSessionState.Running };
+
         var completed = running with { State = RuntimeProfilingSessionState.Completed };
+
         var warnings = running with { State = RuntimeProfilingSessionState.CompletedWithWarnings };
 
         // Act
@@ -331,9 +339,9 @@ public class RuntimeProfilingEvaluatorTests
         var evaluator = CreateEvaluator(BuildData(new()));
 
         // Act
-        var disabledResult = await disabled.EvaluateAsync(new(SessionKey, NodeKey));
-        var unavailableResult = await unavailable.EvaluateAsync(new(SessionKey, NodeKey));
-        var invalidResult = await evaluator.EvaluateAsync(new("INVALID", NodeKey));
+        var disabledResult = await disabled.EvaluateAsync(new(SessionKey, RunKey));
+        var unavailableResult = await unavailable.EvaluateAsync(new(SessionKey, RunKey));
+        var invalidResult = await evaluator.EvaluateAsync(new("INVALID", RunKey));
 
         // Assert
         disabledResult.Errors.ShouldContain(x => x is ProfilingDisabledError);
@@ -354,6 +362,7 @@ public class RuntimeProfilingEvaluatorTests
             ProcessCpuDuration = TimeSpan.Zero,
             CpuUsagePercent = 10,
         };
+
         snapshots[1] = snapshots[1] with
         {
             CaptureStartedElapsed = TimeSpan.FromSeconds(1),
@@ -361,6 +370,7 @@ public class RuntimeProfilingEvaluatorTests
             ProcessCpuDuration = TimeSpan.FromSeconds(0.1),
             CpuUsagePercent = 10,
         };
+
         snapshots[2] = snapshots[2] with
         {
             CaptureStartedElapsed = TimeSpan.FromSeconds(10),
@@ -371,7 +381,7 @@ public class RuntimeProfilingEvaluatorTests
 
         // Act
         var result = await CreateEvaluator(data with { Snapshots = snapshots })
-            .EvaluateAsync(new(SessionKey, NodeKey));
+            .EvaluateAsync(new(SessionKey, RunKey));
 
         // Assert
         result
@@ -398,7 +408,7 @@ public class RuntimeProfilingEvaluatorTests
 
         // Act
         var result = await CreateEvaluator(data with { Snapshots = snapshots })
-            .EvaluateAsync(new(SessionKey, NodeKey));
+            .EvaluateAsync(new(SessionKey, RunKey));
 
         // Assert
         result.Value.DataQuality.CaptureDurationP95.ShouldBe(TimeSpan.FromMilliseconds(19));
@@ -418,7 +428,7 @@ public class RuntimeProfilingEvaluatorTests
 
         // Act
         var result = await CreateEvaluator(data with { Snapshots = snapshots })
-            .EvaluateAsync(new(SessionKey, NodeKey));
+            .EvaluateAsync(new(SessionKey, RunKey));
 
         // Assert
         result.Value.Limitations.ShouldContain(
@@ -517,6 +527,7 @@ public class RuntimeProfilingEvaluatorTests
     {
         // Arrange
         var strongCpu = new Scenario { CpuInterval = _ => 90 };
+
         var retention = new Scenario
         {
             ManagedHeapStart = 160 * MiB,
@@ -524,12 +535,14 @@ public class RuntimeProfilingEvaluatorTests
             Gen2Delta = 1,
             LatestGen2ManagedHeapBytes = 192 * MiB,
         };
+
         var allocationGrowth = new Scenario
         {
             AllocationInterval = _ => 60 * MiB,
             ManagedHeapStart = 160 * MiB,
             ManagedHeapEnd = 192 * MiB,
         };
+
         var strongGc = new Scenario { GcPausePercent = 10 };
 
         // Act
@@ -687,6 +700,7 @@ public class RuntimeProfilingEvaluatorTests
                 "strong-gc-pressure",
                 factor =>
                     factor < 1 ? new() { GcPausePercent = 5, Gen2Delta = 2 }
+
                     : factor == 1
                         ? new()
                         {
@@ -694,6 +708,7 @@ public class RuntimeProfilingEvaluatorTests
                             Gen2Delta = 2,
                             AllocationInterval = _ => 60 * MiB,
                         }
+
                     : new()
                     {
                         GcPausePercent = 5,
@@ -720,11 +735,11 @@ public class RuntimeProfilingEvaluatorTests
         var request = scenario.Pair
             ? new(
                 SessionKey,
-                NodeKey,
+                RunKey,
                 data.Snapshots[0].Identity.Key,
                 data.Snapshots[^1].Identity.Key
             )
-            : new RuntimeProfilingEvaluationRequest(SessionKey, NodeKey);
+            : new RuntimeProfilingEvaluationRequest(SessionKey, RunKey);
         return await evaluator.EvaluateAsync(request);
     }
 
@@ -740,7 +755,7 @@ public class RuntimeProfilingEvaluatorTests
     private static RuntimeProfilingSessionData BuildData(Scenario scenario)
     {
         var sessionId = Guid.Parse("11111111-1111-1111-1111-111111111111");
-        var nodeId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+        var runId = Guid.ParseExact(RunKey, "N");
         var count = scenario.Pair ? 2 : scenario.SnapshotCount;
         var span = scenario.Pair ? 1 : scenario.SpanSeconds;
         var step = count > 1 ? span / (count - 1) : 0;
@@ -770,9 +785,9 @@ public class RuntimeProfilingEvaluatorTests
                         $"s{index + 1:0000000}"
                     ),
                     SessionId = sessionId,
-                    NodeId = nodeId,
+                    RunId = runId,
                     SessionKey = SessionKey,
-                    NodeKey = NodeKey,
+                    RunKey = RunKey,
                     TimestampUtc = DateTimeOffset.UnixEpoch.AddSeconds(timestampOffset),
                     Sequence = index + 1,
                     ScheduledElapsed = TimeSpan.FromSeconds(elapsedSeconds),
@@ -853,9 +868,9 @@ public class RuntimeProfilingEvaluatorTests
                 new()
                 {
                     SessionId = sessionId,
-                    NodeId = nodeId,
+                    RunId = runId,
                     SessionKey = SessionKey,
-                    NodeKey = NodeKey,
+                    RunKey = RunKey,
                     Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                     State = RuntimeProfilingParticipationState.Completed,
                     SuccessfulCaptureCount = count,
@@ -867,7 +882,7 @@ public class RuntimeProfilingEvaluatorTests
             [
                 new()
                 {
-                    Identity = new(nodeId, NodeKey),
+                    Identity = new(runId, RunKey),
                     Correlation = new("broadcast-node", DateTimeOffset.UnixEpoch),
                 },
             ],
@@ -876,9 +891,9 @@ public class RuntimeProfilingEvaluatorTests
                 new()
                 {
                     SessionId = sessionId,
-                    NodeId = nodeId,
+                    RunId = runId,
                     SessionKey = SessionKey,
-                    NodeKey = NodeKey,
+                    RunKey = RunKey,
                     LogicalProcessorCount = 1,
                     DebuggerAttached = scenario.DebuggerAttached,
                 },

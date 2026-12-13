@@ -159,7 +159,7 @@ public sealed class ProfilingConsoleCommandTests
 
         // Act
         var result = await new ConsoleCommandExecutor().ExecuteAsync(
-            "profiling runtime analyze --session sess0001 --node node0001 --snapshot-a snap0001",
+            "profiling runtime analyze --session sess0001 --run 2650fecf78a475964f7cb65abe6975f8 --snapshot-a snap0001",
             console,
             provider,
             ConsoleCommandExecutionSource.Terminal
@@ -188,7 +188,7 @@ public sealed class ProfilingConsoleCommandTests
             .Returns(Result<RuntimeProfilingEvaluationResult>.Success(CreateEvaluation(expectedMode)));
         using var provider = CreateProvider(queries: queries);
         var (console, writer) = CreateConsole();
-        var commandLine = "profiling runtime analyze --session sess0001 --node node0001"
+        var commandLine = "profiling runtime analyze --session sess0001 --run 2650fecf78a475964f7cb65abe6975f8"
             + (snapshotA is null ? string.Empty : $" --snapshot-a {snapshotA} --snapshot-b {snapshotB}");
 
         // Act
@@ -201,7 +201,7 @@ public sealed class ProfilingConsoleCommandTests
 
         // Assert
         result.Succeeded.ShouldBeTrue();
-        capturedRequest.ShouldBe(new("sess0001", "node0001", snapshotA, snapshotB));
+        capturedRequest.ShouldBe(new("sess0001", "2650fecf78a475964f7cb65abe6975f8", snapshotA, snapshotB));
         writer.ToString().ShouldContain(expectedMode.ToString());
     }
 
@@ -219,7 +219,7 @@ public sealed class ProfilingConsoleCommandTests
         var command = new ProfilingAnalyzeConsoleCommand
         {
             SessionKey = "sess0001",
-            NodeKey = "node0001",
+            RunKey = "2650fecf78a475964f7cb65abe6975f8",
             Json = true,
         };
 
@@ -233,7 +233,7 @@ public sealed class ProfilingConsoleCommandTests
         );
         writer.ToString().TrimEnd().ShouldBe(expected);
         await queries.Received(1).EvaluateAsync(
-            new RuntimeProfilingEvaluationRequest("sess0001", "node0001"),
+            new RuntimeProfilingEvaluationRequest("sess0001", "2650fecf78a475964f7cb65abe6975f8"),
             Arg.Any<CancellationToken>()
         );
     }
@@ -493,7 +493,7 @@ public sealed class ProfilingConsoleCommandTests
                     new(
                         CreateSession(),
                         false,
-                        [new("node0001", RuntimeProfilingDeliveryOutcome.Accepted, Duration: TimeSpan.FromMilliseconds(3))]
+                        [new("2650fecf78a475964f7cb65abe6975f8", RuntimeProfilingDeliveryOutcome.Accepted, Duration: TimeSpan.FromMilliseconds(3))]
                     )
                 )
             );
@@ -596,7 +596,7 @@ public sealed class ProfilingConsoleCommandTests
             new(
                 mode,
                 "sess0001",
-                "node0001",
+                "2650fecf78a475964f7cb65abe6975f8",
                 mode == RuntimeProfilingEvaluationMode.TwoSnapshots ? ["snap0001", "snap0002"] : [],
                 DateTimeOffset.Parse("2026-08-07T10:00:00Z"),
                 DateTimeOffset.Parse("2026-08-07T10:00:10Z"),

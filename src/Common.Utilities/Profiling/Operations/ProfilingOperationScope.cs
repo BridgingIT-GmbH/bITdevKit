@@ -5,11 +5,14 @@
 
 namespace BridgingIT.DevKit.Common;
 
-internal sealed class ProfilingOperationScope(OperationProfiler profiler, ProfilingCaptureState capture, Guid id, OperationProfilingFrame previous = null) : IProfilingOperationScope
+/// <summary>Completes one operation capture and restores its previous ambient context.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed class ProfilingOperationScope(OperationProfiler profiler, ProfilingCaptureState capture, Guid id, OperationProfilingFrame previous = null) : IProfilingOperationScope
 {
     private int disposed;
     public Guid Id { get; } = id;
     public IDisposable Restoration { get; set; }
+
     public OperationProfilingFrame Previous { get; } = previous;
     public bool Disposed => Volatile.Read(ref this.disposed) != 0;
     public bool IsRecording { get { capture?.Observe(() => { }); return capture?.IsOpen == true; } }

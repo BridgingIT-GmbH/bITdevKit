@@ -434,11 +434,12 @@ public sealed class OperationProfilingWriterTests
     private static Harness Create(Action<OperationProfilingOptions> configure = null)
     {
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         configure?.Invoke(options.Operations);
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 8, 10, 0, 0, TimeSpan.Zero));
         var real = new InMemoryProfilingStorageProvider(options, clock);
         var queue = new OperationProfilingCompletionQueue(options, clock);
-        var nodes = new ProfilingNodeIdentityProvider(clock);
+        var nodes = new TestNodeIdentityProvider(clock);
         var profiler = new OperationProfiler(options, nodes, queue, clock);
         var health = new OperationProfilingHealthState(queue, real, nodes, options, profiler);
         var store = Substitute.For<IOperationProfilingStore>();

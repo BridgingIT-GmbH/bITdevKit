@@ -270,7 +270,7 @@ public sealed class InMemoryBlobStoreContext
             Key = entry.Info.Key,
             Length = entry.Info.Length,
             ContentType = entry.Info.ContentType,
-            ContentHash = entry.Info.ContentHash,
+            OriginalLength = entry.Info.OriginalLength, ContentHash = entry.Info.ContentHash,
             ETag = entry.Info.ETag,
             CreatedAt = createdAt ?? entry.Info.CreatedAt,
             LastModifiedAt = entry.Info.LastModifiedAt,

@@ -8,10 +8,41 @@ using BridgingIT.DevKit.Presentation.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
+/// <summary>Checks bounded Profiling MCP queries against retained recordings and separate node/run filters.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~ProfilingMcpHandlerTests</code></example>
 [UnitTest("Presentation")]
 public sealed class ProfilingMcpHandlerTests
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    /// <summary>MCP accepts logical-node and exact-run filters independently and returns both identities.</summary>
+    /// <example><code>await tests.HandleAsync_NodeAndRunFilters_PreserveSeparateIdentities();</code></example>
+    [Fact]
+    public async Task HandleAsync_NodeAndRunFilters_PreserveSeparateIdentities()
+    {
+        await using var services = await CreateServices();
+        var id = Capture(services, "job:work");
+        await FlushAsync(services);
+        var node = services.GetRequiredService<INodeIdentityProvider>().GetCurrent();
+        var sut = new ProfilingMcpHandler(services);
+        var selected = await sut.HandleAsync(new("profiling.query", McpToolset.Diagnostics,
+            JsonSerializer.SerializeToElement(new { nodeId = node.NodeId, runId = node.RunId })), CancellationToken.None);
+        selected.Available.ShouldBeTrue();
+        var record = Data(selected).GetProperty("operations")[0];
+        record.GetProperty("id").GetGuid().ShouldBe(id);
+        record.GetProperty("nodeId").GetString().ShouldBe(node.NodeId);
+        record.GetProperty("runId").GetGuid().ShouldBe(node.RunId);
+
+        var otherNode = await CallAsync(services, "query", JsonSerializer.Serialize(new { nodeId = node.NodeId + "_other" }));
+        otherNode.Available.ShouldBeTrue();
+        Data(otherNode).GetProperty("totalCount").GetInt64().ShouldBe(0);
+        var otherRun = await CallAsync(services, "query", JsonSerializer.Serialize(new { runId = Guid.NewGuid() }));
+        otherRun.Available.ShouldBeTrue();
+        Data(otherRun).GetProperty("totalCount").GetInt64().ShouldBe(0);
+        var schema = JsonSerializer.SerializeToElement(ProfilingMcpSchemas.Query()).GetProperty("properties");
+        schema.TryGetProperty("nodeId", out _).ShouldBeTrue();
+        schema.TryGetProperty("runId", out _).ShouldBeTrue();
+    }
 
     [Fact]
     public async Task HandleAsync_DimensionAndRequestFilters_ReadsSharedRetainedRecordings()
@@ -24,13 +55,14 @@ public sealed class ProfilingMcpHandlerTests
 
         var result = await CallAsync(services, "query", """
             {"kind":"HttpRequest","httpMethod":"GET","dimensions":[{"key":"region","value":{"type":"String","scalar":"west"}}]}
+
             """);
 
         result.Available.ShouldBeTrue();
         var data = Data(result);
         data.GetProperty("totalCount").GetInt64().ShouldBe(1);
         data.GetProperty("operations")[0].GetProperty("id").GetGuid().ShouldBe(id);
-        data.GetProperty("operations")[0].GetProperty("nodeId").GetGuid().ShouldNotBe(Guid.Empty);
+        data.GetProperty("operations")[0].GetProperty("runId").GetGuid().ShouldNotBe(Guid.Empty);
         data.GetProperty("operations")[0].TryGetProperty("segments", out _).ShouldBeFalse();
     }
 
@@ -121,6 +153,7 @@ public sealed class ProfilingMcpHandlerTests
             {"key":"job:work","kind":"Job",
              "baseline":{"dimensions":[{"key":"region","value":{"type":"String","scalar":"west"}}]},
              "candidate":{"dimensions":[{"key":"region","value":{"type":"String","scalar":"east"}}]}}
+
             """);
 
         result.Available.ShouldBeTrue();
@@ -132,7 +165,7 @@ public sealed class ProfilingMcpHandlerTests
     [InlineData("query", "{\"take\":0}")]
     [InlineData("query", "{\"take\":101}")]
     [InlineData("query", "{\"outcomes\":[\"unknown\"]}")]
-    [InlineData("query", "{\"nodeId\":\"invalid\"}")]
+    [InlineData("query", "{\"runId\":\"invalid\"}")]
     [InlineData("query", "{\"fromUtc\":\"2026-10-12T12:00:00+02:00\"}")]
     [InlineData("query", "{\"fromUtc\":\"2026-10-12T12:00:00Z\",\"toUtc\":\"2026-10-12T11:00:00Z\"}")]
     [InlineData("query", "{\"dimensions\":null}")]
@@ -320,8 +353,10 @@ public sealed class ProfilingMcpHandlerTests
                 ContentRootPath = directory.FullName, ProcessId = Environment.ProcessId, StartedAt = DateTimeOffset.UtcNow,
                 Assembly = new() { Name = "ProfilingTests", Version = "1.0.0" }, Features = { ["mcp"] = endpoint }
             };
+
             await File.WriteAllTextAsync(Path.Combine(directory.FullName, descriptor.RuntimeId + ".json"), JsonSerializer.Serialize(descriptor), deadline.Token);
             var registry = new HostRegistryOptions { RuntimePath = directory.FullName, SelectionPath = directory.FullName };
+
             var workspace = new WorkspaceResolver().Resolve(directory.FullName);
             var runtime = new McpRuntimeTools(new(workspace, new(), registry), new(registry), new(registry), new());
             var catalog = new McpToolCatalog();
@@ -331,6 +366,7 @@ public sealed class ProfilingMcpHandlerTests
                 ["query"] = new { key = "job:work" }, ["details"] = new { id }, ["insights"] = new { kind = "Job" },
                 ["compare"] = new { key = "job:work", kind = "Job", baseline = new { }, candidate = new { } }
             };
+
             foreach (var (name, argument) in arguments)
             {
                 var tool = "bdk_profiling_" + name;

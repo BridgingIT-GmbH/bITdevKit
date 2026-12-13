@@ -31,12 +31,6 @@ public static class MetricsApplicationBuilderExtensions
     {
         ArgumentNullException.ThrowIfNull(app);
 
-        var metricsOptions = app.ApplicationServices.GetService<MetricsOptions>();
-        if (metricsOptions is { Enabled: false })
-        {
-            return app;
-        }
-
         var options = new MetricsMiddlewareOptions();
         configure?.Invoke(options);
 

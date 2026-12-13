@@ -4,39 +4,48 @@ namespace BridgingIT.DevKit.Presentation.Web.Storage;
 
 using System.Diagnostics.Metrics;
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
 
-// Only two transfer directions are retained; client names and keys never become history dimensions.
-internal sealed class StorageDashboardMetrics : IDisposable
+/// <summary>Retains bounded read and write transfer histories from the DevKit storage instruments.</summary>
+/// <example><code>using var history = new StorageDashboardMetrics("blobs");</code></example>
+public sealed partial class StorageDashboardMetrics : IDisposable, IMetricsStorageSource
 {
     private const int BucketSeconds = 1;
     private const int BucketCount = 900;
+    private readonly IMetricsControl control;
     private readonly object gate = new();
     private readonly MeterListener listener = new();
     private readonly SortedDictionary<long, TransferBucket[]> buckets = [];
     private readonly string feature;
     private readonly TimeProvider timeProvider;
-    private readonly DateTimeOffset started;
+    private DateTimeOffset started;
     private bool observed;
 
-    internal StorageDashboardMetrics(string feature, TimeProvider timeProvider = null)
+    /// <summary>Starts a listener for one storage feature's canonical metric names.</summary>
+    /// <param name="feature">The storage feature: blobs, files, or documents.</param>
+    /// <param name="timeProvider">The optional clock used for history buckets.</param>
+    /// <param name="control">Optional shared runtime collection controls.</param>
+    /// <example><code>using var history = new StorageDashboardMetrics("documents", TimeProvider.System);</code></example>
+    public StorageDashboardMetrics(string feature, TimeProvider timeProvider = null, IMetricsControl control = null)
     {
+        this.control = control;
         this.feature = feature;
         this.timeProvider = timeProvider ?? TimeProvider.System;
         this.started = this.timeProvider.GetUtcNow();
         var prefix = feature switch
         {
-            "blobs" => "blobstorage_",
-            "files" => "filestorage_",
-            _ => "document."
+            "blobs" => "bdk_blobstorage_",
+            "files" => "bdk_filestorage_",
+            _ => "bdk_documentstorage_"
         };
         this.listener.InstrumentPublished = (instrument, owner) =>
         {
             var storageMetric = instrument.Name == prefix + "bytes"
                 || instrument.Name == prefix + "items"
                 || instrument.Name == prefix + "bytes_per_second"
-                || instrument.Name == prefix + (feature == "documents" ? "operation.duration" : "operation_duration");
-            var loadMetric = instrument.Name is "storage_load_bytes" or "storage_load_items"
-                or "storage_load_duration" or "storage_load_bytes_per_second";
+                || instrument.Name == prefix + "operation_duration";
+            var loadMetric = instrument.Name is "bdk_storage_load_bytes" or "bdk_storage_load_items"
+                or "bdk_storage_load_duration" or "bdk_storage_load_bytes_per_second";
 
             if (instrument.Meter.Name == Metrics.MeterName && (storageMetric || loadMetric))
             {
@@ -48,46 +57,63 @@ internal sealed class StorageDashboardMetrics : IDisposable
         this.listener.Start();
     }
 
-    internal object Snapshot(object load = null)
+    /// <summary>Returns completed transfer intervals and retained prior-run observations without backend I/O.</summary>
+    /// <param name="load">Optional current diagnostic-load state.</param>
+    /// <example><code>var snapshot = history.Snapshot();</code></example>
+    public object Snapshot(object load = null)
     {
         lock (this.gate)
         {
             var current = this.timeProvider.GetUtcNow().ToUnixTimeSeconds() / BucketSeconds;
             this.Trim(current);
-            // Return completed intervals only, so a partial current bucket cannot depress the rate.
-            var first = Math.Max(this.started.ToUnixTimeSeconds() / BucketSeconds, current - BucketCount);
-            var samples = Enumerable.Range(0, (int)Math.Max(0, current - first)).Select(offset =>
-            {
-                var bucket = first + offset;
-                var values = this.buckets.GetValueOrDefault(bucket) ?? [new TransferBucket(), new TransferBucket()];
-                var seconds = Math.Min(BucketSeconds, ((bucket + 1) * BucketSeconds * 1000 - this.started.ToUnixTimeMilliseconds()) / 1000d);
-
-                return new
-                {
-                    at = DateTimeOffset.FromUnixTimeSeconds((bucket + 1) * BucketSeconds),
-                    readMiBPerSecond = values[0].Bytes / seconds / 1048576,
-                    writeMiBPerSecond = values[1].Bytes / seconds / 1048576,
-                    readItems = values[0].Items,
-                    writeItems = values[1].Items,
-                    readSpeedMiBPerSecond = values[0].SpeedCount > 0 ? (double?)(values[0].SpeedSum / values[0].SpeedCount / 1048576) : null,
-                    writeSpeedMiBPerSecond = values[1].SpeedCount > 0 ? (double?)(values[1].SpeedSum / values[1].SpeedCount / 1048576) : null,
-                    readLatencyMs = values[0].DurationCount > 0 ? (double?)(values[0].DurationSum / values[0].DurationCount) : null,
-                    writeLatencyMs = values[1].DurationCount > 0 ? (double?)(values[1].DurationSum / values[1].DurationCount) : null
-                };
-            }).ToArray();
+            var samples = this.CreateSamples(current);
 
             return new
             {
+                sourceStatus = this.control?.IsCollectionEnabled == false ? "Collection paused" : null,
                 observed = this.observed,
                 bucketSeconds = BucketSeconds,
-                samples,
+                samples = this.storageHistory.Merge(samples),
                 load
             };
         }
     }
 
+    private TransferSample[] CreateSamples(long current, DateTimeOffset? after = null)
+    {
+        // Return completed intervals only, so a partial current bucket cannot depress the rate.
+        var first = Math.Max(this.started.ToUnixTimeSeconds() / BucketSeconds, current - BucketCount);
+        var offsets = Enumerable.Range(0, (int)Math.Max(0, current - first)).Where(offset => this.control?.WasCollectionPaused(DateTimeOffset.FromUnixTimeSeconds((first + offset) * BucketSeconds), DateTimeOffset.FromUnixTimeSeconds((first + offset + 1) * BucketSeconds)) != true);
+        if (after.HasValue)
+        {
+            var completed = offsets.ToArray();
+            var latest = completed.Length > 0 ? completed[^1] : -1;
+            // Preserve the latest valid checkpoint even when the most recent intervals were paused.
+            offsets = completed.Where(offset => offset == latest || DateTimeOffset.FromUnixTimeSeconds((first + offset + 1) * BucketSeconds) > after.Value);
+        }
+
+        return offsets.Select(offset =>
+        {
+            var bucket = first + offset;
+            var values = this.buckets.GetValueOrDefault(bucket) ?? [new TransferBucket(), new TransferBucket()];
+            var seconds = Math.Min(BucketSeconds, ((bucket + 1) * BucketSeconds * 1000 - this.started.ToUnixTimeMilliseconds()) / 1000d);
+
+            return new TransferSample(
+                DateTimeOffset.FromUnixTimeSeconds((bucket + 1) * BucketSeconds),
+                values[0].Bytes / seconds / 1048576,
+                values[1].Bytes / seconds / 1048576,
+                values[0].Items,
+                values[1].Items,
+                values[0].SpeedCount > 0 ? (double?)(values[0].SpeedSum / values[0].SpeedCount / 1048576) : null,
+                values[1].SpeedCount > 0 ? (double?)(values[1].SpeedSum / values[1].SpeedCount / 1048576) : null,
+                values[0].DurationCount > 0 ? (double?)(values[0].DurationSum / values[0].DurationCount) : null,
+                values[1].DurationCount > 0 ? (double?)(values[1].DurationSum / values[1].DurationCount) : null);
+        }).ToArray();
+    }
+
     private void Record(string name, double value, ReadOnlySpan<KeyValuePair<string, object>> tags)
     {
+        if (this.control?.IsCollectionEnabled == false) return;
         string operation = null;
         string featureTag = null;
 
@@ -104,7 +130,7 @@ internal sealed class StorageDashboardMetrics : IDisposable
             }
         }
 
-        var load = name.StartsWith("storage_load_", StringComparison.Ordinal);
+        var load = name.StartsWith("bdk_storage_load_", StringComparison.Ordinal);
 
         if (load && featureTag != this.feature)
         {
@@ -184,6 +210,9 @@ internal sealed class StorageDashboardMetrics : IDisposable
         internal double DurationSum;
         internal long DurationCount;
     }
+
+    private sealed record TransferSample(DateTimeOffset At, double ReadMiBPerSecond, double WriteMiBPerSecond, double ReadItems, double WriteItems,
+        double? ReadSpeedMiBPerSecond, double? WriteSpeedMiBPerSecond, double? ReadLatencyMs, double? WriteLatencyMs);
 
     public void Dispose()
     {

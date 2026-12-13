@@ -129,7 +129,7 @@ public class CoreModule : WebModuleBase
             .WithDatabaseCreatorService(o => o
                 .Enabled(environment.IsLocalDevelopment())
                 .HaltOnFailure()
-                .DeleteOnStartup(environment.IsLocalDevelopment())) // drop and recreate the database on a local dev box
+                .DeleteOnStartup(false)) // Preserve durable measurements and existing data across development restarts.
             .WithOutboxDomainEventService(o => o
                 .AutoArchiveAfter(TimeSpan.FromHours(1))
                 .ProcessingModeImmediate()

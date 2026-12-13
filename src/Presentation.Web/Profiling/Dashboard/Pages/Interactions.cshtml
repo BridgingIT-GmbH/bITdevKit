@@ -1,7 +1,7 @@
 @inherits RazorSlice
 <script>
 (() => {
-    const selector = '.profiling-help[data-bs-toggle="tooltip"]';
+    const selector = '.profiling-help[data-bs-toggle="tooltip"], .dashboard-chart-header [data-dashboard-help]';
     window.bdkProfiling = {
         formatUpdatedAt(value) { return 'Updated ' + value.toISOString().slice(11, 19) + ' UTC'; },
         initializeHelp(root = document) {

@@ -153,15 +153,30 @@ public static class ByteSize
     /// </example>
     public static string FormatBinary(long bytes)
     {
-        var value = (double)bytes;
+        var (divisor, unit) = GetBinaryScale(bytes);
+        var value = bytes / (double)divisor;
+        return Math.Round(value, 2, MidpointRounding.AwayFromZero).ToString("0.##", CultureInfo.InvariantCulture) + " " + unit;
+    }
+
+    /// <summary>Chooses a binary divisor and unit for a byte count or rate without rounding the measurement.</summary>
+    /// <example>
+    /// <code>
+    /// var (divisor, unit) = ByteSize.GetBinaryScale(peakBytesPerSecond);
+    /// var rate = bytesPerSecond / (double)divisor;
+    /// </code>
+    /// </example>
+    public static (long Divisor, string Unit) GetBinaryScale(double bytes)
+    {
+        var divisor = 1L;
         var unit = 0;
-        while (Math.Abs(value) >= BytesPerKilobyte && unit < BinaryUnits.Length - 1)
+        while (Math.Abs(bytes) >= BytesPerKilobyte && unit < BinaryUnits.Length - 1)
         {
-            value /= BytesPerKilobyte;
+            bytes /= BytesPerKilobyte;
+            divisor *= BytesPerKilobyte;
             unit++;
         }
 
-        return Math.Round(value, 2, MidpointRounding.AwayFromZero).ToString("0.##", CultureInfo.InvariantCulture) + " " + BinaryUnits[unit];
+        return (divisor, BinaryUnits[unit]);
     }
 
     private static long Multiply(long value, long factor)

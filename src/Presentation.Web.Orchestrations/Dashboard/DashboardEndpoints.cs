@@ -31,10 +31,14 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
 
     internal static readonly IReadOnlyList<DashboardWorkloadChart> DiagnosticsCharts =
     [
-        new("Instance rate", "instances/s", [new("orchestrations_start", "Started"), new("orchestrations_finish", "Finished")]),
-        new("Outcome rates", "instances/s", [new("orchestrations_finish.completed", "Completed"), new("orchestrations_finish.failed", "Failed"), new("orchestrations_finish.cancelled", "Cancelled"), new("orchestrations_finish.terminated", "Terminated")]),
-        new("Activity execution rate", "activity calls/s", [new("orchestrations_activity_execute", "Attempts"), new("orchestrations_activity_execute.completed", "Returned"), new("orchestrations_activity_execute_failure", "Exceptions")]),
-        new("Operation duration", "ms", [new("orchestrations_instance_duration", "Instance mean", true), new("orchestrations_activity_execute_duration", "Activity mean", true)]),
+        new("Instance rate", "instances/s", [new("bdk_orchestrations_start", "Started"), new("bdk_orchestrations_finish", "Finished")])
+            { Description = "Orchestration instances started and finished per second, across all outcomes." },
+        new("Outcome rates", "instances/s", [new("bdk_orchestrations_finish_completed", "Completed"), new("bdk_orchestrations_finish_failed", "Failed"), new("bdk_orchestrations_finish_cancelled", "Cancelled"), new("bdk_orchestrations_finish_terminated", "Terminated")])
+            { Description = "Finished instances per second, grouped by the final state of each orchestration." },
+        new("Activity execution rate", "activity calls/s", [new("bdk_orchestrations_activity_execute", "Attempts"), new("bdk_orchestrations_activity_execute_completed", "Returned"), new("bdk_orchestrations_activity_execute_failure", "Exceptions")])
+            { Description = "Activity attempts, returns and exceptions per second. An instance can run several activities or retry an activity." },
+        new("Operation duration", "ms", [new("bdk_orchestrations_instance_duration", "Instance mean", true), new("bdk_orchestrations_activity_execute_duration", "Activity mean", true)])
+            { Description = "Mean durations for whole orchestration instances and individual activity calls during each sample interval." },
     ];
 
     /// <inheritdoc />
@@ -85,11 +89,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
                 : Results.Problem("The definition diagram could not be loaded.");
         }).WithName("_bdk.Dashboard.Orchestrations.DefinitionDiagram").ExcludeFromDescription();
 
-        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series));
+        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series), timeProvider: app.ServiceProvider.GetService<TimeProvider>(), feature: "orchestrations", control: app.ServiceProvider.GetService<IMetricsControl>(), metricsAvailable: app.ServiceProvider.GetService<IMetricsService>() is not null);
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metricHistory);
+        app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricHistory.Dispose);
-        group.MapGet(OrchestrationsRealtimeDataPath, (HttpContext context) => Results.Json(metricHistory.Snapshot(
-            context.RequestServices.GetService<IMetricsService>() is not null &&
-            context.RequestServices.GetService<MetricsOptions>()?.Enabled != false)))
+        group.MapGet(OrchestrationsRealtimeDataPath, (Delegate)((HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "diagnostics_orchestrations")))
             .WithName("_bdk.Dashboard.Orchestrations.RealtimeData").WithSummary("Measured orchestration throughput and duration").ExcludeFromDescription();
 
         group.MapGet(OrchestrationsHistoryDataPath, async (HttpContext context, CancellationToken cancellationToken) =>
@@ -163,6 +167,7 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
                     Source = "dashboard",
                     CorrelationId = CorrelationIdGenerator.Create(),
                 };
+
                 var result = await service.DispatchAsync<AliveOrchestration, AliveOrchestrationData>(data, cancellationToken);
 
                 return result.IsSuccess

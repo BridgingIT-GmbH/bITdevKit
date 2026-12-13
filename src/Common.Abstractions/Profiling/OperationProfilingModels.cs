@@ -543,8 +543,8 @@ public sealed record ProfilingSegmentSummary
     public Guid OperationId { get; init; }
 
     /// <summary>Gets the executing process ID.</summary>
-    /// <example><code>var value = record.NodeId;</code></example>
-    public Guid NodeId { get; init; }
+    /// <example><code>var value = record.RunId;</code></example>
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the first admitted leaf label.</summary>
     /// <example><code>var value = record.Key;</code></example>
@@ -643,12 +643,16 @@ public sealed record OperationProfilingRecord
     public ProfilingNode Node { get; init; }
 
     /// <summary>Gets the executing process identity for filtering and Runtime correlation.</summary>
-    /// <example><code>var id = record.NodeId;</code></example>
-    public Guid NodeId => this.Node?.Identity.Id ?? Guid.Empty;
+    /// <example><code>var id = record.RunId;</code></example>
+    public Guid RunId => this.Node?.Identity.Id ?? Guid.Empty;
 
-    /// <summary>Gets the readable executing-node key.</summary>
-    /// <example><code>var key = record.NodeKey;</code></example>
-    public string NodeKey => this.Node?.Identity.Key;
+    /// <summary>Gets the stable logical node that produced this operation.</summary>
+    /// <example><code>var nodeId = record.NodeId;</code></example>
+    public string NodeId => this.Node?.NodeId;
+
+    /// <summary>Gets the complete executing process-run key.</summary>
+    /// <example><code>var key = record.RunKey;</code></example>
+    public string RunKey => this.Node?.Identity.Key;
 
     /// <summary>Gets observed execution start UTC.</summary>
     /// <example><code>var value = record.StartedUtc;</code></example>

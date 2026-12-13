@@ -23,7 +23,8 @@
          class="profiling-workbench"
          data-profiling-payload="@payload"
          data-session-key="@Model.SessionKey"
-         data-node-key="@Model.NodeKey"
+         data-run-key="@Model.RunKey"
+         data-node-id="@Model.NodeId"
          data-snapshot-key="@Model.SnapshotKey"
          data-runtime-controls-enabled="@(Model.Status is { Enabled: true, Available: true })"
          data-session-running="@running.ToString().ToLowerInvariant()"
@@ -67,7 +68,7 @@
     @if (node?.Node is not null && node.Participation is { } participation)
     {
         var options = HttpContext.RequestServices.GetRequiredService<DashboardEndpointsOptions>();
-        var values = new Dictionary<string, string> { ["nodeId"] = node.Node.Identity.Id.ToString("D"), ["fromUtc"] = participation.JoinedUtc.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture), ["toUtc"] = (participation.CompletedUtc ?? DateTimeOffset.UtcNow).ToUniversalTime().ToString("O", CultureInfo.InvariantCulture), ["overlap"] = "true" };
+        var values = new Dictionary<string, string> { ["runId"] = node.Node.Identity.Id.ToString("D"), ["fromUtc"] = participation.JoinedUtc.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture), ["toUtc"] = (participation.CompletedUtc ?? DateTimeOffset.UtcNow).ToUniversalTime().ToString("O", CultureInfo.InvariantCulture), ["overlap"] = "true" };
         <a class="btn btn-outline-secondary btn-sm mb-2" href="@(ProfilingDashboardEndpoints.BuildOperationsPath(options) + QueryString.Create(values))" title="Operations on this node during the selected collection interval" aria-label="Operations on this node during the selected collection interval">Related operations</a>
     }
 
@@ -129,6 +130,10 @@
                     <label for="profiling-session-select" class="form-label small">History</label>
                     <div class="input-group input-group-sm">
                         <select id="profiling-session-select" class="form-select" aria-label="Selected profiling session">
+                            @if (Model.SessionKey == null && Model.Sessions.Count > 0)
+                            {
+                                <option value="" selected>Choose session</option>
+                            }
                             @if (Model.Sessions.Count == 0)
                             {
                                 <option value="">No stored sessions</option>
@@ -142,19 +147,29 @@
                         <a id="profiling-session-perfetto" class="btn btn-outline-info @(session is null || running ? "disabled" : null)" href="@(session is null || running ? null : Model.SessionPerfettoPath)" download="@(session is null ? null : $"profiling-session-{session.Identity.Key}.perfetto.json")" title="@(running ? "Stop the session before exporting a Perfetto trace" : "Export the selected session for visual investigation in Perfetto")" aria-label="Export selected session as a Perfetto trace" aria-disabled="@(session is null || running ? "true" : "false")" data-profiling-live-region><i class="bi bi-activity" aria-hidden="true"></i></a>
                     </div>
                 </div>
-                <div class="col-12 col-lg-5">
-                    <label for="profiling-node-select" class="form-label small">Node</label>
-                    <select id="profiling-node-select" class="form-select form-select-sm" aria-label="Selected profiling node">
-                        @if (Model.NodeKeys.Count == 0)
+                <div class="col-12 col-lg-3">
+                    <label for="profiling-logical-node-select" class="form-label small">Node</label>
+                    <select id="profiling-logical-node-select" class="form-select form-select-sm" aria-label="Selected logical profiling node">
+                        <option value="">All nodes</option>
+                        @foreach (var logicalNode in (Model.SelectedSession?.Nodes ?? []).Select(item => item.NodeId).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
                         {
-                            <option value="">No contributing nodes</option>
+                            <option value="@logicalNode" selected="@(logicalNode == Model.NodeId)">@logicalNode</option>
                         }
-                        @foreach (var key in Model.NodeKeys)
+                    </select>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <label for="profiling-node-select" class="form-label small">Run</label>
+                    <select id="profiling-node-select" class="form-select form-select-sm" aria-label="Selected profiling run">
+                        @if (Model.RunKeys.Count == 0)
+                        {
+                            <option value="">No contributing runs</option>
+                        }
+                        @foreach (var key in Model.RunKeys)
                         {
                             var storedNode = Model.SelectedSession?.Nodes.FirstOrDefault(item => item.Identity.Key == key);
-                            var nodeSnapshot = Model.SelectedSession?.Snapshots.FirstOrDefault(item => item.NodeKey == key);
+                            var nodeSnapshot = Model.SelectedSession?.Snapshots.FirstOrDefault(item => item.RunKey == key);
                             var hostName = storedNode?.HostName ?? nodeSnapshot?.HostName ?? "Unknown node";
-                            <option value="@key" selected="@(key == Model.NodeKey)">@hostName · @key</option>
+                            <option value="@key" selected="@(key == Model.RunKey)">@(storedNode?.NodeId ?? hostName) · @key</option>
                         }
                     </select>
                 </div>
@@ -246,19 +261,17 @@
 
     <div class="profiling-chart-grid mb-3">
         <section class="card profiling-panel profiling-chart-panel" aria-labelledby="profiling-memory-title">
-            <div id="profiling-memory-chart-header" class="card-header profiling-panel-header" data-profiling-live-region>
-                <h2 id="profiling-memory-title" class="h6 mb-0">Memory History @InfoIcon("Memory history", "Shows how managed heap, private memory, working set, committed memory, and the Large Object Heap change over time. Persistent upward movement is usually more useful than one isolated peak.")</h2>
-                <button type="button" class="btn btn-outline-secondary btn-sm profiling-tool-button" data-profiling-chart-focus="memory" title="Open both session charts in focus view" aria-label="Open both session charts in focus view"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
-            </div>
-            <div id="profiling-memory-chart" class="profiling-primary-chart" role="img" aria-label="Memory history chart showing managed, heap, private, working set, committed, and LOH memory"></div>
+            <h2 id="profiling-memory-title" class="card-header h6 mb-0">
+                @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.ChartHeader, DashboardChartHeaderModel>(new("Memory History", "Managed heap, private memory, working set, committed memory and the large object heap over time. Look for memory that stays high after collections.")))
+            </h2>
+            <div id="profiling-memory-chart" class="profiling-primary-chart" data-dashboard-plot role="img" aria-label="Memory history chart showing managed, heap, private, working set, committed, and LOH memory"></div>
         </section>
 
         <section class="card profiling-panel profiling-chart-panel" aria-labelledby="profiling-gc-title">
-            <div id="profiling-gc-chart-header" class="card-header profiling-panel-header" data-profiling-live-region>
-                <h2 id="profiling-gc-title" class="h6 mb-0">GC Pressure History @InfoIcon("GC pressure history", "Combines CPU, allocation throughput, garbage-collection pause burden, memory pressure, and heap fragmentation. Look for related movements rather than treating one line as a diagnosis.")</h2>
-                <button type="button" class="btn btn-outline-secondary btn-sm profiling-tool-button" data-profiling-chart-focus="gc" title="Open both session charts in focus view" aria-label="Open both session charts in focus view"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
-            </div>
-            <div id="profiling-gc-chart" class="profiling-primary-chart" role="img" aria-label="GC pressure history chart showing CPU, memory pressure, fragmentation, pause, and allocation rate"></div>
+            <h2 id="profiling-gc-title" class="card-header h6 mb-0">
+                @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages.ChartHeader, DashboardChartHeaderModel>(new("GC Pressure History", "Compare CPU usage, memory pressure, heap fragmentation and GC pauses with the allocation rate on the right axis.")))
+            </h2>
+            <div id="profiling-gc-chart" class="profiling-primary-chart" data-dashboard-plot role="img" aria-label="GC pressure history chart showing CPU, memory pressure, fragmentation, pause, and allocation rate"></div>
         </section>
     </div>
 

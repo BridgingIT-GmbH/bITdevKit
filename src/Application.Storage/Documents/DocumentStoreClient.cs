@@ -244,7 +244,7 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
             var written = await this.Provider.UpsertAsync(this.type, prepared.Value.Write, cancellationToken);
             return written.IsFailure
                 ? written
-                : Result<DocumentInfo>.Success(written.Value with { ContentLength = prepared.Value.ContentLength }).WithMessages(written.Messages);
+                : Result<DocumentInfo>.Success(written.Value with { ContentLength = prepared.Value.ContentLength, StoredContentLength = prepared.Value.Write.StoredContentLength }).WithMessages(written.Messages);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -332,13 +332,13 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
                 if (batch.Value is not { } prefix) return batch;
                 return Result<DocumentBatchResult<DocumentInfo>>.Failure(prefix with
                 {
-                    Items = prefix.Items.Select((item, index) => item with { ContentLength = prepared[index].ContentLength }).ToArray()
+                    Items = prefix.Items.Select((item, index) => item with { ContentLength = prepared[index].ContentLength, StoredContentLength = prepared[index].Write.StoredContentLength }).ToArray()
                 }).WithErrors(batch.Errors).WithMessages(batch.Messages);
             }
 
             for (var index = 0; index < batch.Value.Items.Count; index++)
             {
-                completed.Add(batch.Value.Items[index] with { ContentLength = prepared[index].ContentLength });
+                completed.Add(batch.Value.Items[index] with { ContentLength = prepared[index].ContentLength, StoredContentLength = prepared[index].Write.StoredContentLength });
             }
 
             if (batch.Value.FailedKey is not null)
@@ -434,6 +434,8 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
                 {
                     Key = key,
                     Content = storedContent,
+                    ContentLength = content.LongLength,
+                    StoredContentLength = storedContent.LongLength,
                     ContentHash = hash,
                     StoredContentHash = storedHash,
                     TransformMetadata = transformMetadata,
@@ -554,7 +556,7 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
             }
 
             var envelope = ContentTransformEnvelopeCodec.Decode(encodedEnvelope);
-            if (envelope.StoredLength != stored.Content.LongLength ||
+            if (envelope.StoredLength != stored.Content.LongLength || envelope.StoredLength != stored.StoredContentLength || envelope.LogicalLength != stored.ContentLength ||
                 !string.Equals(envelope.StoredContentHash, stored.StoredContentHash, StringComparison.OrdinalIgnoreCase) ||
                 !string.Equals(envelope.LogicalContentHash, stored.ContentHash, StringComparison.OrdinalIgnoreCase))
             {
@@ -591,6 +593,7 @@ public class DocumentStoreClient<T> : IDocumentStoreClient<T>, IDocumentStorePro
                     ETag = stored.ETag,
                     ContentHash = stored.ContentHash,
                     ContentLength = logicalContent.LongLength,
+                    StoredContentLength = stored.StoredContentLength,
                     CreatedAt = stored.CreatedAt,
                     LastModifiedAt = stored.LastModifiedAt,
                     ExpiresAt = stored.ExpiresAt,

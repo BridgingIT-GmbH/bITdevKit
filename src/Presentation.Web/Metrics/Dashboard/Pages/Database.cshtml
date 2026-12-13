@@ -1,0 +1,233 @@
+@using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
+@using System.Text
+@using BridgingIT.DevKit.Common
+@using BridgingIT.DevKit.Presentation.Web
+@using Microsoft.Extensions.DependencyInjection
+@inherits RazorSlice<DatabaseMetricsSelection>
+@{
+    var missing = HttpContext.RequestServices.GetServices<IDatabaseMetricsCapabilities>().SelectMany(source => source.Unavailable).Distinct();
+    var charts = Model.Scopes.SelectMany(scope => scope.Charts).Select((chart, index) =>
+    {
+        var unit = chart.Series[0].Field.Unit;
+        var peak = unit is "By" or "By/s" ? chart.Series.SelectMany(series => series.Points).Max(point => point.Value) ?? 0 : 0;
+        var scale = DisplayScale(unit, peak);
+        var series = chart.Series.Select(trace => new
+        {
+            trace.Field,
+            Points = trace.Points.Select(point => new { At = point.At.ToUnixTimeMilliseconds(), point.Value })
+        });
+        return new { chart.Scope, chart.Title, scale.Unit, scale.Divisor, Series = series, HeaderId = $"database-chart-header-{index}" };
+    }).ToArray();
+    var choices = Model.Catalog?.Resources.Select(item => new { item.Descriptor.ResourceId, item.Label, item.Group });
+    var payload = Encoding.UTF8.GetString(DashboardIncidentPayload.Serialize(
+        new { charts, choices, Model.Coverage, cursor = Model.Catalog?.Cursor, hasMore = Model.Catalog?.HasMore },
+        () => new { charts = Array.Empty<object>(), choices = Array.Empty<object>(), coverage = Model.Coverage?.WithStatus(true, false, "budget") }));
+}
+<div id="metrics-database" data-metrics-view="database" data-resource-id="@Model.ResourceId" data-can-collect="@Model.CanCollect.ToString().ToLowerInvariant()">
+    <script type="application/json" id="metrics-database-data">@(new HtmlString(payload))</script>
+    @if (Model.Catalog?.Capabilities is { SharedQueries: false } capabilities)
+    {
+        <div class="small text-muted mb-2">@capabilities.Scope metrics store · only resources retained here are visible.</div>
+    }
+    @foreach (var chart in charts)
+    {
+        var title = (chart.Scope == "instance" ? "Instance" : "Database") + " · " + chart.Title;
+        <template id="@chart.HeaderId">
+            <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(title, ChartHelp(chart.Title))))</div>
+        </template>
+    }
+    @if (Model.Coverage == null && Model.Catalog is { Stale: true })
+    {
+        <div class="alert alert-warning py-2 mb-2" role="status">Stale cache. Collector status and current values could not be verified.</div>
+    }
+    else if (Model.Coverage == null && Model.Catalog is { Complete: false })
+    {
+        <div class="alert alert-warning py-2 mb-2" role="status">Partial coverage. Some resources, collector states or history points are unavailable.</div>
+    }
+    @foreach (var capability in missing)
+    {
+        <div class="small text-muted mb-2">
+            @Provider(capability.Provider) @capability.Scope · @(capability.Reason == "identity-unresolved" ? "Resource identity could not be resolved." : "This scope is unsupported.")
+        </div>
+    }
+    @if (Model.Status == "unavailable")
+    {
+        <div class="alert alert-warning py-2" role="status" data-dashboard-query-error>Database metrics storage is temporarily unavailable.</div>
+    }
+    else if (Model.Scopes.Count == 0)
+    {
+        <div class="card"><div class="card-body py-3" role="status">
+            @(Model.Status switch
+            {
+                "pending" => "Waiting for the first database publication.",
+                "paused" => "Storage is paused. No cached measurements are available for this selection.",
+                "missing" => "This resource has no retained measurements. Select another resource.",
+                "partial" => "The selected resource could not be verified.",
+                _ => "No retained database or instance measurements. Enabled collectors appear after their first publication."
+            })
+        </div></div>
+    }
+    else
+    {
+        <div class="row g-2">
+        @foreach (var scope in Model.Scopes)
+        {
+            var descriptor = scope.Current.Descriptor;
+            var fields = DatabaseMetricsDashboardQueryService.DisplayFields(descriptor);
+            var rows = fields.Select(field =>
+            {
+                var (metric, label) = TableLabels(field);
+                var value = scope.Current.Values.FirstOrDefault(item => item.Name == field.Name);
+                return new { Metric = metric, Label = label, field.Unit, Reading = value };
+            }).GroupBy(item => item.Metric);
+            <div class="col-12 @(Model.Scopes.Count > 1 ? descriptor.Scope == "instance" ? "col-xl-5" : "col-xl-7" : "")">
+                <section class="card">
+                    <div class="card-header d-flex align-items-center gap-2 flex-wrap">
+                        <span class="fw-semibold">@(descriptor.Scope == "instance" ? "Instance" : "Database")</span>
+                        <span class="text-break">@descriptor.DisplayName</span>
+                        <span class="small text-muted">@Provider(descriptor.Provider)</span>
+                        @if (scope.Active != false && scope.Groups.Count == 0)
+                        {
+                            <span class="ms-auto small text-muted">Collector status unknown</span>
+                        }
+                        @foreach (var group in scope.Groups.Where(group => group.State is MetricsHealthState.Stale or MetricsHealthState.Degraded or MetricsHealthState.Paused))
+                        {
+                            <span class="badge @(group.State == MetricsHealthState.Paused ? "text-bg-secondary" : "text-bg-warning")">@(group.Key.Group == "sizes" ? "Sizes" : "Rates") · @group.State</span>
+                        }
+                    </div>
+                    @if (scope.Active == false)
+                    {
+                        <div class="small px-3 pt-2 text-muted">Showing retained measurements. No collector holds an active lease.</div>
+                    }
+                    <div class="database-measurements">
+                        <table class="table table-sm table-hover mb-0 align-middle">
+                            <caption class="visually-hidden">@descriptor.DisplayName @descriptor.Scope current measurements</caption>
+                            <thead class="small text-muted">
+                                <tr><th scope="col" class="ps-3">Metric</th><th scope="col" class="text-end pe-3">Current</th></tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var row in rows)
+                            {
+                                <tr>
+                                    <th scope="row" class="ps-3 fw-normal">@row.Key</th>
+                                    <td class="text-end pe-3">
+                                        <div class="database-values">
+                                            @foreach (var item in row)
+                                            {
+                                                <div>
+                                                    @if (item.Label is not null)
+                                                    {
+                                                        <span class="small text-muted">@item.Label</span>
+                                                    }
+                                                    @if (item.Reading is { State: "available" or "stale", Value: { } number })
+                                                    {
+                                                        var scale = DisplayScale(item.Unit, number);
+                                                        <span class="fw-semibold text-break">@FormatNumber(number / scale.Divisor)</span>
+                                                        <span class="text-muted small">@scale.Unit</span>
+                                                    }
+                                                    @if (item.Reading?.State != "available")
+                                                    {
+                                                        <div class="small @(item.Reading?.State == "stale" ? "text-warning" : "text-muted")">@Explain(item.Reading)</div>
+                                                    }
+                                                    else if (scope.Freshness.TryGetValue(item.Reading.Name, out var stale) && stale != false)
+                                                    {
+                                                        <div class="small text-warning">@(stale == true ? "Stale" : "Freshness unknown")</div>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        }
+        </div>
+    }
+</div>
+
+@functions {
+    private static string ChartHelp(string title) => title switch
+    {
+        "I/O throughput" => "Data the engine read and wrote per second. The operating system can serve reads from its cache.",
+        "I/O operations" => "Read and write operations per second. Compare with throughput to see changes in the average transfer size.",
+        "Buffer activity" => "Database blocks read per second compared with blocks found in the buffer cache.",
+        "CPU utilization" => "Percentage of the SQL Server instance’s available CPU capacity used across all databases during each interval.",
+        "CPU cores used" => "Average number of logical cores used by the database engine. One fully busy core counts as one.",
+        "I/O time per interval" => "Total time spent reading and writing blocks in each interval. Concurrent operations can add up to more than the interval length.",
+        "Mean I/O latency" => "Average time per read or write in each interval. Intervals without operations have no latency sample.",
+        "Log space" => "Allocated, used and free space in the database transaction log.",
+        "Data space" => "Allocated, used and free space in the database data files. Log files are measured separately.",
+        "Database pages" => "Space allocated to SQLite pages and the portions occupied or available for reuse.",
+        _ => "Total database file size across all schemas. Cluster write-ahead logs are excluded."
+    };
+
+    private static (string Metric, string Label) TableLabels(DatabaseMetricDefinition field) => field.Name switch
+    {
+        "read_bytes_per_second" => ("Throughput", "Read"),
+        "write_bytes_per_second" => ("Throughput", "Write"),
+        "read_operations_per_second" => ("Operations", "Read"),
+        "write_operations_per_second" => ("Operations", "Write"),
+        "read_latency_ms" => ("Mean latency", "Read"),
+        "write_latency_ms" => ("Mean latency", "Write"),
+        "data_allocated_bytes" => ("Data space", "Allocated"),
+        "data_used_bytes" => ("Data space", "Used"),
+        "data_free_bytes" => ("Data space", "Free"),
+        "log_allocated_bytes" => ("Log space", "Allocated"),
+        "log_used_bytes" => ("Log space", "Used"),
+        "log_free_bytes" => ("Log space", "Free"),
+        "blocks_read_per_second" => ("Buffer activity", "Blocks read"),
+        "buffer_hits_per_second" => ("Buffer activity", "Hits"),
+        "block_read_time_ms" => ("Block time per interval", "Read"),
+        "block_write_time_ms" => ("Block time per interval", "Write"),
+        "page_allocated_bytes" => ("Database pages", "Allocated"),
+        "page_free_bytes" => ("Database pages", "Free"),
+        "page_occupied_bytes" => ("Database pages", "Occupied"),
+        _ => (field.Label, null)
+    };
+
+    private static (long Divisor, string Unit) DisplayScale(string unit, double magnitude)
+    {
+        if (unit is not ("By" or "By/s")) return (1, DatabaseMetricsDashboardQueryService.UnitLabel(unit));
+
+        var (divisor, label) = ByteSize.GetBinaryScale(magnitude);
+        return (divisor, unit == "By/s" ? label + "/s" : label);
+    }
+
+    private static string FormatNumber(double number) => number switch
+    {
+        > 0 and < 0.000001 => "<0.000001",
+        < 0.01 => number.ToString("0.######", CultureInfo.InvariantCulture),
+        < 1 => number.ToString("0.####", CultureInfo.InvariantCulture),
+        _ => number.ToString("#,0.##", CultureInfo.InvariantCulture)
+    };
+
+    private static string Provider(string provider) => provider switch
+    {
+        "sqlserver" => "SQL Server", "postgres" => "PostgreSQL", "sqlite" => "SQLite", _ => "Unknown provider"
+    };
+
+    private static string Explain(DatabaseMetricValue value)
+    {
+        if (value is null) return "Waiting for sample";
+        if (value.State == "baseline") return "Waiting for baseline";
+        var reason = value.Reason switch
+        {
+            "permission-denied" => "permission denied",
+            "statistics-disabled" => "statistics disabled",
+            "unsupported" when value.Name == "cpu_utilization_percent" => "CPU capacity unknown",
+            "unsupported" => "unsupported",
+            "timeout" => "timeout",
+            "busy" => "busy",
+            "read-failed" => "read failed",
+            "idle" or "no-operations" => "no operations",
+            "baseline" or "reset" => "new baseline",
+            _ => null
+        };
+        return (value.State == "stale" ? "Stale" : "Unavailable") + (reason is null ? "" : " · " + reason);
+    }
+}

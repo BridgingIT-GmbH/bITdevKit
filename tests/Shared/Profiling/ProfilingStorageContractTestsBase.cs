@@ -21,6 +21,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     public async Task DimensionQueries_AllProviders_PreserveTypedBucketsAndFullSelection()
     {
         var options = new ProfilingOptions { Enabled = true };
+
         var h = await this.CreateAsync(options);
         var records = new[]
         {
@@ -29,6 +30,7 @@ public abstract partial class ProfilingStorageContractTestsBase
             h.Record(durationMs: 50) with { Dimensions = [Dimension("batch", 20)] },
             h.Record(durationMs: 70) with { Dimensions = [] },
         };
+
         (await h.Store.AppendAsync(records.Select((record, index) => h.Envelope(record, index + 1)).ToArray())).IsSuccess.ShouldBeTrue();
         var sut = new OperationProfilingQueryService(h.Provider, options, null, clock: h.Clock);
 
@@ -62,12 +64,19 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         var common = Enumerable.Range(0, 8).Select(index => Dimension($"filter{index}", index)).ToArray();
         var regionOnly = h.Record() with { Dimensions = [.. common, Dimension("region", "west")] };
+
         var channelOnly = h.Record() with { Dimensions = [.. common, Dimension("channel", "web")] };
+
         var empty = h.Record(durationMs: 30) with { Dimensions = [.. common, Dimension("region", ""), Dimension("channel", "web")] };
+
         var numeric = h.Record(durationMs: 50) with { Dimensions = [.. common, Dimension("REGION", 20), Dimension("CHANNEL", "web")] };
+
         var segmentOnly = h.Record() with { Dimensions = common };
+
         segmentOnly = segmentOnly with { Segments = [Summary(segmentOnly, ["Load"]) with { Dimensions = [SegmentDimension("region", "west"), SegmentDimension("channel", "web")] }] };
+
         var records = new[] { regionOnly, channelOnly, empty, numeric, segmentOnly };
+
         (await h.Store.AppendAsync(records.Select((record, index) => h.Envelope(record, index + 1)).ToArray())).IsSuccess.ShouldBeTrue();
         var query = h.Query() with
         {
@@ -99,6 +108,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         missing.IsSuccess.ShouldBeTrue();
         missing.Value.TotalCount.ShouldBe(2);
         var unknown = query with { GroupingDimensions = ["unknown"] };
+
         (await h.Store.QueryAsync(unknown)).Value.TotalCount.ShouldBe(0);
         var noGroups = await h.Store.GroupAsync(unknown);
         noGroups.IsSuccess.ShouldBeTrue();
@@ -114,7 +124,9 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         var common = Enumerable.Range(0, 8).Select(index => Dimension($"filter{index}", index)).ToArray();
         var missing = h.Record() with { Dimensions = common };
+
         var present = h.Record() with { Dimensions = common.Append(Dimension("region", "west")).ToArray() };
+
         (await h.Store.AppendAsync([h.Envelope(missing, 1), h.Envelope(present, 2)])).IsSuccess.ShouldBeTrue();
         var query = h.Query() with
         {
@@ -136,7 +148,9 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var dimensions = new List<ProfilingDimension> { Dimension("tenant", "sample") };
+
         var record = h.Record() with { Dimensions = dimensions };
+
         var envelope = h.Envelope(record, 1);
 
         // Act
@@ -226,6 +240,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var second = h.Record(durationMs: 50);
         await h.Store.AppendAsync([h.Envelope(first, 1), h.Envelope(second, 2)]);
         var query = h.Query() with { PageSize = 1 };
+
         var page = await h.Store.QueryAsync(query);
         await h.Store.AppendAsync([h.Envelope(h.Record(durationMs: 75), 3)]);
 
@@ -248,6 +263,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var h = await this.CreateAsync();
         await h.Store.AppendAsync([h.Envelope(h.Record(), 1), h.Envelope(h.Record(), 2)]);
         var query = h.Query() with { PageSize = 1 };
+
         var page = await h.Store.QueryAsync(query);
         await h.SettleAsync(2);
         await h.Provider.ResumeMaintenanceAsync(new ProfilingMaintenanceRequest { MaximumOperationCount = 1 });
@@ -266,6 +282,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var values = new object[] { long.MaxValue, 42m, 42d, "Load", "load", "", " " };
+
         for (var index = 0; index < values.Length; index++)
         {
             await h.Store.AppendAsync([h.Envelope(h.Record(key: index % 2 == 0 ? "Load" : "load") with { Dimensions = [Dimension("TYPE", values[index])] }, index + 1)]);
@@ -287,6 +304,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         // Arrange
         var h = await this.CreateAsync();
         var record = h.Record() with { Outcome = OperationProfilingOutcome.Failed, CompletedUtc = h.Clock.GetUtcNow().AddHours(-2) };
+
         await h.Store.AppendAsync([h.Envelope(record, 1)]);
 
         // Act
@@ -342,7 +360,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 8, 10, 0, 0, TimeSpan.Zero));
         var provider = await this.CreateProviderAsync(options ?? new ProfilingOptions(), clock);
-        var node = new ProfilingNodeIdentityProvider(clock).GetNode();
+        var node = new TestNodeIdentityProvider(clock).GetNode();
         var lease = await provider.Operations.OpenWriterAsync(new() { AttemptId = Guid.NewGuid(), Node = node });
         lease.IsSuccess.ShouldBeTrue();
         return new(provider, clock, node, lease.Value);
@@ -364,8 +382,11 @@ public abstract partial class ProfilingStorageContractTestsBase
             Outcome = OperationProfilingOutcome.Completed, TimestampFrequency = this.Clock.TimestampFrequency,
             WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = TimeSpan.FromMilliseconds(durationMs) }],
         };
+
         public ProfilingWriteEnvelope Envelope(OperationProfilingRecord record, long sequence, ProfilingWriterLease lease = null) => new() { Record = record, CompletionSequence = sequence, Lease = lease ?? this.Lease };
+
         public OperationProfilingQuery Query() => new() { FromUtc = this.Clock.GetUtcNow().AddMinutes(-15), ToUtc = this.Clock.GetUtcNow().AddMinutes(1) };
+
         public Task<IResult<ProfilingWriterSynchronizationResult>> SettleAsync(long sequence) => this.Store.SynchronizeWriterAsync(new() { Lease = this.Lease, SettledThrough = sequence });
     }
 }

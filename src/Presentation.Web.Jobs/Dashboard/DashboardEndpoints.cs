@@ -32,10 +32,14 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
 
     internal static readonly IReadOnlyList<DashboardWorkloadChart> DiagnosticsCharts =
     [
-        new("Execution rate", "executions/s", [new("jobs_executions_started", "Started"), new("jobs_executions_completed", "Completed")]),
-        new("Outcome rates", "executions/s", [new("jobs_executions_completed", "Completed"), new("jobs_executions_failed", "Failed"), new("jobs_executions_retried", "Retried"), new("jobs_executions_timedout", "Timed out"), new("jobs_executions_cancelled", "Cancelled"), new("jobs_executions_interrupted", "Interrupted")]),
-        new("Execution duration", "ms", [new("jobs_execution_duration", "Mean execution", true)]),
-        new("Scheduling delay", "ms", [new("jobs_occurrence_age", "Mean delay after due time", true)])
+        new("Execution rate", "executions/s", [new("bdk_jobs_executions_started", "Started"), new("bdk_jobs_executions_completed", "Completed")])
+            { Description = "Executions started and completed per second. A gap between the lines can indicate that work is accumulating." },
+        new("Outcome rates", "executions/s", [new("bdk_jobs_executions_completed", "Completed"), new("bdk_jobs_executions_failed", "Failed"), new("bdk_jobs_executions_retried", "Retried"), new("bdk_jobs_executions_timedout", "Timed out"), new("bdk_jobs_executions_cancelled", "Cancelled"), new("bdk_jobs_executions_interrupted", "Interrupted")])
+            { Description = "Executions per second by outcome. A retried job can contribute more than one attempt." },
+        new("Execution duration", "ms", [new("bdk_jobs_execution_duration", "Mean execution", true)])
+            { Description = "Mean time spent running a job during each sample interval. Scheduling delay is measured separately." },
+        new("Scheduling delay", "ms", [new("bdk_jobs_occurrence_age", "Mean delay after due time", true)])
+            { Description = "Mean time between a scheduled occurrence becoming due and its execution starting." }
     ];
 
     /// <inheritdoc />
@@ -78,11 +82,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Shows the refreshable jobs dashboard data fragment.");
 
         // Graph data endpoints
-        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series));
+        var metricHistory = new DashboardMetricsHistory(DiagnosticsCharts.SelectMany(chart => chart.Series), timeProvider: app.ServiceProvider.GetService<TimeProvider>(), feature: "jobs", control: app.ServiceProvider.GetService<IMetricsControl>(), metricsAvailable: app.ServiceProvider.GetService<IMetricsService>() is not null);
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metricHistory);
+        app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<IHostApplicationLifetime>().ApplicationStopped.Register(metricHistory.Dispose);
-        group.MapGet(JobsRealtimeDataPath, (HttpContext context) => Results.Json(metricHistory.Snapshot(
-            context.RequestServices.GetService<IMetricsService>() is not null &&
-            context.RequestServices.GetService<MetricsOptions>()?.Enabled != false)))
+        group.MapGet(JobsRealtimeDataPath, (Delegate)((HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "diagnostics_jobs")))
             .WithName("_bdk.Dashboard.Jobs.RealtimeData").WithSummary("Measured jobs throughput and latency").ExcludeFromDescription();
 
         group.MapGet(JobsHistoryDataPath, async (HttpContext ctx, CancellationToken ct) =>
@@ -153,6 +157,7 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
                     Source = "dashboard",
                     CorrelationId = CorrelationIdGenerator.Create(),
                 };
+
                 var result = await svc.DispatchAsync(
                     AliveJob.JobName,
                     data,

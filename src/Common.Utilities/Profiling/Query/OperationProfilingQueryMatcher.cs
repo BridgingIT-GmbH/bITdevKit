@@ -16,8 +16,9 @@ public static class OperationProfilingQueryMatcher
         var interval = query.StartedWithin ? record.StartedUtc >= query.FromUtc && record.StartedUtc < query.ToUtc
             : query.IntervalOverlap ? record.StartedUtc < query.ToUtc && (record.CompletedUtc > query.FromUtc || record.StartedUtc == record.CompletedUtc && record.StartedUtc >= query.FromUtc)
             : record.CompletedUtc >= query.FromUtc && record.CompletedUtc < query.ToUtc;
+        if (query.NodeId is not null && record.NodeId != query.NodeId) return false;
         if (!interval || query.Id.HasValue && record.Id != query.Id.Value || query.ParentOperationId.HasValue && record.ParentOperationId != query.ParentOperationId
-            || query.NodeId.HasValue && record.NodeId != query.NodeId || query.Key is not null && ProfilingKeyComparer.Canonicalize(record.Key) != query.Key
+            || query.RunId.HasValue && record.RunId != query.RunId || query.Key is not null && ProfilingKeyComparer.Canonicalize(record.Key) != query.Key
             || query.KeyContains is not null && !ProfilingKeyComparer.Canonicalize(record.Key).Contains(query.KeyContains, StringComparison.Ordinal)
             || query.Kind is not null && ProfilingKeyComparer.Canonicalize(record.Kind) != query.Kind
             || query.CorrelationId is not null && record.CorrelationId != query.CorrelationId || query.ApplicationVersion is not null && record.Node?.ApplicationVersion != query.ApplicationVersion

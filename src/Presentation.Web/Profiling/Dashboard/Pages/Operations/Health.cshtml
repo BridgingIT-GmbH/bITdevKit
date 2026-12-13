@@ -2,7 +2,7 @@
 @inherits RazorSlice<OperationProfilingDashboardModel>
 <template data-operation-health>
 <dl class="row small mt-2">
-        <dt class="col-sm-4">Provider / serving node</dt><dd class="col-sm-8">@Model.Health?.ProviderScope / @Model.Health?.CountersNodeId</dd>
+        <dt class="col-sm-4">Provider / serving node</dt><dd class="col-sm-8">@Model.Health?.ProviderScope / @Model.Health?.CountersRunId</dd>
         <dt class="col-sm-4">Last local flush UTC</dt><dd class="col-sm-8">@OperationProfilingViewModelBuilder.Utc(Model.Health?.LastSuccessfulFlushUtc ?? default)</dd>
         <dt class="col-sm-4">Local admitted / active / rejected</dt><dd class="col-sm-8">@Model.Health?.AdmittedOperations / @Model.Health?.ActiveOperations / @Model.Health?.RejectedOperations</dd>
         <dt class="col-sm-4">Local queue / in flight / oldest age</dt><dd class="col-sm-8">@Model.Health?.QueueRecords / @Model.Health?.InFlightRecords / @(Model.Health?.QueueOldestAgeUnavailable == true ? "Unavailable" : OperationProfilingViewModelBuilder.Duration(Model.Health?.QueueOldestAge ?? TimeSpan.Zero))</dd>

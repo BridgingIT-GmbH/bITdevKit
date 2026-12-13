@@ -26,7 +26,7 @@ sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>
         var from = request.FromUtc.UtcTicks;
         var to = request.ToUtc.UtcTicks;
         var participations = await context.Set<RuntimeProfilingParticipationEntity>().AsNoTracking()
-            .Where(value => value.NodeId == node.Id && value.JoinedUtcTicks <= to && (value.CompletedUtcTicks == null || value.CompletedUtcTicks >= from))
+            .Where(value => value.RunId == node.Id && value.JoinedUtcTicks <= to && (value.CompletedUtcTicks == null || value.CompletedUtcTicks >= from))
             .OrderBy(value => value.JoinedUtcTicks).Take(request.MaximumSnapshots + 1).ToArrayAsync(cancellationToken).ConfigureAwait(false);
         if (participations.Length > request.MaximumSnapshots) { return Result<RuntimeProfilingCorrelationSelection>.Failure(new ProfilingQueryLimitError()); }
 
@@ -40,7 +40,7 @@ sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>
 
             sessions.Add(ProfilingEntityMapper.ToModel(session));
             windows.Add(ProfilingEntityMapper.ToModel(participation, session.Key, node.Key));
-            var source = context.Set<RuntimeProfilingSnapshotEntity>().AsNoTracking().Where(value => value.NodeId == node.Id && value.SessionId == session.Id
+            var source = context.Set<RuntimeProfilingSnapshotEntity>().AsNoTracking().Where(value => value.RunId == node.Id && value.SessionId == session.Id
                 && value.TimestampUtcTicks >= participation.JoinedUtcTicks && (participation.CompletedUtcTicks == null || value.TimestampUtcTicks <= participation.CompletedUtcTicks));
             var inside = await source.Where(value => value.TimestampUtcTicks >= from && (value.TimestampUtcTicks < to || from == to && value.TimestampUtcTicks == from))
                 .OrderBy(value => value.TimestampUtcTicks).ThenBy(value => value.Sequence).Take(request.MaximumSnapshots - snapshots.Count + 1).ToArrayAsync(cancellationToken).ConfigureAwait(false);

@@ -1,0 +1,81 @@
+@inherits RazorSlice
+<style>
+    .dashboard-chart-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    :is(.dashboard-chart-header, .dashboard-chart-focus) .dashboard-help { color: var(--dashboard-info-text) !important; vertical-align: baseline; font-size: .85em; }
+    summary > .dashboard-chart-header { display: inline-flex; vertical-align: middle; width: calc(100% - 1.5rem); }
+    details:not([open]) > summary [data-dashboard-chart-expand] { display: none; }
+    .dashboard-chart-focus {
+        width: calc(100vw - 2rem); height: calc(100dvh - 2rem); max-width: none; max-height: none;
+        padding: 0; margin: auto; overflow: hidden; color: var(--bs-body-color);
+        background: var(--dashboard-surface); border: 1px solid var(--dashboard-panel-border);
+    }
+    .dashboard-chart-focus[open] { display: flex; flex-direction: column; }
+    .dashboard-chart-focus::backdrop { background: rgba(0,0,0,.5); }
+    .dashboard-chart-focus > [data-dashboard-plot] { flex: 1 1 0; min-height: 0; min-width: 0; width: 100%; }
+    .dashboard-chart-focus > [data-chart-node-picker] { padding: .5rem 1rem 0; }
+    body:has(.dashboard-chart-focus[open]) { overflow: hidden; }
+    @@media (max-width: 767.98px) { .dashboard-chart-focus { width: 100vw; height: 100dvh; } }
+</style>
+<template id="dashboard-chart-focus-template">
+    <dialog class="dashboard-dialog dashboard-chart-focus">
+        <div class="modal-header border-bottom">
+            <h2 class="modal-title text-break"></h2>
+            <button type="button" class="btn-close ms-auto" aria-label="Close expanded chart" title="Close" autofocus></button>
+        </div>
+    </dialog>
+</template>
+<script>
+(() => {
+    const template = document.getElementById('dashboard-chart-focus-template');
+    document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-dashboard-chart-expand]');
+        if (!trigger) return;
+        event.preventDefault();
+        const plot = trigger.closest('.card')?.querySelector(':scope > [data-dashboard-plot]');
+        if (!plot || plot.hidden) return;
+
+        // Keep the live plot inside its owner so refresh, filters and theme changes still reach it.
+        const dialog = template.content.firstElementChild.cloneNode(true);
+        const title = trigger.dataset.dashboardChartExpand;
+        dialog.setAttribute('aria-label', title);
+        const help = trigger.closest('.dashboard-chart-header').querySelector('[data-dashboard-help]').cloneNode(true);
+        help.removeAttribute('aria-describedby');
+        dialog.querySelector('.modal-title').append(title, help);
+        const slot = document.createElement('div');
+        slot.style.height = plot.offsetHeight + 'px';
+        plot.replaceWith(slot);
+        slot.append(dialog);
+        const picker = plot.hasAttribute('data-node-metric') ? document.querySelector('[data-chart-node-picker]') : null;
+        const pickerSlot = picker && document.createComment('node selector');
+        if (picker) {
+            picker.replaceWith(pickerSlot);
+            dialog.append(picker);
+        }
+        dialog.append(plot);
+        // A tooltip attached to the page body would be behind the native dialog.
+        const tooltip = window.bootstrap?.Tooltip.getOrCreateInstance(help, { container: dialog, placement: 'bottom', animation: false });
+        const resize = () => {
+            if (plot.isConnected && !plot.hidden && plot.classList.contains('js-plotly-plot')) {
+                window.Plotly.Plots.resize(plot).catch(() => {});
+            }
+        };
+        dialog.querySelector('.btn-close').addEventListener('click', () => dialog.close());
+        // Escape belongs to the chart, even inside a Bootstrap execution details dialog.
+        dialog.addEventListener('keydown', key => {
+            if (key.key !== 'Escape') return;
+            key.stopPropagation();
+            key.preventDefault();
+            dialog.close();
+        }, { capture: true });
+        dialog.addEventListener('close', () => {
+            tooltip?.dispose();
+            pickerSlot?.replaceWith(picker);
+            slot.replaceWith(plot);
+            resize();
+            if (trigger.isConnected) trigger.focus({ preventScroll: true });
+        }, { once: true });
+        dialog.showModal();
+        resize();
+    });
+})();
+</script>

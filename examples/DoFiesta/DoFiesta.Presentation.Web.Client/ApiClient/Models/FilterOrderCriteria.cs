@@ -14,7 +14,7 @@ namespace BridgingIT.DevKit.Examples.DoFiesta.Presentation.Gen.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Order direction</summary>
+        /// <summary>The direction property</summary>
         public global::BridgingIT.DevKit.Examples.DoFiesta.Presentation.Gen.Models.OrderDirection? Direction { get; set; }
         /// <summary>The field property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -7,7 +7,9 @@ namespace BridgingIT.DevKit.Common;
 
 using Microsoft.Extensions.Logging;
 
-internal sealed partial class ProfilingLifecycleLogger(ILogger operationLogger, ILogger segmentLogger, OperationProfilingCaptureCounters counters)
+/// <summary>Writes structured operation and segment lifecycle logs without retaining sensitive payloads.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public sealed partial class ProfilingLifecycleLogger(ILogger operationLogger, ILogger segmentLogger, OperationProfilingCaptureCounters counters)
 {
     public void StartOperation(Guid id, string key, string kind, string correlationId)
     {

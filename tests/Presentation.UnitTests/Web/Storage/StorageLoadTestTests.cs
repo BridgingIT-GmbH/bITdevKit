@@ -28,7 +28,7 @@ public sealed class StorageLoadTestTests
         using var listener = new MeterListener();
         listener.InstrumentPublished = (instrument, owner) =>
         {
-            if (instrument.Meter.Name == BridgingIT.DevKit.Common.Metrics.MeterName && instrument.Name == "storage_load_bytes")
+            if (instrument.Meter.Name == BridgingIT.DevKit.Common.Metrics.MeterName && instrument.Name == "bdk_storage_load_bytes")
             {
                 owner.EnableMeasurementEvents(instrument);
             }

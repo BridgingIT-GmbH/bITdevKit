@@ -32,8 +32,8 @@ public class EntityBulkInserterDomainEventMetricsBehavior<TEntity>(
         {
             foreach (var domainEvent in items.SelectMany(entity => entity.DomainEvents.GetAll()))
             {
-                metricsService.AddCounter(Metrics.Series("domainevents_create"));
-                metricsService.AddCounter(Metrics.Series("domainevents_create", Metrics.NormalizeTypeName(domainEvent.GetType())));
+                metricsService.AddCounter(Metrics.Series("bdk_domainevents_create"));
+                metricsService.AddCounter(Metrics.Series("bdk_domainevents_create", Metrics.NormalizeTypeName(domainEvent.GetType())));
             }
         }
 

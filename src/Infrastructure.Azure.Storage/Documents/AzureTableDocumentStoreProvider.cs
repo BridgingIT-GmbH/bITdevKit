@@ -318,6 +318,8 @@ public class AzureTableDocumentStoreProvider : IDocumentStoreProvider, IDocument
         {
             ["bdk_partition_key"] = write.Key.PartitionKey,
             ["bdk_row_key"] = write.Key.RowKey,
+            ["bdk_original_length"] = write.ContentLength,
+            ["bdk_stored_length"] = write.StoredContentLength,
             ["bdk_content_hash"] = write.ContentHash,
             ["bdk_stored_content_hash"] = write.StoredContentHash,
             ["bdk_created_at"] = current?.CreatedAt ?? now,
@@ -342,9 +344,9 @@ public class AzureTableDocumentStoreProvider : IDocumentStoreProvider, IDocument
         using var stream = new MemoryStream();
         for (var index = 0; index < chunks; index++) { var bytes = (byte[])entity[$"bdk_content_{index:0000}"]; stream.Write(bytes); }
 
-        return new() { Key = new((string)entity["bdk_partition_key"], (string)entity["bdk_row_key"]), Content = stream.ToArray(), ETag = entity.ETag.ToString(), ContentHash = entity.GetValueOrDefault("bdk_content_hash") as string, StoredContentHash = entity.GetValueOrDefault("bdk_stored_content_hash") as string, CreatedAt = (DateTimeOffset)entity["bdk_created_at"], LastModifiedAt = (DateTimeOffset)entity["bdk_modified_at"], ExpiresAt = entity.GetValueOrDefault("bdk_expires_at") as DateTimeOffset?, Properties = DecodeBag(entity.GetValueOrDefault("bdk_properties") as string), TransformMetadata = DecodeBag(entity.GetValueOrDefault("bdk_transforms") as string) };
+        return new() { Key = new((string)entity["bdk_partition_key"], (string)entity["bdk_row_key"]), Content = stream.ToArray(), ContentLength = (long)entity["bdk_original_length"], StoredContentLength = (long)entity["bdk_stored_length"], ETag = entity.ETag.ToString(), ContentHash = entity.GetValueOrDefault("bdk_content_hash") as string, StoredContentHash = entity.GetValueOrDefault("bdk_stored_content_hash") as string, CreatedAt = (DateTimeOffset)entity["bdk_created_at"], LastModifiedAt = (DateTimeOffset)entity["bdk_modified_at"], ExpiresAt = entity.GetValueOrDefault("bdk_expires_at") as DateTimeOffset?, Properties = DecodeBag(entity.GetValueOrDefault("bdk_properties") as string), TransformMetadata = DecodeBag(entity.GetValueOrDefault("bdk_transforms") as string) };
     }
-    private static DocumentInfo ToInfo(StoredDocument x) => new() { Key = x.Key, ETag = x.ETag, ContentHash = x.ContentHash, CreatedAt = x.CreatedAt, LastModifiedAt = x.LastModifiedAt, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(x.Properties) };
+    private static DocumentInfo ToInfo(StoredDocument x) => new() { Key = x.Key, ETag = x.ETag, ContentLength = x.ContentLength, StoredContentLength = x.StoredContentLength, ContentHash = x.ContentHash, CreatedAt = x.CreatedAt, LastModifiedAt = x.LastModifiedAt, ExpiresAt = x.ExpiresAt, Properties = DocumentPropertyValues.Clone(x.Properties) };
     private static ETag ReadCommittedETag(Response response)
     {
         return response.Headers.TryGetValue("ETag", out var etag) && !string.IsNullOrWhiteSpace(etag)

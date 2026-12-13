@@ -1,0 +1,170 @@
+@inherits RazorSlice
+<script>
+(() => {
+    const dashboard = window.bdkDashboard;
+    const plots = new WeakMap();
+    const keys = ['range', 'fromUtc', 'toUtc'];
+    const durations = { '15m': 900000, '1h': 3600000, '6h': 21600000, '24h': 86400000, '7d': 604800000 };
+    const utc = time => new Date(time).toISOString();
+    const asTime = value => {
+        if (typeof value !== 'string') return Number(value);
+        const iso = value.replace(' ', 'T');
+        return Date.parse(/[Zz]|[+-]\d\d:\d\d$/.test(iso) ? iso : iso + 'Z');
+    };
+    function resolve(params, fallback) {
+        const preset = params.get('range');
+        if (keys.some(key => params.getAll(key).length > 1)) return null;
+        if (!params.has('fromUtc') && !params.has('toUtc'))
+            return Object.hasOwn(durations, preset ?? fallback) ? { range: preset ?? fallback } : null;
+        if (preset !== null) return null;
+        const from = asTime(params.get('fromUtc') ?? ''), to = asTime(params.get('toUtc') ?? '');
+        return Number.isFinite(from) && Number.isFinite(to) && to > from && to - from <= durations['7d']
+            ? { fromUtc: utc(from), toUtc: utc(to) } : null;
+    }
+    function write(url, selection) {
+        keys.forEach(key => url.searchParams.delete(key));
+        for (const [key, value] of Object.entries(selection)) url.searchParams.set(key, value);
+        return url;
+    }
+    function bounds(selection, coverage) {
+        if (coverage?.fromUtc && coverage?.toUtc) return [asTime(coverage.fromUtc), asTime(coverage.toUtc)];
+        if (!selection.range) return [asTime(selection.fromUtc), asTime(selection.toUtc)];
+        const now = Math.floor(Date.now() / 1000) * 1000;
+        return [now - durations[selection.range], now];
+    }
+
+    dashboard.bindIncidentRange = function(refresh, navigate = false) {
+        const form = document.querySelector('[data-incident-range]');
+        if (!form) return;
+        const select = form.querySelector('#incident-range');
+        const custom = form.querySelector('[data-incident-custom]');
+        const from = form.querySelector('#incident-from'), to = form.querySelector('#incident-to');
+        const status = form.querySelector('[data-incident-status]');
+        const fallback = form.dataset.incidentRange;
+        let accepted = resolve(new URL(location.href).searchParams, fallback);
+        let pending, current, version = 0;
+        if (!accepted) {
+            status.textContent = 'Invalid history range. Reset the filters.';
+            accepted = { range: fallback };
+        }
+        current = bounds(accepted);
+        function show(selection) {
+            select.value = selection.range || 'custom';
+            custom.hidden = !!selection.range;
+            from.disabled = to.disabled = custom.hidden;
+            const [a,b] = bounds(selection);
+            from.value = utc(a).slice(0, -1);
+            to.value = utc(b).slice(0, -1);
+        }
+        function apply(selection) {
+            if (!selection) { status.textContent = 'Select a positive UTC interval of up to seven days.'; return; }
+            if (navigate) { location.assign(write(new URL(location.href), selection)); return; }
+            pending = selection;
+            version++;
+            refresh();
+        }
+        function acceptRange(payload) {
+            if (pending) {
+                accepted = pending;
+                pending = null;
+                history.pushState(history.state, '', write(new URL(location.href), accepted));
+                show(accepted);
+            }
+            current = bounds(accepted, payload?.coverage);
+            renderHistoryStatus(payload);
+            document.querySelectorAll('[data-incident-tab]').forEach(link => link.href = write(new URL(link.href), accepted));
+        }
+        const recovery = form.querySelector('[data-incident-recovery]');
+        recovery.addEventListener('click', () => {
+            if (recovery.dataset.action === 'range') {
+                show(visible(null));
+                from.focus();
+            } else if (navigate) location.reload();
+            else refresh();
+        });
+        function renderHistoryStatus(payload, failed = false) {
+            const facts = payload?.coverage;
+            const reasons = facts?.reasons || [];
+            let message = '', action;
+            if (facts?.coverage === 'unavailable' || reasons.includes('unsupported')) {
+                message = 'History unavailable';
+                if (!reasons.includes('unsupported')) action = 'retry';
+            } else if (failed || payload?.stale || facts?.stale || reasons.includes('paused')) {
+                message = reasons.includes('paused') ? 'Storage paused' : 'Stale history';
+                if (!reasons.includes('paused')) action = 'retry';
+            } else if (payload?.complete === false || facts?.coverage === 'partial') {
+                message = reasons.includes('retention') ? 'Partial history · outside retention' : 'Partial history';
+                action = 'range';
+            } else if (facts?.coverage === 'empty') {
+                message = 'No samples in this interval';
+                action = 'range';
+            } else message = payload?.sourceStatus || '';
+            status.textContent = message;
+            if (!failed) status.title = [...reasons, facts?.lastObservedUtc && ('Last observation ' + facts.lastObservedUtc)].filter(Boolean).join(' · ');
+            recovery.hidden = !action;
+            recovery.dataset.action = action || '';
+            recovery.textContent = action === 'range' ? (reasons.includes('budget') ? 'Narrow range' : 'Change range') : 'Retry';
+        }
+        function rejectRange() {
+            if (pending) show(accepted);
+            pending = null;
+            renderHistoryStatus(null, true);
+        }
+        function visible(host) {
+            const span = plots.get(host)?.zoom ?? current;
+            const a = Math.max(current[0], Math.floor(span[0])), b = Math.min(current[1], Math.ceil(span[1]));
+            return b > a ? { fromUtc: utc(a), toUtc: utc(b) } : null;
+        }
+        function layout(host, layout) {
+            const revision = JSON.stringify([layout.uirevision, accepted]);
+            let state = plots.get(host);
+            if (!state) { state = {}; plots.set(host, state); }
+            if (state.revision !== revision) state.zoom = null;
+            state.revision = layout.uirevision = revision;
+            if (state.zoom) {
+                const clipped = visible(host);
+                state.zoom = clipped ? [asTime(clipped.fromUtc), asTime(clipped.toUtc)] : null;
+            }
+            layout.xaxis.range = (state.zoom || current).map(utc);
+            layout.xaxis.autorange = false;
+            if (current[1] - current[0] > durations['6h']) layout.xaxis.tickformat = '%H:%M<br>%b %d';
+        }
+        function attach(host) {
+            const state = plots.get(host);
+            if (!state || state.bound || !host.on) return;
+            state.bound = true;
+            host.on('plotly_relayout', change => {
+                const pair = change['xaxis.range'] || [change['xaxis.range[0]'], change['xaxis.range[1]']];
+                if (change['xaxis.autorange']) state.zoom = null;
+                else if (pair.every(value => Number.isFinite(asTime(value)))) {
+                    const values = pair.map(asTime);
+                    state.zoom = values.every((v,i) => v === current[i]) ? null : values;
+                }
+            });
+            host.on('plotly_doubleclick', () => {
+                state.zoom = null;
+                window.Plotly.relayout(host, { 'xaxis.autorange': false, 'xaxis.range': current.map(utc), 'yaxis.autorange': true });
+                return false;
+            });
+        }
+        select.addEventListener('change', () => {
+            if (select.value !== 'custom') { custom.hidden = true; apply({ range: select.value }); }
+            else { show(visible(null)); from.focus(); }
+        });
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            apply(resolve(new URLSearchParams({ fromUtc: from.value, toUtc: to.value }), fallback));
+        });
+        form.querySelector('#incident-reset').addEventListener('click', () => apply({ range: fallback }));
+        window.addEventListener('popstate', () => location.reload());
+        show(accepted);
+        dashboard.incident = {
+            acceptRange, rejectRange, layout, attach, visible,
+            copyRange: url => write(url, accepted),
+            url: path => write(new URL(path, location.origin), pending || accepted).href,
+            revision: () => version
+        };
+        return dashboard.incident;
+    };
+})();
+</script>

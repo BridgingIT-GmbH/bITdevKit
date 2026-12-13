@@ -21,10 +21,10 @@ public sealed class ProfilingMarkerTests
 
         // Assert
         marker.Scope.ShouldBe(ProfilingMarkerScope.Session);
-        marker.NodeId.ShouldBeNull();
-        marker.NodeKey.ShouldBeNull();
-        copy.NodeId.ShouldBeNull();
-        copy.NodeKey.ShouldBeNull();
+        marker.RunId.ShouldBeNull();
+        marker.RunKey.ShouldBeNull();
+        copy.RunId.ShouldBeNull();
+        copy.RunKey.ShouldBeNull();
         copy.Kind.ShouldBe("Annotation");
         copy.TimestampUtc.ShouldBe(marker.TimestampUtc);
         json.ShouldContain("2026-10-08T10:00:00.0000000Z");
@@ -35,15 +35,15 @@ public sealed class ProfilingMarkerTests
     public void NodeMarker_ExplicitScopeAndKind_RetainsOwner()
     {
         // Arrange
-        var nodeId = Guid.NewGuid();
+        var runId = Guid.NewGuid();
 
         // Act
-        var marker = new ProfilingMarker(Guid.NewGuid(), Guid.NewGuid(), nodeId, "session1", "node0001", "Manual GC", DateTimeOffset.UtcNow, "GarbageCollection");
+        var marker = new ProfilingMarker(Guid.NewGuid(), Guid.NewGuid(), runId, "session1", "2650fecf78a475964f7cb65abe6975f8", "Manual GC", DateTimeOffset.UtcNow, "GarbageCollection");
 
         // Assert
         marker.Scope.ShouldBe(ProfilingMarkerScope.Node);
-        marker.NodeId.ShouldBe(nodeId);
-        marker.NodeKey.ShouldBe("node0001");
+        marker.RunId.ShouldBe(runId);
+        marker.RunKey.ShouldBe("2650fecf78a475964f7cb65abe6975f8");
         marker.Kind.ShouldBe("GarbageCollection");
     }
 

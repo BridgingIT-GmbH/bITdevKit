@@ -333,12 +333,12 @@ public class CompositionTests
         await provider.GetRequiredService<IInterceptedService>().RunAsync(new InvocationLog());
 
         // Assert
-        recorder.CounterSum("composition_interception_operations").ShouldBe(1);
-        recorder.CounterSum("composition_interception_operations_current").ShouldBe(0);
-        recorder.HistogramCount("composition_interception_operation_duration").ShouldBe(1);
-        recorder.LastTags("composition_interception_operations")["composition.service"]
+        recorder.CounterSum("bdk_composition_interception_operations").ShouldBe(1);
+        recorder.CounterSum("bdk_composition_interception_operations_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_composition_interception_operation_duration").ShouldBe(1);
+        recorder.LastTags("bdk_composition_interception_operations")["composition.service"]
             .ShouldBe(nameof(IInterceptedService));
-        recorder.LastTags("composition_interception_operations")["composition.method"]
+        recorder.LastTags("bdk_composition_interception_operations")["composition.method"]
             .ShouldBe(nameof(IInterceptedService.RunAsync));
     }
 
@@ -362,8 +362,8 @@ public class CompositionTests
 
         // Assert
         result.IsFailure.ShouldBeTrue();
-        recorder.CounterSum("composition_interception_operation_failures").ShouldBe(1);
-        recorder.CounterSum("composition_interception_operations_current").ShouldBe(0);
+        recorder.CounterSum("bdk_composition_interception_operation_failures").ShouldBe(1);
+        recorder.CounterSum("bdk_composition_interception_operations_current").ShouldBe(0);
     }
 
     [Fact]

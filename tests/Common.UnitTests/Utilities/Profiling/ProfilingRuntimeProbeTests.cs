@@ -7,13 +7,13 @@ namespace BridgingIT.DevKit.Common.UnitTests.Utilities.Profiling;
 
 using static ProfilingRuntimeTestData;
 
-public class ProfilingNodeIdentityProviderTests
+public class TestNodeIdentityProviderTests
 {
     [Fact]
     public void GetNode_RepeatedCalls_ReturnsCachedImmutableProcessIdentity()
     {
         // Arrange
-        var provider = new ProfilingNodeIdentityProvider(displayName: "worker-a", applicationVersion: "1.2.3");
+        var provider = new TestNodeIdentityProvider(displayName: "worker-a", applicationVersion: "1.2.3");
 
         // Act
         var first = provider.GetNode();
@@ -22,13 +22,13 @@ public class ProfilingNodeIdentityProviderTests
         // Assert
         repeated.ShouldBeSameAs(first);
         first.Identity.Id.ShouldNotBe(Guid.Empty);
-        first.Identity.Key.Length.ShouldBe(8);
+        first.Identity.Key.Length.ShouldBe(32);
         first.ProcessId.ShouldBe(Environment.ProcessId);
         first.HostName.ShouldBe(Environment.MachineName);
         first.DisplayName.ShouldBe("worker-a");
         first.ApplicationVersion.ShouldBe("1.2.3");
         first.ProcessStartedUtc.Offset.ShouldBe(TimeSpan.Zero);
-        new ProfilingNodeIdentityProvider().GetNode().Identity.ShouldNotBe(first.Identity);
+        new TestNodeIdentityProvider().GetNode().Identity.ShouldNotBe(first.Identity);
         first.Correlation.ShouldBeNull();
     }
 
@@ -36,7 +36,7 @@ public class ProfilingNodeIdentityProviderTests
     public async Task RegisterLocalAsync_MissingBroadcastIdentity_ReturnsValidationFailure()
     {
         // Arrange
-        var adapter = new RuntimeProfilingNodeRegistrationAdapter(new InMemoryRuntimeProfilingStore(), new ProfilingNodeIdentityProvider());
+        var adapter = new RuntimeProfilingNodeRegistrationAdapter(new InMemoryRuntimeProfilingStore(), new TestNodeIdentityProvider());
         var registration = new BroadcastNodeRegistration { NodeIdentity = " ", ProcessStartedUtc = DateTimeOffset.UtcNow };
 
         // Act
@@ -52,7 +52,7 @@ public class ProfilingNodeIdentityProviderTests
     {
         // Arrange
         var store = new InMemoryRuntimeProfilingStore();
-        var identities = new ProfilingNodeIdentityProvider();
+        var identities = new TestNodeIdentityProvider();
         var adapter = new RuntimeProfilingNodeRegistrationAdapter(store, identities);
         var registration = new BroadcastNodeRegistration { NodeIdentity = "broadcast-node", ProcessStartedUtc = DateTimeOffset.UtcNow };
 
@@ -81,7 +81,7 @@ public class ProfilingRuntimeContextFactoryTests
         // Arrange
         var processStartedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var session = CreateSession(processStartedUtc);
-        var node = CreateNode(processStartedUtc);
+        var node = CreateRun(processStartedUtc);
         var source = new StubRuntimeContextSource(
             new RuntimeProfilingContextValues(
                 "sample-app",
@@ -104,7 +104,7 @@ public class ProfilingRuntimeContextFactoryTests
 
         // Assert
         result.SessionId.ShouldBe(session.Identity.Id);
-        result.NodeId.ShouldBe(node.Identity.Id);
+        result.RunId.ShouldBe(node.Identity.Id);
         result.ApplicationName.ShouldBe("sample-app");
         result.ApplicationVersion.ShouldBe("1.2.3");
         result.RuntimeDescription.ShouldBe(".NET test runtime");
@@ -135,7 +135,7 @@ public class ProfilingRuntimeContextFactoryTests
         var sut = new RuntimeProfilingContextFactory();
 
         // Act
-        var result = sut.Create(CreateSession(processStartedUtc), CreateNode(processStartedUtc));
+        var result = sut.Create(CreateSession(processStartedUtc), CreateRun(processStartedUtc));
 
         // Assert
         result.RuntimeDescription.ShouldNotBeNullOrWhiteSpace();
@@ -343,10 +343,13 @@ public class ProfilingSnapshotProbeTests
         // Arrange
         var startedUtc = DateTimeOffset.UtcNow;
         var session = CreateSession(startedUtc);
-        var node = CreateNode(startedUtc);
+        var node = CreateRun(startedUtc);
         var request = CreateRequest(startedUtc) with { Session = session, Node = node };
+
         var originalSession = session with { };
+
         var originalNode = node with { };
+
         var sut = new RuntimeProfilingSnapshotProbe();
 
         // Act
@@ -440,12 +443,12 @@ public static class ProfilingRuntimeTestData
             Duration = TimeSpan.FromSeconds(30),
         };
 
-    public static ProfilingNode CreateNode(DateTimeOffset processStartedUtc)
+    public static ProfilingNode CreateRun(DateTimeOffset processStartedUtc)
     {
         var correlation = new RuntimeProfilingNodeCorrelation("broadcast-node", processStartedUtc);
         return new ProfilingNode
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = correlation,
             HostName = "test-host",
             ProcessId = 42,
@@ -455,7 +458,7 @@ public static class ProfilingRuntimeTestData
     public static RuntimeProfilingCaptureRequest CreateRequest(DateTimeOffset startedUtc) =>
         new(
             CreateSession(startedUtc),
-            CreateNode(startedUtc),
+            CreateRun(startedUtc),
             1,
             TimeSpan.FromSeconds(1),
             TimeSpan.FromSeconds(1).Add(TimeSpan.FromMilliseconds(5)),

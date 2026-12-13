@@ -122,7 +122,7 @@ public sealed class FileSystemDocumentStoreProvider : IDocumentStoreProvider, ID
             var document = new StoredDocument
             {
                 Key = write.Key,
-                ContentHash = write.ContentHash,
+                ContentLength = write.ContentLength, StoredContentLength = write.StoredContentLength, ContentHash = write.ContentHash,
                 StoredContentHash = write.StoredContentHash,
                 ETag = Guid.NewGuid().ToString("N"),
                 CreatedAt = current?.CreatedAt ?? now,
@@ -405,7 +405,7 @@ public sealed class FileSystemDocumentStoreProvider : IDocumentStoreProvider, ID
         {
             Key = document.Key,
             ETag = document.ETag,
-            ContentHash = document.ContentHash,
+            ContentLength = document.ContentLength, StoredContentLength = document.StoredContentLength, ContentHash = document.ContentHash,
             CreatedAt = document.CreatedAt,
             LastModifiedAt = document.LastModifiedAt,
             ExpiresAt = document.ExpiresAt,

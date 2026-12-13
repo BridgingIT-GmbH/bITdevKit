@@ -57,7 +57,11 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "Dashboard Files Content",
             "Shows the refreshable file storage dashboard content fragment.");
 
-        var metrics = new StorageDashboardMetrics("files");
+        group.MapDashboardPage<Pages.Usage>(FilesPath + "/usage", "_bdk.Dashboard.Storage.Files.Usage", "File usage", "Shows cached file inventory and database allocation.");
+        StorageUsageEndpoints.Map(group, FilesPath, StorageUsageFeature.Files);
+        var metrics = new StorageDashboardMetrics("files", timeProvider: app.ServiceProvider.GetService<TimeProvider>(), control: app.ServiceProvider.GetService<IMetricsControl>());
+        var metricsRegistration = app.ServiceProvider.GetRequiredService<MetricsStorageSourceRegistry>().Register(metrics);
+        app.ServiceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostApplicationLifetime>().ApplicationStopped.Register(metricsRegistration.Dispose);
         app.ServiceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostApplicationLifetime>()
             .ApplicationStopping.Register(metrics.Dispose);
         var load = StorageLoadEndpoints.Map(group, FilesPath, "files", app.ServiceProvider);
@@ -66,7 +70,7 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
             "_bdk.Dashboard.Storage.Files.Diagnostics",
             "Dashboard Files Diagnostics",
             "Shows storage metrics and temporary provider load tests.");
-        group.MapGet(FilesPath + "/diagnostics/data", () => Results.Json(metrics.Snapshot(load.Snapshot())))
+        group.MapGet(FilesPath + "/diagnostics/data", (Delegate)((Microsoft.AspNetCore.Http.HttpContext context) => MetricsDurableEndpoints.ReadHistoryAsync(context, "transfers_filestorage")))
             .ExcludeFromDescription();
 
         group.MapGet(FilesDownloadPath, async (

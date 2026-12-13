@@ -15,7 +15,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using BridgingIT.DevKit.Application.Utilities;
 using BridgingIT.DevKit.Common;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
@@ -29,7 +32,7 @@ using Microsoft.Extensions.Logging;
 public class LogEntryService<TContext>(
     ILogger<LogEntryService<TContext>> logger,
     TContext dbContext,
-    LogEntryMaintenanceQueue purgeQueue) : ILogEntryService
+    LogEntryMaintenanceQueue purgeQueue, bool incidentFilters = false) : ILogEntryService, ILogEntryIncidentQueries
     where TContext : DbContext, ILoggingContext
 {
     private readonly TContext dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
@@ -74,23 +77,72 @@ public class LogEntryService<TContext>(
         }
     }
 
-    /// <inheritdoc/>
-    public async Task<LogEntryQueryResponse> QueryAsync(LogEntryQueryRequest request, CancellationToken cancellationToken = default)
+    private bool? indexedOwners;
+
+    /// <inheritdoc />
+    public async Task<bool> GetCapabilitiesAsync(CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
-        request.Validate();
-
-        this.logger.LogTrace("{LogKey}: starting query with filters: StartTime={StartTime}, EndTime={EndTime}, Age={Age}, Level={Level}, TraceId={TraceId}, SpanId={SpanId}, CorrelationId={CorrelationId}, LogKey={LogKey}, SearchText={SearchText}, PageSize={PageSize}, ContinuationToken={ContinuationToken}, AfterId={AfterId}", "LOG", request.StartTime, request.EndTime, request.Age, request.Level, request.TraceId, request.SpanId, request.CorrelationId, request.LogKey, request.SearchText, request.PageSize, request.ContinuationToken, request.AfterId);
-
-        var pageSize = Math.Max(1, Math.Min(request.PageSize, 10000)); // Cap at 10,000 for safety
-        long? lastId = null;
-        if (!string.IsNullOrEmpty(request.ContinuationToken) && long.TryParse(request.ContinuationToken, out var parsedId))
+        if (!incidentFilters || !this.dbContext.Database.IsSqlServer()) return false;
+        if (this.indexedOwners is { } known) return known;
+        try
         {
-            lastId = parsedId;
+            var name = this.Table();
+            var matches = await this.dbContext.Database.SqlQuery<int>($"""
+                SELECT COUNT(*) AS [Value] FROM sys.indexes i
+                CROSS APPLY (
+                    SELECT STRING_AGG(c.name, ',') WITHIN GROUP (ORDER BY k.key_ordinal) AS cols
+                    FROM sys.index_columns k JOIN sys.columns c ON c.object_id=k.object_id AND c.column_id=k.column_id
+                    WHERE k.object_id=i.object_id AND k.index_id=i.index_id AND k.key_ordinal>0
+                ) spec
+                WHERE i.object_id=OBJECT_ID({name},'U') AND i.is_disabled=0 AND i.has_filter=0 AND i.is_hypothetical=0 AND i.is_unique=0
+                AND HAS_PERMS_BY_NAME({name}, 'OBJECT', 'SELECT')=1
+                AND ((i.name='IX_Logging_LogEntries_Node_Time_Id' AND spec.cols='NodeId,TimeStamp,Id')
+                  OR (i.name='IX_Logging_LogEntries_Node_Run_Time_Id' AND spec.cols='NodeId,RunId,TimeStamp,Id'))
+                AND 2=(SELECT COUNT(*) FROM sys.columns c WHERE c.object_id=i.object_id
+                    AND c.collation_name='Latin1_General_100_BIN2' AND c.is_nullable=1 AND c.is_computed=0
+                    AND ((c.name='NodeId' AND TYPE_NAME(c.user_type_id)='nvarchar' AND c.max_length=256)
+                      OR (c.name='RunId' AND TYPE_NAME(c.user_type_id)='char' AND c.max_length=32)))
+                """).SingleAsync(cancellationToken).ConfigureAwait(false);
+            this.indexedOwners = matches == 2;
         }
+        catch (System.Data.Common.DbException) { this.indexedOwners = false; }
 
-        var query = this.dbContext.LogEntries.AsNoTracking()
+        return this.indexedOwners.Value;
+    }
+
+    /// <inheritdoc />
+    public async Task<LogEntryStatisticsModel> GetIncidentStatisticsAsync(LogEntryQueryRequest request, CancellationToken cancellationToken = default)
+    {
+        request.Validate();
+        var query = await this.FilterAsync(request, cancellationToken).ConfigureAwait(false);
+        var counts = await query.GroupBy(e => e.Level).Select(g => new { Level = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(e => ParseLogLevel(e.Level), e => e.Count, cancellationToken).ConfigureAwait(false);
+        return new LogEntryStatisticsModel { LevelCounts = counts };
+    }
+
+    private string Table()
+    {
+        var entity = this.dbContext.Model.FindEntityType(typeof(LogEntry));
+        return this.dbContext.GetService<ISqlGenerationHelper>().DelimitIdentifier(entity.GetTableName(), entity.GetSchema());
+    }
+
+    private async Task<IQueryable<LogEntry>> BuildIncidentQuery(LogEntryQueryRequest request, CancellationToken cancellationToken)
+    {
+        if (request.NodeId == null) return this.dbContext.LogEntries;
+        if (!await this.GetCapabilitiesAsync(cancellationToken).ConfigureAwait(false))
+            throw new NotSupportedException("Indexed log identity filters are unavailable.");
+
+        var node = new SqlParameter("@incidentNode", System.Data.SqlDbType.NVarChar, 128) { Value = request.NodeId };
+        var sql = "SELECT * FROM " + this.Table() + " WHERE [NodeId] = @incidentNode";
+        if (!request.RunId.HasValue) return this.dbContext.LogEntries.FromSqlRaw(sql, node);
+        var run = new SqlParameter("@incidentRun", System.Data.SqlDbType.Char, 32) { Value = request.RunId.Value.ToString("N") };
+        sql += " AND [RunId] = @incidentRun";
+        return this.dbContext.LogEntries.FromSqlRaw(sql, node, run);
+    }
+
+    private async Task<IQueryable<LogEntry>> FilterAsync(LogEntryQueryRequest request, CancellationToken cancellationToken)
+    {
+        var query = (await this.BuildIncidentQuery(request, cancellationToken).ConfigureAwait(false)).AsNoTracking()
             .Where(e => e.IsArchived == null || e.IsArchived == false); // Only active logs (NULL or false)
 
         // Handle StartTime or Age
@@ -111,7 +163,9 @@ public class LogEntryService<TContext>(
 
         if (request.EndTime.HasValue)
         {
-            query = query.Where(e => e.TimeStamp <= request.EndTime.Value);
+            query = request.EndTimeExclusive
+                ? query.Where(e => e.TimeStamp < request.EndTime.Value)
+                : query.Where(e => e.TimeStamp <= request.EndTime.Value);
         }
 
         if (request.Level.HasValue)
@@ -193,6 +247,27 @@ public class LogEntryService<TContext>(
                     break;
             }
         }
+
+        return query;
+    }
+
+    /// <inheritdoc/>
+    public async Task<LogEntryQueryResponse> QueryAsync(LogEntryQueryRequest request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        request.Validate();
+
+        this.logger.LogTrace("{LogKey}: starting query with filters: StartTime={StartTime}, EndTime={EndTime}, Age={Age}, Level={Level}, TraceId={TraceId}, SpanId={SpanId}, CorrelationId={CorrelationId}, LogKey={LogKey}, SearchText={SearchText}, PageSize={PageSize}, ContinuationToken={ContinuationToken}, AfterId={AfterId}", "LOG", request.StartTime, request.EndTime, request.Age, request.Level, request.TraceId, request.SpanId, request.CorrelationId, request.LogKey, request.SearchText, request.PageSize, request.ContinuationToken, request.AfterId);
+
+        var pageSize = Math.Max(1, Math.Min(request.PageSize, 10000)); // Cap at 10,000 for safety
+        long? lastId = null;
+        if (!string.IsNullOrEmpty(request.ContinuationToken) && long.TryParse(request.ContinuationToken, out var parsedId))
+        {
+            lastId = parsedId;
+        }
+
+        var query = await this.FilterAsync(request, cancellationToken).ConfigureAwait(false);
 
         if (request.AfterId.HasValue)
         {

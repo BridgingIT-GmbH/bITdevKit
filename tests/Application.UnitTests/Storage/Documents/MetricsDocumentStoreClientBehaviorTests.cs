@@ -27,9 +27,9 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
         // Assert
         result.IsSuccess.ShouldBeTrue();
         result.Value.ContentLength.ShouldBeGreaterThan(4096);
-        recorder.CounterSum("document.items", "upsert").ShouldBe(1);
-        recorder.CounterSum("document.bytes", "upsert").ShouldBe(result.Value.ContentLength);
-        var rates = recorder.HistogramValues("document.bytes_per_second", "upsert");
+        recorder.CounterSum("bdk_documentstorage_items", "upsert").ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_bytes", "upsert").ShouldBe(result.Value.ContentLength);
+        var rates = recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "upsert");
         rates.Count.ShouldBe(1);
         rates.Single().ShouldBeGreaterThan(0);
     }
@@ -48,9 +48,9 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
 
         // Assert
         result.Value.ContentLength.ShouldBe(written.Value.ContentLength);
-        recorder.CounterSum("document.items", "get").ShouldBe(1);
-        recorder.CounterSum("document.bytes", "get").ShouldBe(written.Value.ContentLength);
-        recorder.HistogramValues("document.bytes_per_second", "get").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "get").ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_bytes", "get").ShouldBe(written.Value.ContentLength);
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "get").Count.ShouldBe(1);
     }
 
     [Fact]
@@ -69,9 +69,9 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
         ]);
 
         // Assert
-        recorder.CounterSum("document.items", "upsert-many").ShouldBe(2);
-        recorder.CounterSum("document.bytes", "upsert-many").ShouldBe(result.Value.Items.Sum(x => x.ContentLength));
-        recorder.HistogramValues("document.bytes_per_second", "upsert-many").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "upsert-many").ShouldBe(2);
+        recorder.CounterSum("bdk_documentstorage_bytes", "upsert-many").ShouldBe(result.Value.Items.Sum(x => x.ContentLength));
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "upsert-many").Count.ShouldBe(1);
     }
 
     [Fact]
@@ -89,9 +89,9 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
 
         // Assert
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("document.items", "get-many").ShouldBe(2);
-        recorder.CounterSum("document.bytes", "get-many").ShouldBe(first.Value.ContentLength + second.Value.ContentLength);
-        recorder.HistogramValues("document.bytes_per_second", "get-many").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "get-many").ShouldBe(2);
+        recorder.CounterSum("bdk_documentstorage_bytes", "get-many").ShouldBe(first.Value.ContentLength + second.Value.ContentLength);
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "get-many").Count.ShouldBe(1);
     }
 
     [Fact]
@@ -109,9 +109,9 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
 
         // Assert
         result.IsSuccess.ShouldBeTrue();
-        recorder.CounterSum("document.items", "find").ShouldBe(2);
-        recorder.CounterSum("document.bytes", "find").ShouldBe(result.Value.Items.Sum(x => x.ContentLength));
-        recorder.HistogramValues("document.bytes_per_second", "find").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "find").ShouldBe(2);
+        recorder.CounterSum("bdk_documentstorage_bytes", "find").ShouldBe(result.Value.Items.Sum(x => x.ContentLength));
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "find").Count.ShouldBe(1);
     }
 
     [Fact]
@@ -127,12 +127,12 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
 
         // Assert
         result.IsFailure.ShouldBeTrue();
-        recorder.CounterSum("document.operations", "get").ShouldBe(1);
-        recorder.CounterSum("document.operation.failures", "get").ShouldBe(1);
-        recorder.CounterSum("document.items", "get").ShouldBe(0);
-        recorder.CounterSum("document.bytes", "get").ShouldBe(0);
-        recorder.HistogramValues("document.bytes_per_second", "get").ShouldBeEmpty();
-        recorder.HistogramValues("document.operation.duration", "get").Count.ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_operations", "get").ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_operation_failures", "get").ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "get").ShouldBe(0);
+        recorder.CounterSum("bdk_documentstorage_bytes", "get").ShouldBe(0);
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "get").ShouldBeEmpty();
+        recorder.HistogramValues("bdk_documentstorage_operation_duration", "get").Count.ShouldBe(1);
     }
 
     [Fact]
@@ -155,11 +155,11 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
         // Assert
         foreach (var operation in new[] { "list", "count", "exists", "update-properties", "delete-many", "delete" })
         {
-            recorder.CounterSum("document.operations", operation).ShouldBe(1, operation);
+            recorder.CounterSum("bdk_documentstorage_operations", operation).ShouldBe(1, operation);
         }
 
-        recorder.HistogramValues("document.bytes_per_second", "list").ShouldBeEmpty();
-        recorder.HistogramValues("document.bytes_per_second", "update-properties").ShouldBeEmpty();
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "list").ShouldBeEmpty();
+        recorder.HistogramValues("bdk_documentstorage_bytes_per_second", "update-properties").ShouldBeEmpty();
     }
 
     [Fact]
@@ -179,8 +179,8 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
 
         // Assert
         result.Value.FailedKey.ShouldNotBeNull();
-        recorder.CounterSum("document.operation.failures", "upsert-many").ShouldBe(1);
-        recorder.CounterSum("document.items", "upsert-many").ShouldBe(0);
+        recorder.CounterSum("bdk_documentstorage_operation_failures", "upsert-many").ShouldBe(1);
+        recorder.CounterSum("bdk_documentstorage_items", "upsert-many").ShouldBe(0);
     }
 
     [Fact]
@@ -217,7 +217,7 @@ public sealed class MetricsDocumentStoreClientBehaviorTests
             this.listener.InstrumentPublished = (instrument, meterListener) =>
             {
                 if (string.Equals(instrument.Meter.Name, Metrics.MeterName, StringComparison.Ordinal) &&
-                    instrument.Name.StartsWith("document.", StringComparison.Ordinal))
+                    instrument.Name.StartsWith("bdk_documentstorage_", StringComparison.Ordinal))
                 {
                     meterListener.EnableMeasurementEvents(instrument);
                 }

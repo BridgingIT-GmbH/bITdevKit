@@ -21,7 +21,7 @@ public sealed class OperationProfilingHealthState : IOperationProfilingHealthSou
     private readonly OperationProfilingCompletionQueue queue;
     private readonly IOperationProfiler profiler;
     private readonly IProfilingStorageProvider provider;
-    private readonly IProfilingNodeIdentityProvider nodes;
+    private readonly INodeIdentityProvider nodes;
     private readonly bool enabled;
     /// <summary>Exposes the Persisted profiling observation or lifecycle value.</summary>
     /// <example>Used by the shared profiling writer and its node-local health observations.</example>
@@ -65,9 +65,11 @@ public sealed class OperationProfilingHealthState : IOperationProfilingHealthSou
     /// <summary>Gets or sets the startup-selected process-local HTTP sampling strategy.</summary>
     /// <example><code>health.SamplingStrategyKey = "AllRequests";</code></example>
     public string SamplingStrategyKey { get; set; }
+
     /// <summary>Gets or sets the startup-selected process-local HTTP policy settings identifier.</summary>
     /// <example><code>health.SamplingConfigurationKey = "p=0.1";</code></example>
     public string SamplingConfigurationKey { get; set; }
+
     /// <summary>Exposes the EligibleRequests profiling observation or lifecycle value.</summary>
     /// <example>Used by the shared profiling writer and its node-local health observations.</example>
     public long EligibleRequests;
@@ -87,7 +89,7 @@ public sealed class OperationProfilingHealthState : IOperationProfilingHealthSou
     /// <summary>Stores process-local health counters independently from shared retained history.</summary>
     /// <example>Used by the shared profiling writer and its node-local health observations.</example>
     public OperationProfilingHealthState(OperationProfilingCompletionQueue queue, IProfilingStorageProvider provider,
-        IProfilingNodeIdentityProvider nodes, ProfilingOptions options, IOperationProfiler profiler = null)
+        INodeIdentityProvider nodes, ProfilingOptions options, IOperationProfiler profiler = null)
     {
         this.queue = queue;
         this.provider = provider;
@@ -126,7 +128,7 @@ public sealed class OperationProfilingHealthState : IOperationProfilingHealthSou
             LastSuccessfulFlushUtc = new(Interlocked.Read(ref this.LastFlushTicks), TimeSpan.Zero),
             LastAttemptUtc = new(Interlocked.Read(ref this.LastAttemptTicks), TimeSpan.Zero),
             ProviderScope = this.provider.Capabilities.Scope, ProviderShared = this.provider.Capabilities.Shared,
-            CountersNodeId = this.nodes.GetNode().Identity.Id, CaptureEnabled = this.enabled,
+            CountersRunId = this.nodes.GetCurrent().ToProfilingNode().Identity.Id, CaptureEnabled = this.enabled,
             WriterActive = queued.Active, WriterStalled = this.Stalled,
             PreparingClears = Interlocked.Read(ref this.PreparingClears), ApplyingClears = Interlocked.Read(ref this.ApplyingClears),
             PersistenceFaults = Interlocked.Read(ref this.Faults) + Interlocked.Read(ref this.queue.ObservationFaults), RetryAttempts = Interlocked.Read(ref this.Retries), RetentionRemovals = Interlocked.Read(ref this.RetentionRemovals),

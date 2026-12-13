@@ -46,9 +46,9 @@ public sealed class MetricsBlobStoreClientBehavior(
             return await next(cancellationToken).ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        var started = metricsService.StartTimestamp();
         using var telemetry = BlobStoreClientBehaviorTelemetry.Begin();
-        this.AddCounter("blobstorage_operations", 1, operation);
+        this.AddCounter("bdk_blobstorage_operations", 1, operation);
 
         try
         {
@@ -62,7 +62,7 @@ public sealed class MetricsBlobStoreClientBehavior(
             if (telemetry.AdmissionCancellations > 0)
             {
                 this.AddCounter(
-                    "blobstorage_upload_admission_cancellations",
+                    "bdk_blobstorage_upload_admission_cancellations",
                     telemetry.AdmissionCancellations,
                     operation);
             }
@@ -83,9 +83,9 @@ public sealed class MetricsBlobStoreClientBehavior(
             return await next(cancellationToken).ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        var started = metricsService.StartTimestamp();
         using var telemetry = BlobStoreClientBehaviorTelemetry.Begin();
-        this.AddCounter("blobstorage_operations", 1, operation);
+        this.AddCounter("bdk_blobstorage_operations", 1, operation);
 
         var result = await next(cancellationToken).ConfigureAwait(false);
         this.Record(operation, started, result, 0, 0, telemetry);
@@ -95,56 +95,57 @@ public sealed class MetricsBlobStoreClientBehavior(
 
     private void Record(
         string operation,
-        long started,
+        MetricsTimestamp started,
         IResult result,
         long bytes,
         long listItemCount,
         BlobStoreClientBehaviorTelemetry.Scope telemetry)
     {
-        this.AddHistogram("blobstorage_operation_duration", Stopwatch.GetElapsedTime(started).TotalMilliseconds, operation);
+        if (!metricsService.IsTimestampValid(started)) return;
+        this.AddHistogram("bdk_blobstorage_operation_duration", started.Elapsed.TotalMilliseconds, operation);
 
         if (result.IsFailure)
         {
-            this.AddCounter("blobstorage_operation_failures", 1, operation);
+            this.AddCounter("bdk_blobstorage_operation_failures", 1, operation);
         }
 
         if (result.IsSuccess && operation is "upload" or "download")
         {
-            this.AddCounter("blobstorage_items", 1, operation);
+            this.AddCounter("bdk_blobstorage_items", 1, operation);
         }
 
         if (bytes > 0)
         {
-            this.AddCounter("blobstorage_bytes", bytes, operation);
+            this.AddCounter("bdk_blobstorage_bytes", bytes, operation);
         }
 
         if (listItemCount > 0)
         {
-            this.AddCounter("blobstorage_list_items", listItemCount, operation);
+            this.AddCounter("bdk_blobstorage_list_items", listItemCount, operation);
         }
 
         if (telemetry.Retries > 0)
         {
-            this.AddCounter("blobstorage_retries", telemetry.Retries, operation);
+            this.AddCounter("bdk_blobstorage_retries", telemetry.Retries, operation);
         }
 
         if (telemetry.Timeouts > 0 || result.HasError<BlobStoreTimeoutError>())
         {
-            this.AddCounter("blobstorage_timeouts", Math.Max(1, telemetry.Timeouts), operation);
+            this.AddCounter("bdk_blobstorage_timeouts", Math.Max(1, telemetry.Timeouts), operation);
         }
 
         if (result.HasError<BlobStoreSizeLimitExceededError>())
         {
-            this.AddCounter("blobstorage_size_limit_failures", 1, operation);
+            this.AddCounter("bdk_blobstorage_size_limit_failures", 1, operation);
         }
 
         if (telemetry.Admissions > 0)
         {
-            this.AddCounter("blobstorage_upload_admissions", telemetry.Admissions, operation);
+            this.AddCounter("bdk_blobstorage_upload_admissions", telemetry.Admissions, operation);
             foreach (var waitMilliseconds in telemetry.AdmissionWaitMilliseconds)
             {
                 this.AddHistogram(
-                    "blobstorage_upload_admission_wait",
+                    "bdk_blobstorage_upload_admission_wait",
                     waitMilliseconds,
                     operation);
             }
@@ -153,7 +154,7 @@ public sealed class MetricsBlobStoreClientBehavior(
         if (telemetry.AdmissionRejections > 0)
         {
             this.AddCounter(
-                "blobstorage_upload_admission_rejections",
+                "bdk_blobstorage_upload_admission_rejections",
                 telemetry.AdmissionRejections,
                 operation);
         }
@@ -161,7 +162,7 @@ public sealed class MetricsBlobStoreClientBehavior(
         if (telemetry.AdmissionTimeouts > 0)
         {
             this.AddCounter(
-                "blobstorage_upload_admission_timeouts",
+                "bdk_blobstorage_upload_admission_timeouts",
                 telemetry.AdmissionTimeouts,
                 operation);
         }
@@ -171,7 +172,7 @@ public sealed class MetricsBlobStoreClientBehavior(
             !result.HasError<BlobStoreTimeoutError>())
         {
             this.AddCounter(
-                "blobstorage_upload_admission_cancellations",
+                "bdk_blobstorage_upload_admission_cancellations",
                 telemetry.AdmissionCancellations,
                 operation);
         }
@@ -179,22 +180,22 @@ public sealed class MetricsBlobStoreClientBehavior(
 
     // Uploads and in-memory downloads are timed until the call returns. A streaming download is timed from the
     // start of the call plus the time spent inside its reads, so a slow consumer does not lower the rate.
-    private Result<T> RecordThroughput<T>(string operation, long started, Result<T> result)
+    private Result<T> RecordThroughput<T>(string operation, MetricsTimestamp started, Result<T> result)
     {
-        if (result.IsFailure)
+        if (result.IsFailure || !metricsService.IsTimestampValid(started))
         {
             return result;
         }
 
         if (operation == "upload" && result.Value is BlobInfo info)
         {
-            this.RecordBytesPerSecond(operation, info.Length, Stopwatch.GetElapsedTime(started));
+            this.RecordBytesPerSecond(operation, info.Length, started.Elapsed);
         }
         else if (operation == "download" && result.Value is BlobDownload { Content: not null } download)
         {
             if (download.Content is MemoryStream memory)
             {
-                this.RecordBytesPerSecond(operation, memory.Length, Stopwatch.GetElapsedTime(started));
+                this.RecordBytesPerSecond(operation, memory.Length, started.Elapsed);
 
                 return result;
             }
@@ -203,8 +204,8 @@ public sealed class MetricsBlobStoreClientBehavior(
             {
                 Content = new MeteredReadStream(
                     download.Content,
-                    Stopwatch.GetElapsedTime(started),
-                    (bytes, elapsed) => this.RecordBytesPerSecond(operation, bytes, elapsed)),
+                    started.Elapsed,
+                    (bytes, elapsed) => { if (metricsService.IsTimestampValid(started)) this.RecordBytesPerSecond(operation, bytes, elapsed); }),
                 Info = download.Info
             };
 
@@ -219,7 +220,7 @@ public sealed class MetricsBlobStoreClientBehavior(
         if (bytes > 0 && elapsed > TimeSpan.Zero)
         {
             metricsService.RecordHistogram(
-                "blobstorage_bytes_per_second",
+                "bdk_blobstorage_bytes_per_second",
                 bytes / elapsed.TotalSeconds,
                 "By/s",
                 this.Tags(operation));

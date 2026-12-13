@@ -115,3 +115,12 @@ var retained = await collection.GetAsync(catalog.CacheKey, cancellationToken);
 ```
 
 The integration fixture starts an owned SQL Server Testcontainers instance with a unique catalog. It explicitly targets both context registrations at that server and catalog and verifies their identity before schema creation or seeding. It deploys the real module model and uses independent production contexts for business operations and caching. It seeds 205 todo rows and their per-item permissions, then advances the SQL sequence beyond those rows. The host is disposed before its owned container and catalog are removed. Docker is required. Run `dotnet test examples/DoFiesta/DoFiesta.IntegrationTests/DoFiesta.IntegrationTests.csproj` for endpoint, authorization and retained-cache coverage.
+## Node-aware metrics
+
+The host uses `AddNodeIdentity(configuration.GetSection("NodeIdentity"))` and `AddMetrics(...WithEntityFramework<CoreDbContext>().WithBroadcastingControls())`. The default node ID is the normalized machine name. Set `NodeIdentity:NodeId` only when a different stable logical identity is needed. A fresh process gets a new RunId automatically, shared with Profiling.
+
+The Metrics dashboard selects a logical node, one retained run, or All nodes. Every view includes shared storage resources once. Publication is asynchronous, so expect up to the flush interval plus query-cache and page-refresh lag. Default flushing is ten seconds; retention is seven days. Storage usage collection defaults to 30 seconds with a ten-second timeout.
+
+Dashboard pause/resume uses the configured Broadcasting application scopes and active process registrations. Code switches stay local. A global resume does not lift a local disable or scope. New processes use startup settings. Clear always covers the entire application metrics store, independently of selection.
+
+The node-aware metrics schema is incompatible with the earlier singleton state row. Use a fresh metrics schema through the context annotations or the adjacent `MetricsStorage.sql`. The script rejects the older record layout. Replace obsolete metrics tables only through an explicit operator action. No application-data migration, automatic database deletion, or metrics conversion is performed by this feature.

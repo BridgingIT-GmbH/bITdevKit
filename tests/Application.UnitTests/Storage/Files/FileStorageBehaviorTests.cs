@@ -38,13 +38,13 @@ public sealed class FileStorageBehaviorTests
         await metrics.FileExistsAsync("secret/path/missing.txt");
 
         // Assert
-        recorder.CounterSum("filestorage_operations").ShouldBe(3);
-        recorder.HistogramCount("filestorage_operation_duration").ShouldBe(3);
-        recorder.CounterSum("filestorage_operation_failures").ShouldBe(1);
-        recorder.CounterSum("filestorage_bytes").ShouldBe(4);
-        recorder.CounterSum("filestorage_items").ShouldBe(3);
-        recorder.HistogramCount("filestorage_bytes_per_second").ShouldBe(1);
-        recorder.AllTagKeys.ShouldBeSubsetOf(["operation", "location", "provider"]);
+        recorder.CounterSum("bdk_filestorage_operations").ShouldBe(3);
+        recorder.HistogramCount("bdk_filestorage_operation_duration").ShouldBe(3);
+        recorder.CounterSum("bdk_filestorage_operation_failures").ShouldBe(1);
+        recorder.CounterSum("bdk_filestorage_bytes").ShouldBe(4);
+        recorder.CounterSum("bdk_filestorage_items").ShouldBe(3);
+        recorder.HistogramCount("bdk_filestorage_bytes_per_second").ShouldBe(1);
+        recorder.AllTagKeys.ShouldBeSubsetOf(["operation", "location", "provider", "node_id", "run_id"]);
         recorder.AllTagValues.ShouldContain("secret_location");
         recorder.AllTagValues.ShouldNotContain("secret/path/file.txt");
         recorder.AllTagValues.ShouldNotContain("secret/path/missing.txt");
@@ -110,7 +110,7 @@ public sealed class FileStorageBehaviorTests
             this.listener.InstrumentPublished = (instrument, listener) =>
             {
                 if (string.Equals(instrument.Meter.Name, Metrics.MeterName, StringComparison.Ordinal) &&
-                    instrument.Name.StartsWith("filestorage_", StringComparison.Ordinal))
+                    instrument.Name.StartsWith("bdk_filestorage_", StringComparison.Ordinal))
                 {
                     listener.EnableMeasurementEvents(instrument);
                 }

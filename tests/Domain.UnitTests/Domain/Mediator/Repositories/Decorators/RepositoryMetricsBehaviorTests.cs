@@ -23,18 +23,18 @@ public class RepositoryMetricsBehaviorTests
         var task = sut.FindOneAsync(Guid.NewGuid(), cancellationToken: CancellationToken.None);
         await Task.Yield();
 
-        recorder.CounterSum("repositories_read_current").ShouldBe(1);
-        recorder.CounterSum("repositories_read_personstub_find_one_current").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_read_current").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_read_personstub_find_one_current").ShouldBe(1);
 
         release.SetResult(new PersonStub());
         await task;
 
-        recorder.CounterSum("repositories_read").ShouldBe(1);
-        recorder.CounterSum("repositories_read_personstub_find_one").ShouldBe(1);
-        recorder.CounterSum("repositories_read_current").ShouldBe(0);
-        recorder.CounterSum("repositories_read_personstub_find_one_current").ShouldBe(0);
-        recorder.HistogramCount("repositories_read_duration").ShouldBe(1);
-        recorder.HistogramCount("repositories_read_personstub_find_one_duration").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_read").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_read_personstub_find_one").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_read_current").ShouldBe(0);
+        recorder.CounterSum("bdk_repositories_read_personstub_find_one_current").ShouldBe(0);
+        recorder.HistogramCount("bdk_repositories_read_duration").ShouldBe(1);
+        recorder.HistogramCount("bdk_repositories_read_personstub_find_one_duration").ShouldBe(1);
     }
 
     [Fact]
@@ -49,12 +49,12 @@ public class RepositoryMetricsBehaviorTests
 
         await Should.ThrowAsync<InvalidOperationException>(() => sut.InsertAsync(new PersonStub(), CancellationToken.None));
 
-        recorder.CounterSum("repositories_write").ShouldBe(1);
-        recorder.CounterSum("repositories_write_personstub_insert").ShouldBe(1);
-        recorder.CounterSum("repositories_write_failure").ShouldBe(1);
-        recorder.CounterSum("repositories_write_personstub_insert_failure").ShouldBe(1);
-        recorder.CounterSum("repositories_write_current").ShouldBe(0);
-        recorder.CounterSum("repositories_write_personstub_insert_current").ShouldBe(0);
+        recorder.CounterSum("bdk_repositories_write").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_write_personstub_insert").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_write_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_write_personstub_insert_failure").ShouldBe(1);
+        recorder.CounterSum("bdk_repositories_write_current").ShouldBe(0);
+        recorder.CounterSum("bdk_repositories_write_personstub_insert_current").ShouldBe(0);
     }
 
     private sealed class TestMeterFactory : IMeterFactory

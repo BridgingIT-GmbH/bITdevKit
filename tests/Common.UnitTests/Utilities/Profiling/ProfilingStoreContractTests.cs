@@ -92,7 +92,7 @@ public abstract class ProfilingStoreContractTests
         var store = this.CreateStore();
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var session = await CreateSessionAsync(store, startedUtc);
-        var node = await CreateNodeAsync(store, startedUtc);
+        var node = await CreateRunAsync(store, startedUtc);
         var participation = CreateParticipation(session, node, startedUtc);
         var context = CreateContext(session, node, startedUtc);
         var snapshot = CreateSnapshot(session, node, startedUtc.AddSeconds(1));
@@ -143,7 +143,7 @@ public abstract class ProfilingStoreContractTests
         var store = this.CreateStore();
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var session = await CreateSessionAsync(store, startedUtc);
-        var node = await CreateNodeAsync(store, startedUtc);
+        var node = await CreateRunAsync(store, startedUtc);
         var snapshot = CreateSnapshot(session, node, startedUtc.AddSeconds(1));
 
         // Act
@@ -168,7 +168,7 @@ public abstract class ProfilingStoreContractTests
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var request = CreateSessionRequest(startedUtc);
         var session = (await store.GetOrCreateActiveSessionAsync(request)).Value.Session;
-        var node = await CreateNodeAsync(store, startedUtc);
+        var node = await CreateRunAsync(store, startedUtc);
         await StopAsync(store, session, startedUtc.AddSeconds(2));
         (await store.DeleteSessionAsync(session.Identity.Key)).IsSuccess.ShouldBeTrue();
 
@@ -217,14 +217,15 @@ public abstract class ProfilingStoreContractTests
         var store = this.CreateStore();
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var firstSession = await CreateSessionAsync(store, startedUtc);
-        var firstNode = await CreateNodeAsync(store, startedUtc);
-        var secondNode = await CreateNodeAsync(store, startedUtc.AddMinutes(-1));
+        var firstNode = await CreateRunAsync(store, startedUtc);
+        var secondNode = await CreateRunAsync(store, startedUtc.AddMinutes(-1));
         var parent = CreateSegment(firstSession, firstNode, startedUtc);
         (await store.UpsertSegmentAsync(parent)).IsSuccess.ShouldBeTrue();
         var crossNode = CreateSegment(firstSession, secondNode, startedUtc) with
         {
             ParentSegmentId = parent.Id,
         };
+
         await StopAsync(store, firstSession, startedUtc.AddSeconds(1));
         var secondSession = await CreateSessionAsync(store, startedUtc.AddSeconds(2));
         var crossSession = CreateSegment(secondSession, firstNode, startedUtc.AddSeconds(2)) with
@@ -250,7 +251,7 @@ public abstract class ProfilingStoreContractTests
         var store = this.CreateStore();
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var session = await CreateSessionAsync(store, startedUtc);
-        var node = await CreateNodeAsync(store, startedUtc);
+        var node = await CreateRunAsync(store, startedUtc);
         await store.AddSnapshotAsync(CreateSnapshot(session, node, startedUtc.AddSeconds(1)));
         await store.UpdateSessionMetadataAsync(session.Identity.Key, new("pinned", [], null, true));
         await StopAsync(store, session, startedUtc.AddSeconds(2));
@@ -297,7 +298,7 @@ public abstract class ProfilingStoreContractTests
         var store = this.CreateStore();
         var startedUtc = new DateTimeOffset(2026, 8, 7, 10, 0, 0, TimeSpan.Zero);
         var sessionIdentity = ProfilingIdentityFactory.CreateRuntimeSession();
-        var nodeIdentity = ProfilingIdentityFactory.CreateNode();
+        var nodeIdentity = ProfilingRunIdentity.FromId(Guid.NewGuid());
         var snapshotIdentity = ProfilingIdentityFactory.CreateRuntimeSnapshot();
         var session = new RuntimeProfilingSession
         {
@@ -310,6 +311,7 @@ public abstract class ProfilingStoreContractTests
             SamplingInterval = TimeSpan.FromSeconds(1),
             Duration = TimeSpan.FromSeconds(30),
         };
+
         var correlation = new RuntimeProfilingNodeCorrelation(
             $"import-{nodeIdentity.Key}",
             startedUtc.AddMinutes(-1)
@@ -321,6 +323,7 @@ public abstract class ProfilingStoreContractTests
             HostName = "import-host",
             ProcessId = 1234,
         };
+
         var data = new RuntimeProfilingSessionData
         {
             Session = session,
@@ -331,8 +334,8 @@ public abstract class ProfilingStoreContractTests
                 {
                     SessionId = sessionIdentity.Id,
                     SessionKey = sessionIdentity.Key,
-                    NodeId = nodeIdentity.Id,
-                    NodeKey = nodeIdentity.Key,
+                    RunId = nodeIdentity.Id,
+                    RunKey = nodeIdentity.Key,
                     Role = RuntimeProfilingNodeRole.ExpectedParticipant,
                     State = RuntimeProfilingParticipationState.Completed,
                     JoinedUtc = startedUtc,
@@ -346,8 +349,8 @@ public abstract class ProfilingStoreContractTests
                 {
                     SessionId = sessionIdentity.Id,
                     SessionKey = sessionIdentity.Key,
-                    NodeId = nodeIdentity.Id,
-                    NodeKey = nodeIdentity.Key,
+                    RunId = nodeIdentity.Id,
+                    RunKey = nodeIdentity.Key,
                     ApplicationName = "Tests",
                     ProcessStartedUtc = correlation.ProcessStartedUtc,
                 },
@@ -359,8 +362,8 @@ public abstract class ProfilingStoreContractTests
                     Identity = snapshotIdentity,
                     SessionId = sessionIdentity.Id,
                     SessionKey = sessionIdentity.Key,
-                    NodeId = nodeIdentity.Id,
-                    NodeKey = nodeIdentity.Key,
+                    RunId = nodeIdentity.Id,
+                    RunKey = nodeIdentity.Key,
                     TimestampUtc = startedUtc.AddSeconds(1),
                     HostName = node.HostName,
                     ProcessId = node.ProcessId,
@@ -443,7 +446,7 @@ public abstract class ProfilingStoreContractTests
         {
             var startedUtc = baseline.AddMinutes(round);
             var session = await CreateSessionAsync(store, startedUtc);
-            var node = await CreateNodeAsync(store, startedUtc, $"stress-node-{round}");
+            var node = await CreateRunAsync(store, startedUtc, $"stress-node-{round}");
             var startGate = new TaskCompletionSource(
                 TaskCreationOptions.RunContinuationsAsynchronously
             );
@@ -607,7 +610,7 @@ public abstract class ProfilingStoreContractTests
         return session;
     }
 
-    protected static async Task<ProfilingNode> CreateNodeAsync(
+    protected static async Task<ProfilingNode> CreateRunAsync(
         IRuntimeProfilingStore store,
         DateTimeOffset processStartedUtc,
         string broadcastIdentity = "test-node"
@@ -616,12 +619,13 @@ public abstract class ProfilingStoreContractTests
         var correlation = new RuntimeProfilingNodeCorrelation(broadcastIdentity, processStartedUtc);
         var proposed = new ProfilingNode
         {
-            Identity = ProfilingIdentityFactory.CreateNode(),
+            Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()),
             Correlation = correlation,
             HostName = "test-host",
             ProcessId = 1234,
         };
-        return (await store.GetOrCreateNodeAsync(correlation, proposed)).Value;
+
+        return (await store.GetOrCreateRunAsync(correlation, proposed)).Value;
     }
 
     protected static RuntimeProfilingNodeParticipation CreateParticipation(
@@ -633,8 +637,8 @@ public abstract class ProfilingStoreContractTests
         {
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             Role = RuntimeProfilingNodeRole.ExpectedParticipant,
             State = RuntimeProfilingParticipationState.Collecting,
             JoinedUtc = joinedUtc,
@@ -649,8 +653,8 @@ public abstract class ProfilingStoreContractTests
         {
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             ApplicationName = "Tests",
             RuntimeDescription = ".NET",
             ProcessStartedUtc = processStartedUtc,
@@ -667,8 +671,8 @@ public abstract class ProfilingStoreContractTests
             Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             TimestampUtc = timestampUtc,
             HostName = node.HostName,
             ProcessId = node.ProcessId,
@@ -689,8 +693,8 @@ public abstract class ProfilingStoreContractTests
             Id = Guid.NewGuid(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             Name = "operation",
             StartedUtc = startedUtc,
             Outcome = null,
@@ -707,8 +711,8 @@ public abstract class ProfilingStoreContractTests
             Id = Guid.NewGuid(),
             SessionId = session.Identity.Id,
             SessionKey = session.Identity.Key,
-            NodeId = node.Identity.Id,
-            NodeKey = node.Identity.Key,
+            RunId = node.Identity.Id,
+            RunKey = node.Identity.Key,
             SegmentId = segmentId,
             MetricIdentifier = "tests.counter",
             Kind = ProfilingMetricKind.Counter,

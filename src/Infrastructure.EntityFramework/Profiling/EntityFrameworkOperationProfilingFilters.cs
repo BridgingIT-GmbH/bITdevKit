@@ -13,7 +13,9 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage;
 
-internal static class EntityFrameworkOperationProfilingFilters
+/// <summary>Applies indexed operation filters to relational profiling queries.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public static class EntityFrameworkOperationProfilingFilters
 {
     internal static IQueryable<OperationProfilingEntity> Apply<TContext>(TContext context, OperationProfilingQuery query, long watermark)
         where TContext : DbContext, IProfilingDbContext
@@ -29,7 +31,9 @@ internal static class EntityFrameworkOperationProfilingFilters
 
         if (query.ParentOperationId.HasValue) { roots = roots.Where(root => root.ParentOperationId == query.ParentOperationId.Value); }
 
-        if (query.NodeId.HasValue) { roots = roots.Where(root => root.NodeId == query.NodeId.Value); }
+        if (query.NodeId is not null) { roots = roots.Where(root => root.NodeId == query.NodeId); }
+
+        if (query.RunId.HasValue) { roots = roots.Where(root => root.RunId == query.RunId.Value); }
 
         if (query.HasSegmentFailures.HasValue) { roots = roots.Where(root => root.HasSegmentFailures == query.HasSegmentFailures.Value); }
 
@@ -140,6 +144,7 @@ internal static class EntityFrameworkOperationProfilingFilters
             "Npgsql.EntityFrameworkCore.PostgreSQL" => $"EXISTS (SELECT 1 FROM generate_series(0, octet_length({column}) / 2 - 1) p(i) WHERE substring({column} FROM p.i * 2 + 1 FOR {bytes.Length}) = {{0}})",
             _ => throw new NotSupportedException("The profiling provider does not support canonical key substring queries."),
         };
+
         return context.Set<OperationProfilingEntity>().FromSqlInterpolated(FormattableStringFactory.Create($"SELECT pk.* FROM {source} pk WHERE {predicate}", bytes));
     }
 

@@ -17,6 +17,14 @@ using BridgingIT.DevKit.Application.Storage;
 /// </example>
 public class BlobStorageBlobInfoModel
 {
+    /// <summary>Gets or sets the actual OriginalLength in bytes from stored metadata.</summary>
+    /// <example><code>var bytes = model.OriginalLength;</code></example>
+    public long OriginalLength { get; set; }
+
+    /// <summary>Gets or sets the actual StoredLength in bytes from stored metadata.</summary>
+    /// <example><code>var bytes = model.StoredLength;</code></example>
+    public long StoredLength { get; set; }
+
     /// <summary>Gets or sets the detached, original-name Dimensions snapshot.</summary>
     public BlobDimensions Dimensions { get; set; } = BlobDimensions.Empty;
 

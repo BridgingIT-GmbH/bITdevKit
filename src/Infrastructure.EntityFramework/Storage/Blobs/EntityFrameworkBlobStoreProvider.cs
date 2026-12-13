@@ -207,6 +207,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
     /// <param name="databaseProvider">The EF provider name, without connecting to the database.</param>
     public static BlobStoreProviderCapabilities CreateCapabilities(string databaseProvider = null) => new()
     {
+        UsageCollection = StorageUsageProviderProfile.CapabilitiesFor(databaseProvider),
         Dimensions = CreateDimensionsCapabilities(databaseProvider),
         SupportsFilterModel = CreateDimensionsCapabilities(databaseProvider).SupportsQueries,
         SupportsContinuationPaging = true,
@@ -371,6 +372,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
             }
 
             blob.Length = contentHash.Length;
+            blob.OriginalLength = upload.OriginalLength ?? contentHash.Length;
             blob.ContentHash = contentHash.Hash;
             blob.ContentTypeMimeType = upload.ContentType?.MimeType();
             blob.ETag = CreateETag();
@@ -805,6 +807,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
                 .OrderBy(e => e.Name)
                 .ThenBy(e => e.NameHash)
                 .Select(e => new BlobInfoProjection(
+                    e.OriginalLength,
                     e.Container,
                     e.Name,
                     e.Length,
@@ -1210,6 +1213,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         blob.ContainerHash = snapshot.ContainerHash;
         blob.NameHash = snapshot.NameHash;
         blob.Length = snapshot.Length;
+        blob.OriginalLength = snapshot.OriginalLength;
         blob.ContentTypeMimeType = snapshot.ContentTypeMimeType;
         blob.ContentHash = snapshot.ContentHash;
         blob.ETag = snapshot.ETag;
@@ -1429,15 +1433,15 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
                 new("store", this.storeName)
             };
 
-            this.metricsService?.AddCounter("blobstorage_ef_chunks_written", chunkCount, tags);
-            this.metricsService?.AddCounter("blobstorage_ef_chunk_flushes", tags: tags);
+            this.metricsService?.AddCounter("bdk_blobstorage_ef_chunks_written", chunkCount, tags);
+            this.metricsService?.AddCounter("bdk_blobstorage_ef_chunk_flushes", tags: tags);
             this.metricsService?.RecordHistogram(
-                "blobstorage_ef_chunks_per_flush",
+                "bdk_blobstorage_ef_chunks_per_flush",
                 chunkCount,
                 "{chunk}",
                 tags);
             this.metricsService?.RecordHistogram(
-                "blobstorage_ef_bytes_per_flush",
+                "bdk_blobstorage_ef_bytes_per_flush",
                 byteCount,
                 "By",
                 tags);
@@ -1678,7 +1682,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         ContentType = string.IsNullOrWhiteSpace(blob.ContentTypeMimeType)
             ? null
             : ContentTypeExtensions.FromMimeType(blob.ContentTypeMimeType),
-        ContentHash = blob.ContentHash,
+        OriginalLength = blob.OriginalLength, ContentHash = blob.ContentHash,
         ETag = blob.ETag,
         CreatedAt = blob.CreatedAt,
         LastModifiedAt = blob.LastModifiedAt,
@@ -1695,7 +1699,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         ContentType = string.IsNullOrWhiteSpace(blob.ContentTypeMimeType)
             ? null
             : ContentTypeExtensions.FromMimeType(blob.ContentTypeMimeType),
-        ContentHash = blob.ContentHash,
+        OriginalLength = blob.OriginalLength, ContentHash = blob.ContentHash,
         ETag = blob.ETag,
         CreatedAt = blob.CreatedAt,
         LastModifiedAt = blob.LastModifiedAt,
@@ -1727,7 +1731,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
         NameHash = blob.NameHash,
         Length = blob.Length,
         ContentTypeMimeType = blob.ContentTypeMimeType,
-        ContentHash = blob.ContentHash,
+        OriginalLength = blob.OriginalLength, ContentHash = blob.ContentHash,
         ETag = blob.ETag,
         CreatedAt = blob.CreatedAt,
         LastModifiedAt = blob.LastModifiedAt,
@@ -1747,6 +1751,7 @@ public sealed partial class EntityFrameworkBlobStoreProvider<TContext> : EntityF
     private readonly record struct KeyIdentity(string Container, string ContainerHash, string Name, string NameHash);
 
     private sealed record BlobInfoProjection(
+        long OriginalLength,
         string Container,
         string Name,
         long Length,

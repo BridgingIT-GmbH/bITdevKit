@@ -158,7 +158,7 @@ public sealed class RuntimeProfilingMeasurementService(
             var parent = ambientFrame.Parent?.Segment;
             if (
                 parent is not null
-                && (parent.SessionId != session.Identity.Id || parent.NodeId != node.Identity.Id)
+                && (parent.SessionId != session.Identity.Id || parent.RunId != node.Identity.Id)
             )
             {
                 await this.StopOwnedSessionAsync(ownsSession).ConfigureAwait(false);
@@ -177,14 +177,15 @@ public sealed class RuntimeProfilingMeasurementService(
                 Id = Guid.NewGuid(),
                 SessionId = session.Identity.Id,
                 SessionKey = session.Identity.Key,
-                NodeId = node.Identity.Id,
-                NodeKey = node.Identity.Key,
+                RunId = node.Identity.Id,
+                RunKey = node.Identity.Key,
                 Name = normalizedName,
                 StartedUtc = startedUtc,
                 Outcome = null,
                 ParentSegmentId = parent?.SegmentId,
                 CorrelationId = Activity.Current?.TraceId.ToString(),
             };
+
             var segmentResult = await store
                 .UpsertSegmentAsync(segment, cancellationToken)
                 .ConfigureAwait(false);

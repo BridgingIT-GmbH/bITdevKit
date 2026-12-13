@@ -71,8 +71,9 @@ public sealed class OperationProfilingCleanupTests
         // Arrange
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 7, 10, 0, 0, TimeSpan.Zero));
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true, MaxRecordingDuration = TimeSpan.FromMilliseconds(50), CleanupInterval = TimeSpan.FromMilliseconds(10) } };
+
         var sink = new OperationProfilerTests.CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(clock), sink, clock);
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(clock), sink, clock);
         using var worker = new OperationProfilingCleanupService(profiler, options, clock);
         var release = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
         var calls = 0;
@@ -108,6 +109,7 @@ public sealed class OperationProfilingCleanupTests
         // Arrange
         var (profiler, sink, clock) = OperationProfilerTests.Create();
         var options = new ProfilingOptions { Operations = new() { Enabled = true } };
+
         using var worker = new OperationProfilingCleanupService(profiler, options, clock);
         using var root = profiler.BeginOperation("root");
         using var segment = root.BeginSegment("Read");
@@ -137,7 +139,8 @@ public sealed class OperationProfilingCleanupTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), new FailedSink(throws));
+
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), new FailedSink(throws));
         var calls = 0;
 
         // Act
@@ -157,9 +160,10 @@ public sealed class OperationProfilingCleanupTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var clock = new ControlledClock();
         var sink = new OperationProfilerTests.CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink, clock);
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), sink, clock);
 
         // Act
         var result = profiler.RunOperation("root", root =>
@@ -183,9 +187,10 @@ public sealed class OperationProfilingCleanupTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var clock = new ControlledClock();
         var sink = new OperationProfilerTests.CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink, clock);
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), sink, clock);
 
         // Act
         profiler.RunOperation("root", _ => { clock.Timestamp = TimeSpan.FromMilliseconds(50).Ticks; clock.Utc = clock.Utc.AddMinutes(-5); });
@@ -204,9 +209,10 @@ public sealed class OperationProfilingCleanupTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var clock = new ControlledClock();
         var sink = new OperationProfilerTests.CaptureSink();
-        var sut = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink, clock);
+        var sut = new OperationProfiler(options, new TestNodeIdentityProvider(), sink, clock);
         var expected = new InvalidOperationException("business");
         var calls = 0;
 
@@ -249,8 +255,11 @@ public sealed class OperationProfilingCleanupTests
     private sealed class ControlledClock : TimeProvider
     {
         public bool ThrowUtc { get; set; }
+
         public bool ThrowTimestamp { get; set; }
+
         public long Timestamp { get; set; }
+
         public DateTimeOffset Utc { get; set; } = new(2026, 10, 7, 10, 0, 0, TimeSpan.Zero);
         public override long TimestampFrequency => TimeSpan.TicksPerSecond;
         public override long GetTimestamp() => this.ThrowTimestamp ? throw new InvalidOperationException("timestamp") : this.Timestamp;

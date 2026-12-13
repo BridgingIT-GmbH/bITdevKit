@@ -18,10 +18,10 @@ public sealed class ProfilingExportConsoleCommand()
     [ConsoleCommandOption("session", Alias = "s", Description = "Source session key", Required = true)]
     public string SessionKey { get; set; }
 
-    /// <summary>Gets or sets the optional source node key for snapshot export.</summary>
-    /// <example><code>command.NodeKey = "def67890";</code></example>
-    [ConsoleCommandOption("node", Alias = "n", Description = "Source node key for snapshot export")]
-    public string NodeKey { get; set; }
+    /// <summary>Gets or sets the optional complete source run key for snapshot export.</summary>
+    /// <example><code>command.RunKey = "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4";</code></example>
+    [ConsoleCommandOption("run", Alias = "r", Description = "Complete source run key for snapshot export")]
+    public string RunKey { get; set; }
 
     /// <summary>Gets or sets the optional source snapshot key.</summary>
     /// <example><code>command.SnapshotKey = "ghi12345";</code></example>
@@ -49,9 +49,9 @@ public sealed class ProfilingExportConsoleCommand()
     /// <inheritdoc />
     public override void OnAfterBind(IAnsiConsole console, string[] tokens)
     {
-        if (string.IsNullOrWhiteSpace(this.NodeKey) != string.IsNullOrWhiteSpace(this.SnapshotKey))
+        if (string.IsNullOrWhiteSpace(this.RunKey) != string.IsNullOrWhiteSpace(this.SnapshotKey))
         {
-            throw new ArgumentException("--node and --snapshot must be supplied together.");
+            throw new ArgumentException("--run and --snapshot must be supplied together.");
         }
 
         this.Format = string.IsNullOrWhiteSpace(this.Format)
@@ -65,7 +65,7 @@ public sealed class ProfilingExportConsoleCommand()
         if (this.Format == "perfetto" && !string.IsNullOrWhiteSpace(this.SnapshotKey))
         {
             throw new ArgumentException(
-                "Perfetto export supports complete sessions and cannot be combined with --node or --snapshot."
+                "Perfetto export supports complete sessions and cannot be combined with --run or --snapshot."
             );
         }
     }
@@ -128,7 +128,7 @@ public sealed class ProfilingExportConsoleCommand()
                         : await archives
                             .ExportSnapshotAsync(
                                 this.SessionKey,
-                                this.NodeKey,
+                                this.RunKey,
                                 this.SnapshotKey,
                                 stream,
                                 cancellationToken

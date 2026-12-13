@@ -50,8 +50,9 @@ public sealed partial class InMemoryProfilingStorageProvider
 
             var (normalized, boundary, cursor, matching) = selection.Value;
             var allGroups = matching.GroupBy(r => GroupKey(r, normalized), StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.ToArray(), StringComparer.Ordinal);
-            var nodeSelection = normalized with { NodeId = null };
-            var nodeRecords = normalized.NodeId is null ? matching.AsEnumerable()
+            var nodeSelection = normalized with { RunId = null };
+
+            var nodeRecords = normalized.RunId is null ? matching.AsEnumerable()
                 : this.records.Values.Where(value => value.CommitWatermark <= boundary.CommitWatermark && Matches(value.Envelope.Record, nodeSelection)).Select(value => value.Envelope.Record);
             var nodes = nodeRecords.Select(record => record.Node).DistinctBy(node => node.Identity.Id)
                 .OrderBy(node => node.HostName, StringComparer.Ordinal).ThenBy(node => node.Identity.Key, StringComparer.Ordinal)
@@ -129,6 +130,7 @@ public sealed partial class InMemoryProfilingStorageProvider
                     StoreEpoch = this.epoch, CommitWatermark = this.watermark, DeletionRevision = this.deletionRevision, FilterFingerprint = fingerprint,
                     FromUtc = normalized.FromUtc, ToUtc = normalized.ToUtc, ExpiresUtc = this.clock.GetUtcNow().Add(this.queryOptions.BoundaryLifetime),
                 };
+
                 boundary = boundary with { Signature = this.queryCodec.SignBoundary(boundary) };
             }
             else if (boundary.StoreEpoch != this.epoch || boundary.CommitWatermark > this.watermark || boundary.CommitWatermark < 0

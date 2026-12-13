@@ -12,6 +12,8 @@ using Infrastructure.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
+/// <summary>Verifies read-only repository queries against isolated in-memory contexts.</summary>
+/// <example><code>await tests.FindAllIdsAsync_WithMultipleSpecifications_ReturnsFilteredIds();</code></example>
 [UnitTest("Infrastructure")]
 public class EntityFrameworkReadOnlyGenericRepositoryTests
 {
@@ -19,11 +21,13 @@ public class EntityFrameworkReadOnlyGenericRepositoryTests
     private readonly DbContextOptions<TestPersonDbContext> dbContextOptions;
     private readonly ILoggerFactory loggerFactory;
 
+    /// <summary>Creates independent data with unique names for exact-match specification assertions.</summary>
+    /// <example><code>var tests = new EntityFrameworkReadOnlyGenericRepositoryTests();</code></example>
     public EntityFrameworkReadOnlyGenericRepositoryTests()
     {
         this.faker = new Faker<PersonStub>()
             .RuleFor(p => p.Id, f => Guid.NewGuid())
-            .RuleFor(p => p.FirstName, f => f.Name.FirstName())
+            .RuleFor(p => p.FirstName, f => $"Person{f.UniqueIndex}")
             .RuleFor(p => p.LastName, f => f.Name.LastName())
             .RuleFor(p => p.Age, f => f.Random.Int(18, 80));
 

@@ -47,7 +47,24 @@ public sealed class DashboardEndpoints(DashboardEndpointsOptions options) : Endp
         }
 
         var group = this.MapGroup(app, options)
-            .WithTags("_bdk.Dashboard");
+            .WithTags("_bdk.Dashboard")
+            .AddEndpointFilter(async (invocation, next) =>
+            {
+                var context = invocation.HttpContext;
+                var query = context.Request.Query;
+                if (query.ContainsKey("incident") || query.ContainsKey("nodeId") || query.ContainsKey("runId"))
+                {
+                    LogEntriesDashboardFilter filter;
+                    try { filter = LogEntriesDashboard.CreateFilter(context); }
+                    catch (ArgumentException) { return Results.BadRequest("Invalid log incident selection."); }
+
+                    if (context.RequestServices.GetService<ILogEntryService>() is not ILogEntryIncidentQueries incidents ||
+                        filter.NodeId != null && !await incidents.GetCapabilitiesAsync(context.RequestAborted))
+                        return Results.Problem("Incident filters are unavailable for this log store.", statusCode: 503);
+                }
+
+                return await next(invocation);
+            });
 
         group.MapDashboardPage<Pages.Index>(
             LogEntriesPath,

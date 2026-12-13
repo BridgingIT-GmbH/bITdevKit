@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 ///     base.OnModelCreating(modelBuilder);
 ///     modelBuilder.ConfigureProfiling();
 /// }
+
 /// </code>
 /// </example>
 public static class ProfilingModelBuilderExtensions
@@ -38,10 +39,10 @@ public static class ProfilingModelBuilderExtensions
         modelBuilder.Entity<RuntimeProfilingSnapshotEntity>();
         modelBuilder.Entity<RuntimeProfilingMetricObservationEntity>();
         modelBuilder.Entity<RuntimeProfilingSnapshotEntity>().Property(entity => entity.TimestampUtc).HasField("timestampUtc").UsePropertyAccessMode(PropertyAccessMode.FieldDuringConstruction);
-        modelBuilder.Entity<RuntimeProfilingSnapshotEntity>().HasIndex(entity => new { entity.NodeId, entity.SessionId, entity.TimestampUtcTicks });
+        modelBuilder.Entity<RuntimeProfilingSnapshotEntity>().HasIndex(entity => new { entity.RunId, entity.SessionId, entity.TimestampUtcTicks });
         modelBuilder.Entity<RuntimeProfilingParticipationEntity>().Property(entity => entity.JoinedUtc).HasField("joinedUtc").UsePropertyAccessMode(PropertyAccessMode.FieldDuringConstruction);
         modelBuilder.Entity<RuntimeProfilingParticipationEntity>().Property(entity => entity.CompletedUtc).HasField("completedUtc").UsePropertyAccessMode(PropertyAccessMode.FieldDuringConstruction);
-        modelBuilder.Entity<RuntimeProfilingParticipationEntity>().HasIndex(entity => new { entity.NodeId, entity.JoinedUtcTicks, entity.CompletedUtcTicks });
+        modelBuilder.Entity<RuntimeProfilingParticipationEntity>().HasIndex(entity => new { entity.RunId, entity.JoinedUtcTicks, entity.CompletedUtcTicks });
 
         var session = modelBuilder.Entity<RuntimeProfilingSessionEntity>();
         session.HasIndex(entity => new { entity.State, entity.CompletionUtcTicks });
@@ -87,6 +88,7 @@ public static class ProfilingModelBuilderExtensions
         ConfigureCoordination(modelBuilder);
         return modelBuilder;
     }
+
     private static void ConfigureOperations(ModelBuilder modelBuilder)
     {
         var operation = modelBuilder.Entity<OperationProfilingEntity>();
@@ -94,7 +96,6 @@ public static class ProfilingModelBuilderExtensions
         operation.HasKey(entity => entity.Id);
         operation.Property(entity => entity.CanonicalIdBytes).IsRequired().HasMaxLength(32);
         operation.Property(entity => entity.Key).IsRequired();
-        operation.Property(entity => entity.NodeKey).IsRequired().HasMaxLength(8);
         operation.Property(entity => entity.Kind).IsRequired();
         operation.Property(entity => entity.KeyBytes).IsRequired();
         operation.Property(entity => entity.KindBytes).IsRequired();
@@ -104,11 +105,11 @@ public static class ProfilingModelBuilderExtensions
         operation.Property(entity => entity.HttpRouteHash).HasMaxLength(32);
         operation.Property(entity => entity.HttpMethodBytes).HasMaxLength(256);
         operation.Property(entity => entity.RecordJson).IsRequired();
-        operation.HasOne(entity => entity.Node).WithMany().HasForeignKey(entity => entity.NodeId).OnDelete(DeleteBehavior.Restrict);
+        operation.HasOne(entity => entity.Node).WithMany().HasForeignKey(entity => entity.RunId).OnDelete(DeleteBehavior.Restrict);
         operation.HasIndex(entity => new { entity.WriterId, entity.CompletionSequence }).IsUnique();
         operation.HasIndex(entity => new { entity.CompletedUtcTicks, entity.CanonicalIdBytes });
         operation.HasIndex(entity => new { entity.DurationTicks, entity.CanonicalIdBytes });
-        operation.HasIndex(entity => new { entity.NodeId, entity.StartedUtcTicks });
+        operation.HasIndex(entity => new { entity.RunId, entity.StartedUtcTicks });
         operation.HasIndex(entity => new { entity.KindHash, entity.KeyHash, entity.CompletedUtcTicks });
         operation.HasIndex(entity => new { entity.HttpRouteHash, entity.HttpStatusCode, entity.CompletedUtcTicks });
         operation.HasIndex(entity => entity.CommitWatermark).IsUnique();
@@ -164,7 +165,7 @@ public static class ProfilingModelBuilderExtensions
         writer.HasIndex(entity => entity.AttemptId).IsUnique();
         writer.HasIndex(entity => entity.Token).IsUnique();
         writer.HasIndex(entity => new { entity.ExpiresUtcTicks, entity.Retired });
-        writer.HasOne(entity => entity.Node).WithMany().HasForeignKey(entity => entity.NodeId).OnDelete(DeleteBehavior.Restrict);
+        writer.HasOne(entity => entity.Node).WithMany().HasForeignKey(entity => entity.RunId).OnDelete(DeleteBehavior.Restrict);
 
         var clear = modelBuilder.Entity<ProfilingClearEntity>();
         clear.ToTable("__Profiling_Clears");

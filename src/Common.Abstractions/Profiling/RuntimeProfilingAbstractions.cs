@@ -61,7 +61,7 @@ public interface IRuntimeProfilingStore
     Task<IResult<ProfilingNode>> FindNodeAsync(RuntimeProfilingNodeCorrelation correlation, CancellationToken cancellationToken = default);
 
     /// <summary>Gets or creates the stable profiling node for one Broadcast process registration.</summary>
-    Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+    Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
         RuntimeProfilingNodeCorrelation correlation,
         ProfilingNode proposedNode,
         CancellationToken cancellationToken = default
@@ -261,13 +261,13 @@ public interface IRuntimeProfilingQueryService
 
     /// <summary>Loads the selected node timeline and its related session records.</summary>
     /// <param name="sessionKey">The public session key.</param>
-    /// <param name="nodeKey">The public node key.</param>
+    /// <param name="runKey">The complete public process-run key.</param>
     /// <param name="cancellationToken">Cancels the query.</param>
     /// <returns>The selected node read model without deployment aggregation.</returns>
-    /// <example><code>var node = await queries.GetNodeSessionAsync(sessionKey, nodeKey, cancellationToken);</code></example>
+    /// <example><code>var node = await queries.GetNodeSessionAsync(sessionKey, runKey, cancellationToken);</code></example>
     Task<IResult<RuntimeProfilingNodeSessionData>> GetNodeSessionAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         CancellationToken cancellationToken = default
     );
 
@@ -321,27 +321,27 @@ public interface IRuntimeProfilingQueryService
 
     /// <summary>Serializes only normal immutable snapshots as raw JSON.</summary>
     /// <param name="sessionKey">The public session key.</param>
-    /// <param name="nodeKey">An optional public node key; omit it for the complete session.</param>
+    /// <param name="runKey">An optional complete process-run key; omit it for the complete session.</param>
     /// <param name="cancellationToken">Cancels the query.</param>
     /// <returns>A JSON array containing only normal runtime snapshots.</returns>
-    /// <example><code>var json = await queries.ExportSnapshotsJsonAsync(sessionKey, nodeKey, cancellationToken);</code></example>
+    /// <example><code>var json = await queries.ExportSnapshotsJsonAsync(sessionKey, runKey, cancellationToken);</code></example>
     Task<IResult<string>> ExportSnapshotsJsonAsync(
         string sessionKey,
-        string nodeKey = null,
+        string runKey = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>Compares exactly two ordered snapshots from the same session and node.</summary>
     /// <param name="sessionKey">The public session key.</param>
-    /// <param name="nodeKey">The public node key.</param>
+    /// <param name="runKey">The complete public process-run key.</param>
     /// <param name="snapshotAKey">The earlier public snapshot key.</param>
     /// <param name="snapshotBKey">The later public snapshot key.</param>
     /// <param name="cancellationToken">Cancels the query.</param>
     /// <returns>Fixed raw metric deltas with safe percentage values.</returns>
-    /// <example><code>var comparison = await queries.CompareSnapshotsAsync(sessionKey, nodeKey, firstKey, secondKey, cancellationToken);</code></example>
+    /// <example><code>var comparison = await queries.CompareSnapshotsAsync(sessionKey, runKey, firstKey, secondKey, cancellationToken);</code></example>
     Task<IResult<RuntimeProfilingSnapshotComparison>> CompareSnapshotsAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotAKey,
         string snapshotBKey,
         CancellationToken cancellationToken = default
@@ -438,15 +438,15 @@ public interface IRuntimeProfilingArchiveService
 
     /// <summary>Exports one immutable snapshot with its minimum source context.</summary>
     /// <param name="sessionKey">The source session key.</param>
-    /// <param name="nodeKey">The source node key.</param>
+    /// <param name="runKey">The source process-run key.</param>
     /// <param name="snapshotKey">The source snapshot key.</param>
     /// <param name="destination">The writable destination stream.</param>
     /// <param name="cancellationToken">Cancels the export.</param>
     /// <returns>A successful result only after the complete JSON document was written.</returns>
-    /// <example><code>await archives.ExportSnapshotAsync(sessionKey, nodeKey, snapshotKey, stream, cancellationToken);</code></example>
+    /// <example><code>await archives.ExportSnapshotAsync(sessionKey, runKey, snapshotKey, stream, cancellationToken);</code></example>
     Task<IResult> ExportSnapshotAsync(
         string sessionKey,
-        string nodeKey,
+        string runKey,
         string snapshotKey,
         Stream destination,
         CancellationToken cancellationToken = default

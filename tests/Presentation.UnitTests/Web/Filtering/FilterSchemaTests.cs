@@ -3,6 +3,7 @@ namespace BridgingIT.DevKit.Presentation.UnitTests.Web.Filtering;
 using System.Net;
 using System.Text.Json;
 using BridgingIT.DevKit.Presentation;
+using BridgingIT.DevKit.Presentation.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -11,8 +12,27 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi;
 
+/// <summary>Checks filter contracts in generated OpenAPI documents.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~FilterSchemaTests</code></example>
 public class FilterSchemaTests
 {
+    /// <summary>A nullable ordering direction retains its enum values for generated API clients.</summary>
+    /// <example><code>await tests.NullableOrderingDirection_WithJsonConfiguration_RetainsEnumSchema();</code></example>
+    [Fact]
+    public async Task NullableOrderingDirection_WithJsonConfiguration_RetainsEnumSchema()
+    {
+        await using var app = await CreateAppAsync(app =>
+            app.MapPost("/ordering", (FilterOrderCriteria criteria) => Results.Ok(criteria)), services =>
+            {
+                services.ConfigureJson();
+                services.AddOpenApi(options => options.AddSchemaTransformer<FilterModelSchemaTransformer>());
+            });
+        using var document = await GetDocumentAsync(app);
+        var schema = document.RootElement.GetProperty("components").GetProperty("schemas").GetProperty("OrderDirection");
+        schema.GetProperty("type").GetString().ShouldBe("string");
+        GetEnum(schema).ShouldBe(["asc", "desc"]);
+    }
+
     [Fact]
     public async Task Search_WithManualBodyReader_GeneratesRequestSchema()
     {

@@ -11,9 +11,9 @@ using BridgingIT.DevKit.Common;
 /// </summary>
 /// <remarks>
 /// Instruments (tags <c>operation</c> and <c>document.type</c>):
-/// <c>document.operations</c>, <c>document.operation.duration</c> (ms), <c>document.operation.failures</c>,
-/// <c>document.items</c> (successfully read or written items),
-/// <c>document.bytes</c> (logical serialized bytes read or written), and <c>document.bytes_per_second</c> (<c>By/s</c>,
+/// <c>bdk_documentstorage_operations</c>, <c>bdk_documentstorage_operation_duration</c> (ms), <c>bdk_documentstorage_operation_failures</c>,
+/// <c>bdk_documentstorage_items</c> (successfully read or written items),
+/// <c>bdk_documentstorage_bytes</c> (logical serialized bytes read or written), and <c>bdk_documentstorage_bytes_per_second</c> (<c>By/s</c>,
 /// recorded for successful non-empty reads and writes only). A batch that stops at a failed key counts as a failure.
 /// </remarks>
 /// <typeparam name="T">The document type.</typeparam>
@@ -71,7 +71,7 @@ public sealed class MetricsDocumentStoreClientBehavior<T> : DocumentStoreClientB
             return await action().ConfigureAwait(false);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        var started = this.metricsService.StartTimestamp();
         IResult recorded = null;
         try
         {
@@ -86,17 +86,18 @@ public sealed class MetricsDocumentStoreClientBehavior<T> : DocumentStoreClientB
         }
     }
 
-    private void Record(string operation, long started, IResult result)
+    private void Record(string operation, MetricsTimestamp started, IResult result)
     {
-        var elapsed = Stopwatch.GetElapsedTime(started);
+        if (!this.metricsService.IsTimestampValid(started)) return;
+        var elapsed = started.Elapsed;
         MetricTag[] tags = [new("operation", operation), new("document.type", typeof(T).Name)];
-        this.metricsService.AddCounter("document.operations", tags: tags);
-        this.metricsService.RecordHistogram("document.operation.duration", elapsed.TotalMilliseconds, "ms", tags);
+        this.metricsService.AddCounter("bdk_documentstorage_operations", tags: tags);
+        this.metricsService.RecordHistogram("bdk_documentstorage_operation_duration", elapsed.TotalMilliseconds, "ms", tags);
 
         // A null result means the call threw or was cancelled.
         if (result is null || result.IsFailure || HasFailedKey(result))
         {
-            this.metricsService.AddCounter("document.operation.failures", tags: tags);
+            this.metricsService.AddCounter("bdk_documentstorage_operation_failures", tags: tags);
         }
 
         if (result is null || result.IsFailure)
@@ -107,7 +108,7 @@ public sealed class MetricsDocumentStoreClientBehavior<T> : DocumentStoreClientB
         var itemCount = IsTransfer(operation) ? GetItemCount(result) : 0;
         if (itemCount > 0)
         {
-            this.metricsService.AddCounter("document.items", itemCount, tags);
+            this.metricsService.AddCounter("bdk_documentstorage_items", itemCount, tags);
         }
 
         var bytes = GetBytes(result);
@@ -116,10 +117,10 @@ public sealed class MetricsDocumentStoreClientBehavior<T> : DocumentStoreClientB
             return;
         }
 
-        this.metricsService.AddCounter("document.bytes", bytes, tags);
+        this.metricsService.AddCounter("bdk_documentstorage_bytes", bytes, tags);
         if (IsTransfer(operation) && elapsed > TimeSpan.Zero)
         {
-            this.metricsService.RecordHistogram("document.bytes_per_second", bytes / elapsed.TotalSeconds, "By/s", tags);
+            this.metricsService.RecordHistogram("bdk_documentstorage_bytes_per_second", bytes / elapsed.TotalSeconds, "By/s", tags);
         }
     }
 

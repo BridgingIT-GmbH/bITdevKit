@@ -26,8 +26,13 @@ public sealed class DashboardProfilingViewModel
     /// <summary>Gets or sets the selected public session key.</summary>
     public string SessionKey { get; set; }
 
-    /// <summary>Gets or sets the selected public node key.</summary>
-    public string NodeKey { get; set; }
+    /// <summary>Gets or sets the optional logical-node filter.</summary>
+    /// <example><code>model.NodeId = "worker_a";</code></example>
+    public string NodeId { get; set; }
+
+    /// <summary>Gets or sets the selected complete run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; set; }
 
     /// <summary>Gets or sets the explicitly selected snapshot key; null follows the latest snapshot.</summary>
     public string SnapshotKey { get; set; }
@@ -102,14 +107,15 @@ public sealed class DashboardProfilingViewModel
     /// <summary>Gets or sets the browser archive upload path.</summary>
     public string ArchiveImportPath { get; set; }
 
-    /// <summary>Gets the selectable expected and ad-hoc node keys.</summary>
-    public IReadOnlyList<string> NodeKeys =>
+    /// <summary>Gets the complete run keys for expected and ad-hoc contributors.</summary>
+    /// <example><code>var runKeys = model.RunKeys;</code></example>
+    public IReadOnlyList<string> RunKeys =>
         this.SelectedSession is null
             ? []
             : this
-                .SelectedSession.Participations.Select(item => item.NodeKey)
-                .Concat(this.SelectedSession.Nodes.Select(item => item.Identity.Key))
-                .Concat(this.SelectedSession.Snapshots.Select(item => item.NodeKey))
+                .SelectedSession.Participations.Where(item => this.NodeId is null || this.SelectedSession.Nodes.Any(node => node.Identity.Key == item.RunKey && node.NodeId == this.NodeId)).Select(item => item.RunKey)
+                .Concat(this.SelectedSession.Nodes.Where(item => this.NodeId is null || item.NodeId == this.NodeId).Select(item => item.Identity.Key))
+                .Concat(this.SelectedSession.Snapshots.Where(item => this.NodeId is null || this.SelectedSession.Nodes.Any(node => node.Identity.Key == item.RunKey && node.NodeId == this.NodeId)).Select(item => item.RunKey))
                 .Where(item => !string.IsNullOrWhiteSpace(item))
                 .Distinct(StringComparer.Ordinal)
                 .OrderBy(item => item, StringComparer.Ordinal)

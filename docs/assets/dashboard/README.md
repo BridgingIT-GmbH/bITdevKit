@@ -2,6 +2,8 @@
 
 The landing-page images and selected routed views were refreshed on 2026-11-04 with the common toolbar, explicit UTC status, filter actions, routed Diagnostics views and bottom list controls. The current broker/Jobs context dialogs and document editor were also recaptured. Display names and machine/workspace paths use fictional values. These are documentation illustrations, separate from actual assessment evidence under docs/specs/assets/dashboard-page-consistency/.
 
+The Documents and Blobs illustrations predate their Usage tabs. The [storage usage guide](../../features-storage-usage.md) describes the current cached inventory, allocation, and history views. Browser verification uses fictional snapshot fixtures; execution captures remain outside the documentation tree.
+
 The following older detail figures remain useful data examples and predate the shared dialog spacing and action-frame refresh:
 
 - `profiling/runtime-overlay.png`

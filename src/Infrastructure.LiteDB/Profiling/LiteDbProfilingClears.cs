@@ -56,6 +56,7 @@ public sealed partial class LiteDbProfilingStorageProvider
                     {
                         Cursor = null, Boundary = null, PageSize = 1, MaximumAnalysisCount = 1, View = OperationProfilingView.Recent,
                     }) };
+
                     if (System.Text.Json.JsonSerializer.Serialize(request.OperationSelection).Length > 65536)
                     {
                         throw new ArgumentException("The operation selection exceeds its persistence bound.");
@@ -97,7 +98,7 @@ public sealed partial class LiteDbProfilingStorageProvider
 
             var clear = this.clears.SingleOrDefault(c => c.Id == request.ClearId);
             if (clear is null || !clear.Eligible.TryGetValue(request.Lease.WriterId, out var eligible) || eligible.Token != request.Lease.Token
-                || eligible.StoreEpoch != request.Lease.StoreEpoch || eligible.Generation != request.Lease.Generation || eligible.NodeId != request.Lease.NodeId)
+                || eligible.StoreEpoch != request.Lease.StoreEpoch || eligible.Generation != request.Lease.Generation || eligible.RunId != request.Lease.RunId)
             {
                 return Result<ProfilingClearAcknowledgement>.Failure(new ProfilingInvalidStateError("The writer is not eligible for this clear."));
             }

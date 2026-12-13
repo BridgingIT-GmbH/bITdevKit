@@ -240,7 +240,9 @@ public sealed class DocumentStorageMaintenanceServiceTests
                 return Result<DocumentRetentionSweepResult>.Success(new() { DocumentType = request.DocumentType });
             });
         var builder = Host.CreateApplicationBuilder();
-        builder.Services.AddSingleton<TimeProvider>(clock);
+        // Only the maintenance worker under test uses this scheduling clock.
+        builder.Services.AddSingleton(sp => ActivatorUtilities.CreateInstance<DocumentStorageMaintenanceService>(sp, clock));
+        builder.Services.AddMetricsStorage(configure: options => options.Enabled(false));
         builder.Services.AddDocumentStorage().WithProvider<Report>(_ => provider, lifetime: ServiceLifetime.Singleton);
         using var host = builder.Build();
         var sut = host.Services.GetRequiredService<DocumentStorageMaintenanceService>();

@@ -19,7 +19,7 @@ public static partial class ProfilingEntityMapper
         var route = ProfilingOperationComparisons.Canonical(record.Http?.Route);
         var entity = new OperationProfilingEntity
         {
-            Id = record.Id, CanonicalIdBytes = Encoding.ASCII.GetBytes(record.Id.ToString("N")), NodeId = record.NodeId, NodeKey = record.NodeKey,
+            Id = record.Id, CanonicalIdBytes = Encoding.ASCII.GetBytes(record.Id.ToString("N")), RunId = record.RunId, RunKey = record.RunKey, NodeId = record.NodeId,
             WriterId = envelope.Lease.WriterId, WriterGeneration = envelope.Lease.Generation, CompletionSequence = envelope.CompletionSequence,
             CommitWatermark = publication, Key = record.Key, Kind = record.Kind, KeyBytes = key, KindBytes = kind,
             KeyHash = ProfilingOperationComparisons.Hash(key), KindHash = ProfilingOperationComparisons.Hash(kind),
@@ -34,6 +34,7 @@ public static partial class ProfilingEntityMapper
             SamplingStrategyBytes = ProfilingOperationComparisons.Canonical(record.Http?.SamplingStrategyKey), SamplingConfigurationBytes = ProfilingOperationComparisons.Canonical(record.Http?.SamplingConfigurationKey),
             EstimatedPayloadBytes = record.EstimatedPayloadBytes, RecordJson = JsonSerializer.Serialize(record),
         };
+
         foreach (var dimension in record.Dimensions)
         {
             entity.Dimensions.Add(Dimension(entity.Id, null, new byte[32], dimension.Key, dimension.Value, 1, false, false));
@@ -47,7 +48,7 @@ public static partial class ProfilingEntityMapper
             var leaf = ProfilingOperationComparisons.Canonical(summary.Key);
             var segment = new OperationProfilingSegmentEntity
             {
-                Id = ProfilingOperationComparisons.SummaryId(record.Id, path), OperationId = record.Id, NodeId = record.NodeId,
+                Id = ProfilingOperationComparisons.SummaryId(record.Id, path), OperationId = record.Id, RunId = record.RunId,
                 Key = summary.Key, KeyBytes = leaf, KeyHash = ProfilingOperationComparisons.Hash(leaf), PathBytes = path, PathHash = pathHash,
                 ParentPathBytes = parent, ParentPathHash = ProfilingOperationComparisons.Hash(parent), Count = summary.Statistics.Count,
                 TotalDurationTicks = summary.Statistics.TotalDuration.Ticks, TotalSelfDurationTicks = summary.Statistics.TotalSelfDuration.Ticks,
@@ -56,6 +57,7 @@ public static partial class ProfilingEntityMapper
                 CanceledCount = Count(summary, ProfilingSegmentOutcome.Canceled), IncompleteCount = Count(summary, ProfilingSegmentOutcome.Incomplete),
                 Unavailable = summary.Statistics.Unavailable, SummaryJson = JsonSerializer.Serialize(summary),
             };
+
             entity.Segments.Add(segment);
             foreach (var dimension in summary.Dimensions)
             {
@@ -82,7 +84,8 @@ public static partial class ProfilingEntityMapper
 
         // Runtime's node identity intentionally hides its ID in ordinary JSON. Restore the explicit
         // operation projection before validating/freezing the graph; no node query or N+1 is needed.
-        record = record with { Node = record.Node with { Identity = new ProfilingNodeIdentity(entity.NodeId, entity.NodeKey) } };
+        record = record with { Node = record.Node with { Identity = new ProfilingRunIdentity(entity.RunId, entity.RunKey) } };
+
         if (record.Id != entity.Id || record.Duration.Ticks != entity.DurationTicks || record.CompletedUtc.UtcTicks != entity.CompletedUtcTicks)
         {
             throw new ArgumentException("Stored operation projections do not match their immutable payload.");

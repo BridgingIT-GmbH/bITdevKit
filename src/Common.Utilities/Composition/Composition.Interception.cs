@@ -634,9 +634,13 @@ internal sealed class RetryInterceptionBehavior<TService>(int attempts, bool ret
     }
 }
 
-internal sealed class MetricsInterceptionBehavior<TService>(IMetricsService metricsService = null) : IInterceptionBehavior<TService>
+/// <summary>Records canonical DevKit operation, failure, current-work, and duration instruments for intercepted calls.</summary>
+/// <typeparam name="TService">The intercepted service contract.</typeparam>
+/// <example><code>var behavior = new MetricsInterceptionBehavior&lt;IInvoiceService&gt;(metrics);</code></example>
+public sealed class MetricsInterceptionBehavior<TService>(IMetricsService metricsService = null) : IInterceptionBehavior<TService>
     where TService : class
 {
+    /// <inheritdoc />
     public async ValueTask<object> InvokeAsync(
         InterceptionInvocationContext<TService> context,
         CancellationToken cancellationToken)
@@ -652,29 +656,29 @@ internal sealed class MetricsInterceptionBehavior<TService>(IMetricsService metr
             new("composition.method", context.Method.Name),
         ];
         var startedTimestamp = metricsService.StartTimestamp();
-        metricsService.AddCounter("composition_interception_operations", tags: tags);
-        metricsService.AddUpDownCounter("composition_interception_operations_current", 1, tags);
+        metricsService.AddCounter("bdk_composition_interception_operations", tags: tags);
+        metricsService.AddUpDownCounter("bdk_composition_interception_operations_current", 1, tags);
 
         try
         {
             var result = await context.Next().ConfigureAwait(false);
             if (InterceptionResultHelper.IsResultFailure(result))
             {
-                metricsService.AddCounter("composition_interception_operation_failures", tags: tags);
+                metricsService.AddCounter("bdk_composition_interception_operation_failures", tags: tags);
             }
 
             return result;
         }
         catch
         {
-            metricsService.AddCounter("composition_interception_operation_failures", tags: tags);
+            metricsService.AddCounter("bdk_composition_interception_operation_failures", tags: tags);
             throw;
         }
         finally
         {
-            metricsService.AddUpDownCounter("composition_interception_operations_current", -1, tags);
+            metricsService.AddUpDownCounter("bdk_composition_interception_operations_current", -1, tags);
             metricsService.RecordHistogramDuration(
-                "composition_interception_operation_duration",
+                "bdk_composition_interception_operation_duration",
                 startedTimestamp,
                 tags);
         }

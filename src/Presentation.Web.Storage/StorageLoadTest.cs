@@ -35,7 +35,11 @@ internal sealed record StorageLoadRequest
     }
 }
 
-internal sealed class StorageLoadTest(string feature, IServiceScopeFactory scopeFactory) : IDisposable
+/// <summary>Owns one bounded storage diagnostics workload and its canonical transfer instruments.</summary>
+/// <param name="feature">The storage feature being exercised.</param>
+/// <param name="scopeFactory">Creates isolated storage scopes for the workload workers.</param>
+/// <example><code>using var load = new StorageLoadTest("files", scopeFactory);</code></example>
+public sealed class StorageLoadTest(string feature, IServiceScopeFactory scopeFactory) : IDisposable
 {
     private readonly SemaphoreSlim admission = new(1, 1);
     private readonly Lock gate = new();
@@ -296,11 +300,11 @@ internal sealed class StorageLoadTest(string feature, IServiceScopeFactory scope
                 }
 
                 var tags = read ? readTags : writeTags;
-                worker.Metrics.AddCounter("storage_load_bytes", bytes, tags);
-                worker.Metrics.AddCounter("storage_load_items", 1, tags);
+                worker.Metrics.AddCounter("bdk_storage_load_bytes", bytes, tags);
+                worker.Metrics.AddCounter("bdk_storage_load_items", 1, tags);
                 var elapsed = Stopwatch.GetElapsedTime(started);
-                worker.Metrics.RecordHistogram("storage_load_duration", elapsed.TotalMilliseconds, "ms", tags);
-                worker.Metrics.RecordHistogram("storage_load_bytes_per_second", bytes / Math.Max(elapsed.TotalSeconds, 0.000000001), "bytes/s", tags);
+                worker.Metrics.RecordHistogram("bdk_storage_load_duration", elapsed.TotalMilliseconds, "ms", tags);
+                worker.Metrics.RecordHistogram("bdk_storage_load_bytes_per_second", bytes / Math.Max(elapsed.TotalSeconds, 0.000000001), "bytes/s", tags);
 
                 if (read)
                 {
@@ -325,7 +329,7 @@ internal sealed class StorageLoadTest(string feature, IServiceScopeFactory scope
         }
         catch (Exception exception)
         {
-            worker.Metrics.AddCounter("storage_load_errors", 1, [new("feature", feature)]);
+            worker.Metrics.AddCounter("bdk_storage_load_errors", 1, [new("feature", feature)]);
             this.Fail(run, exception);
         }
     }
@@ -338,7 +342,7 @@ internal sealed class StorageLoadTest(string feature, IServiceScopeFactory scope
         }
         catch (Exception exception)
         {
-            this.fallbackMetrics.AddCounter("storage_load_cleanup_failures", 1, [new("feature", feature)]);
+            this.fallbackMetrics.AddCounter("bdk_storage_load_cleanup_failures", 1, [new("feature", feature)]);
             this.Fail(run, exception);
         }
     }

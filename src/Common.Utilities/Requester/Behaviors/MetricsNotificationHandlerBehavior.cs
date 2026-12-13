@@ -51,11 +51,11 @@ public class MetricsNotificationHandlerBehavior<TRequest, TResponse>(ILoggerFact
         }
 
         var notificationName = Metrics.NormalizeTypeName(typeof(TRequest));
-        var handleSeries = Metrics.Series("notifier_handle");
-        var typedHandleSeries = Metrics.Series("notifier_handle", notificationName);
+        var handleSeries = Metrics.Series("bdk_notifier_handle");
+        var typedHandleSeries = Metrics.Series("bdk_notifier_handle", notificationName);
         var currentHandleSeries = Metrics.CurrentSeries(handleSeries);
         var currentTypedHandleSeries = Metrics.CurrentSeries(typedHandleSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(handleSeries);
         metricsService.AddCounter(typedHandleSeries);

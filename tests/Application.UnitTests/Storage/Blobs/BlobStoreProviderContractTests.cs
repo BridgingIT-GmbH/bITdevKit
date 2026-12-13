@@ -17,6 +17,16 @@ public abstract class BlobStoreProviderContractTests
 
     protected abstract IBlobStoreProvider CreateProvider(BlobStoreOptions options = null);
 
+    /// <summary>Verifies persisted original and stored lengths across the normal provider pipeline.</summary>
+    /// <example><code>await tests.SizeMetadata_PreservesLengths("plain");</code></example>
+    [Theory]
+    [InlineData("plain")]
+    [InlineData("compression")]
+    [InlineData("encryption")]
+    [InlineData("combined")]
+    [InlineData("reverse")]
+    public async Task SizeMetadata_PreservesLengths(string mode) => await BridgingIT.DevKit.Shared.Storage.StorageSizeMetadataContractTests.VerifyBlobAsync(this.CreateProvider(), mode);
+
     /// <summary>Verifies that equivalent key spellings address a single versioned blob.</summary>
     /// <example><code>await tests.UploadAsync_WithEquivalentKeySpellings_UsesOneBlob();</code></example>
     [Fact]

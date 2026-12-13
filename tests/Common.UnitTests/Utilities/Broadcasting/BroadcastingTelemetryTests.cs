@@ -36,25 +36,25 @@ public class BroadcastingTelemetryTests
         BroadcastingMetrics.RecordStaleRemoval(metrics, 2);
 
         // Assert
-        recorder.CounterSum($"broadcasting_publish_{type}").ShouldBe(1);
-        recorder.CounterSum($"broadcasting_targets_{type}").ShouldBe(3);
+        recorder.CounterSum($"bdk_broadcasting_publish_{type}").ShouldBe(1);
+        recorder.CounterSum($"bdk_broadcasting_targets_{type}").ShouldBe(3);
         recorder
-            .CounterSum(Metrics.Series("broadcasting_delivery", type, "Unsupported"))
+            .CounterSum(Metrics.Series("bdk_broadcasting_delivery", type, "Unsupported"))
             .ShouldBe(1);
         recorder
             .CounterSum(
                 Metrics.Series(
-                    "broadcasting_receiver",
+                    "bdk_broadcasting_receiver",
                     typeof(TelemetryBroadcast).FullName,
                     "AlreadyProcessed"
                 )
             )
             .ShouldBe(1);
-        recorder.CounterSum("broadcasting_registration_registered").ShouldBe(1);
-        recorder.CounterSum("broadcasting_stale_removal").ShouldBe(2);
+        recorder.CounterSum("bdk_broadcasting_registration_registered").ShouldBe(1);
+        recorder.CounterSum("bdk_broadcasting_stale_removal").ShouldBe(2);
         recorder
             .HistogramCount(
-                Metrics.Series("broadcasting_delivery_duration", type, "Unsupported")
+                Metrics.Series("bdk_broadcasting_delivery_duration", type, "Unsupported")
             )
             .ShouldBe(1);
     }

@@ -13,6 +13,10 @@ using BridgingIT.DevKit.Application.Storage;
 /// <example><code>var model = new DocumentStorageDocumentInfoModel { Key = new DocumentKey("orders", "42"), ETag = "version-token" };</code></example>
 public class DocumentStorageDocumentInfoModel
 {
+    /// <summary>Gets or sets the actual StoredContentLength in bytes from stored metadata.</summary>
+    /// <example><code>var bytes = model.StoredContentLength;</code></example>
+    public long StoredContentLength { get; set; }
+
     /// <summary>Gets or sets the detached, original-name Dimensions snapshot.</summary>
     public DocumentDimensions Dimensions { get; set; } = DocumentDimensions.Empty;
 

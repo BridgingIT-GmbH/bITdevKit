@@ -77,4 +77,7 @@ public static class BlobStorageDashboardRoutes
     /// </example>
     public static string BuildBlobsActionBase(DashboardEndpointsOptions options) =>
         DashboardPath.Combine(options?.GroupPath, ActionsPath);
+    /// <summary>Builds the cached Usage page route under the configured dashboard prefix.</summary>
+    /// <example><code>var path = BlobStorageDashboardRoutes.BuildBlobsUsagePath(options);</code></example>
+    public static string BuildBlobsUsagePath(DashboardEndpointsOptions options) => DashboardPath.Combine(options?.GroupPath, "/storage/blobs/usage");
 }

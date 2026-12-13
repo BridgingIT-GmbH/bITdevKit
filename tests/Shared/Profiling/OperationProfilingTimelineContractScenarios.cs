@@ -17,6 +17,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     public async Task Timeline_AllProviders_CountsStartsWithoutAnalysisLimits()
     {
         var options = new ProfilingOptions { Enabled = true };
+
         options.Queries.MaximumAnalysisRecords = 1;
         var h = await this.CreateAsync(options);
         var from = h.Clock.GetUtcNow().AddMinutes(-10);
@@ -29,8 +30,10 @@ public abstract partial class ProfilingStorageContractTestsBase
             h.Record("long") with { StartedUtc = from.AddMinutes(9), CompletedUtc = h.Clock.GetUtcNow().AddMinutes(1) },
             h.Record("end") with { StartedUtc = h.Clock.GetUtcNow(), CompletedUtc = h.Clock.GetUtcNow() },
         };
+
         (await h.Store.AppendAsync(records.Select((record, index) => h.Envelope(record, index + 1)).ToArray())).IsSuccess.ShouldBeTrue();
         var query = h.Query() with { FromUtc = from, ToUtc = h.Clock.GetUtcNow(), StartedWithin = true, Outcomes = [], PageSize = 1, MaximumAnalysisCount = 1 };
+
         var sut = new OperationProfilingQueryService(h.Provider, options, null, clock: h.Clock);
 
         var result = await sut.TimelineAsync(query, 12);
@@ -42,7 +45,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         result.Value.Buckets.Sum(bucket => bucket.FailedCount).ShouldBe(1);
         result.Value.Buckets.Sum(bucket => bucket.CanceledCount).ShouldBe(1);
         result.Value.Buckets.ShouldAllBe(bucket => bucket.FromUtc >= from && bucket.ToUtc <= query.ToUtc);
-        var selected = await sut.TimelineAsync(query with { Kind = "FILESTORAGE", KeyContains = "WRITE", NodeId = h.Node.Identity.Id }, 12);
+        var selected = await sut.TimelineAsync(query with { Kind = "FILESTORAGE", KeyContains = "WRITE", RunId = h.Node.Identity.Id }, 12);
         selected.IsSuccess.ShouldBeTrue();
         selected.Value.TotalCount.ShouldBe(2);
         var bucket = selected.Value.Buckets.Single();
@@ -50,7 +53,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         page.IsSuccess.ShouldBeTrue();
         page.Value.TotalCount.ShouldBe(2);
         page.Value.Records.Select(record => record.Id).Order().ShouldBe(records.Take(2).Select(record => record.Id).Order());
-        var missingNode = await sut.TimelineAsync(query with { NodeId = Guid.NewGuid() }, 12);
+        var missingNode = await sut.TimelineAsync(query with { RunId = Guid.NewGuid() }, 12);
         missingNode.Value.TotalCount.ShouldBe(0);
         missingNode.Value.Nodes.Single().Identity.Id.ShouldBe(h.Node.Identity.Id);
     }
@@ -62,6 +65,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     {
         var h = await this.CreateAsync();
         var query = h.Query() with { StartedWithin = true };
+
         (await h.Store.TimelineAsync(query, 11)).IsFailure.ShouldBeTrue();
         (await h.Store.TimelineAsync(query, 257)).IsFailure.ShouldBeTrue();
         (await h.Store.TimelineAsync(query with { IntervalOverlap = true })).IsFailure.ShouldBeTrue();
@@ -79,6 +83,7 @@ public abstract partial class ProfilingStorageContractTestsBase
             .Select(index => h.Record() with { Kind = "Kind" + index }).ToArray();
         (await h.Store.AppendAsync(records.Select((record, index) => h.Envelope(record, index + 1)).ToArray())).IsSuccess.ShouldBeTrue();
         var query = h.Query() with { StartedWithin = true, Outcomes = [] };
+
         var result = await h.Store.TimelineAsync(query, 12);
         result.IsFailure.ShouldBeTrue();
         result.Errors.ShouldContain(error => error is ProfilingQueryLimitError);

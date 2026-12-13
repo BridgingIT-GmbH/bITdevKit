@@ -42,15 +42,15 @@ public class MetricsRequestBehavior<TRequest, TResponse>(ILoggerFactory loggerFa
         }
 
         var requestName = Metrics.NormalizeTypeName(typeof(TRequest));
-        var sendSeries = Metrics.Series("requester_send");
-        var typedSendSeries = Metrics.Series("requester_send", requestName);
-        var handleSeries = Metrics.Series("requester_handle");
-        var typedHandleSeries = Metrics.Series("requester_handle", requestName);
+        var sendSeries = Metrics.Series("bdk_requester_send");
+        var typedSendSeries = Metrics.Series("bdk_requester_send", requestName);
+        var handleSeries = Metrics.Series("bdk_requester_handle");
+        var typedHandleSeries = Metrics.Series("bdk_requester_handle", requestName);
         var currentSendSeries = Metrics.CurrentSeries(sendSeries);
         var currentTypedSendSeries = Metrics.CurrentSeries(typedSendSeries);
         var currentHandleSeries = Metrics.CurrentSeries(handleSeries);
         var currentTypedHandleSeries = Metrics.CurrentSeries(typedHandleSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(sendSeries);
         metricsService.AddCounter(typedSendSeries);

@@ -8,6 +8,7 @@ namespace BridgingIT.DevKit.Presentation.Web.Caching.Dashboard;
 using BridgingIT.DevKit.Application.Caching;
 using BridgingIT.DevKit.Common;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Contains only bounded authorized metadata and observations for one Dashboard content fragment.</summary>
 /// <example><code>var view = await builder.BuildAsync(context);</code></example>
@@ -67,7 +68,16 @@ public sealed record CacheDashboardViewModel
 public sealed class CacheDashboardViewModelBuilder(IRequester requester, ICacheDashboardAccessContextFactory accessFactory,
     CacheWebConfiguration web, CacheCatalog catalog)
 {
+    /// <summary>Checks that node-local cache history and summaries belong to the requested logical node.</summary>
+    /// <example><code>if (!CacheDashboardViewModelBuilder.MatchesServingNode(context)) return Results.Conflict();</code></example>
+    public static bool MatchesServingNode(HttpContext context)
+    {
+        var node = context.Request.Query["nodeId"].ToString();
+        return node.Length == 0 || node == context.RequestServices.GetRequiredService<INodeIdentityProvider>().GetCurrent().NodeId;
+    }
+
     /// <summary>Builds one finite view while preserving route, filter, and opaque continuation scope.</summary>
+    /// <example><code>var model = await builder.BuildAsync(context);</code></example>
     public async Task<CacheDashboardViewModel> BuildAsync(HttpContext context)
     {
         var collection = context.Request.RouteValues["collection"]?.ToString();
@@ -112,6 +122,11 @@ public sealed class CacheDashboardViewModelBuilder(IRequester requester, ICacheD
         }
         else if (view is "overview" or "shared-loads" or "diagnostics")
         {
+            if (view == "diagnostics" && !MatchesServingNode(context))
+            {
+                return model with { Error = "Cache diagnostics are local to the selected node. Select the serving node to see its measurements." };
+            }
+
             var diagnostics = await requester.SendAsync(new CacheDiagnosticsQuery(access, scopeCollection), cancellationToken: context.RequestAborted).ConfigureAwait(false);
             model = diagnostics.IsSuccess ? model with { Diagnostics = diagnostics.Value } : model with { Error = diagnostics.Errors.FirstOrDefault()?.Message ?? "Cache observations are unavailable." };
         }

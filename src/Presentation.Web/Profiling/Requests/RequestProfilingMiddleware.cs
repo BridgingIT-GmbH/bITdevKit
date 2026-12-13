@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Http;
 /// <summary>Owns one full downstream HTTP observation outside the host's error handler and response processors.</summary>
 /// <example><code>app.UseRequestProfiling(); app.UseExceptionHandler(); app.UseRequestProfilingExceptionObserver(); app.UseRouting();</code></example>
 public sealed class RequestProfilingMiddleware(RequestDelegate next, RequestProfilingRuntime runtime = null,
-    IOperationProfiler profiler = null, IProfilingNodeIdentityProvider nodes = null, TimeProvider timeProvider = null)
+    IOperationProfiler profiler = null, INodeIdentityProvider nodes = null, TimeProvider timeProvider = null)
 {
     /// <summary>Gets the opaque full-GUID response header used for exact retained-record lookup.</summary>
     /// <example><code>var id = response.Headers[RequestProfilingMiddleware.HeaderName];</code></example>
@@ -55,7 +55,7 @@ public sealed class RequestProfilingMiddleware(RequestDelegate next, RequestProf
                 var blacklisted = runtime.Matcher.IsMatch(path) && !runtime.WhitelistMatcher.IsMatch(path);
                 var (key, shortened) = blacklisted ? ((string)null, false) : RequestProfilingPathMatcher.CreateKey(path, runtime.Options.StripPathPrefix, runtime.MaximumKeyLength);
                 var decision = blacklisted ? new RequestProfilingSamplingDecision(false, "Blacklisted")
-                    : runtime.Decide(new(context.Request.Method, path, key, nodes.GetNode(), utc));
+                    : runtime.Decide(new(context.Request.Method, path, key, nodes.GetCurrent().ToProfilingNode(), utc));
                 if (blacklisted) { runtime.Exclude(); }
 
                 var selected = decision.Capture;

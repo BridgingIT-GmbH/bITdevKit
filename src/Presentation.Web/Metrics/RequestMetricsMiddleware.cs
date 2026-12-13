@@ -7,16 +7,19 @@ namespace BridgingIT.DevKit.Presentation.Web;
 
 using System.Diagnostics;
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 
 /// <summary>
 /// Captures lightweight request metrics for the ASP.NET metrics endpoints.
 /// </summary>
+/// <example><code>app.UseMiddleware&lt;RequestMetricsMiddleware&gt;();</code></example>
 public class RequestMetricsMiddleware(
     RequestDelegate next,
     AspNetMetricsTracker tracker,
-    MetricsEndpointsOptions options)
+    MetricsEndpointsOptions options,
+    DashboardEndpointsOptions dashboard = null)
 {
     private readonly RequestDelegate next = next ?? throw new ArgumentNullException(nameof(next));
     private readonly AspNetMetricsTracker tracker = tracker ?? throw new ArgumentNullException(nameof(tracker));
@@ -32,6 +35,7 @@ public class RequestMetricsMiddleware(
     /// </summary>
     /// <param name="context">The context for the operation.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <example><code>await middleware.Invoke(context);</code></example>
     public async Task Invoke(HttpContext context)
     {
         if (this.ShouldSkip(context))
@@ -40,7 +44,12 @@ public class RequestMetricsMiddleware(
             return;
         }
 
-        this.tracker.BeginRequest();
+        if (!this.tracker.TryBeginRequest(out var admission))
+        {
+            await this.next(context);
+            return;
+        }
+
         var stopwatch = Stopwatch.StartNew();
         var statusCode = StatusCodes.Status200OK;
 
@@ -65,7 +74,8 @@ public class RequestMetricsMiddleware(
                 GetRoute(context),
                 statusCode,
                 stopwatch.ElapsedMilliseconds,
-                DateTimeOffset.UtcNow);
+                DateTimeOffset.UtcNow, admission,
+                includeRecording: dashboard is null || !context.Request.Path.StartsWithSegments(dashboard.GroupPath));
         }
     }
 

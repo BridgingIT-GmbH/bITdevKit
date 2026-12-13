@@ -3,7 +3,7 @@
 @using BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard
 @inherits RazorSlice<OperationProfilingDimensionAction>
 @{
-    var context = JsonSerializer.Serialize(new { Model.Record.Key, Model.Record.Kind, FromUtc = Model.Record.CompletedUtc.Subtract(TimeSpan.FromMinutes(15)), ToUtc = Model.Record.CompletedUtc.AddMilliseconds(1), Model.Record.NodeId, Model.Record.Node.ApplicationVersion });
+    var context = JsonSerializer.Serialize(new { Model.Record.Key, Model.Record.Kind, FromUtc = Model.Record.CompletedUtc.Subtract(TimeSpan.FromMinutes(15)), ToUtc = Model.Record.CompletedUtc.AddMilliseconds(1), Model.Record.RunId, Model.Record.Node.ApplicationVersion });
     var predicate = JsonSerializer.Serialize(Model.Predicate);
     var path = Model.SegmentPath is null ? "" : JsonSerializer.Serialize(Model.SegmentPath.Components);
 }

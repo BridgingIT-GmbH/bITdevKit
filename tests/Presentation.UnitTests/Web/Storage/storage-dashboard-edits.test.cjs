@@ -14,6 +14,7 @@ function documentFixture(firstFailure, initialValid = true) {
     const sent = [];
     const form = {
         elements: { mode: { value: 'edit' }, etag: { value: 'original-version' }, content: { value: '{"name":"retained draft"}' } },
+        reportValidity: () => valid,
         dataset: {},
         querySelector: selector => selector === '.modal-body' ? { prepend: value => { actions = value; } } : null
     };
@@ -21,6 +22,7 @@ function documentFixture(firstFailure, initialValid = true) {
     const context = {
         detailsForm: form, detailsSaveButton: save,
         detailsPartitionKey: { value: 'records' }, detailsRowKey: { value: '42' }, detailsContent: { focus() {} },
+        detailsDimensions: { write() {} },
         document: { createElement: () => ({ dataset: {}, append(...children) { this.children = children; } }) },
         window: { bdkDashboard: { confirmAction: async () => true } },
         clearDetailsAlert() {}, validateDetailsForm: () => valid, setBusy() {}, showDetailsAlert() {},
@@ -83,20 +85,23 @@ const replaceEnd = blobSource.indexOf("            if (command === 'delete') {",
 assert.ok(uploadStart >= 0 && replaceStart > uploadStart && replaceEnd > replaceStart);
 
 function blobFixture() {
-    const elements = Object.fromEntries(['container', 'prefix', 'name', 'mode', 'etag', 'file', 'expiresAt', 'forceOverwrite'].map(key => [key, { value: '', disabled: false, checked: false }]));
+    const elements = Object.fromEntries(['container', 'prefix', 'name', 'mode', 'etag', 'file', 'properties', 'dimensions', 'expiresAt', 'forceOverwrite'].map(key => [key, { value: '', disabled: false, checked: false }]));
     const note = { hidden: true };
+    const properties = { hidden: false };
     const form = {
         elements,
         reset() { for (const input of Object.values(elements)) { input.value = ''; input.checked = false; } },
         querySelector(selector) {
             if (selector === '[name="name"]') return elements.name;
             if (selector === '[data-blobs-replace-metadata-note]') return note;
+            if (selector === '[data-blobs-upload-properties]') return properties;
             return null;
         }
     };
     const context = {
         target: { dataset: { container: 'records', name: '42.txt', etag: 'original-version', expiresAt: '2030-01-02T03:04:05Z' } },
         showModal: () => ({ querySelector: () => form }), setContextFields() {},
+        uploadDimensions: { load() {} }, getRoot: () => ({ dataset: { supportsDimensions: 'true' } }),
         toDateTimeLocal: value => value?.slice(0, 16) || ''
     };
     vm.createContext(context);

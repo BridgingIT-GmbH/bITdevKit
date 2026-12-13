@@ -124,43 +124,7 @@ public class MetricsConsoleCommand : ConsoleCommandBase
         WriteLatencyTable(console, "Latency Highlights", overview.LatencyHighlights.Take(this.RowLimit()));
     }
 
-    private static MetricsOverviewSnapshotModel BuildOverview(MetricsSnapshotModel snapshot)
-    {
-        var overview = new MetricsOverviewSnapshotModel
-        {
-            CapturedAtUtc = snapshot.CapturedAtUtc,
-            ProcessStartedAtUtc = snapshot.ProcessStartedAtUtc,
-            UptimeSeconds = snapshot.UptimeSeconds,
-            TopFailures = snapshot.TopFailures,
-            TopThroughput = snapshot.TopThroughput,
-            TopCurrent = snapshot.TopCurrent,
-            LatencyHighlights = snapshot.LatencyHighlights,
-            SummaryCards = new Dictionary<string, double>(StringComparer.Ordinal)
-            {
-                ["totalSuccess"] = snapshot.Features.Values.Sum(feature => feature.SuccessTotal),
-                ["totalFailure"] = snapshot.Features.Values.Sum(feature => feature.FailureTotal),
-                ["totalCurrent"] = snapshot.Features.Values.Sum(feature => feature.CurrentTotal),
-                ["featureCount"] = snapshot.Features.Count,
-                ["latencySeriesCount"] = snapshot.Features.Values.Sum(feature => feature.Durations.Count)
-            }
-        };
-
-        foreach (var feature in snapshot.Features.OrderBy(pair => pair.Key, StringComparer.Ordinal))
-        {
-            overview.Features[feature.Key] = new MetricsOverviewFeatureModel
-            {
-                Name = feature.Value.Name,
-                SuccessTotal = feature.Value.SuccessTotal,
-                FailureTotal = feature.Value.FailureTotal,
-                CurrentTotal = feature.Value.CurrentTotal,
-                TopThroughput = feature.Value.TopThroughput.FirstOrDefault(),
-                TopCurrent = feature.Value.TopCurrent.FirstOrDefault(),
-                SlowestSeries = feature.Value.LatencyHighlights.FirstOrDefault()
-            };
-        }
-
-        return overview;
-    }
+    private static MetricsOverviewSnapshotModel BuildOverview(MetricsSnapshotModel snapshot) => MetricsDashboardQueryService.BuildOverview(snapshot);
 
     private static void WriteSummary(IAnsiConsole console, MetricsSnapshotModel snapshot, IReadOnlyCollection<BdkFeatureSnapshotModel> features)
     {
@@ -384,6 +348,8 @@ public class MetricsConsoleCommand : ConsoleCommandBase
     }
 
     private int RowLimit() => Math.Max(1, this.Take);
+
+    private static string Format(double? value) => value.HasValue ? Format(value.Value) : "-";
 
     private static string Format(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 

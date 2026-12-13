@@ -14,6 +14,18 @@ using Microsoft.Extensions.Logging;
 /// </summary>
 public class LogEntryQueryRequest
 {
+    /// <summary>Gets or sets the exact normalized application node for an incident.</summary>
+    /// <example><code>request.NodeId = "worker_a";</code></example>
+    public string NodeId { get; set; }
+
+    /// <summary>Gets or sets an optional exact process run on the selected node.</summary>
+    /// <example><code>request.RunId = identity.RunId;</code></example>
+    public Guid? RunId { get; set; }
+
+    /// <summary>Gets or sets whether to exclude the upper bound on a fixed incident interval.</summary>
+    /// <example><code>request.EndTimeExclusive = true;</code></example>
+    public bool EndTimeExclusive { get; set; }
+
     /// <summary>
     /// Gets or sets the start of the time range for filtering logs (inclusive).
     /// If null and <see cref="Age"/> is null, defaults to the start of the current day.
@@ -114,6 +126,16 @@ public class LogEntryQueryRequest
     /// <exception cref="ArgumentException">Thrown when validation fails.</exception>
     public void Validate()
     {
+        if (this.EndTimeExclusive && (this.StartTime is null || this.EndTime is null || this.StartTime >= this.EndTime ||
+            this.EndTime - this.StartTime > TimeSpan.FromDays(7) || this.Age.HasValue))
+            throw new ArgumentException("Select a fixed incident interval of up to seven days.");
+        if (this.NodeId != null || this.RunId.HasValue)
+        {
+            if (!this.EndTimeExclusive || this.NodeId is null || this.RunId == Guid.Empty ||
+                BridgingIT.DevKit.Common.NodeIdentityProvider.Normalize(this.NodeId) != this.NodeId)
+                throw new ArgumentException("Invalid incident owner.");
+        }
+
         if (this.StartTime.HasValue && this.Age.HasValue)
         {
             throw new ArgumentException("StartTime and Age cannot both be specified.");

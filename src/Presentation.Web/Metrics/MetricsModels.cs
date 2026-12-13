@@ -16,6 +16,10 @@ namespace BridgingIT.DevKit.Presentation.Web;
 /// </example>
 public abstract class MetricsSnapshotBase
 {
+    /// <summary>Gets or sets the local revision changed when accumulated state is restored or cleared.</summary>
+    /// <example><code>var revision = snapshot.AccumulationVersion;</code></example>
+    public long AccumulationVersion { get; set; }
+
     /// <summary>
     /// Gets or sets the UTC timestamp when the snapshot was captured.
     /// </summary>
@@ -111,6 +115,7 @@ public class BdkHistogramSnapshotModel
 /// <summary>
 /// Represents the grouped devkit metrics for one feature area.
 /// </summary>
+/// <example><code>var current = snapshot.Features["documentstorage"].Current;</code></example>
 public class BdkFeatureSnapshotModel
 {
     /// <summary>
@@ -147,9 +152,10 @@ public class BdkFeatureSnapshotModel
     public double FailureTotal { get; set; }
 
     /// <summary>
-    /// Gets or sets the summed current live-view total for the feature.
+    /// Gets or sets current work for a single observed run, or null when it cannot be combined.
     /// </summary>
-    public double CurrentTotal { get; set; }
+    /// <example><code>var available = feature.CurrentTotal.HasValue;</code></example>
+    public double? CurrentTotal { get; set; }
 
     /// <summary>
     /// Gets or sets the busiest cumulative series for the feature.
@@ -248,6 +254,7 @@ public class BdkMetricDescriptorModel
 /// <summary>
 /// Represents an overview projection for a single feature area.
 /// </summary>
+/// <example><code>var current = overview.Features["documentstorage"].CurrentTotal;</code></example>
 public class MetricsOverviewFeatureModel
 {
     /// <summary>
@@ -266,9 +273,10 @@ public class MetricsOverviewFeatureModel
     public double FailureTotal { get; set; }
 
     /// <summary>
-    /// Gets or sets the current live-view total.
+    /// Gets or sets current work for a single observed run, or null when it cannot be combined.
     /// </summary>
-    public double CurrentTotal { get; set; }
+    /// <example><code>var available = feature.CurrentTotal.HasValue;</code></example>
+    public double? CurrentTotal { get; set; }
 
     /// <summary>
     /// Gets or sets the busiest cumulative throughput series.
@@ -417,8 +425,13 @@ public class DotNetMetricsSnapshotModel : MetricsSnapshotBase
 /// <summary>
 /// Represents a curated snapshot of useful ASP.NET request metrics.
 /// </summary>
+/// <example><code>var requests = snapshot.TotalRequests;</code></example>
 public class AspNetMetricsSnapshotModel : MetricsSnapshotBase
 {
+    /// <summary>Gets or sets the accumulated recording duration, excluding process downtime.</summary>
+    /// <example><code>var seconds = snapshot.MeasurementSeconds;</code></example>
+    public double MeasurementSeconds { get; set; }
+
     /// <summary>
     /// Gets or sets the total requests.
     /// </summary>

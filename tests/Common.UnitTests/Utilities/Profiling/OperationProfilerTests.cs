@@ -109,7 +109,7 @@ public sealed class OperationProfilerTests
         record.Outcome.ShouldBe(OperationProfilingOutcome.Completed);
         record.Dimensions.Single(d => d.Key == "number").Value.Scalar.ShouldBe(long.MaxValue.ToString());
         record.Measurements.ShouldHaveSingleItem().Value.Scalar.ShouldBe("42");
-        record.NodeId.ShouldNotBe(Guid.Empty);
+        record.RunId.ShouldNotBe(Guid.Empty);
         profiler.ActiveCount.ShouldBe(0);
         profiler.ActiveBytes.ShouldBe(0);
         profiler.Current.ShouldBeNull();
@@ -208,6 +208,7 @@ public sealed class OperationProfilerTests
         // Arrange
         var (profiler, sink, _) = Create();
         var fields = new List<ProfilingDimension> { new() { Key = "dependency", Value = new(ProfilingValueType.String, "sql") } };
+
         var operation = profiler.BeginOperation("read");
 
         // Act
@@ -225,8 +226,9 @@ public sealed class OperationProfilerTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var sink = new CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink);
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), sink);
         options.Operations.MaxKeyLength = 1;
         options.Enabled = false;
 
@@ -236,7 +238,7 @@ public sealed class OperationProfilerTests
             operation.Complete();
         }
 
-        var disabled = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink);
+        var disabled = new OperationProfiler(options, new TestNodeIdentityProvider(), sink);
         using (var operation = disabled.BeginOperation("disabled"))
         {
             operation.Id.ShouldBe(Guid.Empty);
@@ -280,8 +282,9 @@ public sealed class OperationProfilerTests
     {
         // Arrange
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         var sink = new CaptureSink();
-        var profiler = new OperationProfiler(options, new ProfilingNodeIdentityProvider(), sink,
+        var profiler = new OperationProfiler(options, new TestNodeIdentityProvider(), sink,
             runtimeHint: () => throw new InvalidOperationException("Runtime unavailable"));
 
         // Act
@@ -302,9 +305,10 @@ public sealed class OperationProfilerTests
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 7, 10, 0, 0, TimeSpan.Zero));
         var options = new ProfilingOptions { Enabled = true, Operations = new() { Enabled = true } };
+
         configure?.Invoke(options.Operations);
         var sink = new CaptureSink();
-        return (new OperationProfiler(options, new ProfilingNodeIdentityProvider(clock), sink, clock), sink, clock);
+        return (new OperationProfiler(options, new TestNodeIdentityProvider(clock), sink, clock), sink, clock);
     }
 
     internal sealed class CaptureSink : IOperationProfilingCompletionSink

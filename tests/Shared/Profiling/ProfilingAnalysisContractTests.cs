@@ -21,6 +21,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         var ended = h.Record();
         var instant = h.Record(durationMs: 0);
         var upper = instant with { Id = Guid.NewGuid(), StartedUtc = from.AddSeconds(1), CompletedUtc = from.AddSeconds(1) };
+
         (await h.Store.AppendAsync([h.Envelope(ended, 1), h.Envelope(instant, 2), h.Envelope(upper, 3)])).IsSuccess.ShouldBeTrue();
         var result = await h.Store.QueryAsync(h.Query() with { IntervalOverlap = true, FromUtc = from, ToUtc = from.AddSeconds(1) });
         result.IsSuccess.ShouldBeTrue();
@@ -32,6 +33,7 @@ public abstract partial class ProfilingStorageContractTestsBase
     public async Task AnalysisService_UsesRetainedRoots_WithoutPublishingPendingWork()
     {
         var options = new ProfilingOptions { Enabled = true };
+
         var h = await this.CreateAsync(options);
         foreach (var (duration, sequence) in new[] { (10, 1), (100, 2), (20, 3), (200, 4) })
         { (await h.Store.AppendAsync([h.Envelope(h.Record(durationMs: duration), sequence)])).IsSuccess.ShouldBeTrue(); }
@@ -58,22 +60,24 @@ public abstract partial class ProfilingStorageContractTestsBase
             RuntimeProfilingOptions.MinimumSamplingInterval, TimeSpan.FromMinutes(1), []))).Value.Session;
         var participation = new RuntimeProfilingNodeParticipation
         {
-            SessionId = session.Identity.Id, SessionKey = session.Identity.Key, NodeId = h.Node.Identity.Id, NodeKey = h.Node.Identity.Key,
+            SessionId = session.Identity.Id, SessionKey = session.Identity.Key, RunId = h.Node.Identity.Id, RunKey = h.Node.Identity.Key,
             JoinedUtc = started, State = RuntimeProfilingParticipationState.Collecting, Role = RuntimeProfilingNodeRole.AdHocContributor,
         };
+
         (await runtime.UpsertParticipationAsync(participation)).IsSuccess.ShouldBeTrue();
         for (var index = 1; index <= 3; index++)
         {
             (await runtime.AddSnapshotAsync(new()
             {
                 Identity = ProfilingIdentityFactory.CreateRuntimeSnapshot(), SessionId = session.Identity.Id, SessionKey = session.Identity.Key,
-                NodeId = h.Node.Identity.Id, NodeKey = h.Node.Identity.Key, HostName = h.Node.HostName, ProcessId = h.Node.ProcessId,
+                RunId = h.Node.Identity.Id, RunKey = h.Node.Identity.Key, HostName = h.Node.HostName, ProcessId = h.Node.ProcessId,
                 TimestampUtc = started.AddSeconds(index), Sequence = index, CaptureStartedElapsed = TimeSpan.FromSeconds(index),
             })).IsSuccess.ShouldBeTrue();
         }
 
         var record = h.Record() with { StartedUtc = started.AddSeconds(1.5), CompletedUtc = started.AddSeconds(2.5), Duration = TimeSpan.FromSeconds(1),
             WallTime = [new() { Kind = ProfilingWallTimeKind.OutsideSegments, Duration = TimeSpan.FromSeconds(1) }] };
+
         (await h.Store.AppendAsync([h.Envelope(record, 2)])).Value.Records.Single().Outcome.ShouldBe(ProfilingWriteOutcome.Accepted);
         record = (await h.Store.FindAsync(record.Id)).Value;
         var sut = new OperationRuntimeCorrelationService((IRuntimeProfilingCorrelationStore)runtime);
@@ -82,7 +86,7 @@ public abstract partial class ProfilingStorageContractTestsBase
         overlay.Samples.Select(value => value.Relation).ShouldBe(new[] { "Before", "Inside", "After" });
         overlay.Samples[1].MetricIntervalFromUtc.ShouldBe(started.AddSeconds(1));
         (await sut.GetOverlayAsync(record with { Node = h.Node with { ProcessStartedUtc = h.Node.ProcessStartedUtc.AddTicks(1) } })).Value.Available.ShouldBeFalse();
-        (await sut.GetOverlayAsync(record with { Node = h.Node with { Identity = ProfilingIdentityFactory.CreateNode() } })).Value.Available.ShouldBeFalse();
+        (await sut.GetOverlayAsync(record with { Node = h.Node with { Identity = ProfilingRunIdentity.FromId(Guid.NewGuid()) } })).Value.Available.ShouldBeFalse();
         (await new OperationRuntimeCorrelationService((IRuntimeProfilingCorrelationStore)runtime, 2).GetOverlayAsync(record)).Errors.ShouldContain(error => error is ProfilingQueryLimitError);
         (await runtime.UpsertParticipationAsync(participation with { State = RuntimeProfilingParticipationState.Completed, CompletedUtc = started.AddSeconds(3) })).IsSuccess.ShouldBeTrue();
         (await sut.GetOverlayAsync(record with { StartedUtc = started.AddSeconds(5), CompletedUtc = started.AddSeconds(6) })).Value.Available.ShouldBeFalse();

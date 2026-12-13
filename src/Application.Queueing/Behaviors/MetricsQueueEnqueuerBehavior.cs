@@ -33,11 +33,11 @@ public class MetricsQueueEnqueuerBehavior(IMetricsService metricsService = null)
         }
 
         var messageName = Metrics.NormalizeTypeName(message.GetType());
-        var enqueueSeries = Metrics.Series("queueing_enqueue");
-        var typedEnqueueSeries = Metrics.Series("queueing_enqueue", messageName);
+        var enqueueSeries = Metrics.Series("bdk_queueing_enqueue");
+        var typedEnqueueSeries = Metrics.Series("bdk_queueing_enqueue", messageName);
         var currentEnqueueSeries = Metrics.CurrentSeries(enqueueSeries);
         var currentTypedEnqueueSeries = Metrics.CurrentSeries(typedEnqueueSeries);
-        var startedTimestamp = Metrics.StartTimestamp();
+        var startedTimestamp = metricsService.StartTimestamp();
 
         metricsService.AddCounter(enqueueSeries);
         metricsService.AddCounter(typedEnqueueSeries);
@@ -47,8 +47,8 @@ public class MetricsQueueEnqueuerBehavior(IMetricsService metricsService = null)
         try
         {
             await next().AnyContext();
-            metricsService.AddCounter(enqueueSeries + ".completed");
-            metricsService.AddCounter(typedEnqueueSeries + ".completed");
+            metricsService.AddCounter(enqueueSeries + "_completed");
+            metricsService.AddCounter(typedEnqueueSeries + "_completed");
         }
         catch
         {

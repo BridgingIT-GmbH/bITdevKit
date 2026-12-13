@@ -138,6 +138,28 @@
         };
         document.addEventListener('DOMContentLoaded', () => window.bdkDashboard.applySeriesColors());
 
+        window.bdkDashboard.plotlyConfig = Object.freeze({
+            responsive: true, displayModeBar: false, displaylogo: false, scrollZoom: false,
+            // Return to the latest data extent, even if the chart started with an empty time window.
+            doubleClick: 'autosize'
+        });
+
+        window.bdkDashboard.metricTraces = function(history, series, colors) {
+            const owners = history.ownerSeries?.length ? history.ownerSeries : [history];
+            const multipleNodes = new Set(owners.map(owner => owner.nodeId)).size > 1;
+            // Separate traces preserve restarts and overlapping runs. Toggle them together by metric.
+            return owners.flatMap((owner, run) => series.map(({ instrumentName, label, isDuration, markers }, index) => ({
+                x: owner.fields?.[instrumentName]?.map(point => new Date(point[0]).toISOString()) ?? owner.samples.map(sample => sample.at),
+                y: owner.fields?.[instrumentName]?.map(point => point[1]) ?? owner.samples.map(sample => (sample.values ?? sample)[instrumentName]),
+                name: label, legendgroup: instrumentName, showlegend: run === 0,
+                meta: owner.nodeId,
+                hovertemplate: multipleNodes ? '%{fullData.name} · %{meta}: %{y}<extra></extra>' : undefined,
+                type: 'scatter', mode: isDuration || markers ? 'lines+markers' : 'lines', connectgaps: false,
+                marker: { size: 4 },
+                line: { color: colors[index % colors.length], width: 2, dash: ['solid', 'dash', 'dot'][index % 3] }
+            })));
+        };
+
         window.bdkDashboard.createPlotlyLayout = function(options) {
             const settings = options || {};
             const theme = window.bdkDashboard.getChartTheme();
@@ -170,7 +192,9 @@
                 },
                 legend: settings.legend || { orientation: 'h', x: 0, y: -0.2 },
                 showlegend: settings.showlegend,
-                dragmode: false
+                dragmode: 'zoom',
+                // Plotly keeps the selected range on this plot until its data scope changes.
+                uirevision: settings.uirevision || 'live'
             };
         };
 
@@ -1607,6 +1631,8 @@
 
 <body>
     @(await RenderPartialAsync<_DashboardDialogs>())
+    @(await RenderPartialAsync<IncidentRangeScript>())
+    @(await RenderPartialAsync<ChartFocus>())
     <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
         <div class="dashboard-navbar-heading">
             <a class="navbar-brand me-0 px-3" href="@dashboardHomePath" title="@dashboardTitle" aria-label="@dashboardTitle">

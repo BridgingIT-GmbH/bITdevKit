@@ -13,9 +13,9 @@ public sealed partial class LiteDbProfilingStorageProvider
     {
         public static OperationProfilingRecord Copy(OperationProfilingRecord record, OperationProfilingOptions options)
         {
-            if (record is null || record.Id == Guid.Empty || record.NodeId == Guid.Empty || !Key(record.Key, options) || !Key(record.Kind, options)
+            if (record is null || record.Id == Guid.Empty || record.RunId == Guid.Empty || !Key(record.Key, options) || !Key(record.Kind, options)
                 || record.StartedUtc.Offset != TimeSpan.Zero || record.CompletedUtc.Offset != TimeSpan.Zero || record.Node.ProcessStartedUtc.Offset != TimeSpan.Zero
-                || record.Node.Identity.Key?.Length != 8 || !record.Node.Identity.Key.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9')
+                || record.Node.Identity.Key?.Length != 32 || !record.Node.Identity.Key.All(character => character is >= 'a' and <= 'z' or >= '0' and <= '9')
                 || record.Node.ProcessId <= 0 || record.Duration < TimeSpan.Zero || !Enum.IsDefined(record.Outcome) || record.Quality is null)
             {
                 throw new ArgumentException("A bounded completed profiling root with UTC timestamps and node identity is required.");
@@ -70,6 +70,7 @@ public sealed partial class LiteDbProfilingStorageProvider
             }
 
             var owned = record with { Dimensions = dimensions, Measurements = measurements, Sources = sources, Segments = summaries, WallTime = wall };
+
             CheckHttp(owned.Http, options);
             CheckUnique(dimensions.Select(d => d.Key));
             CheckUnique(measurements.Select(m => m.Key));
@@ -92,7 +93,7 @@ public sealed partial class LiteDbProfilingStorageProvider
 
         private static ProfilingSegmentSummary CopySummary(ProfilingSegmentSummary summary, OperationProfilingRecord root, OperationProfilingOptions options)
         {
-            if (summary is null || summary.OperationId != root.Id || summary.NodeId != root.NodeId || !Key(summary.Key, options) || summary.Path is null
+            if (summary is null || summary.OperationId != root.Id || summary.RunId != root.RunId || !Key(summary.Key, options) || summary.Path is null
                 || summary.Path.Components.Count > options.MaxSegmentDepth || summary.Path.Components.Any(c => !Key(c, options)))
             {
                 throw new ArgumentException("Invalid profiling summary ownership or path.");

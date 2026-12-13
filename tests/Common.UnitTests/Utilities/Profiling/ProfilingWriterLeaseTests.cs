@@ -65,7 +65,7 @@ public sealed class ProfilingWriterLeaseTests
         var changed = altered switch
         {
             "token" => lease with { Token = Guid.NewGuid() }, "writer" => lease with { WriterId = Guid.NewGuid() },
-            "node" => lease with { NodeId = Guid.NewGuid() }, "epoch" => lease with { StoreEpoch = Guid.NewGuid() },
+            "node" => lease with { RunId = Guid.NewGuid() }, "epoch" => lease with { StoreEpoch = Guid.NewGuid() },
             _ => lease with { Generation = lease.Generation + 1 },
         };
 
@@ -82,6 +82,7 @@ public sealed class ProfilingWriterLeaseTests
         // Arrange
         var (sut, clock, node) = Create(maximum: 1);
         var request = new ProfilingOpenWriterRequest { AttemptId = Guid.NewGuid(), Node = node };
+
         var old = (await sut.OpenWriterAsync(request)).Value;
         clock.Advance(TimeSpan.FromSeconds(30));
 
@@ -154,6 +155,6 @@ public sealed class ProfilingWriterLeaseTests
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 10, 8, 10, 0, 0, TimeSpan.Zero));
         var options = new ProfilingOptions();
         options.Storage.MaximumWriterLeases = maximum;
-        return (new(options, clock), clock, new ProfilingNodeIdentityProvider(clock).GetNode());
+        return (new(options, clock), clock, new TestNodeIdentityProvider(clock).GetNode());
     }
 }

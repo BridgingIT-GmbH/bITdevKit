@@ -113,7 +113,7 @@ public sealed class ProfilingClearContractTests
         var correlation = new RuntimeProfilingNodeCorrelation("host-node", clock.GetUtcNow());
 
         // Act
-        var runtimeNode = await sut.Runtime.GetOrCreateNodeAsync(correlation, record.Node);
+        var runtimeNode = await sut.Runtime.GetOrCreateRunAsync(correlation, record.Node);
         var operations = await sut.FindAsync(record.Id);
 
         // Assert
@@ -143,7 +143,7 @@ public sealed class ProfilingClearContractTests
         var rejected = await sut.AppendAsync([new() { Lease = lease, CompletionSequence = 2, Record = malformed }]);
 
         // Assert
-        rejected.Value.Records.Single().SafeCode.ShouldBe("NodeIdentityConflict");
+        rejected.Value.Records.Single().SafeCode.ShouldBe("RunIdentityConflict");
         (await sut.FindAsync(record.Id)).Value.ShouldNotBeNull();
     }
 
@@ -169,6 +169,7 @@ public sealed class ProfilingClearContractTests
         }
 
         var request = new ProfilingMaintenanceRequest { MaximumRoots = 1, MaximumOperationCount = 1 };
+
         var first = (await sut.ResumeMaintenanceAsync(request)).Value;
         first.CapacityEvictedOperations.ShouldBe(2);
         first.RetentionRemovedOperations.ShouldBe(0);

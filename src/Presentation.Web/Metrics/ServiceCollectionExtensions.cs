@@ -7,6 +7,8 @@ namespace Microsoft.Extensions.DependencyInjection;
 
 using BridgingIT.DevKit.Presentation.Web;
 
+/// <summary>Registers web integration for the shared Metrics feature.</summary>
+/// <example><code>services.AddMetricsEndpoints(o => o.EnableOverview());</code></example>
 public static partial class ServiceCollectionExtensions
 {
     /// <summary>
@@ -26,11 +28,7 @@ public static partial class ServiceCollectionExtensions
     {
         EnsureArg.IsNotNull(services, nameof(services));
 
-        var context = MetricsServiceCollectionExtensions.AddMetrics(services);
-        if (!context.Options.Enabled)
-        {
-            return services;
-        }
+        MetricsServiceCollectionExtensions.AddMetrics(services);
 
         var builder = new MetricsEndpointsOptionsBuilder();
         configure?.Invoke(builder);

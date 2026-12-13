@@ -25,6 +25,7 @@ public sealed class OperationProfilingQueryTests
         {
             Records = Enumerable.Range(0, 10001).Select(_ => record with { Id = Guid.NewGuid() }).ToArray(),
         };
+
         var query = new OperationProfilingQuery { MaximumAnalysisCount = 20000 };
 
         var sut = OperationProfilingAnalysis.Create(selection, query);
@@ -46,6 +47,7 @@ public sealed class OperationProfilingQueryTests
         var provider = Substitute.For<IProfilingStorageProvider>();
         provider.Operations.Returns(store);
         var options = new ProfilingOptions { Enabled = true };
+
         options.Queries.MaximumAnalysisRecords = 20000;
         var facade = new OperationProfilingQueryService(provider, options, null);
         var accepted = await facade.AnalyzeAsync(query);
@@ -218,11 +220,11 @@ public sealed class OperationProfilingQueryTests
         provider.Operations.Returns(store);
         var node = Guid.NewGuid();
         var health = Substitute.For<IOperationProfilingHealthSource>();
-        health.GetSnapshot().Returns(new OperationProfilingHealth { CountersNodeId = node, ProviderShared = true, PersistedOperations = 2, QueueRecords = 3 });
+        health.GetSnapshot().Returns(new OperationProfilingHealth { CountersRunId = node, ProviderShared = true, PersistedOperations = 2, QueueRecords = 3 });
         var sut = new OperationProfilingQueryService(provider, new() { Enabled = true }, health);
         (await sut.QueryAsync(new())).Value.TotalCount.ShouldBe(200);
         var observed = sut.GetHealth();
-        observed.CountersNodeId.ShouldBe(node);
+        observed.CountersRunId.ShouldBe(node);
         observed.ProviderShared.ShouldBeTrue();
         observed.PersistedOperations.ShouldBe(2);
         observed.QueueRecords.ShouldBe(3);
@@ -259,10 +261,11 @@ public sealed class OperationProfilingQueryTests
         var provider = Substitute.For<IProfilingStorageProvider>();
         provider.Operations.Returns(store);
         var options = new ProfilingOptions { Enabled = true };
+
         options.Queries.MaximumConcurrentQueries = 1;
         options.Queries.Timeout = timeout;
         var health = Substitute.For<IOperationProfilingHealthSource>();
-        health.GetSnapshot().Returns(new OperationProfilingHealth { ProviderScope = "NodeLocal", CountersNodeId = Guid.NewGuid() });
+        health.GetSnapshot().Returns(new OperationProfilingHealth { ProviderScope = "NodeLocal", CountersRunId = Guid.NewGuid() });
         return new(provider, options, health);
     }
 

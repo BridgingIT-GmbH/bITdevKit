@@ -106,7 +106,7 @@ public sealed class LiteDbDocumentStoreProvider(LiteDbFeatureDatabase database, 
         var now = this.clock.GetUtcNow();
         var stored = new StoredDocument
         {
-            Key = write.Key, Content = write.Content.ToArray(), ContentHash = write.ContentHash, StoredContentHash = write.StoredContentHash,
+            Key = write.Key, Content = write.Content.ToArray(), ContentLength = write.ContentLength, StoredContentLength = write.StoredContentLength, ContentHash = write.ContentHash, StoredContentHash = write.StoredContentHash,
             ETag = Guid.NewGuid().ToString("N"), CreatedAt = current?.Document.CreatedAt ?? now, LastModifiedAt = now,
             ExpiresAt = write.PreserveExpiration ? current?.Document.ExpiresAt : write.ExpiresAt,
             Properties = write.Properties?.Clone() ?? current?.Document.Properties?.Clone() ?? new(), TransformMetadata = write.TransformMetadata?.Clone() ?? new()
@@ -243,7 +243,7 @@ public sealed class LiteDbDocumentStoreProvider(LiteDbFeatureDatabase database, 
 
     private static DocumentInfo Info(StoredDocument value) => new()
     {
-        Key = value.Key, ETag = value.ETag, ContentHash = value.ContentHash, ContentLength = value.Content.Length, CreatedAt = value.CreatedAt,
+        Key = value.Key, ETag = value.ETag, ContentLength = value.ContentLength, StoredContentLength = value.StoredContentLength, ContentHash = value.ContentHash, CreatedAt = value.CreatedAt,
         LastModifiedAt = value.LastModifiedAt, ExpiresAt = value.ExpiresAt, Properties = value.Properties.Clone()
     };
 }

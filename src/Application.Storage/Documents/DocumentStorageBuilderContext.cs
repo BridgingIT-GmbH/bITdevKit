@@ -24,6 +24,18 @@ public sealed class DocumentStorageBuilderContext(
     private readonly Dictionary<Type, Func<object, IServiceProvider, object>> auditFactories = [];
     private readonly AuditBoundaryRegistrationCatalog auditRegistrations = AuditBoundaryRegistrationCatalog.GetOrAdd(services, "DocumentStorage", "Client");
 
+    /// <summary>Configures background usage collection independently of retention.</summary>
+    /// <param name="configure">The settings applied after appsettings values.</param>
+    /// <returns>The current storage builder.</returns>
+    /// <example><code>builder.WithUsageCollection(options =&gt; options.Interval(TimeSpan.FromMinutes(5)));</code></example>
+    public DocumentStorageBuilderContext WithUsageCollection(Action<StorageUsageCollectionOptionsBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(new(this.Options.UsageCollection));
+        _ = this.Options.UsageCollection.Snapshot();
+        return this;
+    }
+
     /// <summary>Selects one outer audit occurrence for this document type, with explicit business reads.</summary>
     /// <example><code>services.AddDocumentStorage().WithAuditing&lt;Customer&gt;();</code></example>
     public DocumentStorageBuilderContext WithAuditing<T>(StorageAuditOptions options = null) where T : class, new()

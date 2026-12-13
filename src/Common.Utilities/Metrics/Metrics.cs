@@ -13,8 +13,8 @@ using System.Text;
 /// </summary>
 /// <example>
 /// <code>
-/// var series = DevKitMetrics.Series("requester_send", DevKitMetrics.NormalizeTypeName(typeof(CreateOrderCommand)));
-/// var started = DevKitMetrics.StartTimestamp();
+/// var series = DevKitMetrics.Series("bdk_requester_send", DevKitMetrics.NormalizeTypeName(typeof(CreateOrderCommand)));
+/// var started = metricsService.StartTimestamp();
 /// metricsService.AddCounter(series);
 /// metricsService.AddUpDownCounter(Metrics.CurrentSeries(series), 1);
 /// metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
@@ -25,13 +25,16 @@ public static class Metrics
     /// <summary>Gets the meter name used for DevKit metrics.</summary>
     public const string MeterName = "bdk";
 
-    /// <summary>
-    /// Captures a high-resolution timestamp for subsequent duration measurement.
-    /// </summary>
-    /// <returns>The current stopwatch timestamp.</returns>
-    public static long StartTimestamp()
+    /// <summary>Normalizes an instrument name to a lower-case, underscore-separated name with one DevKit prefix.</summary>
+    /// <param name="name">The instrument name, with or without the <c>bdk_</c> prefix.</param>
+    /// <returns>The canonical instrument name.</returns>
+    /// <example><code>var name = Metrics.NormalizeName("StoragePermalinks.Operations"); // bdk_storagepermalinks_operations</code></example>
+    public static string NormalizeName(string name)
     {
-        return Stopwatch.GetTimestamp();
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+
+        var normalized = IsNormalizedName(name) ? name : NormalizePart(name);
+        return normalized.StartsWith("bdk_", StringComparison.Ordinal) ? normalized : $"bdk_{normalized}";
     }
 
     /// <summary>
@@ -86,11 +89,12 @@ public static class Metrics
     }
 
     /// <summary>
-    /// Builds a metric series name from a family name and optional dynamic parts.
+    /// Builds a <c>bdk_</c>-prefixed instrument name from a family and optional underscore-separated parts.
     /// </summary>
     /// <param name="family">The base metric family.</param>
     /// <param name="parts">Optional parts appended to the family.</param>
-    /// <returns>A normalized metric series name.</returns>
+    /// <returns>A lower-case instrument name containing only normalized parts and underscores.</returns>
+    /// <example><code>var series = Metrics.Series("bdk_requester_send", "CreateOrder"); // bdk_requester_send_createorder</code></example>
     public static string Series(string family, params string[] parts)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(family);
@@ -100,9 +104,9 @@ public static class Metrics
             .Select(NormalizePart)
             .ToArray();
 
-        return normalizedParts.Length == 0
-            ? NormalizePart(family)
-            : $"{NormalizePart(family)}_{string.Join("_", normalizedParts)}";
+        return NormalizeName(normalizedParts.Length == 0
+            ? family
+            : $"{NormalizePart(family)}_{string.Join("_", normalizedParts)}");
     }
 
     /// <summary>
@@ -110,11 +114,12 @@ public static class Metrics
     /// </summary>
     /// <param name="series">The base metric series.</param>
     /// <returns>The failure series name.</returns>
+    /// <example><code>var name = Metrics.FailureSeries("jobs_execute"); // bdk_jobs_execute_failure</code></example>
     public static string FailureSeries(string series)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(series);
 
-        return $"{series}_failure";
+        return $"{NormalizeName(series)}_failure";
     }
 
     /// <summary>
@@ -122,11 +127,12 @@ public static class Metrics
     /// </summary>
     /// <param name="series">The base metric series.</param>
     /// <returns>The duration histogram series name.</returns>
+    /// <example><code>var name = Metrics.DurationSeries("jobs_execute"); // bdk_jobs_execute_duration</code></example>
     public static string DurationSeries(string series)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(series);
 
-        return $"{series}_duration";
+        return $"{NormalizeName(series)}_duration";
     }
 
     /// <summary>
@@ -134,11 +140,33 @@ public static class Metrics
     /// </summary>
     /// <param name="series">The base metric series.</param>
     /// <returns>The current live-view series name.</returns>
+    /// <example><code>var name = Metrics.CurrentSeries("jobs_execute"); // bdk_jobs_execute_current</code></example>
     public static string CurrentSeries(string series)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(series);
 
-        return $"{series}_current";
+        return $"{NormalizeName(series)}_current";
+    }
+
+    private static bool IsNormalizedName(string name)
+    {
+        if (name[0] == '_' || name[^1] == '_') return false;
+
+        var previousUnderscore = false;
+        foreach (var character in name)
+        {
+            if (character == '_')
+            {
+                if (previousUnderscore) return false;
+                previousUnderscore = true;
+                continue;
+            }
+
+            if (character is not (>= 'a' and <= 'z' or >= '0' and <= '9')) return false;
+            previousUnderscore = false;
+        }
+
+        return true;
     }
 
     private static string FormatTypeName(Type type)

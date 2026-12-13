@@ -15,6 +15,7 @@
 </div>
 <nav class="nav nav-pills mb-2" aria-label="Storage views" data-dashboard-view="explorer">
     <a class="nav-link active" aria-current="page" href="@StorageDashboardEndpoints.BuildFilesPath(dashboardOptions)">Explorer</a>
+    <a class="nav-link" href="@(StorageDashboardEndpoints.BuildFilesPath(dashboardOptions) + "/usage")">Usage</a>
     <a class="nav-link" href="@(StorageDashboardEndpoints.BuildFilesPath(dashboardOptions) + "/diagnostics")">Diagnostics</a>
 </nav>
 

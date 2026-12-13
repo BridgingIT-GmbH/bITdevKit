@@ -36,6 +36,7 @@ public sealed partial class LiteDbProfilingStorageProvider : IProfilingStoragePr
             Storage = JsonSerializer.Deserialize<ProfilingStorageOptions>(JsonSerializer.Serialize(selected.Storage)),
             Queries = JsonSerializer.Deserialize<ProfilingQueryOptions>(JsonSerializer.Serialize(selected.Queries))
         };
+
         this.clock = clock ?? TimeProvider.System;
         this.control = database.Collection<string, NativeState>("state");
         this.rows = database.Collection<string, NativeRow>("records");
@@ -198,11 +199,11 @@ public sealed partial class LiteDbProfilingStorageProvider : IProfilingStoragePr
         public Task<IResult<ProfilingNode>> FindNodeAsync(RuntimeProfilingNodeCorrelation correlation, CancellationToken cancellationToken = default) => owner.RunAsync(frame => frame.Runtime.FindNodeAsync(correlation, cancellationToken), cancellationToken);
 
         /// <inheritdoc />
-        public Task<IResult<ProfilingNode>> GetOrCreateNodeAsync(
+        public Task<IResult<ProfilingNode>> GetOrCreateRunAsync(
             RuntimeProfilingNodeCorrelation correlation,
             ProfilingNode proposedNode,
             CancellationToken cancellationToken = default
-        ) => owner.RunAsync(frame => frame.Runtime.GetOrCreateNodeAsync(correlation, proposedNode, cancellationToken), cancellationToken);
+        ) => owner.RunAsync(frame => frame.Runtime.GetOrCreateRunAsync(correlation, proposedNode, cancellationToken), cancellationToken);
 
         /// <inheritdoc />
         public Task<IResult<RuntimeProfilingNodeParticipation>> UpsertParticipationAsync(

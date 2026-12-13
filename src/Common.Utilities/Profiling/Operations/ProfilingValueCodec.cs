@@ -7,7 +7,9 @@ namespace BridgingIT.DevKit.Common;
 
 using System.Globalization;
 
-internal static class ProfilingValueCodec
+/// <summary>Encodes and compares supported profiling scalar values.</summary>
+/// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
+public static class ProfilingValueCodec
 {
     public static ProfilingValue Add(ProfilingValue left, ProfilingValue right) => left.Type switch
     {

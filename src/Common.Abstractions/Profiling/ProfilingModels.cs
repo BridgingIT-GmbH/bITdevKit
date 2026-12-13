@@ -32,19 +32,23 @@ public readonly record struct RuntimeProfilingSessionIdentity
 
 }
 
-/// <summary>Identifies one application-process node.</summary>
-/// <example><code>var identity = ProfilingIdentityFactory.CreateNode();</code></example>
-public readonly record struct ProfilingNodeIdentity
+/// <summary>Identifies one process run.</summary>
+/// <example><code>var identity = ProfilingRunIdentity.FromId(Guid.NewGuid());</code></example>
+public readonly record struct ProfilingRunIdentity
 {
-    /// <summary>Creates a validated node identity.</summary>
+    /// <summary>Creates a validated process run identity.</summary>
     /// <param name="id">The internal persistence identifier.</param>
     /// <param name="key">The public readable key.</param>
-    /// <example><code>var identity = new ProfilingNodeIdentity(Guid.NewGuid(), "e5f6g7h8");</code></example>
-    public ProfilingNodeIdentity(Guid id, string key)
+    /// <example><code>var runId = Guid.NewGuid(); var identity = new ProfilingRunIdentity(runId, runId.ToString("N"));</code></example>
+    public ProfilingRunIdentity(Guid id, string key)
     {
         this.Id = ProfilingIdentityGuard.ValidateId(id, nameof(id));
-        this.Key = ProfilingIdentityGuard.ValidateKey(key, nameof(key));
+        this.Key = Guid.TryParseExact(key, "N", out var parsed) && parsed == id ? id.ToString("N") : throw new ArgumentException("A profiling run key must be the complete run identifier in N format.", nameof(key));
     }
+
+    /// <summary>Uses the complete run identifier as its route and persistence key.</summary>
+    /// <example><code>var identity = ProfilingRunIdentity.FromId(current.RunId);</code></example>
+    public static ProfilingRunIdentity FromId(Guid runId) => new(runId, runId.ToString("N"));
 
     /// <summary>Gets the internal persistence identifier.</summary>
     /// <example><code>var id = identity.Id;</code></example>
@@ -87,9 +91,9 @@ public readonly record struct RuntimeProfilingSnapshotIdentity
 /// <example><code>var reference = new RuntimeProfilingSessionReference("a1b2c3d4");</code></example>
 public sealed record RuntimeProfilingSessionReference(string Key);
 
-/// <summary>References one node through its public key.</summary>
-/// <param name="Key">The eight-character node key.</param>
-/// <example><code>var reference = new ProfilingNodeReference("e5f6g7h8");</code></example>
+/// <summary>References one process run through its complete public key.</summary>
+/// <param name="Key">The complete 32-character process-run key.</param>
+/// <example><code>var reference = new ProfilingNodeReference("a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4");</code></example>
 public sealed record ProfilingNodeReference(string Key);
 
 /// <summary>References one snapshot through its public key.</summary>
@@ -216,11 +220,20 @@ public sealed record RuntimeProfilingSession
 }
 
 /// <summary>Describes one stable profiling node and its private Broadcast correlation.</summary>
-/// <example><code>var nodeKey = node.Identity.Key;</code></example>
+/// <example><code>var runKey = node.Identity.Key;</code></example>
 public sealed record ProfilingNode
 {
+    /// <summary>Gets the logical node identity shared across retained process runs.</summary>
+    /// <example><code>var nodeId = node.NodeId;</code></example>
+    public string NodeId { get; init; } = string.Empty;
+
+    /// <summary>Gets the complete identity of this process run.</summary>
+    /// <example><code>var runId = node.RunId;</code></example>
+    public Guid RunId => this.Identity.Id;
+
     /// <summary>Gets the stable process-lifetime profiling identity.</summary>
-    public ProfilingNodeIdentity Identity { get; init; }
+    /// <example><code>var identity = node.Identity;</code></example>
+    public ProfilingRunIdentity Identity { get; init; }
 
     /// <summary>Gets the private registration correlation used by store providers.</summary>
     [JsonIgnore]
@@ -254,15 +267,17 @@ public sealed record RuntimeProfilingNodeParticipation
     [JsonIgnore]
     public Guid SessionId { get; init; }
 
-    /// <summary>Gets the internal node identifier.</summary>
+    /// <summary>Gets the producing run identifier.</summary>
+    /// <example><code>var runId = model.RunId;</code></example>
     [JsonIgnore]
-    public Guid NodeId { get; init; }
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the public session key.</summary>
     public string SessionKey { get; init; }
 
-    /// <summary>Gets the public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <summary>Gets the complete producing run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets whether the node is expected or an ad-hoc contributor.</summary>
     public RuntimeProfilingNodeRole Role { get; init; }
@@ -299,15 +314,17 @@ public sealed record RuntimeProfilingContext
     [JsonIgnore]
     public Guid SessionId { get; init; }
 
-    /// <summary>Gets the internal node identifier.</summary>
+    /// <summary>Gets the producing run identifier.</summary>
+    /// <example><code>var runId = model.RunId;</code></example>
     [JsonIgnore]
-    public Guid NodeId { get; init; }
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the public session key.</summary>
     public string SessionKey { get; init; }
 
-    /// <summary>Gets the public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <summary>Gets the complete producing run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets the application name when available.</summary>
     public string ApplicationName { get; init; }
@@ -355,15 +372,17 @@ public sealed record RuntimeProfilingSnapshot
     [JsonIgnore]
     public Guid SessionId { get; init; }
 
-    /// <summary>Gets the internal node identifier.</summary>
+    /// <summary>Gets the producing run identifier.</summary>
+    /// <example><code>var runId = model.RunId;</code></example>
     [JsonIgnore]
-    public Guid NodeId { get; init; }
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the public session key.</summary>
     public string SessionKey { get; init; }
 
-    /// <summary>Gets the public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <summary>Gets the complete producing run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets the UTC capture timestamp.</summary>
     [System.Text.Json.Serialization.JsonConverter(typeof(ProfilingUtcJsonConverter))]
@@ -579,11 +598,11 @@ public sealed record ProfilingMarker
     }
 
     /// <summary>Creates a node-specific annotation.</summary>
-    /// <example><code>var marker = new ProfilingMarker(Guid.NewGuid(), sessionId, nodeId, sessionKey, nodeKey, "Manual GC", utc, "GarbageCollection");</code></example>
-    public ProfilingMarker(Guid id, Guid sessionId, Guid nodeId, string sessionKey, string nodeKey, string name, DateTimeOffset timestampUtc, string kind = "Action")
+    /// <example><code>var marker = new ProfilingMarker(Guid.NewGuid(), sessionId, runId, sessionKey, runKey, "Manual GC", utc, "GarbageCollection");</code></example>
+    public ProfilingMarker(Guid id, Guid sessionId, Guid runId, string sessionKey, string runKey, string name, DateTimeOffset timestampUtc, string kind = "Action")
         : this(id, sessionId, sessionKey, name, timestampUtc, kind)
     {
-        this.Scope = ProfilingMarkerScope.Node; this.NodeId = nodeId; this.NodeKey = nodeKey;
+        this.Scope = ProfilingMarkerScope.Node; this.RunId = runId; this.RunKey = runKey;
     }
 
     /// <summary>Creates a marker for JSON materialization.</summary>
@@ -595,29 +614,37 @@ public sealed record ProfilingMarker
     /// <example><code>var id = marker.Id;</code></example>
     [JsonIgnore]
     public Guid Id { get; init; }
+
     /// <summary>Gets the internal owning session identifier.</summary>
     /// <example><code>var id = marker.SessionId;</code></example>
     [JsonIgnore]
     public Guid SessionId { get; init; }
-    /// <summary>Gets the internal node identifier only for Node scope.</summary>
-    /// <example><code>var id = marker.NodeId;</code></example>
+
+    /// <summary>Gets the exact process-run identifier only for Node scope.</summary>
+    /// <example><code>var id = marker.RunId;</code></example>
     [JsonIgnore]
-    public Guid? NodeId { get; init; }
+    public Guid? RunId { get; init; }
+
     /// <summary>Gets the readable session key.</summary>
     /// <example><code>var key = marker.SessionKey;</code></example>
     public string SessionKey { get; init; }
-    /// <summary>Gets the readable node key only for Node scope.</summary>
-    /// <example><code>var key = marker.NodeKey;</code></example>
-    public string NodeKey { get; init; }
+
+    /// <summary>Gets the complete process-run key only for Node scope.</summary>
+    /// <example><code>var key = marker.RunKey;</code></example>
+    public string RunKey { get; init; }
+
     /// <summary>Gets explicit Session or Node scope.</summary>
     /// <example><code>var scope = marker.Scope;</code></example>
     public ProfilingMarkerScope Scope { get; init; }
+
     /// <summary>Gets a bounded stable annotation kind.</summary>
     /// <example><code>var kind = marker.Kind;</code></example>
     public string Kind { get; init; }
+
     /// <summary>Gets the plain display label.</summary>
     /// <example><code>var label = marker.Name;</code></example>
     public string Name { get; init; }
+
     /// <summary>Gets instantaneous observation UTC.</summary>
     /// <example><code>var utc = marker.TimestampUtc;</code></example>
     [JsonConverter(typeof(ProfilingUtcJsonConverter))]
@@ -648,15 +675,17 @@ public sealed record ProfilingSegment
     [JsonIgnore]
     public Guid SessionId { get; init; }
 
-    /// <summary>Gets the internal owning-node identifier.</summary>
+    /// <summary>Gets the owning process-run identifier.</summary>
+    /// <example><code>var runId = model.RunId;</code></example>
     [JsonIgnore]
-    public Guid NodeId { get; init; }
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the public session key.</summary>
     public string SessionKey { get; init; }
 
-    /// <summary>Gets the public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <summary>Gets the complete producing run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets the segment name.</summary>
     public string Name { get; init; }
@@ -714,9 +743,10 @@ public sealed record ProfilingMetricObservation
     [JsonIgnore]
     public Guid SessionId { get; init; }
 
-    /// <summary>Gets the internal producing-node identifier.</summary>
+    /// <summary>Gets the producing process-run identifier.</summary>
+    /// <example><code>var runId = model.RunId;</code></example>
     [JsonIgnore]
-    public Guid NodeId { get; init; }
+    public Guid RunId { get; init; }
 
     /// <summary>Gets the optional ambient segment identifier.</summary>
     [JsonIgnore]
@@ -725,8 +755,9 @@ public sealed record ProfilingMetricObservation
     /// <summary>Gets the public session key.</summary>
     public string SessionKey { get; init; }
 
-    /// <summary>Gets the public node key.</summary>
-    public string NodeKey { get; init; }
+    /// <summary>Gets the complete producing run key.</summary>
+    /// <example><code>var runKey = model.RunKey;</code></example>
+    public string RunKey { get; init; }
 
     /// <summary>Gets the stable metric identifier.</summary>
     public string MetricIdentifier { get; init; }
@@ -796,30 +827,38 @@ public sealed record ProfilingClearResult(int RemovedSessionCount = 0, long Remo
     /// <summary>Gets the provider-coordinated clear occurrence.</summary>
     /// <example><code>var id = result.ClearId;</code></example>
     public Guid ClearId { get; init; }
+
     /// <summary>Gets roots removed from Operation history.</summary>
     /// <example><code>var count = result.RemovedOperationCount;</code></example>
     public long RemovedOperationCount { get; init; }
+
     /// <summary>Gets operation summaries removed with their owning roots.</summary>
     /// <example><code>var count = result.RemovedSegmentSummaryCount;</code></example>
     public long RemovedSegmentSummaryCount { get; init; }
+
     /// <summary>Gets the bounded maintenance lifecycle state.</summary>
     /// <example><code>var state = result.State;</code></example>
     public ProfilingClearState State { get; init; }
+
     /// <summary>Gets provider-authoritative preparation UTC.</summary>
     /// <example><code>var utc = result.PreparedUtc;</code></example>
     [JsonConverter(typeof(ProfilingUtcJsonConverter))]
     public DateTimeOffset PreparedUtc { get; init; }
+
     /// <summary>Gets provider-authoritative sealing UTC when a fence is durable.</summary>
     /// <example><code>var utc = result.SealedUtc;</code></example>
     [JsonConverter(typeof(ProfilingUtcJsonConverter))]
     public DateTimeOffset? SealedUtc { get; init; }
+
     /// <summary>Gets completion UTC when deletion and late-write fencing are complete.</summary>
     /// <example><code>var utc = result.CompletedUtc;</code></example>
     [JsonConverter(typeof(ProfilingUtcJsonConverter))]
     public DateTimeOffset? CompletedUtc { get; init; }
+
     /// <summary>Gets the provider scope in which history was cleared.</summary>
     /// <example><code>var scope = result.ProviderScope;</code></example>
     public string ProviderScope { get; init; }
+
     /// <summary>Gets whether additional bounded deletion remains.</summary>
     /// <example><code>var pending = result.HasRemainingWork;</code></example>
     public bool HasRemainingWork { get; init; }
@@ -882,13 +921,13 @@ public sealed record RuntimeProfilingControlResult(
 );
 
 /// <summary>Describes an immediate delivery outcome using the public profiling node key.</summary>
-/// <param name="NodeKey">The public profiling node key.</param>
+/// <param name="RunKey">The complete public profiling run key.</param>
 /// <param name="Outcome">The immediate Broadcast delivery outcome.</param>
 /// <param name="Detail">An optional safe description.</param>
 /// <param name="Duration">The optional delivery duration.</param>
 /// <example><code>var accepted = outcome.Outcome == RuntimeProfilingDeliveryOutcome.Accepted;</code></example>
 public sealed record RuntimeProfilingNodeOutcome(
-    string NodeKey,
+    string RunKey,
     RuntimeProfilingDeliveryOutcome Outcome,
     string Detail = null,
     TimeSpan? Duration = null
@@ -988,13 +1027,13 @@ public enum RuntimeProfilingSignalConfidence
 
 /// <summary>Defines one evaluation request using public readable keys.</summary>
 /// <param name="SessionKey">The selected session key.</param>
-/// <param name="NodeKey">The selected node key.</param>
+/// <param name="RunKey">The selected process-run key.</param>
 /// <param name="SnapshotAKey">The optional earlier snapshot key.</param>
 /// <param name="SnapshotBKey">The optional later snapshot key.</param>
-/// <example><code>var request = new RuntimeProfilingEvaluationRequest(sessionKey, nodeKey);</code></example>
+/// <example><code>var request = new RuntimeProfilingEvaluationRequest(sessionKey, runKey);</code></example>
 public sealed record RuntimeProfilingEvaluationRequest(
     string SessionKey,
-    string NodeKey,
+    string RunKey,
     string SnapshotAKey = null,
     string SnapshotBKey = null
 );
@@ -1002,7 +1041,7 @@ public sealed record RuntimeProfilingEvaluationRequest(
 /// <summary>Describes the exact scope evaluated.</summary>
 /// <param name="Mode">The evaluation mode.</param>
 /// <param name="SessionKey">The selected session key.</param>
-/// <param name="NodeKey">The selected node key.</param>
+/// <param name="RunKey">The selected process-run key.</param>
 /// <param name="SnapshotKeys">The optional ordered snapshot keys.</param>
 /// <param name="StartedUtc">The evaluated UTC start.</param>
 /// <param name="EndedUtc">The evaluated UTC end.</param>
@@ -1012,7 +1051,7 @@ public sealed record RuntimeProfilingEvaluationRequest(
 public sealed record RuntimeProfilingEvaluationScope(
     RuntimeProfilingEvaluationMode Mode,
     string SessionKey,
-    string NodeKey,
+    string RunKey,
     IReadOnlyList<string> SnapshotKeys,
     DateTimeOffset? StartedUtc,
     DateTimeOffset? EndedUtc,

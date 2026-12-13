@@ -16,7 +16,7 @@ using BridgingIT.DevKit.Common;
 /// services.AddJobScheduler();
 /// </code>
 /// </example>
-internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
+public sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
 {
     private const string JobNameTag = "jobs.job.name";
     private const string TriggerNameTag = "jobs.trigger.name";
@@ -26,6 +26,8 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
     private const string StatusTag = "jobs.status";
     private const string EventSourceTag = "jobs.event.source";
 
+    /// <summary>Records a scheduler sweep, recovered leases, and worker utilization.</summary>
+    /// <example><code>metrics.RecordSweepCycle(0, 3, 5, 1, 4);</code></example>
     public void RecordSweepCycle(
         int recoveredCount,
         int materializedCount,
@@ -33,17 +35,19 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
         int activeExecutionCount,
         int maxConcurrency)
     {
-        metricsService?.AddCounter("jobs_sweep_cycles");
+        metricsService?.AddCounter("bdk_jobs_sweep_cycles");
         if (recoveredCount > 0)
         {
-            metricsService?.AddCounter("jobs_leases_recovered", recoveredCount);
+            metricsService?.AddCounter("bdk_jobs_leases_recovered", recoveredCount);
         }
 
         metricsService?.RecordHistogram(
-            "jobs_worker_utilization",
+            "bdk_jobs_worker_utilization",
             maxConcurrency <= 0 ? 0D : (double)activeExecutionCount / maxConcurrency);
     }
 
+    /// <summary>Records newly materialized occurrences with the job and trigger dimensions.</summary>
+    /// <example><code>metrics.RecordMaterializedOccurrences(jobName, triggerName, triggerType, 3);</code></example>
     public void RecordMaterializedOccurrences(
         string jobName,
         string triggerName,
@@ -56,11 +60,13 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
         }
 
         metricsService?.AddCounter(
-            "jobs_occurrences_materialized",
+            "bdk_jobs_occurrences_materialized",
             count,
             CreateTags(jobName, triggerName, triggerType));
     }
 
+    /// <summary>Records an accepted scheduler event and whether it is a duplicate.</summary>
+    /// <example><code>metrics.RecordEventAccepted("orders", false);</code></example>
     public void RecordEventAccepted(string source, bool duplicate)
     {
         var tags = CreateTags(
@@ -69,19 +75,25 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
                 new(EventSourceTag, source),
                 new(StatusTag, duplicate ? "duplicate" : "accepted"),
             ]);
-        metricsService?.AddCounter("jobs_events_accepted", tags: tags);
+        metricsService?.AddCounter("bdk_jobs_events_accepted", tags: tags);
     }
 
+    /// <summary>Records an acquired execution lease.</summary>
+    /// <example><code>metrics.RecordLeaseAcquired();</code></example>
     public void RecordLeaseAcquired()
     {
-        metricsService?.AddCounter("jobs_leases_acquired");
+        metricsService?.AddCounter("bdk_jobs_leases_acquired");
     }
 
+    /// <summary>Records a renewed execution lease.</summary>
+    /// <example><code>metrics.RecordLeaseRenewed();</code></example>
     public void RecordLeaseRenewed()
     {
-        metricsService?.AddCounter("jobs_leases_renewed");
+        metricsService?.AddCounter("bdk_jobs_leases_renewed");
     }
 
+    /// <summary>Records execution admission, active work, occurrence age, and utilization.</summary>
+    /// <example><code>metrics.RecordExecutionStarted(occurrence, trigger, 1, 4, DateTimeOffset.UtcNow);</code></example>
     public void RecordExecutionStarted(
         JobOccurrence occurrence,
         JobTriggerDefinition trigger,
@@ -93,19 +105,21 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
             occurrence.JobName,
             occurrence.TriggerName,
             trigger?.TriggerType);
-        metricsService?.AddCounter("jobs_executions_started", tags: tags);
-        metricsService?.AddUpDownCounter("jobs_executions_active", 1, tags);
+        metricsService?.AddCounter("bdk_jobs_executions_started", tags: tags);
+        metricsService?.AddUpDownCounter("bdk_jobs_executions_active", 1, tags);
         metricsService?.RecordHistogram(
-            "jobs_occurrence_age",
+            "bdk_jobs_occurrence_age",
             Math.Max(0D, (nowUtc - occurrence.DueUtc).TotalMilliseconds),
             "ms",
             tags);
         metricsService?.RecordHistogram(
-            "jobs_worker_utilization",
+            "bdk_jobs_worker_utilization",
             maxConcurrency <= 0 ? 0D : (double)activeExecutionCount / maxConcurrency,
             tags: tags);
     }
 
+    /// <summary>Records an execution outcome and duration and decrements active work.</summary>
+    /// <example><code>metrics.RecordExecutionCompleted(occurrence, trigger, status, TimeSpan.FromSeconds(2));</code></example>
     public void RecordExecutionCompleted(
         JobOccurrence occurrence,
         JobTriggerDefinition trigger,
@@ -116,7 +130,7 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
             occurrence.JobName,
             occurrence.TriggerName,
             trigger?.TriggerType);
-        metricsService?.AddUpDownCounter("jobs_executions_active", -1, commonTags);
+        metricsService?.AddUpDownCounter("bdk_jobs_executions_active", -1, commonTags);
 
         var tags = CreateTags(
             occurrence.JobName,
@@ -125,12 +139,14 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
             additional: [new(StatusTag, status.ToString())]);
         metricsService?.AddCounter(StatusCounterName(status), tags: tags);
         metricsService?.RecordHistogram(
-            "jobs_execution_duration",
+            "bdk_jobs_execution_duration",
             Math.Max(0D, duration.TotalMilliseconds),
             "ms",
             tags);
     }
 
+    /// <summary>Records the outcome of a management operation with optional job and trigger dimensions.</summary>
+    /// <example><code>metrics.RecordManagementOperation("pause", true, "invoice-import");</code></example>
     public void RecordManagementOperation(
         string operation,
         bool success,
@@ -145,17 +161,17 @@ internal sealed class JobSchedulerMetrics(IMetricsService metricsService = null)
                 new(OperationTag, operation),
                 new(SuccessTag, success),
             ]);
-        metricsService?.AddCounter("jobs_management_operations", tags: tags);
+        metricsService?.AddCounter("bdk_jobs_management_operations", tags: tags);
     }
 
     private static string StatusCounterName(JobExecutionStatus status) => status switch
     {
-        JobExecutionStatus.Completed => "jobs_executions_completed",
-        JobExecutionStatus.Retried => "jobs_executions_retried",
-        JobExecutionStatus.TimedOut => "jobs_executions_timedout",
-        JobExecutionStatus.Cancelled => "jobs_executions_cancelled",
-        JobExecutionStatus.Interrupted => "jobs_executions_interrupted",
-        _ => "jobs_executions_failed",
+        JobExecutionStatus.Completed => "bdk_jobs_executions_completed",
+        JobExecutionStatus.Retried => "bdk_jobs_executions_retried",
+        JobExecutionStatus.TimedOut => "bdk_jobs_executions_timedout",
+        JobExecutionStatus.Cancelled => "bdk_jobs_executions_cancelled",
+        JobExecutionStatus.Interrupted => "bdk_jobs_executions_interrupted",
+        _ => "bdk_jobs_executions_failed",
     };
 
     private static MetricTag[] CreateTags(

@@ -10,7 +10,7 @@
     const helpTooltips = new Map();
     function initializeHelp() {
         if (disposed || !window.bootstrap?.Tooltip) return;
-        workspace.querySelectorAll('[data-dashboard-help]').forEach(element => {
+        workspace.querySelectorAll('[data-dashboard-help]:not(.dashboard-chart-focus *)').forEach(element => {
             if (!helpTooltips.has(element)) helpTooltips.set(element, window.bootstrap.Tooltip.getOrCreateInstance(element,
                 { container: 'body', trigger: 'hover focus', html: false }));
         });

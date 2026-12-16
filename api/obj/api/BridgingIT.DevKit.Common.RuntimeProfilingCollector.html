@@ -172,7 +172,7 @@ scheduled and manual operations, and no store polling is used for control.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RuntimeProfilingCollector(IRuntimeProfilingStore store, IRuntimeProfilingSnapshotProbe probe, IRuntimeProfilingContextFactory contextFactory, IRuntimeProfilingNodeRegistrationAdapter nodeIdentityProvider, RuntimeProfilingSessionFinalizer finalizer, ProfilingOptions options, TimeProvider timeProvider, IBroadcastRegistryStore broadcastRegistry = null, IBroadcastNodeIdentityProvider broadcastIdentityProvider = null, RuntimeProfilingActiveSessionContext activeSessionContext = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public RuntimeProfilingCollector(IRuntimeProfilingStore store, IRuntimeProfilingSnapshotProbe probe, IRuntimeProfilingContextFactory contextFactory, IRuntimeProfilingNodeRegistrationAdapter runIdentityProvider, RuntimeProfilingSessionFinalizer finalizer, ProfilingOptions options, TimeProvider timeProvider, IBroadcastRegistryStore broadcastRegistry = null, IBroadcastNodeIdentityProvider broadcastIdentityProvider = null, RuntimeProfilingActiveSessionContext activeSessionContext = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -186,7 +186,7 @@ scheduled and manual operations, and no store polling is used for control.</p>
     <dt><code>contextFactory</code> <a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingContextFactory.html">IRuntimeProfilingContextFactory</a></dt>
     <dd><p>The immutable runtime-context factory.</p>
 </dd>
-    <dt><code>nodeIdentityProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingNodeRegistrationAdapter.html">IRuntimeProfilingNodeRegistrationAdapter</a></dt>
+    <dt><code>runIdentityProvider</code> <a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingNodeRegistrationAdapter.html">IRuntimeProfilingNodeRegistrationAdapter</a></dt>
     <dd><p>The profiling node identity provider.</p>
 </dd>
     <dt><code>finalizer</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionFinalizer.html">RuntimeProfilingSessionFinalizer</a></dt>

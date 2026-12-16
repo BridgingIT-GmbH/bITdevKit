@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsHealthRegistry | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsHealthRegistry | bITdevKit API Reference ">
+      
+      <meta name="description" content="Holds the latest local evidence for fixed collector groups and feature slots without performing provider I/O.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsHealthRegistry" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry" class="text-break">
+    <span dir="auto">Class MetricsHealthRegistry</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Holds the latest local evidence for fixed collector groups and feature slots without performing provider I/O.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetricsHealthRegistry</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsHealthRegistry</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_examples">Examples</h2>
+  <pre><code class="lang-csharp">var report = services.GetRequiredService&lt;MetricsHealthRegistry&gt;().Snapshot();</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsOptions_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_BridgingIT_DevKit_Common_INodeIdentityProvider_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IDatabaseMetricsCapabilities__" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.#ctor(BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsOptions,BridgingIT.DevKit.Common.MetricsStorageOptions,System.TimeProvider,BridgingIT.DevKit.Common.INodeIdentityProvider,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IDatabaseMetricsCapabilities})">
+    <span dir="auto">MetricsHealthRegistry(IMetricsControl, MetricsOptions, MetricsStorageOptions, TimeProvider, INodeIdentityProvider, IEnumerable&lt;IDatabaseMetricsCapabilities&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the shared process controls, identity, clock and resource registration budget.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthRegistry(IMetricsControl control, MetricsOptions options, MetricsStorageOptions storage, TimeProvider timeProvider = null, INodeIdentityProvider identities = null, IEnumerable&lt;IDatabaseMetricsCapabilities&gt; capabilities = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsOptions.html">MetricsOptions</a></dt>
+    <dd></dd>
+    <dt><code>storage</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+    <dt><code>identities</code> <a class="xref" href="BridgingIT.DevKit.Common.INodeIdentityProvider.html">INodeIdentityProvider</a></dt>
+    <dd></dd>
+    <dt><code>capabilities</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IDatabaseMetricsCapabilities.html">IDatabaseMetricsCapabilities</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsOptions_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_BridgingIT_DevKit_Common_INodeIdentityProvider_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IDatabaseMetricsCapabilities___examples">Examples</h4>
+  <pre><code class="lang-csharp">var registry = new MetricsHealthRegistry(control, options, storage, clock);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_BeginAttempt_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.BeginAttempt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_BeginAttempt_BridgingIT_DevKit_Common_MetricsGroupKey_BridgingIT_DevKit_Common_MetricsResourceAuthority_System_Nullable_System_DateTimeOffset__" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.BeginAttempt(BridgingIT.DevKit.Common.MetricsGroupKey,BridgingIT.DevKit.Common.MetricsResourceAuthority,System.Nullable{System.DateTimeOffset})">
+    <span dir="auto">BeginAttempt(MetricsGroupKey, MetricsResourceAuthority, DateTimeOffset?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Admits a scheduled or manual attempt only for the current period and authority.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthAttempt BeginAttempt(MetricsGroupKey key, MetricsResourceAuthority authority = null, DateTimeOffset? nextDueAtUtc = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+    <dt><code>authority</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a></dt>
+    <dd></dd>
+    <dt><code>nextDueAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthAttempt.html">MetricsHealthAttempt</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_BeginAttempt_BridgingIT_DevKit_Common_MetricsGroupKey_BridgingIT_DevKit_Common_MetricsResourceAuthority_System_Nullable_System_DateTimeOffset___examples">Examples</h4>
+  <pre><code class="lang-csharp">var attempt = registry.BeginAttempt(key, grant);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_CompleteAttempt_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.CompleteAttempt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_CompleteAttempt_BridgingIT_DevKit_Common_MetricsHealthAttempt_System_Nullable_System_DateTimeOffset__System_String_System_Boolean_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.CompleteAttempt(BridgingIT.DevKit.Common.MetricsHealthAttempt,System.Nullable{System.DateTimeOffset},System.String,System.Boolean,System.String)">
+    <span dir="auto">CompleteAttempt(MetricsHealthAttempt, DateTimeOffset?, string, bool, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Accepts a single current outcome. A failed or baseline-only attempt never advances the success time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CompleteAttempt(MetricsHealthAttempt receipt, DateTimeOffset? observedAtUtc, string failure = null, bool baseline = false, string unavailableReason = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>receipt</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthAttempt.html">MetricsHealthAttempt</a></dt>
+    <dd></dd>
+    <dt><code>observedAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>failure</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>baseline</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>unavailableReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_CompleteAttempt_BridgingIT_DevKit_Common_MetricsHealthAttempt_System_Nullable_System_DateTimeOffset__System_String_System_Boolean_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.CompleteAttempt(attempt, observation.ObservedAtUtc);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_GetResourceIds_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.GetResourceIds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_GetResourceIds" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.GetResourceIds">
+    <span dir="auto">GetResourceIds()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the bounded local grant keys without copying or reevaluating every schedule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; GetResourceIds()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_GetResourceIds_examples">Examples</h4>
+  <pre><code class="lang-csharp">var ids = registry.GetResourceIds();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordFailure_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RecordFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordFailure_System_String_System_String_System_Nullable_System_Int64__" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RecordFailure(System.String,System.String,System.Nullable{System.Int64})">
+    <span dir="auto">RecordFailure(string, string, long?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retains the time and bounded reason code of an instrumentation failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordFailure(string feature, string reason, long? collectionVersion = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>reason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>collectionVersion</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordFailure_System_String_System_String_System_Nullable_System_Int64___examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RecordFailure("http", "recording-failed");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordSuccess_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RecordSuccess*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordSuccess_System_String_System_Nullable_System_Int64__" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RecordSuccess(System.String,System.Nullable{System.Int64})">
+    <span dir="auto">RecordSuccess(string, long?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks an admitted recording successful, regardless of the recorded business result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordSuccess(string feature, long? collectionVersion = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>collectionVersion</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RecordSuccess_System_String_System_Nullable_System_Int64___examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RecordSuccess("messaging");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RegisterGroup_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RegisterGroup*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RegisterGroup_BridgingIT_DevKit_Common_MetricsGroupKey_System_TimeSpan_System_String_System_Nullable_System_DateTimeOffset__System_String_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RegisterGroup(BridgingIT.DevKit.Common.MetricsGroupKey,System.TimeSpan,System.String,System.Nullable{System.DateTimeOffset},System.String)">
+    <span dir="auto">RegisterGroup(MetricsGroupKey, TimeSpan, string, DateTimeOffset?, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a bounded schedule before the first attempt. Repeated registration preserves the existing deadline.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterGroup(MetricsGroupKey key, TimeSpan interval, string label = null, DateTimeOffset? eligibleAtUtc = null, string unavailableReason = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+    <dt><code>interval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>label</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>eligibleAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>unavailableReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RegisterGroup_BridgingIT_DevKit_Common_MetricsGroupKey_System_TimeSpan_System_String_System_Nullable_System_DateTimeOffset__System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RegisterGroup(new("system", "runtime"), TimeSpan.FromSeconds(1));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Reset_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Reset*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Reset" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Reset">
+    <span dir="auto">Reset()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears local history and outstanding receipts while retaining registration and pause state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Reset()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Reset_examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.Reset();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_ResourceReport_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.ResourceReport*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_ResourceReport_BridgingIT_DevKit_Common_MetricsResourceAuthority_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.ResourceReport(BridgingIT.DevKit.Common.MetricsResourceAuthority)">
+    <span dir="auto">ResourceReport(MetricsResourceAuthority)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures only the groups protected by an exact unexpired resource lease.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthReport ResourceReport(MetricsResourceAuthority authority)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>authority</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthReport.html">MetricsHealthReport</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_ResourceReport_BridgingIT_DevKit_Common_MetricsResourceAuthority__examples">Examples</h4>
+  <pre><code class="lang-csharp">var report = registry.ResourceReport(grant);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Retire_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Retire*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Retire_System_String_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Retire(System.String,System.Boolean)">
+    <span dir="auto">Retire(string, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invalidates receipts immediately on release. Alias retirement also removes its schedules.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Retire(string resourceId, bool unregister = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>unregister</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Retire_System_String_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.Retire(resourceId);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RunReport_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RunReport*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RunReport_BridgingIT_DevKit_Common_MetricsStorageStatus_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.RunReport(BridgingIT.DevKit.Common.MetricsStorageStatus)">
+    <span dir="auto">RunReport(MetricsStorageStatus)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures node-local groups and recording activity for the next writer renewal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthReport RunReport(MetricsStorageStatus status)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>status</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatus.html">MetricsStorageStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthReport.html">MetricsHealthReport</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_RunReport_BridgingIT_DevKit_Common_MetricsStorageStatus__examples">Examples</h4>
+  <pre><code class="lang-csharp">var report = registry.RunReport(coordinator.GetStatus());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetAuthority_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.SetAuthority*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetAuthority_BridgingIT_DevKit_Common_MetricsResourceAuthority_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.SetAuthority(BridgingIT.DevKit.Common.MetricsResourceAuthority)">
+    <span dir="auto">SetAuthority(MetricsResourceAuthority)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Installs a grant. Only a change of authority restarts warmup.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetAuthority(MetricsResourceAuthority authority)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>authority</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetAuthority_BridgingIT_DevKit_Common_MetricsResourceAuthority__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.SetAuthority(grant);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetNextDue_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.SetNextDue*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetNextDue_BridgingIT_DevKit_Common_MetricsGroupKey_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.SetNextDue(BridgingIT.DevKit.Common.MetricsGroupKey,System.DateTimeOffset)">
+    <span dir="auto">SetNextDue(MetricsGroupKey, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Updates the next expected time for a worker whose manual requests keep the original schedule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetNextDue(MetricsGroupKey key, DateTimeOffset nextDueAtUtc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+    <dt><code>nextDueAtUtc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_SetNextDue_BridgingIT_DevKit_Common_MetricsGroupKey_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.SetNextDue(key, scheduledAt);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Snapshot_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Snapshot*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Snapshot" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.Snapshot">
+    <span dir="auto">Snapshot()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a detached local view of every registered group and active feature slot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthReport Snapshot()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthReport.html">MetricsHealthReport</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_Snapshot_examples">Examples</h4>
+  <pre><code class="lang-csharp">var groups = registry.Snapshot().Groups;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthRegistry_UnregisterGroup_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.UnregisterGroup*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthRegistry_UnregisterGroup_BridgingIT_DevKit_Common_MetricsGroupKey_" data-uid="BridgingIT.DevKit.Common.MetricsHealthRegistry.UnregisterGroup(BridgingIT.DevKit.Common.MetricsGroupKey)">
+    <span dir="auto">UnregisterGroup(MetricsGroupKey)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes a registration when a provisional store name resolves to a physical owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UnregisterGroup(MetricsGroupKey key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthRegistry_UnregisterGroup_BridgingIT_DevKit_Common_MetricsGroupKey__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.UnregisterGroup(oldKey);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -548,19 +548,19 @@
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeKey_" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeKey*" data-overload></a>
+  <a id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeId_" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeId*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeKey" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeKey">
-    <span dir="auto">NodeKey</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeId" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeId">
+    <span dir="auto">NodeId</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the selected public node key.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the optional logical-node filter.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string NodeId { get; set; }</code></pre>
   </div>
 
 
@@ -575,37 +575,8 @@
 
 
 
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeKeys_" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeKeys*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeKeys" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.NodeKeys">
-    <span dir="auto">NodeKeys</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the selectable expected and ad-hoc node keys.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; NodeKeys { get; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">model.NodeId = "worker_a";</code></pre>
 
 
 
@@ -670,6 +641,76 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKey_" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKey" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the selected complete run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runKey = model.RunKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKeys_" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.RunKeys*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKeys" data-uid="BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.DashboardProfilingViewModel.RunKeys">
+    <span dir="auto">RunKeys</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete run keys for expected and ad-hoc contributors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; RunKeys { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Profiling_Dashboard_Pages_DashboardProfilingViewModel_RunKeys_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runKeys = model.RunKeys;</code></pre>
 
 
 

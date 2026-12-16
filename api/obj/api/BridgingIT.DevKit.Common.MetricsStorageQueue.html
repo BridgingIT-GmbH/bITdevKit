@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsStorageQueue | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsStorageQueue | bITdevKit API Reference ">
+      
+      <meta name="description" content="Bounds queued, selected, and retrying immutable record ownership.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsStorageQueue" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue" class="text-break">
+    <span dir="auto">Class MetricsStorageQueue</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Bounds queued, selected, and retrying immutable record ownership.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetricsStorageQueue</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsStorageQueue</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsStorageQueue_examples">Examples</h2>
+  <pre><code class="lang-csharp">var queue = new MetricsStorageQueue(options, clock);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.#ctor(BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">MetricsStorageQueue(MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a queue that uses the system clock.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageQueue(MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var queue = new MetricsStorageQueue(options);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.#ctor(BridgingIT.DevKit.Common.MetricsStorageOptions,System.TimeProvider)">
+    <span dir="auto">MetricsStorageQueue(MetricsStorageOptions, TimeProvider)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Bounds queued, selected, and retrying immutable record ownership.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageQueue(MetricsStorageOptions options, TimeProvider timeProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd><p>The configured resource ceilings.</p>
+</dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd><p>The local clock for queue admission times.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var queue = new MetricsStorageQueue(options, clock);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_RawDrained_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.RawDrained*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_RawDrained" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.RawDrained">
+    <span dir="auto">RawDrained</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether all raw records preceding a new summary watermark have settled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RawDrained { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_RawDrained_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (queue.RawDrained) CloseBuckets();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_SummaryLosses_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.SummaryLosses*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_SummaryLosses" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.SummaryLosses">
+    <span dir="auto">SummaryLosses</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets discarded derived records separately from losses of raw measurements.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long SummaryLosses { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_SummaryLosses_examples">Examples</h4>
+  <pre><code class="lang-csharp">var omitted = queue.SummaryLosses;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_BindBootstrap_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.BindBootstrap*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_BindBootstrap_System_Int64_System_Collections_Generic_IReadOnlySet_System_String__" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.BindBootstrap(System.Int64,System.Collections.Generic.IReadOnlySet{System.String})">
+    <span dir="auto">BindBootstrap(long, IReadOnlySet&lt;string&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Assigns the initial durable generation once after the source has restored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void BindBootstrap(long generation, IReadOnlySet&lt;string&gt; readySources)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>generation</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>readySources</code> <span class="xref">IReadOnlySet</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_BindBootstrap_System_Int64_System_Collections_Generic_IReadOnlySet_System_String___examples">Examples</h4>
+  <pre><code class="lang-csharp">queue.BindBootstrap(generation, readySources);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_Clear_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.Clear*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_Clear" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Discards all pre-clear or abandoned ownership.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_Clear_examples">Examples</h4>
+  <pre><code class="lang-csharp">queue.Clear();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_CompleteBatch_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.CompleteBatch*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_CompleteBatch" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.CompleteBatch">
+    <span dir="auto">CompleteBatch()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases only a successfully settled active batch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CompleteBatch()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_CompleteBatch_examples">Examples</h4>
+  <pre><code class="lang-csharp">queue.CompleteBatch();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.GetStatus*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.GetStatus">
+    <span dir="auto">GetStatus()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets charged records, bytes, and observed data loss.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (int Count, long Bytes, long Dropped, long Expired, long Rejected, int InFlight, long InFlightBytes) GetStatus()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<span class="xref">int</span> <span class="xref">Count</span>, <span class="xref">long</span> <span class="xref">Bytes</span>, <span class="xref">long</span> <span class="xref">Dropped</span>, <span class="xref">long</span> <span class="xref">Expired</span>, <span class="xref">long</span> <span class="xref">Rejected</span>, <span class="xref">int</span> <span class="xref">InFlight</span>, <span class="xref">long</span> <span class="xref">InFlightBytes</span>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus_examples">Examples</h4>
+  <pre><code class="lang-csharp">var status = queue.GetStatus();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.GetStatus*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus_System_Nullable_System_DateTimeOffset___" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.GetStatus(System.Nullable{System.DateTimeOffset}@)">
+    <span dir="auto">GetStatus(out DateTimeOffset?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the queue totals and oldest outstanding admission in one snapshot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (int Count, long Bytes, long Dropped, long Expired, long Rejected, int InFlight, long InFlightBytes) GetStatus(out DateTimeOffset? oldestPendingAtUtc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>oldestPendingAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd><p>The first outstanding admission, including retrying work, or null when empty.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<span class="xref">int</span> <span class="xref">Count</span>, <span class="xref">long</span> <span class="xref">Bytes</span>, <span class="xref">long</span> <span class="xref">Dropped</span>, <span class="xref">long</span> <span class="xref">Expired</span>, <span class="xref">long</span> <span class="xref">Rejected</span>, <span class="xref">int</span> <span class="xref">InFlight</span>, <span class="xref">long</span> <span class="xref">InFlightBytes</span>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_GetStatus_System_Nullable_System_DateTimeOffset____examples">Examples</h4>
+  <pre><code class="lang-csharp">var status = queue.GetStatus(out var oldest);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportExpired_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.ReportExpired*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportExpired_System_Int32_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.ReportExpired(System.Int32)">
+    <span dir="auto">ReportExpired(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports observations whose original expiration passed before persistence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReportExpired(int count = 1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>count</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportExpired_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">queue.ReportExpired(count);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportRejected_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.ReportRejected*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportRejected_System_Int32_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.ReportRejected(System.Int32)">
+    <span dir="auto">ReportRejected(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports bounded observations rejected by lost resource ownership or invalid admission.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReportRejected(int count = 1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>count</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_ReportRejected_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">queue.ReportRejected(result.Rejected);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_SelectBatch_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.SelectBatch*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_SelectBatch" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.SelectBatch">
+    <span dir="auto">SelectBatch()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects or returns the same charged retry batch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsStorageRecord&gt; SelectBatch()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_SelectBatch_examples">Examples</h4>
+  <pre><code class="lang-csharp">var records = queue.SelectBatch();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAdd_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.TryAdd*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAdd_BridgingIT_DevKit_Common_MetricsStorageRecord_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.TryAdd(BridgingIT.DevKit.Common.MetricsStorageRecord,System.Boolean)">
+    <span dir="auto">TryAdd(MetricsStorageRecord, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Admits immediately, evicting oldest pending ownership if required.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryAdd(MetricsStorageRecord record, bool allowBootstrap = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+    <dt><code>allowBootstrap</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAdd_BridgingIT_DevKit_Common_MetricsStorageRecord_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var admitted = queue.TryAdd(record);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAddSummary_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.TryAddSummary*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAddSummary_BridgingIT_DevKit_Common_MetricsStorageRecord_" data-uid="BridgingIT.DevKit.Common.MetricsStorageQueue.TryAddSummary(BridgingIT.DevKit.Common.MetricsStorageRecord)">
+    <span dir="auto">TryAddSummary(MetricsStorageRecord)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Charges derived work against the existing queue without displacing raw observations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryAddSummary(MetricsStorageRecord record)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageQueue_TryAddSummary_BridgingIT_DevKit_Common_MetricsStorageRecord__examples">Examples</h4>
+  <pre><code class="lang-csharp">var accepted = queue.TryAddSummary(summary);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

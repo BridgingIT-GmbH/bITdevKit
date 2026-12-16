@@ -993,12 +993,12 @@ public DateTimeOffset? FromUtc { get; init; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets an optional executing process filter.</p>
+  <div class="markdown level1 summary"><p>Gets an optional stable logical node filter across process runs.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Guid? NodeId { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string NodeId { get; init; }</code></pre>
   </div>
 
 
@@ -1007,14 +1007,14 @@ public DateTimeOffset? FromUtc { get; init; }</code></pre>
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><span class="xref">Guid</span>?</dt>
+    <dt><span class="xref">string</span></dt>
     <dd></dd>
   </dl>
 
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingQuery_NodeId_examples">Examples</h4>
-  <pre><code class="lang-csharp">var value = record.NodeId;</code></pre>
+  <pre><code class="lang-csharp">var query = new OperationProfilingQuery { NodeId = "worker_a" };</code></pre>
 
 
 
@@ -1155,6 +1155,41 @@ public DateTimeOffset? FromUtc { get; init; }</code></pre>
 
   <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingQuery_Route_examples">Examples</h4>
   <pre><code class="lang-csharp">var value = record.Route;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_OperationProfilingQuery_RunId_" data-uid="BridgingIT.DevKit.Common.OperationProfilingQuery.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OperationProfilingQuery_RunId" data-uid="BridgingIT.DevKit.Common.OperationProfilingQuery.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets an optional executing process filter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? RunId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingQuery_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = record.RunId;</code></pre>
 
 
 

@@ -305,7 +305,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;RuntimeProfilingSnapshotComparison&gt;&gt; CompareSnapshotsAsync(string sessionKey, string nodeKey, string snapshotAKey, string snapshotBKey, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;RuntimeProfilingSnapshotComparison&gt;&gt; CompareSnapshotsAsync(string sessionKey, string runKey, string snapshotAKey, string snapshotBKey, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -313,8 +313,8 @@
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The public session key.</p>
 </dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
-    <dd><p>The public node key.</p>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
+    <dd><p>The complete public process-run key.</p>
 </dd>
     <dt><code>snapshotAKey</code> <span class="xref">string</span></dt>
     <dd><p>The earlier public snapshot key.</p>
@@ -340,7 +340,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_IRuntimeProfilingQueryService_CompareSnapshotsAsync_System_String_System_String_System_String_System_String_System_Threading_CancellationToken__examples">Examples</h4>
-  <pre><code class="lang-csharp">var comparison = await queries.CompareSnapshotsAsync(sessionKey, nodeKey, firstKey, secondKey, cancellationToken);</code></pre>
+  <pre><code class="lang-csharp">var comparison = await queries.CompareSnapshotsAsync(sessionKey, runKey, firstKey, secondKey, cancellationToken);</code></pre>
 
 
 
@@ -491,7 +491,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;string&gt;&gt; ExportSnapshotsJsonAsync(string sessionKey, string nodeKey = null, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;string&gt;&gt; ExportSnapshotsJsonAsync(string sessionKey, string runKey = null, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -499,8 +499,8 @@
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The public session key.</p>
 </dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
-    <dd><p>An optional public node key; omit it for the complete session.</p>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
+    <dd><p>An optional complete process-run key; omit it for the complete session.</p>
 </dd>
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
     <dd><p>Cancels the query.</p>
@@ -520,7 +520,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_IRuntimeProfilingQueryService_ExportSnapshotsJsonAsync_System_String_System_String_System_Threading_CancellationToken__examples">Examples</h4>
-  <pre><code class="lang-csharp">var json = await queries.ExportSnapshotsJsonAsync(sessionKey, nodeKey, cancellationToken);</code></pre>
+  <pre><code class="lang-csharp">var json = await queries.ExportSnapshotsJsonAsync(sessionKey, runKey, cancellationToken);</code></pre>
 
 
 
@@ -539,7 +539,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;RuntimeProfilingNodeSessionData&gt;&gt; GetNodeSessionAsync(string sessionKey, string nodeKey, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">Task&lt;IResult&lt;RuntimeProfilingNodeSessionData&gt;&gt; GetNodeSessionAsync(string sessionKey, string runKey, CancellationToken cancellationToken = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -547,8 +547,8 @@
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The public session key.</p>
 </dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
-    <dd><p>The public node key.</p>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
+    <dd><p>The complete public process-run key.</p>
 </dd>
     <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
     <dd><p>Cancels the query.</p>
@@ -568,7 +568,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_IRuntimeProfilingQueryService_GetNodeSessionAsync_System_String_System_String_System_Threading_CancellationToken__examples">Examples</h4>
-  <pre><code class="lang-csharp">var node = await queries.GetNodeSessionAsync(sessionKey, nodeKey, cancellationToken);</code></pre>
+  <pre><code class="lang-csharp">var node = await queries.GetNodeSessionAsync(sessionKey, runKey, cancellationToken);</code></pre>
 
 
 

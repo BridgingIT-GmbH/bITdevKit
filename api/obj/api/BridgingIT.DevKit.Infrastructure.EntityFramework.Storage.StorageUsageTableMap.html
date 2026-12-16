@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class StorageUsageTableMap | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class StorageUsageTableMap | bITdevKit API Reference ">
+      
+      <meta name="description" content="Resolves feature-owned relations and scalar sampling columns from the EF model.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap" class="text-break">
+    <span dir="auto">Class StorageUsageTableMap</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.html">Storage</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Resolves feature-owned relations and scalar sampling columns from the EF model.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record StorageUsageTableMap</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">StorageUsageTableMap</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureTableEntityConverter.html#BridgingIT_DevKit_Infrastructure_Azure_AzureTableEntityConverter_ToTableEntity__1___0_System_String_System_String_System_Text_Json_JsonSerializerOptions_BridgingIT_DevKit_Infrastructure_Azure_PropertyConverters___0__">AzureTableEntityConverter.ToTableEntity&lt;T&gt;(T, string, string, JsonSerializerOptions, PropertyConverters&lt;T&gt;)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_examples">Examples</h2>
+  <pre><code class="lang-csharp">var map = StorageUsageTableMap.Create(context.Model, StorageUsageFeature.Documents);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap__ctor" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.#ctor">
+    <span dir="auto">StorageUsageTableMap()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StorageUsageTableMap()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DataTables_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DataTables*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DataTables" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DataTables">
+    <span dir="auto">DataTables</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the distinct data relations, including blob chunks and file contents.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;StorageUsageRelation&gt; DataTables { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageRelation.html">StorageUsageRelation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DataTables_examples">Examples</h4>
+  <pre><code class="lang-csharp">var tables = map.DataTables;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DimensionTables_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DimensionTables*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DimensionTables" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DimensionTables">
+    <span dir="auto">DimensionTables</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the secondary relations: Dimensions and names for documents/blobs, or directories for files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;StorageUsageRelation&gt; DimensionTables { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageRelation.html">StorageUsageRelation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DimensionTables_examples">Examples</h4>
+  <pre><code class="lang-csharp">var tables = map.DimensionTables;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DirectoryScopeColumn_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DirectoryScopeColumn*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DirectoryScopeColumn" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.DirectoryScopeColumn">
+    <span dir="auto">DirectoryScopeColumn</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the mapped File Storage directory location column.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string DirectoryScopeColumn { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_DirectoryScopeColumn_examples">Examples</h4>
+  <pre><code class="lang-csharp">var column = map.DirectoryScopeColumn;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Items_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Items*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Items" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Items">
+    <span dir="auto">Items</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the primary item relation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StorageUsageRelation Items { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageRelation.html">StorageUsageRelation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Items_examples">Examples</h4>
+  <pre><code class="lang-csharp">var table = map.Items;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_OriginalColumn_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.OriginalColumn*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_OriginalColumn" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.OriginalColumn">
+    <span dir="auto">OriginalColumn</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the mapped original-byte column.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string OriginalColumn { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_OriginalColumn_examples">Examples</h4>
+  <pre><code class="lang-csharp">var column = map.OriginalColumn;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_ScopeColumn_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.ScopeColumn*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_ScopeColumn" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.ScopeColumn">
+    <span dir="auto">ScopeColumn</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the mapped scope column.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ScopeColumn { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_ScopeColumn_examples">Examples</h4>
+  <pre><code class="lang-csharp">var column = map.ScopeColumn;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_StoredColumn_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.StoredColumn*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_StoredColumn" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.StoredColumn">
+    <span dir="auto">StoredColumn</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the mapped stored-byte column.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string StoredColumn { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_StoredColumn_examples">Examples</h4>
+  <pre><code class="lang-csharp">var column = map.StoredColumn;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Create_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Create*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Create_Microsoft_EntityFrameworkCore_Metadata_IModel_BridgingIT_DevKit_Application_Storage_StorageUsageFeature_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Create(Microsoft.EntityFrameworkCore.Metadata.IModel,BridgingIT.DevKit.Application.Storage.StorageUsageFeature)">
+    <span dir="auto">Create(IModel, StorageUsageFeature)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves trusted relational mappings, rejecting incomplete or shared feature layouts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StorageUsageTableMap Create(IModel model, StorageUsageFeature feature)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <span class="xref">IModel</span></dt>
+    <dd></dd>
+    <dt><code>feature</code> <a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageFeature.html">StorageUsageFeature</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Create_Microsoft_EntityFrameworkCore_Metadata_IModel_BridgingIT_DevKit_Application_Storage_StorageUsageFeature__examples">Examples</h4>
+  <pre><code class="lang-csharp">var map = StorageUsageTableMap.Create(context.Model, StorageUsageFeature.Blobs);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Equals_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Equals(BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap)">
+    <span dir="auto">Equals(StorageUsageTableMap?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(StorageUsageTableMap? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_Equals_System_Object_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_GetHashCode_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_GetHashCode" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_ToString_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_ToString" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_op_Equality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_op_Equality_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.op_Equality(BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap,BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap)">
+    <span dir="auto">operator ==(StorageUsageTableMap?, StorageUsageTableMap?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(StorageUsageTableMap? left, StorageUsageTableMap? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_op_Inequality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_op_Inequality_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_StorageUsageTableMap_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.op_Inequality(BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap,BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap)">
+    <span dir="auto">operator !=(StorageUsageTableMap?, StorageUsageTableMap?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(StorageUsageTableMap? left, StorageUsageTableMap? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.StorageUsageTableMap.html">StorageUsageTableMap</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

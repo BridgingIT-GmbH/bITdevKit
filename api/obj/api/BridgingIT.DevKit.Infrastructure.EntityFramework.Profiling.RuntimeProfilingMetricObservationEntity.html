@@ -285,7 +285,7 @@ public string MetricIdentifier { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[ForeignKey(&quot;NodeId&quot;)]
+[ForeignKey(&quot;RunId&quot;)]
 public ProfilingNodeEntity Node { get; set; }</code></pre>
   </div>
 
@@ -306,19 +306,19 @@ public ProfilingNodeEntity Node { get; set; }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingMetricObservationEntity_NodeId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingMetricObservationEntity.NodeId*" data-overload></a>
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingMetricObservationEntity_RunId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingMetricObservationEntity.RunId*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingMetricObservationEntity_NodeId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingMetricObservationEntity.NodeId">
-    <span dir="auto">NodeId</span>
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingMetricObservationEntity_RunId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingMetricObservationEntity.RunId">
+    <span dir="auto">RunId</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the node identifier.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the exact process-run identifier.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Guid NodeId { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public Guid RunId { get; set; }</code></pre>
   </div>
 
 
@@ -332,6 +332,9 @@ public ProfilingNodeEntity Node { get; set; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingMetricObservationEntity_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = entity.RunId;</code></pre>
 
 
 

@@ -382,20 +382,20 @@ public Guid Id { get; init; }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ProfilingMetricObservation_NodeId_" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.NodeId*" data-overload></a>
+  <a id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunId_" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.RunId*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ProfilingMetricObservation_NodeId" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.NodeId">
-    <span dir="auto">NodeId</span>
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunId" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.RunId">
+    <span dir="auto">RunId</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the internal producing-node identifier.</p>
+  <div class="markdown level1 summary"><p>Gets the producing process-run identifier.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[JsonIgnore]
-public Guid NodeId { get; init; }</code></pre>
+public Guid RunId { get; init; }</code></pre>
   </div>
 
 
@@ -410,24 +410,27 @@ public Guid NodeId { get; init; }</code></pre>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = model.RunId;</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ProfilingMetricObservation_NodeKey_" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.NodeKey*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ProfilingMetricObservation_NodeKey" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.NodeKey">
-    <span dir="auto">NodeKey</span>
+  <a id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunKey_" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunKey" data-uid="BridgingIT.DevKit.Common.ProfilingMetricObservation.RunKey">
+    <span dir="auto">RunKey</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the public node key.</p>
+  <div class="markdown level1 summary"><p>Gets the complete producing run key.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
   </div>
 
 
@@ -441,6 +444,9 @@ public Guid NodeId { get; init; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMetricObservation_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runKey = model.RunKey;</code></pre>
 
 
 

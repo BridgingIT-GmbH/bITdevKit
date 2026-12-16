@@ -128,7 +128,7 @@
   <pre><code class="lang-csharp">var model = new DashboardMetricsViewModel
 {
     ContentPath = "/_bdk/dashboard/metrics/content",
-    App = metricsSnapshotService.GetSnapshot()
+    App = durableView.App
 };</code></pre>
 
 
@@ -212,7 +212,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public AspNetMetricsSnapshotModel AspNet { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public MetricsHttpTotals AspNet { get; set; }</code></pre>
   </div>
 
 
@@ -221,11 +221,14 @@
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetMetricsSnapshotModel.html">AspNetMetricsSnapshotModel</a></dt>
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals.html">MetricsHttpTotals</a></dt>
     <dd></dd>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_AspNet_examples">Examples</h4>
+  <pre><code class="lang-csharp">var aspNet = model.AspNet;</code></pre>
 
 
 
@@ -328,6 +331,111 @@
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Control_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Control*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Control" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Control">
+    <span dir="auto">Control</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the effective runtime collection and storage controls.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsControlState Control { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlState.html">MetricsControlState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Control_examples">Examples</h4>
+  <pre><code class="lang-csharp">var enabled = model.Control?.CollectionEnabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Coverage_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Coverage*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Coverage" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Coverage">
+    <span dir="auto">Coverage</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets explicit durable query coverage and freshness.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageReadResult Coverage { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadResult.html">MetricsStorageReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Coverage_examples">Examples</h4>
+  <pre><code class="lang-csharp">var partial = !model.Coverage.Complete;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Database_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Database*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Database" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Database">
+    <span dir="auto">Database</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the selected database and related instance independently of app metrics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsSelection Database { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsSelection.html">DatabaseMetricsSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Database_examples">Examples</h4>
+  <pre><code class="lang-csharp">var scopes = model.Database?.Scopes;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_DotNet_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.DotNet*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_DotNet" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.DotNet">
@@ -424,6 +532,76 @@
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Health_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Health*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Health" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Health">
+    <span dir="auto">Health</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the independently queried run and resource reports used by all tabs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthDashboard Health { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHealthDashboard.html">MetricsHealthDashboard</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Health_examples">Examples</h4>
+  <pre><code class="lang-csharp">var attention = model.Health.NeedsAttention;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_HealthSelection_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.HealthSelection*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_HealthSelection" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.HealthSelection">
+    <span dir="auto">HealthSelection</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the pinned selection that identifies this report during refresh.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HealthSelection { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_HealthSelection_examples">Examples</h4>
+  <pre><code class="lang-csharp">var selection = model.HealthSelection;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Overview_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Overview*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Overview" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Overview">
@@ -456,6 +634,146 @@
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Persistence_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Persistence*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Persistence" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Persistence">
+    <span dir="auto">Persistence</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the cached persistence and restart-recovery status.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageStatus Persistence { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatus.html">MetricsStorageStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Persistence_examples">Examples</h4>
+  <pre><code class="lang-csharp">var state = model.Persistence?.Restoration;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Requests_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Requests*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Requests" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Requests">
+    <span dir="auto">Requests</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets non-additive request concurrency per run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsRunRequests&gt; Requests { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRequests.html">MetricsRunRequests</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Requests_examples">Examples</h4>
+  <pre><code class="lang-csharp">var active = model.Requests[0].Active;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_RequestsUrl_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.RequestsUrl*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_RequestsUrl" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.RequestsUrl">
+    <span dir="auto">RequestsUrl</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the profiling link with the Routes tab's fixed time window and process selection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RequestsUrl { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_RequestsUrl_examples">Examples</h4>
+  <pre><code class="lang-csharp">var canOpenRequests = model.RequestsUrl != null;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Runtimes_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Runtimes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Runtimes" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.Runtimes">
+    <span dir="auto">Runtimes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets independently observed runtime values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsRunRuntime&gt; Runtimes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime.html">MetricsRunRuntime</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_Runtimes_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runs = model.Runtimes.Count;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_UnavailableServices_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.UnavailableServices*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_UnavailableServices" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.UnavailableServices">
@@ -482,6 +800,87 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ValueWarnings_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.ValueWarnings*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ValueWarnings" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.ValueWarnings">
+    <span dir="auto">ValueWarnings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets displayed values for which freshness is unknown or delayed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;(MetricsDisplayedValue Value, bool? Stale)&gt; ValueWarnings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;(<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDisplayedValue.html">MetricsDisplayedValue</a> <span class="xref">Value</span>, <span class="xref">bool</span>? <span class="xref">Stale</span>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ValueWarnings_examples">Examples</h4>
+  <pre><code class="lang-csharp">var delayed = model.ValueWarnings.Where(x =&gt; x.Stale == true);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ReadHealthAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.ReadHealthAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ReadHealthAsync_Microsoft_AspNetCore_Http_HttpContext_BridgingIT_DevKit_Common_MetricsViewSelection_" data-uid="BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages.DashboardMetricsViewModel.ReadHealthAsync(Microsoft.AspNetCore.Http.HttpContext,BridgingIT.DevKit.Common.MetricsViewSelection)">
+    <span dir="auto">ReadHealthAsync(HttpContext, MetricsViewSelection)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves health once for a full page and its embedded content, or for a fragment request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MetricsHealthDashboard&gt; ReadHealthAsync(HttpContext context, MetricsViewSelection selection)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">HttpContext</span></dt>
+    <dd></dd>
+    <dt><code>selection</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsViewSelection.html">MetricsViewSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHealthDashboard.html">MetricsHealthDashboard</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Metrics_Dashboard_Pages_DashboardMetricsViewModel_ReadHealthAsync_Microsoft_AspNetCore_Http_HttpContext_BridgingIT_DevKit_Common_MetricsViewSelection__examples">Examples</h4>
+  <pre><code class="lang-csharp">var report = await DashboardMetricsViewModel.ReadHealthAsync(context, selection);</code></pre>
 
 
 

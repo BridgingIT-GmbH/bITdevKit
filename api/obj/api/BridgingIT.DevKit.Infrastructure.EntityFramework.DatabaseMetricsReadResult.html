@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DatabaseMetricsReadResult | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DatabaseMetricsReadResult | bITdevKit API Reference ">
+      
+      <meta name="description" content="Returns the completed groups and a fallback reason for any groups the reader could not attempt.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult" class="text-break">
+    <span dir="auto">Class DatabaseMetricsReadResult</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Returns the completed groups and a fallback reason for any groups the reader could not attempt.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record DatabaseMetricsReadResult</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">DatabaseMetricsReadResult</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_examples">Examples</h2>
+  <pre><code class="lang-csharp">var result = new DatabaseMetricsReadResult(request, [rates]);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult__ctor_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadRequest_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsGroup__System_String_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.#ctor(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup},System.String)">
+    <span dir="auto">DatabaseMetricsReadResult(DatabaseMetricsReadRequest, IReadOnlyList&lt;DatabaseMetricsGroup&gt;, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the completed groups and a fallback reason for any groups the reader could not attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsReadResult(DatabaseMetricsReadRequest Request, IReadOnlyList&lt;DatabaseMetricsGroup&gt; Groups, string Reason = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Request</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest.html">DatabaseMetricsReadRequest</a></dt>
+    <dd><p>The due groups and clock used for this read.</p>
+</dd>
+    <dt><code>Groups</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup.html">DatabaseMetricsGroup</a>&gt;</dt>
+    <dd><p>Independent observations for this attempt only.</p>
+</dd>
+    <dt><code>Reason</code> <span class="xref">string</span></dt>
+    <dd><p>Failure code for a missing group, for example when opening timed out.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult__ctor_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadRequest_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsGroup__System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = new DatabaseMetricsReadResult(request, [rates]);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Groups_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Groups*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Groups" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Groups">
+    <span dir="auto">Groups</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Independent observations for this attempt only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;DatabaseMetricsGroup&gt; Groups { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup.html">DatabaseMetricsGroup</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Reason_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Reason*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Reason" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Reason">
+    <span dir="auto">Reason</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Failure code for a missing group, for example when opening timed out.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Reason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Request_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Request*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Request" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Request">
+    <span dir="auto">Request</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The due groups and clock used for this read.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsReadRequest Request { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest.html">DatabaseMetricsReadRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Deconstruct_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Deconstruct_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadRequest__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsGroup___System_String__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Deconstruct(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup}@,System.String@)">
+    <span dir="auto">Deconstruct(out DatabaseMetricsReadRequest, out IReadOnlyList&lt;DatabaseMetricsGroup&gt;, out string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out DatabaseMetricsReadRequest Request, out IReadOnlyList&lt;DatabaseMetricsGroup&gt; Groups, out string Reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Request</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest.html">DatabaseMetricsReadRequest</a></dt>
+    <dd></dd>
+    <dt><code>Groups</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup.html">DatabaseMetricsGroup</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Reason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Equals_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Equals(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult)">
+    <span dir="auto">Equals(DatabaseMetricsReadResult?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(DatabaseMetricsReadResult? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Equals_System_Object_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Failed_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Failed*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Failed_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadRequest_System_String_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.Failed(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest,System.String)">
+    <span dir="auto">Failed(DatabaseMetricsReadRequest, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks all due groups unavailable without returning an exception or native diagnostic.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DatabaseMetricsReadResult Failed(DatabaseMetricsReadRequest request, string reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest.html">DatabaseMetricsReadRequest</a></dt>
+    <dd></dd>
+    <dt><code>reason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_Failed_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadRequest_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">return DatabaseMetricsReadResult.Failed(request, "timeout");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_GetHashCode_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_GetHashCode" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_ToString_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_ToString" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_op_Equality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_op_Equality_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.op_Equality(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult,BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult)">
+    <span dir="auto">operator ==(DatabaseMetricsReadResult?, DatabaseMetricsReadResult?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(DatabaseMetricsReadResult? left, DatabaseMetricsReadResult? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_op_Inequality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_op_Inequality_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsReadResult_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.op_Inequality(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult,BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult)">
+    <span dir="auto">operator !=(DatabaseMetricsReadResult?, DatabaseMetricsReadResult?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(DatabaseMetricsReadResult? left, DatabaseMetricsReadResult? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

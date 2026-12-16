@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ProfilingCaptureState | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ProfilingCaptureState | bITdevKit API Reference ">
+      
+      <meta name="description" content="Owns one bounded operation capture and its exact producing run.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_ProfilingCaptureState" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState" class="text-break">
+    <span dir="auto">Class ProfilingCaptureState</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Owns one bounded operation capture and its exact producing run.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ProfilingCaptureState</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ProfilingCaptureState</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_ProfilingCaptureState_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.WithOperationProfiling());</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState__ctor_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState__ctor_BridgingIT_DevKit_Common_OperationProfiler_BridgingIT_DevKit_Common_OperationProfilingOptions_System_Guid_BridgingIT_DevKit_Common_OperationProfilingStartRequest_BridgingIT_DevKit_Common_ProfilingNode_System_Int64_System_DateTimeOffset_System_String_System_Int64_System_Int32_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.#ctor(BridgingIT.DevKit.Common.OperationProfiler,BridgingIT.DevKit.Common.OperationProfilingOptions,System.Guid,BridgingIT.DevKit.Common.OperationProfilingStartRequest,BridgingIT.DevKit.Common.ProfilingNode,System.Int64,System.DateTimeOffset,System.String,System.Int64,System.Int32,System.Boolean)">
+    <span dir="auto">ProfilingCaptureState(OperationProfiler, OperationProfilingOptions, Guid, OperationProfilingStartRequest, ProfilingNode, long, DateTimeOffset, string, long, int, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingCaptureState(OperationProfiler profiler, OperationProfilingOptions options, Guid id, OperationProfilingStartRequest request, ProfilingNode node, long started, DateTimeOffset startedUtc, string displayName, long charge, int entryCount, bool truncated)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>profiler</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfiler.html">OperationProfiler</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingOptions.html">OperationProfilingOptions</a></dt>
+    <dd></dd>
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingStartRequest.html">OperationProfilingStartRequest</a></dt>
+    <dd></dd>
+    <dt><code>node</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingNode.html">ProfilingNode</a></dt>
+    <dd></dd>
+    <dt><code>started</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>startedUtc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>displayName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>charge</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>entryCount</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>truncated</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_ChargedBytes_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.ChargedBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_ChargedBytes" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.ChargedBytes">
+    <span dir="auto">ChargedBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ChargedBytes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Id_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Id*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Id" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Id">
+    <span dir="auto">Id</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid Id { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_IsOpen_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.IsOpen*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_IsOpen" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.IsOpen">
+    <span dir="auto">IsOpen</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Operation_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Operation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Operation" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Operation">
+    <span dir="auto">Operation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IProfilingOperationScope Operation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.IProfilingOperationScope.html">IProfilingOperationScope</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_RuntimeSessionId_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.RuntimeSessionId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_RuntimeSessionId" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.RuntimeSessionId">
+    <span dir="auto">RuntimeSessionId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? RuntimeSessionId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_RuntimeSessionKey_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.RuntimeSessionKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_RuntimeSessionKey" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.RuntimeSessionKey">
+    <span dir="auto">RuntimeSessionKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RuntimeSessionKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Abandon_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Abandon*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Abandon" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Abandon">
+    <span dir="auto">Abandon()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Abandon()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_CloseSegment_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.CloseSegment*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_CloseSegment_BridgingIT_DevKit_Common_ProfilingInvocation_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.CloseSegment(BridgingIT.DevKit.Common.ProfilingInvocation)">
+    <span dir="auto">CloseSegment(ProfilingInvocation)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CloseSegment(ProfilingInvocation invocation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>invocation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Declare_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Declare*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Declare_BridgingIT_DevKit_Common_OperationProfilingOutcome_BridgingIT_DevKit_Common_ProfilingFailureDescriptor_BridgingIT_DevKit_Common_ProfilingInvocation_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Declare(BridgingIT.DevKit.Common.OperationProfilingOutcome,BridgingIT.DevKit.Common.ProfilingFailureDescriptor,BridgingIT.DevKit.Common.ProfilingInvocation,System.Boolean)">
+    <span dir="auto">Declare(OperationProfilingOutcome, ProfilingFailureDescriptor, ProfilingInvocation, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Declare(OperationProfilingOutcome value, ProfilingFailureDescriptor descriptor = null, ProfilingInvocation invocation = null, bool classifierFailed = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingOutcome.html">OperationProfilingOutcome</a></dt>
+    <dd></dd>
+    <dt><code>descriptor</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingFailureDescriptor.html">ProfilingFailureDescriptor</a></dt>
+    <dd></dd>
+    <dt><code>invocation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+    <dt><code>classifierFailed</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Finish_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Finish*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Finish_BridgingIT_DevKit_Common_ProfilingIncompleteReason_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Finish(BridgingIT.DevKit.Common.ProfilingIncompleteReason)">
+    <span dir="auto">Finish(ProfilingIncompleteReason)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Finish(ProfilingIncompleteReason forced = ProfilingIncompleteReason.None)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>forced</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingIncompleteReason.html">ProfilingIncompleteReason</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_MarkClassificationFailed_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.MarkClassificationFailed*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_MarkClassificationFailed" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.MarkClassificationFailed">
+    <span dir="auto">MarkClassificationFailed()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void MarkClassificationFailed()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_Observe_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Observe*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_Observe_System_Action_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.Observe(System.Action)">
+    <span dir="auto">Observe(Action)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Observe(Action observation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>observation</code> <span class="xref">Action</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetDimension_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetDimension*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetDimension_System_String_System_Object_BridgingIT_DevKit_Common_ProfilingInvocation_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetDimension(System.String,System.Object,BridgingIT.DevKit.Common.ProfilingInvocation)">
+    <span dir="auto">SetDimension(string, object, ProfilingInvocation)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetDimension(string name, object value, ProfilingInvocation invocation = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">object</span></dt>
+    <dd></dd>
+    <dt><code>invocation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetHttp_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetHttp*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetHttp_BridgingIT_DevKit_Common_HttpRequestProfilingMetadata_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetHttp(BridgingIT.DevKit.Common.HttpRequestProfilingMetadata)">
+    <span dir="auto">SetHttp(HttpRequestProfilingMetadata)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetHttp(HttpRequestProfilingMetadata metadata)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>metadata</code> <a class="xref" href="BridgingIT.DevKit.Common.HttpRequestProfilingMetadata.html">HttpRequestProfilingMetadata</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetKey_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetKey_System_String_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetKey(System.String)">
+    <span dir="auto">SetKey(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies an explicit key and protects accepted overrides from later adapter defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetKey(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetKey_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">capture.SetKey("catalog:refresh");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetMeasurement_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetMeasurement*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetMeasurement_System_String_System_Object_System_String_BridgingIT_DevKit_Common_ProfilingInvocation_BridgingIT_DevKit_Common_MeasurementAggregation_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetMeasurement(System.String,System.Object,System.String,BridgingIT.DevKit.Common.ProfilingInvocation,BridgingIT.DevKit.Common.MeasurementAggregation)">
+    <span dir="auto">SetMeasurement(string, object, string, ProfilingInvocation, MeasurementAggregation)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMeasurement(string name, object value, string unit, ProfilingInvocation invocation = null, MeasurementAggregation aggregation = MeasurementAggregation.Sum)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">object</span></dt>
+    <dd></dd>
+    <dt><code>unit</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>invocation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+    <dt><code>aggregation</code> <a class="xref" href="BridgingIT.DevKit.Common.MeasurementAggregation.html">MeasurementAggregation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetSource_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetSource*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_SetSource_BridgingIT_DevKit_Common_ProfilingAdapterMetadata_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.SetSource(BridgingIT.DevKit.Common.ProfilingAdapterMetadata)">
+    <span dir="auto">SetSource(ProfilingAdapterMetadata)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetSource(ProfilingAdapterMetadata source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingAdapterMetadata.html">ProfilingAdapterMetadata</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_StartSegment_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.StartSegment*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_StartSegment_BridgingIT_DevKit_Common_ProfilingInvocation_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.StartSegment(BridgingIT.DevKit.Common.ProfilingInvocation,System.String,System.String)">
+    <span dir="auto">StartSegment(ProfilingInvocation, string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingInvocation StartSegment(ProfilingInvocation parent, string name, string display)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parent</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>display</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingCaptureState_TrySetDefaultKey_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.TrySetDefaultKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingCaptureState_TrySetDefaultKey_System_String_" data-uid="BridgingIT.DevKit.Common.ProfilingCaptureState.TrySetDefaultKey(System.String)">
+    <span dir="auto">TrySetDefaultKey(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies a late adapter default without overwriting an accepted application key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TrySetDefaultKey(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingCaptureState_TrySetDefaultKey_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">capture.TrySetDefaultKey("/catalog/{id}");</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

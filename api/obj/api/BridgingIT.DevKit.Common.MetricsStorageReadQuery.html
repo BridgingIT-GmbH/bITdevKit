@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsStorageReadQuery | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsStorageReadQuery | bITdevKit API Reference ">
+      
+      <meta name="description" content="Selects durable source data with explicit ownership and optional history.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery" class="text-break">
+    <span dir="auto">Class MetricsStorageReadQuery</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Selects durable source data with explicit ownership and optional history.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record MetricsStorageReadQuery</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsStorageReadQuery</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_examples">Examples</h2>
+  <pre><code class="lang-csharp">var query = new MetricsStorageReadQuery(new("worker_a"), ["system_metrics"], ["system_metrics"]);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery__ctor_BridgingIT_DevKit_Common_MetricsViewSelection_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_Collections_Generic_IReadOnlyList_System_String__" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.#ctor(BridgingIT.DevKit.Common.MetricsViewSelection,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Collections.Generic.IReadOnlyList{System.String})">
+    <span dir="auto">MetricsStorageReadQuery(MetricsViewSelection, IReadOnlyList&lt;string&gt;, IReadOnlyList&lt;string&gt;, long?, long?, IReadOnlyDictionary&lt;string, string&gt;, IReadOnlyList&lt;string&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects durable source data with explicit ownership and optional history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageReadQuery(MetricsViewSelection Selection, IReadOnlyList&lt;string&gt; Sources, IReadOnlyList&lt;string&gt; HistorySources = null, long? From = null, long? To = null, IReadOnlyDictionary&lt;string, string&gt; CheckpointsAfter = null, IReadOnlyList&lt;string&gt; ResourceIds = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Selection</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsViewSelection.html">MetricsViewSelection</a></dt>
+    <dd><p>The pinned logical-node/run or All nodes selection.</p>
+</dd>
+    <dt><code>Sources</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>At most 32 registered source keys.</p>
+</dd>
+    <dt><code>HistorySources</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>The subset whose exact streams contain historical samples.</p>
+</dd>
+    <dt><code>From</code> <span class="xref">long</span>?</dt>
+    <dd><p>An optional inclusive Unix millisecond observation boundary.</p>
+</dd>
+    <dt><code>To</code> <span class="xref">long</span>?</dt>
+    <dd><p>An optional inclusive Unix millisecond observation ceiling.</p>
+</dd>
+    <dt><code>CheckpointsAfter</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd><p>Optional provider continuations from an incomplete result.</p>
+</dd>
+    <dt><code>ResourceIds</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>Exact shared resources only. Null keeps the full ownership selection and an empty list selects nothing.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageReadQuery__ctor_BridgingIT_DevKit_Common_MetricsViewSelection_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_Collections_Generic_IReadOnlyList_System_String___examples">Examples</h4>
+  <pre><code class="lang-csharp">var query = new MetricsStorageReadQuery(new("worker_a"), ["system_metrics"], ["system_metrics"]);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_CheckpointsAfter_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.CheckpointsAfter*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_CheckpointsAfter" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.CheckpointsAfter">
+    <span dir="auto">CheckpointsAfter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional provider continuations from an incomplete result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, string&gt; CheckpointsAfter { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_From_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.From*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_From" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.From">
+    <span dir="auto">From</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An optional inclusive Unix millisecond observation boundary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? From { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_HistorySources_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.HistorySources*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_HistorySources" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.HistorySources">
+    <span dir="auto">HistorySources</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The subset whose exact streams contain historical samples.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; HistorySources { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_ResourceIds_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.ResourceIds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_ResourceIds" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.ResourceIds">
+    <span dir="auto">ResourceIds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Exact shared resources only. Null keeps the full ownership selection and an empty list selects nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; ResourceIds { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Selection_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Selection*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Selection" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Selection">
+    <span dir="auto">Selection</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The pinned logical-node/run or All nodes selection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsViewSelection Selection { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsViewSelection.html">MetricsViewSelection</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Sources_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Sources*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Sources" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Sources">
+    <span dir="auto">Sources</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>At most 32 registered source keys.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; Sources { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_To_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.To*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_To" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.To">
+    <span dir="auto">To</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An optional inclusive Unix millisecond observation ceiling.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? To { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Window_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Window*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Window" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Window">
+    <span dir="auto">Window</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests tiered interval history. Omit to keep the legacy bounded raw query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHistoryWindow Window { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryWindow.html">MetricsHistoryWindow</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Window_examples">Examples</h4>
+  <pre><code class="lang-csharp">var request = query with { Window = new(start, end) };</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Deconstruct_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Deconstruct_BridgingIT_DevKit_Common_MetricsViewSelection__System_Collections_Generic_IReadOnlyList_System_String___System_Collections_Generic_IReadOnlyList_System_String___System_Nullable_System_Int64___System_Nullable_System_Int64___System_Collections_Generic_IReadOnlyDictionary_System_String_System_String___System_Collections_Generic_IReadOnlyList_System_String___" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Deconstruct(BridgingIT.DevKit.Common.MetricsViewSelection@,System.Collections.Generic.IReadOnlyList{System.String}@,System.Collections.Generic.IReadOnlyList{System.String}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}@,System.Collections.Generic.IReadOnlyList{System.String}@)">
+    <span dir="auto">Deconstruct(out MetricsViewSelection, out IReadOnlyList&lt;string&gt;, out IReadOnlyList&lt;string&gt;, out long?, out long?, out IReadOnlyDictionary&lt;string, string&gt;, out IReadOnlyList&lt;string&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out MetricsViewSelection Selection, out IReadOnlyList&lt;string&gt; Sources, out IReadOnlyList&lt;string&gt; HistorySources, out long? From, out long? To, out IReadOnlyDictionary&lt;string, string&gt; CheckpointsAfter, out IReadOnlyList&lt;string&gt; ResourceIds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Selection</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsViewSelection.html">MetricsViewSelection</a></dt>
+    <dd></dd>
+    <dt><code>Sources</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>HistorySources</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>From</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>To</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>CheckpointsAfter</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>ResourceIds</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Equals_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Equals_BridgingIT_DevKit_Common_MetricsStorageReadQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Equals(BridgingIT.DevKit.Common.MetricsStorageReadQuery)">
+    <span dir="auto">Equals(MetricsStorageReadQuery?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(MetricsStorageReadQuery? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Equals_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_GetHashCode_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_GetHashCode" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_ToString_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_ToString" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_op_Equality_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_op_Equality_BridgingIT_DevKit_Common_MetricsStorageReadQuery_BridgingIT_DevKit_Common_MetricsStorageReadQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.op_Equality(BridgingIT.DevKit.Common.MetricsStorageReadQuery,BridgingIT.DevKit.Common.MetricsStorageReadQuery)">
+    <span dir="auto">operator ==(MetricsStorageReadQuery?, MetricsStorageReadQuery?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(MetricsStorageReadQuery? left, MetricsStorageReadQuery? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_op_Inequality_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageReadQuery_op_Inequality_BridgingIT_DevKit_Common_MetricsStorageReadQuery_BridgingIT_DevKit_Common_MetricsStorageReadQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageReadQuery.op_Inequality(BridgingIT.DevKit.Common.MetricsStorageReadQuery,BridgingIT.DevKit.Common.MetricsStorageReadQuery)">
+    <span dir="auto">operator !=(MetricsStorageReadQuery?, MetricsStorageReadQuery?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(MetricsStorageReadQuery? left, MetricsStorageReadQuery? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

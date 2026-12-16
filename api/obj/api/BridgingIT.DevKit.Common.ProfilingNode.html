@@ -246,7 +246,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Common_ProfilingNode_examples">Examples</h2>
-  <pre><code class="lang-csharp">var nodeKey = node.Identity.Key;</code></pre>
+  <pre><code class="lang-csharp">var runKey = node.Identity.Key;</code></pre>
 
 
 
@@ -432,7 +432,7 @@ public RuntimeProfilingNodeCorrelation Correlation { get; init; }</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ProfilingNodeIdentity Identity { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ProfilingRunIdentity Identity { get; init; }</code></pre>
   </div>
 
 
@@ -441,11 +441,49 @@ public RuntimeProfilingNodeCorrelation Correlation { get; init; }</code></pre>
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingNodeIdentity.html">ProfilingNodeIdentity</a></dt>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingRunIdentity.html">ProfilingRunIdentity</a></dt>
     <dd></dd>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingNode_Identity_examples">Examples</h4>
+  <pre><code class="lang-csharp">var identity = node.Identity;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingNode_NodeId_" data-uid="BridgingIT.DevKit.Common.ProfilingNode.NodeId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingNode_NodeId" data-uid="BridgingIT.DevKit.Common.ProfilingNode.NodeId">
+    <span dir="auto">NodeId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the logical node identity shared across retained process runs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NodeId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingNode_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var nodeId = node.NodeId;</code></pre>
 
 
 
@@ -514,6 +552,41 @@ public DateTimeOffset ProcessStartedUtc { get; init; }</code></pre>
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingNode_ProcessStartedUtc_examples">Examples</h4>
   <pre><code class="lang-csharp">var started = node.ProcessStartedUtc;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingNode_RunId_" data-uid="BridgingIT.DevKit.Common.ProfilingNode.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingNode_RunId" data-uid="BridgingIT.DevKit.Common.ProfilingNode.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete identity of this process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid RunId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingNode_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = node.RunId;</code></pre>
 
 
 

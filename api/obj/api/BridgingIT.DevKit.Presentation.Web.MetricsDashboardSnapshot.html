@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsDashboardSnapshot | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsDashboardSnapshot | bITdevKit API Reference ">
+      
+      <meta name="description" content="Contains selected durable aggregates and separate non-additive process values.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot" class="text-break">
+    <span dir="auto">Class MetricsDashboardSnapshot</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Contains selected durable aggregates and separate non-additive process values.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record MetricsDashboardSnapshot</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsDashboardSnapshot</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_examples">Examples</h2>
+  <pre><code class="lang-csharp">foreach (var runtime in view.Runtimes) Show(runtime);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot__ctor_BridgingIT_DevKit_Presentation_Web_MetricsSnapshotModel_BridgingIT_DevKit_Presentation_Web_MetricsHttpTotals_BridgingIT_DevKit_Presentation_Web_AspNetRouteMetricsSnapshotModel_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRuntime__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRequests__BridgingIT_DevKit_Common_MetricsStorageReadResult_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.#ctor(BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel,BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals,BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsSnapshotModel,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime},System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.MetricsRunRequests},BridgingIT.DevKit.Common.MetricsStorageReadResult)">
+    <span dir="auto">MetricsDashboardSnapshot(MetricsSnapshotModel, MetricsHttpTotals, AspNetRouteMetricsSnapshotModel, IReadOnlyList&lt;MetricsRunRuntime&gt;, IReadOnlyList&lt;MetricsRunRequests&gt;, MetricsStorageReadResult)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contains selected durable aggregates and separate non-additive process values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsDashboardSnapshot(MetricsSnapshotModel App, MetricsHttpTotals Http, AspNetRouteMetricsSnapshotModel Routes, IReadOnlyList&lt;MetricsRunRuntime&gt; Runtimes, IReadOnlyList&lt;MetricsRunRequests&gt; Requests, MetricsStorageReadResult Coverage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>App</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel.html">MetricsSnapshotModel</a></dt>
+    <dd><p>Additive counters and weighted histograms.</p>
+</dd>
+    <dt><code>Http</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals.html">MetricsHttpTotals</a></dt>
+    <dd><p>Combined completed HTTP totals.</p>
+</dd>
+    <dt><code>Routes</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsSnapshotModel.html">AspNetRouteMetricsSnapshotModel</a></dt>
+    <dd><p>Combined route totals.</p>
+</dd>
+    <dt><code>Runtimes</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime.html">MetricsRunRuntime</a>&gt;</dt>
+    <dd><p>Independent runtime snapshots.</p>
+</dd>
+    <dt><code>Requests</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRequests.html">MetricsRunRequests</a>&gt;</dt>
+    <dd><p>Independent active-request observations.</p>
+</dd>
+    <dt><code>Coverage</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadResult.html">MetricsStorageReadResult</a></dt>
+    <dd><p>Durable freshness and coverage.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot__ctor_BridgingIT_DevKit_Presentation_Web_MetricsSnapshotModel_BridgingIT_DevKit_Presentation_Web_MetricsHttpTotals_BridgingIT_DevKit_Presentation_Web_AspNetRouteMetricsSnapshotModel_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRuntime__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRequests__BridgingIT_DevKit_Common_MetricsStorageReadResult__examples">Examples</h4>
+  <pre><code class="lang-csharp">foreach (var runtime in view.Runtimes) Show(runtime);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_App_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.App*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_App" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.App">
+    <span dir="auto">App</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Additive counters and weighted histograms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsSnapshotModel App { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel.html">MetricsSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Coverage_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Coverage*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Coverage" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Coverage">
+    <span dir="auto">Coverage</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Durable freshness and coverage.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageReadResult Coverage { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadResult.html">MetricsStorageReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Freshness_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Freshness*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Freshness" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Freshness">
+    <span dir="auto">Freshness</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets each source timestamp before aggregate projection and delivery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsDisplayedValue&gt; Freshness { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDisplayedValue.html">MetricsDisplayedValue</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Freshness_examples">Examples</h4>
+  <pre><code class="lang-csharp">var samples = view.Freshness;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Http_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Http*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Http" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Http">
+    <span dir="auto">Http</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Combined completed HTTP totals.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHttpTotals Http { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals.html">MetricsHttpTotals</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Requests_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Requests*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Requests" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Requests">
+    <span dir="auto">Requests</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Independent active-request observations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsRunRequests&gt; Requests { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRequests.html">MetricsRunRequests</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Routes_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Routes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Routes" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Routes">
+    <span dir="auto">Routes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Combined route totals.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AspNetRouteMetricsSnapshotModel Routes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsSnapshotModel.html">AspNetRouteMetricsSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Runtimes_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Runtimes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Runtimes" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Runtimes">
+    <span dir="auto">Runtimes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Independent runtime snapshots.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsRunRuntime&gt; Runtimes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime.html">MetricsRunRuntime</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Deconstruct_BridgingIT_DevKit_Presentation_Web_MetricsSnapshotModel__BridgingIT_DevKit_Presentation_Web_MetricsHttpTotals__BridgingIT_DevKit_Presentation_Web_AspNetRouteMetricsSnapshotModel__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRuntime___System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_MetricsRunRequests___BridgingIT_DevKit_Common_MetricsStorageReadResult__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Deconstruct(BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel@,BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals@,BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsSnapshotModel@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime}@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.MetricsRunRequests}@,BridgingIT.DevKit.Common.MetricsStorageReadResult@)">
+    <span dir="auto">Deconstruct(out MetricsSnapshotModel, out MetricsHttpTotals, out AspNetRouteMetricsSnapshotModel, out IReadOnlyList&lt;MetricsRunRuntime&gt;, out IReadOnlyList&lt;MetricsRunRequests&gt;, out MetricsStorageReadResult)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out MetricsSnapshotModel App, out MetricsHttpTotals Http, out AspNetRouteMetricsSnapshotModel Routes, out IReadOnlyList&lt;MetricsRunRuntime&gt; Runtimes, out IReadOnlyList&lt;MetricsRunRequests&gt; Requests, out MetricsStorageReadResult Coverage)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>App</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel.html">MetricsSnapshotModel</a></dt>
+    <dd></dd>
+    <dt><code>Http</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals.html">MetricsHttpTotals</a></dt>
+    <dd></dd>
+    <dt><code>Routes</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsSnapshotModel.html">AspNetRouteMetricsSnapshotModel</a></dt>
+    <dd></dd>
+    <dt><code>Runtimes</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime.html">MetricsRunRuntime</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Requests</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRequests.html">MetricsRunRequests</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Coverage</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadResult.html">MetricsStorageReadResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Equals_BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Equals(BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot)">
+    <span dir="auto">Equals(MetricsDashboardSnapshot?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(MetricsDashboardSnapshot? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_op_Equality_BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.op_Equality(BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot,BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot)">
+    <span dir="auto">operator ==(MetricsDashboardSnapshot?, MetricsDashboardSnapshot?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(MetricsDashboardSnapshot? left, MetricsDashboardSnapshot? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_op_Inequality_BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_BridgingIT_DevKit_Presentation_Web_MetricsDashboardSnapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.op_Inequality(BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot,BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot)">
+    <span dir="auto">operator !=(MetricsDashboardSnapshot?, MetricsDashboardSnapshot?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(MetricsDashboardSnapshot? left, MetricsDashboardSnapshot? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

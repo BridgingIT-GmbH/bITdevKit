@@ -124,6 +124,9 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_examples">Examples</h2>
+  <pre><code class="lang-csharp">builder.UseEntityFramework&lt;ArchiveContext&gt;("archive");</code></pre>
+
 
 
 
@@ -133,8 +136,8 @@
 
   <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_UseEntityFramework_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.FileStorageProviderFactoryEntityFrameworkExtensions.UseEntityFramework*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_UseEntityFramework__1_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_System_String_System_String_System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkFileStorageOptionsBuilder__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.FileStorageProviderFactoryEntityFrameworkExtensions.UseEntityFramework``1(BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder,System.String,System.String,System.Action{BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkFileStorageOptionsBuilder})">
-    <span dir="auto">UseEntityFramework&lt;TContext&gt;(FileStorageBuilder, string, string, Action&lt;EntityFrameworkFileStorageOptionsBuilder&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_UseEntityFramework__1_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_System_String_System_String_System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkFileStorageOptionsBuilder__System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_EntityFrameworkStorageUsageOptions__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.FileStorageProviderFactoryEntityFrameworkExtensions.UseEntityFramework``1(BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder,System.String,System.String,System.Action{BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkFileStorageOptionsBuilder},System.Action{BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.EntityFrameworkStorageUsageOptions})">
+    <span dir="auto">UseEntityFramework&lt;TContext&gt;(FileStorageBuilder, string, string, Action&lt;EntityFrameworkFileStorageOptionsBuilder&gt;, Action&lt;EntityFrameworkStorageUsageOptions&gt;)</span>
   
   </h3>
 
@@ -143,7 +146,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static FileStorageProviderFactory.FileStorageBuilder UseEntityFramework&lt;TContext&gt;(this FileStorageProviderFactory.FileStorageBuilder builder, string locationName, string description = null, Action&lt;EntityFrameworkFileStorageOptionsBuilder&gt; configure = null) where TContext : DbContext, IFileStorageContext</code></pre>
+    <pre><code class="lang-csharp hljs">public static FileStorageProviderFactory.FileStorageBuilder UseEntityFramework&lt;TContext&gt;(this FileStorageProviderFactory.FileStorageBuilder builder, string locationName, string description = null, Action&lt;EntityFrameworkFileStorageOptionsBuilder&gt; configure = null, Action&lt;EntityFrameworkStorageUsageOptions&gt; usageConfigure = null) where TContext : DbContext, IFileStorageContext</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -159,6 +162,9 @@
 </dd>
     <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkFileStorageOptionsBuilder.html">EntityFrameworkFileStorageOptionsBuilder</a>&gt;</dt>
     <dd><p>An optional callback used to customize provider runtime options.</p>
+</dd>
+    <dt><code>usageConfigure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Storage.EntityFrameworkStorageUsageOptions.html">EntityFrameworkStorageUsageOptions</a>&gt;</dt>
+    <dd><p>Optional physical database identity settings for usage collection aliases.</p>
 </dd>
   </dl>
 
@@ -180,7 +186,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_UseEntityFramework__1_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_System_String_System_String_System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkFileStorageOptionsBuilder___examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_FileStorageProviderFactoryEntityFrameworkExtensions_UseEntityFramework__1_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_System_String_System_String_System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkFileStorageOptionsBuilder__System_Action_BridgingIT_DevKit_Infrastructure_EntityFramework_Storage_EntityFrameworkStorageUsageOptions___examples">Examples</h4>
   <pre><code class="lang-csharp">services.AddDbContext&lt;AppDbContext&gt;(options =&gt; options.UseSqlServer(connectionString));
 
 services.AddFileStorage(factory =&gt; factory.RegisterProvider("db", fileStorage =&gt; fileStorage

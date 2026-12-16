@@ -298,7 +298,7 @@ public ProfilingMarker()</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ProfilingMarker(Guid id, Guid sessionId, Guid nodeId, string sessionKey, string nodeKey, string name, DateTimeOffset timestampUtc, string kind = &quot;Action&quot;)</code></pre>
+    <pre><code class="lang-csharp hljs">public ProfilingMarker(Guid id, Guid sessionId, Guid runId, string sessionKey, string runKey, string name, DateTimeOffset timestampUtc, string kind = &quot;Action&quot;)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -307,11 +307,11 @@ public ProfilingMarker()</code></pre>
     <dd></dd>
     <dt><code>sessionId</code> <span class="xref">Guid</span></dt>
     <dd></dd>
-    <dt><code>nodeId</code> <span class="xref">Guid</span></dt>
+    <dt><code>runId</code> <span class="xref">Guid</span></dt>
     <dd></dd>
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
     <dd></dd>
     <dt><code>name</code> <span class="xref">string</span></dt>
     <dd></dd>
@@ -328,7 +328,7 @@ public ProfilingMarker()</code></pre>
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMarker__ctor_System_Guid_System_Guid_System_Guid_System_String_System_String_System_String_System_DateTimeOffset_System_String__examples">Examples</h4>
-  <pre><code class="lang-csharp">var marker = new ProfilingMarker(Guid.NewGuid(), sessionId, nodeId, sessionKey, nodeKey, "Manual GC", utc, "GarbageCollection");</code></pre>
+  <pre><code class="lang-csharp">var marker = new ProfilingMarker(Guid.NewGuid(), sessionId, runId, sessionKey, runKey, "Manual GC", utc, "GarbageCollection");</code></pre>
 
 
 
@@ -490,20 +490,20 @@ public Guid Id { get; init; }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_ProfilingMarker_NodeId_" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.NodeId*" data-overload></a>
+  <a id="BridgingIT_DevKit_Common_ProfilingMarker_RunId_" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.RunId*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ProfilingMarker_NodeId" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.NodeId">
-    <span dir="auto">NodeId</span>
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMarker_RunId" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.RunId">
+    <span dir="auto">RunId</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the internal node identifier only for Node scope.</p>
+  <div class="markdown level1 summary"><p>Gets the exact process-run identifier only for Node scope.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[JsonIgnore]
-public Guid? NodeId { get; init; }</code></pre>
+public Guid? RunId { get; init; }</code></pre>
   </div>
 
 
@@ -518,27 +518,27 @@ public Guid? NodeId { get; init; }</code></pre>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMarker_NodeId_examples">Examples</h4>
-  <pre><code class="lang-csharp">var id = marker.NodeId;</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMarker_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = marker.RunId;</code></pre>
 
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Common_ProfilingMarker_NodeKey_" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.NodeKey*" data-overload></a>
+  <a id="BridgingIT_DevKit_Common_ProfilingMarker_RunKey_" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.RunKey*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_ProfilingMarker_NodeKey" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.NodeKey">
-    <span dir="auto">NodeKey</span>
+  <h3 id="BridgingIT_DevKit_Common_ProfilingMarker_RunKey" data-uid="BridgingIT.DevKit.Common.ProfilingMarker.RunKey">
+    <span dir="auto">RunKey</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the readable node key only for Node scope.</p>
+  <div class="markdown level1 summary"><p>Gets the complete process-run key only for Node scope.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
   </div>
 
 
@@ -553,8 +553,8 @@ public Guid? NodeId { get; init; }</code></pre>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMarker_NodeKey_examples">Examples</h4>
-  <pre><code class="lang-csharp">var key = marker.NodeKey;</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingMarker_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = marker.RunKey;</code></pre>
 
 
 

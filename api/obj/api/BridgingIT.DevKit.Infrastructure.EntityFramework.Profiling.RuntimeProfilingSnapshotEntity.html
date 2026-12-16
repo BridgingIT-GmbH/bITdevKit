@@ -1441,7 +1441,7 @@ public string Key { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[ForeignKey(&quot;NodeId&quot;)]
+[ForeignKey(&quot;RunId&quot;)]
 public ProfilingNodeEntity Node { get; set; }</code></pre>
   </div>
 
@@ -1452,38 +1452,6 @@ public ProfilingNodeEntity Node { get; set; }</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.ProfilingNodeEntity.html">ProfilingNodeEntity</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingSnapshotEntity_NodeId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingSnapshotEntity.NodeId*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingSnapshotEntity_NodeId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingSnapshotEntity.NodeId">
-    <span dir="auto">NodeId</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the node identifier.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Guid NodeId { get; set; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Guid</span></dt>
     <dd></dd>
   </dl>
 
@@ -1681,6 +1649,41 @@ public int ProcessId { get; set; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingSnapshotEntity_RunId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingSnapshotEntity.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingSnapshotEntity_RunId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.RuntimeProfilingSnapshotEntity.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the exact process-run identifier.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid RunId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_RuntimeProfilingSnapshotEntity_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = entity.RunId;</code></pre>
 
 
 

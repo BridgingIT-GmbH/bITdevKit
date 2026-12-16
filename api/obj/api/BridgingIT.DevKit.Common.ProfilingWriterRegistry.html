@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ProfilingWriterRegistry | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ProfilingWriterRegistry | bITdevKit API Reference ">
+      
+      <meta name="description" content="Tracks exact-run writer leases and replay fences.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry" class="text-break">
+    <span dir="auto">Class ProfilingWriterRegistry</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Tracks exact-run writer leases and replay fences.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ProfilingWriterRegistry</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ProfilingWriterRegistry</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_examples">Examples</h2>
+  <pre><code class="lang-csharp">var registry = new ProfilingWriterRegistry(Guid.NewGuid(), 256);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry__ctor_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry__ctor_System_Guid_System_Int32_System_Action_System_Guid__" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.#ctor(System.Guid,System.Int32,System.Action{System.Guid})">
+    <span dir="auto">ProfilingWriterRegistry(Guid, int, Action&lt;Guid&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tracks exact-run writer leases and replay fences.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingWriterRegistry(Guid epoch, int capacity, Action&lt;Guid&gt; released = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>epoch</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>capacity</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>released</code> <span class="xref">Action</span>&lt;<span class="xref">Guid</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry__ctor_System_Guid_System_Int32_System_Action_System_Guid___examples">Examples</h4>
+  <pre><code class="lang-csharp">var registry = new ProfilingWriterRegistry(Guid.NewGuid(), 256);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Count_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Count*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Count" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Count">
+    <span dir="auto">Count</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the number of retained writer registrations, including registrations awaiting pruning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Count_examples">Examples</h4>
+  <pre><code class="lang-csharp">var registrations = registry.Count;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Generation_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Generation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Generation" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Generation">
+    <span dir="auto">Generation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the latest writer admission or clear boundary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Generation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Generation_examples">Examples</h4>
+  <pre><code class="lang-csharp">var generation = registry.Generation;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Close_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Close*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Close_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Close(BridgingIT.DevKit.Common.ProfilingWriterLease,System.DateTimeOffset)">
+    <span dir="auto">Close(ProfilingWriterLease, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retires an active writer that matches the original lease.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Close(ProfilingWriterLease lease, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lease</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Close_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.Close(lease, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Find_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Find*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Find_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Find(BridgingIT.DevKit.Common.ProfilingWriterLease,System.DateTimeOffset)">
+    <span dir="auto">Find(ProfilingWriterLease, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the active registration matching the original store, token, generation, and exact process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingWriterRegistry.Writer Find(ProfilingWriterLease lease, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lease</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Writer.html">Writer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Find_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var writer = registry.Find(lease, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Open_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Open*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Open_BridgingIT_DevKit_Common_ProfilingOpenWriterRequest_System_DateTimeOffset_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Open(BridgingIT.DevKit.Common.ProfilingOpenWriterRequest,System.DateTimeOffset,System.TimeSpan)">
+    <span dir="auto">Open(ProfilingOpenWriterRequest, DateTimeOffset, TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Admits a bounded writer lease or returns the still-active lease for the same attempt and process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Result&lt;ProfilingWriterLease&gt; Open(ProfilingOpenWriterRequest request, DateTimeOffset utc, TimeSpan maximumDuration)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingOpenWriterRequest.html">ProfilingOpenWriterRequest</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>maximumDuration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Open_BridgingIT_DevKit_Common_ProfilingOpenWriterRequest_System_DateTimeOffset_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = registry.Open(request, utcNow, TimeSpan.FromMinutes(1));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prepare_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Prepare*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prepare_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Prepare(System.DateTimeOffset)">
+    <span dir="auto">Prepare(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Advances the admission boundary and snapshots the active writers eligible for a clear.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (long Generation, IReadOnlyList&lt;ProfilingWriterLease&gt; Leases) Prepare(DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<span class="xref">long</span> <span class="xref">Generation</span>, <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a>&gt; <span class="xref">Leases</span>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prepare_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var boundary = registry.Prepare(utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prune_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Prune*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prune_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Prune(System.DateTimeOffset)">
+    <span dir="auto">Prune(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes retired or expired registrations and releases their exact process-run references.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Prune(DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Prune_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.Prune(utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReferencesNode_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.ReferencesNode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReferencesNode_System_Guid_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.ReferencesNode(System.Guid,System.DateTimeOffset)">
+    <span dir="auto">ReferencesNode(Guid, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports whether a live writer still references this exact process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ReferencesNode(Guid id, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReferencesNode_System_Guid_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var referenced = registry.ReferencesNode(runId, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReplayProtected_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.ReplayProtected*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReplayProtected_BridgingIT_DevKit_Common_ProfilingWriteEnvelope_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.ReplayProtected(BridgingIT.DevKit.Common.ProfilingWriteEnvelope,System.DateTimeOffset)">
+    <span dir="auto">ReplayProtected(ProfilingWriteEnvelope, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports whether an active writer's completion sequence is newer than its settled watermark.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ReplayProtected(ProfilingWriteEnvelope envelope, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>envelope</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriteEnvelope.html">ProfilingWriteEnvelope</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_ReplayProtected_BridgingIT_DevKit_Common_ProfilingWriteEnvelope_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var admissible = registry.ReplayProtected(envelope, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Synchronize_" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Synchronize*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Synchronize_BridgingIT_DevKit_Common_ProfilingWriterSynchronizationRequest_System_DateTimeOffset_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ProfilingPendingClear__" data-uid="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Synchronize(BridgingIT.DevKit.Common.ProfilingWriterSynchronizationRequest,System.DateTimeOffset,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.ProfilingPendingClear})">
+    <span dir="auto">Synchronize(ProfilingWriterSynchronizationRequest, DateTimeOffset, IReadOnlyList&lt;ProfilingPendingClear&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Renews an active writer and advances its settled sequence while reporting pending clear requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingWriterSynchronizationResult Synchronize(ProfilingWriterSynchronizationRequest request, DateTimeOffset utc, IReadOnlyList&lt;ProfilingPendingClear&gt; pending)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterSynchronizationRequest.html">ProfilingWriterSynchronizationRequest</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>pending</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingPendingClear.html">ProfilingPendingClear</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterSynchronizationResult.html">ProfilingWriterSynchronizationResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingWriterRegistry_Synchronize_BridgingIT_DevKit_Common_ProfilingWriterSynchronizationRequest_System_DateTimeOffset_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ProfilingPendingClear___examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = registry.Synchronize(request, utcNow, pendingClears);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

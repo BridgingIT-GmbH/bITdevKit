@@ -124,6 +124,11 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_examples">Examples</h2>
+  <pre><code class="lang-csharp">using var tracker = new AspNetMetricsTracker(); tracker.BeginRequest();</code></pre>
+
+  <pre><code class="lang-csharp">services.AddMetricsStorage();</code></pre>
+
 
 
 
@@ -133,24 +138,35 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker__ctor" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.#ctor">
-    <span dir="auto">AspNetMetricsTracker()</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsHealthRegistry_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.#ctor(BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsHealthRegistry)">
+    <span dir="auto">AspNetMetricsTracker(IMetricsControl, MetricsHealthRegistry)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Collects lightweight ASP.NET request statistics for the metrics endpoint.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public AspNetMetricsTracker()</code></pre>
+    <pre><code class="lang-csharp hljs">public AspNetMetricsTracker(IMetricsControl control = null, MetricsHealthRegistry health = null)</code></pre>
   </div>
 
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd></dd>
+    <dt><code>health</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthRegistry.html">MetricsHealthRegistry</a></dt>
+    <dd></dd>
+  </dl>
 
 
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsHealthRegistry__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var tracker = new AspNetMetricsTracker(); tracker.BeginRequest();</code></pre>
 
 
 
@@ -168,12 +184,47 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the begin request operation.</p>
+  <div class="markdown level1 summary"><p>Counts a started request and updates current concurrency.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void BeginRequest()</code></pre>
+    <pre><code class="lang-csharp hljs">public AspNetRequestAdmission BeginRequest()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission.html">AspNetRequestAdmission</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_BeginRequest_examples">Examples</h4>
+  <pre><code class="lang-csharp">var admission = tracker.BeginRequest();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Clear_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.Clear*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Clear" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears completed request totals and routes while retaining requests currently in progress.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
   </div>
 
 
@@ -183,6 +234,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Clear_examples">Examples</h4>
+  <pre><code class="lang-csharp">tracker.Clear();</code></pre>
+
 
 
 
@@ -190,17 +244,17 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CompleteRequest_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.CompleteRequest*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CompleteRequest_System_String_System_String_System_Int32_System_Int64_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.CompleteRequest(System.String,System.String,System.Int32,System.Int64,System.DateTimeOffset)">
-    <span dir="auto">CompleteRequest(string, string, int, long, DateTimeOffset)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CompleteRequest_System_String_System_String_System_Int32_System_Int64_System_DateTimeOffset_BridgingIT_DevKit_Presentation_Web_AspNetRequestAdmission_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.CompleteRequest(System.String,System.String,System.Int32,System.Int64,System.DateTimeOffset,BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission)">
+    <span dir="auto">CompleteRequest(string, string, int, long, DateTimeOffset, AspNetRequestAdmission)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the complete request operation.</p>
+  <div class="markdown level1 summary"><p>Records a completed request and releases its active-work count.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void CompleteRequest(string method, string route, int statusCode, long elapsedMilliseconds, DateTimeOffset finishedAtUtc)</code></pre>
+    <pre><code class="lang-csharp hljs">public void CompleteRequest(string method, string route, int statusCode, long elapsedMilliseconds, DateTimeOffset finishedAtUtc, AspNetRequestAdmission admission)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -220,6 +274,9 @@
     <dt><code>finishedAtUtc</code> <span class="xref">DateTimeOffset</span></dt>
     <dd><p>The finished at utc used by the operation.</p>
 </dd>
+    <dt><code>admission</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission.html">AspNetRequestAdmission</a></dt>
+    <dd><p>The matching receipt returned when this request began.</p>
+</dd>
   </dl>
 
 
@@ -227,6 +284,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CompleteRequest_System_String_System_String_System_Int32_System_Int64_System_DateTimeOffset_BridgingIT_DevKit_Presentation_Web_AspNetRequestAdmission__examples">Examples</h4>
+  <pre><code class="lang-csharp">tracker.CompleteRequest("GET", "/orders", 200, 15, DateTimeOffset.UtcNow, admission);</code></pre>
 
 
 
@@ -240,7 +300,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates route snapshot.</p>
+  <div class="markdown level1 summary"><p>Captures the retained route aggregates for the current measurement period.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -267,6 +327,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CreateRouteSnapshot_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var routes = tracker.CreateRouteSnapshot(processStartedAtUtc);</code></pre>
+
 
 
 
@@ -279,7 +342,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates snapshot.</p>
+  <div class="markdown level1 summary"><p>Captures current request values and aggregates for the current measurement period.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -305,6 +368,151 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_CreateSnapshot_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshot = tracker.CreateSnapshot(processStartedAtUtc);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Dispose_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.Dispose*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Dispose" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases request metrics synchronization resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_Dispose_examples">Examples</h4>
+  <pre><code class="lang-csharp">tracker.Dispose();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.RestoreMetrics*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreMetrics_BridgingIT_DevKit_Presentation_Web_AspNetMetricsSnapshotModel_System_Double_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.RestoreMetrics(BridgingIT.DevKit.Presentation.Web.AspNetMetricsSnapshotModel,System.Double)">
+    <span dir="auto">RestoreMetrics(AspNetMetricsSnapshotModel, double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Merges durable completed totals without creating obsolete active requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreMetrics(AspNetMetricsSnapshotModel snapshot, double measurementSeconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>snapshot</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetMetricsSnapshotModel.html">AspNetMetricsSnapshotModel</a></dt>
+    <dd></dd>
+    <dt><code>measurementSeconds</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreMetrics_BridgingIT_DevKit_Presentation_Web_AspNetMetricsSnapshotModel_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">tracker.RestoreMetrics(snapshot, duration);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreRoute_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.RestoreRoute*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreRoute_BridgingIT_DevKit_Presentation_Web_AspNetRouteMetricsModel_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.RestoreRoute(BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsModel)">
+    <span dir="auto">RestoreRoute(AspNetRouteMetricsModel)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Merges a durable route aggregate into concurrent current-run route measurements.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreRoute(AspNetRouteMetricsModel route)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>route</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsModel.html">AspNetRouteMetricsModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_RestoreRoute_BridgingIT_DevKit_Presentation_Web_AspNetRouteMetricsModel__examples">Examples</h4>
+  <pre><code class="lang-csharp">tracker.RestoreRoute(route);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_TryBeginRequest_" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.TryBeginRequest*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_TryBeginRequest_BridgingIT_DevKit_Presentation_Web_AspNetRequestAdmission__" data-uid="BridgingIT.DevKit.Presentation.Web.AspNetMetricsTracker.TryBeginRequest(BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission@)">
+    <span dir="auto">TryBeginRequest(out AspNetRequestAdmission)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts tracking only while collection is enabled and returns the paired completion receipt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryBeginRequest(out AspNetRequestAdmission admission)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>admission</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission.html">AspNetRequestAdmission</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_AspNetMetricsTracker_TryBeginRequest_BridgingIT_DevKit_Presentation_Web_AspNetRequestAdmission___examples">Examples</h4>
+  <pre><code class="lang-csharp">if (tracker.TryBeginRequest(out var admission)) { /* complete with this receipt */ }</code></pre>
 
 
 

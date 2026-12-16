@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class MetricsSnapshotService : IMetricsSnapshotService</code></pre>
+    <pre><code class="lang-csharp hljs">public class MetricsSnapshotService : IMetricsSnapshotService, IMetricsStorageSource, IClearableMetricsSnapshotService</code></pre>
   </div>
 
 
@@ -123,6 +123,8 @@
     <dt>Implements</dt>
     <dd>
       <div><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IMetricsSnapshotService.html">IMetricsSnapshotService</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageSource.html">IMetricsStorageSource</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IClearableMetricsSnapshotService.html">IClearableMetricsSnapshotService</a></div>
     </dd>
   </dl>
 
@@ -134,6 +136,8 @@
   <pre><code class="lang-csharp">var snapshot = snapshotService.GetSnapshot();
 var messaging = snapshot.Features["messaging"];</code></pre>
 
+  <pre><code class="lang-csharp">services.AddMetricsStorage();</code></pre>
+
 
 
 
@@ -143,17 +147,139 @@ var messaging = snapshot.Features["messaging"];</code></pre>
 
   <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService__ctor" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.#ctor">
-    <span dir="auto">MetricsSnapshotService()</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsResourceCoordinator_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.#ctor(BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsResourceCoordinator)">
+    <span dir="auto">MetricsSnapshotService(IMetricsControl, MetricsResourceCoordinator)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.html">MetricsSnapshotService</a> class.</p>
+  <div class="markdown level1 summary"><p>Starts an application-metrics listener with local collection controls and cached shared-resource authority.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MetricsSnapshotService()</code></pre>
+    <pre><code class="lang-csharp hljs">public MetricsSnapshotService(IMetricsControl control = null, MetricsResourceCoordinator resources = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd><p>Optional shared runtime collection controls.</p>
+</dd>
+    <dt><code>resources</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCoordinator.html">MetricsResourceCoordinator</a></dt>
+    <dd><p>The cached collector authority used to fence shared gauge observations.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService__ctor_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsResourceCoordinator__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var snapshots = new MetricsSnapshotService(control);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_SourceKey_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.SourceKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_SourceKey" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.SourceKey">
+    <span dir="auto">SourceKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the stable source identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SourceKey { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_SourceKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = source.SourceKey;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Capture_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Capture*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Capture_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Capture(System.DateTimeOffset)">
+    <span dir="auto">Capture(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures completed local observations without advancing export cursors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsStorageObservation&gt; Capture(DateTimeOffset now)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>now</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Capture_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var pending = source.Capture(clock.GetUtcNow());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Clear_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Clear*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Clear" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Discards accumulated counters and histograms while preserving live gauges and active-work counters.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
   </div>
 
 
@@ -163,13 +289,47 @@ var messaging = snapshot.Features["messaging"];</code></pre>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Clear_examples">Examples</h4>
+  <pre><code class="lang-csharp">snapshotService.Clear();</code></pre>
 
 
 
 
 
-  <h2 class="section" id="methods">Methods
-</h2>
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_CompleteCapture_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.CompleteCapture*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_CompleteCapture_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageObservation__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.CompleteCapture(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageObservation})">
+    <span dir="auto">CompleteCapture(IReadOnlyList&lt;MetricsStorageObservation&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acknowledges admitted or explicitly reported lost observations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CompleteCapture(IReadOnlyList&lt;MetricsStorageObservation&gt; observations)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>observations</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_CompleteCapture_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageObservation___examples">Examples</h4>
+  <pre><code class="lang-csharp">source.CompleteCapture(observations);</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Dispose_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Dispose*" data-overload></a>
@@ -226,6 +386,153 @@ var messaging = snapshot.Features["messaging"];</code></pre>
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Project*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Project(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageRecord})">
+    <span dir="auto">Project(IReadOnlyList&lt;MetricsStorageRecord&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Combines independent durable contributions without creating a listener or changing live accumulators.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsSnapshotModel Project(IReadOnlyList&lt;MetricsStorageRecord&gt; records)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>records</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel.html">MetricsSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord___examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshot = MetricsSnapshotService.Project(records);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Project*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__System_Int32__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Project(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageRecord},System.Int32@)">
+    <span dir="auto">Project(IReadOnlyList&lt;MetricsStorageRecord&gt;, out int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects valid aggregates and reports excluded malformed source values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsSnapshotModel Project(IReadOnlyList&lt;MetricsStorageRecord&gt; records, out int malformed)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>records</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>malformed</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotModel.html">MetricsSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Project_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__System_Int32___examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshot = MetricsSnapshotService.Project(records, out var malformed);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Reset_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Reset*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Reset" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Reset">
+    <span dir="auto">Reset()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resets retained aggregates and history while preserving actual active work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Reset()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Reset_examples">Examples</h4>
+  <pre><code class="lang-csharp">source.Reset();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Restore_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Restore*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.Restore(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageRecord})">
+    <span dir="auto">Restore(IReadOnlyList&lt;MetricsStorageRecord&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decodes retained observations for an isolated read projection; recording never hydrates another run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Restore(IReadOnlyList&lt;MetricsStorageRecord&gt; records)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>records</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsSnapshotService_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord___examples">Examples</h4>
+  <pre><code class="lang-csharp">source.Restore(records);</code></pre>
 
 
 

@@ -267,7 +267,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RuntimeProfilingArchiveImportResult(string SessionKey, IReadOnlyDictionary&lt;string, string&gt; NodeKeys, IReadOnlyDictionary&lt;string, string&gt; SnapshotKeys)</code></pre>
+    <pre><code class="lang-csharp hljs">public RuntimeProfilingArchiveImportResult(string SessionKey, IReadOnlyDictionary&lt;string, string&gt; RunKeys, IReadOnlyDictionary&lt;string, string&gt; SnapshotKeys)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -275,8 +275,8 @@
     <dt><code>SessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The new imported session key.</p>
 </dd>
-    <dt><code>NodeKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
-    <dd><p>Source-to-imported node key mappings.</p>
+    <dt><code>RunKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd><p>Source-to-imported process-run key mappings.</p>
 </dd>
     <dt><code>SnapshotKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
     <dd><p>Source-to-imported snapshot key mappings.</p>
@@ -301,19 +301,19 @@
 </h2>
 
 
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingArchiveImportResult_NodeKeys_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingArchiveImportResult.NodeKeys*" data-overload></a>
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingArchiveImportResult_RunKeys_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingArchiveImportResult.RunKeys*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingArchiveImportResult_NodeKeys" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingArchiveImportResult.NodeKeys">
-    <span dir="auto">NodeKeys</span>
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingArchiveImportResult_RunKeys" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingArchiveImportResult.RunKeys">
+    <span dir="auto">RunKeys</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Source-to-imported node key mappings.</p>
+  <div class="markdown level1 summary"><p>Source-to-imported process-run key mappings.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, string&gt; NodeKeys { get; init; }</code></pre>
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, string&gt; RunKeys { get; init; }</code></pre>
   </div>
 
 
@@ -412,14 +412,14 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Deconstruct(out string SessionKey, out IReadOnlyDictionary&lt;string, string&gt; NodeKeys, out IReadOnlyDictionary&lt;string, string&gt; SnapshotKeys)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string SessionKey, out IReadOnlyDictionary&lt;string, string&gt; RunKeys, out IReadOnlyDictionary&lt;string, string&gt; SnapshotKeys)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>SessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>NodeKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dt><code>RunKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
     <dd></dd>
     <dt><code>SnapshotKeys</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
     <dd></dd>

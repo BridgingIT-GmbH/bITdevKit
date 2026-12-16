@@ -337,6 +337,96 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsBuilder-1.html">DatabaseMetricsBuilder&lt;TBuilder&gt;</a></dt>
+      <dd><p>Configures the settings common to both monitoring scopes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCalculator.html">DatabaseMetricsCalculator</a></dt>
+      <dd><p>Converts local cumulative readings into sparse interval measurements. Keep one calculator per collection run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCollectionCoordinator.html">DatabaseMetricsCollectionCoordinator</a></dt>
+      <dd><p>Schedules independently due groups under the resource lease captured before a read.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCollectionService.html">DatabaseMetricsCollectionService</a></dt>
+      <dd><p>Dispatches independent monitoring reads on the Metrics scheduler cadence.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+      <dd><p>Holds one file, statistics row or engine's cumulative readings in the local sampler.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsGroup.html">DatabaseMetricsGroup</a></dt>
+      <dd><p>Contains one independently observed group or its bounded failure reason.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsHealth.html">DatabaseMetricsHealth</a></dt>
+      <dd><p>Reports the fresh values of a due group before older observations enter the checkpoint.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsIdentity.html">DatabaseMetricsIdentity</a></dt>
+      <dd><p>Maps provider target components to shared, opaque resource identities.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsOptions.html">DatabaseMetricsOptions</a></dt>
+      <dd><p>Defines startup settings for a database or instance monitor.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsOptionsBuilder.html">DatabaseMetricsOptionsBuilder</a></dt>
+      <dd><p>Configures one physical database.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsPublisher.html">DatabaseMetricsPublisher</a></dt>
+      <dd><p>Exports one set of gauges per catalog field from cached, locally owned measurements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadRequest.html">DatabaseMetricsReadRequest</a></dt>
+      <dd><p>Describes the work due for one resource and the total remaining time to perform it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadResult.html">DatabaseMetricsReadResult</a></dt>
+      <dd><p>Returns the completed groups and a fallback reason for any groups the reader could not attempt.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsReadScope.html">DatabaseMetricsReadScope</a></dt>
+      <dd><p>Owns one independent connection and enforces a single deadline across native reads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsRegistration.html">DatabaseMetricsRegistration</a></dt>
+      <dd><p>Shares EF monitoring services across provider and module registrations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsRegistry.html">DatabaseMetricsRegistry</a></dt>
+      <dd><p>Resolves duplicate module registrations once when the singleton is built.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsSnapshotService.html">DatabaseMetricsSnapshotService</a></dt>
+      <dd><p>Keeps the latest approved snapshot and bounded pending observations for each local reader.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsTarget.html">DatabaseMetricsTarget</a></dt>
+      <dd><p>Pairs an opaque descriptor with a private reader factory.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMigratorOptions.html">DatabaseMigratorOptions</a></dt>
       <dd><p>Configures database migrator.</p>
 </dd>
@@ -611,6 +701,11 @@ Maps to the &quot;__Storage_FileEvents&quot; table and is distinct from the doma
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.InstanceMetricsOptionsBuilder.html">InstanceMetricsOptionsBuilder</a></dt>
+      <dd><p>Configures measurements shared by all databases on one engine.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IntegersSemicolonConverter.html">IntegersSemicolonConverter</a></dt>
       <dd><p>Represents integers semicolon converter.</p>
 </dd>
@@ -722,6 +817,11 @@ Supports paged queries, streaming, background purging, statistics, and exporting
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.PostgresDatabaseMetricsReader.html">PostgresDatabaseMetricsReader</a></dt>
+      <dd><p>Reads PostgreSQL database statistics or the instance relation I/O view without changing statistics settings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.PostgresDevAppInstanceAdapter.html">PostgresDevAppInstanceAdapter</a></dt>
       <dd><p>Gives each linked worktree its own PostgreSQL database <code>&lt;database&gt;_wNN</code> and drops recorded instance
 databases on reset.</p>
@@ -808,6 +908,11 @@ This implementation uses native PostgreSQL sequences.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerDatabaseMetricsReader.html">SqlServerDatabaseMetricsReader</a></dt>
+      <dd><p>Reads SQL Server database files or instance CPU with independent inspection permissions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServerDbContextFactoryWarning-1.html">SqlServerDbContextFactoryWarning&lt;TContext&gt;</a></dt>
       <dd><p>Reports a skipped optional SQL Server factory registration once through the host's configured logger at startup.</p>
 </dd>
@@ -878,6 +983,11 @@ string and provider, making it reusable across different projects and database p
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.SqlStatements.html">SqlStatements</a></dt>
       <dd><p>Represents sql statements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.SqliteDatabaseMetricsReader.html">SqliteDatabaseMetricsReader</a></dt>
+      <dd><p>Reads main database pages from an existing SQLite file. SQLite has no independent engine counters.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1051,6 +1161,11 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IChangeHistoryRestoreRequestAuthorizer-2.html">IChangeHistoryRestoreRequestAuthorizer&lt;TEntity, TContext&gt;</a></dt>
       <dd><p>Authorizes requester-level ChangeHistory restore requests before restore command execution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IDatabaseMetricsReader.html">IDatabaseMetricsReader</a></dt>
+      <dd><p>Reads native counters and metadata for one registered resource on its collection worker.</p>
 </dd>
     </dl>
     <dl class="jumplist">

@@ -144,24 +144,33 @@
 
   <a id="BridgingIT_DevKit_Application_Caching_MetricsCacheBehavior__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.MetricsCacheBehavior.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Caching_MetricsCacheBehavior__ctor" data-uid="BridgingIT.DevKit.Application.Caching.MetricsCacheBehavior.#ctor">
-    <span dir="auto">MetricsCacheBehavior()</span>
+  <h3 id="BridgingIT_DevKit_Application_Caching_MetricsCacheBehavior__ctor_BridgingIT_DevKit_Common_IMetricsControl_" data-uid="BridgingIT.DevKit.Application.Caching.MetricsCacheBehavior.#ctor(BridgingIT.DevKit.Common.IMetricsControl)">
+    <span dir="auto">MetricsCacheBehavior(IMetricsControl)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Observes public operations and owned source units independently, using only bounded declared aliases.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MetricsCacheBehavior()</code></pre>
+    <pre><code class="lang-csharp hljs">public MetricsCacheBehavior(IMetricsControl control = null)</code></pre>
   </div>
 
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd></dd>
+  </dl>
 
 
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_MetricsCacheBehavior__ctor_BridgingIT_DevKit_Common_IMetricsControl__examples">Examples</h4>
+  <pre><code class="lang-csharp">collection.WithMetrics(); // listen to BridgingIT.DevKit.Application.Caching</code></pre>
 
 
 

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DatabaseMetricsScope | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DatabaseMetricsScope | bITdevKit API Reference ">
+      
+      <meta name="description" content="Separates the current checkpoint from its original history.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope" class="text-break">
+    <span dir="auto">Class DatabaseMetricsScope</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Separates the current checkpoint from its original history.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record DatabaseMetricsScope</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">DatabaseMetricsScope</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_examples">Examples</h2>
+  <pre><code class="lang-csharp">var values = scope.Current.Values;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope__ctor_BridgingIT_DevKit_Common_DatabaseMetricsSnapshot_System_Nullable_System_Boolean__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsChart__" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.#ctor(BridgingIT.DevKit.Common.DatabaseMetricsSnapshot,System.Nullable{System.Boolean},System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart})">
+    <span dir="auto">DatabaseMetricsScope(DatabaseMetricsSnapshot, bool?, IReadOnlyList&lt;DatabaseMetricsChart&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Separates the current checkpoint from its original history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsScope(DatabaseMetricsSnapshot Current, bool? Active, IReadOnlyList&lt;DatabaseMetricsChart&gt; Charts)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Current</code> <a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsSnapshot.html">DatabaseMetricsSnapshot</a></dt>
+    <dd></dd>
+    <dt><code>Active</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+    <dt><code>Charts</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart.html">DatabaseMetricsChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope__ctor_BridgingIT_DevKit_Common_DatabaseMetricsSnapshot_System_Nullable_System_Boolean__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsChart___examples">Examples</h4>
+  <pre><code class="lang-csharp">var values = scope.Current.Values;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Active_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Active*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Active" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Active">
+    <span dir="auto">Active</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? Active { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Charts_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Charts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Charts" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Charts">
+    <span dir="auto">Charts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;DatabaseMetricsChart&gt; Charts { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart.html">DatabaseMetricsChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Current_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Current*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Current" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Current">
+    <span dir="auto">Current</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsSnapshot Current { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsSnapshot.html">DatabaseMetricsSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Freshness_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Freshness*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Freshness" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Freshness">
+    <span dir="auto">Freshness</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether each available reading is stale, with null for unknown age.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, bool?&gt; Freshness { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">bool</span>?&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Freshness_examples">Examples</h4>
+  <pre><code class="lang-csharp">var stale = scope.Freshness.GetValueOrDefault("read_latency_ms");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Groups_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Groups*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Groups" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Groups">
+    <span dir="auto">Groups</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the matching scheduled groups, independent of collection request eligibility.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsGroupHealth&gt; Groups { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Groups_examples">Examples</h4>
+  <pre><code class="lang-csharp">var sizes = scope.Groups.FirstOrDefault(group =&gt; group.Key.Group == "sizes");</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Deconstruct_BridgingIT_DevKit_Common_DatabaseMetricsSnapshot__System_Nullable_System_Boolean___System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsChart___" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Deconstruct(BridgingIT.DevKit.Common.DatabaseMetricsSnapshot@,System.Nullable{System.Boolean}@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart}@)">
+    <span dir="auto">Deconstruct(out DatabaseMetricsSnapshot, out bool?, out IReadOnlyList&lt;DatabaseMetricsChart&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out DatabaseMetricsSnapshot Current, out bool? Active, out IReadOnlyList&lt;DatabaseMetricsChart&gt; Charts)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Current</code> <a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsSnapshot.html">DatabaseMetricsSnapshot</a></dt>
+    <dd></dd>
+    <dt><code>Active</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+    <dt><code>Charts</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart.html">DatabaseMetricsChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Equals_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Equals(BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope)">
+    <span dir="auto">Equals(DatabaseMetricsScope?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(DatabaseMetricsScope? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_op_Equality_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.op_Equality(BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope,BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope)">
+    <span dir="auto">operator ==(DatabaseMetricsScope?, DatabaseMetricsScope?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(DatabaseMetricsScope? left, DatabaseMetricsScope? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_op_Inequality_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_BridgingIT_DevKit_Presentation_Web_DatabaseMetricsScope_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.op_Inequality(BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope,BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope)">
+    <span dir="auto">operator !=(DatabaseMetricsScope?, DatabaseMetricsScope?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(DatabaseMetricsScope? left, DatabaseMetricsScope? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

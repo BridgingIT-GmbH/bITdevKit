@@ -602,6 +602,41 @@
 
 
 
+  <a id="BridgingIT_DevKit_Application_Storage_BlobInfo_OriginalLength_" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.OriginalLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobInfo_OriginalLength" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.OriginalLength">
+    <span dir="auto">OriginalLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the original payload length before all transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long OriginalLength { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobInfo_OriginalLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = info.OriginalLength;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Storage_BlobInfo_Properties_" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.Properties*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_BlobInfo_Properties" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.Properties">
@@ -631,6 +666,41 @@
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobInfo_Properties_examples">Examples</h4>
   <pre><code class="lang-csharp">var customerId = info.Properties.Get&lt;string&gt;("customerId");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_BlobInfo_StoredLength_" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.StoredLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobInfo_StoredLength" data-uid="BridgingIT.DevKit.Application.Storage.BlobInfo.StoredLength">
+    <span dir="auto">StoredLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the final persisted payload length after all transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long StoredLength { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobInfo_StoredLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = info.StoredLength;</code></pre>
 
 
 

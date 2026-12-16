@@ -415,71 +415,6 @@ public DateTimeOffset JoinedUtc { get; init; }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_NodeId_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.NodeId*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_NodeId" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.NodeId">
-    <span dir="auto">NodeId</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the internal node identifier.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[JsonIgnore]
-public Guid NodeId { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Guid</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_NodeKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.NodeKey*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_NodeKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.NodeKey">
-    <span dir="auto">NodeKey</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the public node key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_Role_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.Role*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_Role" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.Role">
@@ -506,6 +441,77 @@ public Guid NodeId { get; init; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunId_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunId" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the producing run identifier.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonIgnore]
+public Guid RunId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = model.RunId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete producing run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runKey = model.RunKey;</code></pre>
 
 
 

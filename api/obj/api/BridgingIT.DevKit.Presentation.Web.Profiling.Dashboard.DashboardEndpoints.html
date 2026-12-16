@@ -412,7 +412,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string BuildDataPath(DashboardEndpointsOptions options, string sessionKey = null, string nodeKey = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string BuildDataPath(DashboardEndpointsOptions options, string sessionKey = null, string runKey = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -421,7 +421,7 @@
     <dd></dd>
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
     <dd></dd>
   </dl>
 
@@ -538,7 +538,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string BuildExportPath(DashboardEndpointsOptions options, string sessionKey, string nodeKey = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string BuildExportPath(DashboardEndpointsOptions options, string sessionKey, string runKey = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -547,7 +547,7 @@
     <dd></dd>
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
     <dd></dd>
   </dl>
 
@@ -786,7 +786,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string BuildProfilingPath(DashboardEndpointsOptions options, string sessionKey = null, string nodeKey = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string BuildProfilingPath(DashboardEndpointsOptions options, string sessionKey = null, string runKey = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -797,7 +797,7 @@
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The optional public session key.</p>
 </dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
     <dd><p>The optional public node key.</p>
 </dd>
   </dl>
@@ -1040,7 +1040,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string BuildSnapshotArchivePath(DashboardEndpointsOptions options, string sessionKey, string nodeKey, string snapshotKey)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string BuildSnapshotArchivePath(DashboardEndpointsOptions options, string sessionKey, string runKey, string snapshotKey)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1049,7 +1049,7 @@
     <dd></dd>
     <dt><code>sessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>nodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>runKey</code> <span class="xref">string</span></dt>
     <dd></dd>
     <dt><code>snapshotKey</code> <span class="xref">string</span></dt>
     <dd></dd>

@@ -818,47 +818,12 @@ public DateTimeOffset CompletedUtc { get; init; }</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the executing process identity for filtering and Runtime correlation.</p>
+  <div class="markdown level1 summary"><p>Gets the stable logical node that produced this operation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Guid NodeId { get; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Guid</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_NodeId_examples">Examples</h4>
-  <pre><code class="lang-csharp">var id = record.NodeId;</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_OperationProfilingRecord_NodeKey_" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.NodeKey*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_OperationProfilingRecord_NodeKey" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.NodeKey">
-    <span dir="auto">NodeKey</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the readable executing-node key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string NodeId { get; }</code></pre>
   </div>
 
 
@@ -873,8 +838,8 @@ public DateTimeOffset CompletedUtc { get; init; }</code></pre>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_NodeKey_examples">Examples</h4>
-  <pre><code class="lang-csharp">var key = record.NodeKey;</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var nodeId = record.NodeId;</code></pre>
 
 
 
@@ -980,6 +945,76 @@ public DateTimeOffset CompletedUtc { get; init; }</code></pre>
 
   <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_Quality_examples">Examples</h4>
   <pre><code class="lang-csharp">var value = record.Quality;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunId_" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunId" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the executing process identity for filtering and Runtime correlation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid RunId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = record.RunId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunKey_" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunKey" data-uid="BridgingIT.DevKit.Common.OperationProfilingRecord.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete executing process-run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OperationProfilingRecord_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = record.RunKey;</code></pre>
 
 
 

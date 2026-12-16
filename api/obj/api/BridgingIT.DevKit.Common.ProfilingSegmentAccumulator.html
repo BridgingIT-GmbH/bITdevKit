@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ProfilingSegmentAccumulator | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ProfilingSegmentAccumulator | bITdevKit API Reference ">
+      
+      <meta name="description" content="Combines bounded segment invocations within one operation and producing run.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator" class="text-break">
+    <span dir="auto">Class ProfilingSegmentAccumulator</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Combines bounded segment invocations within one operation and producing run.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ProfilingSegmentAccumulator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ProfilingSegmentAccumulator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.WithOperationProfiling());</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator__ctor_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator__ctor_System_Guid_System_Guid_System_String_System_String_BridgingIT_DevKit_Common_ProfilingSegmentPath_BridgingIT_DevKit_Common_ProfilingSegmentPath_BridgingIT_DevKit_Common_OperationProfilingOptions_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.#ctor(System.Guid,System.Guid,System.String,System.String,BridgingIT.DevKit.Common.ProfilingSegmentPath,BridgingIT.DevKit.Common.ProfilingSegmentPath,BridgingIT.DevKit.Common.OperationProfilingOptions)">
+    <span dir="auto">ProfilingSegmentAccumulator(Guid, Guid, string, string, ProfilingSegmentPath, ProfilingSegmentPath, OperationProfilingOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Combines bounded segment invocations within one operation and producing run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingSegmentAccumulator(Guid operationId, Guid runId, string key, string displayName, ProfilingSegmentPath path, ProfilingSegmentPath parentPath, OperationProfilingOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>operationId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>runId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>displayName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentPath.html">ProfilingSegmentPath</a></dt>
+    <dd></dd>
+    <dt><code>parentPath</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentPath.html">ProfilingSegmentPath</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingOptions.html">OperationProfilingOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator__ctor_System_Guid_System_Guid_System_String_System_String_BridgingIT_DevKit_Common_ProfilingSegmentPath_BridgingIT_DevKit_Common_ProfilingSegmentPath_BridgingIT_DevKit_Common_OperationProfilingOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.WithOperationProfiling());</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Key_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Key*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Key" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Key">
+    <span dir="auto">Key</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Key { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Partial_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Partial*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Partial" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Partial">
+    <span dir="auto">Partial</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Partial { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Path_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Path*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Path" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Path">
+    <span dir="auto">Path</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingSegmentPath Path { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentPath.html">ProfilingSegmentPath</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Add_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Add*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Add_BridgingIT_DevKit_Common_ProfilingInvocation_System_TimeSpan_System_TimeSpan_BridgingIT_DevKit_Common_ProfilingSegmentOutcome_System_Int64_System_DateTimeOffset_System_Func_System_Int64_System_Boolean__" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Add(BridgingIT.DevKit.Common.ProfilingInvocation,System.TimeSpan,System.TimeSpan,BridgingIT.DevKit.Common.ProfilingSegmentOutcome,System.Int64,System.DateTimeOffset,System.Func{System.Int64,System.Boolean})">
+    <span dir="auto">Add(ProfilingInvocation, TimeSpan, TimeSpan, ProfilingSegmentOutcome, long, DateTimeOffset, Func&lt;long, bool&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Add(ProfilingInvocation invocation, TimeSpan duration, TimeSpan self, ProfilingSegmentOutcome outcome, long sequence, DateTimeOffset utc, Func&lt;long, bool&gt; charge)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>invocation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+    <dd></dd>
+    <dt><code>duration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>self</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>outcome</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentOutcome.html">ProfilingSegmentOutcome</a></dt>
+    <dd></dd>
+    <dt><code>sequence</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>charge</code> <span class="xref">Func</span>&lt;<span class="xref">long</span>, <span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Freeze_" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Freeze*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingSegmentAccumulator_Freeze" data-uid="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.Freeze">
+    <span dir="auto">Freeze()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingSegmentSummary Freeze()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentSummary.html">ProfilingSegmentSummary</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -445,6 +445,40 @@ var result = await BlobBehaviorTransform.CopyAndHashAsync(source, temp, cancella
 
 
 
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_OriginalLengthKey" data-uid="BridgingIT.DevKit.Application.Storage.BlobBehaviorTransform.OriginalLengthKey">
+    <span dir="auto">OriginalLengthKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the reserved original-length provenance key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string OriginalLengthKey = &quot;bdk_original_length&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_OriginalLengthKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">metadata[BlobBehaviorTransform.OriginalLengthKey] = length;</code></pre>
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -773,6 +807,46 @@ var result = await BlobBehaviorTransform.CopyAndHashAsync(source, temp, cancella
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_PreserveInternalProperties_BridgingIT_DevKit_Application_Storage_BlobPropertiesUpdate_BridgingIT_DevKit_Application_Storage_BlobInfo_System_String_System_String_System_String_System_String_System_String____examples">Examples</h4>
   <pre><code class="lang-csharp">var innerUpdate = BlobBehaviorTransform.PreserveInternalProperties(update, current, algorithmKey, lengthKey, contentTypeKey, contentHashKey);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_ReadOriginalLength_" data-uid="BridgingIT.DevKit.Application.Storage.BlobBehaviorTransform.ReadOriginalLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_ReadOriginalLength_BridgingIT_DevKit_Common_PropertyBag_" data-uid="BridgingIT.DevKit.Application.Storage.BlobBehaviorTransform.ReadOriginalLength(BridgingIT.DevKit.Common.PropertyBag)">
+    <span dir="auto">ReadOriginalLength(PropertyBag)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads trusted original-length metadata without decoding or consuming payloads.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static long? ReadOriginalLength(PropertyBag metadata)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>metadata</code> <a class="xref" href="BridgingIT.DevKit.Common.PropertyBag.html">PropertyBag</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_BlobBehaviorTransform_ReadOriginalLength_BridgingIT_DevKit_Common_PropertyBag__examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = BlobBehaviorTransform.ReadOriginalLength(metadata);</code></pre>
 
 
 

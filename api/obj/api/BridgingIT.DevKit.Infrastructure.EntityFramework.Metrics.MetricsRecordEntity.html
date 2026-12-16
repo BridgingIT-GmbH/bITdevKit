@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsRecordEntity | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsRecordEntity | bITdevKit API Reference ">
+      
+      <meta name="description" content="Maps __Metrics_Records entirely through entity annotations.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity" class="text-break">
+    <span dir="auto">Class MetricsRecordEntity</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.html">Metrics</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Maps __Metrics_Records entirely through entity annotations.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Table(&quot;__Metrics_Records&quot;)]
+public sealed class MetricsRecordEntity</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsRecordEntity</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureTableEntityConverter.html#BridgingIT_DevKit_Infrastructure_Azure_AzureTableEntityConverter_ToTableEntity__1___0_System_String_System_String_System_Text_Json_JsonSerializerOptions_BridgingIT_DevKit_Infrastructure_Azure_PropertyConverters___0__">AzureTableEntityConverter.ToTableEntity&lt;T&gt;(T, string, string, JsonSerializerOptions, PropertyConverters&lt;T&gt;)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_examples">Examples</h2>
+  <pre><code class="lang-csharp">public DbSet&lt;MetricsRecordEntity&gt; MetricsRecords =&gt; this.Set&lt;MetricsRecordEntity&gt;();</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.#ctor">
+    <span dir="auto">MetricsRecordEntity()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an entity for EF materialization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsRecordEntity()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor_examples">Examples</h4>
+  <pre><code class="lang-csharp">var entity = new MetricsRecordEntity();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor_BridgingIT_DevKit_Common_MetricsStorageRecord_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.#ctor(BridgingIT.DevKit.Common.MetricsStorageRecord)">
+    <span dir="auto">MetricsRecordEntity(MetricsStorageRecord)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies a detached storage envelope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsRecordEntity(MetricsStorageRecord record)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity__ctor_BridgingIT_DevKit_Common_MetricsStorageRecord__examples">Examples</h4>
+  <pre><code class="lang-csharp">var entity = new MetricsRecordEntity(record);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CaptureSequence_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CaptureSequence*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CaptureSequence" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CaptureSequence">
+    <span dir="auto">CaptureSequence</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The monotonic revision within a run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long CaptureSequence { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CaptureSequence_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.CaptureSequence;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ClientKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ClientKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ClientKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ClientKey">
+    <span dir="auto">ClientKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque client identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string ClientKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ClientKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ClientKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByNodeId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectedByNodeId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByNodeId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectedByNodeId">
+    <span dir="auto">CollectedByNodeId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The collector logical node, independent of ownership.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(128)]
+public string CollectedByNodeId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByNodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.CollectedByNodeId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByRunId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectedByRunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByRunId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectedByRunId">
+    <span dir="auto">CollectedByRunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The collector process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid CollectedByRunId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectedByRunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.CollectedByRunId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionRequestId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectionRequestId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionRequestId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectionRequestId">
+    <span dir="auto">CollectionRequestId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The on-demand request completed by this fenced resource publication.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? CollectionRequestId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionRequestId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.CollectionRequestId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionVersion_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectionVersion*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionVersion" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.CollectionVersion">
+    <span dir="auto">CollectionVersion</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The collection epoch used to preserve pause boundaries.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long CollectionVersion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_CollectionVersion_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.CollectionVersion;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ExpiresAt_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ExpiresAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ExpiresAt" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ExpiresAt">
+    <span dir="auto">ExpiresAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The UTC Unix millisecond expiration time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ExpiresAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ExpiresAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ExpiresAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Feature_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Feature*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Feature" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Feature">
+    <span dir="auto">Feature</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The DevKit feature name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string Feature { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Feature_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.Feature;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Generation_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Generation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Generation" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Generation">
+    <span dir="auto">Generation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The durable clear generation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Generation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Generation_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.Generation;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Id_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Id*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Id" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Id">
+    <span dir="auto">Id</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The retry-stable record identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Key]
+[DatabaseGenerated(DatabaseGeneratedOption.None)]
+[Required]
+[MaxLength(64)]
+public string Id { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Id_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.Id;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Kind_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Kind*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Kind" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.Kind">
+    <span dir="auto">Kind</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The record purpose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageRecordKind Kind { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecordKind.html">MetricsStorageRecordKind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_Kind_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.Kind;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_MetricName_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.MetricName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_MetricName" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.MetricName">
+    <span dir="auto">MetricName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The optional instrument name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(256)]
+public string MetricName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_MetricName_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.MetricName;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.NodeId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.NodeId">
+    <span dir="auto">NodeId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The logical node owning process activity, otherwise empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(128)]
+public string NodeId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.NodeId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.NodeKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.NodeKey">
+    <span dir="auto">NodeKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque exact logical-node equality key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string NodeKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_NodeKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.NodeKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ObservedAt_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ObservedAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ObservedAt" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ObservedAt">
+    <span dir="auto">ObservedAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The original UTC Unix millisecond observation time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ObservedAt { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ObservedAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ObservedAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnerKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.OwnerKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnerKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.OwnerKey">
+    <span dir="auto">OwnerKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque index identity of the complete owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string OwnerKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnerKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.OwnerKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnershipKind_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.OwnershipKind*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnershipKind" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.OwnershipKind">
+    <span dir="auto">OwnershipKind</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The measurement ownership category.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsOwnershipKind OwnershipKind { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsOwnershipKind.html">MetricsOwnershipKind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_OwnershipKind_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.OwnershipKind;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadBytes_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadBytes" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadBytes">
+    <span dir="auto">PayloadBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The UTF-8 payload byte count.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PayloadBytes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadBytes_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.PayloadBytes;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadJson_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadJson*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadJson" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadJson">
+    <span dir="auto">PayloadJson</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque source-owned JSON payload.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+public string PayloadJson { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadJson_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.PayloadJson;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadVersion_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadVersion*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadVersion" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PayloadVersion">
+    <span dir="auto">PayloadVersion</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The source payload format version.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PayloadVersion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PayloadVersion_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.PayloadVersion;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PhysicalSourceKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PhysicalSourceKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PhysicalSourceKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.PhysicalSourceKey">
+    <span dir="auto">PhysicalSourceKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque physical store identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string PhysicalSourceKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_PhysicalSourceKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.PhysicalSourceKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceId">
+    <span dir="auto">ResourceId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque shared physical resource, otherwise empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string ResourceId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ResourceId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseFence_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceLeaseFence*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseFence" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceLeaseFence">
+    <span dir="auto">ResourceLeaseFence</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The increasing resource fence captured with this observation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ResourceLeaseFence { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseFence_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ResourceLeaseFence;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceLeaseToken*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseToken" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ResourceLeaseToken">
+    <span dir="auto">ResourceLeaseToken</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The resource authority captured with this observation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid ResourceLeaseToken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ResourceLeaseToken_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ResourceLeaseToken;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_RunId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_RunId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The process owning activity, otherwise empty for shared resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid RunId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.RunId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ScopeKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ScopeKey">
+    <span dir="auto">ScopeKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The opaque scope identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string ScopeKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ScopeKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKind_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ScopeKind*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKind" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ScopeKind">
+    <span dir="auto">ScopeKind</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The selector scope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageScopeKind ScopeKind { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageScopeKind.html">MetricsStorageScopeKind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ScopeKind_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.ScopeKind;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_SourceKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.SourceKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_SourceKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.SourceKey">
+    <span dir="auto">SourceKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The registered source identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(128)]
+public string SourceKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_SourceKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.SourceKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_StreamKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.StreamKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_StreamKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.StreamKey">
+    <span dir="auto">StreamKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The exact query stream identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Required]
+[MaxLength(64)]
+public string StreamKey { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_StreamKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.StreamKey;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_WriterRunId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.WriterRunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_WriterRunId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.WriterRunId">
+    <span dir="auto">WriterRunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The process run that captured the record.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid WriterRunId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_WriterRunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var value = entity.WriterRunId;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ToRecord_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ToRecord*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ToRecord" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics.MetricsRecordEntity.ToRecord">
+    <span dir="auto">ToRecord()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a detached immutable storage model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageRecord ToRecord()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Metrics_MetricsRecordEntity_ToRecord_examples">Examples</h4>
+  <pre><code class="lang-csharp">var record = entity.ToRecord();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

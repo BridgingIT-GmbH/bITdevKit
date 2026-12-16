@@ -245,6 +245,9 @@
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_examples">Examples</h2>
+  <pre><code class="lang-csharp">builder.UseInMemory("archive");</code></pre>
+
 
 
 
@@ -281,40 +284,8 @@
 
 
 
-
-
-
-
-
-  <h2 class="section" id="fields">Fields
-</h2>
-
-
-
-  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderFactory" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.ProviderFactory">
-    <span dir="auto">ProviderFactory</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets or sets the factory function to create the provider instance.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Func&lt;IServiceProvider, IFileStorageProvider&gt; ProviderFactory</code></pre>
-  </div>
-
-
-
-
-  <h4 class="section">Field Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <a class="xref" href="BridgingIT.DevKit.Application.Storage.IFileStorageProvider.html">IFileStorageProvider</a>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder__ctor_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.UseInMemory("archive");</code></pre>
 
 
 
@@ -389,6 +360,41 @@
 
 
 
+  <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderFactory_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.ProviderFactory*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderFactory" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.ProviderFactory">
+    <span dir="auto">ProviderFactory</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the factory function to create the provider instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;IServiceProvider, IFileStorageProvider&gt; ProviderFactory { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <a class="xref" href="BridgingIT.DevKit.Application.Storage.IFileStorageProvider.html">IFileStorageProvider</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderFactory_examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.ProviderFactory = services =&gt; new InMemoryFileStorageProvider("archive");</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderName_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.ProviderName*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_ProviderName" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.ProviderName">
@@ -415,6 +421,76 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageLocationName_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.UsageLocationName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageLocationName" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.UsageLocationName">
+    <span dir="auto">UsageLocationName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the persisted location represented by this registration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string UsageLocationName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageLocationName_examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.UsageLocationName = "archive";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageProviderFactory_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.UsageProviderFactory*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageProviderFactory" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder.UsageProviderFactory">
+    <span dir="auto">UsageProviderFactory</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets an optional read-only diagnostics adapter factory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;IServiceProvider, IStorageUsageProvider&gt; UsageProviderFactory { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <a class="xref" href="BridgingIT.DevKit.Application.Storage.IStorageUsageProvider.html">IStorageUsageProvider</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UsageProviderFactory_examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.UsageProviderFactory = services =&gt; adapter;</code></pre>
 
 
 
@@ -488,6 +564,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder_UseInMemory_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.UseInMemory("archive");</code></pre>
 
 
 

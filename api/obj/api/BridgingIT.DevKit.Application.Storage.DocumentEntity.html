@@ -245,6 +245,9 @@
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Application_Storage_DocumentEntity_examples">Examples</h2>
+  <pre><code class="lang-csharp">var entity = new DocumentEntity { PartitionKey = "archive", RowKey = "42" };</code></pre>
+
 
 
 
@@ -308,6 +311,41 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_DocumentEntity_ContentLength_" data-uid="BridgingIT.DevKit.Application.Storage.DocumentEntity.ContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_DocumentEntity_ContentLength" data-uid="BridgingIT.DevKit.Application.Storage.DocumentEntity.ContentLength">
+    <span dir="auto">ContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the original serialized payload length before transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ContentLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentEntity_ContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.ContentLength;</code></pre>
 
 
 
@@ -404,6 +442,41 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_DocumentEntity_StoredContentLength_" data-uid="BridgingIT.DevKit.Application.Storage.DocumentEntity.StoredContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_DocumentEntity_StoredContentLength" data-uid="BridgingIT.DevKit.Application.Storage.DocumentEntity.StoredContentLength">
+    <span dir="auto">StoredContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the final stored payload length after transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long StoredContentLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_DocumentEntity_StoredContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.StoredContentLength;</code></pre>
 
 
 

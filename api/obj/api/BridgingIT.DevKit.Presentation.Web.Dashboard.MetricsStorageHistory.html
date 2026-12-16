@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsStorageHistory | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsStorageHistory | bITdevKit API Reference ">
+      
+      <meta name="description" content="Retains restored chart projections without replaying rates as raw measurements.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory" class="text-break">
+    <span dir="auto">Class MetricsStorageHistory</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.html">Dashboard</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Retains restored chart projections without replaying rates as raw measurements.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetricsStorageHistory</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsStorageHistory</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_examples">Examples</h2>
+  <pre><code class="lang-csharp">var samples = history.Merge(currentSamples);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory__ctor" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.#ctor">
+    <span dir="auto">MetricsStorageHistory()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageHistory()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Capture_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Capture*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Capture_System_String_System_String_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Capture(System.String,System.String,System.Object)">
+    <span dir="auto">Capture(string, string, object)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Exports chart observations at their existing actual timestamps.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;MetricsStorageObservation&gt; Capture(string source, string feature, object snapshot)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>snapshot</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Capture_System_String_System_String_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">var points = MetricsStorageHistory.Capture(source, feature, snapshot);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_CapturePending_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.CapturePending*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_CapturePending__1_System_String_System_String_System_Collections_Generic_IEnumerable___0__System_Func___0_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.CapturePending``1(System.String,System.String,System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.DateTimeOffset},System.Nullable{System.DateTimeOffset})">
+    <span dir="auto">CapturePending&lt;T&gt;(string, string, IEnumerable&lt;T&gt;, Func&lt;T, DateTimeOffset&gt;, DateTimeOffset?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Exports pending completed points before encoding their payloads, retaining the latest checkpoint independently.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsStorageObservation&gt; CapturePending&lt;T&gt;(string source, string feature, IEnumerable&lt;T&gt; current, Func&lt;T, DateTimeOffset&gt; timestamp, DateTimeOffset? after)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>current</code> <span class="xref">IEnumerable</span>&lt;T&gt;</dt>
+    <dd></dd>
+    <dt><code>timestamp</code> <span class="xref">Func</span>&lt;T, <span class="xref">DateTimeOffset</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>after</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_CapturePending__1_System_String_System_String_System_Collections_Generic_IEnumerable___0__System_Func___0_System_DateTimeOffset__System_Nullable_System_DateTimeOffset___examples">Examples</h4>
+  <pre><code class="lang-csharp">var points = history.CapturePending(source, feature, samples, sample =&gt; sample.At, after);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Clear_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Clear*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Clear" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears restored projections.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Clear_examples">Examples</h4>
+  <pre><code class="lang-csharp">history.Clear();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Merge_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Merge*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Merge__1_System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Merge``1(System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">Merge&lt;T&gt;(IEnumerable&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Merges actual point timestamps and bounds the combined recent history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonElement[] Merge&lt;T&gt;(IEnumerable&lt;T&gt; current)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>current</code> <span class="xref">IEnumerable</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JsonElement</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Merge__1_System_Collections_Generic_IEnumerable___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var samples = history.Merge(currentSamples);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Restore_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Restore*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.Restore(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageRecord})">
+    <span dir="auto">Restore(IReadOnlyList&lt;MetricsStorageRecord&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restores only historical projections; checkpoints identify the stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Restore(IReadOnlyList&lt;MetricsStorageRecord&gt; records)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>records</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord___examples">Examples</h4>
+  <pre><code class="lang-csharp">history.Restore(records);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_WithGaps_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.WithGaps*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_WithGaps__1_System_Collections_Generic_IEnumerable___0__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.MetricsStorageHistory.WithGaps``1(System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">WithGaps&lt;T&gt;(IEnumerable&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts display-only null markers across unobserved intervals.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JsonElement[] WithGaps&lt;T&gt;(IEnumerable&lt;T&gt; samples)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>samples</code> <span class="xref">IEnumerable</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JsonElement</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_MetricsStorageHistory_WithGaps__1_System_Collections_Generic_IEnumerable___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">var projected = MetricsStorageHistory.WithGaps(samples);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

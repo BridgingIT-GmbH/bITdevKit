@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsHealthPolicy | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsHealthPolicy | bITdevKit API Reference ">
+      
+      <meta name="description" content="Evaluates measurement and delivery deadlines independently, using the producing run&#39;s settings.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsHealthPolicy" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy" class="text-break">
+    <span dir="auto">Class MetricsHealthPolicy</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Evaluates measurement and delivery deadlines independently, using the producing run's settings.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class MetricsHealthPolicy</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsHealthPolicy</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsHealthPolicy_examples">Examples</h2>
+  <pre><code class="lang-csharp">var summary = MetricsHealthPolicy.SummarizeCollector(groups);</code></pre>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateGroup_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.EvaluateGroup*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateGroup_System_TimeSpan_System_Int32_System_DateTimeOffset_System_Nullable_System_DateTimeOffset__System_DateTimeOffset_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.EvaluateGroup(System.TimeSpan,System.Int32,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.DateTimeOffset,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+    <span dir="auto">EvaluateGroup(TimeSpan, int, DateTimeOffset, DateTimeOffset?, DateTimeOffset, bool, bool, bool, bool, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the current group state. At the exact deadline the measurement is still on time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsHealthState EvaluateGroup(TimeSpan interval, int multiplier, DateTimeOffset eligibleAt, DateTimeOffset? success, DateTimeOffset now, bool paused = false, bool active = true, bool unavailable = false, bool failed = false, bool baseline = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>interval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>multiplier</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>eligibleAt</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>success</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>now</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>paused</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>active</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>unavailable</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>failed</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>baseline</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateGroup_System_TimeSpan_System_Int32_System_DateTimeOffset_System_Nullable_System_DateTimeOffset__System_DateTimeOffset_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var state = MetricsHealthPolicy.EvaluateGroup(TimeSpan.FromSeconds(30), 2, eligible, lastSuccess, now);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateWriter_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.EvaluateWriter*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateWriter_BridgingIT_DevKit_Common_MetricsStorageStatus_System_DateTimeOffset_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.EvaluateWriter(BridgingIT.DevKit.Common.MetricsStorageStatus,System.DateTimeOffset,System.TimeSpan)">
+    <span dir="auto">EvaluateWriter(MetricsStorageStatus, DateTimeOffset, TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Evaluates active retry and queue conditions independently of retained loss counts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsHealthState EvaluateWriter(MetricsStorageStatus status, DateTimeOffset now, TimeSpan flushInterval)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>status</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatus.html">MetricsStorageStatus</a></dt>
+    <dd></dd>
+    <dt><code>now</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>flushInterval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthPolicy_EvaluateWriter_BridgingIT_DevKit_Common_MetricsStorageStatus_System_DateTimeOffset_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">var state = MetricsHealthPolicy.EvaluateWriter(status, now, options.FlushInterval);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthPolicy_IsDisplayedValueStale_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.IsDisplayedValueStale*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthPolicy_IsDisplayedValueStale_System_Nullable_System_DateTimeOffset__System_DateTimeOffset_System_TimeSpan_System_Int32_System_TimeSpan_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.IsDisplayedValueStale(System.Nullable{System.DateTimeOffset},System.DateTimeOffset,System.TimeSpan,System.Int32,System.TimeSpan,System.TimeSpan)">
+    <span dir="auto">IsDisplayedValueStale(DateTimeOffset?, DateTimeOffset, TimeSpan, int, TimeSpan, TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Allows a flush and a cache lifetime for visible samples. Missing timestamps have unknown age.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool? IsDisplayedValueStale(DateTimeOffset? observedAtUtc, DateTimeOffset now, TimeSpan interval, int multiplier, TimeSpan flushInterval, TimeSpan cacheDuration)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>observedAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>now</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>interval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>multiplier</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>flushInterval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>cacheDuration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthPolicy_IsDisplayedValueStale_System_Nullable_System_DateTimeOffset__System_DateTimeOffset_System_TimeSpan_System_Int32_System_TimeSpan_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">var stale = MetricsHealthPolicy.IsDisplayedValueStale(at, now, interval, 2, flush, cache);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsHealthPolicy_SummarizeCollector_" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.SummarizeCollector*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsHealthPolicy_SummarizeCollector_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricsGroupHealth__" data-uid="BridgingIT.DevKit.Common.MetricsHealthPolicy.SummarizeCollector(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.MetricsGroupHealth})">
+    <span dir="auto">SummarizeCollector(IEnumerable&lt;MetricsGroupHealth&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Excludes capability limits from the expected work and treats a partially overdue collector as degraded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsHealthState SummarizeCollector(IEnumerable&lt;MetricsGroupHealth&gt; groups)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>groups</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsHealthPolicy_SummarizeCollector_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricsGroupHealth___examples">Examples</h4>
+  <pre><code class="lang-csharp">var state = MetricsHealthPolicy.SummarizeCollector(database.Groups);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -159,7 +159,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_examples">Examples</h2>
-  <pre><code class="lang-csharp">profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8</code></pre>
+  <pre><code class="lang-csharp">profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code></pre>
 
 
 
@@ -191,7 +191,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand__ctor_examples">Examples</h4>
-  <pre><code class="lang-csharp">profiling runtime analyze --session a1b2c3d4 --node e5f6g7h8</code></pre>
+  <pre><code class="lang-csharp">profiling runtime analyze --session a1b2c3d4 --run a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code></pre>
 
 
 
@@ -238,20 +238,20 @@ public bool Json { get; set; }</code></pre>
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_NodeKey_" data-uid="BridgingIT.DevKit.Presentation.ProfilingAnalyzeConsoleCommand.NodeKey*" data-overload></a>
+  <a id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_RunKey_" data-uid="BridgingIT.DevKit.Presentation.ProfilingAnalyzeConsoleCommand.RunKey*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_NodeKey" data-uid="BridgingIT.DevKit.Presentation.ProfilingAnalyzeConsoleCommand.NodeKey">
-    <span dir="auto">NodeKey</span>
+  <h3 id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_RunKey" data-uid="BridgingIT.DevKit.Presentation.ProfilingAnalyzeConsoleCommand.RunKey">
+    <span dir="auto">RunKey</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the required public node key.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the required complete process-run key.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[ConsoleCommandOption(&quot;node&quot;, Alias = &quot;n&quot;, Description = &quot;Public node key&quot;, Required = true)]
-public string NodeKey { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">[ConsoleCommandOption(&quot;run&quot;, Alias = &quot;r&quot;, Description = &quot;Complete process-run key&quot;, Required = true)]
+public string RunKey { get; set; }</code></pre>
   </div>
 
 
@@ -266,8 +266,8 @@ public string NodeKey { get; set; }</code></pre>
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_NodeKey_examples">Examples</h4>
-  <pre><code class="lang-csharp">command.NodeKey = "e5f6g7h8";</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_ProfilingAnalyzeConsoleCommand_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">command.RunKey = "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4";</code></pre>
 
 
 

@@ -130,6 +130,9 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService_examples">Examples</h2>
+  <pre><code class="lang-csharp">var snapshots = new DotNetMetricsSnapshotService(control);</code></pre>
+
 
 
 
@@ -139,24 +142,33 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.DotNetMetricsSnapshotService.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService__ctor" data-uid="BridgingIT.DevKit.Presentation.Web.DotNetMetricsSnapshotService.#ctor">
-    <span dir="auto">DotNetMetricsSnapshotService()</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService__ctor_BridgingIT_DevKit_Common_IMetricsControl_" data-uid="BridgingIT.DevKit.Presentation.Web.DotNetMetricsSnapshotService.#ctor(BridgingIT.DevKit.Common.IMetricsControl)">
+    <span dir="auto">DotNetMetricsSnapshotService(IMetricsControl)</span>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Captures curated .NET runtime metrics from the current process and CLR.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DotNetMetricsSnapshotService()</code></pre>
+    <pre><code class="lang-csharp hljs">public DotNetMetricsSnapshotService(IMetricsControl control = null)</code></pre>
   </div>
 
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd></dd>
+  </dl>
 
 
 
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService__ctor_BridgingIT_DevKit_Common_IMetricsControl__examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshots = new DotNetMetricsSnapshotService(control);</code></pre>
 
 
 
@@ -194,6 +206,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DotNetMetricsSnapshotService_GetSnapshot_examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshot = snapshots.GetSnapshot();</code></pre>
 
 
 

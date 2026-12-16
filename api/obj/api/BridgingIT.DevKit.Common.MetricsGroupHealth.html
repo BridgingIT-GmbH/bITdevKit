@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsGroupHealth | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsGroupHealth | bITdevKit API Reference ">
+      
+      <meta name="description" content="Describes a schedule and its latest outcome. Previous observations retain their original times during warmup.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsGroupHealth" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth" class="text-break">
+    <span dir="auto">Class MetricsGroupHealth</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes a schedule and its latest outcome. Previous observations retain their original times during warmup.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record MetricsGroupHealth</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsGroupHealth</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsGroupHealth_examples">Examples</h2>
+  <pre><code class="lang-csharp">var observed = group.LastSuccessAtUtc;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth__ctor_BridgingIT_DevKit_Common_MetricsGroupKey_System_String_System_TimeSpan_System_DateTimeOffset_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__BridgingIT_DevKit_Common_MetricsHealthState_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.#ctor(BridgingIT.DevKit.Common.MetricsGroupKey,System.String,System.TimeSpan,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},BridgingIT.DevKit.Common.MetricsHealthState,System.String)">
+    <span dir="auto">MetricsGroupHealth(MetricsGroupKey, string, TimeSpan, DateTimeOffset, DateTimeOffset?, DateTimeOffset?, DateTimeOffset?, MetricsHealthState, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Describes a schedule and its latest outcome. Previous observations retain their original times during warmup.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsGroupHealth(MetricsGroupKey Key, string Label, TimeSpan Interval, DateTimeOffset EligibleAtUtc, DateTimeOffset? LastAttemptAtUtc, DateTimeOffset? LastSuccessAtUtc, DateTimeOffset? NextDueAtUtc, MetricsHealthState State, string Reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+    <dt><code>Label</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Interval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>EligibleAtUtc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>LastAttemptAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastSuccessAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>NextDueAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+    <dt><code>Reason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsGroupHealth__ctor_BridgingIT_DevKit_Common_MetricsGroupKey_System_String_System_TimeSpan_System_DateTimeOffset_System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__BridgingIT_DevKit_Common_MetricsHealthState_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var observed = group.LastSuccessAtUtc;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_EligibleAtUtc_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.EligibleAtUtc*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_EligibleAtUtc" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.EligibleAtUtc">
+    <span dir="auto">EligibleAtUtc</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset EligibleAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Interval_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Interval*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Interval" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Interval">
+    <span dir="auto">Interval</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan Interval { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Key_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Key*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Key" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Key">
+    <span dir="auto">Key</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsGroupKey Key { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Label_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Label*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Label" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Label">
+    <span dir="auto">Label</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Label { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_LastAttemptAtUtc_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.LastAttemptAtUtc*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_LastAttemptAtUtc" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.LastAttemptAtUtc">
+    <span dir="auto">LastAttemptAtUtc</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastAttemptAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_LastSuccessAtUtc_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.LastSuccessAtUtc*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_LastSuccessAtUtc" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.LastSuccessAtUtc">
+    <span dir="auto">LastSuccessAtUtc</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastSuccessAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_NextDueAtUtc_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.NextDueAtUtc*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_NextDueAtUtc" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.NextDueAtUtc">
+    <span dir="auto">NextDueAtUtc</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? NextDueAtUtc { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Reason_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Reason*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Reason" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Reason">
+    <span dir="auto">Reason</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Reason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_State_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.State*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_State" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.State">
+    <span dir="auto">State</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthState State { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Deconstruct_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Deconstruct_BridgingIT_DevKit_Common_MetricsGroupKey__System_String__System_TimeSpan__System_DateTimeOffset__System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___BridgingIT_DevKit_Common_MetricsHealthState__System_String__" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Deconstruct(BridgingIT.DevKit.Common.MetricsGroupKey@,System.String@,System.TimeSpan@,System.DateTimeOffset@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,BridgingIT.DevKit.Common.MetricsHealthState@,System.String@)">
+    <span dir="auto">Deconstruct(out MetricsGroupKey, out string, out TimeSpan, out DateTimeOffset, out DateTimeOffset?, out DateTimeOffset?, out DateTimeOffset?, out MetricsHealthState, out string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out MetricsGroupKey Key, out string Label, out TimeSpan Interval, out DateTimeOffset EligibleAtUtc, out DateTimeOffset? LastAttemptAtUtc, out DateTimeOffset? LastSuccessAtUtc, out DateTimeOffset? NextDueAtUtc, out MetricsHealthState State, out string Reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Key</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+    <dd></dd>
+    <dt><code>Label</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Interval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>EligibleAtUtc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>LastAttemptAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastSuccessAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>NextDueAtUtc</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>State</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+    <dd></dd>
+    <dt><code>Reason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Equals_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Equals_BridgingIT_DevKit_Common_MetricsGroupHealth_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Equals(BridgingIT.DevKit.Common.MetricsGroupHealth)">
+    <span dir="auto">Equals(MetricsGroupHealth?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(MetricsGroupHealth? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_Equals_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_GetHashCode_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_GetHashCode" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_ToString_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_ToString" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_op_Equality_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_op_Equality_BridgingIT_DevKit_Common_MetricsGroupHealth_BridgingIT_DevKit_Common_MetricsGroupHealth_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.op_Equality(BridgingIT.DevKit.Common.MetricsGroupHealth,BridgingIT.DevKit.Common.MetricsGroupHealth)">
+    <span dir="auto">operator ==(MetricsGroupHealth?, MetricsGroupHealth?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(MetricsGroupHealth? left, MetricsGroupHealth? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsGroupHealth_op_Inequality_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsGroupHealth_op_Inequality_BridgingIT_DevKit_Common_MetricsGroupHealth_BridgingIT_DevKit_Common_MetricsGroupHealth_" data-uid="BridgingIT.DevKit.Common.MetricsGroupHealth.op_Inequality(BridgingIT.DevKit.Common.MetricsGroupHealth,BridgingIT.DevKit.Common.MetricsGroupHealth)">
+    <span dir="auto">operator !=(MetricsGroupHealth?, MetricsGroupHealth?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(MetricsGroupHealth? left, MetricsGroupHealth? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

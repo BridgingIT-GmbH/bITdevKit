@@ -251,6 +251,9 @@
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_examples">Examples</h2>
+  <pre><code class="lang-csharp">var provider = factory.CreateProvider("archive");</code></pre>
+
 
 
 
@@ -284,6 +287,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory__ctor_System_IServiceProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var provider = factory.CreateProvider("archive");</code></pre>
 
 
 
@@ -439,6 +445,41 @@
 
 
 
+  <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_GetUsageRegistrations_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.GetUsageRegistrations*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_GetUsageRegistrations" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.GetUsageRegistrations">
+    <span dir="auto">GetUsageRegistrations()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets immutable diagnostics declarations without constructing file providers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;FileStorageUsageRegistration&gt; GetUsageRegistrations()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageUsageRegistration.html">FileStorageUsageRegistration</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_GetUsageRegistrations_examples">Examples</h4>
+  <pre><code class="lang-csharp">var registrations = factory.GetUsageRegistrations();</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_RegisterProvider_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.RegisterProvider*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_RegisterProvider_System_String_System_Action_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder__" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.RegisterProvider(System.String,System.Action{BridgingIT.DevKit.Application.Storage.FileStorageProviderFactory.FileStorageBuilder})">
@@ -472,6 +513,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_RegisterProvider_System_String_System_Action_BridgingIT_DevKit_Application_Storage_FileStorageProviderFactory_FileStorageBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">factory.RegisterProvider("archive", provider =&gt; provider.UseInMemory("invoices"));</code></pre>
 
 
 

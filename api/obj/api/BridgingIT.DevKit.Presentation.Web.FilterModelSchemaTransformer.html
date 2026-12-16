@@ -130,10 +130,13 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Presentation_Web_FilterModelSchemaTransformer_examples">Examples</h2>
+  <pre><code class="lang-csharp">options.AddSchemaTransformer&lt;FilterModelSchemaTransformer&gt;();</code></pre>
+
 
   <h2 id="BridgingIT_DevKit_Presentation_Web_FilterModelSchemaTransformer_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>
-The .NET 9 OpenAPI generator creates incomplete schemas for types that are only referenced
+The .NET OpenAPI generator creates incomplete schemas for types that are only referenced
 indirectly (e.g., <a class="xref" href="BridgingIT.DevKit.Common.FilterCriteria.html">FilterCriteria</a> is only used inside <code>List&lt;FilterCriteria&gt;</code>).
 This transformer enhances these incomplete schemas with their full definitions during schema generation.
 </p>
@@ -217,6 +220,9 @@ Key responsibilities:
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_FilterModelSchemaTransformer_TransformAsync_Microsoft_OpenApi_OpenApiSchema_Microsoft_AspNetCore_OpenApi_OpenApiSchemaTransformerContext_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await transformer.TransformAsync(schema, context, cancellationToken);</code></pre>
 
 
   <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_FilterModelSchemaTransformer_TransformAsync_Microsoft_OpenApi_OpenApiSchema_Microsoft_AspNetCore_OpenApi_OpenApiSchemaTransformerContext_System_Threading_CancellationToken__remarks">Remarks</h4>

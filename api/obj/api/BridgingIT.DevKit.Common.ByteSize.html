@@ -370,6 +370,47 @@ var sizeChange = ByteSize.FormatBinary(-1536); // "-1.5 KiB"</code></pre>
 
 
 
+  <a id="BridgingIT_DevKit_Common_ByteSize_GetBinaryScale_" data-uid="BridgingIT.DevKit.Common.ByteSize.GetBinaryScale*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ByteSize_GetBinaryScale_System_Double_" data-uid="BridgingIT.DevKit.Common.ByteSize.GetBinaryScale(System.Double)">
+    <span dir="auto">GetBinaryScale(double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Chooses a binary divisor and unit for a byte count or rate without rounding the measurement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static (long Divisor, string Unit) GetBinaryScale(double bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bytes</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<span class="xref">long</span> <span class="xref">Divisor</span>, <span class="xref">string</span> <span class="xref">Unit</span>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ByteSize_GetBinaryScale_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">var (divisor, unit) = ByteSize.GetBinaryScale(peakBytesPerSecond);
+var rate = bytesPerSecond / (double)divisor;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_ByteSize_Gigabytes_" data-uid="BridgingIT.DevKit.Common.ByteSize.Gigabytes*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ByteSize_Gigabytes_System_Int64_" data-uid="BridgingIT.DevKit.Common.ByteSize.Gigabytes(System.Int64)">

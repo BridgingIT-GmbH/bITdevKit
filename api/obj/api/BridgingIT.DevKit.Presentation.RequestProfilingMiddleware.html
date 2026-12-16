@@ -136,8 +136,8 @@
 
   <a id="BridgingIT_DevKit_Presentation_RequestProfilingMiddleware__ctor_" data-uid="BridgingIT.DevKit.Presentation.RequestProfilingMiddleware.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_RequestProfilingMiddleware__ctor_Microsoft_AspNetCore_Http_RequestDelegate_BridgingIT_DevKit_Presentation_RequestProfilingRuntime_BridgingIT_DevKit_Common_IOperationProfiler_BridgingIT_DevKit_Common_IProfilingNodeIdentityProvider_System_TimeProvider_" data-uid="BridgingIT.DevKit.Presentation.RequestProfilingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,BridgingIT.DevKit.Presentation.RequestProfilingRuntime,BridgingIT.DevKit.Common.IOperationProfiler,BridgingIT.DevKit.Common.IProfilingNodeIdentityProvider,System.TimeProvider)">
-    <span dir="auto">RequestProfilingMiddleware(RequestDelegate, RequestProfilingRuntime, IOperationProfiler, IProfilingNodeIdentityProvider, TimeProvider)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_RequestProfilingMiddleware__ctor_Microsoft_AspNetCore_Http_RequestDelegate_BridgingIT_DevKit_Presentation_RequestProfilingRuntime_BridgingIT_DevKit_Common_IOperationProfiler_BridgingIT_DevKit_Common_INodeIdentityProvider_System_TimeProvider_" data-uid="BridgingIT.DevKit.Presentation.RequestProfilingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,BridgingIT.DevKit.Presentation.RequestProfilingRuntime,BridgingIT.DevKit.Common.IOperationProfiler,BridgingIT.DevKit.Common.INodeIdentityProvider,System.TimeProvider)">
+    <span dir="auto">RequestProfilingMiddleware(RequestDelegate, RequestProfilingRuntime, IOperationProfiler, INodeIdentityProvider, TimeProvider)</span>
   
   </h3>
 
@@ -146,7 +146,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RequestProfilingMiddleware(RequestDelegate next, RequestProfilingRuntime runtime = null, IOperationProfiler profiler = null, IProfilingNodeIdentityProvider nodes = null, TimeProvider timeProvider = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public RequestProfilingMiddleware(RequestDelegate next, RequestProfilingRuntime runtime = null, IOperationProfiler profiler = null, INodeIdentityProvider nodes = null, TimeProvider timeProvider = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -157,7 +157,7 @@
     <dd></dd>
     <dt><code>profiler</code> <a class="xref" href="BridgingIT.DevKit.Common.IOperationProfiler.html">IOperationProfiler</a></dt>
     <dd></dd>
-    <dt><code>nodes</code> <a class="xref" href="BridgingIT.DevKit.Common.IProfilingNodeIdentityProvider.html">IProfilingNodeIdentityProvider</a></dt>
+    <dt><code>nodes</code> <a class="xref" href="BridgingIT.DevKit.Common.INodeIdentityProvider.html">INodeIdentityProvider</a></dt>
     <dd></dd>
     <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
     <dd></dd>
@@ -169,7 +169,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_RequestProfilingMiddleware__ctor_Microsoft_AspNetCore_Http_RequestDelegate_BridgingIT_DevKit_Presentation_RequestProfilingRuntime_BridgingIT_DevKit_Common_IOperationProfiler_BridgingIT_DevKit_Common_IProfilingNodeIdentityProvider_System_TimeProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_RequestProfilingMiddleware__ctor_Microsoft_AspNetCore_Http_RequestDelegate_BridgingIT_DevKit_Presentation_RequestProfilingRuntime_BridgingIT_DevKit_Common_IOperationProfiler_BridgingIT_DevKit_Common_INodeIdentityProvider_System_TimeProvider__examples">Examples</h4>
   <pre><code class="lang-csharp">app.UseRequestProfiling(); app.UseExceptionHandler(); app.UseRequestProfilingExceptionObserver(); app.UseRouting();</code></pre>
 
 

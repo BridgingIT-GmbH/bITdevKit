@@ -141,7 +141,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder_examples">Examples</h2>
-  <pre><code class="lang-csharp">options.Enabled().Node("worker-1");</code></pre>
+  <pre><code class="lang-csharp">options.Enabled();</code></pre>
 
 
 
@@ -178,7 +178,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder__ctor_BridgingIT_DevKit_Common_ProfilingOptions__examples">Examples</h4>
-  <pre><code class="lang-csharp">options.Enabled().Node("worker-1");</code></pre>
+  <pre><code class="lang-csharp">options.Enabled();</code></pre>
 
 
 
@@ -223,48 +223,6 @@
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder_Enabled_System_Boolean__examples">Examples</h4>
   <pre><code class="lang-csharp">options.Enabled(environment.IsDevelopment());</code></pre>
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder_Node_" data-uid="BridgingIT.DevKit.Common.ProfilingOptionsBuilder.Node*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder_Node_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.ProfilingOptionsBuilder.Node(System.String,System.String)">
-    <span dir="auto">Node(string, string)</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Sets bounded cached local process metadata.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ProfilingOptionsBuilder Node(string displayName, string applicationVersion = null)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>displayName</code> <span class="xref">string</span></dt>
-    <dd></dd>
-    <dt><code>applicationVersion</code> <span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingOptionsBuilder.html">ProfilingOptionsBuilder</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingOptionsBuilder_Node_System_String_System_String__examples">Examples</h4>
-  <pre><code class="lang-csharp">options.Node("worker-1", "2.0.0");</code></pre>
 
 
 

@@ -124,6 +124,9 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Presentation_Web_MetricsOverviewFeatureModel_examples">Examples</h2>
+  <pre><code class="lang-csharp">var current = overview.Features["documentstorage"].CurrentTotal;</code></pre>
+
 
 
 
@@ -168,12 +171,12 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the current live-view total.</p>
+  <div class="markdown level1 summary"><p>Gets or sets current work for a single observed run, or null when it cannot be combined.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public double CurrentTotal { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public double? CurrentTotal { get; set; }</code></pre>
   </div>
 
 
@@ -182,11 +185,14 @@
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><span class="xref">double</span></dt>
+    <dt><span class="xref">double</span>?</dt>
     <dd></dd>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsOverviewFeatureModel_CurrentTotal_examples">Examples</h4>
+  <pre><code class="lang-csharp">var available = feature.CurrentTotal.HasValue;</code></pre>
 
 
 

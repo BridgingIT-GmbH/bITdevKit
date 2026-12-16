@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DatabaseMetricsDashboardQueryService | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DatabaseMetricsDashboardQueryService | bITdevKit API Reference ">
+      
+      <meta name="description" content="Reads the shared database catalog and projects one resource and its related engine from durable observations.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService" class="text-break">
+    <span dir="auto">Class DatabaseMetricsDashboardQueryService</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Reads the shared database catalog and projects one resource and its related engine from durable observations.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class DatabaseMetricsDashboardQueryService</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">DatabaseMetricsDashboardQueryService</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_examples">Examples</h2>
+  <pre><code class="lang-csharp">var view = await dashboard.ReadSelectionAsync(resourceId, token);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService__ctor_BridgingIT_DevKit_Common_IMetricsStorageQueryService_BridgingIT_DevKit_Common_MetricsResourceCoordinator_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.#ctor(BridgingIT.DevKit.Common.IMetricsStorageQueryService,BridgingIT.DevKit.Common.MetricsResourceCoordinator,BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">DatabaseMetricsDashboardQueryService(IMetricsStorageQueryService, MetricsResourceCoordinator, IMetricsControl, MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the shared database catalog and projects one resource and its related engine from durable observations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsDashboardQueryService(IMetricsStorageQueryService queries, MetricsResourceCoordinator resources, IMetricsControl control, MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>queries</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageQueryService.html">IMetricsStorageQueryService</a></dt>
+    <dd></dd>
+    <dt><code>resources</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCoordinator.html">MetricsResourceCoordinator</a></dt>
+    <dd></dd>
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService__ctor_BridgingIT_DevKit_Common_IMetricsStorageQueryService_BridgingIT_DevKit_Common_MetricsResourceCoordinator_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var view = await dashboard.ReadSelectionAsync(resourceId, token);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_BuildSeries_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.BuildSeries*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_BuildSeries_BridgingIT_DevKit_Common_DatabaseMetricsDescriptor_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricsStorageRecord__System_Boolean__" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.BuildSeries(BridgingIT.DevKit.Common.DatabaseMetricsDescriptor,System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.MetricsStorageRecord},System.Boolean@)">
+    <span dir="auto">BuildSeries(DatabaseMetricsDescriptor, IEnumerable&lt;MetricsStorageRecord&gt;, out bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects sparse attempted groups into separate chart units with explicit gaps at failures and collection boundaries.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;DatabaseMetricsChart&gt; BuildSeries(DatabaseMetricsDescriptor descriptor, IEnumerable&lt;MetricsStorageRecord&gt; history, out bool malformed)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsDescriptor.html">DatabaseMetricsDescriptor</a></dt>
+    <dd></dd>
+    <dt><code>history</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>malformed</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart.html">DatabaseMetricsChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_BuildSeries_BridgingIT_DevKit_Common_DatabaseMetricsDescriptor_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricsStorageRecord__System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">var charts = DatabaseMetricsDashboardQueryService.BuildSeries(descriptor, history, out var partial);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_DisplayFields_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.DisplayFields*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_DisplayFields_BridgingIT_DevKit_Common_DatabaseMetricsDescriptor_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.DisplayFields(BridgingIT.DevKit.Common.DatabaseMetricsDescriptor)">
+    <span dir="auto">DisplayFields(DatabaseMetricsDescriptor)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lists current and historical dashboard fields. The CPU time counter remains available to exporters.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;DatabaseMetricDefinition&gt; DisplayFields(DatabaseMetricsDescriptor descriptor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsDescriptor.html">DatabaseMetricsDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricDefinition.html">DatabaseMetricDefinition</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_DisplayFields_BridgingIT_DevKit_Common_DatabaseMetricsDescriptor__examples">Examples</h4>
+  <pre><code class="lang-csharp">var fields = DatabaseMetricsDashboardQueryService.DisplayFields(descriptor);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadCatalogAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.ReadCatalogAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadCatalogAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.ReadCatalogAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ReadCatalogAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a single discovery page with validated public labels and opaque identifiers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;DatabaseMetricsCatalogPage&gt;&gt; ReadCatalogAsync(string cursor = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cursor</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsCatalogPage.html">DatabaseMetricsCatalogPage</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadCatalogAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var page = await dashboard.ReadCatalogAsync(cursor, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadSelectionAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.ReadSelectionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadSelectionAsync_System_String_System_Threading_CancellationToken_BridgingIT_DevKit_Common_MetricsHistoryWindow_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.ReadSelectionAsync(System.String,System.Threading.CancellationToken,BridgingIT.DevKit.Common.MetricsHistoryWindow)">
+    <span dir="auto">ReadSelectionAsync(string, CancellationToken, MetricsHistoryWindow)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads only the selected shared histories. An explicit missing ID never selects another resource.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;DatabaseMetricsSelection&gt; ReadSelectionAsync(string resourceId = null, CancellationToken cancellationToken = default, MetricsHistoryWindow window = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+    <dt><code>window</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryWindow.html">MetricsHistoryWindow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsSelection.html">DatabaseMetricsSelection</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_ReadSelectionAsync_System_String_System_Threading_CancellationToken_BridgingIT_DevKit_Common_MetricsHistoryWindow__examples">Examples</h4>
+  <pre><code class="lang-csharp">var initial = await dashboard.ReadSelectionAsync(cancellationToken: token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_RequestCollectionAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.RequestCollectionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_RequestCollectionAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.RequestCollectionAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">RequestCollectionAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a marker for the active selection and any eligible related instance without opening a monitored connection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsResourceCollectionReceipt&gt;&gt; RequestCollectionAsync(string resourceId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionReceipt.html">MetricsResourceCollectionReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_RequestCollectionAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var receipt = await dashboard.RequestCollectionAsync(resourceId, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_UnitLabel_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.UnitLabel*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_UnitLabel_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.UnitLabel(System.String)">
+    <span dir="auto">UnitLabel(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Provides readable axis and table labels for catalog units.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string UnitLabel(string unit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>unit</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_DatabaseMetricsDashboardQueryService_UnitLabel_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var label = DatabaseMetricsDashboardQueryService.UnitLabel("By/s");</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

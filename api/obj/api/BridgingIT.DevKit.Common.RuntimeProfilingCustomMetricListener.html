@@ -145,7 +145,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Common_RuntimeProfilingCustomMetricListener_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>The listener introduces no application-facing metric API. Measurements with tags are rejected
+  <div class="markdown level0 remarks"><p>The listener introduces no application-facing metric API. Only matching node/run identity tags are admitted; arbitrary dimensions are rejected
 to avoid high-cardinality persistence, and each session accepts a fixed maximum of stable
 instrument identifiers.</p>
 </div>

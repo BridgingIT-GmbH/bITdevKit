@@ -222,6 +222,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_Options_examples">Examples</h4>
+  <pre><code class="lang-csharp">var enabled = context.Options.Enabled;</code></pre>
+
 
 
 
@@ -253,6 +256,258 @@
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_Services_examples">Examples</h4>
+  <pre><code class="lang-csharp">var services = context.Services;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_AddEndpoints_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.AddEndpoints*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_AddEndpoints_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.AddEndpoints(System.Boolean)">
+    <span dir="auto">AddEndpoints(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enables or disables registration of the metrics endpoints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext AddEndpoints(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether endpoints are registered.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd><p>The current metrics builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_AddEndpoints_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.Enabled().AddEndpoints());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_Enabled_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.Enabled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_Enabled_System_Boolean_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.Enabled(System.Boolean)">
+    <span dir="auto">Enabled(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects the initial collection state; runtime controls remain available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext Enabled(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether collection starts enabled.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd><p>The current metrics builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_Enabled_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.Enabled());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_StaleIntervalMultiplier_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.StaleIntervalMultiplier*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_StaleIntervalMultiplier_System_Int32_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.StaleIntervalMultiplier(System.Int32)">
+    <span dir="auto">StaleIntervalMultiplier(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the positive number of collection intervals before a scheduled group becomes stale.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext StaleIntervalMultiplier(int value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_StaleIntervalMultiplier_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.StaleIntervalMultiplier(3));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithBroadcastingControls_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithBroadcastingControls*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithBroadcastingControls" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithBroadcastingControls">
+    <span dir="auto">WithBroadcastingControls()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers application-wide ad hoc dashboard controls using the existing Broadcasting feature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext WithBroadcastingControls()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd><p>The same builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithBroadcastingControls_examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.WithBroadcastingControls());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithHealth_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithHealth*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithHealth_Microsoft_Extensions_Configuration_IConfiguration_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithHealth(Microsoft.Extensions.Configuration.IConfiguration)">
+    <span dir="auto">WithHealth(IConfiguration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the health settings from the supplied section. Fluent thresholds always take precedence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext WithHealth(IConfiguration section)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>section</code> <span class="xref">IConfiguration</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithHealth_Microsoft_Extensions_Configuration_IConfiguration__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.WithHealth(configuration.GetSection("Metrics:Health")));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithStorage_" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithStorage*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithStorage_Microsoft_Extensions_Configuration_IConfiguration_System_Action_BridgingIT_DevKit_Common_MetricsStorageOptionsBuilder__" data-uid="BridgingIT.DevKit.Common.MetricsBuilderContext.WithStorage(Microsoft.Extensions.Configuration.IConfiguration,System.Action{BridgingIT.DevKit.Common.MetricsStorageOptionsBuilder})">
+    <span dir="auto">WithStorage(IConfiguration, Action&lt;MetricsStorageOptionsBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures background persistence, retention, and bounded buffering.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsBuilderContext WithStorage(IConfiguration section = null, Action&lt;MetricsStorageOptionsBuilder&gt; configure = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>section</code> <span class="xref">IConfiguration</span></dt>
+    <dd><p>The optional Metrics:Storage configuration section.</p>
+</dd>
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptionsBuilder.html">MetricsStorageOptionsBuilder</a>&gt;</dt>
+    <dd><p>Explicit fluent overrides applied after configuration.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
+    <dd><p>The current metrics builder for provider selection and further composition.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsBuilderContext_WithStorage_Microsoft_Extensions_Configuration_IConfiguration_System_Action_BridgingIT_DevKit_Common_MetricsStorageOptionsBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddMetrics(o =&gt; o.WithStorage(configuration.GetSection("Metrics:Storage"), storage =&gt; storage.Retention(TimeSpan.FromDays(7))));</code></pre>
 
 
 

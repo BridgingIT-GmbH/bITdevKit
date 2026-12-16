@@ -359,6 +359,41 @@ reverses the recorded transform chain, verifies the logical hash, and only then 
 
 
 
+  <a id="BridgingIT_DevKit_Application_Storage_StoredDocument_ContentLength_" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.ContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_StoredDocument_ContentLength" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.ContentLength">
+    <span dir="auto">ContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the original serialized payload length before transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ContentLength { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_StoredDocument_ContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.ContentLength;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Storage_StoredDocument_CreatedAt_" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.CreatedAt*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Storage_StoredDocument_CreatedAt" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.CreatedAt">
@@ -630,6 +665,41 @@ reverses the recorded transform chain, verifies the logical hash, and only then 
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Storage_StoredDocument_StoredContentHash_examples">Examples</h4>
   <pre><code class="lang-csharp">var storedHash = stored.StoredContentHash;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_StoredDocument_StoredContentLength_" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.StoredContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_StoredDocument_StoredContentLength" data-uid="BridgingIT.DevKit.Application.Storage.StoredDocument.StoredContentLength">
+    <span dir="auto">StoredContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the final stored payload length after transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long StoredContentLength { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_StoredDocument_StoredContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.StoredContentLength;</code></pre>
 
 
 

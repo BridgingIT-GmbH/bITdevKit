@@ -158,8 +158,8 @@
 
   <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeRegistrationAdapter__ctor_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeRegistrationAdapter.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeRegistrationAdapter__ctor_BridgingIT_DevKit_Common_IRuntimeProfilingStore_BridgingIT_DevKit_Common_IProfilingNodeIdentityProvider_BridgingIT_DevKit_Common_IBroadcastNodeIdentityProvider_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeRegistrationAdapter.#ctor(BridgingIT.DevKit.Common.IRuntimeProfilingStore,BridgingIT.DevKit.Common.IProfilingNodeIdentityProvider,BridgingIT.DevKit.Common.IBroadcastNodeIdentityProvider)">
-    <span dir="auto">RuntimeProfilingNodeRegistrationAdapter(IRuntimeProfilingStore, IProfilingNodeIdentityProvider, IBroadcastNodeIdentityProvider)</span>
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeRegistrationAdapter__ctor_BridgingIT_DevKit_Common_IRuntimeProfilingStore_BridgingIT_DevKit_Common_INodeIdentityProvider_BridgingIT_DevKit_Common_IBroadcastNodeIdentityProvider_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeRegistrationAdapter.#ctor(BridgingIT.DevKit.Common.IRuntimeProfilingStore,BridgingIT.DevKit.Common.INodeIdentityProvider,BridgingIT.DevKit.Common.IBroadcastNodeIdentityProvider)">
+    <span dir="auto">RuntimeProfilingNodeRegistrationAdapter(IRuntimeProfilingStore, INodeIdentityProvider, IBroadcastNodeIdentityProvider)</span>
   
   </h3>
 
@@ -168,14 +168,14 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RuntimeProfilingNodeRegistrationAdapter(IRuntimeProfilingStore store, IProfilingNodeIdentityProvider identities, IBroadcastNodeIdentityProvider broadcastIdentity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public RuntimeProfilingNodeRegistrationAdapter(IRuntimeProfilingStore store, INodeIdentityProvider identities, IBroadcastNodeIdentityProvider broadcastIdentity = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>store</code> <a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingStore.html">IRuntimeProfilingStore</a></dt>
     <dd></dd>
-    <dt><code>identities</code> <a class="xref" href="BridgingIT.DevKit.Common.IProfilingNodeIdentityProvider.html">IProfilingNodeIdentityProvider</a></dt>
+    <dt><code>identities</code> <a class="xref" href="BridgingIT.DevKit.Common.INodeIdentityProvider.html">INodeIdentityProvider</a></dt>
     <dd></dd>
     <dt><code>broadcastIdentity</code> <a class="xref" href="BridgingIT.DevKit.Common.IBroadcastNodeIdentityProvider.html">IBroadcastNodeIdentityProvider</a></dt>
     <dd></dd>
@@ -187,7 +187,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingNodeRegistrationAdapter__ctor_BridgingIT_DevKit_Common_IRuntimeProfilingStore_BridgingIT_DevKit_Common_IProfilingNodeIdentityProvider_BridgingIT_DevKit_Common_IBroadcastNodeIdentityProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingNodeRegistrationAdapter__ctor_BridgingIT_DevKit_Common_IRuntimeProfilingStore_BridgingIT_DevKit_Common_INodeIdentityProvider_BridgingIT_DevKit_Common_IBroadcastNodeIdentityProvider__examples">Examples</h4>
   <pre><code class="lang-csharp">var adapter = new RuntimeProfilingNodeRegistrationAdapter(store, identities, broadcastIdentity);</code></pre>
 
 

@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class DashboardSystemHistory</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class DashboardSystemHistory : IMetricsStorageSource, IMetricsHistoryProjector</code></pre>
   </div>
 
 
@@ -119,6 +119,13 @@
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageSource.html">IMetricsStorageSource</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IMetricsHistoryProjector.html">IMetricsHistoryProjector</a></div>
+    </dd>
+  </dl>
 
 
 
@@ -126,6 +133,8 @@
 
   <h2 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_examples">Examples</h2>
   <pre><code class="lang-csharp">using var history = new DashboardSystemHistory(runtimeSnapshots, requestSnapshots);</code></pre>
+
+  <pre><code class="lang-csharp">services.AddMetricsStorage();</code></pre>
 
 
 
@@ -136,8 +145,8 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__ctor_BridgingIT_DevKit_Presentation_Web_IDotNetMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IAspNetMetricsSnapshotService_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.#ctor(BridgingIT.DevKit.Presentation.Web.IDotNetMetricsSnapshotService,BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory})">
-    <span dir="auto">DashboardSystemHistory(IDotNetMetricsSnapshotService, IAspNetMetricsSnapshotService, TimeProvider, ILogger&lt;DashboardSystemHistory&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__ctor_BridgingIT_DevKit_Presentation_Web_IDotNetMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IAspNetMetricsSnapshotService_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsHealthRegistry_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.#ctor(BridgingIT.DevKit.Presentation.Web.IDotNetMetricsSnapshotService,BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory},BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsHealthRegistry)">
+    <span dir="auto">DashboardSystemHistory(IDotNetMetricsSnapshotService, IAspNetMetricsSnapshotService, TimeProvider, ILogger&lt;DashboardSystemHistory&gt;, IMetricsControl, MetricsHealthRegistry)</span>
   
   </h3>
 
@@ -146,7 +155,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DashboardSystemHistory(IDotNetMetricsSnapshotService runtime = null, IAspNetMetricsSnapshotService requests = null, TimeProvider timeProvider = null, ILogger&lt;DashboardSystemHistory&gt; logger = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public DashboardSystemHistory(IDotNetMetricsSnapshotService runtime = null, IAspNetMetricsSnapshotService requests = null, TimeProvider timeProvider = null, ILogger&lt;DashboardSystemHistory&gt; logger = null, IMetricsControl control = null, MetricsHealthRegistry health = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -163,6 +172,12 @@
     <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.html">DashboardSystemHistory</a>&gt;</dt>
     <dd><p>Optional logger for source failures.</p>
 </dd>
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd><p>Optional shared runtime collection controls.</p>
+</dd>
+    <dt><code>health</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthRegistry.html">MetricsHealthRegistry</a></dt>
+    <dd><p>Receives runtime and HTTP outcomes from the existing sampler.</p>
+</dd>
   </dl>
 
 
@@ -171,6 +186,156 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__ctor_BridgingIT_DevKit_Presentation_Web_IDotNetMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IAspNetMetricsSnapshotService_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory__BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsHealthRegistry__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var history = new DashboardSystemHistory(runtime, requests, control: control);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Charts" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Charts">
+    <span dir="auto">Charts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Defines the combined runtime and HTTP charts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly IReadOnlyList&lt;DashboardWorkloadChart&gt; Charts</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardWorkloadChart.html">DashboardWorkloadChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Charts_examples">Examples</h4>
+  <pre><code class="lang-csharp">var charts = DashboardSystemHistory.Charts;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RequestCharts_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.RequestCharts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RequestCharts" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.RequestCharts">
+    <span dir="auto">RequestCharts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the HTTP charts shared by System diagnostics and the Metrics ASP.NET tab.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;DashboardWorkloadChart&gt; RequestCharts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardWorkloadChart.html">DashboardWorkloadChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RequestCharts_examples">Examples</h4>
+  <pre><code class="lang-csharp">var charts = DashboardSystemHistory.RequestCharts;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RuntimeCharts_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.RuntimeCharts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RuntimeCharts" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.RuntimeCharts">
+    <span dir="auto">RuntimeCharts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the runtime charts shared by System diagnostics and the Metrics .NET tab.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;DashboardWorkloadChart&gt; RuntimeCharts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardWorkloadChart.html">DashboardWorkloadChart</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_RuntimeCharts_examples">Examples</h4>
+  <pre><code class="lang-csharp">var charts = DashboardSystemHistory.RuntimeCharts;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_SourceKey_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.SourceKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_SourceKey" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.SourceKey">
+    <span dir="auto">SourceKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the stable source identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SourceKey { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_SourceKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = source.SourceKey;</code></pre>
+
 
 
 
@@ -178,6 +343,111 @@
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Capture_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Capture*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Capture_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Capture(System.DateTimeOffset)">
+    <span dir="auto">Capture(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures completed local observations without advancing export cursors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;MetricsStorageObservation&gt; Capture(DateTimeOffset now)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>now</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Capture_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var pending = source.Capture(clock.GetUtcNow());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Clear_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Clear*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Clear" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears runtime and HTTP history and starts a fresh sampling baseline.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Clear_examples">Examples</h4>
+  <pre><code class="lang-csharp">history.Clear();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_CompleteCapture_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.CompleteCapture*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_CompleteCapture_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageObservation__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.CompleteCapture(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageObservation})">
+    <span dir="auto">CompleteCapture(IReadOnlyList&lt;MetricsStorageObservation&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acknowledges admitted or explicitly reported lost observations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CompleteCapture(IReadOnlyList&lt;MetricsStorageObservation&gt; observations)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>observations</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_CompleteCapture_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageObservation___examples">Examples</h4>
+  <pre><code class="lang-csharp">source.CompleteCapture(observations);</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Dispose_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Dispose*" data-overload></a>
@@ -206,6 +476,71 @@
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Reset_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Reset*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Reset" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Reset">
+    <span dir="auto">Reset()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resets retained aggregates and history while preserving actual active work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Reset()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Reset_examples">Examples</h4>
+  <pre><code class="lang-csharp">source.Reset();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Restore_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Restore*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord__" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Restore(System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsStorageRecord})">
+    <span dir="auto">Restore(IReadOnlyList&lt;MetricsStorageRecord&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decodes retained observations for an isolated read projection; recording never hydrates another run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Restore(IReadOnlyList&lt;MetricsStorageRecord&gt; records)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>records</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Restore_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsStorageRecord___examples">Examples</h4>
+  <pre><code class="lang-csharp">source.Restore(records);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Snapshot*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Snapshot">
@@ -225,6 +560,48 @@
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">object</span></dt>
+    <dd><p>A JSON-ready chart snapshot with combined runtime and request source availability.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot_examples">Examples</h4>
+  <pre><code class="lang-csharp">var samples = history.Snapshot();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Snapshot*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.Snapshot(System.String)">
+    <span dir="auto">Snapshot(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns bounded history with availability for the selected runtime or request view.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public object Snapshot(string view)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>view</code> <span class="xref">string</span></dt>
+    <dd><p>The optional source view, dotnet or aspnet. Other values report combined source availability.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">object</span></dt>
     <dd><p>A JSON-ready chart snapshot with missing measurements represented by null.</p>
 </dd>
   </dl>
@@ -233,6 +610,51 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_Snapshot_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var samples = history.Snapshot("dotnet");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_TryProject_" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.TryProject*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_TryProject_BridgingIT_DevKit_Common_MetricsStorageRecord_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsHistoryField___" data-uid="BridgingIT.DevKit.Presentation.Web.Dashboard.DashboardSystemHistory.TryProject(BridgingIT.DevKit.Common.MetricsStorageRecord,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.MetricsHistoryField}@)">
+    <span dir="auto">TryProject(MetricsStorageRecord, out IReadOnlyList&lt;MetricsHistoryField&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects only fields measured at the recorded instant, retaining missing observations as gaps.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryProject(MetricsStorageRecord record, out IReadOnlyList&lt;MetricsHistoryField&gt; fields)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+    <dt><code>fields</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryField.html">MetricsHistoryField</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Dashboard_DashboardSystemHistory_TryProject_BridgingIT_DevKit_Common_MetricsStorageRecord_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_MetricsHistoryField____examples">Examples</h4>
+  <pre><code class="lang-csharp">var valid = projector.TryProject(record, out var fields);</code></pre>
 
 
 

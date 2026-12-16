@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface IMetricsService | bITdevKit API Reference ">
       
-      <meta name="description" content="Provides an easy-to-use abstraction for applications that want to emit custom devkit metrics.">
+      
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -100,12 +100,11 @@
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Provides an easy-to-use abstraction for applications that want to emit custom devkit metrics.</p>
-</div>
+  <div class="markdown summary"></div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public interface IMetricsService</code></pre>
+    <pre><code class="lang-csharp hljs">public interface IMetricsService : IMetricsControl</code></pre>
   </div>
 
 
@@ -114,10 +113,50 @@
 
 
 
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_GetState">IMetricsControl.GetState()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_Enable_BridgingIT_DevKit_Common_MetricsActivity_">IMetricsControl.Enable(MetricsActivity)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_Disable_BridgingIT_DevKit_Common_MetricsActivity_">IMetricsControl.Disable(MetricsActivity)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_Suspend_BridgingIT_DevKit_Common_MetricsActivity_">IMetricsControl.Suspend(MetricsActivity)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_SuspendAsync_BridgingIT_DevKit_Common_MetricsActivity_System_Threading_CancellationToken_">IMetricsControl.SuspendAsync(MetricsActivity, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_TryBeginOperation_BridgingIT_DevKit_Common_MetricsActivity_">IMetricsControl.TryBeginOperation(MetricsActivity)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_AdvanceCollectionVersion">IMetricsControl.AdvanceCollectionVersion()</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_WasCollectionPaused_System_DateTimeOffset_System_DateTimeOffset_">IMetricsControl.WasCollectionPaused(DateTimeOffset, DateTimeOffset)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_IsCollectionEnabled">IMetricsControl.IsCollectionEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_IsStorageEnabled">IMetricsControl.IsStorageEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html#BridgingIT_DevKit_Common_IMetricsControl_CollectionElapsed">IMetricsControl.CollectionElapsed</a>
+    </div>
+  </dd></dl>
 
   <dl class="typelist extensionMethods">
     <dt>Extension Methods</dt>
     <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceGaugeExtensions.html#BridgingIT_DevKit_Common_MetricsResourceGaugeExtensions_RegisterResourceGauge_BridgingIT_DevKit_Common_IMetricsService_BridgingIT_DevKit_Common_MetricsResourceCoordinator_System_String_System_String_System_String_System_Func_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricGaugeMeasurement___System_String_">MetricsResourceGaugeExtensions.RegisterResourceGauge(IMetricsService, MetricsResourceCoordinator, string, string, string, Func&lt;IEnumerable&lt;MetricGaugeMeasurement&gt;&gt;, string)</a>
+  </div>
   <div>
       <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
   </div>
@@ -132,16 +171,6 @@
   </div>
   </dd></dl>
 
-
-  <h2 id="BridgingIT_DevKit_Common_IMetricsService_examples">Examples</h2>
-  <pre><code class="lang-csharp">public sealed class InventoryService(IMetricsService metrics)
-{
-    public async Task RefreshAsync()
-    {
-        using var operation = metrics.Track("inventory_refresh", "warehouse_a");
-        await Task.Delay(10);
-    }
-}</code></pre>
 
 
 
@@ -196,7 +225,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Adds a delta to an up/down counter.</p>
+  <div class="markdown level1 summary"><p>Adds a delta to a live up/down counter, including during collection pauses to preserve paired updates.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -223,6 +252,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_IMetricsService_AddUpDownCounter_System_String_System_Int64_System_ReadOnlySpan_BridgingIT_DevKit_Common_MetricTag___examples">Examples</h4>
+  <pre><code class="lang-csharp">metrics.AddUpDownCounter("bdk_jobs_active", -1);</code></pre>
+
 
 
 
@@ -235,7 +267,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Adjusts a current live-view series.</p>
+  <div class="markdown level1 summary"><p>Adjusts a current live-view series, including during collection pauses to preserve paired updates.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -261,6 +293,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_IMetricsService_ChangeCurrent_System_String_System_Int32_System_String____examples">Examples</h4>
+  <pre><code class="lang-csharp">metrics.ChangeCurrent("bdk_jobs_execute", 1);</code></pre>
 
 
 
@@ -339,10 +374,50 @@
 
 
 
+  <a id="BridgingIT_DevKit_Common_IMetricsService_IsTimestampValid_" data-uid="BridgingIT.DevKit.Common.IMetricsService.IsTimestampValid*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_IMetricsService_IsTimestampValid_BridgingIT_DevKit_Common_MetricsTimestamp_" data-uid="BridgingIT.DevKit.Common.IMetricsService.IsTimestampValid(BridgingIT.DevKit.Common.MetricsTimestamp)">
+    <span dir="auto">IsTimestampValid(MetricsTimestamp)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks that a duration start still belongs to the active collection epoch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsTimestampValid(MetricsTimestamp started)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>started</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_IMetricsService_IsTimestampValid_BridgingIT_DevKit_Common_MetricsTimestamp__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (metrics.IsTimestampValid(started)) metrics.RecordHistogram("bdk_orders_rate", value);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_IMetricsService_RecordDuration_" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordDuration*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_IMetricsService_RecordDuration_System_String_System_Int64_System_String___" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordDuration(System.String,System.Int64,System.String[])">
-    <span dir="auto">RecordDuration(string, long, params string[])</span>
+  <h3 id="BridgingIT_DevKit_Common_IMetricsService_RecordDuration_System_String_BridgingIT_DevKit_Common_MetricsTimestamp_System_String___" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordDuration(System.String,BridgingIT.DevKit.Common.MetricsTimestamp,System.String[])">
+    <span dir="auto">RecordDuration(string, MetricsTimestamp, params string[])</span>
   
   </h3>
 
@@ -351,7 +426,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void RecordDuration(string family, long startedTimestamp, params string[] parts)</code></pre>
+    <pre><code class="lang-csharp hljs">void RecordDuration(string family, MetricsTimestamp startedTimestamp, params string[] parts)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -359,7 +434,7 @@
     <dt><code>family</code> <span class="xref">string</span></dt>
     <dd><p>The base metric family.</p>
 </dd>
-    <dt><code>startedTimestamp</code> <span class="xref">long</span></dt>
+    <dt><code>startedTimestamp</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
     <dd><p>The timestamp captured earlier.</p>
 </dd>
     <dt><code>parts</code> <span class="xref">string</span>[]</dt>
@@ -464,8 +539,8 @@
 
   <a id="BridgingIT_DevKit_Common_IMetricsService_RecordHistogramDuration_" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordHistogramDuration*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Common_IMetricsService_RecordHistogramDuration_System_String_System_Int64_System_ReadOnlySpan_BridgingIT_DevKit_Common_MetricTag__" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordHistogramDuration(System.String,System.Int64,System.ReadOnlySpan{BridgingIT.DevKit.Common.MetricTag})">
-    <span dir="auto">RecordHistogramDuration(string, long, ReadOnlySpan&lt;MetricTag&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Common_IMetricsService_RecordHistogramDuration_System_String_BridgingIT_DevKit_Common_MetricsTimestamp_System_ReadOnlySpan_BridgingIT_DevKit_Common_MetricTag__" data-uid="BridgingIT.DevKit.Common.IMetricsService.RecordHistogramDuration(System.String,BridgingIT.DevKit.Common.MetricsTimestamp,System.ReadOnlySpan{BridgingIT.DevKit.Common.MetricTag})">
+    <span dir="auto">RecordHistogramDuration(string, MetricsTimestamp, ReadOnlySpan&lt;MetricTag&gt;)</span>
   
   </h3>
 
@@ -474,7 +549,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void RecordHistogramDuration(string name, long startedTimestamp, ReadOnlySpan&lt;MetricTag&gt; tags = default)</code></pre>
+    <pre><code class="lang-csharp hljs">void RecordHistogramDuration(string name, MetricsTimestamp startedTimestamp, ReadOnlySpan&lt;MetricTag&gt; tags = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -482,7 +557,7 @@
     <dt><code>name</code> <span class="xref">string</span></dt>
     <dd><p>The complete histogram name.</p>
 </dd>
-    <dt><code>startedTimestamp</code> <span class="xref">long</span></dt>
+    <dt><code>startedTimestamp</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
     <dd><p>The timestamp returned by <a class="xref" href="BridgingIT.DevKit.Common.IMetricsService.html#BridgingIT_DevKit_Common_IMetricsService_StartTimestamp">StartTimestamp()</a>.</p>
 </dd>
     <dt><code>tags</code> <span class="xref">ReadOnlySpan</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricTag.html">MetricTag</a>&gt;</dt>
@@ -495,6 +570,50 @@
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_IMetricsService_RegisterObservableGauge_" data-uid="BridgingIT.DevKit.Common.IMetricsService.RegisterObservableGauge*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_IMetricsService_RegisterObservableGauge_System_String_System_Func_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricGaugeMeasurement___System_String_" data-uid="BridgingIT.DevKit.Common.IMetricsService.RegisterObservableGauge(System.String,System.Func{System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.MetricGaugeMeasurement}},System.String)">
+    <span dir="auto">RegisterObservableGauge(string, Func&lt;IEnumerable&lt;MetricGaugeMeasurement&gt;&gt;, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a fixed-name gauge callback; disposing the registration disables its observer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IDisposable RegisterObservableGauge(string name, Func&lt;IEnumerable&lt;MetricGaugeMeasurement&gt;&gt; observe, string unit = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>observe</code> <span class="xref">Func</span>&lt;<span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricGaugeMeasurement.html">MetricGaugeMeasurement</a>&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>unit</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDisposable</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_IMetricsService_RegisterObservableGauge_System_String_System_Func_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_MetricGaugeMeasurement___System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var gauge = metrics.RegisterObservableGauge("bdk_queue_depth", () =&gt; [new(42)], "{item}");</code></pre>
 
 
 
@@ -591,14 +710,14 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">long StartTimestamp()</code></pre>
+    <pre><code class="lang-csharp hljs">MetricsTimestamp StartTimestamp()</code></pre>
   </div>
 
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">long</span></dt>
-    <dd><p>The current stopwatch timestamp.</p>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
+    <dd><p>A guarded timestamp, or an invalid token when collection is disabled.</p>
 </dd>
   </dl>
 
@@ -606,6 +725,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_IMetricsService_StartTimestamp_examples">Examples</h4>
+  <pre><code class="lang-csharp">var started = metrics.StartTimestamp();</code></pre>
 
 
 

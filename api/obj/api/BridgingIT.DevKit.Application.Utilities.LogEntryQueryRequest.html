@@ -449,6 +449,41 @@ If null, logs are retrieved up to the present.</p>
 
 
 
+  <a id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_EndTimeExclusive_" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.EndTimeExclusive*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_EndTimeExclusive" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.EndTimeExclusive">
+    <span dir="auto">EndTimeExclusive</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether to exclude the upper bound on a fixed incident interval.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EndTimeExclusive { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_EndTimeExclusive_examples">Examples</h4>
+  <pre><code class="lang-csharp">request.EndTimeExclusive = true;</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_Level_" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.Level*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_Level" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.Level">
@@ -549,6 +584,41 @@ If null or empty, no ModuleName filter is applied.</p>
 
 
 
+  <a id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_NodeId_" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.NodeId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_NodeId" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.NodeId">
+    <span dir="auto">NodeId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the exact normalized application node for an incident.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NodeId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">request.NodeId = "worker_a";</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_PageSize_" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.PageSize*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_PageSize" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.PageSize">
@@ -576,6 +646,41 @@ Must be a positive integer.</p>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_RunId_" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_RunId" data-uid="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets an optional exact process run on the selected node.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid? RunId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">request.RunId = identity.RunId;</code></pre>
 
 
 

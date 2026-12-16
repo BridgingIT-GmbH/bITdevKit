@@ -1501,71 +1501,6 @@
 
 
 
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_NodeId_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.NodeId*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_NodeId" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.NodeId">
-    <span dir="auto">NodeId</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the internal node identifier.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[JsonIgnore]
-public Guid NodeId { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Guid</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_NodeKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.NodeKey*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_NodeKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.NodeKey">
-    <span dir="auto">NodeKey</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Gets the public node key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_PinnedObjectCount_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.PinnedObjectCount*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_PinnedObjectCount" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.PinnedObjectCount">
@@ -1752,6 +1687,77 @@ public Guid NodeId { get; init; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunId_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.RunId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunId" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.RunId">
+    <span dir="auto">RunId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the producing run identifier.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonIgnore]
+public Guid RunId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runId = model.RunId;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete producing run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_RunKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var runKey = model.RunKey;</code></pre>
 
 
 

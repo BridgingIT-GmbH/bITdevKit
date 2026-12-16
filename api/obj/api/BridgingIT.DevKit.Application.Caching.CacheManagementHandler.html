@@ -146,6 +146,11 @@
   <pre><code class="lang-csharp">var response = await requester.SendAsync(new CacheCollectionsQuery(access));</code></pre>
 
 
+  <h2 id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Requester assembly scanning can register this handler in hosts that never call <code>AddApplicationCaching().WithManagementRequests()</code>.
+The caching dependencies are therefore optional so construction always succeeds; every request then fails with
+<a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheErrorCode.html#BridgingIT_DevKit_Application_Caching_CacheErrorCode_Unsupported">Unsupported</a> until cache management is configured.</p>
+</div>
 
 
   <h2 class="section" id="constructors">Constructors
@@ -154,8 +159,8 @@
 
   <a id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.CacheManagementHandler.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheCollectionAccessRegistry_System_IServiceProvider_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Caching.CacheManagementHandler.#ctor(BridgingIT.DevKit.Application.Caching.CacheCatalog,BridgingIT.DevKit.Application.Caching.CacheCollectionAccessRegistry,System.IServiceProvider,System.TimeProvider)">
-    <span dir="auto">CacheManagementHandler(CacheCatalog, CacheCollectionAccessRegistry, IServiceProvider, TimeProvider)</span>
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_System_IServiceProvider_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheCollectionAccessRegistry_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Caching.CacheManagementHandler.#ctor(System.IServiceProvider,BridgingIT.DevKit.Application.Caching.CacheCatalog,BridgingIT.DevKit.Application.Caching.CacheCollectionAccessRegistry,System.TimeProvider)">
+    <span dir="auto">CacheManagementHandler(IServiceProvider, CacheCatalog, CacheCollectionAccessRegistry, TimeProvider)</span>
   
   </h3>
 
@@ -164,16 +169,16 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public CacheManagementHandler(CacheCatalog catalog, CacheCollectionAccessRegistry registry, IServiceProvider services, TimeProvider time)</code></pre>
+    <pre><code class="lang-csharp hljs">public CacheManagementHandler(IServiceProvider services, CacheCatalog catalog = null, CacheCollectionAccessRegistry registry = null, TimeProvider time = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
+    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
+    <dd></dd>
     <dt><code>catalog</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCatalog.html">CacheCatalog</a></dt>
     <dd></dd>
     <dt><code>registry</code> <a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheCollectionAccessRegistry.html">CacheCollectionAccessRegistry</a></dt>
-    <dd></dd>
-    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
     <dd></dd>
     <dt><code>time</code> <span class="xref">TimeProvider</span></dt>
     <dd></dd>
@@ -185,10 +190,15 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheCollectionAccessRegistry_System_IServiceProvider_System_TimeProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_System_IServiceProvider_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheCollectionAccessRegistry_System_TimeProvider__examples">Examples</h4>
   <pre><code class="lang-csharp">var response = await requester.SendAsync(new CacheCollectionsQuery(access));</code></pre>
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheManagementHandler__ctor_System_IServiceProvider_BridgingIT_DevKit_Application_Caching_CacheCatalog_BridgingIT_DevKit_Application_Caching_CacheCollectionAccessRegistry_System_TimeProvider__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requester assembly scanning can register this handler in hosts that never call <code>AddApplicationCaching().WithManagementRequests()</code>.
+The caching dependencies are therefore optional so construction always succeeds; every request then fails with
+<a class="xref" href="BridgingIT.DevKit.Application.Caching.CacheErrorCode.html#BridgingIT_DevKit_Application_Caching_CacheErrorCode_Unsupported">Unsupported</a> until cache management is configured.</p>
+</div>
 
 
 

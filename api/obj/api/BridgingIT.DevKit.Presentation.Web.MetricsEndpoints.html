@@ -161,8 +161,8 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__ctor_BridgingIT_DevKit_Presentation_Web_MetricsEndpointsOptions_BridgingIT_DevKit_Presentation_Web_IMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IDotNetMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IAspNetMetricsSnapshotService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.#ctor(BridgingIT.DevKit.Presentation.Web.MetricsEndpointsOptions,BridgingIT.DevKit.Presentation.Web.IMetricsSnapshotService,BridgingIT.DevKit.Presentation.Web.IDotNetMetricsSnapshotService,BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.MetricsEndpoints})">
-    <span dir="auto">MetricsEndpoints(MetricsEndpointsOptions, IMetricsSnapshotService, IDotNetMetricsSnapshotService, IAspNetMetricsSnapshotService, ILogger&lt;MetricsEndpoints&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__ctor_BridgingIT_DevKit_Presentation_Web_MetricsEndpointsOptions_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.#ctor(BridgingIT.DevKit.Presentation.Web.MetricsEndpointsOptions)">
+    <span dir="auto">MetricsEndpoints(MetricsEndpointsOptions)</span>
   
   </h3>
 
@@ -171,20 +171,12 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MetricsEndpoints(MetricsEndpointsOptions options = null, IMetricsSnapshotService bdkSnapshotService = null, IDotNetMetricsSnapshotService dotNetSnapshotService = null, IAspNetMetricsSnapshotService aspNetSnapshotService = null, ILogger&lt;MetricsEndpoints&gt; logger = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public MetricsEndpoints(MetricsEndpointsOptions options = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsEndpointsOptions.html">MetricsEndpointsOptions</a></dt>
-    <dd></dd>
-    <dt><code>bdkSnapshotService</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IMetricsSnapshotService.html">IMetricsSnapshotService</a></dt>
-    <dd></dd>
-    <dt><code>dotNetSnapshotService</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IDotNetMetricsSnapshotService.html">IDotNetMetricsSnapshotService</a></dt>
-    <dd></dd>
-    <dt><code>aspNetSnapshotService</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IAspNetMetricsSnapshotService.html">IAspNetMetricsSnapshotService</a></dt>
-    <dd></dd>
-    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.html">MetricsEndpoints</a>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -194,7 +186,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__ctor_BridgingIT_DevKit_Presentation_Web_MetricsEndpointsOptions_BridgingIT_DevKit_Presentation_Web_IMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IDotNetMetricsSnapshotService_BridgingIT_DevKit_Presentation_Web_IAspNetMetricsSnapshotService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_MetricsEndpoints___examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints__ctor_BridgingIT_DevKit_Presentation_Web_MetricsEndpointsOptions__examples">Examples</h4>
   <pre><code class="lang-csharp">services.AddMetrics(options =&gt; options
     .Enabled(true)
     .AddEndpoints(true));</code></pre>
@@ -206,138 +198,6 @@
 
   <h2 class="section" id="methods">Methods
 </h2>
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetAspNetMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetAspNetMetrics*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetAspNetMetrics" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetAspNetMetrics">
-    <span dir="auto">GetAspNetMetrics()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the current ASP.NET metrics snapshot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IResult GetAspNetMetrics()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IResult</span></dt>
-    <dd><p>The snapshot response.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetAspNetRouteMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetAspNetRouteMetrics*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetAspNetRouteMetrics" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetAspNetRouteMetrics">
-    <span dir="auto">GetAspNetRouteMetrics()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the current ASP.NET route metrics snapshot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IResult GetAspNetRouteMetrics()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IResult</span></dt>
-    <dd><p>The snapshot response.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetBdkMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetBdkMetrics*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetBdkMetrics" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetBdkMetrics">
-    <span dir="auto">GetBdkMetrics()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the current devkit metrics snapshot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IResult GetBdkMetrics()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IResult</span></dt>
-    <dd><p>The snapshot response.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetDotNetMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetDotNetMetrics*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetDotNetMetrics" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetDotNetMetrics">
-    <span dir="auto">GetDotNetMetrics()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the current .NET runtime metrics snapshot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IResult GetDotNetMetrics()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IResult</span></dt>
-    <dd><p>The snapshot response.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
 
 
   <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetMetrics_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetMetrics*" data-overload></a>
@@ -366,39 +226,6 @@
   <dl class="parameters">
     <dt><span class="xref">IResult</span></dt>
     <dd><p>The discovery response.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetOverview_" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetOverview*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Presentation_Web_MetricsEndpoints_GetOverview" data-uid="BridgingIT.DevKit.Presentation.Web.MetricsEndpoints.GetOverview">
-    <span dir="auto">GetOverview()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Returns the dashboard-oriented overview projection of the devkit metrics snapshot.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IResult GetOverview()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">IResult</span></dt>
-    <dd><p>The overview response.</p>
 </dd>
   </dl>
 

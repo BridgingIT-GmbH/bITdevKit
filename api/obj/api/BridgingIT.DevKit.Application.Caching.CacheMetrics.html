@@ -136,8 +136,8 @@
 
   <a id="BridgingIT_DevKit_Application_Caching_CacheMetrics__ctor_" data-uid="BridgingIT.DevKit.Application.Caching.CacheMetrics.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Caching_CacheMetrics__ctor_BridgingIT_DevKit_Common_IMetricsService_" data-uid="BridgingIT.DevKit.Application.Caching.CacheMetrics.#ctor(BridgingIT.DevKit.Common.IMetricsService)">
-    <span dir="auto">CacheMetrics(IMetricsService)</span>
+  <h3 id="BridgingIT_DevKit_Application_Caching_CacheMetrics__ctor_BridgingIT_DevKit_Common_IMetricsService_BridgingIT_DevKit_Common_IMetricsControl_System_TimeProvider_" data-uid="BridgingIT.DevKit.Application.Caching.CacheMetrics.#ctor(BridgingIT.DevKit.Common.IMetricsService,BridgingIT.DevKit.Common.IMetricsControl,System.TimeProvider)">
+    <span dir="auto">CacheMetrics(IMetricsService, IMetricsControl, TimeProvider)</span>
   
   </h3>
 
@@ -146,13 +146,19 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public CacheMetrics(IMetricsService metrics = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public CacheMetrics(IMetricsService metrics = null, IMetricsControl control = null, TimeProvider timeProvider = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>metrics</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsService.html">IMetricsService</a></dt>
     <dd><p>The optional existing DevKit exporter.</p>
+</dd>
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd><p>Optional shared collection admission independent of export.</p>
+</dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd><p>The observation clock used to exclude paused duration intervals.</p>
 </dd>
   </dl>
 
@@ -162,7 +168,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMetrics__ctor_BridgingIT_DevKit_Common_IMetricsService__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Caching_CacheMetrics__ctor_BridgingIT_DevKit_Common_IMetricsService_BridgingIT_DevKit_Common_IMetricsControl_System_TimeProvider__examples">Examples</h4>
   <pre><code class="lang-csharp">var metrics = new CacheMetrics(existingMetricsService);</code></pre>
 
 

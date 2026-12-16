@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DatabaseMetricsCounter | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DatabaseMetricsCounter | bITdevKit API Reference ">
+      
+      <meta name="description" content="Holds one file, statistics row or engine&#39;s cumulative readings in the local sampler.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter" class="text-break">
+    <span dir="auto">Class DatabaseMetricsCounter</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Holds one file, statistics row or engine's cumulative readings in the local sampler.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record DatabaseMetricsCounter</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">DatabaseMetricsCounter</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_examples">Examples</h2>
+  <pre><code class="lang-csharp">var file = new DatabaseMetricsCounter("1", "epoch", Reads: 10, ReadBytes: 81920);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter__ctor_System_String_System_String_System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Decimal__System_Nullable_System_Decimal__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.#ctor(System.String,System.String,System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64})">
+    <span dir="auto">DatabaseMetricsCounter(string, string, long?, long?, long?, long?, decimal?, decimal?, long?, long?, long?, long?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Holds one file, statistics row or engine's cumulative readings in the local sampler.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseMetricsCounter(string Participant, string ResetMarker, long? Reads = null, long? Writes = null, long? ReadBytes = null, long? WriteBytes = null, decimal? ReadMilliseconds = null, decimal? WriteMilliseconds = null, long? UserMilliseconds = null, long? KernelMilliseconds = null, long? BufferHits = null, long? OperationBytes = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Participant</code> <span class="xref">string</span></dt>
+    <dd><p>The file or statistics row key within the group.</p>
+</dd>
+    <dt><code>ResetMarker</code> <span class="xref">string</span></dt>
+    <dd><p>Identifies the engine start and statistics reset epoch.</p>
+</dd>
+    <dt><code>Reads</code> <span class="xref">long</span>?</dt>
+    <dd><p>Read operations, or blocks read for PostgreSQL databases.</p>
+</dd>
+    <dt><code>Writes</code> <span class="xref">long</span>?</dt>
+    <dd><p>Write operations.</p>
+</dd>
+    <dt><code>ReadBytes</code> <span class="xref">long</span>?</dt>
+    <dd><p>Cumulative bytes read, when measured directly.</p>
+</dd>
+    <dt><code>WriteBytes</code> <span class="xref">long</span>?</dt>
+    <dd><p>Cumulative bytes written, when measured directly.</p>
+</dd>
+    <dt><code>ReadMilliseconds</code> <span class="xref">decimal</span>?</dt>
+    <dd><p>Cumulative read time if measured.</p>
+</dd>
+    <dt><code>WriteMilliseconds</code> <span class="xref">decimal</span>?</dt>
+    <dd><p>Cumulative write time if measured.</p>
+</dd>
+    <dt><code>UserMilliseconds</code> <span class="xref">long</span>?</dt>
+    <dd><p>Engine CPU time in user mode.</p>
+</dd>
+    <dt><code>KernelMilliseconds</code> <span class="xref">long</span>?</dt>
+    <dd><p>Engine CPU time in kernel mode.</p>
+</dd>
+    <dt><code>BufferHits</code> <span class="xref">long</span>?</dt>
+    <dd><p>PostgreSQL database buffer hits.</p>
+</dd>
+    <dt><code>OperationBytes</code> <span class="xref">long</span>?</dt>
+    <dd><p>Fixed operation size for PostgreSQL 16 and 17.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter__ctor_System_String_System_String_System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Decimal__System_Nullable_System_Decimal__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64___examples">Examples</h4>
+  <pre><code class="lang-csharp">var file = new DatabaseMetricsCounter("1", "epoch", Reads: 10, ReadBytes: 81920);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_BufferHits_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.BufferHits*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_BufferHits" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.BufferHits">
+    <span dir="auto">BufferHits</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>PostgreSQL database buffer hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? BufferHits { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_CpuCapacityCores_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.CpuCapacityCores*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_CpuCapacityCores" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.CpuCapacityCores">
+    <span dir="auto">CpuCapacityCores</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the effective capacity of a SQL Server instance in logical cores, if known.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double? CpuCapacityCores { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">double</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_CpuCapacityCores_examples">Examples</h4>
+  <pre><code class="lang-csharp">var capacity = counter.CpuCapacityCores;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_KernelMilliseconds_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.KernelMilliseconds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_KernelMilliseconds" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.KernelMilliseconds">
+    <span dir="auto">KernelMilliseconds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Engine CPU time in kernel mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? KernelMilliseconds { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_OperationBytes_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.OperationBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_OperationBytes" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.OperationBytes">
+    <span dir="auto">OperationBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fixed operation size for PostgreSQL 16 and 17.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? OperationBytes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Participant_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Participant*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Participant" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Participant">
+    <span dir="auto">Participant</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The file or statistics row key within the group.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Participant { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ReadBytes_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ReadBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ReadBytes" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ReadBytes">
+    <span dir="auto">ReadBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cumulative bytes read, when measured directly.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? ReadBytes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ReadMilliseconds_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ReadMilliseconds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ReadMilliseconds" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ReadMilliseconds">
+    <span dir="auto">ReadMilliseconds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cumulative read time if measured.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public decimal? ReadMilliseconds { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">decimal</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Reads_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Reads*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Reads" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Reads">
+    <span dir="auto">Reads</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Read operations, or blocks read for PostgreSQL databases.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? Reads { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ResetMarker_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ResetMarker*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ResetMarker" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ResetMarker">
+    <span dir="auto">ResetMarker</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identifies the engine start and statistics reset epoch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ResetMarker { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_UserMilliseconds_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.UserMilliseconds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_UserMilliseconds" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.UserMilliseconds">
+    <span dir="auto">UserMilliseconds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Engine CPU time in user mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? UserMilliseconds { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_WriteBytes_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.WriteBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_WriteBytes" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.WriteBytes">
+    <span dir="auto">WriteBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cumulative bytes written, when measured directly.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? WriteBytes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_WriteMilliseconds_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.WriteMilliseconds*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_WriteMilliseconds" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.WriteMilliseconds">
+    <span dir="auto">WriteMilliseconds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cumulative write time if measured.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public decimal? WriteMilliseconds { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">decimal</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Writes_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Writes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Writes" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Writes">
+    <span dir="auto">Writes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Write operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? Writes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Deconstruct_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Deconstruct_System_String__System_String__System_Nullable_System_Int64___System_Nullable_System_Int64___System_Nullable_System_Int64___System_Nullable_System_Int64___System_Nullable_System_Decimal___System_Nullable_System_Decimal___System_Nullable_System_Int64___System_Nullable_System_Int64___System_Nullable_System_Int64___System_Nullable_System_Int64___" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Deconstruct(System.String@,System.String@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Nullable{System.Decimal}@,System.Nullable{System.Decimal}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@,System.Nullable{System.Int64}@)">
+    <span dir="auto">Deconstruct(out string, out string, out long?, out long?, out long?, out long?, out decimal?, out decimal?, out long?, out long?, out long?, out long?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Participant, out string ResetMarker, out long? Reads, out long? Writes, out long? ReadBytes, out long? WriteBytes, out decimal? ReadMilliseconds, out decimal? WriteMilliseconds, out long? UserMilliseconds, out long? KernelMilliseconds, out long? BufferHits, out long? OperationBytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Participant</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ResetMarker</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Reads</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>Writes</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>ReadBytes</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>WriteBytes</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>ReadMilliseconds</code> <span class="xref">decimal</span>?</dt>
+    <dd></dd>
+    <dt><code>WriteMilliseconds</code> <span class="xref">decimal</span>?</dt>
+    <dd></dd>
+    <dt><code>UserMilliseconds</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>KernelMilliseconds</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>BufferHits</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>OperationBytes</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Equals_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Equals(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter)">
+    <span dir="auto">Equals(DatabaseMetricsCounter?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(DatabaseMetricsCounter? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Equals_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_Equals_System_Object_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_GetHashCode_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_GetHashCode" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ToString_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_ToString" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_op_Equality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_op_Equality_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.op_Equality(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter,BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter)">
+    <span dir="auto">operator ==(DatabaseMetricsCounter?, DatabaseMetricsCounter?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(DatabaseMetricsCounter? left, DatabaseMetricsCounter? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_op_Inequality_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_op_Inequality_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseMetricsCounter_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.op_Inequality(BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter,BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter)">
+    <span dir="auto">operator !=(DatabaseMetricsCounter?, DatabaseMetricsCounter?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(DatabaseMetricsCounter? left, DatabaseMetricsCounter? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseMetricsCounter.html">DatabaseMetricsCounter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

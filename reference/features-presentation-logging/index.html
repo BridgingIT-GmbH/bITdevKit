@@ -3105,6 +3105,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#node-and-run-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node and run correlation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#standard-host-registration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3160,10 +3171,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#existing-logger-behavior" class="md-nav__link">
+  <a href="#bootstrap-and-application-owned-loggers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Existing logger behavior
+        Bootstrap and application-owned loggers
       
     </span>
   </a>
@@ -3175,6 +3186,17 @@
     <span class="md-ellipsis">
       
         Dashboard log inspection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indexed-incident-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexed incident filters
       
     </span>
   </a>
@@ -3836,6 +3858,34 @@
     
   
     <span class="bdk-feature-name" data-feature-name="storage-files"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="storage-files" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V8a2 2 0 0 1 2-2h7l3 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h12M10 21h7" /></g></svg></span>FileStorage</span>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features-storage-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage usage snapshots
   
 
     
@@ -5142,6 +5192,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#node-and-run-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node and run correlation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#standard-host-registration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5197,10 +5258,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#existing-logger-behavior" class="md-nav__link">
+  <a href="#bootstrap-and-application-owned-loggers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Existing logger behavior
+        Bootstrap and application-owned loggers
       
     </span>
   </a>
@@ -5212,6 +5273,17 @@
     <span class="md-ellipsis">
       
         Dashboard log inspection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indexed-incident-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexed incident filters
       
     </span>
   </a>
@@ -5335,7 +5407,7 @@
 
 <h1 id="presentation-logging"> <span class="bdk-feature-name" data-feature-name="logging"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:32px" data-feature-icon="logging" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h19M10 16h19M10 26h19" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2M3 16h2M3 26h2" /></g></svg></span>Presentation</span> Logging<a class="headerlink" href="#presentation-logging" title="Permanent link">&para;</a></h1>
 <blockquote class="bdk-lede">
-<p>Configure Serilog once for a devkit host and change its global minimum level at runtime.</p>
+<p>Configure Serilog with the shared node identity and change its global minimum level at runtime.</p>
 </blockquote>
 <dl class="bdk-facts"><div><dt>Existing app</dt><dd><a href="../../getting-started-existing-app-features/#logging"><span class="bdk-feature-name" data-feature-name="logging"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="logging" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h19M10 16h19M10 26h19" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2M3 16h2M3 26h2" /></g></svg></span>Logging</span> and request diagnostics recipe</a></dd></div></dl>
 <div class="toc">
@@ -5348,13 +5420,15 @@
 <li><a href="#architecture">Architecture</a></li>
 <li><a href="#use-cases">Use Cases</a></li>
 <li><a href="#basic-usage">Basic Usage</a></li>
+<li><a href="#node-and-run-correlation">Node and run correlation</a></li>
 <li><a href="#standard-host-registration">Standard host registration</a></li>
 <li><a href="#custom-logger-configuration">Custom logger <span class="bdk-feature-name" data-feature-name="configuration"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="configuration" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v26M16 3v26M25 3v26" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="6" height="5" rx="2" /><rect x="13" y="20" width="6" height="5" rx="2" /><rect x="22" y="5" width="6" height="5" rx="2" /></g></svg></span>configuration</span></a></li>
 <li><a href="#runtime-log-levels">Runtime log levels</a></li>
 <li><a href="#opentelemetry-forwarding">OpenTelemetry forwarding</a></li>
 <li><a href="#self-log-diagnostics">Self-log diagnostics</a></li>
-<li><a href="#existing-logger-behavior">Existing logger behavior</a></li>
+<li><a href="#bootstrap-and-application-owned-loggers">Bootstrap and application-owned loggers</a></li>
 <li><a href="#dashboard-log-inspection"><span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>Dashboard</span> log inspection</a></li>
+<li><a href="#indexed-incident-filters">Indexed incident filters</a></li>
 <li><a href="#related-documentation">Related documentation</a></li>
 </ul>
 </li>
@@ -5362,18 +5436,19 @@
 </div>
 <h2 id="overview"><span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>Overview</span><a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p><span class="bdk-feature-name" data-feature-name="logging"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="logging" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h19M10 16h19M10 26h19" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2M3 16h2M3 26h2" /></g></svg></span>Presentation</span> logging configures Serilog as the host logging provider. It reads sinks, enrichers, and level settings from application configuration, applies devkit noise filters, and creates a <code>LoggingLevelSwitch</code> for runtime level changes.</p>
-<p>The feature can also forward log events to an OTLP endpoint and register <span class="bdk-feature-name" data-feature-name="console-commands"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="console-commands" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2" /><path d="m8 12 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12h6M18 16h4M18 20h6" /></g></svg></span>Console</span> Commands for inspecting or changing the active minimum level.</p>
+<p>Every configured event carries the canonical <code>NodeId</code> and process <code>RunId</code> shared with <span class="bdk-feature-name" data-feature-name="metrics"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="metrics" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v24h26" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23v-8M16 23V7M23 23V12" /></g></svg></span>Metrics</span> and <span class="bdk-feature-name" data-feature-name="profiling"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="profiling" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25a14 14 0 1 1 22 0H5Z M6 16h3M16 3v4M26 16h3" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 20 7-10" /><circle cx="16" cy="20" r="2" /></g></svg></span>Profiling</span>. The feature can also forward log events to an OTLP endpoint and register <span class="bdk-feature-name" data-feature-name="console-commands"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="console-commands" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2" /><path d="m8 12 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12h6M18 16h4M18 20h6" /></g></svg></span>Console</span> Commands for inspecting or changing the active minimum level.</p>
 <p>This feature configures live log emission. <a href="../features-log-entries/"><span class="bdk-feature-name" data-feature-name="log-entries"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="log-entries" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3H7a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V11L19 3Z M19 3v8h8" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h12M10 20h12M10 25h7" /></g></svg></span>Log</span> Entries</a> is the separate persisted-log query and maintenance feature.</p>
 <h2 id="challenges">Challenges<a class="headerlink" href="#challenges" title="Permanent link">&para;</a></h2>
 <p>ASP.NET Core and worker hosts need the same structured logging setup. If each host configures providers independently, filters, sinks, minimum levels, and OpenTelemetry forwarding drift.</p>
 <p>Developers also need to raise or lower logging for a running process without restarting it. The change must affect the same minimum-level control used by the configured Serilog pipeline.</p>
 <p>Framework health requests and telemetry transport messages can overwhelm local logs. These known sources need stable filters before host-specific exclusions are added.</p>
 <h2 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h2>
-<p><code>ConfigureLogging(...)</code> builds a Serilog <code>LoggerConfiguration</code>, reads the <code>Serilog</code> configuration section, and replaces the existing Microsoft logging providers with Serilog.</p>
+<p><code>ConfigureLogging(...)</code> registers a Serilog factory, reads the <code>Serilog</code> configuration section when application services are available, and replaces the existing Microsoft logging providers with Serilog. <code>NodeIdentityEnricher</code> captures the shared identity once for that logger.</p>
 <p>The extension creates one <code>LoggingLevelSwitch</code>. <code>LogLevelManager</code> reads and changes that switch, while the <code>loglevel</code> <span class="bdk-feature-name" data-feature-name="console-commands"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="console-commands" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2" /><path d="m8 12 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12h6M18 16h4M18 20h6" /></g></svg></span>Console</span> Commands expose list, get, and set operations.</p>
 <p><code>AddLogging()</code> and <code>WithLogging()</code> apply the same setup to <code>DevKitWebApplication</code> and <code>DevKitApplication</code> builders.</p>
 <h2 id="key-features">Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Canonical <code>NodeId</code> and <code>RunId</code> for correlation with <span class="bdk-feature-name" data-feature-name="metrics"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="metrics" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v24h26" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23v-8M16 23V7M23 23V12" /></g></svg></span>Metrics</span> and <span class="bdk-feature-name" data-feature-name="profiling"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="profiling" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25a14 14 0 1 1 22 0H5Z M6 16h3M16 3v4M26 16h3" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 20 7-10" /><circle cx="16" cy="20" r="2" /></g></svg></span>Profiling</span></li>
 <li>Serilog configuration through <code>appsettings.json</code> and other <code>IConfiguration</code> providers</li>
 <li>Replacement of the default Microsoft logging providers</li>
 <li>Global minimum level controlled by <code>LoggingLevelSwitch</code></li>
@@ -5383,17 +5458,18 @@
 <li>Optional Serilog self-log output to <code>Console.Error</code></li>
 <li>Optional OTLP log forwarding</li>
 <li>Configuration-based and code-based logger overloads</li>
-<li>Guard against replacing an already configured global Serilog logger</li>
+<li>Bootstrap logger upgrade and preservation of an application-owned final logger</li>
 </ul>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
-<p>The logging path has four parts:</p>
+<p>The logging path has five parts:</p>
 <ol>
 <li>A host or devkit builder calls <code>ConfigureLogging(...)</code> or <code>AddLogging()</code>.</li>
-<li><code>LoggerConfiguration</code> reads the host configuration and creates the Serilog logger.</li>
-<li><code>LoggingLevelSwitch</code> controls the global minimum level and is stored in <code>LogLevelSwitchProvider</code>.</li>
-<li><code>LogLevelManager</code> and the optional <span class="bdk-feature-name" data-feature-name="console-commands"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="console-commands" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2" /><path d="m8 12 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12h6M18 16h4M18 20h6" /></g></svg></span>Console</span> Commands use that same switch.</li>
+<li>The existing shared <code>AddNodeIdentity(...)</code> registration binds <code>NodeIdentity</code> configuration without resolving the provider.</li>
+<li>After service registration, Serilog creates its final logger and resolves the application's <code>INodeIdentityProvider</code>.</li>
+<li><code>NodeIdentityEnricher</code> caches immutable properties. Each event receives <code>NodeId</code> and <code>RunId</code> without service resolution, normalization, or property allocation.</li>
+<li><code>LoggingLevelSwitch</code> controls the minimum level used by <code>LogLevelManager</code> and the optional <span class="bdk-feature-name" data-feature-name="console-commands"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="console-commands" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2" /><path d="m8 12 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12h6M18 16h4M18 20h6" /></g></svg></span>Console</span> Commands.</li>
 </ol>
-<p>The setup runs only while <code>Serilog.Log.Logger</code> is the Serilog <code>SilentLogger</code>. This prevents a later devkit call from replacing a logger that application bootstrap code already configured.</p>
+<p>Repeated setup on one service collection registers the pipeline once. A reloadable bootstrap logger is upgraded during final initialization. An application-owned final logger remains under the application's control.</p>
 <p>The configuration-based overloads skip logger setup during build-time OpenAPI generation. This avoids starting normal logging infrastructure for that tool path.</p>
 <h2 id="use-cases">Use Cases<a class="headerlink" href="#use-cases" title="Permanent link">&para;</a></h2>
 <p>Use <span class="bdk-feature-name" data-feature-name="logging"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="logging" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h19M10 16h19M10 26h19" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2M3 16h2M3 26h2" /></g></svg></span>Presentation</span> logging when a web or generic host wants the repository's Serilog defaults, runtime log-level commands, and optional OTLP forwarding.</p>
@@ -5434,7 +5510,25 @@
 
 <span class="n">app</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span>
 </code></pre></div>
-<p>A request to <code>/inventory/42</code> returns <code>{ "id": "42" }</code> and writes an Information event with <code>InventoryItemId</code> set to <code>42</code>.</p>
+<p>A request to <code>/inventory/42</code> returns <code>{ "id": "42" }</code>. Its Information event includes <code>InventoryItemId</code>, the canonical <code>NodeId</code>, and the current <code>RunId</code>.</p>
+<h2 id="node-and-run-correlation">Node and run correlation<a class="headerlink" href="#node-and-run-correlation" title="Permanent link">&para;</a></h2>
+<p>Configure one logical node for logs, <span class="bdk-feature-name" data-feature-name="metrics"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="metrics" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v24h26" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23v-8M16 23V7M23 23V12" /></g></svg></span>Metrics</span>, and <span class="bdk-feature-name" data-feature-name="profiling"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="profiling" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25a14 14 0 1 1 22 0H5Z M6 16h3M16 3v4M26 16h3" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 20 7-10" /><circle cx="16" cy="20" r="2" /></g></svg></span>Profiling</span>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"NodeIdentity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"NodeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ledger-api-a"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"DisplayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ledger API A"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The shared provider normalizes this value to <code>ledger_api_a</code>. Without an override, it normalizes the machine name. The logical node remains stable across process restarts. <code>RunId</code> identifies one process execution, using the same lowercase 32-digit GUID representation as metric tags and <span class="bdk-feature-name" data-feature-name="profiling"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="profiling" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25a14 14 0 1 1 22 0H5Z M6 16h3M16 3v4M26 16h3" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 20 7-10" /><circle cx="16" cy="20" r="2" /></g></svg></span>Profiling</span> run keys.</p>
+<p><code>AddLogging()</code> registers identity without enabling <span class="bdk-feature-name" data-feature-name="metrics"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="metrics" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v24h26" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23v-8M16 23V7M23 23V12" /></g></svg></span>Metrics</span> or <span class="bdk-feature-name" data-feature-name="profiling"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="profiling" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25a14 14 0 1 1 22 0H5Z M6 16h3M16 3v4M26 16h3" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 20 7-10" /><circle cx="16" cy="20" r="2" /></g></svg></span>Profiling</span>. A later fluent override remains effective until the host resolves the descriptor:</p>
+<div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddNodeIdentity</span><span class="p">(</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">GetSection</span><span class="p">(</span><span class="s">"NodeIdentity"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">identity</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">identity</span><span class="p">.</span><span class="n">NodeId</span><span class="p">(</span><span class="s">"ledger-api-a"</span><span class="p">));</span>
+</code></pre></div>
+<p>The final logger resolves the same singleton as the other features, including an explicitly registered <code>INodeIdentityProvider</code>. Complete identity configuration before building the host. A resolved descriptor is frozen; later mutation fails instead of assigning logs to a different node.</p>
+<p><code>NodeId</code> and <code>RunId</code> identify the producing process. The enricher replaces conflicting values from message arguments, child loggers, configuration, or <code>LogContext</code>. Keep the standard <code>WithMachineName</code> enricher for physical-host diagnostics. <code>MachineName</code> can differ from the logical node and does not determine correlation.</p>
+<p>Match log timestamps to metric observation intervals by <code>NodeId</code>. Include <code>RunId</code> when separating overlapping processes or restarts. Existing log property bags retain these fields without a new table or dashboard. Text sinks display them when their output template includes <code>{NodeId}</code> and <code>{RunId}</code>; structured sinks retain them as event properties.</p>
 <h2 id="standard-host-registration">Standard host registration<a class="headerlink" href="#standard-host-registration" title="Permanent link">&para;</a></h2>
 <p>For a standard <code>WebApplicationBuilder</code>, configure the generic host:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WebApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
@@ -5466,7 +5560,7 @@
 <span class="w">        </span><span class="p">.</span><span class="n">WriteTo</span><span class="p">.</span><span class="n">Console</span><span class="p">(),</span>
 <span class="w">    </span><span class="n">logEventLevel</span><span class="p">:</span><span class="w"> </span><span class="n">LogEventLevel</span><span class="p">.</span><span class="n">Information</span><span class="p">);</span>
 </code></pre></div>
-<p>This overload does not call <code>ReadFrom.Configuration(...)</code> and does not add the default devkit exclusion filters. The callback must configure the required sinks and enrichers.</p>
+<p>This overload does not call <code>ReadFrom.Configuration(...)</code> and does not add the default devkit exclusion filters. The callback must configure the required sinks and optional enrichers. The DevKit appends canonical node enrichment after the callback.</p>
 <h2 id="runtime-log-levels">Runtime log levels<a class="headerlink" href="#runtime-log-levels" title="Permanent link">&para;</a></h2>
 <p>The configuration overload reads the initial level from <code>Serilog:MinimumLevel:Default</code>. If the value is missing or does not parse as <code>LogEventLevel</code>, the switch starts at <code>Debug</code>.</p>
 <p>When <code>registerLogCommands</code> is <code>true</code>, logging registers these commands:</p>
@@ -5498,11 +5592,64 @@ OTEL_RESOURCE_ATTRIBUTES=service.name=inventory-api,deployment.environment=produ
 <span class="w">    </span><span class="p">.</span><span class="n">AddLogging</span><span class="p">(</span><span class="n">selfLogEnabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
 </code></pre></div>
 <p>Use this while diagnosing sink or configuration problems. Serilog self-log output bypasses the configured logger and may be noisy.</p>
-<h2 id="existing-logger-behavior">Existing logger behavior<a class="headerlink" href="#existing-logger-behavior" title="Permanent link">&para;</a></h2>
-<p>The feature checks the global <code>Log.Logger</code> type before configuration. If another bootstrap path already replaced <code>SilentLogger</code>, the devkit does not replace that logger, clear providers, create a level switch, or register the log-level commands.</p>
-<p>Configure one owner for the global logger. If the application creates a bootstrap logger before <code>AddLogging()</code>, keep the complete Serilog setup in that bootstrap path.</p>
+<h2 id="bootstrap-and-application-owned-loggers">Bootstrap and application-owned loggers<a class="headerlink" href="#bootstrap-and-application-owned-loggers" title="Permanent link">&para;</a></h2>
+<p>For early startup diagnostics, use a reloadable bootstrap logger:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">Serilog</span><span class="p">;</span>
+
+<span class="n">Log</span><span class="p">.</span><span class="n">Logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LoggerConfiguration</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Enrich</span><span class="p">.</span><span class="n">WithProperty</span><span class="p">(</span><span class="s">"Bootstrap"</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WriteTo</span><span class="p">.</span><span class="n">Console</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">CreateBootstrapLogger</span><span class="p">();</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DevKitWebApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddConfiguration</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddLogging</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
+</code></pre></div>
+<p>Events before DI initialization have no canonical node or run properties. The <code>Bootstrap</code> flag makes that limitation explicit. Final host initialization replaces the bootstrap pipeline and adds the configured identity. Configure final sinks through appsettings or the existing custom-action overload. This follows <a href="https://github.com/serilog/serilog-aspnetcore#two-stage-initialization">Serilog's two-stage initialization</a>.</p>
+<p>If startup events also need canonical identity, create one <code>NodeIdentityProvider</code> from completed configuration, register that same instance as <code>INodeIdentityProvider</code>, and pass it to the enricher. Do not construct a second provider from an independently derived machine name.</p>
+<p>An application-owned final logger created with <code>CreateLogger()</code> remains unchanged by DevKit setup. Its owner must configure the enricher using that same registered provider:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">BridgingIT.DevKit.Common</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Extensions.DependencyInjection</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Serilog</span><span class="p">;</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">identities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NodeIdentityProvider</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">NodeIdentityOptions</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ledger-api-a"</span>
+<span class="p">});</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="o">&lt;</span><span class="n">INodeIdentityProvider</span><span class="o">&gt;</span><span class="p">(</span><span class="n">identities</span><span class="p">);</span>
+
+<span class="n">Log</span><span class="p">.</span><span class="n">Logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LoggerConfiguration</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Enrich</span><span class="p">.</span><span class="n">FromLogContext</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Enrich</span><span class="p">.</span><span class="n">WithNodeIdentity</span><span class="p">(</span><span class="n">identities</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WriteTo</span><span class="p">.</span><span class="n">Console</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">CreateLogger</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddSerilog</span><span class="p">(</span><span class="n">Log</span><span class="p">.</span><span class="n">Logger</span><span class="p">,</span><span class="w"> </span><span class="n">dispose</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</code></pre></div>
+<p>The DevKit does not clear providers or register runtime log-level commands for an application-owned final logger. Use one owner for the global logger. <code>WithNodeIdentity(...)</code> is the Serilog enrichment extension for that existing pipeline, rather than a separate host registration API.</p>
 <h2 id="dashboard-log-inspection"><span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>Dashboard</span> log inspection<a class="headerlink" href="#dashboard-log-inspection" title="Permanent link">&para;</a></h2>
 <p>With a persistence sink, <code>ILogEntryService</code> and the <a href="../features-presentation-dashboard/"><span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>Dashboard</span></a> registered, inspect Logs, <span class="bdk-feature-name" data-feature-name="errors"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="errors" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 14 25H2L16 3Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12v7M16 23v1" /></g></svg></span>Errors</span> and Logs Stream without accessing the sink's database schema. The <a href="../features-log-entries/#dashboard-guide"><span class="bdk-feature-name" data-feature-name="log-entries"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="log-entries" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3H7a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V11L19 3Z M19 3v8h8" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h12M10 20h12M10 25h7" /></g></svg></span>Log</span> Entries <span class="bdk-feature-name" data-feature-name="dashboard"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="dashboard" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 10h26M11 10v19" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 23v-5M21 23v-9M26 23v-3" /></g></svg></span>dashboard</span> guide</a> shows searchable log rows, related-error context and the live terminal, with screenshots of each page.</p>
+<h2 id="indexed-incident-filters">Indexed incident filters<a class="headerlink" href="#indexed-incident-filters" title="Permanent link">&para;</a></h2>
+<p>The SQL Server log reader can select a logical node and an optional process run before paging. Existing log tables remain usable without this option. An older row with no identity remains visible in unscoped searches. A node filter excludes that row.</p>
+<ol>
+<li>Set <code>@schema</code> in <a href="https://github.com/bridgingIT/bITdevKit/blob/main/src/Infrastructure.EntityFramework.SqlServer/Logging/EnableIncidentFilters.sql">EnableIncidentFilters.sql</a> to the existing log schema. Run the script against the log database during a planned maintenance window. It adds two nullable columns and two indexes. Creating the indexes can take locks on a busy table. Repeating the script checks the schema again.</li>
+<li>Keep the DevKit node enricher active. Append the following entries to the SQL sink's <code>columnOptionsSection.additionalColumns</code> array. Preserve all other column mappings.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"ColumnName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NodeId"</span><span class="p">,</span><span class="w"> </span><span class="nt">"PropertyName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NodeId"</span><span class="p">,</span><span class="w"> </span><span class="nt">"DataType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NVarChar"</span><span class="p">,</span><span class="w"> </span><span class="nt">"DataLength"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="nt">"AllowNull"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"ColumnName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RunId"</span><span class="p">,</span><span class="w"> </span><span class="nt">"PropertyName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RunId"</span><span class="p">,</span><span class="w"> </span><span class="nt">"DataType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Char"</span><span class="p">,</span><span class="w"> </span><span class="nt">"DataLength"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="nt">"AllowNull"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<ol>
+<li>Enable filtering on the existing reader registration. Here <code>AuditContext</code> implements <code>ILoggingContext</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddLogEntryServices</span><span class="o">&lt;</span><span class="n">AuditContext</span><span class="o">&gt;</span><span class="p">().</span><span class="n">WithIncidentFilters</span><span class="p">();</span>
+</code></pre></div>
+<ol>
+<li>Emit one event on <code>worker_a</code>. Check that the row contains the exact <code>NodeId</code> and 32 lowercase hexadecimal digits for <code>RunId</code>. Open <strong>Logs</strong> with the corresponding UTC bounds and <code>nodeId=worker_a</code>. Verify that the event appears. Change <code>nodeId</code> to another node and repeat. The event should disappear. Check <strong><span class="bdk-feature-name" data-feature-name="errors"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="errors" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 14 25H2L16 3Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12v7M16 23v1" /></g></svg></span>Errors</span></strong> with an Error-level event.</li>
+</ol>
+<p>Incident links use <code>from</code>, <code>to</code> and <code>incident=true</code>. The upper bound is exclusive. Logs select all levels and <span class="bdk-feature-name" data-feature-name="errors"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="errors" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 14 25H2L16 3Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12v7M16 23v1" /></g></svg></span>Errors</span> select Error and above. Ordinary date-only log searches keep their inclusive end. A direct scoped request fails closed when the provider cannot verify the indexes.</p>
+<p>To roll back, remove <code>WithIncidentFilters()</code>, then remove the two additional sink mappings. Leaving the nullable columns and indexes in place keeps older application instances compatible. Remove them separately only when no writer or reader needs them.</p>
 <h2 id="related-documentation">Related documentation<a class="headerlink" href="#related-documentation" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../features-presentation/"><span class="bdk-feature-name" data-feature-name="host"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="host" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="26" rx="2" /><path d="M3 11h26" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h12M16 14v12" /></g></svg></span>Presentation</span> Host</a> covers devkit builder composition.</li>

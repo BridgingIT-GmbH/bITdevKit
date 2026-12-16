@@ -267,13 +267,13 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RuntimeProfilingNodeOutcome(string NodeKey, RuntimeProfilingDeliveryOutcome Outcome, string Detail = null, TimeSpan? Duration = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public RuntimeProfilingNodeOutcome(string RunKey, RuntimeProfilingDeliveryOutcome Outcome, string Detail = null, TimeSpan? Duration = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>NodeKey</code> <span class="xref">string</span></dt>
-    <dd><p>The public profiling node key.</p>
+    <dt><code>RunKey</code> <span class="xref">string</span></dt>
+    <dd><p>The complete public profiling run key.</p>
 </dd>
     <dt><code>Outcome</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingDeliveryOutcome.html">RuntimeProfilingDeliveryOutcome</a></dt>
     <dd><p>The immediate Broadcast delivery outcome.</p>
@@ -368,38 +368,6 @@
 
 
 
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_NodeKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.NodeKey*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_NodeKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.NodeKey">
-    <span dir="auto">NodeKey</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>The public profiling node key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_Outcome_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.Outcome*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_Outcome" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.Outcome">
@@ -432,6 +400,38 @@
 
 
 
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_RunKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingNodeOutcome_RunKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingNodeOutcome.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The complete public profiling run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -447,12 +447,12 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Deconstruct(out string NodeKey, out RuntimeProfilingDeliveryOutcome Outcome, out string Detail, out TimeSpan? Duration)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string RunKey, out RuntimeProfilingDeliveryOutcome Outcome, out string Detail, out TimeSpan? Duration)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>NodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>RunKey</code> <span class="xref">string</span></dt>
     <dd></dd>
     <dt><code>Outcome</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingDeliveryOutcome.html">RuntimeProfilingDeliveryOutcome</a></dt>
     <dd></dd>

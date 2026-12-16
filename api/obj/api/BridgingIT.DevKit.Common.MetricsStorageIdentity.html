@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsStorageIdentity | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsStorageIdentity | bITdevKit API Reference ">
+      
+      <meta name="description" content="Creates stable identities and validates bounded query envelopes.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsStorageIdentity" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity" class="text-break">
+    <span dir="auto">Class MetricsStorageIdentity</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Creates stable identities and validates bounded query envelopes.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class MetricsStorageIdentity</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsStorageIdentity</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_examples">Examples</h2>
+  <pre><code class="lang-csharp">var key = MetricsStorageIdentity.Hash("documents", "orders");</code></pre>
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_GlobalStateId_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.GlobalStateId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_GlobalStateId" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.GlobalStateId">
+    <span dir="auto">GlobalStateId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the application-wide clear and schema row key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GlobalStateId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_GlobalStateId_examples">Examples</h4>
+  <pre><code class="lang-csharp">var global = await provider.ReadStateAsync(MetricsStorageIdentity.GlobalStateId, token);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Binding_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.Binding*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Binding_System_Int64_System_String_System_Nullable_System_Int64__System_Nullable_System_Int64__" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.Binding(System.Int64,System.String,System.Nullable{System.Int64},System.Nullable{System.Int64})">
+    <span dir="auto">Binding(long, string, long?, long?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a portable exact query binding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Binding(long generation, string selector, long? from = null, long? to = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>generation</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>selector</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>from</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+    <dt><code>to</code> <span class="xref">long</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Binding_System_Int64_System_String_System_Nullable_System_Int64__System_Nullable_System_Int64___examples">Examples</h4>
+  <pre><code class="lang-csharp">var binding = MetricsStorageIdentity.Binding(generation, source);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointBinding_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointBinding*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointBinding_BridgingIT_DevKit_Common_MetricsCheckpointQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointBinding(BridgingIT.DevKit.Common.MetricsCheckpointQuery)">
+    <span dir="auto">CheckpointBinding(MetricsCheckpointQuery)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binds a checkpoint page to its complete ownership selection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string CheckpointBinding(MetricsCheckpointQuery query)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsCheckpointQuery.html">MetricsCheckpointQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointBinding_BridgingIT_DevKit_Common_MetricsCheckpointQuery__examples">Examples</h4>
+  <pre><code class="lang-csharp">var binding = MetricsStorageIdentity.CheckpointBinding(query);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointId_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointId_System_Int64_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointId(System.Int64,System.String)">
+    <span dir="auto">CheckpointId(long, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the single checkpoint identity for a stream and generation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string CheckpointId(long generation, string stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>generation</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>stream</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointId_System_Int64_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = MetricsStorageIdentity.CheckpointId(generation, stream);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelector_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointSelector*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelector_BridgingIT_DevKit_Common_MetricsCheckpointQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointSelector(BridgingIT.DevKit.Common.MetricsCheckpointQuery)">
+    <span dir="auto">CheckpointSelector(MetricsCheckpointQuery)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the most selective checkpoint index category without mixing resource and node owners.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string CheckpointSelector(MetricsCheckpointQuery query)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsCheckpointQuery.html">MetricsCheckpointQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelector_BridgingIT_DevKit_Common_MetricsCheckpointQuery__examples">Examples</h4>
+  <pre><code class="lang-csharp">var selector = MetricsStorageIdentity.CheckpointSelector(query);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelectors_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointSelectors*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelectors_BridgingIT_DevKit_Common_MetricsStorageRecord_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.CheckpointSelectors(BridgingIT.DevKit.Common.MetricsStorageRecord)">
+    <span dir="auto">CheckpointSelectors(MetricsStorageRecord)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enumerates the fixed number of checkpoint index entries for one owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; CheckpointSelectors(MetricsStorageRecord record)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IEnumerable</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_CheckpointSelectors_BridgingIT_DevKit_Common_MetricsStorageRecord__examples">Examples</h4>
+  <pre><code class="lang-csharp">foreach (var key in MetricsStorageIdentity.CheckpointSelectors(record)) AddIndex(key);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeCursor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.DecodeCursor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeCursor_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.DecodeCursor(System.String,System.String)">
+    <span dir="auto">DecodeCursor(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decodes a cursor only for its original exact query and generation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsStorageCursor DecodeCursor(string value, string binding)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>binding</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCursor.html">MetricsStorageCursor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeCursor_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var cursor = MetricsStorageIdentity.DecodeCursor(value, binding);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeStateCursor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.DecodeStateCursor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeStateCursor_BridgingIT_DevKit_Common_MetricsStateQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.DecodeStateCursor(BridgingIT.DevKit.Common.MetricsStateQuery)">
+    <span dir="auto">DecodeStateCursor(MetricsStateQuery)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates an opaque metadata cursor before seeking an index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MetricsStateCursor DecodeStateCursor(MetricsStateQuery query)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStateCursor.html">MetricsStateCursor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_DecodeStateCursor_BridgingIT_DevKit_Common_MetricsStateQuery__examples">Examples</h4>
+  <pre><code class="lang-csharp">var cursor = MetricsStorageIdentity.DecodeStateCursor(query);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeCursor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.EncodeCursor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeCursor_System_String_BridgingIT_DevKit_Common_MetricsStorageRecord_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.EncodeCursor(System.String,BridgingIT.DevKit.Common.MetricsStorageRecord)">
+    <span dir="auto">EncodeCursor(string, MetricsStorageRecord)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encodes a query-bound continuation without provider objects.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string EncodeCursor(string binding, MetricsStorageRecord record)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>binding</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeCursor_System_String_BridgingIT_DevKit_Common_MetricsStorageRecord__examples">Examples</h4>
+  <pre><code class="lang-csharp">var cursor = MetricsStorageIdentity.EncodeCursor(binding, record);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeStateCursor_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.EncodeStateCursor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeStateCursor_BridgingIT_DevKit_Common_MetricsStateQuery_BridgingIT_DevKit_Common_MetricsStorageState_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.EncodeStateCursor(BridgingIT.DevKit.Common.MetricsStateQuery,BridgingIT.DevKit.Common.MetricsStorageState)">
+    <span dir="auto">EncodeStateCursor(MetricsStateQuery, MetricsStorageState)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Encodes one bounded metadata continuation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string EncodeStateCursor(MetricsStateQuery query, MetricsStorageState row)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+    <dd></dd>
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_EncodeStateCursor_BridgingIT_DevKit_Common_MetricsStateQuery_BridgingIT_DevKit_Common_MetricsStorageState__examples">Examples</h4>
+  <pre><code class="lang-csharp">var cursor = MetricsStorageIdentity.EncodeStateCursor(query, row);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Hash_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.Hash*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Hash_System_String___" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.Hash(System.String[])">
+    <span dir="auto">Hash(params string[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hashes invariant length-prefixed components without exposing source values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string Hash(params string[] values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>values</code> <span class="xref">string</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_Hash_System_String____examples">Examples</h4>
+  <pre><code class="lang-csharp">var stream = MetricsStorageIdentity.Hash(source, feature, scope);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsKey_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsKey_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsKey(System.String)">
+    <span dir="auto">IsKey(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks a canonical SHA-256 hexadecimal identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsKey(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsKey_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var valid = MetricsStorageIdentity.IsKey(stream);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValid_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValid*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValid_BridgingIT_DevKit_Common_MetricsStorageRecord_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValid(BridgingIT.DevKit.Common.MetricsStorageRecord,BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">IsValid(MetricsStorageRecord, MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks an immutable envelope before queue admission or a provider transaction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsValid(MetricsStorageRecord record, MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValid_BridgingIT_DevKit_Common_MetricsStorageRecord_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var valid = MetricsStorageIdentity.IsValid(record, options);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidQuery*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_BridgingIT_DevKit_Common_MetricsCheckpointQuery_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidQuery(BridgingIT.DevKit.Common.MetricsCheckpointQuery,BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">IsValidQuery(MetricsCheckpointQuery, MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates complete checkpoint selectors before choosing an index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsValidQuery(MetricsCheckpointQuery query, MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsCheckpointQuery.html">MetricsCheckpointQuery</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_BridgingIT_DevKit_Common_MetricsCheckpointQuery_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (!MetricsStorageIdentity.IsValidQuery(query, options)) return Result.Failure("invalid-query");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidQuery*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_BridgingIT_DevKit_Common_MetricsStateQuery_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidQuery(BridgingIT.DevKit.Common.MetricsStateQuery,BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">IsValidQuery(MetricsStateQuery, MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates a bounded metadata catalog query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsValidQuery(MetricsStateQuery query, MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidQuery_BridgingIT_DevKit_Common_MetricsStateQuery_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var valid = MetricsStorageIdentity.IsValidQuery(query, options);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidState_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidState*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidState_BridgingIT_DevKit_Common_MetricsStorageState_BridgingIT_DevKit_Common_MetricsStorageOptions_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.IsValidState(BridgingIT.DevKit.Common.MetricsStorageState,BridgingIT.DevKit.Common.MetricsStorageOptions)">
+    <span dir="auto">IsValidState(MetricsStorageState, MetricsStorageOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates an immutable coordination row without querying measurement data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsValidState(MetricsStorageState row, MetricsStorageOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>row</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_IsValidState_BridgingIT_DevKit_Common_MetricsStorageState_BridgingIT_DevKit_Common_MetricsStorageOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var valid = MetricsStorageIdentity.IsValidState(next, options);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_OwnedStream_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.OwnedStream*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_OwnedStream_System_String_BridgingIT_DevKit_Common_MetricsOwner_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.OwnedStream(System.String,BridgingIT.DevKit.Common.MetricsOwner)">
+    <span dir="auto">OwnedStream(string, MetricsOwner)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Separates owner contributions while continuing a resource stream across collectors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string OwnedStream(string stream, MetricsOwner owner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>owner</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsOwner.html">MetricsOwner</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_OwnedStream_System_String_BridgingIT_DevKit_Common_MetricsOwner__examples">Examples</h4>
+  <pre><code class="lang-csharp">var stream = MetricsStorageIdentity.OwnedStream(rawStream, owner);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_ResourceStateId_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.ResourceStateId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_ResourceStateId_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.ResourceStateId(System.String)">
+    <span dir="auto">ResourceStateId(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identifies one shared physical resource independently of its collector.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ResourceStateId(string resourceId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_ResourceStateId_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = MetricsStorageIdentity.ResourceStateId(resource);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_RunStateId_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.RunStateId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_RunStateId_System_Guid_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.RunStateId(System.Guid)">
+    <span dir="auto">RunStateId(Guid)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Identifies one independent process writer without using a singleton fence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string RunStateId(Guid runId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>runId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_RunStateId_System_Guid__examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = MetricsStorageIdentity.RunStateId(current.RunId);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_StateBinding_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.StateBinding*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_StateBinding_BridgingIT_DevKit_Common_MetricsStateQuery_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.StateBinding(BridgingIT.DevKit.Common.MetricsStateQuery)">
+    <span dir="auto">StateBinding(MetricsStateQuery)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binds a metadata continuation to its exact catalog filters.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string StateBinding(MetricsStateQuery query)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_StateBinding_BridgingIT_DevKit_Common_MetricsStateQuery__examples">Examples</h4>
+  <pre><code class="lang-csharp">var binding = MetricsStorageIdentity.StateBinding(query);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryId_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.SummaryId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryId_BridgingIT_DevKit_Common_MetricsStorageRecord_System_String_System_Int64_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.SummaryId(BridgingIT.DevKit.Common.MetricsStorageRecord,System.String,System.Int64)">
+    <span dir="auto">SummaryId(MetricsStorageRecord, string, long)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Keeps retries idempotent and isolates independent collector epochs within the same bucket.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string SummaryId(MetricsStorageRecord record, string stream, long start)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>record</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+    <dd></dd>
+    <dt><code>stream</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>start</code> <span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryId_BridgingIT_DevKit_Common_MetricsStorageRecord_System_String_System_Int64__examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = MetricsStorageIdentity.SummaryId(record, minuteKey, start);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryStreamKey_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.SummaryStreamKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryStreamKey_System_String_System_Int32_" data-uid="BridgingIT.DevKit.Common.MetricsStorageIdentity.SummaryStreamKey(System.String,System.Int32)">
+    <span dir="auto">SummaryStreamKey(string, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Derives the seek key of an aligned summary tier from the already owned stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string SummaryStreamKey(string stream, int seconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>seconds</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsStorageIdentity_SummaryStreamKey_System_String_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">var minuteKey = MetricsStorageIdentity.SummaryStreamKey(stream, 60);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

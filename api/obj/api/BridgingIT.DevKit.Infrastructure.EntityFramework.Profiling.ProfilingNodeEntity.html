@@ -426,7 +426,7 @@ public Guid Id { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Required]
-[MaxLength(8)]
+[MaxLength(32)]
 public string Key { get; set; }</code></pre>
   </div>
 
@@ -441,6 +441,42 @@ public string Key { get; set; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_ProfilingNodeEntity_NodeId_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.ProfilingNodeEntity.NodeId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_ProfilingNodeEntity_NodeId" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.ProfilingNodeEntity.NodeId">
+    <span dir="auto">NodeId</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the stable logical node identity for this process run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[MaxLength(128)]
+public string NodeId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_ProfilingNodeEntity_NodeId_examples">Examples</h4>
+  <pre><code class="lang-csharp">entity.NodeId = "worker_a";</code></pre>
 
 
 

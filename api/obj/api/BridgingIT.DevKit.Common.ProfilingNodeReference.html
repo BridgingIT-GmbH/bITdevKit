@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ProfilingNodeReference | bITdevKit API Reference ">
       
-      <meta name="description" content="References one node through its public key.">
+      <meta name="description" content="References one process run through its complete public key.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -100,7 +100,7 @@
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Abstractions.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>References one node through its public key.</p>
+  <div class="markdown summary"><p>References one process run through its complete public key.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -246,7 +246,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Common_ProfilingNodeReference_examples">Examples</h2>
-  <pre><code class="lang-csharp">var reference = new ProfilingNodeReference("e5f6g7h8");</code></pre>
+  <pre><code class="lang-csharp">var reference = new ProfilingNodeReference("a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4");</code></pre>
 
 
 
@@ -262,7 +262,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>References one node through its public key.</p>
+  <div class="markdown level1 summary"><p>References one process run through its complete public key.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -273,7 +273,7 @@
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>Key</code> <span class="xref">string</span></dt>
-    <dd><p>The eight-character node key.</p>
+    <dd><p>The complete 32-character process-run key.</p>
 </dd>
   </dl>
 
@@ -284,7 +284,7 @@
 
 
   <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingNodeReference__ctor_System_String__examples">Examples</h4>
-  <pre><code class="lang-csharp">var reference = new ProfilingNodeReference("e5f6g7h8");</code></pre>
+  <pre><code class="lang-csharp">var reference = new ProfilingNodeReference("a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4");</code></pre>
 
 
 
@@ -302,7 +302,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>The eight-character node key.</p>
+  <div class="markdown level1 summary"><p>The complete 32-character process-run key.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

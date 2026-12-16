@@ -245,6 +245,9 @@
   </dd></dl>
 
 
+  <h2 id="BridgingIT_DevKit_Application_Storage_FileStorageBuilderContext_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddFileStorage().WithUsageCollection(usage =&gt; usage.Enabled(true));</code></pre>
+
 
 
 
@@ -278,6 +281,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageBuilderContext__ctor_Microsoft_Extensions_DependencyInjection_IServiceCollection__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddFileStorage().WithUsageCollection(usage =&gt; usage.Enabled(true));</code></pre>
 
 
 
@@ -314,6 +320,50 @@
   </dl>
 
 
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Application_Storage_FileStorageBuilderContext_WithUsageCollection_" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageBuilderContext.WithUsageCollection*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Storage_FileStorageBuilderContext_WithUsageCollection_System_Action_BridgingIT_DevKit_Application_Storage_StorageUsageCollectionOptionsBuilder__" data-uid="BridgingIT.DevKit.Application.Storage.FileStorageBuilderContext.WithUsageCollection(System.Action{BridgingIT.DevKit.Application.Storage.StorageUsageCollectionOptionsBuilder})">
+    <span dir="auto">WithUsageCollection(Action&lt;StorageUsageCollectionOptionsBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures File Storage collection independently of ordinary file operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FileStorageBuilderContext WithUsageCollection(Action&lt;StorageUsageCollectionOptionsBuilder&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionOptionsBuilder.html">StorageUsageCollectionOptionsBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageBuilderContext.html">FileStorageBuilderContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Storage_FileStorageBuilderContext_WithUsageCollection_System_Action_BridgingIT_DevKit_Application_Storage_StorageUsageCollectionOptionsBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">builder.WithUsageCollection(usage =&gt; usage.Interval(TimeSpan.FromMinutes(5)));</code></pre>
 
 
 

@@ -496,6 +496,11 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStorageUsageCollectionService.html">BlobStorageUsageCollectionService</a></dt>
+      <dd><p>Collects blobs usage independently of retention maintenance.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStoreClient.html">BlobStoreClient</a></dt>
       <dd><p>Validates provider-neutral blob operations before invoking the configured behavior pipeline.</p>
 </dd>
@@ -528,6 +533,11 @@ travels through the complete client behavior pipeline on its own.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStoreConflictError.html">BlobStoreConflictError</a></dt>
       <dd><p>Represents a blob operation conflict.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.BlobStoredModelMapper.html">BlobStoredModelMapper</a></dt>
+      <dd><p>Maps detached blob metadata across the client/provider boundary.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1096,6 +1106,11 @@ travels through the complete client behavior pipeline on its own.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStorageUsageCollectionService.html">DocumentStorageUsageCollectionService</a></dt>
+      <dd><p>Collects documents usage independently of retention maintenance.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.DocumentStoreCache.html">DocumentStoreCache</a></dt>
       <dd><p>Implements <span class="xref">Microsoft.Extensions.Caching.Distributed.IDistributedCache</span> by storing cache entries as documents.</p>
 </dd>
@@ -1327,6 +1342,11 @@ Captures the outcome (success/failure) and additional details for storage and au
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageOptions.html">FileStorageOptions</a></dt>
+      <dd><p>Configures File Storage usage independently of file operations and monitoring.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStoragePermalinkBehavior.html">FileStoragePermalinkBehavior</a></dt>
       <dd><p>Adds asynchronous permalink tracking to one configured File Storage provider.</p>
 </dd>
@@ -1359,6 +1379,21 @@ Captures the outcome (success/failure) and additional details for storage and au
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageProviderTreeExtensions.html">FileStorageProviderTreeExtensions</a></dt>
       <dd><p>Represents file storage provider tree extensions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageUsageCollectionService.html">FileStorageUsageCollectionService</a></dt>
+      <dd><p>Collects File Storage usage after host startup without depending on Jobs or File Monitoring.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageUsageProviderSource.html">FileStorageUsageProviderSource</a></dt>
+      <dd><p>Initializes deferred file registration metadata once and retains optional usage adapters.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.FileStorageUsageRegistration.html">FileStorageUsageRegistration</a></dt>
+      <dd><p>Describes a named file provider without constructing its decorated item provider.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1712,6 +1747,106 @@ Uses structured logging with TypedLogger for consistent formatting, similar to R
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageRetentionOptions.html">StorageRetentionOptions</a></dt>
       <dd><p>Configures hosted storage-retention sweeping.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCapabilities.html">StorageUsageCapabilities</a></dt>
+      <dd><p>Describes measurements a provider can supply without fallback scans.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCapture.html">StorageUsageCapture</a></dt>
+      <dd><p>Contains the catalog result and bounded sample of one provider attempt.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageClientBinding.html">StorageUsageClientBinding</a></dt>
+      <dd><p>Connects a registered client alias to a physical namespace.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionBackgroundService.html">StorageUsageCollectionBackgroundService</a></dt>
+      <dd><p>Schedules independent usage cycles after host startup without a job scheduler.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionCoordinator.html">StorageUsageCollectionCoordinator</a></dt>
+      <dd><p>Serializes diagnostics per database and isolates individual provider failures.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionError.html">StorageUsageCollectionError</a></dt>
+      <dd><p>Reports a safe collection failure code without exposing backend connection details.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionOptions.html">StorageUsageCollectionOptions</a></dt>
+      <dd><p>Configures bounded usage collection independently of item operations and retention.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageCollectionOptionsBuilder.html">StorageUsageCollectionOptionsBuilder</a></dt>
+      <dd><p>Configures usage collection through the storage feature's fluent builder.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageEstimator.html">StorageUsageEstimator</a></dt>
+      <dd><p>Estimates usage from a complete bounded sample and an independent catalog row estimate.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageHistoryQuery.html">StorageUsageHistoryQuery</a></dt>
+      <dd><p>Selects bounded cached history without database work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageMetricsPublisher.html">StorageUsageMetricsPublisher</a></dt>
+      <dd><p>Exports fixed registered summaries from cache without provider access.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageObservation.html">StorageUsageObservation</a></dt>
+      <dd><p>Contains one nullable value and its original capture time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsagePhysicalSize.html">StorageUsagePhysicalSize</a></dt>
+      <dd><p>Contains provider-reported feature allocation grouped without duplicate objects.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageProviderDescriptor.html">StorageUsageProviderDescriptor</a></dt>
+      <dd><p>Describes safe optional diagnostics for a physical feature store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageSample.html">StorageUsageSample</a></dt>
+      <dd><p>Contains only the scalar metadata needed for sampling.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageScopeSnapshot.html">StorageUsageScopeSnapshot</a></dt>
+      <dd><p>Contains a scope estimate without downloading the stored content.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageServiceCollectionExtensions.html">StorageUsageServiceCollectionExtensions</a></dt>
+      <dd><p>Registers shared process-local usage state without requiring presentation services.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageSnapshot.html">StorageUsageSnapshot</a></dt>
+      <dd><p>Contains immutable process-local usage observations for a feature or physical store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageSnapshotService.html">StorageUsageSnapshotService</a></dt>
+      <dd><p>Retains bounded, immutable, process-local observations independently of metrics export.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageSnapshotService.HistorySelector.html">StorageUsageSnapshotService.HistorySelector</a></dt>
+      <dd><p>Restricts durable usage reads to the selected physical stores and exact recorded scope.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2069,6 +2204,26 @@ Behaviors execute before and after processing, providing features like logging o
       <dd><p>Defines persistence operations used by the Storage Permalink Registry.</p>
 </dd>
     </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IStorageUsageProvider.html">IStorageUsageProvider</a></dt>
+      <dd><p>Supplies provider-owned read-only catalog observations and bounded metadata samples.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IStorageUsageProviderSource.html">IStorageUsageProviderSource</a></dt>
+      <dd><p>Supplies optional adapters discovered from a feature's deferred registration catalog.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IStorageUsageSnapshotService.html">IStorageUsageSnapshotService</a></dt>
+      <dd><p>Reads immutable, process-local usage views without performing database work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.IStorageUsageSnapshotWriter.html">IStorageUsageSnapshotWriter</a></dt>
+      <dd><p>Publishes completed observations independently of the read facade.</p>
+</dd>
+    </dl>
     <h3 id="enums">
 Enums
 </h3>
@@ -2137,6 +2292,26 @@ Used by processors to determine the nature of the change (e.g., Added, Changed, 
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageResourceKind.html">StorageResourceKind</a></dt>
       <dd><p>Identifies a storage resource that can be reached through a permalink.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageFeature.html">StorageUsageFeature</a></dt>
+      <dd><p>Identifies the storage feature measured by a snapshot.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageQuality.html">StorageUsageQuality</a></dt>
+      <dd><p>Describes the source quality of one observed number.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageScopeKind.html">StorageUsageScopeKind</a></dt>
+      <dd><p>Identifies an aggregation boundary without using item identifiers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageState.html">StorageUsageState</a></dt>
+      <dd><p>Describes availability separately from a measurement's numeric quality.</p>
 </dd>
     </dl>
 

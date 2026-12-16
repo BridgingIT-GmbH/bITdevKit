@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetricsResourceCoordinator | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetricsResourceCoordinator | bITdevKit API Reference ">
+      
+      <meta name="description" content="Retains immutable resource authority and renews it from the existing capture worker.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator" class="text-break">
+    <span dir="auto">Class MetricsResourceCoordinator</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Retains immutable resource authority and renews it from the existing capture worker.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetricsResourceCoordinator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">MetricsResourceCoordinator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_examples">Examples</h2>
+  <pre><code class="lang-csharp">var authority = await resources.AcquireAsync(resourceId, "documentstorage", token);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator__ctor_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator__ctor_BridgingIT_DevKit_Common_MetricsStorageCoordinator_BridgingIT_DevKit_Common_MetricsStorageProtocol_BridgingIT_DevKit_Common_IMetricsStorageProvider_BridgingIT_DevKit_Common_INodeIdentityProvider_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_BridgingIT_DevKit_Common_MetricsHealthRegistry_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.#ctor(BridgingIT.DevKit.Common.MetricsStorageCoordinator,BridgingIT.DevKit.Common.MetricsStorageProtocol,BridgingIT.DevKit.Common.IMetricsStorageProvider,BridgingIT.DevKit.Common.INodeIdentityProvider,BridgingIT.DevKit.Common.IMetricsControl,BridgingIT.DevKit.Common.MetricsStorageOptions,System.TimeProvider,BridgingIT.DevKit.Common.MetricsHealthRegistry)">
+    <span dir="auto">MetricsResourceCoordinator(MetricsStorageCoordinator, MetricsStorageProtocol, IMetricsStorageProvider, INodeIdentityProvider, IMetricsControl, MetricsStorageOptions, TimeProvider, MetricsHealthRegistry)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retains immutable resource authority and renews it from the existing capture worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsResourceCoordinator(MetricsStorageCoordinator storage, MetricsStorageProtocol protocol, IMetricsStorageProvider provider, INodeIdentityProvider identity, IMetricsControl control, MetricsStorageOptions options, TimeProvider timeProvider = null, MetricsHealthRegistry health = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>storage</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCoordinator.html">MetricsStorageCoordinator</a></dt>
+    <dd><p>The admitted local writer.</p>
+</dd>
+    <dt><code>protocol</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageProtocol.html">MetricsStorageProtocol</a></dt>
+    <dd><p>The configured provider's coordination protocol.</p>
+</dd>
+    <dt><code>provider</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageProvider.html">IMetricsStorageProvider</a></dt>
+    <dd><p>The configured state store.</p>
+</dd>
+    <dt><code>identity</code> <a class="xref" href="BridgingIT.DevKit.Common.INodeIdentityProvider.html">INodeIdentityProvider</a></dt>
+    <dd><p>The cached process descriptor.</p>
+</dd>
+    <dt><code>control</code> <a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+    <dd><p>The local admission controls.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd><p>Lease and bounded request policies.</p>
+</dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd><p>The monotonic lease clock.</p>
+</dd>
+    <dt><code>health</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthRegistry.html">MetricsHealthRegistry</a></dt>
+    <dd><p>Optional process-local collector evidence.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator__ctor_BridgingIT_DevKit_Common_MetricsStorageCoordinator_BridgingIT_DevKit_Common_MetricsStorageProtocol_BridgingIT_DevKit_Common_IMetricsStorageProvider_BridgingIT_DevKit_Common_INodeIdentityProvider_BridgingIT_DevKit_Common_IMetricsControl_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_BridgingIT_DevKit_Common_MetricsHealthRegistry__examples">Examples</h4>
+  <pre><code class="lang-csharp">var authority = await resources.AcquireAsync(resourceId, "documentstorage", token);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_AcquireAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.AcquireAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_AcquireAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.AcquireAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">AcquireAsync(string, string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a bounded eligible resource and attempts to acquire or renew its lease.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;MetricsResourceAuthority&gt; AcquireAsync(string resourceId, string feature, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_AcquireAsync_System_String_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var authority = await resources.AcquireAsync(resourceId, "blobstorage", token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.CanRequestAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.CanRequestAsync(System.String,System.String,System.Threading.CancellationToken)">
+    <span dir="auto">CanRequestAsync(string, string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks an exact resource against the current generation and provider clock without a local collector.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;bool&gt;&gt; CanRequestAsync(string feature, string resourceId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd><p>The required lease feature.</p>
+</dd>
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd><p>The opaque resource key.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels the provider reads.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">bool</span>&gt;&gt;</dt>
+    <dd><p>False for an inactive lease. A control pause, invalid selection or provider failure returns a failed result.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_System_String_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var eligible = await resources.CanRequestAsync("database", resourceId, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.CanRequestAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.CanRequestAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">CanRequestAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks one indexed metadata candidate without requiring a previous measurement or a local worker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; CanRequestAsync(string feature, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_CanRequestAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var available = await resources.CanRequestAsync("documentstorage", token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetAuthority_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.GetAuthority*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetAuthority_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.GetAuthority(System.String)">
+    <span dir="auto">GetAuthority(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets cached current authority without provider access, including from Meter callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsResourceAuthority GetAuthority(string resourceId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetAuthority_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (resources.GetAuthority(resourceId) is { } authority) Export(authority);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetHealthReport_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.GetHealthReport*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetHealthReport_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.GetHealthReport(System.String)">
+    <span dir="auto">GetHealthReport(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns current evidence even during a local pause, without authorizing any producer work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHealthReport GetHealthReport(string resourceId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthReport.html">MetricsHealthReport</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_GetHealthReport_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var evidence = resources.GetHealthReport(resourceId);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.OnRequested*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_System_String_System_Func_System_Boolean__" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.OnRequested(System.String,System.Func{System.Boolean})">
+    <span dir="auto">OnRequested(string, Func&lt;bool&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a nonblocking callback which queues existing background collection on a pending request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnRequested(string feature, Func&lt;bool&gt; requested)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>requested</code> <span class="xref">Func</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_System_String_System_Func_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">resources.OnRequested("documentstorage", () =&gt; worker.RequestCollection());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.OnRequested*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_System_String_System_Func_System_String_System_Boolean__" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.OnRequested(System.String,System.Func{System.String,System.Boolean})">
+    <span dir="auto">OnRequested(string, Func&lt;string, bool&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Dispatches a pending marker to the local owner of its exact resource during renewal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnRequested(string feature, Func&lt;string, bool&gt; requested)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd><p>The owning feature.</p>
+</dd>
+    <dt><code>requested</code> <span class="xref">Func</span>&lt;<span class="xref">string</span>, <span class="xref">bool</span>&gt;</dt>
+    <dd><p>Queues the supplied resource without blocking. Return false to retry before expiry.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_OnRequested_System_String_System_Func_System_String_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">resources.OnRequested("database", resourceId =&gt; worker.TryQueue(resourceId));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Register_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.Register*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Register_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.Register(System.String,System.String)">
+    <span dir="auto">Register(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers eligibility without I/O; the capture worker subsequently attempts acquisition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Register(string resourceId, string feature)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Register_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">resources.Register(resourceId, "inventory");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_ReleaseAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.ReleaseAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_ReleaseAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.ReleaseAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ReleaseAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases cached collector authority within the caller's shutdown budget; paused storage performs no provider operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task ReleaseAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_ReleaseAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await resources.ReleaseAsync(stoppingToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RenewAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RenewAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RenewAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RenewAsync(System.Threading.CancellationToken)">
+    <span dir="auto">RenewAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Renews registered leases and dispatches coalesced requests without measuring feature tables.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task RenewAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RenewAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await resources.RenewAsync(stoppingToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Int64_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Int64,System.Threading.CancellationToken)">
+    <span dir="auto">RequestCollectionAsync(string, IReadOnlyList&lt;string&gt;, long, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues exact resource markers only if the selected generation is still current.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsResourceCollectionReceipt&gt;&gt; RequestCollectionAsync(string feature, IReadOnlyList&lt;string&gt; resourceIds, long generation, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd><p>The required lease feature.</p>
+</dd>
+    <dt><code>resourceIds</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>Opaque keys from the server-side selection.</p>
+</dd>
+    <dt><code>generation</code> <span class="xref">long</span></dt>
+    <dd><p>The catalog's clear boundary.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels publication of outstanding markers.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionReceipt.html">MetricsResourceCollectionReceipt</a>&gt;&gt;</dt>
+    <dd><p>The accepted and rejected targets, or failure if no marker was accepted.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Int64_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var queued = await resources.RequestCollectionAsync("database", [resourceId], page.Generation, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken)">
+    <span dir="auto">RequestCollectionAsync(string, IReadOnlyList&lt;string&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues finite markers for a bounded set of exact, active resources in the current generation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsResourceCollectionReceipt&gt;&gt; RequestCollectionAsync(string feature, IReadOnlyList&lt;string&gt; resourceIds, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd><p>The required lease feature.</p>
+</dd>
+    <dt><code>resourceIds</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd><p>Distinct opaque keys, bounded by the query series limit.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels publication of outstanding markers.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionReceipt.html">MetricsResourceCollectionReceipt</a>&gt;&gt;</dt>
+    <dd><p>The accepted and rejected targets, or failure if no marker was accepted.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var queued = await resources.RequestCollectionAsync("database", [resourceId], token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.RequestCollectionAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">RequestCollectionAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues provider-backed pending markers for a bounded feature resource page; never samples synchronously.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsResourceCollectionReceipt&gt;&gt; RequestCollectionAsync(string feature, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>feature</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionReceipt.html">MetricsResourceCollectionReceipt</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_RequestCollectionAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var request = await resources.RequestCollectionAsync("filestorage", token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Unregister_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.Unregister*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Unregister_System_String_" data-uid="BridgingIT.DevKit.Common.MetricsResourceCoordinator.Unregister(System.String)">
+    <span dir="auto">Unregister(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops renewing a provisional resource when its physical identity becomes known.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Unregister(string resourceId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resourceId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_MetricsResourceCoordinator_Unregister_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">resources.Unregister(provisionalId);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

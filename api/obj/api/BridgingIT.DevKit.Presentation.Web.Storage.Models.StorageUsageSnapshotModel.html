@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class StorageUsageSnapshotModel | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class StorageUsageSnapshotModel | bITdevKit API Reference ">
+      
+      <meta name="description" content="Contains a detached dashboard observation and its bounded cached history.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel" class="text-break">
+    <span dir="auto">Class StorageUsageSnapshotModel</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.html">Storage</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.html">Models</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.Storage.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Contains a detached dashboard observation and its bounded cached history.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record StorageUsageSnapshotModel</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">StorageUsageSnapshotModel</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_examples">Examples</h2>
+  <pre><code class="lang-csharp">var model = new StorageUsageSnapshotModel { Snapshot = snapshot };</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel__ctor" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.#ctor">
+    <span dir="auto">StorageUsageSnapshotModel()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StorageUsageSnapshotModel()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Clients_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Clients*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Clients" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Clients">
+    <span dir="auto">Clients</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets all registered client selectors, including clients outside the current selection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;StorageUsageClientBinding&gt; Clients { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageClientBinding.html">StorageUsageClientBinding</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Clients_examples">Examples</h4>
+  <pre><code class="lang-csharp">var clients = model.Clients;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_CollectionAvailable_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.CollectionAvailable*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_CollectionAvailable" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.CollectionAvailable">
+    <span dir="auto">CollectionAvailable</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the feature's background worker can accept a collection request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CollectionAvailable { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_CollectionAvailable_examples">Examples</h4>
+  <pre><code class="lang-csharp">var canCollect = model.CollectionAvailable;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Complete_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Complete*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Complete" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Complete">
+    <span dir="auto">Complete</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the requested view fit all configured query budgets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Complete { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Complete_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (!model.Complete) ShowPartial();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Coverage_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Coverage*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Coverage" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Coverage">
+    <span dir="auto">Coverage</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the effective range and coverage of the scoped history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsHistoryCoverage Coverage { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryCoverage.html">MetricsHistoryCoverage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Coverage_examples">Examples</h4>
+  <pre><code class="lang-csharp">var range = model.Coverage;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Fields_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Fields*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Fields" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Fields">
+    <span dir="auto">Fields</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets per-field pairs of UTC milliseconds and observed values for windowed requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, double?[][]&gt; Fields { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">double</span>?[][]&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Fields_examples">Examples</h4>
+  <pre><code class="lang-csharp">var items = model.Fields["itemCount"];</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_History_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.History*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_History" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.History">
+    <span dir="auto">History</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets bounded historical observations of the selected scope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;StorageUsageScopeSnapshot&gt; History { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageScopeSnapshot.html">StorageUsageScopeSnapshot</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_History_examples">Examples</h4>
+  <pre><code class="lang-csharp">var history = model.History;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Snapshot_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Snapshot*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Snapshot" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Snapshot">
+    <span dir="auto">Snapshot</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the selected cached measurements and availability.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StorageUsageSnapshot Snapshot { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Storage.StorageUsageSnapshot.html">StorageUsageSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Snapshot_examples">Examples</h4>
+  <pre><code class="lang-csharp">var snapshot = model.Snapshot;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Stale_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Stale*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Stale" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Stale">
+    <span dir="auto">Stale</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether cached data is shown because storage is paused or unavailable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Stale { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Stale_examples">Examples</h4>
+  <pre><code class="lang-csharp">var stale = model.Stale;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Status_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Status*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Status" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Status">
+    <span dir="auto">Status</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets durable read coverage status.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Status { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Status_examples">Examples</h4>
+  <pre><code class="lang-csharp">var status = model.Status;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Equals_BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Equals(BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel)">
+    <span dir="auto">Equals(StorageUsageSnapshotModel?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(StorageUsageSnapshotModel? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.html">StorageUsageSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_op_Equality_BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.op_Equality(BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel,BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel)">
+    <span dir="auto">operator ==(StorageUsageSnapshotModel?, StorageUsageSnapshotModel?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(StorageUsageSnapshotModel? left, StorageUsageSnapshotModel? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.html">StorageUsageSnapshotModel</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.html">StorageUsageSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_op_Inequality_BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_BridgingIT_DevKit_Presentation_Web_Storage_Models_StorageUsageSnapshotModel_" data-uid="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.op_Inequality(BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel,BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel)">
+    <span dir="auto">operator !=(StorageUsageSnapshotModel?, StorageUsageSnapshotModel?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(StorageUsageSnapshotModel? left, StorageUsageSnapshotModel? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.html">StorageUsageSnapshotModel</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Storage.Models.StorageUsageSnapshotModel.html">StorageUsageSnapshotModel</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

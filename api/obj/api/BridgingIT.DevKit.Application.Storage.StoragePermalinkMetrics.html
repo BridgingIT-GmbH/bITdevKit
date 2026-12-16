@@ -382,8 +382,8 @@
 
   <a id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordDownload_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordDownload*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordDownload_System_Int64_System_String_System_Nullable_BridgingIT_DevKit_Application_Storage_StorageResourceKind__" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordDownload(System.Int64,System.String,System.Nullable{BridgingIT.DevKit.Application.Storage.StorageResourceKind})">
-    <span dir="auto">RecordDownload(long, string, StorageResourceKind?)</span>
+  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordDownload_BridgingIT_DevKit_Common_MetricsTimestamp_System_String_System_Nullable_BridgingIT_DevKit_Application_Storage_StorageResourceKind__" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordDownload(BridgingIT.DevKit.Common.MetricsTimestamp,System.String,System.Nullable{BridgingIT.DevKit.Application.Storage.StorageResourceKind})">
+    <span dir="auto">RecordDownload(MetricsTimestamp, string, StorageResourceKind?)</span>
   
   </h3>
 
@@ -392,12 +392,12 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void RecordDownload(long started, string outcome, StorageResourceKind? kind = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public void RecordDownload(MetricsTimestamp started, string outcome, StorageResourceKind? kind = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>started</code> <span class="xref">long</span></dt>
+    <dt><code>started</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
     <dd></dd>
     <dt><code>outcome</code> <span class="xref">string</span></dt>
     <dd></dd>
@@ -418,8 +418,8 @@
 
   <a id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordOperation_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordOperation*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordOperation_System_String_System_Int64_BridgingIT_DevKit_Common_IResult_System_Nullable_BridgingIT_DevKit_Application_Storage_StorageResourceKind__System_String_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordOperation(System.String,System.Int64,BridgingIT.DevKit.Common.IResult,System.Nullable{BridgingIT.DevKit.Application.Storage.StorageResourceKind},System.String)">
-    <span dir="auto">RecordOperation(string, long, IResult, StorageResourceKind?, string)</span>
+  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordOperation_System_String_BridgingIT_DevKit_Common_MetricsTimestamp_BridgingIT_DevKit_Common_IResult_System_Nullable_BridgingIT_DevKit_Application_Storage_StorageResourceKind__System_String_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordOperation(System.String,BridgingIT.DevKit.Common.MetricsTimestamp,BridgingIT.DevKit.Common.IResult,System.Nullable{BridgingIT.DevKit.Application.Storage.StorageResourceKind},System.String)">
+    <span dir="auto">RecordOperation(string, MetricsTimestamp, IResult, StorageResourceKind?, string)</span>
   
   </h3>
 
@@ -428,14 +428,14 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void RecordOperation(string operation, long started, IResult result, StorageResourceKind? kind = null, string provider = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public void RecordOperation(string operation, MetricsTimestamp started, IResult result, StorageResourceKind? kind = null, string provider = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>operation</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>started</code> <span class="xref">long</span></dt>
+    <dt><code>started</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
     <dd></dd>
     <dt><code>result</code> <a class="xref" href="BridgingIT.DevKit.Common.IResult.html">IResult</a></dt>
     <dd></dd>
@@ -492,8 +492,8 @@
 
   <a id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordSync_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordSync*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordSync_BridgingIT_DevKit_Application_Storage_StorageResourceChangedNotification_System_String_System_Nullable_System_Int64__System_String_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordSync(BridgingIT.DevKit.Application.Storage.StorageResourceChangedNotification,System.String,System.Nullable{System.Int64},System.String)">
-    <span dir="auto">RecordSync(StorageResourceChangedNotification, string, long?, string)</span>
+  <h3 id="BridgingIT_DevKit_Application_Storage_StoragePermalinkMetrics_RecordSync_BridgingIT_DevKit_Application_Storage_StorageResourceChangedNotification_System_String_System_Nullable_BridgingIT_DevKit_Common_MetricsTimestamp__System_String_" data-uid="BridgingIT.DevKit.Application.Storage.StoragePermalinkMetrics.RecordSync(BridgingIT.DevKit.Application.Storage.StorageResourceChangedNotification,System.String,System.Nullable{BridgingIT.DevKit.Common.MetricsTimestamp},System.String)">
+    <span dir="auto">RecordSync(StorageResourceChangedNotification, string, MetricsTimestamp?, string)</span>
   
   </h3>
 
@@ -502,7 +502,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void RecordSync(StorageResourceChangedNotification notification, string outcome, long? started = null, string provider = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public void RecordSync(StorageResourceChangedNotification notification, string outcome, MetricsTimestamp? started = null, string provider = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -511,7 +511,7 @@
     <dd></dd>
     <dt><code>outcome</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>started</code> <span class="xref">long</span>?</dt>
+    <dt><code>started</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a>?</dt>
     <dd></dd>
     <dt><code>provider</code> <span class="xref">string</span></dt>
     <dd></dd>
@@ -540,13 +540,13 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long Start()</code></pre>
+    <pre><code class="lang-csharp hljs">public MetricsTimestamp Start()</code></pre>
   </div>
 
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><span class="xref">long</span></dt>
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
     <dd></dd>
   </dl>
 

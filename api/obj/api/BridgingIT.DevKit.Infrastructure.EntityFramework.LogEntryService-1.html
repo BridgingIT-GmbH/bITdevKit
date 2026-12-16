@@ -106,7 +106,7 @@ Supports paged queries, streaming, background purging, statistics, and exporting
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class LogEntryService&lt;TContext&gt; : ILogEntryService where TContext : DbContext, ILoggingContext</code></pre>
+    <pre><code class="lang-csharp hljs">public class LogEntryService&lt;TContext&gt; : ILogEntryService, ILogEntryIncidentQueries where TContext : DbContext, ILoggingContext</code></pre>
   </div>
 
 
@@ -130,6 +130,7 @@ Supports paged queries, streaming, background purging, statistics, and exporting
     <dt>Implements</dt>
     <dd>
       <div><a class="xref" href="BridgingIT.DevKit.Application.Utilities.ILogEntryService.html">ILogEntryService</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Application.Utilities.ILogEntryIncidentQueries.html">ILogEntryIncidentQueries</a></div>
     </dd>
   </dl>
 
@@ -149,8 +150,8 @@ Supports paged queries, streaming, background purging, statistics, and exporting
 
   <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService__0____0_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryMaintenanceQueue_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.#ctor(Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService{`0}},`0,BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue)">
-    <span dir="auto">LogEntryService(ILogger&lt;LogEntryService&lt;TContext&gt;&gt;, TContext, LogEntryMaintenanceQueue)</span>
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService__0____0_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryMaintenanceQueue_System_Boolean_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.#ctor(Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService{`0}},`0,BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue,System.Boolean)">
+    <span dir="auto">LogEntryService(ILogger&lt;LogEntryService&lt;TContext&gt;&gt;, TContext, LogEntryMaintenanceQueue, bool)</span>
   
   </h3>
 
@@ -160,7 +161,7 @@ Supports paged queries, streaming, background purging, statistics, and exporting
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public LogEntryService(ILogger&lt;LogEntryService&lt;TContext&gt;&gt; logger, TContext dbContext, LogEntryMaintenanceQueue purgeQueue)</code></pre>
+    <pre><code class="lang-csharp hljs">public LogEntryService(ILogger&lt;LogEntryService&lt;TContext&gt;&gt; logger, TContext dbContext, LogEntryMaintenanceQueue purgeQueue, bool incidentFilters = false)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -171,6 +172,8 @@ Supports paged queries, streaming, background purging, statistics, and exporting
     <dd></dd>
     <dt><code>purgeQueue</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryMaintenanceQueue.html">LogEntryMaintenanceQueue</a></dt>
     <dd></dd>
+    <dt><code>incidentFilters</code> <span class="xref">bool</span></dt>
+    <dd></dd>
   </dl>
 
 
@@ -180,7 +183,7 @@ Supports paged queries, streaming, background purging, statistics, and exporting
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService__0____0_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryMaintenanceQueue__remarks">Remarks</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService__0____0_BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryMaintenanceQueue_System_Boolean__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Initializes a new instance of the <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService-1.html">LogEntryService&lt;TContext&gt;</a> class.</p>
 </div>
 
@@ -330,6 +333,88 @@ Supports paged queries, streaming, background purging, statistics, and exporting
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetCapabilitiesAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.GetCapabilitiesAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetCapabilitiesAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.GetCapabilitiesAsync(System.Threading.CancellationToken)">
+    <span dir="auto">GetCapabilitiesAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports whether canonical node and run columns can be filtered with indexes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; GetCapabilitiesAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetCapabilitiesAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var indexed = await queries.GetCapabilitiesAsync(token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetIncidentStatisticsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.GetIncidentStatisticsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetIncidentStatisticsAsync_BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.LogEntryService`1.GetIncidentStatisticsAsync(BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest,System.Threading.CancellationToken)">
+    <span dir="auto">GetIncidentStatisticsAsync(LogEntryQueryRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Counts only active rows matching the same incident request as the detail page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;LogEntryStatisticsModel&gt; GetIncidentStatisticsAsync(LogEntryQueryRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Application.Utilities.LogEntryQueryRequest.html">LogEntryQueryRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Utilities.LogEntryStatisticsModel.html">LogEntryStatisticsModel</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_LogEntryService_1_GetIncidentStatisticsAsync_BridgingIT_DevKit_Application_Utilities_LogEntryQueryRequest_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var counts = await queries.GetIncidentStatisticsAsync(request, token);</code></pre>
 
 
 

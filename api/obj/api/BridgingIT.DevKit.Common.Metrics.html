@@ -125,8 +125,8 @@
 
 
   <h2 id="BridgingIT_DevKit_Common_Metrics_examples">Examples</h2>
-  <pre><code class="lang-csharp">var series = DevKitMetrics.Series("requester_send", DevKitMetrics.NormalizeTypeName(typeof(CreateOrderCommand)));
-var started = DevKitMetrics.StartTimestamp();
+  <pre><code class="lang-csharp">var series = DevKitMetrics.Series("bdk_requester_send", DevKitMetrics.NormalizeTypeName(typeof(CreateOrderCommand)));
+var started = metricsService.StartTimestamp();
 metricsService.AddCounter(series);
 metricsService.AddUpDownCounter(Metrics.CurrentSeries(series), 1);
 metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);</code></pre>
@@ -207,6 +207,9 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_CurrentSeries_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var name = Metrics.CurrentSeries("jobs_execute"); // bdk_jobs_execute_current</code></pre>
+
 
 
 
@@ -246,6 +249,9 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_DurationSeries_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var name = Metrics.DurationSeries("jobs_execute"); // bdk_jobs_execute_duration</code></pre>
+
 
 
 
@@ -284,6 +290,51 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_FailureSeries_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var name = Metrics.FailureSeries("jobs_execute"); // bdk_jobs_execute_failure</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Metrics_NormalizeName_" data-uid="BridgingIT.DevKit.Common.Metrics.NormalizeName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Metrics_NormalizeName_System_String_" data-uid="BridgingIT.DevKit.Common.Metrics.NormalizeName(System.String)">
+    <span dir="auto">NormalizeName(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Normalizes an instrument name to a lower-case, underscore-separated name with one DevKit prefix.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string NormalizeName(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd><p>The instrument name, with or without the <code>bdk_</code> prefix.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd><p>The canonical instrument name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_NormalizeName_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var name = Metrics.NormalizeName("StoragePermalinks.Operations"); // bdk_storagepermalinks_operations</code></pre>
 
 
 
@@ -375,7 +426,7 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Builds a metric series name from a family name and optional dynamic parts.</p>
+  <div class="markdown level1 summary"><p>Builds a <code>bdk_</code>-prefixed instrument name from a family and optional underscore-separated parts.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -396,7 +447,7 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">string</span></dt>
-    <dd><p>A normalized metric series name.</p>
+    <dd><p>A lower-case instrument name containing only normalized parts and underscores.</p>
 </dd>
   </dl>
 
@@ -405,38 +456,8 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
 
 
 
-
-
-
-
-
-  <a id="BridgingIT_DevKit_Common_Metrics_StartTimestamp_" data-uid="BridgingIT.DevKit.Common.Metrics.StartTimestamp*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_Metrics_StartTimestamp" data-uid="BridgingIT.DevKit.Common.Metrics.StartTimestamp">
-    <span dir="auto">StartTimestamp()</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Captures a high-resolution timestamp for subsequent duration measurement.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static long StartTimestamp()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><span class="xref">long</span></dt>
-    <dd><p>The current stopwatch timestamp.</p>
-</dd>
-  </dl>
-
-
-
-
-
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_Series_System_String_System_String____examples">Examples</h4>
+  <pre><code class="lang-csharp">var series = Metrics.Series("bdk_requester_send", "CreateOrder"); // bdk_requester_send_createorder</code></pre>
 
 
 

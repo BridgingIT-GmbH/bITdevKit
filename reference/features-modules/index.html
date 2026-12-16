@@ -2854,6 +2854,233 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#appendix-b-inter-module-communication-using-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B: Inter-module communication using contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B: Inter-module communication using contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#communication-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project-structure-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project structure and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#namespace-and-naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace and naming conventions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-on-demand-data-retrieval-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 1 - On-demand data retrieval (Pull)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario 1 - On-demand data retrieval (Pull)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#define-the-public-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Define the public contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implement-and-register-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implement and register the contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retrieve-customer-information-in-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieve customer information in Orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-change-notifications-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 2 - Change notifications (Push)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario 2 - Change notifications (Push)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notification-payloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notification payloads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-after-the-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish after the commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handle-the-same-notification-in-orders-and-billing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handle the same notification in Orders and Billing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-the-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register the handlers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combining-both-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combining both scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices-for-module-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practices for module contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3926,6 +4153,34 @@
     
   
     <span class="bdk-feature-name" data-feature-name="storage-files"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="storage-files" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V8a2 2 0 0 1 2-2h7l3 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11Z" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h12M10 21h7" /></g></svg></span>FileStorage</span>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features-storage-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage usage snapshots
   
 
     
@@ -5409,6 +5664,233 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#appendix-b-inter-module-communication-using-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B: Inter-module communication using contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B: Inter-module communication using contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#communication-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project-structure-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project structure and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#namespace-and-naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace and naming conventions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-on-demand-data-retrieval-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 1 - On-demand data retrieval (Pull)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario 1 - On-demand data retrieval (Pull)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#define-the-public-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Define the public contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implement-and-register-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implement and register the contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retrieve-customer-information-in-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieve customer information in Orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-change-notifications-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 2 - Change notifications (Push)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scenario 2 - Change notifications (Push)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notification-payloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notification payloads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-after-the-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish after the commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handle-the-same-notification-in-orders-and-billing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handle the same notification in Orders and Billing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-the-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register the handlers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combining-both-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combining both scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices-for-module-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practices for module contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5547,6 +6029,31 @@
 </li>
 <li><a href="#tradeoffs">Tradeoffs</a></li>
 <li><a href="#practical-considerations">Practical considerations</a></li>
+</ul>
+</li>
+<li><a href="#appendix-b-inter-module-communication-using-contracts">Appendix B: Inter-module communication using contracts</a><ul>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#recommended-approach">Recommended approach</a></li>
+<li><a href="#communication-scenarios">Communication scenarios</a></li>
+<li><a href="#project-structure-and-dependencies">Project structure and dependencies</a></li>
+<li><a href="#namespace-and-naming-conventions">Namespace and naming conventions</a></li>
+<li><a href="#layer-dependencies">Layer dependencies</a></li>
+<li><a href="#scenario-1-on-demand-data-retrieval-pull">Scenario 1 - On-demand data retrieval (Pull)</a><ul>
+<li><a href="#define-the-public-contract">Define the public contract</a></li>
+<li><a href="#implement-and-register-the-contract">Implement and register the contract</a></li>
+<li><a href="#retrieve-customer-information-in-orders">Retrieve customer information in Orders</a></li>
+</ul>
+</li>
+<li><a href="#scenario-2-change-notifications-push">Scenario 2 - Change <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>notifications</span> (Push)</a><ul>
+<li><a href="#notification-payloads">Notification payloads</a></li>
+<li><a href="#publish-after-the-commit">Publish after the commit</a></li>
+<li><a href="#handle-the-same-notification-in-orders-and-billing">Handle the same notification in Orders and Billing</a></li>
+<li><a href="#register-the-handlers">Register the handlers</a></li>
+</ul>
+</li>
+<li><a href="#combining-both-scenarios">Combining both scenarios</a></li>
+<li><a href="#contract-boundaries">Contract boundaries</a></li>
+<li><a href="#best-practices-for-module-contracts">Best practices for module contracts</a></li>
 </ul>
 </li>
 </ul>
@@ -5791,6 +6298,400 @@
 </ul>
 <h3 id="practical-considerations">Practical considerations<a class="headerlink" href="#practical-considerations" title="Permanent link">&para;</a></h3>
 <p>Choose modules when one deployment and runtime fit the operational requirements but explicit feature boundaries are still useful. Choose separate services when independent deployment, scaling or failure isolation justify the additional network and operational concerns. The <span class="bdk-feature-name" data-feature-name="modules"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="modules" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 12 7-12 7-12-7 12-7Z M4 10v13l12 7 12-7V10M16 17v13" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 12 7" /></g></svg></span>Modules</span> feature does not automate a later migration; it provides lifecycle boundaries that can support one.</p>
+<h2 id="appendix-b-inter-module-communication-using-contracts">Appendix B: Inter-module communication using contracts<a class="headerlink" href="#appendix-b-inter-module-communication-using-contracts" title="Permanent link">&para;</a></h2>
+<h3 id="problem">Problem<a class="headerlink" href="#problem" title="Permanent link">&para;</a></h3>
+<p>Customers owns customer information. Orders needs a display name for an order preview. Billing needs the customer's preferred language for an invoice preview. Both modules may need to react when those details change.</p>
+<p>If Orders builds a display name from the <code>Customer</code> domain entity, renaming a property in Customers can break Orders. Using a Customers repository or <code>DbContext</code> ties Orders to how Customers stores and retrieves data. Calling an internal application service forces Customers to preserve that service's interface for external callers.</p>
+<h3 id="recommended-approach">Recommended approach<a class="headerlink" href="#recommended-approach" title="Permanent link">&para;</a></h3>
+<p>Each module can have one optional <code>.Contracts</code> project. It defines the module's public API for other modules in the same application process. The providing module retains exclusive ownership of its data and maintains the contracts for both lookups and change notifications.</p>
+<p>Orders and Billing depend explicitly on <code>Customers.Contracts</code>. Customers can change its domain model, queries and persistence independently as long as it preserves the contract. These are recommended conventions based on <a href="https://github.com/bridgingIT/bITdevKit/blob/main/docs/adr/0003-modular-monolith-architecture.md">ADR-0003</a>. The <span class="bdk-feature-name" data-feature-name="modules"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="modules" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 12 7-12 7-12-7 12-7Z M4 10v13l12 7 12-7V10M16 17v13" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 12 7" /></g></svg></span>Modules</span> feature does not enforce project references.</p>
+<h3 id="communication-scenarios">Communication scenarios<a class="headerlink" href="#communication-scenarios" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>On-demand data retrieval (Pull)</th>
+<th>Change <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>notifications</span> (Push)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Read current information</td>
+<td>Announce a committed change</td>
+</tr>
+<tr>
+<td>Initiator</td>
+<td>Consumer, such as Orders</td>
+<td>Provider, such as Customers</td>
+</tr>
+<tr>
+<td>Communication mechanism</td>
+<td>Injected <code>ICustomerContract</code></td>
+<td><code>INotifier.PublishAsync</code></td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Consumer calls provider and receives a result</td>
+<td>Provider publishes to registered handlers</td>
+</tr>
+<tr>
+<td>Number of consumers</td>
+<td>One caller per lookup</td>
+<td>Zero or more subscribers per notification</td>
+</tr>
+<tr>
+<td>Typical use cases</td>
+<td>Look up one customer or resolve a set of customer IDs</td>
+<td>React to customer creation, changes or deletion</td>
+</tr>
+</tbody>
+</table>
+<p>Use Pull when a handler needs data to answer a query. Use Push when the change itself triggers work. Combine them when a notification tells a consumer which customer changed and the consumer needs the latest details.</p>
+<h3 id="project-structure-and-dependencies">Project structure and dependencies<a class="headerlink" href="#project-structure-and-dependencies" title="Permanent link">&para;</a></h3>
+<p>Expose only the entities and operations that consumers need. Give each exposed entity one contract interface. Keep its data transfer objects (DTOs) and notifications in the same folder.</p>
+<div class="highlight"><pre><span></span><code>Modules/
+  Customers/
+    Customers.Domain/
+    Customers.Application/
+    Customers.Infrastructure/
+    Customers.Presentation/
+    Customers.Contracts/
+      Customers/
+        ICustomerContract.cs
+        CustomerInfo.cs
+        CustomerCreatedNotification.cs
+        CustomerChangedNotification.cs
+        CustomerDeletedNotification.cs
+      Addresses/
+        IAddressContract.cs
+        AddressInfo.cs
+        AddressCreatedNotification.cs
+        AddressChangedNotification.cs
+        AddressDeletedNotification.cs
+
+  Orders/
+    Orders.Domain/
+    Orders.Application/
+    Orders.Infrastructure/
+    Orders.Presentation/
+
+  Billing/
+    Billing.Domain/
+    Billing.Application/
+    Billing.Infrastructure/
+    Billing.Presentation/
+</code></pre></div>
+<p>Each arrow points to a referenced project. <code>Orders.Application</code> and <code>Billing.Application</code> reference <code>Customers.Contracts</code> without referencing any internal Customers project.</p>
+<pre class="mermaid"><code>flowchart LR
+    Orders[Orders.Application] --&gt; Contracts[Customers.Contracts]
+    Billing[Billing.Application] --&gt; Contracts
+    Application[Customers.Application] --&gt; Contracts
+    Presentation[Customers.Presentation] --&gt; Application
+    Presentation --&gt; Contracts</code></pre>
+<p>Keep dependencies minimal. In this example, <code>BridgingIT.DevKit.Common.Utilities</code> provides <code>NotificationBase</code> and references <code>BridgingIT.DevKit.Common.Results</code> for <code>Result&lt;T&gt;</code>. Keep the Contracts project independent of its module's internal projects and of other modules' Contracts projects.</p>
+<h3 id="namespace-and-naming-conventions">Namespace and naming conventions<a class="headerlink" href="#namespace-and-naming-conventions" title="Permanent link">&para;</a></h3>
+<p>Use <code>&lt;Solution&gt;.Contracts.Modules.&lt;ModuleName&gt;</code> for every contract type in a module. Files in both <code>Customers/</code> and <code>Addresses/</code> declare <code>MyApp.Contracts.Modules.Customers</code>. If Orders and Billing later expose contracts, their namespaces are <code>MyApp.Contracts.Modules.Orders</code> and <code>MyApp.Contracts.Modules.Billing</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contracts project</td>
+<td><code>&lt;Module&gt;.Contracts</code></td>
+<td><code>Customers.Contracts</code></td>
+</tr>
+<tr>
+<td>Contract interface</td>
+<td><code>I&lt;Entity&gt;Contract</code></td>
+<td><code>ICustomerContract</code></td>
+</tr>
+<tr>
+<td>Contract implementation</td>
+<td><code>&lt;Entity&gt;Contract</code></td>
+<td><code>CustomerContract</code></td>
+</tr>
+<tr>
+<td>Data transfer model</td>
+<td><code>&lt;Entity&gt;Info</code></td>
+<td><code>CustomerInfo</code></td>
+</tr>
+<tr>
+<td>Created notification</td>
+<td><code>&lt;Entity&gt;CreatedNotification</code></td>
+<td><code>CustomerCreatedNotification</code></td>
+</tr>
+<tr>
+<td>Changed notification</td>
+<td><code>&lt;Entity&gt;ChangedNotification</code></td>
+<td><code>CustomerChangedNotification</code></td>
+</tr>
+<tr>
+<td>Deleted notification</td>
+<td><code>&lt;Entity&gt;DeletedNotification</code></td>
+<td><code>CustomerDeletedNotification</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layer-dependencies">Layer dependencies<a class="headerlink" href="#layer-dependencies" title="Permanent link">&para;</a></h3>
+<p>Allow only the consuming module's Application layer to reference another module's Contracts project. Use architecture tests to check these dependencies.</p>
+<table>
+<thead>
+<tr>
+<th>Consuming project</th>
+<th>Reference to <code>Customers.Contracts</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Orders.Domain</code></td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td><code>Orders.Application</code></td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td><code>Orders.Infrastructure</code></td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td><code>Orders.Presentation</code></td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td><code>Orders.Contracts</code></td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td><code>Billing.Application</code></td>
+<td>Allowed</td>
+</tr>
+</tbody>
+</table>
+<p>Application handlers coordinate calls and map incoming DTOs to local models. For example, an order can store a <code>CustomerId</code> and leave <code>CustomerInfo</code> out of its domain model. Infrastructure handles local technical concerns. Presentation calls its own Application layer. Each module's public contracts remain self-contained.</p>
+<p>On the provider side, <code>Customers.Application</code> references <code>Customers.Contracts</code> to implement the interfaces. The module's composition root in <code>Customers.Presentation</code> can reference its own contracts to register the implementations with dependency injection.</p>
+<h3 id="scenario-1-on-demand-data-retrieval-pull">Scenario 1 - On-demand data retrieval (Pull)<a class="headerlink" href="#scenario-1-on-demand-data-retrieval-pull" title="Permanent link">&para;</a></h3>
+<h4 id="define-the-public-contract">Define the public contract<a class="headerlink" href="#define-the-public-contract" title="Permanent link">&para;</a></h4>
+<p>In <code>Customers.Contracts</code>, define the immutable snapshot and the operations available to consumers.</p>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Contracts.Modules.Customers</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">record</span><span class="w"> </span><span class="nf">CustomerInfo</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DisplayName</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">PreferredLanguage</span><span class="p">);</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="n">ICustomerContract</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">CustomerInfo</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">FindAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Guid</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">CustomerInfo</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">FindManyAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">IReadOnlyCollection</span><span class="o">&lt;</span><span class="n">Guid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ids</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Define how the contract handles missing IDs. In this example, <code>FindAsync</code> returns <code>Result&lt;CustomerInfo&gt;.Failure&lt;NotFoundError&gt;()</code> for an unknown ID. <code>FindManyAsync</code> returns each matching customer once and omits unknown IDs. Match results by <code>Id</code> regardless of their order.</p>
+<h4 id="implement-and-register-the-contract">Implement and register the contract<a class="headerlink" href="#implement-and-register-the-contract" title="Permanent link">&para;</a></h4>
+<p>In <code>Customers.Application</code>, implement <code>CustomerContract</code> as a thin facade over two internal <a href="../features-application-commands-queries/"><span class="bdk-feature-name" data-feature-name="queries"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="queries" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9" /><path d="m20 20 9 9" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h8M9 15h5" /></g></svg></span>queries</span></a>. The queries derive from <code>RequestBase&lt;CustomerInfo&gt;</code> and <code>RequestBase&lt;IReadOnlyList&lt;CustomerInfo&gt;&gt;</code>. Their handlers project customer data into <code>CustomerInfo</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Application.Modules.Customers</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CustomerContract</span><span class="p">(</span><span class="n">IRequester</span><span class="w"> </span><span class="n">requester</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ICustomerContract</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">CustomerInfo</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">FindAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Guid</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="n">requester</span><span class="p">.</span><span class="n">SendAsync</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="nf">CustomerInfoFindOneQuery</span><span class="p">(</span><span class="n">id</span><span class="p">),</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">CustomerInfo</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">FindManyAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">IReadOnlyCollection</span><span class="o">&lt;</span><span class="n">Guid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ids</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="n">requester</span><span class="p">.</span><span class="n">SendAsync</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="nf">CustomerInfoFindManyQuery</span><span class="p">(</span><span class="n">ids</span><span class="p">),</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Keep both queries and handlers in <code>Customers.Application</code>. Calling <code>IRequester.SendAsync</code> runs each query through the <a href="../features-requester-notifier/">configured <span class="bdk-feature-name" data-feature-name="requester"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="requester" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5h6a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-6" /><path d="M3 11h17m-4-4 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21H3m4-4-4 4 4 4" /></g></svg></span>Requester</span> <span class="bdk-feature-name" data-feature-name="pipelines"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="pipelines" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="11" width="7" height="10" rx="2" /><rect x="23" y="11" width="7" height="10" rx="2" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16h14" /><circle cx="16" cy="16" r="3" /></g></svg></span>pipeline</span></a>, including any applicable validation and module scope behaviors.</p>
+<p>Add the scoped registration to <a href="#module-definition-and-setup"><code>CustomerModule.Register</code></a> before it returns the service collection. Configure <a href="#register-the-handlers">handler discovery</a> in the host.</p>
+<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddScoped</span><span class="o">&lt;</span><span class="n">ICustomerContract</span><span class="p">,</span><span class="w"> </span><span class="n">CustomerContract</span><span class="o">&gt;</span><span class="p">();</span>
+</code></pre></div>
+<h4 id="retrieve-customer-information-in-orders">Retrieve customer information in Orders<a class="headerlink" href="#retrieve-customer-information-in-orders" title="Permanent link">&para;</a></h4>
+<p>Inject <code>ICustomerContract</code> into the Orders query handler. The handler returns an Orders model that contains only the fields the preview needs.</p>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Application.Modules.Orders</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">record</span><span class="w"> </span><span class="nf">OrderCustomer</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DisplayName</span><span class="p">);</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">OrderCustomerQuery</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">customerId</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RequestBase</span><span class="o">&lt;</span><span class="n">OrderCustomer</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Guid</span><span class="w"> </span><span class="n">CustomerId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customerId</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">OrderCustomerQueryHandler</span><span class="p">(</span><span class="n">ICustomerContract</span><span class="w"> </span><span class="n">customers</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="n">RequestHandlerBase</span><span class="o">&lt;</span><span class="n">OrderCustomerQuery</span><span class="p">,</span><span class="w"> </span><span class="n">OrderCustomer</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">OrderCustomer</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">HandleAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">OrderCustomerQuery</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">SendOptions</span><span class="w"> </span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">customers</span><span class="p">.</span><span class="n">FindAsync</span><span class="p">(</span><span class="n">request</span><span class="p">.</span><span class="n">CustomerId</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">Map</span><span class="p">(</span><span class="n">customer</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OrderCustomer</span><span class="p">(</span><span class="n">customer</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="n">DisplayName</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><a href="../features-results/"><code>Map</code></a> transforms only a successful value. On failure it preserves the messages and errors, including <code>NotFoundError</code>, without reading <code>Value</code>.</p>
+<p>For a list of orders, an Orders handler can return a <code>Result&lt;Dictionary&lt;Guid, string&gt;&gt;</code> keyed by customer ID.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">customers</span><span class="p">.</span><span class="n">FindManyAsync</span><span class="p">(</span><span class="n">customerIds</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">Map</span><span class="p">(</span><span class="n">matches</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">matches</span><span class="p">.</span><span class="n">ToDictionary</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">DisplayName</span><span class="p">));</span>
+</code></pre></div>
+<p>Dependency injection resolves <code>ICustomerContract</code> to <code>CustomerContract</code> in the current scope.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant O as Orders handler
+    participant C as CustomerContract
+    participant R as IRequester
+    participant H as Customers query handler
+    O-&gt;&gt;C: ICustomerContract.FindAsync(id)
+    C-&gt;&gt;R: SendAsync(query)
+    R-&gt;&gt;H: HandleAsync through pipeline
+    H--&gt;&gt;R: Result&lt;CustomerInfo&gt;
+    R--&gt;&gt;C: Result&lt;CustomerInfo&gt;
+    C--&gt;&gt;O: Result&lt;CustomerInfo&gt;</code></pre>
+<h3 id="scenario-2-change-notifications-push">Scenario 2 - Change <span class="bdk-feature-name" data-feature-name="notifications"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:24px" data-feature-icon="notifications" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20l-3-5v-6a7 7 0 0 0-14 0v6l-3 5Z M13 27a3 3 0 0 0 6 0" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="7" r="4" /></g></svg></span>notifications</span> (Push)<a class="headerlink" href="#scenario-2-change-notifications-push" title="Permanent link">&para;</a></h3>
+<p>Customers uses <code>INotifier</code> to announce what changed without knowing which modules subscribe. Each module decides whether to register a handler, how to react and whether to retrieve more information. See <a href="../features-application-events/"><span class="bdk-feature-name" data-feature-name="application-events"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="application-events" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="22" rx="2" /><path d="M3 11h22" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 15-3 6h5l-2 8 9-11h-6l3-3" /></g></svg></span>Application</span> Events</a> for the underlying notification model.</p>
+<h4 id="notification-payloads">Notification payloads<a class="headerlink" href="#notification-payloads" title="Permanent link">&para;</a></h4>
+<p>Define a separate type for each change alongside <code>ICustomerContract</code> and <code>CustomerInfo</code> in <code>Customers.Contracts</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Contracts.Modules.Customers</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CustomerCreatedNotification</span><span class="p">(</span><span class="n">CustomerInfo</span><span class="w"> </span><span class="n">customer</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NotificationBase</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">CustomerInfo</span><span class="w"> </span><span class="n">Customer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CustomerChangedNotification</span><span class="p">(</span><span class="n">CustomerInfo</span><span class="w"> </span><span class="n">customer</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NotificationBase</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">CustomerInfo</span><span class="w"> </span><span class="n">Customer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CustomerDeletedNotification</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">customerId</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NotificationBase</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Guid</span><span class="w"> </span><span class="n">CustomerId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customerId</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>An ID alone identifies the affected customer, even after deletion. A complete <code>CustomerInfo</code> snapshot lets handlers use the values at the time of creation or change without another lookup. If only selected fields matter, include just those fields and the ID. Never expose a domain entity or persistence model in the payload.</p>
+<h4 id="publish-after-the-commit">Publish after the commit<a class="headerlink" href="#publish-after-the-commit" title="Permanent link">&para;</a></h4>
+<p>In <code>Customers.Application</code>, inject <code>INotifier</code> into the service that commits the change. This excerpt starts after a successful save within an explicit transaction. The service has prepared a <code>CustomerInfo</code> snapshot for that change.</p>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="n">transaction</span><span class="p">.</span><span class="n">CommitAsync</span><span class="p">(</span><span class="n">cancellationToken</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">publication</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">notifier</span><span class="p">.</span><span class="n">PublishAsync</span><span class="p">(</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">CustomerChangedNotification</span><span class="p">(</span><span class="n">snapshot</span><span class="p">),</span>
+<span class="w">    </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">publication</span><span class="p">.</span><span class="n">IsFailure</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Failure</span><span class="p">(</span><span class="n">publication</span><span class="p">.</span><span class="n">Messages</span><span class="p">,</span><span class="w"> </span><span class="n">publication</span><span class="p">.</span><span class="n">Errors</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">WithMessage</span><span class="p">(</span><span class="s">"Customer saved, but notification failed."</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Success</span><span class="p">();</span>
+</code></pre></div>
+<p>If a <span class="bdk-feature-name" data-feature-name="requester"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="requester" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5h6a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-6" /><path d="M3 11h17m-4-4 4 4-4 4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21H3m4-4-4 4 4 4" /></g></svg></span>Requester</span> pipeline behavior owns the transaction, publish after that behavior has committed. The wrapped handler finishes before the commit.</p>
+<p>Check the <code>IResult</code> returned by <code>PublishAsync</code>. A notification failure does not roll back the committed customer change. In-process notifications have no durable delivery guarantee.</p>
+<h4 id="handle-the-same-notification-in-orders-and-billing">Handle the same notification in Orders and Billing<a class="headerlink" href="#handle-the-same-notification-in-orders-and-billing" title="Permanent link">&para;</a></h4>
+<p>Orders displays the new name on order previews. Billing renders invoice previews in the customer's preferred language. Each module registers its own preview service. Both service methods return <code>Task&lt;Result&gt;</code>, so each handler can pass its outcome directly to <span class="bdk-feature-name" data-feature-name="notifier"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="notifier" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16h19m-4-4 4 4-4 4" /><path d="M8.2 13.8 24 6m-4-1 4 1-1 4M8.2 18.2 24 26m-4 1 4-1-1-4" /></g><g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3" /></g></svg></span>Notifier</span>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Application.Modules.Orders</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">OrderPreviewHandler</span><span class="p">(</span><span class="n">IOrderPreviews</span><span class="w"> </span><span class="n">previews</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="n">NotificationHandlerBase</span><span class="o">&lt;</span><span class="n">CustomerChangedNotification</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&gt;</span><span class="w"> </span><span class="n">HandleAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">CustomerChangedNotification</span><span class="w"> </span><span class="n">notification</span><span class="p">,</span>
+<span class="w">        </span><span class="n">PublishOptions</span><span class="w"> </span><span class="n">options</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="n">previews</span><span class="p">.</span><span class="n">ShowCustomerNameAsync</span><span class="p">(</span>
+<span class="w">            </span><span class="n">notification</span><span class="p">.</span><span class="n">Customer</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">notification</span><span class="p">.</span><span class="n">Customer</span><span class="p">.</span><span class="n">DisplayName</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">MyApp.Application.Modules.Billing</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">InvoicePreviewHandler</span><span class="p">(</span><span class="n">IInvoicePreviews</span><span class="w"> </span><span class="n">previews</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="n">NotificationHandlerBase</span><span class="o">&lt;</span><span class="n">CustomerChangedNotification</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&gt;</span><span class="w"> </span><span class="n">HandleAsync</span><span class="p">(</span>
+<span class="w">        </span><span class="n">CustomerChangedNotification</span><span class="w"> </span><span class="n">notification</span><span class="p">,</span>
+<span class="w">        </span><span class="n">PublishOptions</span><span class="w"> </span><span class="n">options</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="n">previews</span><span class="p">.</span><span class="n">RenderAsync</span><span class="p">(</span>
+<span class="w">            </span><span class="n">notification</span><span class="p">.</span><span class="n">Customer</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">notification</span><span class="p">.</span><span class="n">Customer</span><span class="p">.</span><span class="n">PreferredLanguage</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h4 id="register-the-handlers">Register the handlers<a class="headerlink" href="#register-the-handlers" title="Permanent link">&para;</a></h4>
+<p><code>AddHandlers()</code> scans loaded assemblies. Load the Application assemblies for all three modules before discovery. Configure each dispatcher once in the host and keep any behaviors already configured on its builder.</p>
+<div class="highlight"><pre><span></span><code><span class="n">services</span><span class="p">.</span><span class="n">AddRequester</span><span class="p">().</span><span class="n">AddHandlers</span><span class="p">();</span>
+<span class="n">services</span><span class="p">.</span><span class="n">AddNotifier</span><span class="p">().</span><span class="n">AddHandlers</span><span class="p">();</span>
+</code></pre></div>
+<p>Customers publishes once. Orders and Billing each handle the same notification.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Customers
+    participant N as INotifier
+    participant O as Orders handler
+    participant B as Billing handler
+    C-&gt;&gt;C: Save and commit customer change
+    C-&gt;&gt;N: PublishAsync(CustomerChangedNotification)
+    N-&gt;&gt;O: HandleAsync
+    O-&gt;&gt;O: Show customer name
+    O--&gt;&gt;N: Result.Success()
+    N-&gt;&gt;B: HandleAsync
+    B-&gt;&gt;B: Render invoice preview
+    B--&gt;&gt;N: Result.Success()
+    N--&gt;&gt;C: IResult</code></pre>
+<h3 id="combining-both-scenarios">Combining both scenarios<a class="headerlink" href="#combining-both-scenarios" title="Permanent link">&para;</a></h3>
+<p>Suppose Customers publishes only the customer ID for a change. In this version of the contract, <code>CustomerChangedNotification</code> exposes <code>Guid CustomerId</code> in place of the snapshot.</p>
+<ol>
+<li>Customers updates and commits the customer information.</li>
+<li>Customers publishes <code>CustomerChangedNotification</code> with the ID.</li>
+<li>Orders receives the notification and calls <code>customers.FindAsync(notification.CustomerId, cancellationToken)</code> through <code>ICustomerContract</code>.</li>
+<li>Billing decides independently whether it needs a lookup or can act on the ID alone.</li>
+</ol>
+<p>A lookup returns the latest available information. Another change or deletion may have occurred since publication. With the snapshot contract shown above, Orders can use <code>notification.Customer</code> directly when it needs the name at the time of the change.</p>
+<h3 id="contract-boundaries">Contract boundaries<a class="headerlink" href="#contract-boundaries" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Include in the Contracts project</th>
+<th>Keep internal to the relevant module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public contract interfaces</td>
+<td>Implementation classes, repositories and <code>DbContext</code> types</td>
+</tr>
+<tr>
+<td>Immutable DTOs and public enumerations</td>
+<td><span class="bdk-feature-name" data-feature-name="domain"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="domain" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Z M4 10l12 7 12-7M16 17v13" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="2" /></g></svg></span>Domain</span> entities, aggregates and persistence-specific types</td>
+</tr>
+<tr>
+<td>Query parameters and response models</td>
+<td>Internal commands, queries, handlers and <code>IQueryable</code> expressions</td>
+</tr>
+<tr>
+<td>Public notification types</td>
+<td>Internal domain events and notification handlers</td>
+</tr>
+</tbody>
+</table>
+<p>An aggregate raises a <a href="../features-domain-events/"><span class="bdk-feature-name" data-feature-name="domain"><span class="bdk-feature-icon" style="--bdk-feature-icon-size:18px" data-feature-icon="domain" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="var(--dashboard-analysis-text, #b295e8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Z M4 10l12 7 12-7M16 17v13" /></g><g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="2" /></g></svg></span>domain</span> event</a> within its own module. The Application layer chooses which committed changes to announce to other modules through public notifications. This keeps other modules independent of the aggregate and its event types.</p>
+<h3 id="best-practices-for-module-contracts">Best practices for module contracts<a class="headerlink" href="#best-practices-for-module-contracts" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Assign each data set to one module. Reference its entities by ID and keep each domain model independent.</li>
+<li>Keep contracts small and stable. Expose one interface per entity and only the operations and fields consumers need.</li>
+<li>Group files by entity and use the same module namespace and naming conventions throughout the Contracts project.</li>
+<li>Restrict cross-module references to the consuming Application layer. Check the dependency matrix with architecture tests.</li>
+<li>Route lookups through the provider's <code>IRequester</code> pipeline. Avoid circular calls such as <code>Orders -&gt; Customers -&gt; Orders</code>.</li>
+<li>Publish only committed changes. Keep payloads focused and immutable, and let each subscriber choose its reaction.</li>
+<li>Prevent recursive notification chains. A handler must not trigger the same notification again, directly or through another module.</li>
+</ul>
 
 
 

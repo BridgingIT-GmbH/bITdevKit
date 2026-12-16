@@ -4351,6 +4351,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../features-storage-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage usage snapshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage-filesystem-providers/" class="md-nav__link">
         
   
@@ -7665,6 +7693,7 @@
 <h2 id="operations-and-diagnostics">Operations and diagnostics<a class="headerlink" href="#operations-and-diagnostics" title="Permanent link">&para;</a></h2>
 <p><code>CacheOperationService</code> submits explicit bounded invalidation/clear targets and returns per-provider/collection child submissions. Each handle supports <code>GetStatusAsync</code>, <code>ResumeAsync</code>, and <code>CancelAsync</code>. Accepted background work is distinct from completed logical invalidation; committed counts and count accuracy remain explicit. Cancellation stops remaining work at safe boundaries and does not undo committed chunks. Terminal status can expire under the configured finite retention; an unavailable handle is not reconstructed from guesses.</p>
 <p><code>CacheBackgroundControl</code> exposes current node-local refresh/warm-up pause state. <code>CacheDiagnosticsQueryService</code> reports declared collections, node-local execution observations, owned memory, effective policy, and provider quota/breaker observations. It never initializes an unused native provider or opens payloads to produce a dashboard count.</p>
+<p>Cache Diagnostics keeps history in the serving process. Leave <strong>Node</strong> set to <strong>Serving node</strong> to follow the host that handles each request, or select its name and choose <strong>Apply</strong> to pin that node. If a refresh reaches another node, the dashboard reports that the selected history is unavailable. Pinning does not route requests to a different host.</p>
 <p>Diagnostics distinguish positive hits, negative hits, misses, actual source invocations, joins, active owners/waiters, validation and payload work, decode/compression outcomes, and source versus downstream HTTP transfer completion. Metric labels use declared aliases and controlled outcome names; keys, payloads, connection strings, native paths, and request principals are excluded.</p>
 <p>History is explicitly enabled. It retains actual timestamps, duration-weighted counter rates, current gauges, and last actual sampled quantiles. Quantiles are calculated from bounded actual duration samples, not fabricated from averages. <code>LookupHitRatio</code> is a percentage of positive plus negative lookup hits over hits plus misses since process observations began; it is unavailable before any lookup outcomes. It is not a fleet ratio or a ratio inferred from the displayed chart window.</p>
 <p>Provider storage scope is separate from node-local owned RAM. Provider quota is managed-store accounting, not database-file size, physical volume usage, or free disk space. Hot bytes are a resident sublimit and must not be added again to resident totals. Binary hot bytes are exact owned capacities; decoded and pinned hot capacities are conservative estimates with that accuracy label. Retired versions remain counted while an actual pin still owns them. Empty enabled state is a real zero. Disabled or declined observations remain unavailable with null values, not zero. Every capacity observation carries availability, accuracy, observation time, and reason.</p>

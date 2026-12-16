@@ -124,6 +124,9 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_examples">Examples</h2>
+  <pre><code class="lang-csharp">var document = new CosmosStorageDocument { Type = "invoice" };</code></pre>
+
 
 
 
@@ -220,6 +223,41 @@ public string ContentHash { get; set; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_ContentLength_" data-uid="BridgingIT.DevKit.Infrastructure.Azure.CosmosStorageDocument.ContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_ContentLength" data-uid="BridgingIT.DevKit.Infrastructure.Azure.CosmosStorageDocument.ContentLength">
+    <span dir="auto">ContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the original serialized payload length before transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long ContentLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_ContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.ContentLength;</code></pre>
 
 
 
@@ -517,6 +555,41 @@ public string StoredContentHash { get; set; }</code></pre>
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_StoredContentLength_" data-uid="BridgingIT.DevKit.Infrastructure.Azure.CosmosStorageDocument.StoredContentLength*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_StoredContentLength" data-uid="BridgingIT.DevKit.Infrastructure.Azure.CosmosStorageDocument.StoredContentLength">
+    <span dir="auto">StoredContentLength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the final stored payload length after transforms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long StoredContentLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_Azure_CosmosStorageDocument_StoredContentLength_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = document.StoredContentLength;</code></pre>
 
 
 

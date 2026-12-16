@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class InMemoryMetricsStorageProvider | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class InMemoryMetricsStorageProvider | bITdevKit API Reference ">
+      
+      <meta name="description" content="Retains records with exact stream, checkpoint, expiry, and generation indexes.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider" class="text-break">
+    <span dir="auto">Class InMemoryMetricsStorageProvider</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Retains records with exact stream, checkpoint, expiry, and generation indexes.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class InMemoryMetricsStorageProvider : IMetricsStorageProvider, IMetricsStorageStateStore</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">InMemoryMetricsStorageProvider</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageProvider.html">IMetricsStorageProvider</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageStateStore.html">IMetricsStorageStateStore</a></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_examples">Examples</h2>
+  <pre><code class="lang-csharp">var store = new InMemoryMetricsStorageProvider(new MetricsStorageOptions());</code></pre>
+
+  <pre><code class="lang-csharp">var metadata = await provider.ReadStatesAsync(query, token);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider__ctor_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.#ctor(BridgingIT.DevKit.Common.MetricsStorageOptions,System.TimeProvider)">
+    <span dir="auto">InMemoryMetricsStorageProvider(MetricsStorageOptions, TimeProvider)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retains records with exact stream, checkpoint, expiry, and generation indexes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InMemoryMetricsStorageProvider(MetricsStorageOptions options, TimeProvider timeProvider = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider__ctor_BridgingIT_DevKit_Common_MetricsStorageOptions_System_TimeProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var store = new InMemoryMetricsStorageProvider(new MetricsStorageOptions());</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_AccountedRetainedBytes_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.AccountedRetainedBytes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_AccountedRetainedBytes" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.AccountedRetainedBytes">
+    <span dir="auto">AccountedRetainedBytes</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets conservative retained envelope and index accounting.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long AccountedRetainedBytes { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_AccountedRetainedBytes_examples">Examples</h4>
+  <pre><code class="lang-csharp">var bytes = store.AccountedRetainedBytes;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_Capabilities_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.Capabilities*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_Capabilities" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.Capabilities">
+    <span dir="auto">Capabilities</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the provider's actual coordination capabilities.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetricsStorageCapabilities Capabilities { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCapabilities.html">MetricsStorageCapabilities</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_Capabilities_examples">Examples</h4>
+  <pre><code class="lang-csharp">var scope = store.Capabilities.Scope;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_EvictedRecords_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.EvictedRecords*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_EvictedRecords" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.EvictedRecords">
+    <span dir="auto">EvictedRecords</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the number of records evicted by configured memory capacity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long EvictedRecords { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_EvictedRecords_examples">Examples</h4>
+  <pre><code class="lang-csharp">var dropped = store.EvictedRecords;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_LastQueryCandidateVisits_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.LastQueryCandidateVisits*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_LastQueryCandidateVisits" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.LastQueryCandidateVisits">
+    <span dir="auto">LastQueryCandidateVisits</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets candidates visited by the most recent indexed read, excluding tree descent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int LastQueryCandidateVisits { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_LastQueryCandidateVisits_examples">Examples</h4>
+  <pre><code class="lang-csharp">var examined = store.LastQueryCandidateVisits;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_RetainedRecordCount_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.RetainedRecordCount*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_RetainedRecordCount" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.RetainedRecordCount">
+    <span dir="auto">RetainedRecordCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the actual retained primary-index record count without enumeration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RetainedRecordCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_RetainedRecordCount_examples">Examples</h4>
+  <pre><code class="lang-csharp">var rows = store.RetainedRecordCount;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ClearAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ClearAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ClearAsync_BridgingIT_DevKit_Common_MetricsStorageClearRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ClearAsync(BridgingIT.DevKit.Common.MetricsStorageClearRequest,System.Threading.CancellationToken)">
+    <span dir="auto">ClearAsync(MetricsStorageClearRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Advances the generation once for the supplied clear identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageState&gt;&gt; ClearAsync(MetricsStorageClearRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageClearRequest.html">MetricsStorageClearRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ClearAsync_BridgingIT_DevKit_Common_MetricsStorageClearRequest_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.ClearAsync(request, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_CompareExchangeStateAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.CompareExchangeStateAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_CompareExchangeStateAsync_BridgingIT_DevKit_Common_MetricsStorageState_System_Nullable_System_Guid__System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.CompareExchangeStateAsync(BridgingIT.DevKit.Common.MetricsStorageState,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+    <span dir="auto">CompareExchangeStateAsync(MetricsStorageState, Guid?, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts when no row exists or replaces only the expected concurrency version.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;bool&gt;&gt; CompareExchangeStateAsync(MetricsStorageState next, Guid? expectedVersion, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>next</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a></dt>
+    <dd></dd>
+    <dt><code>expectedVersion</code> <span class="xref">Guid</span>?</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">bool</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_CompareExchangeStateAsync_BridgingIT_DevKit_Common_MetricsStorageState_System_Nullable_System_Guid__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var exchanged = await store.CompareExchangeStateAsync(next, previous.ConcurrencyVersion, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_GetUtcNowAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.GetUtcNowAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_GetUtcNowAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.GetUtcNowAsync(System.Threading.CancellationToken)">
+    <span dir="auto">GetUtcNowAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads authoritative UTC Unix milliseconds for lease decisions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;long&gt;&gt; GetUtcNowAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">long</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_GetUtcNowAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var now = await store.GetUtcNowAsync(token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_OpenAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.OpenAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_OpenAsync_BridgingIT_DevKit_Common_MetricsStorageOpenRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.OpenAsync(BridgingIT.DevKit.Common.MetricsStorageOpenRequest,System.Threading.CancellationToken)">
+    <span dir="auto">OpenAsync(MetricsStorageOpenRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Claims or reconciles the current process fence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageState&gt;&gt; OpenAsync(MetricsStorageOpenRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOpenRequest.html">MetricsStorageOpenRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_OpenAsync_BridgingIT_DevKit_Common_MetricsStorageOpenRequest_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.OpenAsync(new(runId), token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadCheckpointsAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadCheckpointsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadCheckpointsAsync_BridgingIT_DevKit_Common_MetricsCheckpointQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadCheckpointsAsync(BridgingIT.DevKit.Common.MetricsCheckpointQuery,System.Threading.CancellationToken)">
+    <span dir="auto">ReadCheckpointsAsync(MetricsCheckpointQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seeks a bounded checkpoint page for an exact source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStoragePage&gt;&gt; ReadCheckpointsAsync(MetricsCheckpointQuery query, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsCheckpointQuery.html">MetricsCheckpointQuery</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStoragePage.html">MetricsStoragePage</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadCheckpointsAsync_BridgingIT_DevKit_Common_MetricsCheckpointQuery_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.ReadCheckpointsAsync(query, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadHistoryAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadHistoryAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadHistoryAsync_BridgingIT_DevKit_Common_MetricsHistoryQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadHistoryAsync(BridgingIT.DevKit.Common.MetricsHistoryQuery,System.Threading.CancellationToken)">
+    <span dir="auto">ReadHistoryAsync(MetricsHistoryQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seeks a bounded history page for an exact stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStoragePage&gt;&gt; ReadHistoryAsync(MetricsHistoryQuery query, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryQuery.html">MetricsHistoryQuery</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStoragePage.html">MetricsStoragePage</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadHistoryAsync_BridgingIT_DevKit_Common_MetricsHistoryQuery_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.ReadHistoryAsync(query, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStateAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadStateAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStateAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadStateAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ReadStateAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads one detached state row by its primary key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageState&gt;&gt; ReadStateAsync(string key, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStateAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var state = await store.ReadStateAsync(key, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStatesAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadStatesAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStatesAsync_BridgingIT_DevKit_Common_MetricsStateQuery_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.ReadStatesAsync(BridgingIT.DevKit.Common.MetricsStateQuery,System.Threading.CancellationToken)">
+    <span dir="auto">ReadStatesAsync(MetricsStateQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seeks a bounded, indexed state catalog page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageStatePage&gt;&gt; ReadStatesAsync(MetricsStateQuery query, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatePage.html">MetricsStorageStatePage</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_ReadStatesAsync_BridgingIT_DevKit_Common_MetricsStateQuery_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var page = await store.ReadStatesAsync(query, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_SweepAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.SweepAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_SweepAsync_BridgingIT_DevKit_Common_MetricsStorageSweepRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.SweepAsync(BridgingIT.DevKit.Common.MetricsStorageSweepRequest,System.Threading.CancellationToken)">
+    <span dir="auto">SweepAsync(MetricsStorageSweepRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes one bounded indexed candidate batch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageSweepResult&gt;&gt; SweepAsync(MetricsStorageSweepRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSweepRequest.html">MetricsStorageSweepRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSweepResult.html">MetricsStorageSweepResult</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_SweepAsync_BridgingIT_DevKit_Common_MetricsStorageSweepRequest_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.SweepAsync(request, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_WriteBatchAsync_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.WriteBatchAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_WriteBatchAsync_BridgingIT_DevKit_Common_MetricsStorageBatch_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.WriteBatchAsync(BridgingIT.DevKit.Common.MetricsStorageBatch,System.Threading.CancellationToken)">
+    <span dir="auto">WriteBatchAsync(MetricsStorageBatch, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Commits an idempotent bounded batch under its captured fence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;MetricsStorageWriteResult&gt;&gt; WriteBatchAsync(MetricsStorageBatch batch, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageBatch.html">MetricsStorageBatch</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageWriteResult.html">MetricsStorageWriteResult</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_InMemoryMetricsStorageProvider_WriteBatchAsync_BridgingIT_DevKit_Common_MetricsStorageBatch_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.WriteBatchAsync(batch, token);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

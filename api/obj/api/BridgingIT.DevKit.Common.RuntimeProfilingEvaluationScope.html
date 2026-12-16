@@ -267,7 +267,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public RuntimeProfilingEvaluationScope(RuntimeProfilingEvaluationMode Mode, string SessionKey, string NodeKey, IReadOnlyList&lt;string&gt; SnapshotKeys, DateTimeOffset? StartedUtc, DateTimeOffset? EndedUtc, int SnapshotCount, bool Provisional)</code></pre>
+    <pre><code class="lang-csharp hljs">public RuntimeProfilingEvaluationScope(RuntimeProfilingEvaluationMode Mode, string SessionKey, string RunKey, IReadOnlyList&lt;string&gt; SnapshotKeys, DateTimeOffset? StartedUtc, DateTimeOffset? EndedUtc, int SnapshotCount, bool Provisional)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -278,8 +278,8 @@
     <dt><code>SessionKey</code> <span class="xref">string</span></dt>
     <dd><p>The selected session key.</p>
 </dd>
-    <dt><code>NodeKey</code> <span class="xref">string</span></dt>
-    <dd><p>The selected node key.</p>
+    <dt><code>RunKey</code> <span class="xref">string</span></dt>
+    <dd><p>The selected process-run key.</p>
 </dd>
     <dt><code>SnapshotKeys</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
     <dd><p>The optional ordered snapshot keys.</p>
@@ -380,38 +380,6 @@
 
 
 
-  <a id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_NodeKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.NodeKey*" data-overload></a>
-
-  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_NodeKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.NodeKey">
-    <span dir="auto">NodeKey</span>
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>The selected node key.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string NodeKey { get; init; }</code></pre>
-  </div>
-
-
-
-
-
-  <h4 class="section">Property Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">string</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
   <a id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_Provisional_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.Provisional*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_Provisional" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.Provisional">
@@ -434,6 +402,38 @@
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_RunKey_" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.RunKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_RuntimeProfilingEvaluationScope_RunKey" data-uid="BridgingIT.DevKit.Common.RuntimeProfilingEvaluationScope.RunKey">
+    <span dir="auto">RunKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The selected process-run key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RunKey { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
     <dd></dd>
   </dl>
 
@@ -587,7 +587,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Deconstruct(out RuntimeProfilingEvaluationMode Mode, out string SessionKey, out string NodeKey, out IReadOnlyList&lt;string&gt; SnapshotKeys, out DateTimeOffset? StartedUtc, out DateTimeOffset? EndedUtc, out int SnapshotCount, out bool Provisional)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out RuntimeProfilingEvaluationMode Mode, out string SessionKey, out string RunKey, out IReadOnlyList&lt;string&gt; SnapshotKeys, out DateTimeOffset? StartedUtc, out DateTimeOffset? EndedUtc, out int SnapshotCount, out bool Provisional)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -596,7 +596,7 @@
     <dd></dd>
     <dt><code>SessionKey</code> <span class="xref">string</span></dt>
     <dd></dd>
-    <dt><code>NodeKey</code> <span class="xref">string</span></dt>
+    <dt><code>RunKey</code> <span class="xref">string</span></dt>
     <dd></dd>
     <dt><code>SnapshotKeys</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
     <dd></dd>

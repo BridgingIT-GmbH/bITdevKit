@@ -138,6 +138,16 @@ Returns a 404 Not Found response when a domain aggregate cannot be found.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRequestAdmission.html">AspNetRequestAdmission</a></dt>
+      <dd><p>Pairs one admitted HTTP request with its own concurrency reservation and collection epoch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsAccumulator.html">AspNetRouteMetricsAccumulator</a></dt>
+      <dd><p>Accumulates completed request counts and weighted latency for one method and route.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AspNetRouteMetricsModel.html">AspNetRouteMetricsModel</a></dt>
       <dd><p>Represents one per-route ASP.NET metrics row.</p>
 </dd>
@@ -311,6 +321,46 @@ based on <a class="xref" href="BridgingIT.DevKit.Common.HandlerAuthorizeRolesAtt
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.CurrentUserLoggingMiddleware.html">CurrentUserLoggingMiddleware</a></dt>
       <dd><p>Middleware to add the current user's ID to the response headers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricPoint.html">DatabaseMetricPoint</a></dt>
+      <dd><p>Represents a measurement or an explicit break in a chart line.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricSeries.html">DatabaseMetricSeries</a></dt>
+      <dd><p>Contains original observations for one supported field.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsCatalogPage.html">DatabaseMetricsCatalogPage</a></dt>
+      <dd><p>Contains one resource selector page and the coverage reported by the provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChart.html">DatabaseMetricsChart</a></dt>
+      <dd><p>Groups related series that share a single unit within a resource scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsChoice.html">DatabaseMetricsChoice</a></dt>
+      <dd><p>Identifies a selectable shared resource. Unknown activity means the lease could not be verified.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.html">DatabaseMetricsDashboardQueryService</a></dt>
+      <dd><p>Reads the shared database catalog and projects one resource and its related engine from durable observations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsScope.html">DatabaseMetricsScope</a></dt>
+      <dd><p>Separates the current checkpoint from its original history.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsSelection.html">DatabaseMetricsSelection</a></dt>
+      <dd><p>Combines the active selection with its independent scopes and action eligibility.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -841,8 +891,43 @@ before the built-in handlers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsApiCoverage.html">MetricsApiCoverage</a></dt>
+      <dd><p>Exposes query limits and freshness without exposing opaque stored payloads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsApiResponse-1.html">MetricsApiResponse&lt;T&gt;</a></dt>
+      <dd><p>Returns a durable view with its pinned ownership selection and read coverage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsConsoleCommand.html">MetricsConsoleCommand</a></dt>
       <dd><p>Displays live devkit meter snapshots collected by <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IMetricsSnapshotService.html">IMetricsSnapshotService</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardQueryService.html">MetricsDashboardQueryService</a></dt>
+      <dd><p>Builds detached dashboard views exclusively from bounded durable provider queries.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSelection.html">MetricsDashboardSelection</a></dt>
+      <dd><p>Validates and pins node/run selection independently of the serving process.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDashboardSnapshot.html">MetricsDashboardSnapshot</a></dt>
+      <dd><p>Contains selected durable aggregates and separate non-additive process values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDisplayedValue.html">MetricsDisplayedValue</a></dt>
+      <dd><p>Identifies the producer, schedule, and original observation of a displayed measurement.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsDurableEndpoints.html">MetricsDurableEndpoints</a></dt>
+      <dd><p>Shares selected durable chart responses across feature diagnostics.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -861,6 +946,31 @@ before the built-in handlers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHealthDashboard.html">MetricsHealthDashboard</a></dt>
+      <dd><p>Reports selected health and evaluates source observations independently of publication time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHealthDashboardQueryService.html">MetricsHealthDashboardQueryService</a></dt>
+      <dd><p>Combines bounded owner reports with live diagnostics for the exact local process and its verified resources.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHealthOwner.html">MetricsHealthOwner</a></dt>
+      <dd><p>Identifies the reporting process separately from the optional shared resource it observed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpSnapshot.html">MetricsHttpSnapshot</a></dt>
+      <dd><p>Combines additive HTTP totals while keeping current work and rates separate by run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsHttpTotals.html">MetricsHttpTotals</a></dt>
+      <dd><p>Contains additive HTTP totals and weighted means without non-additive process values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsMiddlewareOptions.html">MetricsMiddlewareOptions</a></dt>
       <dd><p>Configures the runtime metrics middleware behavior.</p>
 </dd>
@@ -873,6 +983,16 @@ before the built-in handlers.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsOverviewSnapshotModel.html">MetricsOverviewSnapshotModel</a></dt>
       <dd><p>Represents the dashboard-oriented metrics overview response.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRequests.html">MetricsRunRequests</a></dt>
+      <dd><p>Preserves current request concurrency per run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsRunRuntime.html">MetricsRunRuntime</a></dt>
+      <dd><p>Preserves the producer of a non-additive runtime observation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1250,6 +1370,11 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication.html">IBroadcastHttpAuthentication</a></dt>
       <dd><p>Applies outbound and validates inbound Broadcasting HTTP transport authentication.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IClearableMetricsSnapshotService.html">IClearableMetricsSnapshotService</a></dt>
+      <dd><p>Allows a metrics snapshot source to discard retained aggregates while collection continues.</p>
 </dd>
     </dl>
     <dl class="jumplist">

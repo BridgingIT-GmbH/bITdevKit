@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ProfilingClearCoordinator | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ProfilingClearCoordinator | bITdevKit API Reference ">
+      
+      <meta name="description" content="Coordinates bounded profiling clear fences and writer acknowledgements.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator" class="text-break">
+    <span dir="auto">Class ProfilingClearCoordinator</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Coordinates bounded profiling clear fences and writer acknowledgements.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ProfilingClearCoordinator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ProfilingClearCoordinator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.WithOperationProfiling());</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator__ctor_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator__ctor_BridgingIT_DevKit_Common_ProfilingStorageOptions_System_String_System_Func_BridgingIT_DevKit_Common_OperationProfilingQuery_BridgingIT_DevKit_Common_OperationProfilingQuery__" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.#ctor(BridgingIT.DevKit.Common.ProfilingStorageOptions,System.String,System.Func{BridgingIT.DevKit.Common.OperationProfilingQuery,BridgingIT.DevKit.Common.OperationProfilingQuery})">
+    <span dir="auto">ProfilingClearCoordinator(ProfilingStorageOptions, string, Func&lt;OperationProfilingQuery, OperationProfilingQuery&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Coordinates bounded profiling clear fences and writer acknowledgements.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingClearCoordinator(ProfilingStorageOptions options, string scope, Func&lt;OperationProfilingQuery, OperationProfilingQuery&gt; normalizeOperationSelection)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingStorageOptions.html">ProfilingStorageOptions</a></dt>
+    <dd></dd>
+    <dt><code>scope</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>normalizeOperationSelection</code> <span class="xref">Func</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingQuery.html">OperationProfilingQuery</a>, <a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingQuery.html">OperationProfilingQuery</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator__ctor_BridgingIT_DevKit_Common_ProfilingStorageOptions_System_String_System_Func_BridgingIT_DevKit_Common_OperationProfilingQuery_BridgingIT_DevKit_Common_OperationProfilingQuery___examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.WithOperationProfiling());</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clears_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clears*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clears" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clears">
+    <span dir="auto">Clears</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the bounded retained clear fences and their lifecycle state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ProfilingClearCoordinator.Clear&gt; Clears { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clears_examples">Examples</h4>
+  <pre><code class="lang-csharp">var fences = coordinator.Clears;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Current_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Current*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Current" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Current">
+    <span dir="auto">Current</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the clear currently preparing writer cutoffs or applying its sealed fence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingClearCoordinator.Clear Current { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Current_examples">Examples</h4>
+  <pre><code class="lang-csharp">var active = coordinator.Current;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Acknowledge_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Acknowledge*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Acknowledge_BridgingIT_DevKit_Common_ProfilingClearAcknowledgement_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Acknowledge(BridgingIT.DevKit.Common.ProfilingClearAcknowledgement,BridgingIT.DevKit.Common.ProfilingWriterRegistry,System.DateTimeOffset)">
+    <span dir="auto">Acknowledge(ProfilingClearAcknowledgement, ProfilingWriterRegistry, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records one immutable completion cutoff for an eligible active writer, preserving it on retries.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Result&lt;ProfilingClearAcknowledgement&gt; Acknowledge(ProfilingClearAcknowledgement request, ProfilingWriterRegistry writers, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearAcknowledgement.html">ProfilingClearAcknowledgement</a></dt>
+    <dd></dd>
+    <dt><code>writers</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearAcknowledgement.html">ProfilingClearAcknowledgement</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Acknowledge_BridgingIT_DevKit_Common_ProfilingClearAcknowledgement_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var acknowledged = coordinator.Acknowledge(request, registry, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_CanSeal_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.CanSeal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_CanSeal_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.CanSeal(BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear,BridgingIT.DevKit.Common.ProfilingWriterRegistry,System.DateTimeOffset)">
+    <span dir="auto">CanSeal(Clear, ProfilingWriterRegistry, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports whether every eligible writer has acknowledged or expired before the preparation deadline.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanSeal(ProfilingClearCoordinator.Clear clear, ProfilingWriterRegistry writers, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clear</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a></dt>
+    <dd></dd>
+    <dt><code>writers</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_CanSeal_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var ready = coordinator.CanSeal(clear, registry, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Fenced_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Fenced*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Fenced_BridgingIT_DevKit_Common_ProfilingWriteEnvelope_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Fenced(BridgingIT.DevKit.Common.ProfilingWriteEnvelope)">
+    <span dir="auto">Fenced(ProfilingWriteEnvelope)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports whether a sealed clear excludes the operation's generation, selection, and completion sequence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Fenced(ProfilingWriteEnvelope envelope)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>envelope</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriteEnvelope.html">ProfilingWriteEnvelope</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Fenced_BridgingIT_DevKit_Common_ProfilingWriteEnvelope__examples">Examples</h4>
+  <pre><code class="lang-csharp">var rejected = coordinator.Fenced(envelope);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_InRange_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.InRange*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_InRange_BridgingIT_DevKit_Common_ProfilingClearRequest_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.InRange(BridgingIT.DevKit.Common.ProfilingClearRequest,System.DateTimeOffset)">
+    <span dir="auto">InRange(ProfilingClearRequest, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tests the selection's inclusive start and exclusive end, or accepts an unbounded selection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool InRange(ProfilingClearRequest request, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearRequest.html">ProfilingClearRequest</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_InRange_BridgingIT_DevKit_Common_ProfilingClearRequest_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var selected = ProfilingClearCoordinator.InRange(request, completedUtc);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Pending_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Pending*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Pending_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Pending(BridgingIT.DevKit.Common.ProfilingWriterLease,System.DateTimeOffset)">
+    <span dir="auto">Pending(ProfilingWriterLease, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns unexpired preparing clears that captured this writer in their eligible target set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ProfilingPendingClear&gt; Pending(ProfilingWriterLease lease, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lease</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingPendingClear.html">ProfilingPendingClear</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Pending_BridgingIT_DevKit_Common_ProfilingWriterLease_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">var pending = coordinator.Pending(lease, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prepare_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Prepare*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prepare_BridgingIT_DevKit_Common_ProfilingClearRequest_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset_System_Boolean_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Prepare(BridgingIT.DevKit.Common.ProfilingClearRequest,BridgingIT.DevKit.Common.ProfilingWriterRegistry,System.DateTimeOffset,System.Boolean)">
+    <span dir="auto">Prepare(ProfilingClearRequest, ProfilingWriterRegistry, DateTimeOffset, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates a clear selection and snapshots eligible writers before accepting completion cutoffs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Result&lt;ProfilingClearCoordinator.Clear&gt; Prepare(ProfilingClearRequest request, ProfilingWriterRegistry writers, DateTimeOffset utc, bool runtimeActive)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearRequest.html">ProfilingClearRequest</a></dt>
+    <dd></dd>
+    <dt><code>writers</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>runtimeActive</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prepare_BridgingIT_DevKit_Common_ProfilingClearRequest_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var prepared = coordinator.Prepare(request, registry, utcNow, runtimeActive: false);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prune_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Prune*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prune_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Prune(BridgingIT.DevKit.Common.ProfilingWriterRegistry,System.DateTimeOffset)">
+    <span dir="auto">Prune(ProfilingWriterRegistry, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes failed unsealed clears and completed fences whose eligible writers no longer need replay protection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Prune(ProfilingWriterRegistry writers, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>writers</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Prune_BridgingIT_DevKit_Common_ProfilingWriterRegistry_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">coordinator.Prune(registry, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Result_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Result*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Result_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Result(BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear)">
+    <span dir="auto">Result(Clear)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Projects the clear's timestamps, deletion counts, provider scope, and remaining work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingClearResult Result(ProfilingClearCoordinator.Clear clear)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clear</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearResult.html">ProfilingClearResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Result_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = coordinator.Result(clear);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Seal_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Seal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Seal_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Seal(BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear,System.DateTimeOffset)">
+    <span dir="auto">Seal(Clear, DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves a prepared clear into application and wakes callers waiting for its lifecycle to change.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Seal(ProfilingClearCoordinator.Clear clear, DateTimeOffset utc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clear</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a>.<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">Clear</a></dt>
+    <dd></dd>
+    <dt><code>utc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Seal_BridgingIT_DevKit_Common_ProfilingClearCoordinator_Clear_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (coordinator.CanSeal(clear, registry, utcNow)) coordinator.Seal(clear, utcNow);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Validate_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Validate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Validate_BridgingIT_DevKit_Common_ProfilingClearRequest_" data-uid="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Validate(BridgingIT.DevKit.Common.ProfilingClearRequest)">
+    <span dir="auto">Validate(ProfilingClearRequest)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates dataset, UTC time bounds, and the exact operation selection allowed for group deletion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IResultError Validate(ProfilingClearRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearRequest.html">ProfilingClearRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.IResultError.html">IResultError</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ProfilingClearCoordinator_Validate_BridgingIT_DevKit_Common_ProfilingClearRequest__examples">Examples</h4>
+  <pre><code class="lang-csharp">var error = ProfilingClearCoordinator.Validate(request);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

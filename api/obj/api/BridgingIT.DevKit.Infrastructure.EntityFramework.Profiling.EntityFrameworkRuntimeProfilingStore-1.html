@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt; | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt; | bITdevKit API Reference ">
+      
+      <meta name="description" content="Stores shared profiling sessions through an application-owned Entity Framework context.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1" class="text-break">
+    <span dir="auto">Class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt;</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.html">Profiling</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Stores shared profiling sessions through an application-owned Entity Framework context.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt; : IRuntimeProfilingStore, IRuntimeProfilingCorrelationStore where TContext : DbContext, IProfilingDbContext</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TContext</code></dt>
+    <dd><p>The application context implementing <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.IProfilingDbContext.html">IProfilingDbContext</a>.</p>
+</dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">EntityFrameworkRuntimeProfilingStore&lt;TContext&gt;</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingStore.html">IRuntimeProfilingStore</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IRuntimeProfilingCorrelationStore.html">IRuntimeProfilingCorrelationStore</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.Enabled()).WithRuntimeProfiling()
+    .WithEntityFrameworkProvider&lt;AppDbContext&gt;();</code></pre>
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The singleton provider never retains a scoped context. Every operation owns a fresh dependency
+injection scope and context, while relational lifecycle mutations use serializable transactions.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.#ctor(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)">
+    <span dir="auto">EntityFrameworkRuntimeProfilingStore(IServiceScopeFactory)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stores shared profiling sessions through an application-owned Entity Framework context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EntityFrameworkRuntimeProfilingStore(IServiceScopeFactory scopeFactory)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scopeFactory</code> <span class="xref">IServiceScopeFactory</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddProfiling(options =&gt; options.Enabled()).WithRuntimeProfiling()
+    .WithEntityFrameworkProvider&lt;AppDbContext&gt;();</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1__ctor_Microsoft_Extensions_DependencyInjection_IServiceScopeFactory__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The singleton provider never retains a scoped context. Every operation owns a fresh dependency
+injection scope and context, while relational lifecycle mutations use serializable transactions.</p>
+</div>
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_Capabilities_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.Capabilities*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_Capabilities" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.Capabilities">
+    <span dir="auto">Capabilities</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets provider capabilities.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfilingStoreCapabilities Capabilities { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingStoreCapabilities.html">ProfilingStoreCapabilities</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddMarkerAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddMarkerAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddMarkerAsync_BridgingIT_DevKit_Common_ProfilingMarker_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddMarkerAsync(BridgingIT.DevKit.Common.ProfilingMarker,System.Threading.CancellationToken)">
+    <span dir="auto">AddMarkerAsync(ProfilingMarker, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Atomically adds a shared marker only while the session remains active.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingMarker&gt;&gt; AddMarkerAsync(ProfilingMarker marker, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>marker</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingMarker.html">ProfilingMarker</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingMarker.html">ProfilingMarker</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddMetricObservationAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddMetricObservationAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddMetricObservationAsync_BridgingIT_DevKit_Common_ProfilingMetricObservation_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddMetricObservationAsync(BridgingIT.DevKit.Common.ProfilingMetricObservation,System.Threading.CancellationToken)">
+    <span dir="auto">AddMetricObservationAsync(ProfilingMetricObservation, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Appends one immutable custom metric observation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingMetricObservation&gt;&gt; AddMetricObservationAsync(ProfilingMetricObservation observation, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>observation</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingMetricObservation.html">ProfilingMetricObservation</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingMetricObservation.html">ProfilingMetricObservation</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddRuntimeContextAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddRuntimeContextAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddRuntimeContextAsync_BridgingIT_DevKit_Common_RuntimeProfilingContext_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddRuntimeContextAsync(BridgingIT.DevKit.Common.RuntimeProfilingContext,System.Threading.CancellationToken)">
+    <span dir="auto">AddRuntimeContextAsync(RuntimeProfilingContext, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stores immutable node runtime context once per session and node.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingContext&gt;&gt; AddRuntimeContextAsync(RuntimeProfilingContext runtimeContext, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>runtimeContext</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingContext.html">RuntimeProfilingContext</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingContext.html">RuntimeProfilingContext</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddSnapshotAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddSnapshotAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_AddSnapshotAsync_BridgingIT_DevKit_Common_RuntimeProfilingSnapshot_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.AddSnapshotAsync(BridgingIT.DevKit.Common.RuntimeProfilingSnapshot,System.Threading.CancellationToken)">
+    <span dir="auto">AddSnapshotAsync(RuntimeProfilingSnapshot, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Appends one immutable runtime snapshot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSnapshot&gt;&gt; AddSnapshotAsync(RuntimeProfilingSnapshot snapshot, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>snapshot</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.html">RuntimeProfilingSnapshot</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSnapshot.html">RuntimeProfilingSnapshot</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ApplyRetentionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ApplyRetentionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ApplyRetentionAsync_System_Int32_System_TimeSpan_System_DateTimeOffset_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ApplyRetentionAsync(System.Int32,System.TimeSpan,System.DateTimeOffset,System.Threading.CancellationToken)">
+    <span dir="auto">ApplyRetentionAsync(int, TimeSpan, DateTimeOffset, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies configured age and count retention to unpinned terminal sessions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;int&gt;&gt; ApplyRetentionAsync(int maximumRetainedSessions, TimeSpan maximumSessionAge, DateTimeOffset utcNow, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maximumRetainedSessions</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>maximumSessionAge</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>utcNow</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<span class="xref">int</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ClearAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ClearAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ClearAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ClearAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ClearAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Atomically clears the complete store only when no session is active.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingClearResult&gt;&gt; ClearAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearResult.html">ProfilingClearResult</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_DeleteSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.DeleteSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_DeleteSessionAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.DeleteSessionAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">DeleteSessionAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes one terminal session and all associated records.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;bool&gt;&gt; DeleteSessionAsync(string sessionKey, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sessionKey</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<span class="xref">bool</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_DeleteUnpinnedSessionsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.DeleteUnpinnedSessionsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_DeleteUnpinnedSessionsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.DeleteUnpinnedSessionsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">DeleteUnpinnedSessionsAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes all unpinned terminal sessions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;int&gt;&gt; DeleteUnpinnedSessionsAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<span class="xref">int</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_FindNodeAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.FindNodeAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_FindNodeAsync_BridgingIT_DevKit_Common_RuntimeProfilingNodeCorrelation_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.FindNodeAsync(BridgingIT.DevKit.Common.RuntimeProfilingNodeCorrelation,System.Threading.CancellationToken)">
+    <span dir="auto">FindNodeAsync(RuntimeProfilingNodeCorrelation, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds registered Runtime process metadata; absent remote registrations return an absent value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingNode&gt;&gt; FindNodeAsync(RuntimeProfilingNodeCorrelation correlation, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>correlation</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingNodeCorrelation.html">RuntimeProfilingNodeCorrelation</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingNode.html">ProfilingNode</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_FindNodeAsync_BridgingIT_DevKit_Common_RuntimeProfilingNodeCorrelation_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var node = await store.FindNodeAsync(correlation, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_FindSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.FindSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_FindSessionAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.FindSessionAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">FindSessionAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a session by public readable key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSession&gt;&gt; FindSessionAsync(string sessionKey, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sessionKey</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetActiveSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetActiveSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetActiveSessionAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetActiveSessionAsync(System.Threading.CancellationToken)">
+    <span dir="auto">GetActiveSessionAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the active logical session when one exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSession&gt;&gt; GetActiveSessionAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetOrCreateActiveSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetOrCreateActiveSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetOrCreateActiveSessionAsync_BridgingIT_DevKit_Common_RuntimeProfilingSessionCreateRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetOrCreateActiveSessionAsync(BridgingIT.DevKit.Common.RuntimeProfilingSessionCreateRequest,System.Threading.CancellationToken)">
+    <span dir="auto">GetOrCreateActiveSessionAsync(RuntimeProfilingSessionCreateRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Atomically creates a session or returns the existing active session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSessionResolution&gt;&gt; GetOrCreateActiveSessionAsync(RuntimeProfilingSessionCreateRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionCreateRequest.html">RuntimeProfilingSessionCreateRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionResolution.html">RuntimeProfilingSessionResolution</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetOrCreateRunAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetOrCreateRunAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetOrCreateRunAsync_BridgingIT_DevKit_Common_RuntimeProfilingNodeCorrelation_BridgingIT_DevKit_Common_ProfilingNode_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetOrCreateRunAsync(BridgingIT.DevKit.Common.RuntimeProfilingNodeCorrelation,BridgingIT.DevKit.Common.ProfilingNode,System.Threading.CancellationToken)">
+    <span dir="auto">GetOrCreateRunAsync(RuntimeProfilingNodeCorrelation, ProfilingNode, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or creates the stable profiling node for one Broadcast process registration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingNode&gt;&gt; GetOrCreateRunAsync(RuntimeProfilingNodeCorrelation correlation, ProfilingNode proposedNode, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>correlation</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingNodeCorrelation.html">RuntimeProfilingNodeCorrelation</a></dt>
+    <dd></dd>
+    <dt><code>proposedNode</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingNode.html">ProfilingNode</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingNode.html">ProfilingNode</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetSessionDataAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetSessionDataAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_GetSessionDataAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.GetSessionDataAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">GetSessionDataAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads all records for one session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSessionData&gt;&gt; GetSessionDataAsync(string sessionKey, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sessionKey</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionData.html">RuntimeProfilingSessionData</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ImportSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ImportSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ImportSessionAsync_BridgingIT_DevKit_Common_RuntimeProfilingSessionData_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ImportSessionAsync(BridgingIT.DevKit.Common.RuntimeProfilingSessionData,System.Threading.CancellationToken)">
+    <span dir="auto">ImportSessionAsync(RuntimeProfilingSessionData, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Atomically inserts one complete, already-remapped terminal session graph.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSession&gt;&gt; ImportSessionAsync(RuntimeProfilingSessionData data, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionData.html">RuntimeProfilingSessionData</a></dt>
+    <dd><p>The complete terminal session graph to insert.</p>
+</dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd><p>Cancels the import.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;</dt>
+    <dd><p>The inserted session or a typed validation or provider failure.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ImportSessionAsync_BridgingIT_DevKit_Common_RuntimeProfilingSessionData_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var imported = await store.ImportSessionAsync(data, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ListSessionsAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ListSessionsAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_ListSessionsAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.ListSessionsAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ListSessionsAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lists stored sessions in reverse chronological order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;IReadOnlyList&lt;RuntimeProfilingSession&gt;&gt;&gt; ListSessionsAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_QueryCorrelationAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.QueryCorrelationAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_QueryCorrelationAsync_BridgingIT_DevKit_Common_RuntimeProfilingCorrelationRequest_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.QueryCorrelationAsync(BridgingIT.DevKit.Common.RuntimeProfilingCorrelationRequest,System.Threading.CancellationToken)">
+    <span dir="auto">QueryCorrelationAsync(RuntimeProfilingCorrelationRequest, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects evidence by exact process identity and observed intervals, returning a limit error instead of truncating.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingCorrelationSelection&gt;&gt; QueryCorrelationAsync(RuntimeProfilingCorrelationRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingCorrelationRequest.html">RuntimeProfilingCorrelationRequest</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingCorrelationSelection.html">RuntimeProfilingCorrelationSelection</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_QueryCorrelationAsync_BridgingIT_DevKit_Common_RuntimeProfilingCorrelationRequest_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await store.QueryCorrelationAsync(request, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_TryTransitionSessionAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.TryTransitionSessionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_TryTransitionSessionAsync_System_Guid_System_Collections_Generic_IReadOnlyCollection_BridgingIT_DevKit_Common_RuntimeProfilingSessionState__BridgingIT_DevKit_Common_RuntimeProfilingSessionState_System_DateTimeOffset_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.TryTransitionSessionAsync(System.Guid,System.Collections.Generic.IReadOnlyCollection{BridgingIT.DevKit.Common.RuntimeProfilingSessionState},BridgingIT.DevKit.Common.RuntimeProfilingSessionState,System.DateTimeOffset,System.Threading.CancellationToken)">
+    <span dir="auto">TryTransitionSessionAsync(Guid, IReadOnlyCollection&lt;RuntimeProfilingSessionState&gt;, RuntimeProfilingSessionState, DateTimeOffset, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transitions a session when its current state matches an expected state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSession&gt;&gt; TryTransitionSessionAsync(Guid sessionId, IReadOnlyCollection&lt;RuntimeProfilingSessionState&gt; expectedStates, RuntimeProfilingSessionState nextState, DateTimeOffset transitionedUtc, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sessionId</code> <span class="xref">Guid</span></dt>
+    <dd></dd>
+    <dt><code>expectedStates</code> <span class="xref">IReadOnlyCollection</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionState.html">RuntimeProfilingSessionState</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>nextState</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionState.html">RuntimeProfilingSessionState</a></dt>
+    <dd></dd>
+    <dt><code>transitionedUtc</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpdateSessionMetadataAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpdateSessionMetadataAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpdateSessionMetadataAsync_System_String_BridgingIT_DevKit_Common_RuntimeProfilingSessionMetadata_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpdateSessionMetadataAsync(System.String,BridgingIT.DevKit.Common.RuntimeProfilingSessionMetadata,System.Threading.CancellationToken)">
+    <span dir="auto">UpdateSessionMetadataAsync(string, RuntimeProfilingSessionMetadata, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Updates editable descriptive session metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingSession&gt;&gt; UpdateSessionMetadataAsync(string sessionKey, RuntimeProfilingSessionMetadata metadata, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sessionKey</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>metadata</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSessionMetadata.html">RuntimeProfilingSessionMetadata</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingSession.html">RuntimeProfilingSession</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpsertParticipationAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpsertParticipationAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpsertParticipationAsync_BridgingIT_DevKit_Common_RuntimeProfilingNodeParticipation_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpsertParticipationAsync(BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation,System.Threading.CancellationToken)">
+    <span dir="auto">UpsertParticipationAsync(RuntimeProfilingNodeParticipation, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds or updates a node's session participation state and cumulative totals.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;RuntimeProfilingNodeParticipation&gt;&gt; UpsertParticipationAsync(RuntimeProfilingNodeParticipation participation, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>participation</code> <a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.html">RuntimeProfilingNodeParticipation</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingNodeParticipation.html">RuntimeProfilingNodeParticipation</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpsertSegmentAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpsertSegmentAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_Profiling_EntityFrameworkRuntimeProfilingStore_1_UpsertSegmentAsync_BridgingIT_DevKit_Common_ProfilingSegment_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkRuntimeProfilingStore`1.UpsertSegmentAsync(BridgingIT.DevKit.Common.ProfilingSegment,System.Threading.CancellationToken)">
+    <span dir="auto">UpsertSegmentAsync(ProfilingSegment, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds or closes a node-owned segment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;ProfilingSegment&gt;&gt; UpsertSegmentAsync(ProfilingSegment segment, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>segment</code> <a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegment.html">ProfilingSegment</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult-1.html">IResult</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegment.html">ProfilingSegment</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -967,6 +967,36 @@ It allows configuration of DI services, logging and environment settings for the
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricCatalog.html">DatabaseMetricCatalog</a></dt>
+      <dd><p>Lists the fixed measurements supported by each database engine and scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricDefinition.html">DatabaseMetricDefinition</a></dt>
+      <dd><p>Defines one engine measurement and its external gauge.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricValue.html">DatabaseMetricValue</a></dt>
+      <dd><p>Describes a measured value or gap. Bytes preserve exact integer precision for sizes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsCapability.html">DatabaseMetricsCapability</a></dt>
+      <dd><p>Explains an opt-in that has no measurable resource.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsDescriptor.html">DatabaseMetricsDescriptor</a></dt>
+      <dd><p>Identifies a shared database or engine with opaque resource keys and a public label.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DatabaseMetricsSnapshot.html">DatabaseMetricsSnapshot</a></dt>
+      <dd><p>Stores current values in a checkpoint or only attempted groups in a history point.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.DateOnlyExtensions.html">DateOnlyExtensions</a></dt>
       <dd><p>Provides calendar arithmetic, range checks, boundary calculations, and timestamp conversions for <span class="xref">System.DateOnly</span> values.</p>
 </dd>
@@ -2106,6 +2136,11 @@ machine name and <code>base32</code> encoded <span class="xref">long</span> usin
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemoryMetricsStorageProvider.html">InMemoryMetricsStorageProvider</a></dt>
+      <dd><p>Retains records with exact stream, checkpoint, expiry, and generation indexes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemoryPipelineExecutionTracker.html">InMemoryPipelineExecutionTracker</a></dt>
       <dd><p>Tracks pipeline execution snapshots in memory for the current process.</p>
 </dd>
@@ -2113,6 +2148,11 @@ machine name and <code>base32</code> encoded <span class="xref">long</span> usin
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemoryProfilingStorageProvider.html">InMemoryProfilingStorageProvider</a></dt>
       <dd><p>Stores bounded Runtime and Operation history in one process-local provider scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemoryRuntimeProfilingStore.html">InMemoryRuntimeProfilingStore</a></dt>
+      <dd><p>Stores profiling diagnostic sessions in process-local memory.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2448,6 +2488,11 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricGaugeMeasurement.html">MetricGaugeMeasurement</a></dt>
+      <dd><p>Contains one observable gauge value and detached measurement tags.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.Metrics.html">Metrics</a></dt>
       <dd><p>Provides shared naming and timing helpers for runtime metrics.</p>
 </dd>
@@ -2455,6 +2500,151 @@ with a specified entry point.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsBuilderContext.html">MetricsBuilderContext</a></dt>
       <dd><p>Provides fluent configuration for the devkit metrics feature registration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsCheckpointQuery.html">MetricsCheckpointQuery</a></dt>
+      <dd><p>Seeks a source checkpoint page.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControl.html">MetricsControl</a></dt>
+      <dd><p>Shares atomic runtime flags and nested pause scopes across all metrics participants.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlBroadcast.html">MetricsControlBroadcast</a></dt>
+      <dd><p>Applies a transient application-wide override or clears local caches after a durable fence.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlBroadcastExecutionTracker.html">MetricsControlBroadcastExecutionTracker</a></dt>
+      <dd><p>Provides bounded process-local idempotency for metrics handler side effects.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlBroadcastHandler.html">MetricsControlBroadcastHandler</a></dt>
+      <dd><p>Applies transient switches independently of metrics-provider I/O.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlBroadcastService.html">MetricsControlBroadcastService</a></dt>
+      <dd><p>Adapts the standalone Broadcast service to Metrics's fixed participant snapshot semantics.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlBroadcastTargetSnapshot.html">MetricsControlBroadcastTargetSnapshot</a></dt>
+      <dd><p>Contains Metrics's immutable target set for one control operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsControlState.html">MetricsControlState</a></dt>
+      <dd><p>Describes effective process-wide controls, including temporary code scopes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsFeatureNames.html">MetricsFeatureNames</a></dt>
+      <dd><p>Maps normalized instrument families to the feature keys shared by recording and dashboard queries.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupHealth.html">MetricsGroupHealth</a></dt>
+      <dd><p>Describes a schedule and its latest outcome. Previous observations retain their original times during warmup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsGroupKey.html">MetricsGroupKey</a></dt>
+      <dd><p>Identifies one schedule in a collector. The containing report identifies the producing run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthAttempt.html">MetricsHealthAttempt</a></dt>
+      <dd><p>Correlates completion with the exact attempt admitted by the registry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthEntry.html">MetricsHealthEntry</a></dt>
+      <dd><p>Pairs a verified state header with optional evidence. An absent report leaves health unknown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthMetadata.html">MetricsHealthMetadata</a></dt>
+      <dd><p>Attaches bounded optional evidence to an existing writer or lease. The root writer descriptor stays readable as a NodeRun.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthPolicy.html">MetricsHealthPolicy</a></dt>
+      <dd><p>Evaluates measurement and delivery deadlines independently, using the producing run's settings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthRegistry.html">MetricsHealthRegistry</a></dt>
+      <dd><p>Holds the latest local evidence for fixed collector groups and feature slots without performing provider I/O.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthReport.html">MetricsHealthReport</a></dt>
+      <dd><p>Contains one detached run or shared-resource report. A report never contains the lease token.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthView.html">MetricsHealthView</a></dt>
+      <dd><p>Provides bounded, detached results for a single clear generation and provider scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryAccumulator.html">MetricsHistoryAccumulator</a></dt>
+      <dd><p>Builds bounded UTC summaries on the serialized storage writer after raw persistence succeeds.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryBucket.html">MetricsHistoryBucket</a></dt>
+      <dd><p>A validated summary attached to its original owned stream. Raw decoders never see summary JSON.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryCoverage.html">MetricsHistoryCoverage</a></dt>
+      <dd><p>Reports coverage independently of HTTP transport status.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryField.html">MetricsHistoryField</a></dt>
+      <dd><p>One observed scalar, its expected period and optional exact integer representation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryPlan.html">MetricsHistoryPlan</a></dt>
+      <dd><p>Plans UTC-aligned interior buckets and finer, nonoverlapping edge reads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryQuery.html">MetricsHistoryQuery</a></dt>
+      <dd><p>Seeks actual historical observations newest first.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistorySegment.html">MetricsHistorySegment</a></dt>
+      <dd><p>Contains distinct chronological first, minimum, maximum and last observations of one continuous field.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistorySeries.html">MetricsHistorySeries</a></dt>
+      <dd><p>A field's independent time axis. Null samples separate collection epochs and missing intervals.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistorySlice.html">MetricsHistorySlice</a></dt>
+      <dd><p>Describes a disjoint portion of an interval, using one seekable history tier.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistorySummary.html">MetricsHistorySummary</a></dt>
+      <dd><p>Versioned, bounded representation of a completed UTC bucket on one owned stream.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHistoryWindow.html">MetricsHistoryWindow</a></dt>
+      <dd><p>A bounded, half-open range in UTC milliseconds with an optional exact stream selection.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2473,8 +2663,13 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsOptionsBuilder.html">MetricsOptionsBuilder</a></dt>
-      <dd><p>Provides fluent configuration for <a class="xref" href="BridgingIT.DevKit.Common.MetricsOptions.html">MetricsOptions</a>.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsOwner.html">MetricsOwner</a></dt>
+      <dd><p>Identifies the owner of measurements independently of their feature and scope dimensions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsRecordingHealth.html">MetricsRecordingHealth</a></dt>
+      <dd><p>Tracks a feature's recording activity independently of its business outcomes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2483,8 +2678,243 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceAuthority.html">MetricsResourceAuthority</a></dt>
+      <dd><p>Captures publication authority at measurement start; it must never be replaced on a delayed result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionReceipt.html">MetricsResourceCollectionReceipt</a></dt>
+      <dd><p>Reports bounded provider-marker publication independently of later background measurement completion.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCollectionRequest.html">MetricsResourceCollectionRequest</a></dt>
+      <dd><p>Coalesces a bounded on-demand measurement request into one resource state row.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceCoordinator.html">MetricsResourceCoordinator</a></dt>
+      <dd><p>Retains immutable resource authority and renews it from the existing capture worker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceGaugeExtensions.html">MetricsResourceGaugeExtensions</a></dt>
+      <dd><p>Declares shared ownership independently of a metric's existing feature dimensions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceLeaseRequest.html">MetricsResourceLeaseRequest</a></dt>
+      <dd><p>Requests one bounded resource transition under an admitted process writer.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceLeaseResult.html">MetricsResourceLeaseResult</a></dt>
+      <dd><p>Returns authority and a provider-clock receipt for a resource lease.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourcePage.html">MetricsResourcePage</a></dt>
+      <dd><p>Returns one bounded page of shared resources independently of the selected node and run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsRunPage.html">MetricsRunPage</a></dt>
+      <dd><p>Returns one bounded run selector page, including historical/offline descriptors.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsService.html">MetricsService</a></dt>
-      <dd><p>Default implementation of <a class="xref" href="BridgingIT.DevKit.Common.IMetricsService.html">IMetricsService</a> backed by the shared devkit meter.</p>
+      <dd><p>Exposes the shared runtime controls through the recording service.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStateCursor.html">MetricsStateCursor</a></dt>
+      <dd><p>Contains scalar state continuation fields bound to one exact catalog selection.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStateQuery.html">MetricsStateQuery</a></dt>
+      <dd><p>Seeks a bounded metadata catalog page without reading measurement payloads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageBatch.html">MetricsStorageBatch</a></dt>
+      <dd><p>Owns a retry-stable write batch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageBuilderContext.html">MetricsStorageBuilderContext</a></dt>
+      <dd><p>Exposes storage provider selection independently of optional metric recording.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCapabilities.html">MetricsStorageCapabilities</a></dt>
+      <dd><p>Describes the coordination scope of the selected provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCaptureService.html">MetricsStorageCaptureService</a></dt>
+      <dd><p>Runs bounded metrics storage capture work without a Jobs dependency.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageClearRequest.html">MetricsStorageClearRequest</a></dt>
+      <dd><p>Advances the durable clear boundary.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCoordinator.html">MetricsStorageCoordinator</a></dt>
+      <dd><p>Publishes independent run contributions without hydrating older runs into live accumulators.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageCursor.html">MetricsStorageCursor</a></dt>
+      <dd><p>Contains validated scalar keyset continuation fields.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageDiagnostics.html">MetricsStorageDiagnostics</a></dt>
+      <dd><p>Exports cached persistence health without backend access or recursive writes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageIdentity.html">MetricsStorageIdentity</a></dt>
+      <dd><p>Creates stable identities and validates bounded query envelopes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageMaintenanceService.html">MetricsStorageMaintenanceService</a></dt>
+      <dd><p>Runs bounded metrics storage maintenance work without a Jobs dependency.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageObservation.html">MetricsStorageObservation</a></dt>
+      <dd><p>Contains one completed source-owned observation before generation stamping.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOpenRequest.html">MetricsStorageOpenRequest</a></dt>
+      <dd><p>Opens or reconciles a provider using one process identity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptions.html">MetricsStorageOptions</a></dt>
+      <dd><p>Configures bounded capture, persistence, restore, and retention.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageOptionsBuilder.html">MetricsStorageOptionsBuilder</a></dt>
+      <dd><p>Applies explicit fluent storage configuration after appsettings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStoragePage.html">MetricsStoragePage</a></dt>
+      <dd><p>Returns one bounded query page.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageProtocol.html">MetricsStorageProtocol</a></dt>
+      <dd><p>Shares bounded optimistic writer, resource, request, and clear transitions across providers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageProviderSelection.html">MetricsStorageProviderSelection</a></dt>
+      <dd><p>Tracks a single explicit provider choice during host composition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageQueryService.html">MetricsStorageQueryService</a></dt>
+      <dd><p>Bounds provider reads and cached durable views by pages, bytes, entries, series, and time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageQueue.html">MetricsStorageQueue</a></dt>
+      <dd><p>Bounds queued, selected, and retrying immutable record ownership.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadQuery.html">MetricsStorageReadQuery</a></dt>
+      <dd><p>Selects durable source data with explicit ownership and optional history.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageReadResult.html">MetricsStorageReadResult</a></dt>
+      <dd><p>Returns detached durable observations and explicit coverage without fabricating missing values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecord.html">MetricsStorageRecord</a></dt>
+      <dd><p>Contains immutable scalar query headers and a versioned source-owned payload.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSource.html">MetricsStorageSource</a></dt>
+      <dd><p>Adapts existing owners with bounded local export watermarks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSourceRegistration.html">MetricsStorageSourceRegistration</a></dt>
+      <dd><p>Defers resolving an existing singleton until background startup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSourceRegistry.html">MetricsStorageSourceRegistry</a></dt>
+      <dd><p>Registers the actual aggregation owners once and exposes detached registrations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageState.html">MetricsStorageState</a></dt>
+      <dd><p>Stores one typed clear, writer, or resource coordination row.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatePage.html">MetricsStorageStatePage</a></dt>
+      <dd><p>Returns bounded detached metadata and an exact continuation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStatus.html">MetricsStorageStatus</a></dt>
+      <dd><p>Exposes detached persistence health without backend I/O.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSweepRequest.html">MetricsStorageSweepRequest</a></dt>
+      <dd><p>Selects one bounded maintenance batch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageSweepResult.html">MetricsStorageSweepResult</a></dt>
+      <dd><p>Reports one maintenance batch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageWriteResult.html">MetricsStorageWriteResult</a></dt>
+      <dd><p>Reports an atomic write result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageWriterService.html">MetricsStorageWriterService</a></dt>
+      <dd><p>Runs bounded metrics storage writer work without a Jobs dependency.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStoredResource.html">MetricsStoredResource</a></dt>
+      <dd><p>Pairs a retained shared observation with its lease status at discovery time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStoredRun.html">MetricsStoredRun</a></dt>
+      <dd><p>Describes a retained run independently of measurement age or inferred process liveness.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsViewSelection.html">MetricsViewSelection</a></dt>
+      <dd><p>Selects logical node contributions without restricting shared-resource visibility.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsWriterHealth.html">MetricsWriterHealth</a></dt>
+      <dd><p>Captures the writer status and the interval applicable at the time of the report.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2658,6 +3088,26 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.NodeIdentityOptions.html">NodeIdentityOptions</a></dt>
+      <dd><p>Configures shared node identity before features start.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.NodeIdentityOptionsBuilder.html">NodeIdentityOptionsBuilder</a></dt>
+      <dd><p>Applies explicit shared identity configuration after appsettings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.NodeIdentityProvider.html">NodeIdentityProvider</a></dt>
+      <dd><p>Caches one feature-neutral descriptor using a process-wide run identifier.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.NodeRun.html">NodeRun</a></dt>
+      <dd><p>Identifies a logical application node and one execution of its process.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.NoneRule-1.html">NoneRule&lt;T&gt;</a></dt>
       <dd><p>Implements a validation rule that always returns true, indicating no validation checks are performed.</p>
 </dd>
@@ -2806,6 +3256,11 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfiler.html">OperationProfiler</a></dt>
+      <dd><p>Creates bounded operation scopes using the shared producing run identity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingAnalysis.html">OperationProfilingAnalysis</a></dt>
       <dd><p>Computes exact bounded distributions from retained roots and aggregate segment summaries.</p>
 </dd>
@@ -2813,6 +3268,16 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingAnalysisSelection.html">OperationProfilingAnalysisSelection</a></dt>
       <dd><p>Returns exact bounded inputs for deterministic distributions and comparison.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingCaptureCounters.html">OperationProfilingCaptureCounters</a></dt>
+      <dd><p>Retains process-local capture and publication health counters.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingCleanupService.html">OperationProfilingCleanupService</a></dt>
+      <dd><p>Expires abandoned captures without cancelling the underlying business operation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2831,6 +3296,11 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingContext.html">OperationProfilingContext</a></dt>
+      <dd><p>Restores asynchronous profiling context when a nested scope ends.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingDimensionDiscovery.html">OperationProfilingDimensionDiscovery</a></dt>
       <dd><p>Returns exact dimension choices across a bounded retained selection, independently of visible rows.</p>
 </dd>
@@ -2838,6 +3308,11 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingDistribution.html">OperationProfilingDistribution</a></dt>
       <dd><p>Reports observed-duration statistics with explicit sample size.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OperationProfilingFrame.html">OperationProfilingFrame</a></dt>
+      <dd><p>Carries one ambient operation, segment, and suppression boundary.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3361,8 +3836,23 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingCaptureState.html">ProfilingCaptureState</a></dt>
+      <dd><p>Owns one bounded operation capture and its exact producing run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearAcknowledgement.html">ProfilingClearAcknowledgement</a></dt>
       <dd><p>Acknowledges a fixed completion cutoff and never advances it on retry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.html">ProfilingClearCoordinator</a></dt>
+      <dd><p>Coordinates bounded profiling clear fences and writer acknowledgements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingClearCoordinator.Clear.html">ProfilingClearCoordinator.Clear</a></dt>
+      <dd><p>Retains one clear's fixed writer targets, acknowledged cutoffs, and deletion progress.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3436,8 +3926,18 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingInvocation.html">ProfilingInvocation</a></dt>
+      <dd><p>Tracks one segment invocation within an operation capture.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingKeyComparer.html">ProfilingKeyComparer</a></dt>
       <dd><p>Compares profiling names using invariant uppercasing and ordinal equality.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingLifecycleLogger.html">ProfilingLifecycleLogger</a></dt>
+      <dd><p>Writes structured operation and segment lifecycle logs without retaining sensitive payloads.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3471,6 +3971,11 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingMeasurementAccumulator.html">ProfilingMeasurementAccumulator</a></dt>
+      <dd><p>Combines observed measurements using their declared aggregation semantics.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingMeasurementSummary.html">ProfilingMeasurementSummary</a></dt>
       <dd><p>Retains reducer state, contributing counts and completion ordering.</p>
 </dd>
@@ -3486,13 +3991,13 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingNodeIdentityProvider.html">ProfilingNodeIdentityProvider</a></dt>
-      <dd><p>Creates and caches one process descriptor without persistence or Broadcast dependencies.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingNodeMapping.html">ProfilingNodeMapping</a></dt>
+      <dd><p>Maps the shared process descriptor to Profiling's retained run metadata.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingNodeReference.html">ProfilingNodeReference</a></dt>
-      <dd><p>References one node through its public key.</p>
+      <dd><p>References one process run through its complete public key.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3511,8 +4016,18 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingOperationQueryCodec.html">ProfilingOperationQueryCodec</a></dt>
+      <dd><p>Validates operation selections and binds continuations to their query boundary.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingOperationRetention.html">ProfilingOperationRetention</a></dt>
       <dd><p>Describes effective retention without coupling maintenance to a backend type.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingOperationScope.html">ProfilingOperationScope</a></dt>
+      <dd><p>Completes one operation capture and restores its previous ambient context.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3528,6 +4043,11 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingOutcomeMeasurementSummary.html">ProfilingOutcomeMeasurementSummary</a></dt>
       <dd><p>Retains one measurement reducer for an invocation outcome.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingPageCursor.html">ProfilingPageCursor</a></dt>
+      <dd><p>Carries an ordered operation position and its query-bound paging boundary.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3576,6 +4096,11 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingRecordSnapshot.html">ProfilingRecordSnapshot</a></dt>
+      <dd><p>Copies and validates bounded immutable profiling records.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingRecordWriteResult.html">ProfilingRecordWriteResult</a></dt>
       <dd><p>Reports persistence disposition for one occurrence.</p>
 </dd>
@@ -3596,6 +4121,11 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentAccumulator.html">ProfilingSegmentAccumulator</a></dt>
+      <dd><p>Combines bounded segment invocations within one operation and producing run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentDimensionSummary.html">ProfilingSegmentDimensionSummary</a></dt>
       <dd><p>Exposes consistent, mixed and missing invocation metadata.</p>
 </dd>
@@ -3613,6 +4143,11 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentPathChoice.html">ProfilingSegmentPathChoice</a></dt>
       <dd><p>Reports retained executions owning one complete segment path.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingSegmentScope.html">ProfilingSegmentScope</a></dt>
+      <dd><p>Records one nested segment while preserving its operation capture boundary.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3661,6 +4196,21 @@ contained within a specified set of disallowed values.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingValueCodec.html">ProfilingValueCodec</a></dt>
+      <dd><p>Encodes and compares supported profiling scalar values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingValueValidator.html">ProfilingValueValidator</a></dt>
+      <dd><p>Validates bounded profiling keys, dimensions, and measurements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWallTimeAccumulator.html">ProfilingWallTimeAccumulator</a></dt>
+      <dd><p>Tracks observed wall time without counting overlapping segments twice.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWallTimeBucket.html">ProfilingWallTimeBucket</a></dt>
       <dd><p>Counts root time once by online top-level coverage.</p>
 </dd>
@@ -3673,6 +4223,21 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterLease.html">ProfilingWriterLease</a></dt>
       <dd><p>Carries original provider-issued identity and authoritative expiry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistrationState.html">ProfilingWriterRegistrationState</a></dt>
+      <dd><p>Retains a writer admission, its lease, and retirement state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.html">ProfilingWriterRegistry</a></dt>
+      <dd><p>Tracks exact-run writer leases and replay fences.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingWriterRegistry.Writer.html">ProfilingWriterRegistry.Writer</a></dt>
+      <dd><p>Retains the admission attempt and mutable lease state for one exact process-run writer.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5331,6 +5896,11 @@ Structs
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsTimestamp.html">MetricsTimestamp</a></dt>
+      <dd><p>Pairs a monotonic measurement start with the collection epoch that admitted it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleConstants.html">ModuleConstants</a></dt>
       <dd><p>Contains constant values utilized across the module system.</p>
 </dd>
@@ -5346,8 +5916,8 @@ Structs
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingNodeIdentity.html">ProfilingNodeIdentity</a></dt>
-      <dd><p>Identifies one application-process node.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ProfilingRunIdentity.html">ProfilingRunIdentity</a></dt>
+      <dd><p>Identifies one process run.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5582,6 +6152,11 @@ Implementing classes will provide access to user details such as user ID, user n
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IDatabaseMetricsCapabilities.html">IDatabaseMetricsCapabilities</a></dt>
+      <dd><p>Exposes unavailable registrations to the local dashboard without connection details.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IDatabaseReadyService.html">IDatabaseReadyService</a></dt>
       <dd><p>Tracks the readiness or fault state of one or more named databases.</p>
 </dd>
@@ -5727,8 +6302,52 @@ Implementing classes will provide access to user details such as user ID, user n
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsControl.html">IMetricsControl</a></dt>
+      <dd><p>Controls process-wide collection and persistence without clearing retained measurements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsControlBroadcast.html">IMetricsControlBroadcast</a></dt>
+      <dd><p>Marks a typed command as belonging to Metrics's Broadcast integration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsHealthQueryService.html">IMetricsHealthQueryService</a></dt>
+      <dd><p>Reads recent operational reports without loading metrics observations or querying the observed systems.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsHistoryProjector.html">IMetricsHistoryProjector</a></dt>
+      <dd><p>Extracts scalar chart values from a source's committed raw records.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsHistoryStreamSelector.html">IMetricsHistoryStreamSelector</a></dt>
+      <dd><p>Resolves an application-specific selection against immutable checkpoint metadata inside the same read budget.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsService.html">IMetricsService</a></dt>
-      <dd><p>Provides an easy-to-use abstraction for applications that want to emit custom devkit metrics.</p>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageProvider.html">IMetricsStorageProvider</a></dt>
+      <dd><p>Provides bounded storage beneath metric collection and aggregation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageQueryService.html">IMetricsStorageQueryService</a></dt>
+      <dd><p>Reads durable contributions without sampling features or overlaying unflushed local state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageSource.html">IMetricsStorageSource</a></dt>
+      <dd><p>Exports and restores one existing in-process aggregation owner without backend I/O.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IMetricsStorageStateStore.html">IMetricsStorageStateStore</a></dt>
+      <dd><p>Provides scalar state operations used by the shared fencing protocol.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5749,6 +6368,11 @@ Implementing classes will provide access to user details such as user ID, user n
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.INdjsonStreamObserver.html">INdjsonStreamObserver</a></dt>
       <dd><p>Receives one finalized output outcome per observed execution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.INodeIdentityProvider.html">INodeIdentityProvider</a></dt>
+      <dd><p>Provides the cached process descriptor shared by independent application features.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5955,11 +6579,6 @@ This is the base interface for all operation scopes used with ResultOperationSco
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IProfilingExecutionBoundaryBehavior.html">IProfilingExecutionBoundaryBehavior</a></dt>
       <dd><p>Allows a worker host to isolate inherited profiling context before invoking its behavior pipeline.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Common.IProfilingNodeIdentityProvider.html">IProfilingNodeIdentityProvider</a></dt>
-      <dd><p>Supplies one cached process identity without storage or Broadcast access.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6460,6 +7079,41 @@ Matches values commonly used by ADO.NET providers.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.MeasurementAggregation.html">MeasurementAggregation</a></dt>
       <dd><p>Declares the reduction of completed invocation samples.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsActivity.html">MetricsActivity</a></dt>
+      <dd><p>Identifies independently controllable metrics activities.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsHealthState.html">MetricsHealthState</a></dt>
+      <dd><p>Describes a verified collector or writer. Missing evidence is represented separately by query coverage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsOwnershipKind.html">MetricsOwnershipKind</a></dt>
+      <dd><p>Distinguishes process activity from an application resource observed by a collector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsResourceLeaseAction.html">MetricsResourceLeaseAction</a></dt>
+      <dd><p>Identifies a collector lease transition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageRecordKind.html">MetricsStorageRecordKind</a></dt>
+      <dd><p>Defines the supported MetricsStorageRecordKind values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageScopeKind.html">MetricsStorageScopeKind</a></dt>
+      <dd><p>Defines the supported MetricsStorageScopeKind values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MetricsStorageStateKind.html">MetricsStorageStateKind</a></dt>
+      <dd><p>Identifies the indexed row categories held in the existing metrics state store.</p>
 </dd>
     </dl>
     <dl class="jumplist">

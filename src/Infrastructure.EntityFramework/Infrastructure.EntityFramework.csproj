@@ -39,6 +39,7 @@
     <ProjectReference Include="..\Domain.Outbox\Domain.Outbox.csproj" />
     <ProjectReference Include="..\Application.Auditing\Application.Auditing.csproj" />
     <ProjectReference Include="..\Application.Caching\Application.Caching.csproj" />
+    <ProjectReference Include="..\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
 
   <ItemGroup>

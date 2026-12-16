@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Common.Abstractions\Common.Abstractions.csproj" />
     <ProjectReference Include="..\Common.Utilities\Common.Utilities.csproj" />
+    <ProjectReference Include="..\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
 
 </Project>

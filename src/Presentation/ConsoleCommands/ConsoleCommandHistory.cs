@@ -164,7 +164,11 @@ public static class ConsoleCommandHistory
     /// ConsoleCommandHistory.ClearKeepLast(10);
     /// </code>
     /// </example>
-    public static void ClearKeepLast(int keepLast)
+    public static void ClearKeepLast(int keepLast) => TryClearKeepLast(keepLast);
+
+    /// <summary>Clears the history and returns whether the change was saved to disk.</summary>
+    /// <example><code>var cleared = ConsoleCommandHistory.TryClearKeepLast(0);</code></example>
+    public static bool TryClearKeepLast(int keepLast)
     {
         EnsureInitialized();
 
@@ -175,22 +179,24 @@ public static class ConsoleCommandHistory
                 Items.Clear();
                 try
                 {
-                    if (File.Exists(filePath))
-                    {
-                        File.Delete(filePath);
-                    }
+                    File.Delete(filePath);
+                }
+                catch (DirectoryNotFoundException)
+                {
+                    return true;
                 }
                 catch (Exception ex)
                 {
                     RecordError(ex);
+                    return false;
                 }
 
-                return;
+                return true;
             }
 
             if (keepLast >= Items.Count)
             {
-                return;
+                return true;
             }
 
             var retained = Items.Skip(Math.Max(0, Items.Count - keepLast)).ToList();
@@ -199,10 +205,12 @@ public static class ConsoleCommandHistory
             try
             {
                 SaveItems();
+                return true;
             }
             catch (Exception ex)
             {
                 RecordError(ex);
+                return false;
             }
         }
     }

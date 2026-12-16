@@ -1,5 +1,7 @@
 namespace BridgingIT.DevKit.Application.Notifications;
 
+using System.Net.Security;
+using System.Security.Cryptography.X509Certificates;
 using BridgingIT.DevKit.Common;
 using MailKit.Net.Smtp;
 using MailKit.Security;
@@ -23,40 +25,58 @@ public enum SmtpConnectionMode
 public interface INotificationSmtpTokenProvider
 {
     /// <summary>Obtains an access token for the SMTP session.</summary>
+    /// <example><code>var token = await provider.GetAccessTokenAsync(cancellationToken);</code></example>
     Task<string> GetAccessTokenAsync(CancellationToken cancellationToken);
 }
 
 /// <summary>Hands off queued email to the configured SMTP relay.</summary>
 /// <example><code>var result = await transport.SendAsync(email, deliveryContext, cancellationToken);</code></example>
 public sealed class SmtpNotificationTransport(
-    SmtpSettings settings, Func<ISmtpClient> createClient, INotificationSmtpTokenProvider tokenProvider = null)
+    SmtpSettings settings, Func<ISmtpClient> createClient, INotificationSmtpTokenProvider tokenProvider = null,
+    ICertificateProvider certificates = null, ISecretProvider secrets = null, SmtpAuthenticationState authentication = null)
     : INotificationTransport<EmailMessage>, IHealthCheck
 {
-    /// <summary>Checks SMTP connectivity, TLS, and configured authentication without sending mail.</summary>
+    private readonly SmtpAuthenticationState state = authentication ?? new SmtpAuthenticationState(settings);
+
+    /// <summary>Reads observed authentication for managed credentials and probes other relays without sending mail.</summary>
     /// <example><code>var result = await transport.CheckHealthAsync(context, cancellationToken);</code></example>
-    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        return this.state.IsManaged || this.state.ConfigurationError is not null
+            ? Task.FromResult(this.state.ReadHealth())
+            : this.TestAuthenticationAsync(cancellationToken);
+    }
+
+    /// <summary>Explicitly opens a relay session and tests configured credentials without sending mail.</summary>
+    /// <example><code>var result = await transport.TestAuthenticationAsync(cancellationToken);</code></example>
+    public async Task<HealthCheckResult> TestAuthenticationAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (this.state.ConfigurationError is not null)
+        {
+            return this.state.ReadHealth();
+        }
+
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(5));
         var data = new Dictionary<string, object> { ["connection"] = HealthStatus.Unhealthy };
         try
         {
-            using var client = createClient();
-            await this.ConnectAsync(client, timeout.Token).WaitAsync(timeout.Token);
-            data["connection"] = HealthStatus.Healthy;
-            if (settings.UseOAuth2 || !string.IsNullOrEmpty(settings.Username))
-            {
-                data["authentication"] = HealthStatus.Unhealthy;
-                await this.AuthenticateAsync(client, timeout.Token).WaitAsync(timeout.Token);
-                data["authentication"] = HealthStatus.Healthy;
-            }
-
+            await this.TestSessionAsync(data, timeout.Token).WaitAsync(timeout.Token);
             return HealthCheckResult.Healthy("The SMTP relay passed its checks.", data);
         }
         catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
             return HealthCheckResult.Unhealthy("The SMTP relay connection or authentication check failed.", data: data);
         }
+    }
+
+    private async Task TestSessionAsync(Dictionary<string, object> data, CancellationToken cancellationToken)
+    {
+        using var lease = await this.AcquireCertificateAsync(cancellationToken);
+        using var client = createClient();
+        await this.OpenSessionAsync(client, lease, cancellationToken, data);
     }
 
     /// <summary>Applies the sender default and validates an email snapshot.</summary>
@@ -147,19 +167,27 @@ public sealed class SmtpNotificationTransport(
     }
 
     /// <inheritdoc />
+    /// <example><code>var result = await transport.SendAsync(email, context, cancellationToken);</code></example>
     public async Task<NotificationDeliveryOutcome> SendAsync(
         EmailMessage email, NotificationDeliveryContext context, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (this.state.ConfigurationError is not null)
+        {
+            return new(NotificationTransportDisposition.PermanentFailure, "smtp-configuration");
+        }
+
         using var message = CreateMessage(email, context.InternetMessageId);
         using var client = createClient();
         var request = new RecipientTrackingRequest(message,
             settings.EnvelopeSender is null ? message.From.Mailboxes.First() : MailboxAddress.Parse(settings.EnvelopeSender),
             Recipients(email).Select(address => MailboxAddress.Parse(address)).DistinctBy(address => address.Address, StringComparer.OrdinalIgnoreCase));
         var sending = false;
+        CertificateLease lease = null;
         try
         {
-            await this.ConnectAsync(client, cancellationToken);
-            await this.AuthenticateAsync(client, cancellationToken);
+            lease = await this.AcquireCertificateAsync(cancellationToken);
+            await this.OpenSessionAsync(client, lease, cancellationToken);
 
             sending = true;
             var result = await client.SendAsync(request, cancellationToken);
@@ -190,27 +218,130 @@ public sealed class SmtpNotificationTransport(
                 try { await client.DisconnectAsync(true, cancellationToken).WaitAsync(cancellationToken); }
                 catch (Exception) { /* A disconnect failure cannot alter the SMTP transaction outcome. */ }
             }
+
+            lease?.Dispose();
         }
     }
 
-    private Task ConnectAsync(ISmtpClient client, CancellationToken cancellationToken) =>
-        client.ConnectAsync(settings.Host, settings.Port, settings.ConnectionMode switch
-        {
-            SmtpConnectionMode.ImplicitTls => SecureSocketOptions.SslOnConnect,
-            SmtpConnectionMode.Plaintext => SecureSocketOptions.None,
-            _ => SecureSocketOptions.StartTls
-        }, cancellationToken);
-
-    private async Task AuthenticateAsync(ISmtpClient client, CancellationToken cancellationToken)
+    private async Task<CertificateLease> AcquireCertificateAsync(CancellationToken cancellationToken)
     {
-        if (settings.UseOAuth2)
+        if (settings.ClientCertificateName is null)
         {
-            var token = await tokenProvider.GetAccessTokenAsync(cancellationToken);
-            await client.AuthenticateAsync(new SaslMechanismOAuth2(settings.Username, token), cancellationToken);
+            return null;
         }
-        else if (!string.IsNullOrEmpty(settings.Username))
+
+        if (certificates is not null)
         {
-            await client.AuthenticateAsync(settings.Username, settings.Password, cancellationToken);
+            var result = await certificates.GetAsync(settings.ClientCertificateName, cancellationToken);
+            if (result.IsSuccess)
+            {
+                if (result.Value.HasPrivateKey)
+                {
+                    return result.Value;
+                }
+
+                result.Value.Dispose();
+            }
+        }
+
+        throw new InvalidOperationException("The SMTP client certificate is unavailable.");
+    }
+
+    private async Task OpenSessionAsync(ISmtpClient client, CertificateLease lease, CancellationToken cancellationToken,
+        Dictionary<string, object> data = null)
+    {
+        var oauth = settings.UseOAuth2 || settings.AccessTokenName is not null;
+        var password = settings.Password;
+        SaslMechanismOAuth2 mechanism = null;
+        if (oauth)
+        {
+            var token = tokenProvider is ManagedSmtpTokenProvider managed
+                ? await managed.GetAccessTokenAsync(lease, cancellationToken)
+                : await tokenProvider.GetAccessTokenAsync(cancellationToken);
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                throw new InvalidOperationException("The SMTP OAuth2 credential is unavailable.");
+            }
+
+            mechanism = new SaslMechanismOAuth2(settings.Username, token);
+        }
+        else if (settings.PasswordSecretName is not null)
+        {
+            var result = await secrets.GetAsync(settings.PasswordSecretName, cancellationToken);
+            password = result.IsSuccess ? result.Value.Reveal() : null;
+            if (password is null || settings.RequireAuthentication && string.IsNullOrWhiteSpace(password))
+            {
+                throw new InvalidOperationException("The SMTP password is unavailable.");
+            }
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        if (lease is not null)
+        {
+            client.ClientCertificates = new X509CertificateCollection { lease.Certificate };
+        }
+
+        try
+        {
+            await client.ConnectAsync(settings.Host, settings.Port, settings.ConnectionMode switch
+            {
+                SmtpConnectionMode.ImplicitTls => SecureSocketOptions.SslOnConnect,
+                SmtpConnectionMode.Plaintext => SecureSocketOptions.None,
+                _ => SecureSocketOptions.StartTls
+            }, cancellationToken);
+        }
+        catch (SslHandshakeException) when (lease is not null && !cancellationToken.IsCancellationRequested)
+        {
+            this.state.Record(false);
+            throw;
+        }
+
+        if ((settings.RequireAuthentication || lease is not null) && !client.IsSecure)
+        {
+            throw new InvalidOperationException("The SMTP connection requires TLS.");
+        }
+
+        if (data is not null)
+        {
+            data["connection"] = HealthStatus.Healthy;
+        }
+
+        if (lease is null && !oauth && string.IsNullOrEmpty(settings.Username))
+        {
+            return;
+        }
+
+        if (data is not null)
+        {
+            data["authentication"] = HealthStatus.Unhealthy;
+        }
+
+        try
+        {
+            if (lease is not null && client is CertificateSmtpClient mailKit && !mailKit.Presented(lease.Certificate))
+            {
+                throw new MailKit.Security.AuthenticationException("The SMTP relay did not negotiate the required client certificate.");
+            }
+
+            if (mechanism is not null)
+            {
+                await client.AuthenticateAsync(mechanism, cancellationToken);
+            }
+            else if (!string.IsNullOrEmpty(settings.Username))
+            {
+                await client.AuthenticateAsync(settings.Username, password, cancellationToken);
+            }
+        }
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        {
+            this.state.Record(false);
+            throw;
+        }
+
+        this.state.Record(true);
+        if (data is not null)
+        {
+            data["authentication"] = HealthStatus.Healthy;
         }
     }
 
@@ -236,5 +367,30 @@ public sealed class SmtpNotificationTransport(
 
         public override void OnRecipientNotAccepted(MailboxAddress recipient, SmtpResponse response) =>
             this.HadTemporaryRejection |= (int)response.StatusCode is >= 400 and < 500;
+    }
+}
+
+/// <summary>Confirms the SMTP relay requested the configured client certificate before credentials or mail are sent.</summary>
+/// <example><code>email.WithSmtpClient(_ =&gt; new CertificateSmtpClient()).WithClientCertificate("relay-client");</code></example>
+public sealed class CertificateSmtpClient : SmtpClient
+{
+    private SslStream tls;
+
+    internal bool Presented(X509Certificate2 certificate) =>
+        this.tls is { IsMutuallyAuthenticated: true, LocalCertificate: { } local } && local.Equals(certificate);
+
+    /// <inheritdoc />
+    protected override SslClientAuthenticationOptions GetSslClientAuthenticationOptions(
+        string host, RemoteCertificateValidationCallback remoteCertificateValidationCallback)
+    {
+        var options = base.GetSslClientAuthenticationOptions(host, remoteCertificateValidationCallback);
+        options.AllowTlsResume = false;
+        options.LocalCertificateSelectionCallback = (sender, _, certificates, _, _) =>
+        {
+            this.tls = sender as SslStream;
+            return certificates.Count == 1 ? certificates[0] : null;
+        };
+
+        return options;
     }
 }

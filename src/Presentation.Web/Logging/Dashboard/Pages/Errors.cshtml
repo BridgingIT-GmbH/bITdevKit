@@ -44,14 +44,15 @@
         @if (filter.NodeId != null)
         {
             <input type="hidden" name="nodeId" value="@filter.NodeId" />
-            <div class="small text-muted mb-1">Node @filter.NodeId · entries with recorded identity only</div>
+            <div class="small text-muted mb-1">Node @filter.NodeId@(await RenderPartialAsync<InfoTooltip, string>("The node filter excludes entries without a recorded node ID."))</div>
         }
     }
     <div class="card-body p-3">
         <div class="row g-2 align-items-end">
             <div class="col-12 col-lg-4">
                 <label class="form-label small" for="dashboard-errors-q">Search</label>
-                <input id="dashboard-errors-q" name="q" value="@filter.SearchText" class="form-control form-control-sm" placeholder="message, exception, trace, span, correlation, module">
+                @(await RenderPartialAsync<InfoTooltip, string>("Search by message, exception, trace, span, correlation ID or module."))
+                <input id="dashboard-errors-q" name="q" value="@filter.SearchText" class="form-control form-control-sm" placeholder="Message or ID">
             </div>
             <div class="col-6 col-lg-2">
                 <label class="form-label small" for="dashboard-errors-from">From UTC</label>

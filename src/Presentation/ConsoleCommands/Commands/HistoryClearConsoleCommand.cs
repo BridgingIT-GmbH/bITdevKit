@@ -9,8 +9,9 @@ using System.Collections.Generic;
 using Spectre.Console;
 
 /// <summary>
-/// Represents history clear console command.
+/// Removes saved commands from the host's shared history.
 /// </summary>
+/// <example><code>history clear</code></example>
 public class HistoryClearConsoleCommand : ConsoleCommandBase, IGroupedConsoleCommand
 {
     /// <summary>
@@ -23,20 +24,28 @@ public class HistoryClearConsoleCommand : ConsoleCommandBase, IGroupedConsoleCom
     /// </summary>
     public IReadOnlyCollection<string> GroupAliases => ["hist"];
 
-    /// <summary>
-    /// Gets or sets the keep last.
-    /// </summary>
-    [ConsoleCommandOption("keep-last", Alias = "k", Description = "Keep last N entries", Default = 10)] public int KeepLast { get; set; }
+    /// <summary>Gets or sets the number of recent entries to preserve. The default clears all history.</summary>
+    /// <example><code>history clear --keep-last 5</code></example>
+    [ConsoleCommandOption("keep-last", Alias = "k", Description = "Keep last N entries", Default = 0)]
+    public int KeepLast { get; set; }
+
     /// <summary>
     /// Initializes a new instance of the <c>HistoryClearConsoleCommand</c> class.
     /// </summary>
+    /// <example><code>var command = new HistoryClearConsoleCommand();</code></example>
     public HistoryClearConsoleCommand() : base("clear", "Clear command history (optionally keep last N)") { }
 
     /// <inheritdoc/>
+    /// <example><code>await command.ExecuteAsync(console, services);</code></example>
     public override Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
-        ConsoleCommandHistory.ClearKeepLast(Math.Max(0, this.KeepLast));
-        console.MarkupLine(this.KeepLast > 0 ? $"[green]History cleared; kept last {this.KeepLast} entries.[/]" : "[green]History fully cleared.[/]");
+        ArgumentOutOfRangeException.ThrowIfNegative(this.KeepLast);
+        if (!ConsoleCommandHistory.TryClearKeepLast(this.KeepLast))
+        {
+            throw new IOException("Unable to clear saved history. Check access to the history file.");
+        }
+
+        console.MarkupLine(this.KeepLast > 0 ? $"[green]History trimmed to {ConsoleCommandHistory.GetAll().Count} entries.[/]" : "[green]History fully cleared.[/]");
 
         return Task.CompletedTask;
     }

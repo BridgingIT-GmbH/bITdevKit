@@ -545,6 +545,8 @@ Summary cards show retained executions, completed latency samples, root failures
 
 Select a name to open that operation's filtered executions. The information action opens its slowest completed execution in the usual details dialog, or a retained occurrence when there are no completed samples. The comparison action seeds the existing comparison dialog with the operation and selected conditions. **Segment bottlenecks** opens a dialog with the top ten aggregate paths by self time, observed execution counts, invocation counts, calls per observed execution, self time per call and accumulated total/self time. Missing or unavailable timing is explicit. No execution-order capture is needed.
 
+[![Segment bottlenecks for Shipping.GetQuote showing that Request quote accounts for most of the self time](assets/dashboard/profiling/operation-segments.png)](assets/dashboard/profiling/operation-segments.png)
+
 Rankings analyze the complete selection before applying the Rows limit. They do not silently rank a partial sample: selections exceeding the configured analysis bound must be narrowed. The analysis uses the shared query admission, cancellation, deadline and publication boundary. Counts describe retained captures; sampling, partial coverage and capture loss can affect representativeness.
 
 `IOperationProfilingQueryService.InsightsAsync(...)` provides the same bounded analysis programmatically. The dashboard-only `/profiling/insights/data` route shares dashboard authorization and returns summaries rather than complete operation payloads.
@@ -572,8 +574,6 @@ Results remain inside the dialog. The table shows retained execution counts, med
 The segment table matches full, case-insensitive paths, including parent segments. Choose mean total or self duration per observed execution, or mean total or self duration per invocation. Each side shows invocation and execution counts so different coverage is visible. A path absent from one side is marked **Not recorded**, rather than treated as zero. Total durations can overlap through nesting or parallelism; self duration excludes observed child work.
 
 [![Comparing executions of the same operation under independently selected conditions in a dashboard dialog](assets/dashboard/profiling/operation-comparison.png)](assets/dashboard/profiling/operation-comparison.png)
-
-This detail figure predates the common dialog spacing; its fields and workflow remain representative.
 
 [![Recent handler and orchestration executions with readable group names, information buttons and single-line rows](assets/dashboard/profiling/operations.png)](assets/dashboard/profiling/operations.png)
 
@@ -763,11 +763,11 @@ Profiling rejects start and snapshot operations before creating a session or pub
 
 ### Entity Framework context
 
-The consuming application owns its `DbContext`, implements `IProfilingDbContext`, and explicitly configures the profiling model. `DbContext.Set<TEntity>()` already supplies the interface contract; individual profiling `DbSet` properties are unnecessary.
+The consuming application owns its `DbContext`, implements `IProfilingContext`, and explicitly configures the profiling model. `DbContext.Set<TEntity>()` already supplies the interface contract; individual profiling `DbSet` properties are unnecessary.
 
 ```csharp
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
-    : DbContext(options), IProfilingDbContext
+    : DbContext(options), IProfilingContext
 {
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

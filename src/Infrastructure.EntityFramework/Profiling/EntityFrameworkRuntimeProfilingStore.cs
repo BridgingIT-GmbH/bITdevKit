@@ -16,7 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 /// Stores shared profiling sessions through an application-owned Entity Framework context.
 /// </summary>
 /// <typeparam name="TContext">
-/// The application context implementing <see cref="IProfilingDbContext"/>.
+/// The application context implementing <see cref="IProfilingContext"/>.
 /// </typeparam>
 /// <remarks>
 /// The singleton provider never retains a scoped context. Every operation owns a fresh dependency
@@ -30,7 +30,7 @@ using Microsoft.Extensions.DependencyInjection;
 /// </example>
 public sealed partial class EntityFrameworkRuntimeProfilingStore<TContext>(IServiceScopeFactory scopeFactory)
     : IRuntimeProfilingStore, IRuntimeProfilingCorrelationStore
-    where TContext : DbContext, IProfilingDbContext
+    where TContext : DbContext, IProfilingContext
 {
     private readonly SemaphoreSlim lifecycleGate = new(1, 1);
     internal Func<CancellationToken, Task<IResult<ProfilingClearResult>>> SharedClear { get; set; }

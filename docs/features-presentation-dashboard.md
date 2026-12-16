@@ -60,8 +60,6 @@ The selected palette supplies separate page, card, header, and filter surfaces. 
 Register the dashboard shell, build the application, and map the shared endpoint pipeline:
 
 ```csharp
-using BridgingIT.DevKit.Presentation.Web.Dashboard;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDashboard(options => options
@@ -221,6 +219,8 @@ Built-in page keys:
 | Overview | `dashboard.overview` | [Overview](#dashboard-index) | [Overview](assets/dashboard/01-overview-overview.png) |
 | System | `dashboard.system` | [System](#system) | [System](assets/dashboard/03-system-system.png) |
 | Health | `health` | [Health](#health) | [Health](assets/dashboard/05-health-health.png) |
+| Integrations | `integrations` | [Integrations](#integrations) | — |
+| Secrets | `secrets` | [Secrets](#secrets) | [Current keys](assets/dashboard/23-secrets-secrets.png), [Version history](assets/dashboard/secrets/versions.png) |
 | Services | `services` | [Services](#services) | — |
 | Metrics | `metrics` | [Metrics](features-metrics.md#dashboard-guide) | [Metrics](assets/dashboard/04-metrics-metrics.png) |
 | Profiling | `profiling` | [Profiling](features-profiling.md#dashboard) | [Runtime](assets/dashboard/profiling/runtime-overview.png), [Operations](assets/dashboard/profiling/operations.png), [Requests](assets/dashboard/profiling/requests.png) |
@@ -421,6 +421,13 @@ The dashboard shell uses fixed built-in routes below the configured `GroupPath`.
 | Dashboard sign-out | `POST /_bdk/dashboard/signout` |
 | Health page | `/_bdk/dashboard/health` |
 | Health content fragment | `/_bdk/dashboard/health/content` |
+| Integrations, Certificates tab | `/_bdk/dashboard/integrations` |
+| Access Tokens | `/_bdk/dashboard/integrations/access-tokens` |
+| HTTP Clients | `/_bdk/dashboard/integrations/http-clients` |
+| Integration diagnostics | `/_bdk/dashboard/integrations/diagnostics` |
+| Integration health | `/_bdk/dashboard/integrations/health` |
+| Current secrets | `/_bdk/dashboard/secrets` |
+| Deleted secrets | `/_bdk/dashboard/secrets/deleted` |
 | Services overview | `/_bdk/dashboard/services` |
 | Services overview content fragment | `/_bdk/dashboard/services/content` |
 | Services overview with a worker dialog open | `/_bdk/dashboard/services/{workerId}` |
@@ -551,6 +558,78 @@ If `AddHealthChecks()` is not registered, the page and card show an unavailable 
 
 Inspect individual checks to distinguish a database-readiness issue from a background-service or provider failure. The page reports the registered checks; registering the dashboard does not add feature-specific checks by itself.
 
+### <img class="bdk-doc-icon" src="assets/features/integrations.svg" width="24" height="24" alt=""> Integrations
+
+Call `WithDashboard()` on the Certificates, Access Tokens, or HTTP client builder to add one **Integrations** page and one overview card. All five tabs remain available. Refresh reads this host's snapshots without loading credentials, renewing tokens, or contacting a partner.
+
+| Tab | What to check |
+| --- | --- |
+| [Certificates](common-utilities-certificates.md) | Compare current availability and UTC expiry with the last reload outcome. Counts and the expiry timeline follow the active filters. |
+| [Access Tokens](common-utilities-access-tokens.md) | Check token usability, expiry, and the next renewal or retry time. A token can remain **Usable** after a failed renewal. |
+| [HTTP Clients](common-utilities-http-clients.md) | Check authentication, trust warnings, traffic, and the last endpoint test. **Chaos enabled** flags clients that can simulate failures. |
+| Diagnostics | Check the latest operation, completion time, duration, and outcome for each registration. The charts show [integration metrics](features-metrics.md#integration-metrics) for this host over the last 15 minutes. |
+| Health | Compare each observed state with its contribution to readiness. The overview card reports the worst contribution, or **Not checked** if none applies. |
+
+For example, open `/_bdk/dashboard/integrations/http-clients?name=shipping`. Follow the client's token to its signing certificate. If you have access to [Secrets](#secrets), the certificate can link to its key metadata. Direct links override the remembered tab.
+
+**Not configured** means the feature or check endpoint is absent. **No registrations** means the feature returned an empty list. **Unavailable** means the dashboard could not read a snapshot. A dash in a duration column means there is no sample. If metrics are off, the latest observations remain available.
+
+#### Readiness on this host
+
+| Observation | Readiness |
+| --- | --- |
+| Unused on-demand certificate, disabled or unused token, or token that expired between uses without a failure | **Neutral**. Reading status leaves the source untouched. |
+| First certificate load in progress, pending background load, or certificate in its critical expiry window | **Degraded**. |
+| Failed certificate load or token acquisition, including renewal | **Degraded** while the previous credential remains usable. Otherwise **Unhealthy** for a required registration and **Degraded** for an optional one. |
+| A secret lookup alone blocks a credential or HTTP check | Diagnostic only. `SecretsNotReady` defers the initial certificate load. An HTTP check blocked before dispatch keeps the previous result and timestamp. |
+| Scheduled HTTP check with `Optional` or `Required` readiness | Pending, slow, or stale results contribute **Degraded**. Failure contributes **Degraded** for optional checks and **Unhealthy** for required checks. A stale required failure stays **Unhealthy**. |
+
+An HTTP check is **Disabled** when switched off and **Not tested** while enabled without a result. Invalid settings prevent testing. Manual checks and the default `DiagnosticsOnly` policy leave readiness unchanged.
+
+#### Integration operations
+
+The page starts read-only. Each feature needs both `AllowOperations()` and a named policy. Users must sign in and satisfy the dashboard group's rules and that policy. This example uses the host's `ManageCertificates` policy.
+
+```csharp
+builder.Services.AddCertificates(builder.Configuration, certificates => certificates
+	.WithDashboard(d => d.AllowOperations().WithOperationsPolicy("ManageCertificates")));
+```
+
+- **Validate** checks the loaded certificate. **Load** starts an unused on-demand registration. **Reload** reads the source again.
+- **Reload all** includes eligible registrations hidden by filters. Confirm the host-wide action to see each outcome, including skipped and failed registrations.
+- **Acquire**, **Renew**, and **Invalidate** act on a named token. **Retry** is available after a certificate or token failure.
+- **Test connection** sends a request only to the enabled endpoint configured for that client.
+
+Both Integrations and Secrets require authenticated, antiforgery-protected POSTs for operations. The server checks authorization and eligibility, marks responses `no-store`, and audits allowed and denied actions without recording credential values.
+
+### <img class="bdk-doc-icon" src="assets/features/secrets.svg" width="24" height="24" alt=""> Secrets
+
+Call `WithDashboard()` on the [Secrets builder](common-secrets.md) to add a separate sidebar entry. Browse current key metadata by prefix or open **Deleted** for recovery deadlines. A partial list contains only known keys when the provider cannot enumerate the store. Page refresh never fetches a value or refreshes the credential cache.
+
+[![Secrets dashboard with the provider status, encryption settings and current keys](assets/dashboard/23-secrets-secrets.png)](assets/dashboard/23-secrets-secrets.png)
+
+Select a key name to see its [version history](assets/dashboard/secrets/versions.png). **Refresh** reloads that credential on this host. **Invalidate** removes its cached copy. See the [Secrets walkthrough](common-secrets.md#use-the-secrets-dashboard) for setup, replacement, and recovery.
+
+For managed stores the page shows the current write mode. In [certificate mode](common-secrets.md#renew-or-replace-a-wrapping-certificate) it shows the configured certificate name and the last observed wrapping state. **Not checked** means no key operation has reported a result yet. **Rewrap required** means the current key differs from the wrapper. Follow the maintenance procedure before resuming encrypted writes. Viewing the page never unwraps the key.
+
+One **Secrets** readiness check covers the entire provider. The page shows **Not checked** until the first result. An unsupported probe reports **Degraded**. A failed or timed-out probe reports **Unhealthy**. A missing, disabled, or expired key can block a caller without changing provider health or host readiness.
+
+| Action | Required access |
+| --- | --- |
+| Browse metadata, cache status, and supported version history | Dashboard group access and any additional `WithReadPolicy(...)` requirement. |
+| Display current non-secret text or use **Refresh**, **Invalidate**, or **Invalidate all** on this host | Read access and the policy set by `WithManagementPolicy(...)`. Cache actions work with store writes disabled. |
+| [Generate master key](common-secrets.md#supply-a-master-key) | Read and management access. Works before you enable encryption or store writes. |
+| [Encrypt string](common-secrets.md#encrypt-a-string-from-the-dashboard) | Read and management access and an encryption-enabled provider. This works with named writes disabled. |
+| Create, replace, enable, disable, delete, recover, restore, or re-encrypt values | Management and read access, provider support and permission, and `AllowSecretOperations()` on the Secrets builder. Store writes default to off. |
+
+Managers can open [**Tools**](assets/dashboard/secrets/tools.png) beside Refresh on either tab. **Invalidate all** asks for confirmation before clearing the Secrets cache on this host, including keys outside the current filter.
+
+Select **Tools →** [**Generate master key**](assets/dashboard/secrets/generate-key.png) for a new development key. Your browser displays the Base64 key until you close the dialog. Select **Copy** to use it elsewhere. The dashboard leaves the provider and its active key unchanged.
+
+Select **Tools →** [**Encrypt string**](assets/dashboard/secrets/encrypt-string.png) to encrypt an application value. Enter the purpose your application uses for decryption, enter the text, and select **Encrypt**. Copy the encrypted string before closing the dialog. The dashboard cannot decrypt it.
+
+Before displaying text, the server verifies the current version and its non-secret classification together. Replacement fields start blank. No role can reveal sensitive values, download stored bytes, or purge deleted keys through the dashboard.
+
 ### <img class="bdk-doc-icon" src="assets/features/background-worker.svg" width="24" height="24" alt=""> Services
 
 Open **Services** to monitor registered `BackgroundWorkerService` instances on the current host. The overview shows each worker's lifecycle, health, schedule, queue depth, and last outcome. Select a worker to see its description, if provided, in the details dialog. The dialog also shows the last run's duration and completion time, active and pending requests, and retained work history.
@@ -617,10 +696,6 @@ The application or plugin assembly that owns the `.cshtml` files must reference 
 Use one page set per module. Each page owns its display route, optional content fragments, optional dashboard index card, and optional local actions.
 
 ```csharp
-namespace MyApp.Modules.Catalog.Dashboard;
-
-using BridgingIT.DevKit.Presentation.Web.Dashboard;
-
 public sealed class CatalogDashboard(DashboardEndpointsOptions options)
     : DashboardPageSet(options)
 {
@@ -678,26 +753,15 @@ Use `.HideFromSidebar()` for utility pages and `.HideFromIndex()` for pages that
 
 ### RazorSlice imports
 
-For project-local dashboard pages, add a `_ViewImports.cshtml` beside the pages.
+Place `_ViewImports.cshtml` beside the pages. Follow the [Integrations dashboard imports](../src/Presentation.Web/Integrations/Dashboard/Pages/_ViewImports.cshtml) for RazorSlices, dependency injection, and the shared dashboard controls. Replace the feature-specific imports with those for your module.
 
-```razor
-@using BridgingIT.DevKit.Presentation.Web.Dashboard
-@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
-@using Microsoft.Extensions.DependencyInjection
-@using RazorSlices
-
-@tagHelperPrefix __disable_tagHelpers__:
-@removeTagHelper *, Microsoft.AspNetCore.Mvc.Razor
-```
-
-RazorSlices currently do not support Tag Helpers in this repo because warnings are treated as errors and RazorSlices marks Tag Helper APIs obsolete. Use RazorSlice base classes and normal Razor markup instead.
+Keep both Tag Helper directives. They disable MVC Tag Helpers because RazorSlices marks those APIs obsolete and the project treats warnings as errors.
 
 ### RazorSlice page
 
 Use `DashboardPageSlice` for full dashboard pages and `DashboardContentSlice` for content fragments. The page can resolve services directly because it is server-rendered.
 
 ```razor
-@using MyApp.Modules.Catalog.Application
 @inherits DashboardPageSlice
 
 @{
@@ -882,16 +946,16 @@ builder.Services.AddDashboard(options =>
 
 ## Consistent page controls
 
-`Dashboard.Pages.InfoTooltip` renders a keyboard-focusable info button with an encoded description, accessible name and Bootstrap tooltip. Use it for short explanations beside cards, headers and settings:
+Use `InfoTooltip` beside a label or heading for a short explanation. Keep warnings, validation errors and action limits visible. For example, an export menu can show its row limit and use an info button to explain which columns it includes.
 
 ```razor
-@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
-
 <span>Owned memory @(await RenderPartialAsync<InfoTooltip, string>(
     "Memory retained by this process for the selected collection."))</span>
 ```
 
-The shell initializes tooltips on initial load. Pages that replace fragments initialize the new controls with `bootstrap.Tooltip.getOrCreateInstance` and dispose tooltip instances before removing their owner elements. The shared control uses `data-dashboard-help`, hover and focus triggers, and text-only tooltip content. Application Caching uses this control with its fragment lifecycle.
+Hover, focus or tap the info button to read the explanation. With the button focused, press Escape to dismiss the tooltip and keep the dialog open. The button uses the same text for its accessible name.
+
+The dashboard initializes info buttons on page load and when `createRefresher` replaces HTML. If you supply a custom `applyResponse`, dispose the Bootstrap tooltips before removing their buttons and call `bootstrap.Tooltip.getOrCreateInstance` on each new `[data-dashboard-help]` button.
 
 The breadcrumb provides the page title. Equivalent pages place their compact refresh toolbar first, routed view pills second, then context and filters, results, and continuation controls. Filter forms use a text Apply action and a circled-X Reset action (`bi-x-circle`, with the accessible name Reset filters) beside the final criteria on desktop. The pair wraps together on narrow screens. Editing a criterion creates a draft; refresh, export and continuation use the last successful selection. Reset preserves context, row-size and refresh preferences while clearing investigation criteria.
 

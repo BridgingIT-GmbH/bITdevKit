@@ -6,7 +6,7 @@ Weather dashboard module built on [bITdevKit](../../README.md). Demonstrates Act
 
 WeatherFiesta lets authenticated users subscribe to cities, view current weather and forecasts, receive alerts and recommendations, and export data. A subscription plan system gates features like city limits, forecast depth, comparison, and export.
 
-Weather data comes from the [Open-Meteo](https://open-meteo.com/) free API via a service agent abstraction — the Application layer never touches HTTP directly.
+Weather data comes from [Open-Meteo](https://open-meteo.com/). The typed HTTP client reads its [API key from SQL Server](#open-meteo-api-key-in-sql-server) for forecasts, city searches, city lookups and health checks.
 
 ## Architecture
 
@@ -97,6 +97,24 @@ Host configuration overrides collection settings under `Caching:Application`:
 In local development, the administrator dashboard exposes **Caching** at `/_bdk/dashboard/caching`, with collections, entry keys, diagnostics, shared loads and operations. Key and dimension display is enabled within the administrator dashboard. Metric history is enabled with finite retention. The geocoding endpoint at `/api/core/cities/suggestions` retains its normal authentication requirement.
 
 `CoreDbContext` implements `IApplicationCachingContext`, which enriches the model with the annotated `__Caching_*` tables. Local database creation includes those tables. Persistent deployments deploy the consumer context's EF schema before signaling its named `CoreDbContext` readiness gate. `AddSqlServerDbContext(...).WithDbContextFactory()` supplies an independently owned context for each native cache call from the shared SQL Server configuration, without request transactions or scoped save interceptors.
+
+## Open-Meteo API key in SQL Server
+
+[CoreModule](WeatherFiesta.Presentation.Web.Server/Modules/Core/CoreModule.cs) registers [Secrets](../../docs/common-secrets.md) on the existing SQL Server `CoreDbContext`. After the database is ready, the startup task inserts `open-meteo-api-key` if it is missing. The master key under `Secrets:Encryption:Keys:demo` in [appsettings.json](WeatherFiesta.Presentation.Web.Server/appsettings.json) encrypts the stored value. The sample uses no certificate.
+
+If your local development database predates the Secrets tables, stop WeatherFiesta, back up any data you want to keep and drop the sample database. On the next local development startup, WeatherFiesta creates the database with the Secrets tables.
+
+[AddOpenMeteo](WeatherFiesta.Presentation.Web.Server/Modules/Core/CoreModuleExtensions.cs) calls `WithApiKeyFromSecret("open-meteo-api-key", ApiKeyLocation.Query, api.ApiKeyQueryParameterName)`. The [HTTP client](../../docs/common-utilities-http-clients.md#send-an-api-key-in-a-header-or-query-parameter) adds the key once to each request to the configured HTTPS origins. If the key is unavailable, the request fails before it reaches Open-Meteo.
+
+The [free API](https://open-meteo.com/en/pricing) needs no credentials. Its forecast endpoint redirects requests containing `apikey` to the customer service. The sample overrides the query name to `api_key` so you can exercise SQL retrieval and query encoding without a subscription. The free service ignores this demo parameter.
+
+To try rotation with disposable data, sign in as an administrator in Development. Open **Secrets**, replace `open-meteo-api-key` and trigger a weather refresh. **Integrations** shows activity for `open-meteo`. Updating the seed in configuration leaves the existing SQL value intact.
+
+**Both checked-in keys are public examples.** Before using a real key, follow these steps.
+
+1. Under `Modules:Core:OpenMeteo`, set `ApiKeyQueryParameterName` to `apikey`. Use the [customer forecast](https://open-meteo.com/en/docs) host `customer-api.open-meteo.com` for `ForecastBaseUrl` and the [customer geocoding](https://open-meteo.com/en/docs/geocoding-api) host `customer-geocoding-api.open-meteo.com` for `GeocodingBaseUrl` and `LookupBaseUrl`. Keep the existing paths. Redact query strings in proxy logs and traces.
+2. Set `Secrets__Encryption__ActiveKeyId` to a new ID such as `private01`. Supply a random 32-byte Base64 master key in `Secrets__Encryption__Keys__private01` through protected configuration. Keep previous keys available for retained versions.
+3. On a new database, supply the API key through `Secrets__Seeds__0__Value` before first startup. If `open-meteo-api-key` exists, replace its value through Secrets.
 
 ## Key Patterns
 
@@ -215,33 +233,35 @@ Base URL: `https://localhost:5001`
 
 ## Configuration
 
-`CoreModuleConfiguration` (bound from `appsettings.json` section `CoreModule`):
+`CoreModuleConfiguration` reads the `Modules:Core` section in `appsettings.json`. The top-level `Secrets` section configures [encryption and the API key seed](#open-meteo-api-key-in-sql-server).
 
 ```json
 {
-  "CoreModule": {
-    "ConnectionStrings": {
-      "Default": "Server=...;Database=WeatherFiesta;..."
-    },
-    "SeederTaskStartupDelay": "00:00:05",
-    "StaleThresholdMinutes": 60,
-    "Jobs": {
-      "IngestionCron": "*/30 * * * *",
-      "CleanupCron": "0 2 * * *",
-      "CleanupRetentionDays": 31
-    },
-    "ForecastDays": 16,
-    "GeocodingMinQueryLength": 3,
-    "ComparisonMaxCities": 10,
-    "DefaultPlan": "Free",
-    "OpenMeteo": {
-      "GeocodingBaseUrl": "https://geocoding-api.open-meteo.com/v1",
-      "ForecastBaseUrl": "https://api.open-meteo.com/v1/forecast",
-      "LookupBaseUrl": "https://geocoding-api.open-meteo.com/v1/get",
-      "TimeoutSeconds": 10,
-      "RetryCount": 3,
-      "RetryDelayMs": 1000,
-      "InterCallDelayMs": 100
+  "Modules": {
+    "Core": {
+      "ConnectionStrings": {
+        "Default": "Server=...;Database=WeatherFiesta;..."
+      },
+      "StaleThresholdMinutes": 60,
+      "Jobs": {
+        "IngestionCron": "*/30 * * * *",
+        "CleanupCron": "*/5 * * * *",
+        "CleanupRetentionDays": 31
+      },
+      "ForecastDays": 16,
+      "GeocodingMinQueryLength": 3,
+      "ComparisonMaxCities": 10,
+      "DefaultPlan": "Free",
+      "OpenMeteo": {
+        "ApiKeyQueryParameterName": "api_key",
+        "GeocodingBaseUrl": "https://geocoding-api.open-meteo.com/v1",
+        "ForecastBaseUrl": "https://api.open-meteo.com/v1/forecast",
+        "LookupBaseUrl": "https://geocoding-api.open-meteo.com/v1/get",
+        "TimeoutSeconds": 10,
+        "RetryCount": 3,
+        "RetryDelayMs": 1000,
+        "InterCallDelayMs": 100
+      }
     }
   }
 }

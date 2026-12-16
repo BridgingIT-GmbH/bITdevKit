@@ -10,7 +10,7 @@ public static partial class EncryptionHelper
     private const string KeyedPurposePrefix = "devkit.content.encryption.v1:";
     private const int DefaultStreamPayloadLimit = 16 * 1024 * 1024;
     private const int KeyedHeaderSize = 6;
-    private const int MaxKeyedOverhead = KeyedHeaderSize + ushort.MaxValue + GcmOverhead;
+    internal const int MaxKeyedOverhead = KeyedHeaderSize + ushort.MaxValue + GcmOverhead;
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     /// <summary>Encrypts bytes with the provider's active key and records its ID in an authenticated envelope.</summary>
@@ -223,7 +223,7 @@ public static partial class EncryptionHelper
         }
     }
 
-    private static (string KeyId, int HeaderLength) ReadKeyedHeader(ReadOnlySpan<byte> source)
+    internal static (string KeyId, int HeaderLength) ReadKeyedHeader(ReadOnlySpan<byte> source)
     {
         if (source.Length < KeyedHeaderSize || !source.StartsWith("BDK\x01"u8))
             throw new InvalidDataException("The keyed encryption envelope format is invalid.");

@@ -113,7 +113,7 @@ The host is a single `Program.cs` built from these layers:
 4. **Operations.** Profiling, metrics, dashboard, entities dashboard, console commands, health checks, OpenTelemetry.
 5. **Request pipeline.** `UseRequestCorrelation`, `UseRequestProfiling`, `UseRuleLogger`, `UseResultLogger`, `UseRequestProfilingExceptionObserver`, `UseRouting`, `UseRequestModuleContext`, `UseRequestLogging`, `UseRequestMetrics`, `UseModules`, `UseAuthentication`, `UseAuditing`, `UseProblemDetails`, `UseAuthorization`, `MapModules`, `MapEndpoints`, `UseConsoleCommandsInteractive`.
 
-`CoreDbContext` derives from `ModuleDbContextBase` and implements `IOutboxDomainEventContext`, `IOrchestrationContext`, `IJobsContext`, `IMessagingContext`, `IQueueingContext`, `ILoggingContext`, `IFileStorageContext`, `IDocumentStoreContext`, `IBlobStoreContext`, `IStoragePermalinkRegistryContext`, `IBroadcastingContext` and `IAuditingDbContext`. Each interface adds one or more `DbSet` properties. Path B has to explain this mechanism. It is how a plain `DbContext` takes on durable features.
+`CoreDbContext` derives from `ModuleDbContextBase` and implements `IOutboxDomainEventContext`, `IOrchestrationContext`, `IJobsContext`, `IMessagingContext`, `IQueueingContext`, `ILoggingContext`, `IFileStorageContext`, `IDocumentStoreContext`, `IBlobStoreContext`, `IStoragePermalinkRegistryContext`, `IBroadcastingContext` and `IAuditingContext`. Each interface adds one or more `DbSet` properties. Path B has to explain this mechanism. It is how a plain `DbContext` takes on durable features.
 
 ### 5.4 What a host needs before any feature
 
@@ -1131,7 +1131,7 @@ The other eleven recipes:
 | Document storage | `IDocumentStoreContext` | `AddDocumentStorage(o => o.Enabled()).WithEntityFrameworkClient<TDocument, ParcelsDbContext>()` | none | |
 | Blob storage | `IBlobStoreContext` | `AddBlobStorage(o => o.Enabled()).WithEntityFrameworkClient<ParcelsDbContext>()` | none | |
 | Storage permalinks | `IStoragePermalinkRegistryContext` | `AddStoragePermalinks()` with the EF registry | none | File or blob storage |
-| Auditing | `IAuditingDbContext` | `AddAuditing().WithEntityFrameworkProvider<ParcelsDbContext>()` | `app.UseAuditing()` | |
+| Auditing | `IAuditingContext` | `AddAuditing().WithEntityFrameworkProvider<ParcelsDbContext>()` | `app.UseAuditing()` | |
 | Broadcasting | `IBroadcastingContext` | `AddBroadcasting().WithEntityFrameworkRegistry<ParcelsDbContext>()` | none | |
 | Domain event outbox | `IOutboxDomainEventContext` | see "Outbox publication" in the domain events guide | none | The step 10 domain event. `RepositoryOutboxDomainEventBehavior` replaces `RepositoryDomainEventPublisherBehavior` on the repository, so each event is stored with the parcel and published later. The implementer takes the remaining steps from that guide. |
 | Log entries | `ILoggingContext` | `AddLogEntryServices<ParcelsDbContext>(...)` | none | SQL Server. The SQLite sample cannot run it, and the recipe says so. |
@@ -1206,7 +1206,7 @@ The collapsed table lists every feature with these columns: Feature, Package, Re
 | Document storage | `Application.Storage`, `Infrastructure.EntityFramework` | `AddDocumentStorage(...).WithEntityFrameworkClient<TDocument, T>()` | `IDocumentStoreContext` | Recipe |
 | Blob storage | `Application.Storage`, `Infrastructure.EntityFramework` | `AddBlobStorage(...).WithEntityFrameworkClient<T>()` | `IBlobStoreContext` | Recipe |
 | Storage permalinks | `Application.Storage`, `Infrastructure.EntityFramework` | `AddStoragePermalinks()` | `IStoragePermalinkRegistryContext` | Recipe |
-| Auditing | `Application.Auditing`, `Infrastructure.EntityFramework` | `AddAuditing().WithEntityFrameworkProvider<T>()` | `IAuditingDbContext` | Recipe |
+| Auditing | `Application.Auditing`, `Infrastructure.EntityFramework` | `AddAuditing().WithEntityFrameworkProvider<T>()` | `IAuditingContext` | Recipe |
 | Broadcasting | `Common.Utilities`, `Infrastructure.EntityFramework` | `AddBroadcasting().WithEntityFrameworkRegistry<T>()` | `IBroadcastingContext` | Recipe |
 | Domain event outbox | `Infrastructure.EntityFramework` | see the domain events guide | `IOutboxDomainEventContext` | Recipe |
 | Log entries | `Infrastructure.EntityFramework.SqlServer` | `AddLogEntryServices<T>(...)` | `ILoggingContext` | Recipe, SQL Server only |

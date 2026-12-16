@@ -1,0 +1,67 @@
+@inherits RazorSlice<IntegrationView>
+@implements IUsesLayout<_DashboardLayout, DashboardLayoutModel>
+<div class="dashboard-page-toolbar">
+    <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+        @foreach (var navItem in HttpContext.GetDashboardPages().Where(p => p.Key is "metrics" or "health"))
+        {
+            <a class="btn btn-sm btn-outline-secondary" href="@DashboardPath.Combine(HttpContext.Request.PathBase, navItem.Url)">@navItem.Title</a>
+        }
+        @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("integrations", "Refresh integrations")))
+    </div>
+</div>
+<nav class="nav nav-pills dashboard-view-tabs mb-2" aria-label="Integration views" data-dashboard-view>
+    @foreach (var tab in Tabs)
+    {
+        <a class="nav-link @(tab.Key == Model.Tab ? "active" : "")" aria-current="@(tab.Key == Model.Tab ? "page" : null)" href="@Model.Url(tab.Key)">@tab.Value</a>
+    }
+</nav>
+@if (Model.Tab == "certificates" && Model.Snapshot.Certificates.Count > 0)
+{
+    <form method="get" class="dashboard-filter-panel" action="@Model.Root" data-dashboard-view>
+        @if (Model.Filters.TryGetValue("prefix", out var prefix))
+        {
+            <input type="hidden" name="prefix" value="@prefix">
+        }
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-md">
+                <label class="form-label small mb-1" for="filter">Name</label>
+                <input class="form-control form-control-sm" id="filter" name="filter" placeholder="contains" value="@Model.Filters.GetValueOrDefault("filter")">
+            </div>
+            @foreach (var field in new[] {
+                (Id: "status", Label: "Status", Values: Model.Snapshot.Certificates.Select(State).Concat(["Failed", "Missing"])),
+                (Id: "source", Label: "Source", Values: Model.Snapshot.Certificates.Select(c => c.Source)),
+                (Id: "policy", Label: "Failure policy", Values: Enum.GetNames<CertificateFailurePolicy>().AsEnumerable()) })
+            {
+                <div class="col-6 col-md">
+                    <label class="form-label small mb-1" for="@field.Id">@field.Label</label>
+                    @if (field.Id == "policy")
+                    {
+                        @(await RenderPartialAsync<InfoTooltip, string>("If certificate validation fails, required certificates make the host unhealthy. Optional certificates report degraded health."))
+                    }
+                    <select class="form-select form-select-sm" id="@field.Id" name="@field.Id">
+                        <option value="">All</option>
+                        @foreach (var option in field.Values.Distinct().Order())
+                        {
+                            <option selected="@Same(Model.Filters.GetValueOrDefault(field.Id), option)">@option</option>
+                        }
+                    </select>
+                </div>
+            }
+            <div class="col-auto ms-auto">
+                @(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new(ResetUrl: Model.Root)))
+            </div>
+        </div>
+    </form>
+}
+<output class="d-block text-break small" style="white-space:pre-wrap" id="integration-result"></output>
+<div id="integration-content" data-content-url="@Model.Url(Model.Tab, content: true)" data-tab="@Model.Tab" data-dashboard-view>
+    @(await RenderPartialAsync<Content, IntegrationView>(Model))
+</div>
+@if (Model.Tab == "diagnostics")
+{
+    @(await RenderPartialAsync<Charts, string>(Model.Root + "/diagnostics/data"))
+}
+@(await RenderPartialAsync<Script, string>("integrations"))
+@functions {
+    public DashboardLayoutModel LayoutModel => new() { Title = "Integrations" };
+}

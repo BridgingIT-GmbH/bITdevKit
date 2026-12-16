@@ -119,6 +119,14 @@ public class CoreModule : WebModuleBase
                 .StartupDelay("00:00:15"));
                 //.PurgeOnStartup());
 
+        // The SQL provider inserts missing seeds only after CoreDbContext is ready.
+        services.AddAuthorizationBuilder()
+            .AddPolicy("ManageWeatherSecrets", policy => policy.RequireRole(Role.Administrators));
+        services.AddSecrets(configuration, secrets => secrets
+            .WithEntityFramework<CoreDbContext>(ef => ef.WithEncryption(true).WithSeeds())
+            .AddConsoleCommands(environment.IsLocalDevelopment() || environment.IsDevelopment())
+            .WithDashboard(d => d.WithManagementPolicy("ManageWeatherSecrets")));
+
         services.AddEntityFrameworkRepository<UserCity, CoreDbContext>().WithAuditing();
         services.AddEntityFrameworkRepository<UserSubscription, CoreDbContext>().WithAuditing();
         services.AddScoped<UserSubscriptionService>();

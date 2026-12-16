@@ -1,13 +1,17 @@
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
 @using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @inherits RazorSlice
+@{
+    const string ComparisonHelp = "Compare two sets of executions of the same operation. Each side has its own filters. Time ranges use the UTC completion time.";
+}
 <div class="dashboard-dialog modal fade" id="operation-comparison-modal" tabindex="-1" aria-labelledby="operation-comparison-heading" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable"><form id="operation-comparison-form" class="modal-content">
         <div class="modal-header"><h2 id="operation-comparison-heading" class="modal-title h5">Compare executions</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close comparison"></button></div>
         <div class="modal-body">
             <label for="operation-comparison-key" class="form-label small">Operation</label>
+            @(await RenderPartialAsync<InfoTooltip, string>(ComparisonHelp))
             <select id="operation-comparison-key" class="form-select form-select-sm mb-3" required aria-describedby="operation-comparison-help"><option value="">Select an operation</option></select>
-            <p id="operation-comparison-help" class="small text-muted">Same operation, independent conditions. Times select completed executions in UTC.</p>
+            <span id="operation-comparison-help" class="visually-hidden">@ComparisonHelp</span>
             <div class="row g-3">
                 @foreach (var side in new[] { "baseline", "candidate" })
                 {

@@ -13,7 +13,7 @@ using BridgingIT.DevKit.Common;
 /// <example><code>await readiness.StartAsync(cancellationToken);</code></example>
 public sealed class AuditEntityFrameworkReadinessService<TContext>(EntityFrameworkAuditStorageProvider<TContext> provider, IDatabaseReadyService databaseReadyService = null,
     AuditEntityFrameworkOptions options = null, IHostApplicationLifetime applicationLifetime = null, TimeProvider timeProvider = null) : BackgroundService
-    where TContext : DbContext, IAuditingDbContext
+    where TContext : DbContext, IAuditingContext
 {
     /// <summary>Starts coordinated background validation, or validates immediately when no startup coordination is selected.</summary>
     /// <example><code>await readiness.StartAsync(cancellationToken);</code></example>

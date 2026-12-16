@@ -28,6 +28,8 @@ public sealed class DashboardFeatureIconTests
     [InlineData("profiling.operations", "profiling-operations")]
     [InlineData("profiling.requests", "profiling-requests")]
     [InlineData("health", "health")]
+    [InlineData("integrations", "integrations")]
+    [InlineData("secrets", "secrets")]
     [InlineData("identity", "identity")]
     [InlineData("logging.logs", "log-entries")]
     [InlineData("logging.errors", "errors")]
@@ -80,6 +82,30 @@ public sealed class DashboardFeatureIconTests
 
         System.Text.RegularExpressions.Regex.Matches(html, "data-dashboard-icon=\"auditing\"").Count.ShouldBe(2);
         html.ShouldContain("data-dashboard-feature=\"auditing\"");
+    }
+
+    /// <summary>Checks both sidebar icons and the single shared Integrations card.</summary>
+    /// <example><code>await suite.Overview_IntegrationsAndSecrets_RendersBothNavigationIconsAndOneIntegrationCard();</code></example>
+    [Fact]
+    public async Task Overview_IntegrationsAndSecrets_RendersBothNavigationIconsAndOneIntegrationCard()
+    {
+        // Arrange
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddHttpClient("shipping").WithDashboard();
+        builder.Services.AddSecrets(s => s.WithInMemory().WithDashboard());
+        builder.Services.AddDashboard(options => options.AllowAnonymous().WithGroupPath("/ops"));
+        await using var sut = builder.Build();
+        sut.MapEndpoints();
+        await sut.StartAsync();
+
+        // Act
+        var html = await sut.GetTestClient().GetStringAsync("/ops");
+
+        // Assert
+        System.Text.RegularExpressions.Regex.Matches(html, "data-dashboard-icon=\"integrations\"").Count.ShouldBe(2);
+        System.Text.RegularExpressions.Regex.Matches(html, "data-dashboard-icon=\"secrets\"").Count.ShouldBe(1);
+        html.ShouldContain("data-dashboard-feature=\"integrations\"");
     }
 
     /// <summary>Leaves custom and legacy items on their configured Bootstrap icon.</summary>

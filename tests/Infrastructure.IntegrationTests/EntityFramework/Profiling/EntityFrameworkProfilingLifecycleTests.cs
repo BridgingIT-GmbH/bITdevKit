@@ -200,7 +200,7 @@ public sealed class EntityFrameworkProfilingLifecycleTests
 
     private sealed class ProfilingLifecycleDbContext(
         DbContextOptions<ProfilingLifecycleDbContext> options
-    ) : DbContext(options), IProfilingDbContext
+    ) : DbContext(options), IProfilingContext
     {
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

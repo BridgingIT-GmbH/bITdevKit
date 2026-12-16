@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Presentation;
 
 using System.Text;
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>Captures bounded request metadata without reading bodies or retaining authentication headers.</summary>
@@ -17,6 +18,11 @@ public static class RequestProfilingMetadataCapture
     /// <example><code>var metadata = RequestProfilingMetadataCapture.Capture(request, new RequestProfilingOptions());</code></example>
     public static HttpRequestProfilingMetadata Capture(HttpRequest request, RequestProfilingOptions options)
     {
+        if (IntegrationRoute.IsProtected(request))
+        {
+            return new() { Method = request.Method, Path = request.PathBase.Add(request.Path).Value };
+        }
+
         var raw = options.CaptureQueryString ? request.QueryString.Value ?? "" : "";
         var truncated = raw.Length > options.MaximumQueryStringLength;
         raw = raw[..Math.Min(raw.Length, options.MaximumQueryStringLength)];

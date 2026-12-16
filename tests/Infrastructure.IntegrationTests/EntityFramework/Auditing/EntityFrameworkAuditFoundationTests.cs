@@ -124,7 +124,7 @@ public sealed class EntityFrameworkAuditFoundationTests(AuditRelationalFixture f
         "Postgres" => CreateAsync<PostgresAuditMigrationContext>(options => { using var c = connection(); options.UseNpgsql(c.ConnectionString); }),
         _ => CreateAsync<SqliteAuditMigrationContext>(options => { using var c = connection(); options.UseSqlite(c.ConnectionString); })
     };
-    private static async Task<ServiceProvider> CreateAsync<TContext>(Action<DbContextOptionsBuilder> configure) where TContext : DbContext, IAuditingDbContext
+    private static async Task<ServiceProvider> CreateAsync<TContext>(Action<DbContextOptionsBuilder> configure) where TContext : DbContext, IAuditingContext
     {
         var services = new ServiceCollection();
         services.AddLogging();

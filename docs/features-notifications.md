@@ -95,8 +95,6 @@ Choose the setup that fits your host.
 ### Configure the outbox
 
 ```csharp
-using Microsoft.Extensions.DependencyInjection;
-
 builder.Services.AddNotifications(builder.Configuration, notifications => notifications
 	.WithInMemoryOutbox(options => options.Immediate = true)
 	.AddEmail(email => email
@@ -109,9 +107,6 @@ builder.Services.AddNotifications(builder.Configuration, notifications => notifi
 Inject `INotificationService<EmailMessage>` into application code. Once the host starts, use the service to queue the message and keep the returned ID. Use `Map` when the caller only needs that ID and should receive the original errors on failure.
 
 ```csharp
-using BridgingIT.DevKit.Application.Notifications;
-using BridgingIT.DevKit.Common;
-
 static async Task<Result<Guid>> QueueConfirmationAsync(
 	INotificationService<EmailMessage> notifications, CancellationToken cancellationToken)
 {
@@ -234,7 +229,7 @@ Replace `WithFakeSmtpClient()` with `WithSmtpClient()`, or use `AddEmail()` to s
 
 Use `AddEmail(email => email.WithFakeSmtpClientFallback())` to select fake SMTP when the configured host is blank. You can supply a default sender address and display name for the fallback. The builder uses them only when it selects fake SMTP and the settings have no sender address.
 
-With `AddEmail()`, missing or invalid SMTP settings disable the email transport and log a warning at startup. Other registered transports continue to work. Email submissions fail validation, and the worker skips delivery for any stored emails. Correct the settings and restart the host to enable email.
+When `AddEmail()` cannot bind or validate the SMTP settings, it disables the email transport and logs a warning at startup. Other registered transports continue to work. Email submissions fail validation, and the worker skips delivery for stored emails. Correct the settings and restart the host to enable email.
 
 A valid SMTP configuration can omit the default sender when each message supplies its own `From` address.
 
@@ -262,9 +257,52 @@ A valid SMTP configuration can omit the default sender when each message supplie
 | `ConnectionMode` | `StartTls` requires a TLS upgrade and is the default. `ImplicitTls` uses TLS from connection start. Select `Plaintext` only for a trusted relay that requires it. |
 | `SenderAddress`, `SenderName` | Visible sender defaults for messages that omit `From`. |
 | `EnvelopeSender` | Optional SMTP bounce address. The visible sender stays the same. |
-| `Username`, `Password` | Password authentication. Supply the password through the host's secret configuration. Leave the username unset for a relay that accepts unauthenticated mail. |
-| `UseOAuth2` | Authenticate with an access token and the configured username. Register the host's `INotificationSmtpTokenProvider` before calling `AddNotifications`. The provider obtains and refreshes tokens. |
+| `Username`, `Password` | Password authentication with settings bound at startup. Supply the password through protected configuration. Omitting credentials allows an anonymous relay by default. |
+| `PasswordSecretName` | Resolve a text password from Secrets for each session. Requires a username. Omit `Password` and OAuth2 settings. |
+| `UseOAuth2` | Use the configured username and the host's `INotificationSmtpTokenProvider`. Register a custom provider before `AddNotifications` or select a named access token. |
+| `AccessTokenName` | Enable OAuth2 and select a named application token for the relay. Requires a username. |
+| `ClientCertificateName` | Present a named client certificate over TLS, alone or with password or OAuth2 authentication. |
+| `RequireAuthentication` | Require an authenticated TLS session and reject blank passwords for this relay. |
 | `AttemptTimeout` | Optional timeout override for email. |
+
+### Migrate to managed SMTP credentials
+
+Keep the relay and sender settings above. Choose one `AddNotifications` registration for the host. For password authentication, register [Secrets](./common-secrets.md) and store the password under `smtp-password`. Omit the fixed password. The registration lists SMTP as a consumer of that key under Notifications.
+
+```csharp
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.AddEmail(email => email
+		.WithSmtpSettings(settings => settings.Username = "desk@example.com")
+		.WithPasswordFromSecret("smtp-password")
+		.RequireAuthentication()));
+```
+
+For OAuth2, register an [access token](./common-utilities-access-tokens.md) with the audience and scopes the relay accepts. This example uses a separate `smtp-token` for mail delivery. Supply `Mail:ClientSecret` through protected host configuration.
+
+The relay in this example also requires mutual TLS. Register [`shipping-client` for client authentication](./common-utilities-certificates.md) first. If your relay requires only OAuth2, omit `WithClientCertificate` and the certificate registration.
+
+```csharp
+builder.Services.AddAccessTokens(tokens => tokens
+	.Add("smtp-token", token => token
+		.WithTokenEndpoint("https://identity.example.com/token")
+		.WithClientId("mail-service")
+		.WithClientSecretFromConfiguration("Mail:ClientSecret", allowEmpty: false)
+		.WithScopes("mail.send")
+		.RequireHttps()));
+
+builder.Services.AddNotifications(builder.Configuration, notifications => notifications
+	.AddEmail(email => email
+		.WithSmtpSettings(settings => settings.Username = "desk@example.com")
+		.WithAccessToken("smtp-token")
+		.WithClientCertificate("shipping-client")
+		.RequireAuthentication()));
+```
+
+`WithAccessToken` enables OAuth2. Remove an existing `INotificationSmtpTokenProvider` registration to use the built-in `ManagedSmtpTokenProvider`. A previously registered provider takes precedence. To keep your own provider, set `UseOAuth2` and omit the token name.
+
+Each session holds a certificate lease until the attempt finishes. A new connection picks up a replacement certificate. A [certificate-bound token](./common-utilities-access-tokens.md#bind-a-token-to-a-certificate) must match the name and generation of the certificate for that session.
+
+For a relay with `RequireAuthentication()`, select `StartTls` or `ImplicitTls`. The built-in OAuth2 adapter rejects HTTP issuers and issuers with server validation disabled. A disabled token or failed credential lookup stops delivery. SMTP never switches to anonymous delivery after an authentication failure.
 
 ## Admission and delivery state
 
@@ -351,7 +389,7 @@ For code-only setup, pass the write switch, active ID, and a dictionary of raw 3
 notifications.WithEncryption(true, "2026-12", keys);
 ```
 
-Encryption works with the in-memory, EF Core, and LiteDB outboxes. It covers every registered type. Notifications encrypts the serialized message, including addresses, bodies, headers, and filenames, and all binary parts. IDs, state, timestamps, counts, and safe summaries remain queryable. Keep personal data out of `SafeSummary` and other operational metadata.
+Encryption works with both the in-memory and EF Core outboxes. It covers every registered type. Notifications encrypts the serialized message, including addresses, bodies, headers, and filenames, and all binary parts. IDs, state, timestamps, counts, and safe summaries remain queryable. Keep personal data out of `SafeSummary` and other operational metadata.
 
 Use a separate key set for Notifications. Start with one key. To rotate it, generate a fresh secret with the same command, add it under a new ID in `Keys`, set `ActiveKeyId` to the new ID, and restart the host. New notifications use the active key. Existing notifications use the key ID saved with the message. Keep historical keys available on every worker and admission host for as long as their rows may be delivered or replayed, including after a backup restore. Matching submissions use the key referenced by the stored notification to verify the original input. Changing the encryption setting affects new admissions. Existing plaintext stays readable until purged, and existing encrypted content still requires its original key.
 
@@ -368,9 +406,6 @@ Configure `WithEntityFrameworkOutbox<TContext>()` to replace the in-memory outbo
 Give the host context a set for the annotated outbox entity.
 
 ```csharp
-using BridgingIT.DevKit.Infrastructure.Notifications;
-using Microsoft.EntityFrameworkCore;
-
 public class ReservationsDbContext(DbContextOptions<ReservationsDbContext> options)
 	: DbContext(options), INotificationOutboxContext
 {
@@ -383,9 +418,6 @@ Register the context and select the EF Core outbox before building the host. Ini
 This registration uses the configured SMTP relay and waits 10 seconds after application startup before the first sweep. [SMTP configuration](#configure-smtp)
 
 ```csharp
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-
 builder.Services.AddDbContext<ReservationsDbContext>(options =>
 	options.UseSqlite("Data Source=reservations-notifications.db"));
 
@@ -407,8 +439,6 @@ The annotated `NotificationOutboxEntity` maps to the `__Notifications_Outbox` ta
 To post to a Microsoft Teams channel, supply a custom transport and a gateway that calls a Teams Workflows webhook. The gateway maps a channel key to a webhook URL from the host's secret configuration and translates the provider response into a `NotificationDeliveryOutcome`. Use `NotificationDeliveryContext.MessageId` to correlate attempts for the same notification. [Set up a Teams Workflows webhook](https://support.microsoft.com/en-us/workflows/send-messages-in-teams-using-incoming-webhooks)
 
 ```csharp
-using BridgingIT.DevKit.Application.Notifications;
-
 public sealed record TeamsChannelMessage(Guid Id, string ChannelKey, string Text)
 	: INotificationMessage;
 
@@ -497,9 +527,20 @@ If a transport keeps running after timeout, the worker suspends new sends for th
 
 The `Notifications` health check reports the shared outbox and each transport in one entry. It carries the `notifications` and `ready` tags. A transport that implements `IHealthCheck` contributes its result under its type key. To report reachability and authentication separately, return `HealthStatus` values under the `connection` and `authentication` data keys. Other transports report `Configured`, which confirms registration.
 
-SMTP reports `InvalidConfiguration` when invalid settings disable email. With valid settings, the health check reports `email.connection` after opening a connection using the configured TLS mode. It reports `email.authentication` when it reaches the password or OAuth2 authentication step. The five-second timeout covers both steps. The probe closes the session without sending mail.
+SMTP reports `InvalidConfiguration` when settings validation disables email. A missing credential provider or incompatible authentication policy can also make the registered transport `Unhealthy`.
 
-With fake SMTP, the probe exercises the fake client.
+With a named password, token, or certificate, readiness reads the last completed authentication result. It opens no connection and resolves no credentials. Initially `email.authentication` reads `Not tested` and the transport reports `Healthy`. A failure before relay authentication, such as a secret lookup failure, leaves that observation unchanged. Check the delivery attempt for the cause.
+
+To test managed credentials explicitly, resolve `SmtpNotificationTransport` in a service scope and call `TestAuthenticationAsync`. The test has a five-second timeout and sends no mail.
+
+```csharp
+await using var scope = app.Services.CreateAsyncScope();
+var transport = scope.ServiceProvider.GetRequiredService<SmtpNotificationTransport>();
+var check = await transport.TestAuthenticationAsync(cancellationToken);
+Console.WriteLine(check.Status);
+```
+
+Without a named credential, readiness runs the same active probe. It reports `email.connection` for the connection and `email.authentication` when the probe reaches authentication. With fake SMTP, the probe exercises the fake client.
 
 The `outbox.status` and `outbox.description` fields show the storage result. The check reads up to one metadata row through the configured store with a five-second timeout. An empty outbox passes the check. The in-memory store reports healthy without a storage probe.
 
@@ -515,15 +556,13 @@ With valid SMTP settings and an available outbox, the host keeps accepting email
 - **Retry budget exhausted.** The outbox retains the message as `Failed`. After the relay recovers, `NotificationOutboxOperations.RetryAsync` or the opt-in operator API can start another retry cycle while the delivery window is open. A pending email that reaches its delivery deadline becomes `Expired`. [Operator API](#call-the-operator-api)
 - **Unconfirmed send or attempt timeout.** A connection that drops during sending before confirmation leaves the message `Unknown`. The worker also records `Unknown` when an SMTP attempt reaches its timeout, including when a connection hangs before sending begins. The default timeout is 30 seconds and SMTP settings can override it. Check the relay before resending an `Unknown` message because the relay may already have accepted it.
 
-The `Notifications` check reports the SMTP failure. If SMTP is the only transport, a readiness endpoint such as `/readyz` that selects the `ready` tag can report `Unhealthy` while the application continues running.
+If SMTP is the only transport and its [health check](#check-transport-and-outbox-health) reports a failure, a readiness endpoint such as `/readyz` that selects the `ready` tag can report `Unhealthy` while the application continues running.
 
 ### Use the dashboard
 
 Reference `BridgingIT.DevKit.Presentation.Web.Notifications`. When the host has an enabled dashboard, authentication, and enabled Notifications, the dashboard discovers the page and adds it to navigation. Configure operator access through the dashboard's authorization settings. For example, with a registered authentication scheme named `ApplicationCookie`, configure the dashboard as follows.
 
 ```csharp
-using Microsoft.Extensions.DependencyInjection;
-
 builder.Services.AddDashboard(options => options
 	.Authorize(authorization => authorization
 		.UseExistingScheme("ApplicationCookie")
@@ -541,9 +580,6 @@ Select the info icon on a row or in the test notification confirmation to open *
 Reference `BridgingIT.DevKit.Presentation.Web.Notifications`. Register an authorization policy and add `AddEndpoints` to the host's notification registration. Use the host's authentication and authorization middleware and call `app.MapEndpoints()`. A host can expose the API alongside the dashboard or on its own.
 
 ```csharp
-using BridgingIT.DevKit.Presentation.Web.Notifications;
-using Microsoft.Extensions.DependencyInjection;
-
 builder.Services.AddAuthorizationBuilder().AddPolicy("NotificationOperators",
 	policy => policy.RequireAuthenticatedUser().RequireRole("Operations"));
 
@@ -563,10 +599,6 @@ Every registered notification type appears automatically. Email has recipient, s
 Use `AddNotificationAlive<TMessage>` to replace the JSON editor with channel-specific inputs or to construct a message whose JSON contract cannot accept the submission ID. Use the supplied ID in the factory so repeating the same submission returns the original receipt.
 
 ```csharp
-using BridgingIT.DevKit.Common;
-using BridgingIT.DevKit.Presentation.Web.Notifications;
-using BridgingIT.DevKit.Presentation.Web.Notifications.Dashboard;
-
 builder.Services.AddNotificationAlive<TeamsChannelMessage>("Teams",
 	[new("channel", "Channel key", "reservations"), new("text", "Message", "Test channel notification")],
 	(id, fields) => Result<TeamsChannelMessage>.Success(new(id, fields["channel"], fields["text"])));
@@ -601,8 +633,6 @@ Set `PurgeAfter` separately to remove archived rows after their archive age reac
 Register auditing on the host and opt in on the notifications builder. This example captures admission and delivery.
 
 ```csharp
-using Microsoft.Extensions.DependencyInjection;
-
 builder.Services.AddAuditing();
 builder.Services.AddNotifications(builder.Configuration, notifications => notifications
 	.AddEmail()
@@ -673,9 +703,6 @@ services.AddNotifications(configuration, notifications => notifications
 The resolver receives `PdfPrintContent` in its constructor. To give it more choices, register the additional strategies with dependency injection and add them as constructor parameters. The selected strategy does the rendering in `PrepareAsync` and accepts cancellation.
 
 ```csharp
-using BridgingIT.DevKit.Application.Notifications;
-using BridgingIT.DevKit.Common;
-
 public sealed record PdfPrintMessage(Guid Id, string Printer, byte[] Pdf = null)
     : INotificationMessage;
 

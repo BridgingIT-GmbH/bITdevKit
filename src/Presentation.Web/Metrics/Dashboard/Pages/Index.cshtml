@@ -79,7 +79,8 @@
         {
             var choices = database.Catalog?.Resources ?? [];
             <div class="col-12 col-lg-5">
-                <label class="form-label small" for="metrics-resource">Resource · shared across nodes and runs</label>
+                <label class="form-label small" for="metrics-resource">Resource</label>
+                @(await RenderPartialAsync<InfoTooltip, string>("All nodes and runs share the selected database resource."))
                 <select id="metrics-resource" name="resourceId" class="form-select form-select-sm" disabled="@(choices.Count == 0)">
                     @if (choices.Count == 0 || !choices.Any(item => item.Descriptor.ResourceId == resourceId))
                     {

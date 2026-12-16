@@ -93,7 +93,8 @@ public sealed class WebConsoleHub(
                 (text, cancellationToken) => this.SendOutputAsync(session, text, cancellationToken),
                 session.Columns,
                 session.Rows,
-                linkedCancellation.Token);
+                linkedCancellation.Token,
+                this);
 
             await executor.ExecuteAsync(
                 line,

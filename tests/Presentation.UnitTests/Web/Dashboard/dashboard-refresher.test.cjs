@@ -10,7 +10,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../../../src/Presentation.Web/Dashboard/Pages/_DashboardLayout.cshtml'), 'utf8');
 const factory = source.match(/window\.bdkDashboard\.createRefresher = (function\(options\) \{[\s\S]*?\n        \});/)[1];
 
-function fixture({ type = 'text/html; charset=utf-8', body = '<p>fresh</p>', status = 200, redirected = false, responseType, applyResponse, interval, savedInterval } = {}) {
+function fixture({ type = 'text/html; charset=utf-8', body = '<p>fresh</p>', status = 200, redirected = false, responseType, applyResponse, interval, savedInterval, bootstrap } = {}) {
     const content = { innerHTML: '<p>previous</p>', querySelector: () => null, querySelectorAll: () => [] };
     const label = { textContent: 'previous status', classList: { toggle() {} } };
     const errors = [];
@@ -28,7 +28,7 @@ function fixture({ type = 'text/html; charset=utf-8', body = '<p>fresh</p>', sta
         }
     };
     const window = {
-        location: { origin: 'https://example.test' },
+        bootstrap, location: { origin: 'https://example.test' },
         scrollX: 0, scrollY: 0, scrollTo() {}, setTimeout, clearTimeout,
         bdkDashboard: {
             state: { get: (_, fallback, validate) => savedInterval != null && validate(savedInterval) ? savedInterval : fallback },
@@ -48,6 +48,18 @@ function fixture({ type = 'text/html; charset=utf-8', body = '<p>fresh</p>', sta
     });
     return { refresh: () => refresher.refresh(false), clear: refresher.clear, content, label, errors, stale: () => stale, accepted: () => accepted };
 }
+
+test('default HTML refresh disposes old help before replacing the content and initializes new help', async () => {
+    const calls = [];
+    const sut = fixture({ bootstrap: { Tooltip: {
+        getInstance: element => ({ dispose: () => calls.push(['dispose', element]) }),
+        getOrCreateInstance: element => calls.push(['initialize', element])
+    } } });
+    sut.content.querySelectorAll = selector => selector === '[data-dashboard-help]' ? [sut.content.innerHTML] : [];
+    await sut.refresh();
+    assert.deepEqual(calls, [['dispose', '<p>previous</p>'], ['initialize', '<p>fresh</p>']]);
+    assert.equal(sut.accepted(), 1);
+});
 
 test('saved refresh intervals restore only supported options', () => {
     for (const [savedInterval, expected] of [['5000', '5000'], ['999', '0']]) {

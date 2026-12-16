@@ -14,7 +14,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Creates independent suppressed EF scopes and preserves uncertain commit outcomes explicitly.</summary>
 /// <example><code>var result = await work.ExecuteAsync(operation, write: true, cancellationToken);</code></example>
-public sealed class AuditEntityFrameworkUnitOfWork<TContext>(IServiceScopeFactory scopes, TimeSpan? operationTimeout = null) where TContext : DbContext, IAuditingDbContext
+public sealed class AuditEntityFrameworkUnitOfWork<TContext>(IServiceScopeFactory scopes, TimeSpan? operationTimeout = null) where TContext : DbContext, IAuditingContext
 {
     /// <summary>Executes one finite operation under the durable publication protocol without touching a business context.</summary>
     /// <remarks>Only the audit writer decides retries of immutable append identities. This layer never hides a failed commit.</remarks>

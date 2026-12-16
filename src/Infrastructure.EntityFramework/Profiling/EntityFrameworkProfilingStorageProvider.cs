@@ -15,7 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 /// <summary>Stores independent Runtime and Operation histories in a shared relational provider scope.</summary>
 /// <example><code>var provider = new EntityFrameworkProfilingStorageProvider&lt;ApplicationDbContext&gt;(scopeFactory, options);</code></example>
 public sealed partial class EntityFrameworkProfilingStorageProvider<TContext>
-    where TContext : DbContext, IProfilingDbContext
+    where TContext : DbContext, IProfilingContext
 {
     private readonly OperationProfilingOptions options;
     private readonly ProfilingStorageOptions storageOptions;

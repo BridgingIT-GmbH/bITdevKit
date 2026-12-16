@@ -12,10 +12,10 @@ using BridgingIT.DevKit.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-// EF translates and parameterizes every predicate. This small SQL layer adds portable binary
-// keyset comparison, binary concatenation and exact bounded aggregate projections without
-// depending on an engine's text collation, GUID ordering or floating-point SUM behavior.
-internal static class EntityFrameworkProfilingQuerySql<TContext> where TContext : DbContext, IProfilingDbContext
+/// <summary>Builds profiling queries with consistent binary ordering and exact aggregates across EF Core providers.</summary>
+/// <remarks>EF Core translates and parameterizes the predicates before the provider applies paging or grouping.</remarks>
+/// <example><code>using var command = EntityFrameworkProfilingQuerySql&lt;AppDbContext&gt;.CreateCommand(context, roots);</code></example>
+public static class EntityFrameworkProfilingQuerySql<TContext> where TContext : DbContext, IProfilingContext
 {
     internal static async Task<Guid[]> PageIdsAsync(TContext context, IQueryable<OperationProfilingEntity> query, OperationProfilingView view,
         ProfilingPageCursor cursor, int maximum, CancellationToken token)

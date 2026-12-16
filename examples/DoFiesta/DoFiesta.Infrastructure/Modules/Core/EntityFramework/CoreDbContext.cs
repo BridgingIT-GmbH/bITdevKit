@@ -32,9 +32,9 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     IFileMonitoringContext,
     ILoggingContext,
     IChangeHistoryContext,
-    IAuditingDbContext,
+    IAuditingContext,
     IApplicationCachingContext,
-    IMetricsDbContext,
+    IMetricsContext,
     IBroadcastingContext
 {
     /// <summary>Gets active process registrations for application-wide controls.</summary>

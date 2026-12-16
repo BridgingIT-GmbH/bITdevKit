@@ -51,7 +51,7 @@ Applications must identify important entry points and select meaningful contribu
 
 Durable relational publication serializes per store. Limits are configurable bounds, not throughput claims; deployment capacity needs representative measurement. Buffered admission can be lost on abrupt termination. Cumulative failures, retention/capacity losses and incomplete exports remain visible rather than being relabeled success.
 
-Entity classes own EF mappings, and clients enrich their contexts through IAuditingDbContext. The feature provides no concrete context or migration API. Hosts own migrations, access/tenant constraints, clocks, external HMAC/token keys, routing, backup/restore and retention policy. Compatible restart can retain progress; changed position meaning requires operator epoch rotation. Retained source authentication does not authenticate a restricted export projection or detect deletion.
+Entity classes own EF mappings, and clients enrich their contexts through IAuditingContext. The feature provides no concrete context or migration API. Hosts own migrations, access/tenant constraints, clocks, external HMAC/token keys, routing, backup/restore and retention policy. Compatible restart can retain progress; changed position meaning requires operator epoch rotation. Retained source authentication does not authenticate a restricted export projection or detect deletion.
 
 Public extension contracts and options are documented and available to hosts. Original-document bookkeeping remains assembly-controlled to prevent independent reassignment or disclosure through restricted projections.
 

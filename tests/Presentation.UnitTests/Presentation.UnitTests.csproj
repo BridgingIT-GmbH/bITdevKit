@@ -72,6 +72,7 @@
     <ProjectReference Include="..\..\src\Presentation.Web.Auditing\Presentation.Web.Auditing.csproj" />
     <ProjectReference Include="..\..\src\Presentation.Web.Caching\Presentation.Web.Caching.csproj" />
     <ProjectReference Include="..\Presentation.TestHost\Presentation.TestHost.csproj" />
+    <ProjectReference Include="..\..\src\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
 
   <ItemGroup>

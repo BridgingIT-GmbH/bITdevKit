@@ -18,7 +18,7 @@ Place provider-independent contracts and background coordination in `Common.Util
 
 Persist two kinds of records: cumulative checkpoints and original-resolution history. Share exactly two EF tables, `__Metrics_Records` and `__Metrics_State`, across all metric and usage sources. LiteDB uses the managed `metrics` namespace with `records` and `state` collections. Query identities, ordering, generation, and expiration remain scalar fields. Source-owned, versioned JSON holds values and metadata.
 
-Configure EF entities with annotations on the types and properties. `IMetricsDbContext` requires `MetricsRecords` and `MetricsState` sets. Adding those sets discovers the annotated entities. No metrics `OnModelCreating` call or type-configuration class is required. Hosts own schema creation and migrations.
+Configure EF entities with annotations on the types and properties. `IMetricsContext` requires `MetricsRecords` and `MetricsState` sets. Adding those sets discovers the annotated entities. No metrics `OnModelCreating` call or type-configuration class is required. Hosts own schema creation and migrations.
 
 Existing aggregation owners export completed observations through `IMetricsStorageSource`. They keep their bounded recent caches and synchronous read APIs. Recording and page refreshes perform no metrics database I/O. Background capture, persistence, restore, and maintenance use the shared worker infrastructure without a Jobs dependency.
 

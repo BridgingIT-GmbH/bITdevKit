@@ -16,6 +16,10 @@ public static class MetricsFeatureNames
         ["requester"] = "requester",
         ["notifier"] = "notifier",
         ["queueing"] = "queueing",
+        ["certificates"] = "certificates",
+        ["secrets"] = "secrets",
+        ["httpclients"] = "httpclients",
+        ["access_tokens"] = "access_tokens",
         ["broadcasting"] = "broadcasting",
         ["repositories"] = "repositories",
         ["activeentity"] = "activeentity",
@@ -43,6 +47,8 @@ public static class MetricsFeatureNames
         if (normalizedName is null || !normalizedName.StartsWith(prefix, StringComparison.Ordinal)) return null;
 
         var suffix = normalizedName.AsSpan(prefix.Length);
+        if (suffix.StartsWith("access_tokens_", StringComparison.Ordinal)) return "access_tokens";
+
         var end = suffix.IndexOf('_');
         return end > 0 && Families.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(suffix[..end], out var feature)
             ? feature

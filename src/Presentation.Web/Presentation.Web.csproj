@@ -22,6 +22,8 @@
                                ../../docs/assets/features/profiling-operations.svg;
                                ../../docs/assets/features/profiling-requests.svg;
                                ../../docs/assets/features/health.svg;
+                               ../../docs/assets/features/integrations.svg;
+                               ../../docs/assets/features/secrets.svg;
                                ../../docs/assets/features/background-worker.svg;
                                ../../docs/assets/features/identity.svg;
                                ../../docs/assets/features/log-entries.svg;
@@ -72,6 +74,7 @@
     <ProjectReference Include="..\Common.Utilities\Common.Utilities.csproj" />
     <ProjectReference Include="..\Domain\Domain.csproj" />
     <ProjectReference Include="..\Presentation\Presentation.csproj" />
+    <ProjectReference Include="..\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
 
 </Project>

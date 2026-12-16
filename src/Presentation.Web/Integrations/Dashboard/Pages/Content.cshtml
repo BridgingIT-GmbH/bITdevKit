@@ -1,0 +1,124 @@
+@inherits RazorSlice<IntegrationView>
+@{
+    var snapshot = Model.Snapshot;
+    var status = snapshot.Availability.GetValueOrDefault(Model.Tab);
+}
+@if (status is not null)
+{
+    <div class="card card-body small">@Tabs[Model.Tab] · @status</div>
+}
+else if (Model.Tab == "certificates")
+{
+    @(await RenderPartialAsync<Certificates, IntegrationView>(Model))
+}
+else if (Model.Tab == "access-tokens")
+{
+    <section class="card">
+        <h2 class="card-header h6 mb-0">Access tokens · @snapshot.Tokens.Count</h2>
+        <div class="table-responsive">
+            <table class="table table-sm small align-middle mb-0">
+                <thead><tr><th>Name</th><th>Source and scopes</th><th>State</th><th>Acquired</th><th>Expires</th><th>Remaining</th><th>Renewal@(await RenderPartialAsync<InfoTooltip, string>("The time shows when renewal can start. Scheduled tokens renew in the background. On-demand tokens renew on the next request."))</th></tr></thead>
+                <tbody>
+                @foreach (var token in snapshot.Tokens)
+                {
+                    <tr>
+                        <th scope="row"><a href="@Model.Url(Model.Tab, token.Name)" aria-haspopup="dialog" aria-current="@(Same(token.Name, Model.Name) ? "true" : null)">@token.Name</a></th>
+                        <td>@token.Source<div class="text-body-secondary">@string.Join(" ", token.Scopes)</div></td>
+                        <td>@token.State @token.LastFailure
+                            @if (token.IgnoreServerCertificateValidation)
+                            {
+                                <strong class="badge text-bg-warning">Server certificate validation disabled</strong>
+                            }
+                        </td>
+                        <td>@Utc(token.AcquiredAt)</td><td>@Utc(token.ExpiresAt)</td>
+                        <td>@Remaining(token.ExpiresAt, Model.Now)</td>
+                        <td>@(token.BackgroundRenewal ? "Scheduled" : "On demand")<div>@Utc(token.RenewAt)</div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+else if (Model.Tab == "http-clients")
+{
+    <section class="card">
+        <h2 class="card-header h6 mb-0">HTTP clients · @snapshot.Clients.Count</h2>
+        <div class="table-responsive">
+            <table class="table table-sm small align-middle mb-0">
+                <thead><tr><th>Client and address</th><th>Authentication</th><th>Traffic window</th><th>Requests</th><th>Success</th><th>Mean / p95</th><th>Retries / recovered@(await RenderPartialAsync<InfoTooltip, string>("Retries count extra attempts. Recovered counts requests that succeeded after more than one attempt."))</th><th>Latest check</th></tr></thead>
+                <tbody>
+                @foreach (var client in snapshot.Clients)
+                {
+                    var traffic = client.Traffic;
+                    var check = snapshot.Checks.GetValueOrDefault(client.Name);
+                    <tr>
+                        <th scope="row"><a href="@Model.Url(Model.Tab, client.Name)" aria-haspopup="dialog" aria-current="@(client.Name == Model.Name ? "true" : null)">@client.Name</a>
+                            <div class="fw-normal text-body-secondary">@client.BaseAddress</div>
+                            @if (client.ChaosEnabled)
+                            {
+                                <strong class="badge text-bg-warning">Chaos enabled</strong>
+                            }
+                            @if (client.IgnoreServerCertificateValidation)
+                            {
+                                <strong class="badge text-bg-warning">Server certificate validation disabled</strong>
+                            }
+                        </th>
+                        <td>@client.Authentication
+                            @if (client.ConfigurationError)
+                            {
+                                <strong class="badge text-bg-danger">Configuration error</strong>
+                            }
+                            @if (client.BearerDisabled)
+                            {
+                                <span class="badge text-bg-secondary">Bearer disabled</span>
+                            }
+                        </td>
+                        <td>@traffic.Window @(traffic.PartialCoverage ? "Partial coverage" : "")</td>
+                        <td>@traffic.Requests</td><td>@(traffic.SuccessRate?.ToString("P1", CultureInfo.InvariantCulture) ?? "—")</td>
+                        <td>@Milliseconds(traffic.MeanDuration) / @Milliseconds(traffic.P95Duration)</td>
+                        <td>@traffic.Retries / @traffic.Recoveries</td>
+                        <td>@(check?.State ?? "Unavailable") @(check?.BlockedReason ?? check?.FailureReason)<div>@Utc(check?.TestedAt)</div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+else if (Model.Tab == "diagnostics")
+{
+    @(await RenderPartialAsync<Diagnostics, IntegrationView>(Model))
+}
+else if (Model.Tab == "health")
+{
+    <section class="card">
+        <h2 class="card-header h6 mb-0">Readiness on this host</h2>
+        <div class="table-responsive">
+            <table class="table table-sm small mb-0">
+                <thead><tr><th>Feature</th><th>Registration</th><th>Observed state</th><th>Readiness@(await RenderPartialAsync<InfoTooltip, string>("Neutral means this registration does not affect host readiness."))</th><th>Reason</th></tr></thead>
+                <tbody>
+                    @foreach (var item in snapshot.Availability)
+                    {
+                        <tr><th>@Tabs[item.Key]</th><td colspan="4">@item.Value</td></tr>
+                    }
+                    @foreach (var item in snapshot.Health())
+                    {
+                        <tr><th>@Tabs[item.Feature]</th><td><a href="@Model.Url(item.Feature, item.Name)" aria-haspopup="dialog">@item.Name</a></td>
+                            <td>@item.State</td><td>@(item.Health?.ToString() ?? (item.State == "Unavailable" ? "Unavailable" : "Neutral"))</td><td>@item.Reason</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.Secrets is { } secrets && (snapshot.Certificates.Any(c => c.SecretName != null || c.PasswordSecretName != null)
+            || snapshot.Tokens.Any(t => t.ClientSecretName != null) || snapshot.Clients.Any(h => h.SecretKeys.Count > 0)))
+        {
+            var url = HttpContext.GetDashboardPages().FirstOrDefault(p => p.Key == "secrets")?.Url;
+            <div class="card-footer small"><a href="@url">Secrets provider</a> · @secrets.Health · @Utc(secrets.CheckedAt) @secrets.Failure</div>
+        }
+    </section>
+}
+@if (!string.IsNullOrEmpty(Model.Name) && Model.Tab is "certificates" or "access-tokens" or "http-clients")
+{
+    @(await RenderPartialAsync<Details, IntegrationView>(Model))
+}

@@ -154,7 +154,7 @@ builder.Services.AddDashboard(o => o
 builder.Services.AddEntitiesDashboard(o => o.EditRoles.Add(Role.Administrators));
 builder.Services.AddBroadcasting(o => o.Enabled(builder.Environment.IsDevelopment()).StartupDelay("00:00:10").Scopes("default"))
     .WithEntityFrameworkRegistry<CoreDbContext>()
-    .WithHttpTransport(o => o.SharedSecret(builder.Configuration["Broadcasting:SharedSecret"]));
+    .WithHttpTransport(o => o.SharedSecretFromConfiguration(builder.Configuration));
 // Logging, Metrics, and Profiling resolve this same identity when the host builds.
 builder.Services.AddNodeIdentity(builder.Configuration.GetSection("NodeIdentity"));
 MetricsServiceCollectionExtensions.AddMetrics(

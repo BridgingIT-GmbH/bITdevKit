@@ -16,7 +16,7 @@ public static class MetricsEntityFrameworkServiceCollectionExtensions
     /// <param name="context">The metrics feature builder.</param>
     /// <returns>The current metrics builder.</returns>
     /// <example><code>services.AddMetrics(o => o.WithEntityFramework&lt;LedgerDbContext&gt;());</code></example>
-    public static MetricsBuilderContext WithEntityFramework<TContext>(this MetricsBuilderContext context) where TContext : DbContext, IMetricsDbContext
+    public static MetricsBuilderContext WithEntityFramework<TContext>(this MetricsBuilderContext context) where TContext : DbContext, IMetricsContext
     {
         ArgumentNullException.ThrowIfNull(context);
         context.Services.AddMetricsStorage().WithEntityFrameworkProvider<TContext>();
@@ -25,6 +25,6 @@ public static class MetricsEntityFrameworkServiceCollectionExtensions
 
     /// <summary>Selects SQL Server, PostgreSQL, or SQLite through the registered host context.</summary>
     /// <example><code>services.AddMetricsStorage().WithEntityFrameworkProvider&lt;LedgerDbContext&gt;();</code></example>
-    public static MetricsStorageBuilderContext WithEntityFrameworkProvider<TContext>(this MetricsStorageBuilderContext context) where TContext : DbContext, IMetricsDbContext =>
+    public static MetricsStorageBuilderContext WithEntityFrameworkProvider<TContext>(this MetricsStorageBuilderContext context) where TContext : DbContext, IMetricsContext =>
         context.WithProvider<EntityFrameworkMetricsStorageProvider<TContext>>(services => new(services.GetRequiredService<IServiceScopeFactory>(), services.GetRequiredService<MetricsStorageOptions>(), services.GetService<TimeProvider>()));
 }

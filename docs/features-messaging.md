@@ -486,8 +486,6 @@ Diagnostics collects completed one-second intervals from the application process
 
 The Entity Framework broker poller is listed in the [Services dashboard](features-presentation-dashboard.md#services), with a correlation ID per poll. Probes that selected the former context-specific `EntityFrameworkMessageBrokerService` check now use `BackgroundWorkers`.
 
-The LiteDB broker poller also appears in Services and contributes to `BackgroundWorkers`. Its startup delay begins when the hosted service starts, and the first poll runs as soon as the delay elapses.
-
 When you add `Presentation.Web.Messaging`, the server can expose an operational API for persisted broker messages.
 
 - Base route: `/_bdk/api/messaging/messages`

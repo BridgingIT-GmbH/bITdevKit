@@ -392,7 +392,12 @@
                         const filterDraft = settings.preserveDraftSelector
                             ? window.bdkDashboard.captureFilterDraft(contentElement, settings.preserveDraftSelector) : null;
                         if (typeof settings.applyResponse === 'function') await settings.applyResponse(contentElement, responseText);
-                        else contentElement.innerHTML = responseText;
+                        else {
+                            const tooltip = window.bootstrap?.Tooltip;
+                            contentElement.querySelectorAll('[data-dashboard-help]').forEach(help => tooltip?.getInstance(help)?.dispose());
+                            contentElement.innerHTML = responseText;
+                            contentElement.querySelectorAll('[data-dashboard-help]').forEach(help => tooltip?.getOrCreateInstance(help));
+                        }
                         if (filterDraft) window.bdkDashboard.restoreFilterDraft(contentElement, settings.preserveDraftSelector, filterDraft);
                         restoreActiveTab(contentElement, activeTabTarget);
                         contentElement.querySelectorAll('details[data-preserve-key]').forEach(value => { if (details.has(value.dataset.preserveKey)) value.open = details.get(value.dataset.preserveKey); });
@@ -499,6 +504,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <style>
         .dashboard-help { font-size: .75rem; line-height: 1; vertical-align: baseline; text-decoration: none; }
+        .dashboard-dialog .dashboard-help { min-width: 1.5rem; min-height: 1.5rem; font-size: .875rem; }
         .dashboard-help:hover, .dashboard-help:focus-visible { color: var(--bs-body-color) !important; }
 
         :root {
@@ -1839,6 +1845,21 @@
         }
 
         function setupTooltips() {
+            // Some touch browsers don't focus buttons on tap. Include help in refreshed content.
+            document.addEventListener('click', event => {
+                const help = event.target.closest?.('[data-dashboard-help]');
+                if (!help) return;
+                help.focus({ preventScroll: true });
+                if (!help.hasAttribute('aria-describedby')) bootstrap.Tooltip.getOrCreateInstance(help).show();
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                const help = event.target.closest?.('[data-dashboard-help][aria-describedby]');
+                if (!help) return;
+                event.preventDefault();
+                event.stopPropagation();
+                bootstrap.Tooltip.getInstance(help)?.hide();
+            }, true);
             document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
                 bootstrap.Tooltip.getOrCreateInstance(element, {
                     trigger: 'hover focus',

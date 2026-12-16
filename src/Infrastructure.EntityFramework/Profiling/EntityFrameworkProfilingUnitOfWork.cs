@@ -13,9 +13,11 @@ using BridgingIT.DevKit.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-internal sealed class EntityFrameworkProfilingUnitOfWork<TContext>(IServiceScopeFactory scopes,
+/// <summary>Runs each profiling operation in a fresh EF Core scope and coordinates transactional writes.</summary>
+/// <example><code>var work = new EntityFrameworkProfilingUnitOfWork&lt;AppDbContext&gt;(scopes, coordination);</code></example>
+public sealed class EntityFrameworkProfilingUnitOfWork<TContext>(IServiceScopeFactory scopes,
     EntityFrameworkProfilingCoordination<TContext> coordination)
-    where TContext : DbContext, IProfilingDbContext
+    where TContext : DbContext, IProfilingContext
 {
     internal async Task<IResult<T>> WriteAsync<T>(Func<TContext, EntityFrameworkProfilingCoordination<TContext>.Frame, ProfilingRuntimeGateEntity, DateTimeOffset, CancellationToken, Task<Result<T>>> action,
         CancellationToken cancellationToken, bool runtimeGate = false)

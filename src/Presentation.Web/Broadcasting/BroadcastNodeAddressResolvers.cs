@@ -24,6 +24,7 @@ public sealed class ConfiguredBroadcastNodeAddressResolver(BroadcastingHttpOptio
     }
 
     /// <summary>Validates a concrete HTTP address and appends the receiver route exactly once.</summary>
+    /// <example><code>var endpoint = ConfiguredBroadcastNodeAddressResolver.AppendRoute(address, route);</code></example>
     public static Uri AppendRoute(Uri address, string route)
     {
         if (address is null)
@@ -31,11 +32,7 @@ public sealed class ConfiguredBroadcastNodeAddressResolver(BroadcastingHttpOptio
             return null;
         }
 
-        if (
-            address.Scheme is not ("http" or "https")
-            || address.Host is "0.0.0.0" or "::" or "[::]" or "*" or "+"
-            || !string.IsNullOrEmpty(address.UserInfo)
-        )
+        if (!IsValidAddress(address))
         {
             throw new InvalidOperationException(
                 "A broadcast address must identify one HTTP or HTTPS process."
@@ -72,6 +69,11 @@ public sealed class ConfiguredBroadcastNodeAddressResolver(BroadcastingHttpOptio
 
         return receiverAddress;
     }
+
+    internal static bool IsValidAddress(Uri address) =>
+        address is { IsAbsoluteUri: true, Scheme: "http" or "https", UserInfo.Length: 0, Port: > 0 }
+        && address.Host is not ("" or "0.0.0.0" or "::" or "[::]" or "*" or "+")
+        && address.AbsoluteUri.Length <= 2048;
 }
 
 /// <summary>Resolves the first concrete HTTP address exposed by the running Kestrel server.</summary>

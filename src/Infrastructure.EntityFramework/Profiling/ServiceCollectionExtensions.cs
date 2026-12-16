@@ -22,7 +22,7 @@ public static class ProfilingEntityFrameworkServiceCollectionExtensions
     /// Replaces the default process-local profiling store with a durable Entity Framework store.
     /// </summary>
     /// <typeparam name="TContext">
-    /// The application context implementing <see cref="IProfilingDbContext"/>.
+    /// The application context implementing <see cref="IProfilingContext"/>.
     /// </typeparam>
     /// <param name="context">The profiling builder context.</param>
     /// <returns>The same builder context for fluent configuration.</returns>
@@ -42,7 +42,7 @@ public static class ProfilingEntityFrameworkServiceCollectionExtensions
     public static ProfilingBuilderContext WithEntityFrameworkProvider<TContext>(
         this ProfilingBuilderContext context
     )
-        where TContext : DbContext, IProfilingDbContext
+        where TContext : DbContext, IProfilingContext
     {
         ArgumentNullException.ThrowIfNull(context);
 

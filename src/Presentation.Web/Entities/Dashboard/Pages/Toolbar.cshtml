@@ -40,7 +40,10 @@
             <details class="entities-menu" id="entities-export-menu">
                 <summary class="btn btn-outline-secondary btn-sm" title="Export" aria-label="Export"><i class="bi bi-download" aria-hidden="true"></i></summary>
                 <div class="entities-popover">
-                    <p class="small text-muted mb-2">Exports the current filter and visible columns (up to @Model.MaxExportRows rows).</p>
+                    <div class="small text-muted mb-2">
+                        Up to @Model.MaxExportRows rows
+                        @(await RenderPartialAsync<InfoTooltip, string>("The export includes only visible columns and rows matching the current filter."))
+                    </div>
                     <div class="d-flex gap-2">
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-entities-export="json">JSON</button>
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-entities-export="csv">CSV</button>

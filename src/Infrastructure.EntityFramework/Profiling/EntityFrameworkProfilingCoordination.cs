@@ -16,7 +16,7 @@ using Microsoft.EntityFrameworkCore;
 /// <example><code>services.AddProfiling(options => options.WithOperationProfiling());</code></example>
 public sealed class EntityFrameworkProfilingCoordination<TContext>(ProfilingStorageOptions options, string providerScope,
     OperationProfilingOptions operationOptions, ProfilingQueryOptions queryOptions, TimeProvider clock)
-    where TContext : DbContext, IProfilingDbContext
+    where TContext : DbContext, IProfilingContext
 {
     private readonly ProfilingOperationQueryCodec queryCodec = new(operationOptions, queryOptions, clock, []);
     internal async Task<Frame> AcquireAsync(TContext context, CancellationToken cancellationToken)

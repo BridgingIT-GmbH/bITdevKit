@@ -28,7 +28,7 @@
     <script type="application/json" id="metrics-database-data">@(new HtmlString(payload))</script>
     @if (Model.Catalog?.Capabilities is { SharedQueries: false } capabilities)
     {
-        <div class="small text-muted mb-2">@capabilities.Scope metrics store · only resources retained here are visible.</div>
+        <div class="small text-muted mb-2">@capabilities.Scope metrics store@(await RenderPartialAsync<InfoTooltip, string>("Only database resources kept in this store are visible."))</div>
     }
     @foreach (var chart in charts)
     {

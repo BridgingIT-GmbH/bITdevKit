@@ -283,7 +283,7 @@ Each subcommand class implements `IGroupedConsoleCommand` and supplies its own `
 
 ### Launch
 
-When registered and running locally, a banner appears and the loop waits for user input. History is appended after each line. Control signals:
+When registered and running locally, a banner appears and the loop waits for user input. The terminal and browser share command history on the host.
 
 - Empty line: ignored.
 - `quit` / `exit` / `q`: graceful shutdown.
@@ -301,7 +301,8 @@ When registered and running locally, a banner appears and the loop waits for use
 | --------- | --------- |
 | `history list --max=50` | Show recent entries. |
 | `history search cache` | Find entries containing a substring. |
-| `history clear --keep-last=10` | Trim or fully clear persisted history file. |
+| `history clear` | Clear all entries from memory and delete the saved history file. |
+| `history clear --keep-last=10` | Keep the ten most recent commands. |
 
 ### Restart flow
 
@@ -328,6 +329,8 @@ Open Console at `/_bdk/dashboard/console` with console commands and the [Dashboa
 [![Dashboard console connected to the host and displaying command help](assets/dashboard/15-console-console.png)](assets/dashboard/15-console-console.png)
 
 Use the toolbar to cancel a running command or clear terminal output. The Logs button opens a command-log panel when `ILogEntryService` is registered. Commands run against the current application and retain their normal validation and authorization requirements. The shared dashboard authentication settings govern access to this page.
+
+With [Secrets commands](./common-secrets.md#use-secrets-from-the-console) enabled, use `secrets status` to check the store. Run `secrets set shipping-key` and enter the value in the password dialog. Use `secrets generate-key` for a private download. Command history includes names. The prompted value and the generated key stay out of history. Use `history clear` to discard the shared command list. The toolbar's Clear button only clears the terminal display.
 
 ## Non-interactive invocation
 

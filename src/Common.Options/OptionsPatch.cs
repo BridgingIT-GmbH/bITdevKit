@@ -67,6 +67,30 @@ public sealed class OptionsPatch
         }
     }
 
+    /// <summary>Merges assignments from a peer module only when identical paths agree and no path replaces an assigned parent.</summary>
+    /// <remarks>A conflicting assignment leaves the original patch unchanged.</remarks>
+    /// <example><code>if (!combined.TryMerge(module)) return Result.Failure("Conflicting module settings.");</code></example>
+    public bool TryMerge(OptionsPatch module)
+    {
+        ArgumentNullException.ThrowIfNull(module);
+        foreach (var (path, value) in module.values)
+        {
+            if (this.values.TryGetValue(path, out var existing) && !JsonElement.DeepEquals(existing, value))
+            {
+                return false;
+            }
+
+            if (this.values.Keys.Any(key => path.StartsWith(key + ".", StringComparison.OrdinalIgnoreCase)
+                || key.StartsWith(path + ".", StringComparison.OrdinalIgnoreCase)))
+            {
+                return false;
+            }
+        }
+
+        this.Merge(null, module);
+        return true;
+    }
+
     /// <summary>Copies descendants of a property prefix into a new patch, removing that prefix from their paths.</summary>
     /// <param name="prefix">The parent property path to remove.</param>
     /// <returns>An independent patch containing only the selected descendants.</returns>

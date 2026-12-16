@@ -20,7 +20,7 @@ using OpenAI;
 public static class CoreModuleExtensions
 {
     /// <summary>
-    /// Registers the OpenMeteo clients, options, health check, and correlation ID propagation.
+    /// Registers one authenticated client for Open-Meteo forecasts, geocoding and health checks.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="moduleConfiguration">The Core module configuration.</param>
@@ -28,20 +28,29 @@ public static class CoreModuleExtensions
     /// <example><code>services.AddOpenMeteo(moduleConfiguration);</code></example>
     public static IServiceCollection AddOpenMeteo(this IServiceCollection services, CoreModuleConfiguration moduleConfiguration)
     {
-        services.AddHttpClient<IOpenMeteoClient, OpenMeteoClient>(client =>
-        {
-            client.Timeout = TimeSpan.FromSeconds(moduleConfiguration.OpenMeteo.TimeoutSeconds);
-        }).AddCorrelationIdPropagation();
+        var api = moduleConfiguration.OpenMeteo;
+        services.AddHttpClient<IOpenMeteoClient, OpenMeteoClient>("open-meteo")
+            .Configure(client => client
+                .WithBaseAddress(api.ForecastBaseUrl)
+                .WithTrustedOrigin(Origin(api.GeocodingBaseUrl))
+                .WithTrustedOrigin(Origin(api.LookupBaseUrl))
+                .WithTimeout(TimeSpan.FromSeconds(api.TimeoutSeconds))
+                .WithApiKeyFromSecret("open-meteo-api-key", ApiKeyLocation.Query, api.ApiKeyQueryParameterName)
+                .RequireAuthentication()
+                .RequireHttps()
+                .WithMetrics())
+            .AddCorrelationIdPropagation()
+            .WithDashboard();
 
         services.Configure<OpenMeteoClientOptions>(options =>
         {
-            options.GeocodingBaseUrl = moduleConfiguration.OpenMeteo.GeocodingBaseUrl;
-            options.ForecastBaseUrl = moduleConfiguration.OpenMeteo.ForecastBaseUrl;
-            options.LookupBaseUrl = moduleConfiguration.OpenMeteo.LookupBaseUrl;
-            options.TimeoutSeconds = moduleConfiguration.OpenMeteo.TimeoutSeconds;
-            options.RetryCount = moduleConfiguration.OpenMeteo.RetryCount;
-            options.RetryDelayMs = moduleConfiguration.OpenMeteo.RetryDelayMs;
-            options.InterCallDelayMs = moduleConfiguration.OpenMeteo.InterCallDelayMs;
+            options.GeocodingBaseUrl = api.GeocodingBaseUrl;
+            options.ForecastBaseUrl = api.ForecastBaseUrl;
+            options.LookupBaseUrl = api.LookupBaseUrl;
+            options.TimeoutSeconds = api.TimeoutSeconds;
+            options.RetryCount = api.RetryCount;
+            options.RetryDelayMs = api.RetryDelayMs;
+            options.InterCallDelayMs = api.InterCallDelayMs;
         });
 
         // Weather agent (Application-level abstraction)
@@ -57,6 +66,9 @@ public static class CoreModuleExtensions
                 ["external", "weather", "openmeteo"]);
 
         return services;
+
+        static string Origin(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            ? uri.GetLeftPart(UriPartial.Authority) : string.Empty;
     }
 
     /// <summary>

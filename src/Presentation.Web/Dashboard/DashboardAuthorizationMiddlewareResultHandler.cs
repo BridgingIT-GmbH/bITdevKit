@@ -37,12 +37,24 @@ public sealed class DashboardAuthorizationMiddlewareResultHandler : IAuthorizati
     }
 
     /// <inheritdoc />
+    /// <example><code>await handler.HandleAsync(next, context, policy, result);</code></example>
     public Task HandleAsync(
         RequestDelegate next,
         HttpContext context,
         AuthorizationPolicy policy,
         PolicyAuthorizationResult authorizeResult)
     {
+        if (!authorizeResult.Succeeded && context.GetEndpoint()?.Metadata.GetMetadata<IntegrationRoute>() is { } route)
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            if (route.Action is not null)
+            {
+                IntegrationOperationFilter.Audit(context, route, route.Host ? "This host" : "Unverified", "Denied");
+                context.Response.StatusCode = authorizeResult.Forbidden ? StatusCodes.Status403Forbidden : StatusCodes.Status401Unauthorized;
+                return Task.CompletedTask;
+            }
+        }
+
         if (authorizeResult.Forbidden && this.IsDashboardRequest(context.Request))
         {
             context.Response.Redirect(this.CreateDashboardAccessDeniedUrl(context));

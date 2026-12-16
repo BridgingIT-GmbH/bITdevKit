@@ -18,7 +18,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 public static class EntityFrameworkOperationProfilingFilters
 {
     internal static IQueryable<OperationProfilingEntity> Apply<TContext>(TContext context, OperationProfilingQuery query, long watermark)
-        where TContext : DbContext, IProfilingDbContext
+        where TContext : DbContext, IProfilingContext
     {
         var lower = query.FromUtc.Value.UtcTicks;
         var upper = query.ToUtc.Value.UtcTicks;
@@ -129,7 +129,7 @@ public static class EntityFrameworkOperationProfilingFilters
     // Compare canonical UTF-16 code units at aligned offsets. Database text collations cannot
     // reproduce the shared invariant key contract, particularly for Unicode keys.
     private static IQueryable<OperationProfilingEntity> ContainsKey<TContext>(TContext context, string value)
-        where TContext : DbContext, IProfilingDbContext
+        where TContext : DbContext, IProfilingContext
     {
         var entity = context.Model.FindEntityType(typeof(OperationProfilingEntity));
         var table = StoreObjectIdentifier.Table(entity.GetTableName(), entity.GetSchema());

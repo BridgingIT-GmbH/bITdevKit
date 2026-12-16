@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 /// <summary>Requires the two annotation-configured metrics sets on the host context.</summary>
 /// <example><code>public DbSet&lt;MetricsRecordEntity&gt; MetricsRecords => this.Set&lt;MetricsRecordEntity&gt;();</code></example>
-public interface IMetricsDbContext
+public interface IMetricsContext
 {
     /// <summary>Gets the metrics observations and checkpoints.</summary>
     /// <example><code>var records = context.MetricsRecords;</code></example>

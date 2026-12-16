@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard;
 
+using Microsoft.AspNetCore.SignalR;
 using Spectre.Console;
 
 /// <summary>
@@ -20,17 +21,23 @@ public sealed class WebAnsiConsoleFactory
     /// <summary>
     /// Creates a Spectre console that streams ANSI output through the supplied callback.
     /// </summary>
+    /// <example><code>var console = factory.Create(sendAsync, 120, 32, token, hub);</code></example>
     public IAnsiConsole Create(
         Func<string, CancellationToken, Task> sendAsync,
         int columns,
         int rows,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        WebConsoleHub hub = null)
     {
         return ConsoleTheme.ApplyTo(AnsiConsole.Create(new AnsiConsoleSettings
         {
             Ansi = AnsiSupport.Yes,
             ColorSystem = ColorSystemSupport.TrueColor,
             Out = new SignalRAnsiConsoleOutput(sendAsync, columns, rows, cancellationToken)
+            {
+                Request = hub?.Context.GetHttpContext(),
+                Caller = hub?.Clients.Caller
+            }
         }));
     }
 }

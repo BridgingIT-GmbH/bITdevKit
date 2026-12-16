@@ -35,7 +35,6 @@ The following map covers profiling declarations discovered with `rg` in the curr
 | `IProfilingBroadcast` | `IRuntimeProfilingBroadcast` |
 | `IProfilingBroadcastService` | `IRuntimeProfilingBroadcastService` |
 | `IProfilingCollector` | `IRuntimeProfilingCollector` |
-| `IProfilingContext` | `IProfilingDbContext` |
 | `IProfilingControlService` | `IRuntimeProfilingControlService` |
 | `IProfilingEvaluationService` | `IRuntimeProfilingEvaluationService` |
 | `IProfilingMeasurementScope` | `IRuntimeProfilingMeasurementScope` |
@@ -151,7 +150,7 @@ The following map covers profiling declarations discovered with `rg` in the curr
 
 - `AddProfiling` becomes shared master/provider configuration. Existing sampling, duration, stop, participation, grace, and Runtime retention settings move into `RuntimeProfilingOptions` through `WithRuntimeProfiling`.
 - `WithEntityFrameworkStore<TContext>` changes only on the ProfilingBuilderContext extension to `WithEntityFrameworkProvider<TContext>`. The DoFiesta CoreModule call belongs to FileMonitoring and remains unchanged.
-- `ProfilingContext` implementers in Infrastructure unit/integration test fixtures move to `IProfilingDbContext`. Production hosts remain responsible for migrations.
+- Infrastructure unit and integration test contexts implement `IProfilingContext`. Production hosts remain responsible for migrations.
 - `ProfilingSessionIdentity.Create`, `ProfilingNodeIdentity.Create`, and `ProfilingSnapshotIdentity.Create` currently call `KeyGenerator.CreateLowercase(8)` in Common.Utilities. Factories move to `ProfilingIdentityFactory` while identity values move to Common.Abstractions.
 - Public control, store, and query abstractions return `IResult` interfaces. Concrete result factories and Broadcast-specific contracts stay in Common.Utilities.
 
@@ -283,7 +282,7 @@ The final requirement-to-evidence matrix was closed in TASK-055 after capacity m
 ### TASK-008 / Phase 2 exit — explicit Runtime configuration and naming
 
 - `AddProfiling` no longer enables Runtime implicitly. Nested Runtime options retain the approved collection/retention defaults; `WithRuntimeProfiling` composes repeated/reordered setup and explicit disablement. Disabled Runtime removes only its owned Broadcast handlers and workers, preserving an independently configured Broadcast feature. Shared cached node metadata remains available without Runtime.
-- Runtime stores are internal `InMemoryRuntimeProfilingStore` and `EntityFrameworkRuntimeProfilingStore<TContext>` components. The context contract is `IProfilingDbContext`; the profiling-only EF extension is `WithEntityFrameworkProvider`. Shared `ProfilingNodeEntity` deliberately remains shared, rather than using the mechanical inventory's Runtime node name. Combined provider selection is TASK-029.
+- Runtime stores are internal `InMemoryRuntimeProfilingStore` and `EntityFrameworkRuntimeProfilingStore<TContext>` components. The context contract is `IProfilingContext`; the profiling-only EF extension is `WithEntityFrameworkProvider`. Shared `ProfilingNodeEntity` deliberately remains shared, rather than using the mechanical inventory's Runtime node name. Combined provider selection is TASK-029.
 - Runtime commands use `profiling runtime` (alias `prof runtime`); console dispatch matches complete group prefixes while preserving existing single-part groups. Runtime dashboard routes live under `/profiling/runtime`, and scoped marker filters no longer duplicate annotations. Dashboard refresh configuration is owned by `DashboardEndpointsOptions`.
 - Added operation/query option defaults and validation for the independent capabilities. Recorder/provider wiring remains in the later planned tasks; Runtime setup does not enable operation capture.
 - Build: `dotnet build bITdevKit.slnx --no-restore --nologo`, exit 0, zero warnings/errors, 1:32. Log `/tmp/bitdevkit-profiling-phase2-build.log`.
@@ -425,7 +424,7 @@ The overhaul remains incomplete. Continue with TASK-040–TASK-055; no query/das
 
 TASK-056 and TASK-057 are complete. TASK-040–TASK-055 remain incomplete; this checkpoint does not complete Phase 9 or the overall assignment.
 
-- `IProfilingDbContext` now exposes only inherited `Set<TEntity>()`. All EF consumers and fixture contexts use the generic contract. `ConfigureProfiling()` explicitly registers every retained Runtime entity, including invalid-session tombstones, rather than depending on host DbSet discovery.
+- `IProfilingContext` now exposes only inherited `Set<TEntity>()`. All EF consumers and fixture contexts use the generic contract. `ConfigureProfiling()` explicitly registers every retained Runtime entity, including invalid-session tombstones, rather than depending on host DbSet discovery.
 - Removed the redundant operation-measurement entity/table/navigation and append projections. Root `RecordJson` and segment `SummaryJson` preserve measurements and reducer/outcome information. Indexed relational segment/dimension projections remain available for bounded filters and grouping. Actual-engine tests verify JSON round trips, absence of the measurement table, and atomic root deletion.
 - Unexpected observation faults discard inconsistent capture under its own lock and release admission immediately. Discarded captures are counted as diagnostic loss. Queue health labels clock-dependent age unavailable and keeps record/byte counts; shutdown distinguishes pending uncertain commits from confirmed loss.
 - HTTP startup, metadata, status/ID access, callbacks, finalization and exception observation are guarded. Worker initialization, timers, warnings and shutdown are guarded. Independent job/pipeline/orchestration boundary restoration uses an idempotent safe wrapper. Faulty instrumentation cannot rerun a business delegate or replace its result/exception.

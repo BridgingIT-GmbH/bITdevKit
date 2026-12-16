@@ -831,7 +831,7 @@ deletion is enabled.
 Custom providers leave `SupportsWriteBehaviorCallbacks` at its default `false` to run before-write
 behaviors in the outer pipeline. A provider can return `true` when it invokes
 `ActiveEntityCallbackOptions.BeforeWriteAsync` once inside its rollback boundary, before lifecycle
-callbacks. The EF, DevKit in-memory, and LiteDB providers implement that contract.
+callbacks. The EF Core and DevKit in-memory providers implement that contract.
 
 ```csharp
 services.AddActiveEntity(c =>

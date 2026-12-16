@@ -16,7 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 /// <param name="timeProvider">The observation and expiration clock.</param>
 /// <example><code>services.AddMetricsStorage().WithEntityFrameworkProvider&lt;LedgerDbContext&gt;();</code></example>
 public sealed partial class EntityFrameworkMetricsStorageProvider<TContext>(IServiceScopeFactory scopes, MetricsStorageOptions options, TimeProvider timeProvider = null) : IMetricsStorageProvider, IMetricsStorageStateStore
-    where TContext : DbContext, IMetricsDbContext
+    where TContext : DbContext, IMetricsContext
 {
     private readonly MetricsStorageOptions policies = options.Freeze();
     private readonly TimeProvider clock = timeProvider ?? TimeProvider.System;

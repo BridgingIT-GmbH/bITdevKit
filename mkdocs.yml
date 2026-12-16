@@ -25,6 +25,10 @@ nav:
           - Common Infrastructure:
               - Common Extensions: reference/common-extensions.md
               - Common Utilities: reference/common-utilities.md
+              - Secrets: reference/common-secrets.md
+              - Certificates: reference/common-utilities-certificates.md
+              - Access Tokens: reference/common-utilities-access-tokens.md
+              - HTTP Clients: reference/common-utilities-http-clients.md
               - Smart Enumerations: reference/common-smart-enumerations.md
               - Common Serialization: reference/common-serialization.md
               - Common Options Builders: reference/common-options-builders.md

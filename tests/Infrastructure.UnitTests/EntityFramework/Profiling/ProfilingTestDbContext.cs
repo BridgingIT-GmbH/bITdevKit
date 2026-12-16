@@ -8,9 +8,11 @@ namespace BridgingIT.DevKit.Infrastructure.UnitTests.EntityFramework.Profiling;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling;
 using Microsoft.EntityFrameworkCore;
 
+/// <summary>Counts context instances configured by the profiling provider during registration tests.</summary>
+/// <example><code>using var context = new ProfilingTestDbContext(options);</code></example>
 public sealed class ProfilingTestDbContext(DbContextOptions<ProfilingTestDbContext> options)
     : DbContext(options),
-        IProfilingDbContext
+        IProfilingContext
 {
     public static int InstancesCreated;
 

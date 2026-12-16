@@ -9,9 +9,9 @@ using Infrastructure.EntityFramework.Auditing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-// These explicit test-host contexts generate and execute real reviewed migrations.
-// Production applications own their own migrations and design-time factories.
-public abstract class AuditMigrationContext(DbContextOptions options) : DbContext(options), IAuditingDbContext
+/// <summary>Exposes the audit sets for each database provider's migration tests.</summary>
+/// <example><code>await using AuditMigrationContext context = new SqliteAuditMigrationContext(options);</code></example>
+public abstract class AuditMigrationContext(DbContextOptions options) : DbContext(options), IAuditingContext
 {
     public DbSet<AuditRecordEntity> AuditRecords { get; set; }
 

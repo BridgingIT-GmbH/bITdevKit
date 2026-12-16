@@ -179,7 +179,11 @@ public sealed class MetricsRecordingHealthTests
         var health = new MetricsHealthRegistry(control, new(), new());
         using var sut = new MetricsService(control: control, health: health);
         using var suspension = control.Suspend(MetricsActivity.Storage);
-        var names = new[] { Unique("messages"), Unique("messaging"), Unique("filestorage"), Unique("other"), Unique("http") };
+        var names = new[]
+        {
+            Unique("messages"), Unique("messaging"), Unique("filestorage"), Unique("other"), Unique("http"),
+            Unique("secrets"), Unique("certificates"), Unique("access_tokens"), Unique("httpclients")
+        };
         var diagnostic = Unique("metrics");
         sut.AddCounter(diagnostic);
         sut.RecordHistogram(diagnostic, 4L);
@@ -191,9 +195,9 @@ public sealed class MetricsRecordingHealthTests
 
         sut.Dispose();
         sut.AddCounter(Unique("notifier"));
-        MetricsFeatureNames.RecordingFeatures.Count.ShouldBe(18);
+        MetricsFeatureNames.RecordingFeatures.Count.ShouldBe(22);
         var recordings = health.Snapshot().Recordings;
-        recordings.Select(r => r.Feature).Order().ShouldBe(["custom", "filestorage", "messaging"]);
+        recordings.Select(r => r.Feature).Order().ShouldBe(["access_tokens", "certificates", "custom", "filestorage", "httpclients", "messaging", "secrets"]);
         recordings.All(r => r.LastSuccessAtUtc.HasValue && r.FailureCount == 0).ShouldBeTrue();
     }
 

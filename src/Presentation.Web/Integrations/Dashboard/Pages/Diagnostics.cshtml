@@ -1,0 +1,45 @@
+@inherits RazorSlice<IntegrationView>
+@{
+    var snapshot = Model.Snapshot;
+}
+<section class="card">
+    <h2 class="card-header h6 mb-0">Last observations on this host</h2>
+    <div class="table-responsive">
+        <table class="table table-sm small mb-0">
+            <thead><tr><th>Registration</th><th>Operation</th><th>Completed</th><th>Duration</th><th>Outcome</th></tr></thead>
+            <tbody>
+            @foreach (var item in snapshot.Availability)
+            {
+                <tr><th>@Tabs[item.Key]</th><td colspan="4">@item.Value</td></tr>
+            }
+            @foreach (var c in snapshot.Certificates)
+            {
+                var last = c.History.MaxBy(a => a.CompletedAt);
+                <tr><th><a href="@Model.Url("certificates", c.Name)">@c.Name</a></th><td>Load / reload · Generation @c.Generation</td>
+                    <td>@Utc(c.LastAttemptAt)</td><td>@Milliseconds(last?.Duration)</td><td>@(c.LastOutcome ?? State(c)) @c.ErrorCode</td></tr>
+            }
+            @foreach (var token in snapshot.Tokens)
+            {
+                var last = token.History.MaxBy(a => a.StartedAt);
+                <tr><th><a href="@Model.Url("access-tokens", token.Name)">@token.Name</a></th><td>@(last?.Operation ?? "Acquisition")</td>
+                    <td>@Utc(last?.StartedAt + last?.Duration)</td><td>@Milliseconds(last?.Duration)</td><td>@(last?.Outcome ?? token.State) @token.LastFailure</td></tr>
+            }
+            @foreach (var client in snapshot.Clients)
+            {
+                var check = snapshot.Checks.GetValueOrDefault(client.Name);
+                <tr><th><a href="@Model.Url("http-clients", client.Name)">@client.Name</a></th><td>External API test</td>
+                    <td>@Utc(check?.TestedAt)</td><td>@Milliseconds(check?.Duration)</td><td>@(check?.State ?? "Unavailable") @(check?.BlockedReason ?? check?.FailureReason)</td></tr>
+            }
+            @if (Model.Secrets is { } secrets)
+            {
+                var keys = snapshot.Clients.SelectMany(c => c.SecretKeys).Concat(snapshot.Tokens.Select(t => t.ClientSecretName))
+                    .Concat(snapshot.Certificates.SelectMany(c => new[] { c.SecretName, c.PasswordSecretName })).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                @foreach (var key in secrets.Keys.Where(k => keys.Contains(k.Name)))
+                {
+                    <tr><th>@key.Name</th><td>Secret lookup / refresh</td><td>@Utc(key.RefreshedAt)</td><td>—</td><td>@key.Outcome</td></tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

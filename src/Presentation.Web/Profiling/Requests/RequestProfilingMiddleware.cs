@@ -6,6 +6,7 @@
 namespace BridgingIT.DevKit.Presentation;
 
 using BridgingIT.DevKit.Common;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>Owns one full downstream HTTP observation outside the host's error handler and response processors.</summary>
@@ -21,7 +22,7 @@ public sealed class RequestProfilingMiddleware(RequestDelegate next, RequestProf
     /// <example>Invoked by UseRequestProfiling in the ASP.NET Core pipeline.</example>
     public async Task InvokeAsync(HttpContext context)
     {
-        if (context.Features.Get<IRequestProfilingFeature>() is not null)
+        if (context.Features.Get<IRequestProfilingFeature>() is not null || IntegrationRoute.IsProtected(context.Request))
         {
             await next(context).ConfigureAwait(false);
             return;

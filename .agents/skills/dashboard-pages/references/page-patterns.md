@@ -74,7 +74,7 @@ The example uses page-owned URL, selection, modal, and initialization functions.
 - Use `preserveActiveTab` for Bootstrap tabs inside a refreshable fragment. Add stable `data-preserve-key` values to native `details` whose open state should survive replacement.
 - For runtime switches shared with application code, read effective state from refreshed fragments and update toolbar labels in `onSuccess`. A temporary code scope must keep its switch disabled until released. The Metrics Tools menu uses this pattern across all tabs.
 - Reinitialize page-specific controls in `onSuccess`; use `applyResponse` when replacing content also requires cleanup, state restoration, or chart disposal. Preserve scroll and selected record independently from the filtered list.
-- Initialize tooltips for new fragment nodes and dispose instances owned by removed nodes. Existing shell initialization runs at page load; fragment replacement needs its own lifecycle handling.
+- Put short explanations in an [InfoTooltip](../../../../src/Presentation.Web/Dashboard/Pages/InfoTooltip.cshtml) beside the label or heading. Keep warnings and action limits visible. The [shared layout](../../../../src/Presentation.Web/Dashboard/Pages/_DashboardLayout.cshtml) manages help on page load and default HTML refresh. Custom replacements must dispose old tooltips and initialize new ones to avoid orphaned overlays, as [Caching](../../../../src/Presentation.Web.Caching/Dashboard/Pages/Script.cshtml) does.
 - Store refresh preferences under a feature-specific key. Keep previous keys stable during refactoring. New storage access should tolerate disabled browser storage.
 
 ## Shared controls and applied selections

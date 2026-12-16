@@ -6,7 +6,7 @@
 
 ## Overview
 
-`Infrastructure.LiteDB` contains the LiteDB-specific implementations for DevKit persistence. This is the central guide for their configuration, behavior, examples, and support limits. It covers repositories, bulk insertion, ActiveEntity, the domain-event outbox, change history, Jobs, orchestrations, messaging, queueing, notifications, document storage, Common Caching, virtual files, permalinks, file monitoring, auditing, profiling, Application Caching, entity permissions, and the broadcasting registry. Blob storage remains deferred. Sequence numbers, event sourcing, legacy JobScheduling, and log-entry persistence are excluded from this extension.
+`Infrastructure.LiteDB` provides local persistence for DevKit features. This guide covers provider registration, storage behavior, and limits for each feature, including [Secrets](#secrets) and [Metrics](#metrics). The package excludes blob storage, sequence numbers, event sourcing, legacy JobScheduling, and log-entry persistence.
 
 The project name is `Infrastructure.LiteDB`. Its assembly and root namespace are `BridgingIT.DevKit.Infrastructure.LiteDb`.
 
@@ -31,6 +31,7 @@ Register an owned database with `AddLiteDbDatabase`, then select the providers n
 - durable messaging with independent handler progress and an optional outgoing-message outbox
 - durable queues with delayed eligibility, retry, dead letters, and operational controls
 - shared notification storage, binary parts, delivery claims, and outbox operations
+- named secrets with version history, recovery, and optional master key encryption
 - exact document keys, conditional writes, expiration, native counts, and key-only paging
 - Common Caching through the existing document-store cache adapters
 - Application Caching with publication fences, chunked payloads, protected readers, metadata queries, quotas, and tracked operations
@@ -39,6 +40,7 @@ Register an owned database with `AddLiteDbDatabase`, then select the providers n
 - chunked virtual files, explicit directories, atomic publication, and stable permalinks
 - file-event history, processor outcomes, and current file presence by location
 - original audit graphs, trusted scoped reads, resumable extraction, and retention
+- local metrics history and storage usage snapshots across restarts
 - complete Runtime and Operation profiling graphs with durable leases, query boundaries, and clear fences
 - native collection and identity-index initialization without relational schema migrations
 
@@ -57,7 +59,7 @@ Use the selected feature providers for development against disposable local file
 The pinned `6.0.0-prerelease.355` package is a development build that upstream excludes from production use. Before opening a disposable development database, the application must explicitly acknowledge the risk:
 
 ```csharp
-global::LiteDB.LiteDBPragmas.I_AM_AWARE_MY_DATABASE_BREAKS_WHEN_I_USE_THIS();
+LiteDBPragmas.I_AM_AWARE_MY_DATABASE_BREAKS_WHEN_I_USE_THIS();
 ```
 
 The context and provider registration preserve that guard. Production adoption requires a suitable upstream release.
@@ -128,7 +130,9 @@ await repository.UpdateSetAsync(
 
 Multiple specifications combine with AND. Ordering and distinct selection precede paging. `FindOneAsync` by specification applies ordering and skip before selecting its first match. Includes, `ThenInclude`, and string paths resolve through the database mapper, including `DbRef` references and collection navigations. Hierarchy loading supports depths from one to 32. Reads are detached; `NoTracking` requires no extra action. Unsupported native filter expressions fail explicitly.
 
-`InsertAsync` and `UpdateAsync` retain repository upsert semantics: a missing identity inserts, and an existing identity updates. `UpsertAsync` also returns `RepositoryActionResult`. `DeleteAsync` accepts an entity or identity and returns `Deleted` or `None`; an entity delete compares its concurrency version. Missing records and null identities return `None`.
+`InsertAsync` and `UpsertAsync` insert a new record or update the record with the same identity. `UpsertAsync` also returns `RepositoryActionResult`. If the record is missing, `UpdateAsync` throws `LiteDbProviderException` with a `NotFoundError`.
+
+`DeleteAsync` accepts an entity or identity and returns `Deleted` or `None`. An entity delete compares its concurrency version. Missing records and null identities return `None`.
 
 All six set-update and set-delete overloads are implemented. Selection occurs before mutation, preserving specifications, ordering, distinct selection, skip, and take. A failure rolls back the whole selection. `InsertSetAsync` also commits atomically and skips null entries.
 
@@ -222,7 +226,7 @@ Both source-generated and handwritten `EntityId<string>` types work with the pro
 
 Use `WithTransactionAsync` and pass its context to each entity operation. For a transaction that writes two entity types, resolve both contexts from the same DI scope and pass both to the helper. The helper requires both providers to use the same named database in that scope. The session keeps native begin, writes, and completion on one dedicated thread while application callbacks can await. Fresh scopes wait for ownership before starting a transaction of their own.
 
-Standalone writes commit after supplied callbacks succeed. Rollback restores IDs assigned during insertion and caller concurrency versions. An explicit transaction that fails cannot commit until it has been rolled back. Pending transactions roll back when their scope is disposed. External side effects are outside the transaction boundary.
+The provider sets `SupportsWriteBehaviorCallbacks` to `true` and runs `BeforeWriteAsync` inside the transaction before lifecycle callbacks. Standalone writes commit after supplied callbacks succeed. Rollback restores IDs assigned during insertion and caller concurrency versions. An explicit transaction that fails cannot commit until it has been rolled back. Pending transactions roll back when their scope is disposed. External side effects are outside the transaction boundary.
 
 Entities implementing `IConcurrency` compare stored and supplied versions atomically for update and entity delete. Stale writes return `ConcurrencyError`. Successful inserts and updates generate new versions, including set updates. `EnableOptimisticConcurrency` and `VersionGenerator` control this behavior. Set operations capture their target selection before mutation and commit it atomically, with cancellation checks between bounded batches.
 
@@ -370,6 +374,8 @@ The service supports retained queries, search, content inspection, statistics, s
 
 Collection names use the `messaging` prefix by default. Set `Enabled = false` to disable background processing. `ProcessPendingAsync` uses the same claims when invoked explicitly.
 
+The broker poller appears in the [Services dashboard](features-presentation-dashboard.md#services) and contributes to `BackgroundWorkers` health. Its startup delay begins when the hosted service starts. The first poll runs when that delay ends.
+
 ### Outgoing application-message outbox
 
 Select the receiving broker first, then add outgoing capture:
@@ -427,7 +433,27 @@ If the host manages database initialization with `IDatabaseReadyService`, pass t
 
 The default collections are `notification_outbox_metadata`, `notification_outbox_payloads`, and `notification_outbox_parts`. All registered types share them. Metadata includes the application correlation ID used for deferred delivery and retries. Native indexes select bounded batches of due notifications, expired leases, and retained history. Each claim and its updates are coordinated within the registered LiteDB database. Use one process per database file. Payloads and individual binary parts are subject to LiteDB's native document size limits.
 
-Use new notification collections when switching from the email-only store. See [Notifications](features-notifications.md) for transport configuration, operator authorization and retention.
+Use new notification collections when switching from the email-only store. [Notification encryption](features-notifications.md#encrypt-message-content) protects the serialized message and binary parts. Operational metadata remains queryable.
+
+## Secrets
+
+Use disposable credentials with the pinned development build. Register the database as shown in [Basic Usage](#basic-usage), then select LiteDB as the host's [Secrets](common-secrets.md) provider.
+
+```csharp
+services.AddSecrets(secrets => secrets
+	.WithLiteDb(configuration, db => db.WithEncryption(true))
+	.AllowSecretOperations());
+```
+
+Supply a [master key](common-secrets.md#supply-a-master-key) through `Secrets:Encryption`. The example requires a usable key. For disposable plaintext data, use `WithLiteDb()` without encryption. Use `AllowSecretOperations(false)` for read-only access from application code and the dashboard.
+
+The provider defaults to database `default` and collection prefix `secrets`. It creates `secrets_names` for metadata and `secrets_versions` for values. Native indexes cover normalized names, paging, expiration, recovery deadlines, and encryption key IDs. Metadata pages exclude secret values. The default cache lifetime is one minute.
+
+Set `DatabaseName` and `CollectionPrefix` on the builder to select another registered database or prefix. Keep both names stable when moving encrypted data. They identify the store during decryption.
+
+LiteDB supports supplied master keys for secrets and [application strings](common-secrets.md#encrypt-a-string-without-creating-a-secret). For certificate wrapping in a persistent store, use [EF Core](common-secrets.md#protect-the-sql-master-key-with-a-certificate).
+
+Pass an empty `expectedRevision` to `SetAsync` to create a secret only if the name is available. The provider keeps five versions per name and allows recovery for seven days after deletion by default. Use `WithVersionLimit` and `WithRetention` to change those limits. See [version history and recovery](common-secrets.md#version-history-deletion-and-recovery) and [key rotation](common-secrets.md#rotate-a-key-or-migrate-plaintext).
 
 ## Documents
 
@@ -650,9 +676,11 @@ services.AddMetrics(o => o
 
 The provider declares only `records` and `state` under the managed `metrics` namespace. Top-level scalar headers and compound-order indexes support exact stream history, owner checkpoints, run/resource catalogs, expiry, and retired-generation cleanup. Values and typed source metadata remain versioned JSON. Queries use native range access and bounded projections rather than enumerating the keyed collection.
 
-Durable queries include retained runs without importing their counters into a new process. Non-additive runtime values stay separate per run. Native Direct-mode LiteDB exposes local-store capabilities only and does not coordinate independent files or provide shared cross-process collection. The global clear action advances a generation before resetting caches and rejects earlier queued writes. Physical deletion proceeds in bounded background batches.
+Durable queries include retained runs without importing their counters into a new process. Non-additive runtime values stay separate per run. Direct-mode LiteDB limits collector leases to the local file. The dashboard rejects a global clear across processes. A local clear advances the generation before resetting caches and rejects earlier queued writes. Physical deletion proceeds in bounded background batches.
 
-The shared defaults are a ten-second flush, seven-day retention, and five-minute sweep. See [Metrics](features-metrics.md#durable-storage) for setup and failure behavior, and the [storage contract](specs/spec-common-metrics-storage.md) for all resource limits. Metrics persistence does not enable LiteDB usage sampling.
+The shared defaults are a ten-second flush, seven-day retention, and five-minute sweep. See [Metrics](features-metrics.md#durable-storage) for setup and failure behavior, and the [storage contract](specs/spec-common-metrics-storage.md) for all resource limits.
+
+LiteDB can retain [storage usage snapshots](features-storage-usage.md) collected from SQL Server or PostgreSQL. It cannot collect aggregate usage from LiteDB feature stores.
 
 ## Profiling
 

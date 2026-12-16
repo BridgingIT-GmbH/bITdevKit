@@ -35,7 +35,11 @@
 <div id="timeline-error" class="alert alert-warning py-2" role="alert" hidden></div>
 <div id="operation-content" data-timeline="true" data-page-url="@path" data-operation-list-url="@DashboardEndpoints.BuildOperationsPath(options)" data-requests-only="false" data-api-url="@(DashboardEndpoints.BuildOperationsPath(options) + "/api/analysis")" data-dimensions-url="@(DashboardEndpoints.BuildOperationsPath(options) + "/api/dimensions")" data-execution-dimension-keys="@JsonSerializer.Serialize(ProfilingDimensionKeys.ExecutionIdentifiers)" data-data-url="@(path + "/data")" data-executions-url="@(path + "/executions")" data-details-url="@DashboardEndpoints.BuildOperationsPath(options)" data-kind-labels="@JsonSerializer.Serialize(labels)">
     <div class="card">
-        <div class="card-header d-flex flex-wrap justify-content-between gap-2 align-items-center py-2"><span class="small"><strong id="timeline-count">0</strong> executions <span class="text-muted" id="timeline-period"></span></span><span class="small text-muted">One lane per kind &#183; Select a box for execution details</span></div>
+        <div class="card-header d-flex flex-wrap align-items-center py-2">
+            <span class="small"><strong id="timeline-count">0</strong> executions</span>
+            @(await RenderPartialAsync<InfoTooltip, string>("Each lane shows one operation kind. Select a box to see execution details."))
+            <span class="small text-muted ms-2" id="timeline-period"></span>
+        </div>
         <div class="timeline-scroll"><div id="timeline-chart" class="timeline-grid" aria-label="Operation timeline"><p class="text-muted small p-3" role="status">Loading retained operations...</p></div></div>
     </div>
 </div>

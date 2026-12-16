@@ -375,7 +375,8 @@
       "sources": [
         "docs/features-storage-blobs.md",
         "docs/features-storage-documents.md",
-        "docs/features-storage-files.md"
+        "docs/features-storage-files.md",
+        "docs/features-storage-usage.md"
       ],
       "tone": "analysis"
     },
@@ -527,7 +528,8 @@
       "group": "Domain and application",
       "parent": "domain",
       "sources": [
-        "docs/features-domain.md"
+        "docs/features-domain.md",
+        "docs/features-domain-aggregates.md"
       ],
       "tone": "analysis"
     },
@@ -537,7 +539,8 @@
       "group": "Domain and application",
       "parent": "domain",
       "sources": [
-        "docs/features-domain.md"
+        "docs/features-domain.md",
+        "docs/features-domain-valueobjects.md"
       ],
       "tone": "analysis"
     },
@@ -547,7 +550,8 @@
       "group": "Domain and application",
       "parent": "domain",
       "sources": [
-        "docs/features-domain.md"
+        "docs/features-domain.md",
+        "docs/features-domain-typedids.md"
       ],
       "tone": "analysis"
     },
@@ -557,7 +561,8 @@
       "group": "Domain and application",
       "parent": "domain",
       "sources": [
-        "docs/features-domain.md"
+        "docs/features-domain.md",
+        "docs/common-smart-enumerations.md"
       ],
       "tone": "analysis"
     },
@@ -597,7 +602,8 @@
       "group": "Domain and application",
       "parent": null,
       "sources": [
-        "docs/features-domain-repositories.md"
+        "docs/features-domain-repositories.md",
+        "docs/features-infrastructure-litedb.md"
       ],
       "tone": "analysis"
     },
@@ -1117,6 +1123,36 @@
       "tone": "info"
     },
     {
+      "id": "secrets",
+      "title": "Secrets",
+      "group": "Security",
+      "parent": null,
+      "sources": [
+        "docs/common-secrets.md"
+      ],
+      "tone": "primary"
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates",
+      "group": "Security",
+      "parent": null,
+      "sources": [
+        "docs/common-utilities-certificates.md"
+      ],
+      "tone": "primary"
+    },
+    {
+      "id": "access-tokens",
+      "title": "Access tokens",
+      "group": "Security",
+      "parent": null,
+      "sources": [
+        "docs/common-utilities-access-tokens.md"
+      ],
+      "tone": "primary"
+    },
+    {
       "id": "authentication",
       "title": "Authentication",
       "group": "Security",
@@ -1287,6 +1323,16 @@
       "tone": "primary"
     },
     {
+      "id": "integrations",
+      "title": "Integrations",
+      "group": "Presentation",
+      "parent": "dashboard",
+      "sources": [
+        "docs/features-presentation-dashboard.md"
+      ],
+      "tone": "primary"
+    },
+    {
       "id": "cors",
       "title": "CORS",
       "group": "Presentation",
@@ -1343,6 +1389,16 @@
       "parent": null,
       "sources": [
         "docs/common-utilities.md"
+      ],
+      "tone": "primary"
+    },
+    {
+      "id": "http-clients",
+      "title": "HTTP clients",
+      "group": "Common utilities",
+      "parent": null,
+      "sources": [
+        "docs/common-utilities-http-clients.md"
       ],
       "tone": "primary"
     },
@@ -1725,7 +1781,8 @@
       "parent": "storage",
       "sources": [
         "docs/features-storage-documents.md",
-        "docs/features-messaging.md"
+        "docs/features-messaging.md",
+        "docs/features-infrastructure-domain.md"
       ],
       "tone": "info"
     },

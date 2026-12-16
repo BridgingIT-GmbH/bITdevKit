@@ -1,5 +1,6 @@
 @using BridgingIT.DevKit.Presentation.Web
 @using BridgingIT.DevKit.Presentation.Web.Dashboard
+@using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using BridgingIT.DevKit.Presentation.Web.Metrics.Dashboard.Pages
 @using Microsoft.Extensions.DependencyInjection
 @using Microsoft.Extensions.Logging
@@ -35,7 +36,7 @@
 
 @if (metricsModel.Coverage?.Capabilities is { SharedQueries: false } capabilities)
 {
-    <div class="small text-muted mb-2">@capabilities.Scope metrics store · selections include records retained in this store.</div>
+    <div class="small text-muted mb-2">@capabilities.Scope metrics store@(await RenderPartialAsync<InfoTooltip, string>("Selections include only measurements kept in this store."))</div>
 }
 @if (metricsModel.Coverage is { } coverage && (coverage.Stale || !coverage.Complete || !coverage.HistoryComplete))
 {

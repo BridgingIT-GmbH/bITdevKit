@@ -36,8 +36,8 @@ public sealed class NotificationsHealthCheck(NotificationTypeRegistry registry, 
             statuses.Add(result.Status);
             foreach (var phase in ProbePhases)
             {
-                if (result.Data?.TryGetValue(phase, out var value) == true && value is HealthStatus status)
-                    data[$"{registration.Key}.{phase}"] = status.ToString();
+                if (result.Data?.TryGetValue(phase, out var value) == true && value is HealthStatus or "Not tested")
+                    data[$"{registration.Key}.{phase}"] = value.ToString();
             }
         }
 
@@ -82,6 +82,13 @@ public sealed class NotificationsHealthCheck(NotificationTypeRegistry registry, 
     {
         try
         {
+            if (registration.MessageType == typeof(EmailMessage) &&
+                services.GetService<SmtpAuthenticationState>() is { } smtp &&
+                (smtp.IsManaged || smtp.ConfigurationError is not null))
+            {
+                return smtp.ReadHealth();
+            }
+
             return await registration.CheckHealth(services, context, cancellationToken);
         }
         catch (Exception) when (!cancellationToken.IsCancellationRequested)

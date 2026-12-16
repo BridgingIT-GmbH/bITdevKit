@@ -22,6 +22,7 @@ using Microsoft.Extensions.Primitives;
 using ProfilingEndpoints = BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.DashboardEndpoints;
 
 /// <summary>Verifies the actual retained-history Razor and JSON paths without a provider flush during reads.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~OperationProfilingDashboardTests</code></example>
 public sealed class OperationProfilingDashboardTests
 {
     /// <summary>Both lists offer the supported row choices and render a full 500-row page with a centered continuation control.</summary>
@@ -194,6 +195,9 @@ public sealed class OperationProfilingDashboardTests
         html.ShouldContain("id=\"operation-detail-modal\"");
         html.ShouldContain("id=\"operation-comparison-modal\"");
         html.ShouldContain("id=\"insights-segments-modal\"");
+        html.ShouldContain("aria-label=\"Shows the 10 segment paths");
+        html.ShouldContain("aria-label=\"The average includes only executions");
+        html.ShouldContain("aria-label=\"Self time excludes recorded child work.");
         html.ShouldContain("data-dashboard-date-range-from=\"operation-from\"");
         html.ShouldContain("data-insights=\"true\"");
     }
@@ -258,6 +262,7 @@ public sealed class OperationProfilingDashboardTests
         timeline.ToUtc.ShouldBeInRange(DateTimeOffset.UtcNow.AddSeconds(-5), DateTimeOffset.UtcNow.AddSeconds(5));
         var html = await client.GetStringAsync("/admin/profiling/timeline");
         html.ShouldContain("id=\"timeline-chart\"");
+        html.ShouldContain("aria-label=\"Each lane shows one operation kind.");
         html.ShouldContain("id=\"operation-detail-modal\"");
         html.ShouldContain("data-timeline=\"true\"");
         html.ShouldContain("data-dashboard-date-range-from=\"timeline-from\"");
@@ -518,6 +523,9 @@ public sealed class OperationProfilingDashboardTests
 
         page.ShouldContain("id=\"operation-comparison-modal\"");
         page.ShouldContain("<select id=\"operation-comparison-key\"");
+        page.ShouldContain("aria-describedby=\"operation-comparison-help\"");
+        page.ShouldContain("id=\"operation-comparison-help\" class=\"visually-hidden\"");
+        page.ShouldContain("aria-label=\"Compare two sets of executions");
         page.ShouldContain("data-key=\"catalog:list\"");
         page.ShouldContain("data-key=\"catalog:details\"");
         page.ShouldContain("data-operation-comparison-open");

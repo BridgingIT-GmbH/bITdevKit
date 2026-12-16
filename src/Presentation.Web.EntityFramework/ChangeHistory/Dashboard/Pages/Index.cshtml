@@ -23,7 +23,8 @@
         <form class="modal-content" id="change-history-restore-form">
             <div class="modal-header">
                 <h5 class="modal-title" id="change-history-restore-modal-title">Restore Change Set</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                @(await RenderPartialAsync<InfoTooltip, string>("The Change History service checks your restore permissions before applying the changes."))
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" name="registration">
@@ -47,10 +48,6 @@
                     <label class="form-label" for="change-history-restore-concurrency">Expected concurrency version</label>
                     <input id="change-history-restore-concurrency" class="form-control" name="expectedConcurrencyVersion" autocomplete="off" placeholder="optional GUID">
                 </div>
-
-                <p class="text-muted small mt-3 mb-0">
-                    The restore action runs through the ChangeHistory restore service and authorizers.
-                </p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>

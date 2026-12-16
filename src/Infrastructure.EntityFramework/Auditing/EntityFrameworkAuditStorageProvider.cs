@@ -12,7 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Owns durable independent audit transactions, explicit delivery receipts and committed extraction metadata.</summary>
 /// <example><code>auditing.WithEntityFrameworkProvider&lt;CustomerDbContext&gt;();</code></example>
-public sealed partial class EntityFrameworkAuditStorageProvider<TContext> : IAuditingStorageProvider where TContext : DbContext, IAuditingDbContext
+public sealed partial class EntityFrameworkAuditStorageProvider<TContext> : IAuditingStorageProvider where TContext : DbContext, IAuditingContext
 {
     private readonly AuditEntityFrameworkUnitOfWork<TContext> work;
     private readonly AuditEntityFrameworkOptions storage;

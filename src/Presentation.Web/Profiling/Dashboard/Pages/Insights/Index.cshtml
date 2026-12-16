@@ -37,10 +37,42 @@
         <div class="col-6 col-lg-3"><div class="card card-body p-2 dashboard-metric"><span class="small text-muted">Partial captures</span><strong class="h4 mb-0" id="insights-partial">—</strong></div></div>
     </div>
     <div class="card"><div class="card-header d-flex flex-wrap justify-content-between gap-2 py-2"><strong class="small">Operation hotspots</strong><span id="insights-groups" class="small text-muted"></span></div>
-        <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Operation</th><th class="text-end">Executions</th><th class="text-end">Samples</th><th class="text-end">Median</th><th class="text-end text-analysis">p95</th><th class="text-end" title="Sum of elapsed durations of completed executions in this selection.">Total</th><th class="text-end">Failures</th><th aria-label="Actions"></th></tr></thead><tbody id="insights-rows"><tr><td colspan="8" class="small text-muted">Loading retained operations...</td></tr></tbody></table></div>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Operation</th><th class="text-end">Executions</th><th class="text-end">Samples</th><th class="text-end">Median</th><th class="text-end text-analysis">p95</th><th class="text-end">Total@(await RenderPartialAsync<InfoTooltip, string>("Sum of the durations of completed executions in this selection."))</th><th class="text-end">Failures</th><th aria-label="Actions"></th></tr></thead><tbody id="insights-rows"><tr><td colspan="8" class="small text-muted">Loading retained operations...</td></tr></tbody></table></div>
     </div>
 </div>
-<div class="dashboard-dialog modal fade" id="insights-segments-modal" tabindex="-1" aria-labelledby="insights-segments-heading" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 id="insights-segments-heading" class="modal-title h5">Segment bottlenecks</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close segment bottlenecks"></button></div><div class="modal-body"><p id="insights-segments-summary" class="small text-muted"></p><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Segment</th><th class="text-end">Executions</th><th class="text-end">Calls</th><th class="text-end">Calls / execution</th><th class="text-end">Self / call</th><th class="text-end">Self time</th><th class="text-end">Total time</th></tr></thead><tbody id="insights-segments-rows"></tbody></table></div><p class="small text-muted mb-0">Top 10 paths ranked by accumulated self time in completed executions. Calls per execution use executions where that path was recorded. Self time excludes observed child work; nested or parallel totals can overlap.</p></div><div class="modal-footer"><button class="btn btn-outline-secondary btn-sm" type="button" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="dashboard-dialog modal fade" id="insights-segments-modal" tabindex="-1" aria-labelledby="insights-segments-heading" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="insights-segments-heading" class="modal-title h5">Segment bottlenecks</h2>
+                @(await RenderPartialAsync<InfoTooltip, string>("Shows the 10 segment paths with the most accumulated self time across completed executions."))
+                <button class="btn-close ms-auto" type="button" data-bs-dismiss="modal" aria-label="Close segment bottlenecks"></button>
+            </div>
+            <div class="modal-body">
+                <p id="insights-segments-summary" class="small text-muted"></p>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Segment</th>
+                                <th class="text-end">Executions</th>
+                                <th class="text-end">Calls</th>
+                                <th class="text-end">Calls / execution@(await RenderPartialAsync<InfoTooltip, string>("The average includes only executions that recorded this path."))</th>
+                                <th class="text-end">Self / call</th>
+                                <th class="text-end">Self time@(await RenderPartialAsync<InfoTooltip, string>("Self time excludes recorded child work. Total times can overlap for nested or parallel segments."))</th>
+                                <th class="text-end">Total time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="insights-segments-rows"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.Operations.DetailDialog>())
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.Operations.ComparisonDialog>())
 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Profiling.Dashboard.Pages.Interactions>())

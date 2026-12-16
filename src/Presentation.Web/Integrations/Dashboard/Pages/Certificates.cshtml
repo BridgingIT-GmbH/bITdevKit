@@ -1,0 +1,77 @@
+@inherits RazorSlice<IntegrationView>
+@{
+    var rows = Model.FilteredCertificates().ToArray();
+    var counts = new Dictionary<string, int>
+    {
+        ["Registered"] = rows.Length,
+        ["Valid"] = rows.Count(c => c.Validity == CertificateValidity.Valid),
+        ["Expiring soon"] = rows.Count(c => c.Validity == CertificateValidity.ExpiringSoon),
+        ["Critical"] = rows.Count(c => c.Validity == CertificateValidity.Critical),
+        ["Expired"] = rows.Count(c => c.Validity == CertificateValidity.Expired),
+        ["Missing"] = rows.Count(Missing),
+        ["Failed"] = rows.Count(Failed)
+    };
+    var eligible = Model.Snapshot.Certificates.Where(c => IntegrationActions.Eligible(c, "reload")).Select(c => c.Name).ToArray();
+}
+<section class="card mb-2">
+    <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <h2 class="h6 mb-0">Certificates matching the filters</h2>
+        @if (Model.Manager && eligible.Length > 0)
+        {
+            @(await RenderPartialAsync<Operation, IntegrationForm>(new(Model.Root + "/certificates/reload-all", "Reload all",
+                Confirmation: "Reload all eligible registrations on this host, including filtered-out names? " + string.Join(", ", eligible))))
+        }
+    </div>
+    <dl class="card-body d-flex flex-wrap gap-3 small py-2 mb-0">
+        @foreach (var count in counts)
+        {
+            <div><dt class="text-body-secondary fw-normal">@count.Key</dt><dd class="fw-semibold fs-5 mb-0">@count.Value</dd></div>
+        }
+    </dl>
+    @if (rows.Length == 0)
+    {
+        <div class="card-body small">No certificates match these filters.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle small mb-0">
+                <thead><tr><th>Name</th><th>Source</th><th>Status</th><th>Remaining</th><th>Private key</th><th>Last attempt</th><th>Outcome</th></tr></thead>
+                <tbody>
+                @foreach (var c in rows)
+                {
+                    <tr>
+                        <th scope="row"><a href="@Model.Url(Model.Tab, c.Name)" aria-current="@(Same(c.Name, Model.Name) ? "true" : null)" aria-haspopup="dialog">@c.Name</a></th>
+                        <td>@c.Source</td>
+                        <td>@State(c) @if (c.LoadState == CertificateLoadState.Loaded && !c.IsAvailable) { <span class="badge text-bg-danger">Unavailable</span> }</td>
+                        <td>@Remaining(c.ExpiresAt, Model.Now)</td>
+                        <td>@(c.HasPrivateKey is null ? "—" : c.HasPrivateKey.Value ? "Yes" : "No")</td>
+                        <td>@Utc(c.LastAttemptAt)</td><td>@(c.LastOutcome ?? "—") @c.ErrorCode</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+@if (rows.Any(c => c.ExpiresAt.HasValue))
+{
+    var dated = rows.Where(c => c.ExpiresAt.HasValue).OrderBy(c => c.ExpiresAt).ToArray();
+    var start = Math.Min(Model.Now.ToUnixTimeSeconds(), dated.First().ExpiresAt.Value.ToUnixTimeSeconds()) - 1;
+    var end = Math.Max(Model.Now.ToUnixTimeSeconds(), dated.Last().ExpiresAt.Value.ToUnixTimeSeconds());
+    <section class="card">
+        <h2 class="card-header h6 mb-0">Expiration timeline · UTC</h2>
+        <div class="card-body py-2">
+            @foreach (var c in dated)
+            {
+                <div class="row g-1 align-items-center small">
+                    <div class="col-12 col-md-3 text-break">@c.Name</div>
+                    <div class="col-12 col-md-5">
+                        <meter class="w-100" min="@start" max="@end" value="@c.ExpiresAt.Value.ToUnixTimeSeconds()" aria-label="@c.Name expiration" aria-valuetext="@Utc(c.ExpiresAt)"></meter>
+                    </div>
+                    <div class="col-12 col-md-4">@Utc(c.ExpiresAt) · @State(c)</div>
+                </div>
+            }
+        </div>
+    </section>
+}

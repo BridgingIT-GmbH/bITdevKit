@@ -1426,9 +1426,9 @@ builder.Services.AddOpenTelemetry()
 
 ### Endpoints
 
-`AddMetrics(o => o.WithStorage(...).WithEntityFramework<LedgerDbContext>())` configures storage below collection and aggregation. The indexed memory provider is the default. EF Core and native LiteDB providers add durable checkpoints and original-resolution history without database work in recording paths. Existing dashboards restore retained values automatically. Retention and global clear use bounded background operations.
+`AddMetrics(o => o.WithStorage(...).WithEntityFramework<LedgerDbContext>())` configures storage below collection and aggregation. The indexed memory provider is the default. The EF Core provider saves checkpoints and original-resolution history in the background. Recording a measurement requires no database access. Existing dashboards restore retained values automatically. Retention and global clear use bounded background operations.
 
-The EF provider uses two annotated entities and requires `MetricsRecords` and `MetricsState` sets on `IMetricsDbContext`. It needs no metrics `OnModelCreating` call. See [Metrics storage](features-metrics.md#durable-storage) for setup and [the contract](specs/spec-common-metrics-storage.md) for defaults, lifecycle, and limits.
+The EF provider uses two annotated entities and requires `MetricsRecords` and `MetricsState` sets on `IMetricsContext`. It needs no metrics `OnModelCreating` call. See [Metrics storage](features-metrics.md#durable-storage) for setup and [the contract](specs/spec-common-metrics-storage.md) for defaults, lifecycle, and limits.
 
 Metrics exposes JSON snapshot endpoints such as:
 

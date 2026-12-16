@@ -309,11 +309,12 @@ public abstract class EntityFrameworkProfilingStoreTestsBase
         }
     }
 
+    /// <summary>Registers the profiling model for the shared relational store tests.</summary>
+    /// <example><code>await using var context = new ProfilingIntegrationDbContext(options);</code></example>
     protected sealed class ProfilingIntegrationDbContext(
         DbContextOptions<ProfilingIntegrationDbContext> options
-    ) : DbContext(options), IProfilingDbContext
+    ) : DbContext(options), IProfilingContext
     {
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

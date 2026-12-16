@@ -1,0 +1,120 @@
+@inherits RazorSlice<string>
+<style>
+    #integration-content, #integration-content .card, #integration-content .modal-title { min-width: 0; }
+    #integration-content :is(td, th, dd, li, summary, .modal-title, output) { overflow-wrap: anywhere; }
+    #integration-content .modal-body dl { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .25rem .75rem; }
+    #integration-content .modal-body dd { margin: 0; }
+    #integration-content .modal-body dt { color: var(--bs-secondary-color); }
+    #integration-content .modal-header .btn-close { margin-inline-start: auto; flex-shrink: 0; }
+    #integration-content .dashboard-plot { height: 15rem; }
+    #integration-content .badge { white-space: normal; }
+    #secrets-tools .dashboard-tools-menu button { width: 100%; white-space: nowrap; }
+    @@media(max-width: 575px) {
+        #integration-content .modal-body dl { display: block; }
+        #integration-content .modal-body dd { margin-bottom: .5rem; }
+    }
+</style>
+<script>
+(() => {
+    const prefix = '@Model';
+    const dashboard = window.bdkDashboard;
+    const content = document.getElementById('integration-content');
+    const message = document.getElementById('integration-result');
+    let busy = false;
+    const dialog = content.querySelector('#integration-details');
+    const tools = Array.from(document.querySelectorAll('[data-integration-tool]'));
+    const menu = document.getElementById('secrets-tools');
+    const refresher = dashboard.createRefresher({
+        contentElement: content,
+        contentUrl: content.dataset.contentUrl,
+        statusSelector: '#' + prefix + '-refresh-status',
+        intervalSelector: '#' + prefix + '-refresh-interval',
+        refreshButtonSelector: '#' + prefix + '-refresh-now',
+        storageKey: 'bdk.dashboard.' + prefix + '.' + content.dataset.tab + '.refreshInterval',
+        shouldRefresh: () => !busy && !content.querySelector('.modal.show') && !tools.some(tool => tool.classList.contains('show')),
+        onSuccess: () => {
+            dashboard.refreshIntegrationCharts?.();
+            if (!menu) return;
+            const provider = content.querySelector('[data-secret-manager="true"]');
+            menu.hidden = !provider;
+            const encrypt = menu.querySelector('[data-bs-target="#secret-encrypt-dialog"]');
+            if (encrypt) encrypt.disabled = provider?.dataset.canEncrypt !== 'true';
+        }
+    });
+    function closeTools() {
+        if (!menu?.open) return;
+        menu.open = false;
+        menu.querySelector('summary').focus();
+    }
+    for (const tool of tools) {
+        tool.addEventListener('show.bs.modal', () => {
+            refresher.cancel();
+            closeTools();
+        });
+        tool.addEventListener('hidden.bs.modal', () => {
+            menu?.querySelector('summary').focus();
+            refresher.schedule();
+        });
+    }
+
+    if (dialog) {
+        dialog.addEventListener('hidden.bs.modal', () => {
+            if (dialog.dataset.dashboardSuspended) return;
+            const url = new URL(location.href);
+            for (const key of ['name', 'versions', 'create']) url.searchParams.delete(key);
+            history.replaceState(null, '', url);
+            dialog.remove();
+            content.querySelector('[aria-current="true"]')?.focus();
+            refresher.refresh();
+        });
+        document.addEventListener('DOMContentLoaded', () => window.bootstrap.Modal.getOrCreateInstance(dialog).show(), { once: true });
+    }
+
+    content.addEventListener('submit', submitOperation);
+    menu?.addEventListener('submit', submitOperation);
+    async function submitOperation(event) {
+        const form = event.target.closest('form[data-integration-operation]');
+        if (!form) return;
+        event.preventDefault();
+        if (busy) return;
+        busy = true;
+        closeTools();
+        refresher.cancel();
+        const button = event.submitter;
+        const output = form.closest('.modal')?.querySelector('output') || message;
+        const data = new FormData(form);
+        try {
+            if (form.dataset.confirm) {
+                if (!await dashboard.confirmAction({
+                    title: button.textContent, selection: data.get('name') || 'This host',
+                    message: form.dataset.confirm, confirmText: button.textContent
+                })) return;
+                data.set('confirm', 'true');
+            }
+            button.disabled = true;
+            output.textContent = 'Working…';
+            const response = await fetch(form.action, { method: 'POST', body: data, cache: 'no-store', redirect: 'error' });
+            const text = response.headers.get('content-type')?.startsWith('text/plain') ? await response.text() : '';
+            output.textContent = text || (response.ok ? 'Completed.' : 'Operation rejected.');
+            const batch = form.action.endsWith('/reload-all') || form.action.endsWith('/reencrypt');
+            if ((response.ok || batch && response.status === 409) && !form.action.endsWith('/display')) {
+                if (form.closest('.modal')) {
+                    form.reset();
+                    dashboard.markDialogSaved?.(dialog);
+                    message.textContent = output.textContent;
+                    window.bootstrap.Modal.getOrCreateInstance(dialog).hide();
+                } else {
+                    busy = false;
+                    await refresher.refresh();
+                }
+            }
+        } catch {
+            output.textContent = 'Operation unavailable. Refresh to check the latest state.';
+        } finally {
+            busy = false;
+            button.disabled = false;
+            refresher.schedule();
+        }
+    }
+})();
+</script>

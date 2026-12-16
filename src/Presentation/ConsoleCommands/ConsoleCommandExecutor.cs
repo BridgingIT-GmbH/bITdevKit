@@ -7,7 +7,6 @@ namespace BridgingIT.DevKit.Presentation;
 
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Spectre.Console;
@@ -71,9 +70,6 @@ public sealed class ConsoleCommandExecutor
             return ConsoleCommandExecutionResult.Success();
         }
 
-        ConsoleCommandHistory.Initialize(Assembly.GetEntryAssembly()?.GetName().Name);
-        ConsoleCommandHistory.Append(historyLine);
-
         var primary = tokens[0];
         using var scope = services.CreateScope();
         var all = scope.ServiceProvider.GetServices<IConsoleCommand>().ToList();
@@ -91,6 +87,7 @@ public sealed class ConsoleCommandExecutor
         {
             if (tokens.Length == groupLength)
             {
+                ConsoleCommandHistory.Append(historyLine);
                 var table = new Table().Border(TableBorder.Minimal).Title($"[bold cyan]{primary} (group) subcommands[/]");
                 table.AddColumn("Sub");
                 table.AddColumn("Description");
@@ -140,7 +137,7 @@ public sealed class ConsoleCommandExecutor
         {
             foreach (var error in errors)
             {
-                console.MarkupLine("[red]" + error + "[/]");
+                console.MarkupLine("[red]" + Markup.Escape(error) + "[/]");
             }
 
             ConsoleCommandBinder.WriteHelp(console, cmd, detailed: true);
@@ -159,7 +156,12 @@ public sealed class ConsoleCommandExecutor
 
         try
         {
-            await cmd.ExecuteAsync(console, scope.ServiceProvider, cancellationToken);
+            if (cmd is not HistoryClearConsoleCommand)
+            {
+                ConsoleCommandHistory.Append(historyLine);
+            }
+
+            await cmd.ExecuteAsync(console, scope.ServiceProvider, source, cancellationToken);
             return ConsoleCommandExecutionResult.Success();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

@@ -31,7 +31,7 @@ public sealed class AuditRuntime : IDisposable
     /// <example><code>runtime.ObserveBoundary("Requester");</code></example>
     public void ObserveBoundary(string feature)
     {
-        var safe = feature is "Http" or "Requester" or "Notifier" or "Repository" or "ActiveEntity" or "BulkInserter" or "ChangeHistory" or "Jobs" or "Messaging" or "Queueing" or "Pipeline" or "Orchestrations" or "FileStorage" or "BlobStorage" or "DocumentStorage" or "Email" or "DataPorter" or "StartupTasks" or "FileMonitoring" ? feature : "Other";
+        var safe = feature is "Http" or "Requester" or "Notifier" or "Repository" or "ActiveEntity" or "BulkInserter" or "ChangeHistory" or "Jobs" or "Messaging" or "Queueing" or "Pipeline" or "Orchestrations" or "FileStorage" or "BlobStorage" or "DocumentStorage" or "Email" or "DataPorter" or "StartupTasks" or "FileMonitoring" or "Secrets" ? feature : "Other";
         this.Observe("BoundaryAdmitted." + safe);
     }
 

@@ -10,7 +10,7 @@
 
 Metrics provides one optional `IMetricsService` for counters, current values, histograms, gauges, and timed operations. The implementation writes instruments to the `bdk` .NET `Meter`, so the host can collect them with `System.Diagnostics.Metrics` listeners or OpenTelemetry.
 
-Optional metrics storage retains aggregates and graph history through indexed memory, EF Core, or native LiteDB providers. Durable providers retain each process run independently, so totals and graphs remain available after restart and from other connected nodes.
+Metrics stores aggregates and graph history in indexed memory by default. EF Core retains each process run separately, so totals and graphs survive restarts and remain available to other nodes that share the database.
 
 The web integration tracks ASP.NET Core requests and exposes selected durable snapshots through JSON and the dashboard. They are not an OTLP or Prometheus endpoint.
 
@@ -42,7 +42,7 @@ For web hosts, `UseRequestMetrics()` records request totals, active requests, st
 - JSON discovery and snapshot endpoints
 - Dashboard projection when the devkit dashboard is enabled
 - No-op behavior after disposal or when the meter is unavailable
-- Optional EF Core and LiteDB persistence for accumulated measurements, usage snapshots, and original-resolution history
+- Optional EF Core persistence for accumulated measurements, usage snapshots, and original-resolution history
 - Background flushing, indexed retention cleanup, and generation-based app-wide clear
 
 ## Architecture
@@ -57,7 +57,7 @@ The metrics feature has three layers:
 
 `AddMetricsEndpoints(...)` registers `MetricsEndpoints`. The normal `MapEndpoints()` call maps those endpoints. `UseRequestMetrics()` adds `RequestMetricsMiddleware` to collect ASP.NET Core measurements.
 
-The snapshot services keep current aggregates and recent graph points in memory. `AddMetrics(...)` configures storage beneath those owners through `WithStorage(...)` and provider extensions. The indexed memory provider is the default. EF Core supports multiple concurrent runs in one application database. Native Direct-mode LiteDB persists its local store across restarts. External telemetry export remains independent.
+The snapshot services keep current aggregates and recent graph points in memory. `AddMetrics(...)` configures storage beneath those owners through `WithStorage(...)` and provider extensions. The indexed memory provider is the default. EF Core supports multiple concurrent runs in one application database. External telemetry export remains independent.
 
 `IMetricsStorageQueryService` reads retained node/run contributions and shared resources through bounded provider queries and a short cache. Dashboard and JSON views use this query path, including views of the serving node. They do not overlay unflushed local aggregates.
 
@@ -79,9 +79,6 @@ Do not put entity IDs, message IDs, file names, email addresses, or other unboun
 The following web host records one application operation and exposes node-aware snapshot endpoints:
 
 ```csharp
-using BridgingIT.DevKit.Common;
-using BridgingIT.DevKit.Presentation.Web;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddMetricsEndpoints(options => options
@@ -219,6 +216,75 @@ builder.Services.AddQueueing(builder.Configuration)
 
 The exact behavior registration belongs to each feature. See [Messaging](./features-messaging.md), [Queueing](./features-queueing.md), [Jobs](./features-jobs.md), [Orchestrations](./features-orchestrations.md), and [Domain Repositories](./features-domain-repositories.md).
 
+## Integration metrics
+
+Register DevKit Metrics with `AddMetrics(options => options.Enabled())`. Call `WithMetrics()` on each certificate, access token, or HTTP client builder that needs measurements. Secrets uses the registered `IMetricsService` directly. Collection works independently of the [Integrations dashboard](features-presentation-dashboard.md#integrations) and never loads credentials or runs a connection test.
+
+The `bdk` meter uses the instrument names produced by `Metrics.NormalizeName`. Counters accumulate events, gauges report current counts, and duration histograms use milliseconds (`ms`). The metrics service supplies [node and run identity](#node-identity-and-ownership). Feature tags exclude registration names, keys, credential identifiers, origins, payloads, and exception text.
+
+On the **Diagnostics** tab, activity charts show operations per second. The duration chart compares mean certificate load, token acquisition, and HTTP request times in milliseconds. Each point covers one completed second on this host.
+
+### Certificates
+
+If ten callers share one successful [certificate](common-utilities-certificates.md) load, the host records one load, one duration sample, and ten acquisitions. The lease count returns to zero when all ten callers dispose their leases.
+
+| Instrument | Type | Measurement |
+| --- | --- | --- |
+| `bdk_certificates_registered` | Gauge | Registered names, including unused on-demand registrations. |
+| `bdk_certificates_missing` | Gauge | Names whose latest source check found no certificate. |
+| `bdk_certificates_failed` | Gauge | Names whose latest load or validation failed, excluding missing certificates. |
+| `bdk_certificates_expiring` | Gauge | Certificates in the warning window, excluding the critical window. By default, more than 7 and at most 30 days remain. |
+| `bdk_certificates_critical` | Gauge | Unexpired certificates in the critical window, 7 days or less by default. |
+| `bdk_certificates_expired` | Gauge | Certificates at or past their UTC expiration. |
+| `bdk_certificates_loads` | Counter | Completed source attempts by operation, source, and outcome. |
+| `bdk_certificates_load_duration` | Histogram | Milliseconds per attempt, including validation, failures, and timeouts. |
+| `bdk_certificates_rotations` | Counter | Replacements that activate a different certificate. An unchanged poll adds nothing. |
+| `bdk_certificates_reload_recoveries` | Counter | First successful check after one or more failed reloads. |
+| `bdk_certificates_acquisitions` | Counter | Caller requests by outcome, including cache hits. |
+| `bdk_certificates_leases_current` | Up/down counter | Outstanding leases, including leases on retired certificates. |
+
+Each certificate contributes to at most one expiry gauge. A failed reload can leave a usable certificate in the warning window. The failure gauge returns to zero when the last affected registration recovers.
+
+### Access tokens
+
+Several callers can share one [token renewal](common-utilities-access-tokens.md). A cache hit or a cancelled wait counts as a caller request without adding a source attempt.
+
+| Instrument | Type | Measurement |
+| --- | --- | --- |
+| `bdk_access_tokens_requests` | Counter | Caller requests by outcome. |
+| `bdk_access_tokens_acquisitions` | Counter | Completed source attempts for initial acquisition or renewal. |
+| `bdk_access_tokens_acquisition_duration` | Histogram | Milliseconds per source attempt, including failures and timeouts. |
+| `bdk_access_tokens_invalidations` | Counter | Cache invalidations, including those triggered by certificate rotation. |
+| `bdk_access_tokens_rejections` | Counter | Explicit invalid-token rejections, distinguishing remote and simulated responses. |
+| `bdk_access_tokens_retries` | Counter | Renewal retries and authenticated HTTP replays. |
+| `bdk_access_tokens_recoveries` | Counter | First successful acquisition or renewal after a failure. |
+
+### Outbound HTTP
+
+[HTTP clients](common-utilities-http-clients.md) record each logical request once. A credential failure before dispatch can produce a failed request with zero attempts. Two simulated `503` responses followed by a real `200` produce one success, three attempts, two retries, one recovery, and zero partner failures.
+
+| Instrument | Type | Measurement |
+| --- | --- | --- |
+| `bdk_httpclients_requests`, `bdk_httpclients_failures` | Counters | Completed requests and those with a final non-success outcome. |
+| `bdk_httpclients_request_duration` | Histogram | Milliseconds per request, including authentication, retries, and delays. |
+| `bdk_httpclients_attempts`, `bdk_httpclients_simulations` | Counters | Individual attempts and those affected by a simulation. |
+| `bdk_httpclients_attempt_duration` | Histogram | Milliseconds per attempt. |
+| `bdk_httpclients_partner_failures` | Counter | Failed attempts sent to the partner, excluding cancellations and synthetic failures. |
+| `bdk_httpclients_timeouts`, `bdk_httpclients_network_errors`, `bdk_httpclients_throttled` | Counters | Attempt timeouts, network errors, and HTTP `429` responses. |
+| `bdk_httpclients_retries`, `bdk_httpclients_authentication_replays` | Counters | Transient retries and replays after authentication, counted separately. |
+| `bdk_httpclients_retry_delay` | Histogram | Total milliseconds of retry delay per retried request. |
+| `bdk_httpclients_recoveries` | Counter | Successful requests that needed more than one attempt. |
+| `bdk_httpclients_circuit_transitions` | Counter | Circuit breaker transitions by state. |
+| `bdk_httpclients_checks` | Counter | External API checks by outcome, including blocked checks. These do not increment application traffic. |
+
+The **HTTP Clients** tab shows the success percentage and the mean and 95th percentile durations in milliseconds. By default, the traffic window spans 15 minutes. The separate history retains the latest 50 outcomes per client. Without samples, rates and durations are unavailable.
+
+### Secrets
+
+The [Secrets](common-secrets.md) counter `bdk_secrets_operations` groups events by `provider`, `operation`, and `outcome`. Filter by operation before adding counts. Lookups, cache actions, writes, seeding, and encryption count operations. Retention also reports affected names and versions under `retention_names` and `retention_versions`. The [Secrets readiness check](features-presentation-dashboard.md#secrets) reports provider availability separately from key lookup failures.
+
+The `bdk_secrets_duration` histogram records milliseconds for provider reads (`read`), retention sweeps (`retention`), application strings (`encrypt-string`, `decrypt-string`), and certificate key operations (`wrap`, `unwrap`, `rewrap`) with the same tags. A cache hit contributes no provider read time. Concurrent callers sharing one read or one unwrap contribute one duration sample. A string operation can also trigger a wrap or unwrap, so inspect the durations separately. The tags exclude purposes, key IDs, fingerprints, and payloads. The operation counter also reports `migrate-certificate` for a migration request and `migrate` for individual replacement attempts.
+
 ## Database metrics
 
 Use **Metrics → Database** to compare database growth and I/O with the activity of the server that hosts it. A busy SQL Server process can serve multiple databases. The dashboard keeps that CPU series on the instance even when you select one database.
@@ -314,7 +380,7 @@ The first rate read establishes a baseline. A restart, pause, counter reset or n
 
 The [runtime controls](#runtime-controls) apply to scheduled and manual work. Pausing storage also suspends shared collectors. Sampling and **Collect snapshot** work without Jobs or Broadcasting. To use the dashboard's application-wide pause and resume commands, add `WithBroadcastingControls()` inside `AddMetrics`. When the Metrics provider supports shared coordination, configure a [shared Broadcasting registry](features-broadcasting.md) and wait for node registration before issuing commands.
 
-With a [durable store](#durable-storage), history survives restarts and inactive resources remain selectable until retention expires. Only an eligible collector can accept a new request. Shared nodes coordinate through provider leases. Memory and local LiteDB coordinate within their own stores.
+With a [durable store](#durable-storage), history survives restarts and inactive resources remain selectable until retention expires. Only an eligible collector can accept a new request. Shared nodes coordinate through provider leases. In-memory leases apply only to the current process.
 
 The monitored database and the Metrics store can be different. When both use the same database, engine counters include writes from Metrics itself. See the [instrument catalog](specs/spec-application-metrics-api.md#database-gauges) for names and units.
 
@@ -327,10 +393,6 @@ The monitored database and the Metrics store can be different. When both use the
 The EF provider supports SQL Server, PostgreSQL, and SQLite through a host-owned context:
 
 ```csharp
-using BridgingIT.DevKit.Common;
-using BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics;
-using Microsoft.EntityFrameworkCore;
-
 services.AddDbContext<LedgerDbContext>(options =>
 	options.UseSqlServer(configuration.GetConnectionString("Ledger")));
 
@@ -341,7 +403,7 @@ services.AddMetrics(o => o
 	.WithEntityFramework<LedgerDbContext>());
 
 public sealed class LedgerDbContext(DbContextOptions<LedgerDbContext> options)
-	: DbContext(options), IMetricsDbContext
+	: DbContext(options), IMetricsContext
 {
 	public DbSet<MetricsRecordEntity> MetricsRecords => this.Set<MetricsRecordEntity>();
 
@@ -354,20 +416,6 @@ All metrics mappings are annotations on the entities. The two sets discover `__M
 Keep database planner statistics current after bulk imports. Metrics workers leave that database maintenance to the host.
 
 SQLite persistence does not enable SQLite aggregate usage collection. Collection capabilities remain those of the source feature.
-
-### LiteDB
-
-Register the named database owner, then select the native provider:
-
-```csharp
-services.AddLiteDbDatabase(options =>
-	options.ConnectionString = "ledger-metrics.db");
-services.AddMetrics(o => o
-	.WithStorage(configuration.GetSection("Metrics:Storage"))
-	.WithLiteDb());
-```
-
-This provider uses separate `records` and `state` collections in the managed `metrics` namespace. It uses native indexed queries and the registered file owner. Follow the [LiteDB engine requirements](features-infrastructure-litedb.md#basic-usage) for the pinned development release.
 
 ### Configuration and failure behavior
 
@@ -392,7 +440,7 @@ A new run starts its own counters. Durable queries combine the latest retained c
 
 A healthy-backend crash can lose the latest unflushed data. During longer outages, bounded buffering drops the oldest pending measurements to preserve recent ones. `MetricsStorageCoordinator.GetStatus()` exposes recovery state, charged ownership, loss, and safe failure reasons without database work. Live `bdk_metrics_storage_*` gauges expose cached queue and loss counters. The [Health tab](#metrics-health) also evaluates age and unresolved failures.
 
-Each app owns its database. SQL Server and PostgreSQL support shared coordination and reads across nodes. SQLite retains its metrics persistence contract and its engine write limits. Memory and native LiteDB coordinate only the records in their local store.
+Each app owns its database. SQL Server and PostgreSQL support shared coordination and reads across nodes. SQLite retains its metrics persistence contract and its engine write limits. The in-memory provider coordinates records within one process.
 
 ## Node identity and ownership
 
@@ -541,8 +589,6 @@ Both tabs reuse the System diagnostics sampler. It collects one sample per secon
 
 Duration histograms recorded in seconds, milliseconds, microseconds or nanoseconds are normalized to milliseconds in snapshot `Durations` and latency highlights. Other histograms retain their original units in snapshot `Histograms` and the App tab's Other measurements table. A transfer-rate histogram such as bytes per second is not a latency measurement. Discovery descriptors retain each histogram's unit and distinguish `duration` from `histogram`.
 
-The App and Routes captures below show an older tab bar without **Database** and **Health**. They also predate node and run selection, global controls, and durable view status.
-
 [![Metrics App tab with feature counters, current work and recorded duration series](assets/dashboard/04-metrics-metrics.png)](assets/dashboard/04-metrics-metrics.png)
 
 Select Routes to compare request counts, failures and average latency per HTTP method and route. These are aggregate measurements. Use [Request Profiling](features-profiling.md#dashboard) when you need one execution's segment breakdown.
@@ -557,7 +603,7 @@ Every Metrics tab exposes **Tools > Pause/Resume collection** and **Pause/Resume
 
 Choose **Tools > Clear all application metrics** to clear every node, run, shared resource, and history in the application provider. Node/run filters never limit this action. After confirmation, the provider commits a durable generation fence before Broadcasting cache resets. A missed notification cannot let an old writer restore cleared data; reconciliation also resets its accumulators and queue. Clear preserves all pause overrides and scopes. Resume storage before clearing.
 
-Memory and native LiteDB clear their local store. The dashboard refuses a multi-process global clear for these providers because they do not share a clear boundary.
+The in-memory provider clears only its local store. The dashboard rejects a global clear across processes that use separate stores.
 
 Active-work counters and live gauges retain their current values. Requests already in progress remain counted until they finish. Runtime values continue to be sampled from each process and its CLR, then published in the background. Usage gauges reflect the cleared cache until the next scheduled or on-demand collection publishes a measurement. External exporters keep their own data.
 

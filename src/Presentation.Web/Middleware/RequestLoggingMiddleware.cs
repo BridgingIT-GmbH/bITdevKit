@@ -7,6 +7,7 @@ namespace BridgingIT.DevKit.Presentation.Web;
 
 using System.Diagnostics;
 using Common;
+using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Serilog;
@@ -17,6 +18,7 @@ using Serilog.Parsing;
 /// <summary>
 /// ASP.NET Core middleware that logs incoming HTTP requests and their outcomes using Serilog.
 /// </summary>
+/// <example><code>app.UseMiddleware&lt;RequestLoggingMiddleware&gt;();</code></example>
 public class RequestLoggingMiddleware
 {
     private const string LogKey = "REQ";
@@ -62,12 +64,13 @@ public class RequestLoggingMiddleware
     /// Executes the invoke operation.
     /// </summary>
     /// <param name="httpContext">The http context used by the operation.</param>
+    /// <example><code>await middleware.Invoke(httpContext);</code></example>
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Invoke(HttpContext httpContext)
     {
         EnsureArg.IsNotNull(httpContext, nameof(httpContext));
 
-        if (GetPath(httpContext).MatchAny(this.options.PathBlackListPatterns))
+        if (GetPath(httpContext).MatchAny(this.options.PathBlackListPatterns) || IntegrationRoute.IsProtected(httpContext.Request))
         {
             await this.next(httpContext); // continue pipeline
         }

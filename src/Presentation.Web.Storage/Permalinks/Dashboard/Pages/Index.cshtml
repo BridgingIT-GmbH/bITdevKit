@@ -64,8 +64,8 @@
                 <input type="hidden" name="id"><input type="hidden" name="etag">
                 <div class="row g-2 small mb-3"><div class="col-6"><span class="text-muted">Type</span><div data-permalink-details-type></div></div><div class="col-6"><span class="text-muted">Status</span><div data-permalink-details-status></div></div><div class="col-12"><span class="text-muted">Created</span><div data-permalink-details-created></div></div></div>
                 <label class="form-label small mb-1" for="permalink-details-expires">Expires at</label>
+                @(await RenderPartialAsync<InfoTooltip, string>("To remove the expiration, clear the date and save your changes."))
                 <div class="input-group"><input id="permalink-details-expires" class="form-control form-control-sm" type="datetime-local" name="expiresAt"><button class="btn btn-outline-secondary btn-sm" type="button" title="Clear expiration" aria-label="Clear expiration" data-permalink-clear-expiration><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
-                <div class="form-text">Clear the value to remove expiration, then save the changes.</div>
             </div>
             <div class="modal-footer"><button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button><button type="submit" class="btn btn-primary btn-sm">Save changes</button></div>
         </form>

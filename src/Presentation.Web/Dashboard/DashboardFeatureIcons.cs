@@ -12,11 +12,12 @@ using Microsoft.AspNetCore.Html;
 /// <summary>
 /// Resolves built-in dashboard page keys to the embedded, theme-aware feature SVGs.
 /// </summary>
-internal static class DashboardFeatureIcons
+/// <example><code>var icon = DashboardFeatureIcons.GetSvg("integrations");</code></example>
+public static class DashboardFeatureIcons
 {
-    private const string RESOURCE_PREFIX = "BridgingIT.DevKit.Presentation.Web.Dashboard.Icons.";
+    private const string ResourcePrefix = "BridgingIT.DevKit.Presentation.Web.Dashboard.Icons.";
 
-    private static readonly FrozenDictionary<string, HtmlString> icons = new Dictionary<string, string>
+    private static readonly FrozenDictionary<string, HtmlString> Icons = new Dictionary<string, string>
     {
         ["dashboard.overview"] = "dashboard",
         ["dashboard.system"] = "system",
@@ -25,6 +26,8 @@ internal static class DashboardFeatureIcons
         ["profiling.operations"] = "profiling-operations",
         ["profiling.requests"] = "profiling-requests",
         ["health"] = "health",
+        ["integrations"] = "integrations",
+        ["secrets"] = "secrets",
         ["services"] = "background-worker",
         ["identity"] = "identity",
         ["logging.logs"] = "log-entries",
@@ -47,12 +50,16 @@ internal static class DashboardFeatureIcons
         ["entities"] = "entities"
     }.ToFrozenDictionary(pair => pair.Key, pair => LoadSvg(pair.Value), StringComparer.Ordinal);
 
-    internal static HtmlString GetSvg(string pageKey) =>
-        pageKey is not null && icons.TryGetValue(pageKey, out var icon) ? icon : null;
+    /// <summary>Gets decorative SVG markup for use beside a dashboard label.</summary>
+    /// <param name="pageKey">The case-sensitive key of the built-in page.</param>
+    /// <returns>The embedded icon, or <see langword="null"/> for a missing or unknown key.</returns>
+    /// <example><code>var icon = DashboardFeatureIcons.GetSvg("secrets");</code></example>
+    public static HtmlString GetSvg(string pageKey) =>
+        pageKey is not null && Icons.TryGetValue(pageKey, out var icon) ? icon : null;
 
     private static HtmlString LoadSvg(string featureId)
     {
-        using var stream = typeof(DashboardFeatureIcons).Assembly.GetManifestResourceStream($"{RESOURCE_PREFIX}{featureId}.svg")
+        using var stream = typeof(DashboardFeatureIcons).Assembly.GetManifestResourceStream($"{ResourcePrefix}{featureId}.svg")
             ?? throw new InvalidOperationException($"Dashboard feature icon '{featureId}' is not embedded.");
         var svg = XElement.Load(stream);
         svg.Elements(svg.Name.Namespace + "title").Remove();

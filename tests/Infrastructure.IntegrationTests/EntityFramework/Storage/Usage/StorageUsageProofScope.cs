@@ -174,7 +174,7 @@ public sealed class StorageUsageProofScope : IAsyncDisposable
 
     /// <summary>Maps document, blob, and file storage to custom schemas and relation names.</summary>
     /// <example><code>var context = services.GetRequiredService&lt;UsageContext&gt;();</code></example>
-    public sealed class UsageContext(DbContextOptions<UsageContext> options) : DbContext(options), IBlobStoreContext, IDocumentStoreContext, IFileStorageContext, IMetricsDbContext
+    public sealed class UsageContext(DbContextOptions<UsageContext> options) : DbContext(options), IBlobStoreContext, IDocumentStoreContext, IFileStorageContext, IMetricsContext
     {
         /// <inheritdoc />
         public DbSet<MetricsRecordEntity> MetricsRecords { get; set; }

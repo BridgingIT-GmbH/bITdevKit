@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="certificates-title">
+  <title id="certificates-title">Certificates</title>
+  <g stroke="var(--dashboard-primary-text, #7da4f7)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 23H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v7" />
+    <path d="M8 10h13M8 15h5" />
+  </g>
+  <g stroke="var(--dashboard-info-text, #62adb8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="18" r="5" />
+    <path d="M19 22l-1 7 4-2 4 2-1-7" />
+  </g>
+</svg>

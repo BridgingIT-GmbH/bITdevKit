@@ -5,6 +5,8 @@
 
 namespace BridgingIT.DevKit.Common;
 
+using System.Text.Json.Serialization;
+
 /// <summary>Describes the immediate receiver outcome for one node.</summary>
 /// <example><code>var accepted = outcome == BroadcastDeliveryOutcome.Accepted;</code></example>
 public enum BroadcastDeliveryOutcome
@@ -171,7 +173,13 @@ public sealed record BroadcastNodeDeliveryResult(
     BroadcastDeliveryOutcome Outcome,
     string Detail = null,
     TimeSpan? Duration = null
-);
+)
+{
+    /// <summary>Indicates that a local policy or credential failure prevented dispatch. A receiver cannot set this flag.</summary>
+    /// <example><code>if (delivery.IsLocalFailure) { /* No peer reachability evidence. */ }</code></example>
+    [JsonIgnore]
+    public bool IsLocalFailure { get; init; }
+}
 
 /// <summary>Contains aggregate and per-node outcomes for one publication.</summary>
 /// <example><code>logger.LogInformation("Accepted by {Count} nodes", result.AcceptedCount);</code></example>
@@ -196,9 +204,10 @@ public sealed record BroadcastResult
     public int TargetCount => this.Nodes.Count;
 
     /// <summary>Gets the number of nodes that returned a receiver outcome.</summary>
+    /// <example><code>var responses = result.ResponseCount;</code></example>
     public int ResponseCount =>
         this.Nodes.Count(x =>
-            x.Outcome
+            !x.IsLocalFailure && x.Outcome
                 is not BroadcastDeliveryOutcome.Unreachable
                     and not BroadcastDeliveryOutcome.TimedOut
         );

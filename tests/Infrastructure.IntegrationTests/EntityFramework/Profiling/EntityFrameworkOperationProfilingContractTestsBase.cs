@@ -646,9 +646,10 @@ public abstract class EntityFrameworkOperationProfilingContractTestsBase : Profi
     }
 }
 
-public sealed class ProfilingProviderDbContext(DbContextOptions<ProfilingProviderDbContext> options) : DbContext(options), IProfilingDbContext
+/// <summary>Maps the profiling model alongside host data for provider contract tests.</summary>
+/// <example><code>await using var context = new ProfilingProviderDbContext(options);</code></example>
+public sealed class ProfilingProviderDbContext(DbContextOptions<ProfilingProviderDbContext> options) : DbContext(options), IProfilingContext
 {
-
     public DbSet<ProfilingHostRow> HostRows { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

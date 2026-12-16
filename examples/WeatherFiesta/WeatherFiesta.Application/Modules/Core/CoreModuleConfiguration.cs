@@ -132,8 +132,13 @@ public class WeatherJobOptions
 /// <summary>
 /// Configuration options for the Open-Meteo API integration.
 /// </summary>
+/// <example><code>var options = new OpenMeteoOptions { ApiKeyQueryParameterName = "apikey" };</code></example>
 public class OpenMeteoOptions
 {
+    /// <summary>Overrides the HTTP client's default apikey parameter for the free API demonstration.</summary>
+    /// <example><code>options.ApiKeyQueryParameterName = "api_key";</code></example>
+    public string ApiKeyQueryParameterName { get; set; }
+
     /// <summary>Gets or sets the base URL for the Open-Meteo Geocoding API.</summary>
     public string GeocodingBaseUrl { get; set; } = "https://geocoding-api.open-meteo.com/v1";
 

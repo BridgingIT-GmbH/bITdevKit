@@ -112,7 +112,7 @@ builder.Services.AddBroadcasting(o => o
         .Scopes("default"))
     .WithEntityFrameworkRegistry<CoreDbContext>()
     .WithHttpTransport(o => o
-        .SharedSecret(builder.Configuration["Broadcasting:SharedSecret"]))
+        .SharedSecretFromConfiguration(builder.Configuration))
     .AddConsoleCommands();
 
 builder.Services.AddStoragePermalinks()

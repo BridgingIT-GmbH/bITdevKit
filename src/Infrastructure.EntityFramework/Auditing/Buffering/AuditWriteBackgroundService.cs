@@ -14,7 +14,7 @@ using Microsoft.Extensions.Hosting;
 /// <example><code>await host.StopAsync(cancellationToken);</code></example>
 public sealed class AuditWriteBackgroundService<TContext>(EntityFrameworkAuditStorageProvider<TContext> provider, AuditRuntime runtime, AuditEntityFrameworkOptions options,
     IHostApplicationLifetime applicationLifetime = null, IDatabaseReadyService databaseReadyService = null, TimeProvider timeProvider = null)
-    : IHostedLifecycleService, IDisposable where TContext : DbContext, IAuditingDbContext
+    : IHostedLifecycleService, IDisposable where TContext : DbContext, IAuditingContext
 {
     private readonly CancellationTokenSource stopping = new();
     private Task worker = Task.CompletedTask;

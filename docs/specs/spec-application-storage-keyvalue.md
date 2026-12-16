@@ -467,7 +467,7 @@ The EF Core backend should expose a context contract instead of requiring a conc
 Suggested context contract:
 
 ```csharp
-public interface IKeyValueStoreDbContext
+public interface IKeyValueStoreContext
 {
     DbSet<KeyValueStoreEntryEntity> KeyValueStoreEntries { get; }
 
@@ -2660,14 +2660,14 @@ public static KeyValueStorageBuilderContext WithDirectEntityFrameworkClient<TCon
     string name,
     Action<KeyValueStoreOptions> configure = null,
     ServiceLifetime? lifetime = null)
-    where TContext : DbContext, IKeyValueStoreDbContext;
+    where TContext : DbContext, IKeyValueStoreContext;
 
 public static KeyValueStorageBuilderContext WithEntityFrameworkClient<TContext>(
     this KeyValueStorageBuilderContext context,
     string name,
     Action<KeyValueStoreOptions> configure = null,
     ServiceLifetime? lifetime = null)
-    where TContext : DbContext, IKeyValueStoreDbContext;
+    where TContext : DbContext, IKeyValueStoreContext;
 ```
 
 Suggested in-memory, Azure Table, and custom extension signatures:
@@ -2876,14 +2876,14 @@ Writes remain write-through. A successful write commits the entry and its change
 
 The consuming application owns and registers its EF `DbContext`. The DevKit registration does not create database options, select a relational database provider, or own application migrations.
 
-The context must derive from `DbContext` and implement `IKeyValueStoreDbContext`:
+The context must derive from `DbContext` and implement `IKeyValueStoreContext`:
 
 ```csharp
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Storage;
 using Microsoft.EntityFrameworkCore;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
-    : DbContext(options), IKeyValueStoreDbContext
+    : DbContext(options), IKeyValueStoreContext
 {
     public DbSet<KeyValueStoreEntryEntity> KeyValueStoreEntries =>
         this.Set<KeyValueStoreEntryEntity>();
@@ -2908,7 +2908,7 @@ dotnet ef database update --context AppDbContext
 EF registration and lifetime rules:
 
 * `TContext` must already be registered through `AddDbContext`, `AddDbContextPool`, or an equivalent scoped registration;
-* the extension validates that `TContext` derives from `DbContext` and implements `IKeyValueStoreDbContext`;
+* the extension validates that `TContext` derives from `DbContext` and implements `IKeyValueStoreContext`;
 * each persistence operation creates and owns a DI scope and resolves a fresh `TContext`;
 * one EF bulk backend batch uses one context and one transaction;
 * concurrent bulk batches never share a `DbContext`;
@@ -3003,7 +3003,7 @@ Required tests:
 * in-memory registration resolves an in-memory named client without EF or Azure dependencies;
 * direct EF registration resolves a persistent client without local-read polling;
 * locally accelerated EF registration composes the EF persistence backend, local read layer, poller, checkpointing, and node identity;
-* both EF registrations reject a `TContext` that does not implement `IKeyValueStoreDbContext`;
+* both EF registrations reject a `TContext` that does not implement `IKeyValueStoreContext`;
 * locally accelerated registrations fail startup when stable node identity is missing under production rules;
 * operation scopes resolve and dispose a fresh context;
 * concurrent EF bulk batches receive different context instances;
@@ -3392,7 +3392,7 @@ Acceptance criteria:
 4. Given the EF Core backend is configured for multi-node local acceleration, when atomic value write plus change-log append cannot be guaranteed, then startup or registration fails.
 5. Given a node restarts, when it resumes polling, then it loads its EF Core checkpoint and continues from the last processed sequence.
 6. Given a production locally accelerated persistent store is configured without explicit node identity configuration or explicit opt-in to a built-in `INodeIdProvider`, when startup runs, then startup fails with a clear configuration error.
-7. Given `WithDirectEntityFrameworkClient<AppDbContext>` or `WithEntityFrameworkClient<AppDbContext>` is registered, when `AppDbContext` does not implement `IKeyValueStoreDbContext`, then registration fails with a clear configuration error.
+7. Given `WithDirectEntityFrameworkClient<AppDbContext>` or `WithEntityFrameworkClient<AppDbContext>` is registered, when `AppDbContext` does not implement `IKeyValueStoreContext`, then registration fails with a clear configuration error.
 8. Given the EF client performs concurrent operations, when contexts are resolved, then each operation or backend batch owns a separate DI scope and `AppDbContext`.
 9. Given the application context exposes the required storage sets, when migrations are created, then the application-owned migration contains entry, change-log, and checkpoint tables.
 
@@ -3509,7 +3509,7 @@ Acceptance criteria:
 * Storage shape is explicit in registration through `WithInMemoryClient`, concise locally accelerated store methods, or explicit `WithDirect...Client` methods.
 * `WithEntityFrameworkClient<TContext>` is the primary locally accelerated persistent EF registration; `WithDirectEntityFrameworkClient<TContext>` explicitly opts out of local acceleration and change-log polling.
 * `WithAzureTableClient` is the primary locally accelerated persistent Azure registration; `WithDirectAzureTableClient` explicitly opts out of local acceleration and change-log polling.
-* Consuming applications own EF options, the `IKeyValueStoreDbContext` implementation, and migrations.
+* Consuming applications own EF options, the `IKeyValueStoreContext` implementation, and migrations.
 * EF persistence operations own their DI scope and context and do not retain or share a caller's injected `DbContext`.
 * Raw byte-oriented operations remain the canonical storage contract; generic methods are client conveniences over that contract.
 * Typed operations use a per-named-client `ISerializer`, defaulting to `SystemTextJsonSerializer`.
@@ -3629,7 +3629,7 @@ services.AddKeyValueStoreProvider(
     options => options.KeyPrefix = "provider/");
 ```
 
-`AppDbContext` implements `IKeyValueStoreDbContext` and exposes the DevKit entry, change-log, and checkpoint sets as shown in the registration section. The application owns the corresponding EF migration.
+`AppDbContext` implements `IKeyValueStoreContext` and exposes the DevKit entry, change-log, and checkpoint sets as shown in the registration section. The application owns the corresponding EF migration.
 
 Resolve the named client once for an application service:
 

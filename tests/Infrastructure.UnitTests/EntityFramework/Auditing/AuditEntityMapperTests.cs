@@ -20,16 +20,16 @@ using Microsoft.EntityFrameworkCore.Migrations;
 public sealed class AuditEntityMapperTests
 {
     /// <summary>Checks consumers own their DbContext and migrations while the feature supplies the four audit sets.</summary>
-    /// <example><code>typeof(IAuditingDbContext).GetProperties().Length.ShouldBe(4);</code></example>
+    /// <example><code>typeof(IAuditingContext).GetProperties().Length.ShouldBe(4);</code></example>
     [Fact]
     public void ContextContract_ExposesAuditSetsWithoutProvidingContextsOrMigrations()
     {
-        var types = typeof(IAuditingDbContext).Assembly.GetExportedTypes()
-            .Where(type => type.Namespace == typeof(IAuditingDbContext).Namespace).ToArray();
+        var types = typeof(IAuditingContext).Assembly.GetExportedTypes()
+            .Where(type => type.Namespace == typeof(IAuditingContext).Namespace).ToArray();
         types.ShouldNotContain(type => typeof(DbContext).IsAssignableFrom(type));
         types.ShouldNotContain(type => typeof(Migration).IsAssignableFrom(type));
         types.ShouldNotContain(type => type.Name.Contains("MigrationBuilder") || type.Name.Contains("ModelBuilder"));
-        typeof(IAuditingDbContext).GetProperties().Length.ShouldBe(4);
+        typeof(IAuditingContext).GetProperties().Length.ShouldBe(4);
     }
 
     /// <summary>Checks unknown root, actor, action, resource and property members survive splitting.</summary>

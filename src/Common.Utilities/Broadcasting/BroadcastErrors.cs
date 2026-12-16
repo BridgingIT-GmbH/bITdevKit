@@ -43,3 +43,8 @@ public sealed class BroadcastNoTargetError()
 /// <example><code>var error = new BroadcastOperationalAuthorizationError();</code></example>
 public sealed class BroadcastOperationalAuthorizationError()
     : ResultErrorBase("The Broadcasting operational action is not authorized.");
+
+/// <summary>Signals cancellation during peer approval or credential lookup, before the transport contacted a peer.</summary>
+/// <example><code>throw new BroadcastPreparationCanceledException(cancellationToken);</code></example>
+public sealed class BroadcastPreparationCanceledException(CancellationToken cancellationToken)
+    : OperationCanceledException("Broadcast preparation was canceled.", cancellationToken);

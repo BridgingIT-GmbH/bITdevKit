@@ -230,6 +230,7 @@ Each row adds behavior to an already configured source. Keep its normal handlers
 | File storage | Named provider builder `.WithAuditing()` | Native operation; safe provider alias/counts |
 | Blob storage | `services.AddBlobStorage().WithAuditing()` | Named client operations; reads explicitly selected |
 | Document storage | `services.AddDocumentStorage().WithAuditing<CustomerDocument>()` | Selected document-type operations; partial batch failures remain visible |
+| [Secrets](./common-secrets.md#audit-secret-reads-and-writes) | Secrets builder `.WithAuditing(reads: true, writes: true)` | Value requests including cache hits, plus store changes and denied attempts. Resource IDs use a digest of the name. |
 | Notifications | Notifications builder `.WithAuditing(admission: true, delivery: true)` | Admission decisions and committed outbox outcomes for delivery attempts |
 | DataPorter | `services.AddDataPorter().WithAuditing()` | Complete aggregate or enumerator lifetime, safe counts and partial results |
 | StartupTasks | `services.AddStartupTasks().WithBehavior<AuditingStartupTaskBehavior>()` | Actual task invocations under existing behavior order |
@@ -273,14 +274,14 @@ Copied evidence remains readable after source-history removal. Current read expo
 
 ## EF persistence and deployment
 
-Reference the existing EF infrastructure and chosen relational provider. Enrich the application's own context with `IAuditingDbContext` and its four sets:
+Reference the existing EF infrastructure and chosen relational provider. Enrich the application's own context with `IAuditingContext` and its four sets:
 
 ```csharp
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
 using Microsoft.EntityFrameworkCore;
 
 public sealed class CustomerDbContext(DbContextOptions<CustomerDbContext> options)
-    : DbContext(options), IAuditingDbContext
+    : DbContext(options), IAuditingContext
 {
     // Keep the application's existing business DbSets.
     public DbSet<AuditRecordEntity> AuditRecords { get; set; }

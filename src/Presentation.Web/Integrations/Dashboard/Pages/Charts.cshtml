@@ -1,0 +1,66 @@
+@inherits RazorSlice<string>
+@using System.Text.Json
+@using Endpoints = BridgingIT.DevKit.Presentation.Web.Integrations.Dashboard.DashboardEndpoints
+@{
+    var definitions = JsonSerializer.Serialize(Endpoints.Charts, JsonSerializerOptions.Web);
+}
+<section id="integration-charts" class="mt-2" data-url="@Model" data-charts="@definitions">
+    <div class="small text-body-secondary mb-2">This host · Last 15 minutes · UTC · <span role="status">Loading measurements…</span></div>
+    <div class="row g-2">
+        @foreach (var chart in Endpoints.Charts)
+        {
+            <div class="col-12 col-xl-6">
+                <section class="card">
+                    <div class="card-header">@(await RenderPartialAsync<ChartHeader, DashboardChartHeaderModel>(new(chart.Title, "Completed one-second intervals on this host.", chart.Unit)))</div>
+                    <div style="height:15rem;min-width:0" data-dashboard-plot role="img" aria-label="@chart.Title in @chart.Unit"></div>
+                </section>
+            </div>
+        }
+    </div>
+</section>
+<script>
+(() => {
+    const dashboard = window.bdkDashboard;
+    const root = document.getElementById('integration-charts');
+    const plots = [...root.querySelectorAll('[data-dashboard-plot]')];
+    const charts = JSON.parse(root.dataset.charts);
+    const status = root.querySelector('[role=status]');
+    let data, disposed = false, generation = 0;
+    async function draw() {
+        if (!data || disposed || document.hidden) return;
+        const version = ++generation;
+        const plotly = await dashboard.loadPlotly();
+        const theme = dashboard.getChartTheme();
+        for (const [index, plot] of plots.entries()) {
+            if (disposed || version !== generation) return;
+            const chart = charts[index];
+            const layout = dashboard.createPlotlyLayout({ showlegend: true, uirevision: chart.title,
+                margin: { l: 58, r: 12, t: 12, b: 62 } });
+            layout.xaxis.type = 'date';
+            layout.xaxis.tickformat = '%H:%M:%S';
+            layout.yaxis.title = { text: chart.unit };
+            const traces = dashboard.metricTraces(data, chart.series, [theme.primary, theme.secondary, theme.danger, theme.warning, theme.success]);
+            await plotly.react(plot, traces, layout, dashboard.plotlyConfig);
+        }
+    }
+    const refresher = dashboard.createRefresher({
+        contentElement: root, contentUrl: root.dataset.url, responseType: 'json', shouldRefresh: () => !disposed,
+        applyResponse: async (_, text) => {
+            data = JSON.parse(text);
+            status.textContent = !data.enabled ? 'Metrics unavailable' : data.sourceStatus || (data.observed ? 'One-second intervals' : 'Awaiting measurements');
+            await draw();
+        },
+        onError: () => status.textContent = 'Measurements unavailable'
+    });
+    dashboard.refreshIntegrationCharts = () => refresher.refresh(false);
+    document.addEventListener('bdk-dashboard-theme-changed', draw);
+    window.addEventListener('pagehide', event => {
+        refresher.cancel();
+        if (event.persisted) return;
+        disposed = true;
+        document.removeEventListener('bdk-dashboard-theme-changed', draw);
+        plots.forEach(plot => window.Plotly?.purge(plot));
+    });
+    dashboard.refreshIntegrationCharts();
+})();
+</script>

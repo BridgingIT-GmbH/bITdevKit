@@ -19,7 +19,7 @@ public static class AuditingEntityFrameworkServiceCollectionExtensions
     /// <remarks>The host supplies DbContext options and deploys reviewed migrations, including explicit control-state initialization.</remarks>
     /// <example><code>auditing.WithEntityFrameworkProvider&lt;Store&gt;(options => options.Inline());</code></example>
     public static AuditingBuilder WithEntityFrameworkProvider<TContext>(this AuditingBuilder builder, Action<AuditEntityFrameworkOptionsBuilder> configure = null)
-        where TContext : DbContext, IAuditingDbContext
+        where TContext : DbContext, IAuditingContext
     {
         ArgumentNullException.ThrowIfNull(builder);
         if (builder.Services.Any(descriptor => descriptor.ServiceType == typeof(EntityFrameworkAuditStorageProvider<TContext>)))

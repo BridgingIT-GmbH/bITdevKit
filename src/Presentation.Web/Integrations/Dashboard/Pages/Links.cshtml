@@ -1,0 +1,14 @@
+@inherits RazorSlice<IEnumerable<IntegrationLink>>
+@{
+    var links = Model.ToArray();
+}
+@if (links.Length > 0)
+{
+    <h3 class="h6 mt-3">Dependencies and consumers</h3>
+    <ul class="list-unstyled mb-0" data-dashboard-view>
+        @foreach (var link in links)
+        {
+            <li class="text-break">@link.Role · <a href="@link.Url" aria-haspopup="dialog">@link.Name</a> · @link.State @link.Reason</li>
+        }
+    </ul>
+}

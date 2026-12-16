@@ -8,8 +8,8 @@ namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>Exposes audit-owned sets directly without repository, Active Entity or ChangeHistory requirements.</summary>
-/// <example><code>public sealed class Store(DbContextOptions&lt;Store&gt; options) : DbContext(options), IAuditingDbContext { /* expose the three audit sets and singleton control set */ }</code></example>
-public interface IAuditingDbContext
+/// <example><code>public sealed class Store(DbContextOptions&lt;Store&gt; options) : DbContext(options), IAuditingContext { /* expose the three audit sets and singleton control set */ }</code></example>
+public interface IAuditingContext
 {
     /// <summary>Finalized execution headers and owned graphs.</summary>
     /// <example><code>var records = context.AuditRecords;</code></example>

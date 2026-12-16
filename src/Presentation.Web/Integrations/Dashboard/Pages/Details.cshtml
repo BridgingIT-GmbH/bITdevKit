@@ -1,0 +1,139 @@
+@inherits RazorSlice<IntegrationView>
+@{
+    var model = Model;
+    var snapshot = model.Snapshot;
+    var certificate = model.Tab == "certificates" ? snapshot.Certificates.FirstOrDefault(c => Same(c.Name, model.Name)) : null;
+    var token = model.Tab == "access-tokens" ? snapshot.Tokens.FirstOrDefault(t => Same(t.Name, model.Name)) : null;
+    var client = model.Tab == "http-clients" ? snapshot.Clients.FirstOrDefault(h => h.Name == model.Name) : null;
+    var name = certificate?.Name ?? token?.Name ?? client?.Name;
+}
+<div class="dashboard-dialog modal fade" id="integration-details" tabindex="-1" aria-labelledby="registration-name" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="registration-name">@(name ?? "Registration unavailable")</h2>
+                @if (name is not null)
+                {
+                    <button class="btn btn-sm btn-outline-secondary ms-2" type="button" title="Copy name" aria-label="Copy name" data-dashboard-copy="@name"><i class="bi bi-copy" aria-hidden="true"></i></button>
+                }
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small">
+                @if (certificate is { } c)
+                {
+                    <dl>
+                        <dt>Registration</dt><dd>@c.Source · @c.LoadingMode · @c.FailurePolicy</dd>
+                        <dt>Availability</dt><dd>@c.LoadState · @State(c) · @(c.IsAvailable ? "Usable" : "Unavailable")</dd>
+                        @if (c.Details is { } details)
+                        {
+                            <dt>Subject</dt><dd>@details.Subject</dd>
+                            <dt>Alternative names</dt><dd>@details.SubjectAlternativeNames</dd>
+                            <dt>Issuer</dt><dd>@details.Issuer</dd>
+                            <dt>Serial number</dt><dd>@details.SerialNumber
+                                <button class="btn btn-sm btn-outline-secondary" type="button" title="Copy serial number" aria-label="Copy serial number" data-dashboard-copy="@details.SerialNumber"><i class="bi bi-copy" aria-hidden="true"></i></button>
+                            </dd>
+                            <dt>Thumbprint</dt><dd>@details.Thumbprint
+                                <button class="btn btn-sm btn-outline-secondary" type="button" title="Copy thumbprint" aria-label="Copy thumbprint" data-dashboard-copy="@details.Thumbprint"><i class="bi bi-copy" aria-hidden="true"></i></button>
+                            </dd>
+                            <dt>Validity</dt><dd>@Utc(details.NotBefore) to @Utc(details.ExpiresAt) · @Remaining(c.ExpiresAt, model.Now)</dd>
+                            <dt>Cryptography</dt><dd>@details.KeyAlgorithm @details.KeySize bits · @details.SignatureAlgorithm · @(details.HasPrivateKey ? "Private key present" : "Public key only")</dd>
+                            <dt>Key usage</dt><dd>@details.KeyUsage · @details.ExtendedKeyUsage</dd>
+                        }
+                        <dt>Thresholds</dt><dd>Warning @c.WarnBeforeExpiration.TotalDays days · Critical @c.CriticalBeforeExpiration.TotalDays days</dd>
+                        <dt>Reload</dt><dd>@(c.AutoReload ? $"Every {c.ReloadInterval}" : "Manual") · Timeout @c.LoadTimeout · @(c.FailOnReloadError ? "Stop on failure" : "Keep valid certificate")</dd>
+                        <dt>Loaded</dt><dd>@Utc(c.LastLoadedAt) · Last replacement @Utc(c.LastReplacedAt)</dd>
+                        <dt>Next check</dt><dd>@Utc(c.NextCheckAt)</dd>
+                        <dt>Last attempt</dt><dd>@Utc(c.LastAttemptAt) @c.LastOutcome @c.ErrorCode</dd>
+                        <dt>Last failure</dt><dd>@Utc(c.LastFailureAt) @c.LastFailure · Recovered @Utc(c.LastRecoveredAt)</dd>
+                        <dt>Validation</dt><dd>
+                            @if (c.ValidationFailures.Count == 0) { @(c.IsAvailable ? "Passed" : "Not checked") }
+                            @foreach (var failure in c.ValidationFailures) { <div>@failure</div> }
+                        </dd>
+                        <dt>Usage</dt><dd>@c.ActiveLeases active leases · @c.Acquisitions acquisitions</dd>
+                        <dt>Declared consumers</dt><dd>@(c.Consumers.Count > 0 ? string.Join(", ", c.Consumers) : "—")</dd>
+                    </dl>
+                    <h3 class="h6">Recent load and reload attempts</h3>
+                    @foreach (var attempt in c.History.OrderByDescending(a => a.CompletedAt))
+                    {
+                        <div>@Utc(attempt.CompletedAt) · @attempt.Outcome @attempt.ErrorCode · @Milliseconds(attempt.Duration)</div>
+                    }
+                }
+                @if (token is { } t)
+                {
+                    <dl>
+                        <dt>Source</dt><dd>@t.Source · @t.AuthenticationMethod · @(t.Required ? "Required" : "Optional")</dd>
+                        <dt>Scopes</dt><dd>@string.Join(" ", t.Scopes)</dd>
+                        <dt>State</dt><dd>@t.State · @(t.IsUsable ? "Usable" : "Unavailable")</dd>
+                        <dt>Acquired</dt><dd>@Utc(t.AcquiredAt)</dd>
+                        <dt>Expires</dt><dd>@Utc(t.ExpiresAt) · @Remaining(t.ExpiresAt, model.Now)</dd>
+                        <dt>Renewal</dt><dd>@(t.BackgroundRenewal ? "Scheduled" : "On demand") · Eligible @Utc(t.RenewAt)</dd>
+                        <dt>Last failure</dt><dd>@(t.LastFailure ?? "—") · Retry @Utc(t.RetryAt)</dd>
+                        <dt>Token binding</dt><dd>@(t.CertificateBound ? "Certificate bound" : "Unbound")</dd>
+                        <dt>OAuth server trust</dt><dd>@(t.UsesHttp ? "HTTP without TLS" : t.IgnoreServerCertificateValidation ? "Server certificate validation disabled" : t.TrustedCertificateAuthorities.Count == 0 ? "System trust" : string.Join(", ", t.TrustedCertificateAuthorities))</dd>
+                    </dl>
+                    <h3 class="h6">Recent acquisition and renewal attempts</h3>
+                    @foreach (var attempt in t.History.OrderByDescending(a => a.StartedAt).ThenByDescending(a => a.AttemptId))
+                    {
+                        <div>@Utc(attempt.StartedAt) · @attempt.Operation · @attempt.Trigger · @attempt.Outcome @attempt.Failure · @Milliseconds(attempt.Duration)</div>
+                    }
+                }
+                @if (client is { } h)
+                {
+                    var traffic = h.Traffic;
+                    var check = snapshot.Checks.GetValueOrDefault(h.Name);
+                    <dl>
+                        <dt>Base address</dt><dd>@(h.BaseAddress ?? "—") · Timeout @h.Timeout</dd>
+                        <dt>Authentication</dt><dd>@h.Authentication @(h.RequiresAuthentication ? "· Required" : "") @(h.RequiresHttps ? "· HTTPS required" : "") @(h.ConfigurationError ? "Configuration error" : "")</dd>
+                        <dt>Server trust</dt><dd>@(h.IgnoreServerCertificateValidation ? "Server certificate validation disabled" : h.TrustedCertificateAuthorities.Count == 0 ? "System trust" : string.Join(", ", h.TrustedCertificateAuthorities))</dd>
+                        <dt>Features</dt><dd>Metrics @(h.MetricsEnabled ? "on" : "off") · Resilience @(h.ResilienceEnabled ? "on" : "off") · Idempotency @(h.IdempotencyEnabled ? "on" : "off")</dd>
+                        <dt>Traffic</dt><dd>@traffic.Requests requests · @traffic.Attempts attempts over @traffic.Window @(traffic.PartialCoverage ? "Partial coverage" : "")</dd>
+                        <dt>HTTP status</dt><dd>@string.Join(", ", traffic.StatusCodes.OrderBy(k => k.Key).Select(k => $"{k.Key} × {k.Value}"))</dd>
+                        <dt>Failures</dt><dd>@traffic.PartnerFailures partner · @traffic.Timeouts timeouts · @traffic.NetworkErrors network · @traffic.CredentialFailures credential</dd>
+                        <dt>Resilience</dt><dd>@traffic.Retries retries · @traffic.AuthenticationReplays replays · @traffic.Recoveries recovered · @traffic.Throttled throttled · Circuit @traffic.CircuitState</dd>
+                        <dt>Chaos</dt><dd>@(h.ChaosEnabled ? "Chaos enabled" : "Disabled") @string.Join(", ", h.ChaosRules)
+                            @foreach (var simulation in traffic.Simulations) { <div>@simulation.Key × @simulation.Value</div> }
+                        </dd>
+                        <dt>External API</dt><dd>@(check?.State ?? "Unavailable") @check?.StatusCode · @Utc(check?.TestedAt) · @Milliseconds(check?.Duration) @(check?.BlockedReason ?? check?.FailureReason)</dd>
+                        @if (check is not null)
+                        {
+                            <dt>Readiness</dt><dd>@check.Readiness · @(check.ReadinessContribution?.ToString() ?? "Neutral") · @(check.Scheduled ? "Scheduled" : "Manual") @(check.IsStale ? "Stale" : "")</dd>
+                        }
+                    </dl>
+                    <h3 class="h6">Recent requests · @h.History.Count</h3>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead><tr><th>Completed</th><th>Method</th><th>Outcome</th><th>Duration</th><th>Attempts</th><th>Simulations</th></tr></thead>
+                            <tbody>
+                                @foreach (var request in h.History.OrderByDescending(r => r.CompletedAt))
+                                {
+                                    <tr><td>@Utc(request.CompletedAt)</td><td>@request.Method</td><td>@request.StatusCode @request.Outcome</td><td>@Milliseconds(request.Duration)</td><td>@request.Attempts</td><td>@string.Join(", ", request.Simulations)</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                @if (name is not null)
+                {
+                    @(await RenderPartialAsync<Links, IEnumerable<IntegrationLink>>(IntegrationLinks.GetLinks(HttpContext, snapshot, model.Tab, name, model.Secrets)))
+                    @if (model.Manager)
+                    {
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            @foreach (var route in IntegrationActions.Routes.Where(r => r.Feature == model.Tab && !r.Host))
+                            {
+                                if (certificate != null && IntegrationActions.Eligible(certificate, route.Action)
+                                    || token != null && IntegrationActions.Eligible(token, route.Action)
+                                    || client is { ConfigurationError: false } && IntegrationActions.Eligible(snapshot.Checks.GetValueOrDefault(name)))
+                                {
+                                    var label = route.Action == "test" ? "Test connection" : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(route.Action);
+                                    @(await RenderPartialAsync<Operation, IntegrationForm>(new($"{model.Root}/{route.Feature}/{route.Action}", label, name)))
+                                }
+                            }
+                        </div>
+                    }
+                }
+                <output class="d-block mt-2" aria-live="polite"></output>
+            </div>
+            @(await RenderPartialAsync<ModalActions, DashboardModalActionsModel>(new()))
+        </div>
+    </div>
+</div>

@@ -28,6 +28,22 @@ public class SmtpSettings
     /// <example><code>settings.UseOAuth2 = true;</code></example>
     public bool UseOAuth2 { get; set; }
 
+    /// <summary>Names the access token used by the built-in SMTP OAuth2 provider.</summary>
+    /// <example><code>settings.AccessTokenName = "mail-delivery";</code></example>
+    public string AccessTokenName { get; set; }
+
+    /// <summary>Names the client certificate to present on each TLS connection.</summary>
+    /// <example><code>settings.ClientCertificateName = "relay-client";</code></example>
+    public string ClientCertificateName { get; set; }
+
+    /// <summary>Names the secret containing the SMTP password for a new session.</summary>
+    /// <example><code>settings.PasswordSecretName = "relay-password";</code></example>
+    public string PasswordSecretName { get; set; }
+
+    /// <summary>Requires an authenticated SMTP session over TLS with nonblank credentials.</summary>
+    /// <example><code>settings.RequireAuthentication = true;</code></example>
+    public bool RequireAuthentication { get; set; }
+
     /// <summary>
     /// Gets or sets the SMTP server host name.
     /// </summary>

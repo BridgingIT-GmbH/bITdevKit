@@ -25,6 +25,7 @@
     <ProjectReference Include="../../src/Domain.CodeGen/Domain.CodeGen.csproj" OutputItemType="Analyzer" />
     <ProjectReference Include="../../src/Infrastructure.LiteDB/Infrastructure.LiteDB.csproj" />
     <ProjectReference Include="..\..\src\Application.Caching\Application.Caching.csproj" />
+    <ProjectReference Include="..\..\src\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../tests/Infrastructure.UnitTests/EntityFramework/Caching/TestHost/*.cs" Link="Caching/Host/%(Filename)%(Extension)" />

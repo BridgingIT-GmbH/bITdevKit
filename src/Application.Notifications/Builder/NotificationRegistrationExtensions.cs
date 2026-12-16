@@ -77,7 +77,7 @@ public static class NotificationRegistrationExtensions
         services.AddScoped<NotificationOutboxQueries>();
         services.AddHealthChecks()
             .AddCheck<NotificationsHealthCheck>("Notifications", tags: ["ready", "notifications"], timeout: TimeSpan.FromSeconds(15));
-        if (hasInvalidConfiguration)
+        if (hasInvalidConfiguration || services.Any(service => service.ServiceType == typeof(SmtpAuthenticationState)))
         {
             services.AddLogging();
             services.AddHostedService<NotificationConfigurationWarnings>();
@@ -237,6 +237,7 @@ public sealed class NotificationsBuilder
 
         var email = new SmtpNotificationBuilder(settings);
         configure?.Invoke(email);
+        settings.UseOAuth2 |= settings.AccessTokenName is not null;
         try
         {
             email.Validate(this.Services);
@@ -246,12 +247,33 @@ public sealed class NotificationsBuilder
             return this.MarkEmailConfigurationInvalid();
         }
 
+        if (settings.AccessTokenName is not null)
+        {
+            this.Services.TryAddScoped<INotificationSmtpTokenProvider, ManagedSmtpTokenProvider>();
+        }
+
+        if (settings.ClientCertificateName is not null)
+        {
+            this.Services.AddSingleton(new CertificateRequirement(
+                settings.ClientCertificateName, "Notifications:Email", CertificatePurpose.ClientAuthentication));
+        }
+
+        if (settings.PasswordSecretName is not null)
+        {
+            this.Services.AddSingleton(new SecretConsumer(settings.PasswordSecretName, "Notifications", "SMTP"));
+        }
+
         this.Services.AddSingleton(settings);
+        this.Services.AddSingleton(services => new SmtpAuthenticationState(settings, services,
+            this.Services.LastOrDefault(descriptor => descriptor.ServiceType == typeof(INotificationSmtpTokenProvider) &&
+                !descriptor.IsKeyedService)?.ImplementationType == typeof(ManagedSmtpTokenProvider)));
         this.Services.AddScoped<Func<ISmtpClient>>(services =>
             () => email.CreateClient(services));
         var result = this.AddTransport<EmailMessage, SmtpNotificationTransport>("email", configure: options =>
         {
-            options.Prepare = (services, message) => SmtpNotificationTransport.Prepare(message, services.GetRequiredService<SmtpSettings>());
+            options.Prepare = (services, message) => services.GetRequiredService<SmtpAuthenticationState>().ConfigurationError is { } error
+                ? Result.Failure(new ValidationError(error))
+                : SmtpNotificationTransport.Prepare(message, services.GetRequiredService<SmtpSettings>());
             options.AttemptTimeout = settings.AttemptTimeout;
             options.ExtractBinaryParts = ExtractEmailParts;
             options.RestoreBinaryParts = RestoreEmailParts;
@@ -300,7 +322,7 @@ public sealed class NotificationsBuilder
 /// <example><code>email.WithSmtpSettings(settings => settings.Sender("Service Desk", "desk@example.com"));</code></example>
 public sealed class SmtpNotificationBuilder(SmtpSettings settings)
 {
-    private Func<IServiceProvider, ISmtpClient> createClient = _ => new SmtpClient();
+    private Func<IServiceProvider, ISmtpClient> createClient;
     private bool fake;
     private bool templating;
     private Type templateStrategyType;
@@ -365,9 +387,48 @@ public sealed class SmtpNotificationBuilder(SmtpSettings settings)
         return this;
     }
 
+    /// <summary>Authenticates each session with OAuth2 for the configured username.</summary>
+    /// <example><code>email.WithAccessToken("mail-delivery");</code></example>
+    public SmtpNotificationBuilder WithAccessToken(string name)
+    {
+        settings.AccessTokenName = name ?? string.Empty;
+        settings.UseOAuth2 = true;
+        return this;
+    }
+
+    /// <summary>Requires the current named client certificate for every SMTP connection.</summary>
+    /// <example><code>email.WithClientCertificate("relay-client");</code></example>
+    public SmtpNotificationBuilder WithClientCertificate(string name)
+    {
+        settings.ClientCertificateName = name ?? string.Empty;
+        return this;
+    }
+
+    /// <summary>Reads the current password from Secrets when opening a session.</summary>
+    /// <example><code>email.WithPasswordFromSecret("relay-password");</code></example>
+    public SmtpNotificationBuilder WithPasswordFromSecret(string name)
+    {
+        settings.PasswordSecretName = name ?? string.Empty;
+        settings.Password = null;
+        return this;
+    }
+
+    /// <summary>Requires a TLS connection and an authenticated relay when enabled.</summary>
+    /// <example><code>email.RequireAuthentication();</code></example>
+    public SmtpNotificationBuilder RequireAuthentication(bool enabled = true)
+    {
+        settings.RequireAuthentication = enabled;
+        return this;
+    }
+
     /// <summary>Uses a new MailKit SMTP client per delivery attempt.</summary>
     /// <example><code>email.WithSmtpClient();</code></example>
-    public SmtpNotificationBuilder WithSmtpClient() => this.WithSmtpClient(_ => new SmtpClient());
+    public SmtpNotificationBuilder WithSmtpClient()
+    {
+        this.createClient = null;
+        this.fake = false;
+        return this;
+    }
 
     /// <summary>Uses a supplied factory for each independent SMTP connection.</summary>
     /// <example><code>email.WithSmtpClient(_ => new SmtpClient());</code></example>
@@ -404,7 +465,9 @@ public sealed class SmtpNotificationBuilder(SmtpSettings settings)
 
     /// <summary>Creates an isolated SMTP session for one attempt.</summary>
     /// <example><code>using var client = email.CreateClient(services);</code></example>
-    public ISmtpClient CreateClient(IServiceProvider services) => this.createClient(services);
+    public ISmtpClient CreateClient(IServiceProvider services) => this.createClient is not null
+        ? this.createClient(services)
+        : settings.ClientCertificateName is null ? new SmtpClient() : new CertificateSmtpClient();
 
     /// <summary>Validates SMTP settings and optional token provider registration.</summary>
     /// <example><code>email.Validate(services);</code></example>
@@ -416,8 +479,13 @@ public sealed class SmtpNotificationBuilder(SmtpSettings settings)
             settings.SenderAddress is not null && !MimeKit.MailboxAddress.TryParse(settings.SenderAddress, out _) ||
             settings.EnvelopeSender is not null && !MimeKit.MailboxAddress.TryParse(settings.EnvelopeSender, out _) ||
             settings.UseOAuth2 && (string.IsNullOrWhiteSpace(settings.Username) ||
-                !services.Any(descriptor => descriptor.ServiceType == typeof(INotificationSmtpTokenProvider))) ||
-            !this.fake && !settings.UseOAuth2 && !string.IsNullOrEmpty(settings.Username) && string.IsNullOrEmpty(settings.Password))
+                settings.AccessTokenName is null && !services.Any(descriptor => descriptor.ServiceType == typeof(INotificationSmtpTokenProvider))) ||
+            settings.AccessTokenName is not null && string.IsNullOrWhiteSpace(settings.AccessTokenName) ||
+            settings.ClientCertificateName is not null && string.IsNullOrWhiteSpace(settings.ClientCertificateName) ||
+            settings.PasswordSecretName is not null && (string.IsNullOrWhiteSpace(settings.PasswordSecretName) ||
+                string.IsNullOrWhiteSpace(settings.Username) || settings.UseOAuth2 || settings.Password is not null) ||
+            !this.fake && !settings.UseOAuth2 && !string.IsNullOrEmpty(settings.Username) &&
+                settings.PasswordSecretName is null && settings.Password is null)
         {
             throw new InvalidOperationException("The SMTP connection, authentication or sender configuration is invalid.");
         }

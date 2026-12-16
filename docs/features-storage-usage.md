@@ -38,7 +38,7 @@ Collectors require enabled local collection and metrics storage. Provider-backed
 
 SQLite supports [whole-database page measurements](features-metrics.md#database-metrics) through `WithDatabaseMetrics`. The page counts cover the full file and cannot identify document, blob or file inventory.
 
-Shared collector coordination requires a shared metrics EF database. With a memory or native LiteDB metrics store, leases cover only that local store. Usage measurement remains limited to SQL Server and PostgreSQL EF feature providers. SQLite, in-memory, and native LiteDB feature providers remain unsupported. No exact count, full feature-table scan, encryption-overhead accounting, or per-folder file dimension is added.
+Collectors on different nodes need a shared EF Core metrics database to coordinate. In-memory leases cover only the local store. Only the SQL Server and PostgreSQL EF Core feature providers support aggregate usage measurement. No exact count, full feature-table scan, encryption-overhead accounting, or per-folder file dimension is added.
 
 ## Use cases
 
@@ -46,7 +46,7 @@ Use snapshots to inspect a feature's database footprint, follow estimated invent
 
 ## Basic usage
 
-This example adds usage collection to an existing ASP.NET Core host with a fresh PostgreSQL storage schema. `ArchiveDbContext` implements `IDocumentStoreContext`, `IBlobStoreContext`, and the two-set `IMetricsDbContext` contract. The host already configures the context and authorization.
+This example adds usage collection to an existing ASP.NET Core host with a fresh PostgreSQL storage schema. `ArchiveDbContext` implements `IDocumentStoreContext`, `IBlobStoreContext`, and the two-set `IMetricsContext` contract. The host already configures the context and authorization.
 
 ```csharp
 using BridgingIT.DevKit.Common;
@@ -151,7 +151,7 @@ History has both a 24-hour age limit and a 512-point limit per scope. The 1,000-
 
 ## Provider capabilities
 
-SQL Server and PostgreSQL support catalog inventory and physical allocation. Document and blob EF adapters register with `WithEntityFrameworkClient`. File adapters register with `UseEntityFramework<TContext>` inside `AddFileStorage`. SQLite, in-memory, filesystem, Azure Blob, Azure Table, Cosmos, and LiteDB do not support aggregate collection. Unsupported providers continue to expose actual size metadata for individual items.
+SQL Server and PostgreSQL support catalog inventory and physical allocation. Document and blob EF adapters register with `WithEntityFrameworkClient`. File adapters register with `UseEntityFramework<TContext>` inside `AddFileStorage`. SQLite, in-memory, filesystem, Azure Blob, Azure Table, and Cosmos providers do not support aggregate collection. Unsupported providers continue to expose actual size metadata for individual items.
 
 The shipped document and blob profiles enable scoped native page sampling for nonpartitioned SQL Server 2022 rowstore tables and PostgreSQL 16 tables without inheritance or partitioning. Both profiles passed the normal and wide-metadata scale checks through one million items per feature. Runtime version, relation layout, isolation, and permissions still determine whether a collection can sample. Other engine generations and unsupported layouts retain catalog measurements only. Container/type payload estimates remain unknown without an accepted sample; an unavailable sample never causes a full table scan.
 
@@ -216,13 +216,13 @@ For an accepted sample with catalog count `N` and sample count `M`, scope count 
 
 ## Durable measurements
 
-Usage collection and metrics export remain independent. Select a metrics storage provider with `AddMetrics(o => o.WithEntityFramework<LedgerDbContext>())` or `AddMetrics(o => o.WithLiteDb())` to retain typed usage measurements across restarts. The [Metrics storage setup](features-metrics.md#durable-storage) shows the required context sets and configuration.
+Usage collection and metrics export remain independent. Use `AddMetrics(o => o.WithEntityFramework<LedgerDbContext>())` to retain typed usage measurements across restarts. The [Metrics storage setup](features-metrics.md#durable-storage) shows the required context sets and configuration.
 
 The shared writer persists original captures rather than repeated gauge observations. It reuses encoded checkpoints for unchanged immutable scopes and exports only unacknowledged history. The encoding cache follows the collector's scope bounds; historical points keep their original timestamps and lease authority. Source identities, registered client bindings, scopes, quality, successful capture times, original and stored sizes, and physical allocation groups survive recovery. Durable reads preserve field timestamps and quality. Cached stale data is explicit when metrics storage is paused or unavailable. Every shared resource is included independently of the selected node and its local feature registrations.
 
 The default persistence flush interval is 10 seconds, retention is seven days, and indexed cleanup runs every five minutes. These settings are separate from each feature's collection interval and cache limits. **Tools > Clear all application metrics** clears all three usage caches and their durable history. **Collect snapshot** writes coalesced pending markers to the provider. The active owner queues its existing background service and acknowledges the request through a fenced durable publication. This works from a non-owner node without Broadcasting. The response reports accepted and rejected resource markers and incomplete publication. Pending work expires within 60 seconds; acceptance does not mean measurement has completed.
 
-Persistence does not add collection capabilities. SQLite and LiteDB remain unsupported for aggregate usage collection even when selected as the metrics history backend.
+SQLite can store metrics history even though it cannot collect aggregate storage usage.
 
 ## Dashboard and metrics
 

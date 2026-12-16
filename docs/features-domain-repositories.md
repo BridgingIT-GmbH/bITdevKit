@@ -31,7 +31,7 @@ The repository pattern implementation provides:
 - **Generic Repository Interface**: `IGenericRepository<TEntity>` for common CRUD operations
 - **FindOptions**: A fluent API for building complex queries with filtering, ordering, paging, and includes
 - **Type-Safe Includes**: `IncludeOption<TEntity, TProperty>` with `ThenInclude` support for nested navigation properties
-- **Multiple Implementations**: Entity Framework, Cosmos DB, [LiteDB](features-infrastructure-litedb.md#repositories), and in-memory repositories
+- **Multiple Implementations**: Entity Framework, Cosmos DB, and in-memory repositories
 - **Specification Pattern**: Reusable query specifications for complex business rules
 
 This page focuses on how repositories consume specifications. For the specification model itself, see [Domain Specifications](./features-domain-specifications.md).
@@ -51,7 +51,7 @@ This page focuses on how repositories consume specifications. For the specificat
 `IGenericReadOnlyRepository<TEntity>` owns query, projection, existence, and count operations.
 `IGenericRepository<TEntity>` adds insert, update, upsert, delete, and set-based mutation methods.
 `FindOptions<TEntity>` shapes queries while `ISpecification<TEntity>` supplies selection criteria.
-Infrastructure implementations translate these contracts to Entity Framework, Cosmos DB, [LiteDB](features-infrastructure-litedb.md#repositories),
+Infrastructure implementations translate these contracts to Entity Framework, Cosmos DB,
 or an in-memory context. Repository and bulk-inserter behaviors add cross-cutting semantics.
 
 ## Use Cases
@@ -159,8 +159,8 @@ update. A failed write leaves the caller and retained row unchanged. EF Core als
 values and versions after a rejected write, so a later save cannot commit that rejected deletion.
 
 Both audit and marker soft deletion update existing rows. They cannot insert a tombstone for a
-missing entity. Native `UpdateAsync` requires an existing row on EF Core, LiteDB, and in-memory
-repositories; use `InsertAsync` or `UpsertAsync` when creation is intended.
+missing entity. The EF Core and in-memory repositories require an existing row for
+`UpdateAsync`. Use `InsertAsync` or `UpsertAsync` to create a row.
 
 The audit behavior rejects `UpdateSetAsync` with `NotSupportedException`, because provider-native
 updates bypass per-entity audit changes. With `SoftDeleteEnabled = true`, it also rejects every

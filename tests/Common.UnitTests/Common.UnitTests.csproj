@@ -26,6 +26,7 @@
   <ItemGroup>
     <PackageReference Include="Bogus" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="BenchmarkDotNet" />
@@ -57,6 +58,7 @@
     <ProjectReference Include="..\..\src\Domain\Domain.csproj" />
     <ProjectReference Include="..\..\src\Domain.CodeGen\Domain.CodeGen.csproj" OutputItemType="Analyzer" />
     <ProjectReference Include="..\..\src\Application.Auditing\Application.Auditing.csproj" />
+    <ProjectReference Include="..\..\src\Common.Secrets\Common.Secrets.csproj" />
   </ItemGroup>
 
 </Project>

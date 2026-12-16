@@ -33,12 +33,13 @@ public sealed class EncryptionKeyConfiguration
 
     /// <summary>Reads Enabled, ActiveKeyId, and Base64-encoded 32-byte values under Keys.</summary>
     /// <example><code>var settings = EncryptionKeyConfiguration.Read(configuration.GetSection("Notifications:Encryption"));</code></example>
-    public static EncryptionKeyConfiguration Read(IConfigurationSection section)
+    public static EncryptionKeyConfiguration Read(IConfigurationSection section) => Read(section, null);
+
+    internal static EncryptionKeyConfiguration Read(IConfigurationSection section, bool? enabled)
     {
         if (section is null) return new(null, null);
 
-        bool? enabled = null;
-        if (section["Enabled"] is { } value)
+        if (enabled == null && section["Enabled"] is { } value)
         {
             if (!bool.TryParse(value, out var parsed))
                 throw new InvalidOperationException($"{section.Path}:Enabled must be true or false.");

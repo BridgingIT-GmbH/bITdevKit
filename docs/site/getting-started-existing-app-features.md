@@ -414,7 +414,7 @@ Run work in the background after the request returns, with messages stored in SQ
     <li><img class="bdk-doc-icon" src="assets/features/orchestrations.svg" alt=""><code>IOrchestrationContext</code><small><a href="#orchestrations">Orchestrations</a></small></li>
     <li><img class="bdk-doc-icon" src="assets/features/jobs.svg" alt=""><code>IJobsContext</code><small><a href="#jobs">Jobs</a></small></li>
     <li><img class="bdk-doc-icon" src="assets/features/storage-files.svg" alt=""><code>IFileStorageContext</code><small><a href="#file-storage">File storage</a></small></li>
-    <li><img class="bdk-doc-icon" src="assets/features/auditing.svg" alt=""><code>IAuditingDbContext</code><small><a href="#auditing">Auditing</a></small></li>
+    <li><img class="bdk-doc-icon" src="assets/features/auditing.svg" alt=""><code>IAuditingContext</code><small><a href="#auditing">Auditing</a></small></li>
     <li><img class="bdk-doc-icon" src="assets/features/outbox.svg" alt=""><code>IOutboxDomainEventContext</code><small><a href="#domain-event-outbox">Domain event outbox</a></small></li>
   </ul>
   <figcaption>Solid: implemented by <code>CustomersDbContext</code>. Dashed: one interface and one migration away.</figcaption>
@@ -1209,7 +1209,7 @@ The download endpoint permits anonymous access by default. The guide shows how t
 Retain an HTTP execution record and the requester operations it contains.
 
 <div class="step-meta">
-  <span><b>Packages</b><code>Presentation.Web.Auditing</code></span><span><b>Pipeline</b><code>UseAuditing()</code></span><span><b>DbContext</b><code>IAuditingDbContext</code></span><span><b>Guide</b><a href="../reference/features-application-auditing/">Auditing</a></span>
+  <span><b>Packages</b><code>Presentation.Web.Auditing</code></span><span><b>Pipeline</b><code>UseAuditing()</code></span><span><b>DbContext</b><code>IAuditingContext</code></span><span><b>Guide</b><a href="../reference/features-application-auditing/">Auditing</a></span>
 </div>
 
 ```powershell
@@ -1223,7 +1223,7 @@ using BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
 using Microsoft.EntityFrameworkCore;
 
 public class CustomersDbContext(DbContextOptions<CustomersDbContext> options)
-    : DbContext(options), IAuditingDbContext
+    : DbContext(options), IAuditingContext
 {
     public DbSet<Customer> Customers { get; set; } = null!;
 
@@ -1715,7 +1715,7 @@ if (app.Environment.IsDevelopment())
     | Document storage | `BridgingIT.DevKit.Application.Storage` | `AddDocumentStorage().WithEntityFrameworkClient<T, TContext>()` | none | `IDocumentStoreContext` | [Recipe](#document-storage) |
     | Blob storage | `BridgingIT.DevKit.Application.Storage` | `AddBlobStorage().WithEntityFrameworkClient<T>()` | none | `IBlobStoreContext` | [Recipe](#blob-storage) |
     | Storage permalinks | `BridgingIT.DevKit.Application.Storage`, `BridgingIT.DevKit.Presentation.Web.Storage` | `AddStoragePermalinks().UseEntityFramework<T>()` | `MapEndpoints()` | `IStoragePermalinkRegistryContext` | [Recipe](#storage-permalinks) |
-    | Auditing | `BridgingIT.DevKit.Presentation.Web.Auditing` | `AddAuditing().WithEntityFrameworkProvider<T>()` | `UseAuditing()` | `IAuditingDbContext` | [Recipe](#auditing) |
+    | Auditing | `BridgingIT.DevKit.Presentation.Web.Auditing` | `AddAuditing().WithEntityFrameworkProvider<T>()` | `UseAuditing()` | `IAuditingContext` | [Recipe](#auditing) |
     | Broadcasting | `BridgingIT.DevKit.Common.Utilities` | `AddBroadcasting().WithEntityFrameworkRegistry<T>()` | `MapEndpoints()` | `IBroadcastingContext` | [Recipe](#broadcasting) |
     | Domain event outbox | `BridgingIT.DevKit.Infrastructure.EntityFramework` | `AddOutboxDomainEventService<T>()` | none | `IOutboxDomainEventContext` | [Recipe](#domain-event-outbox) |
     | Log entries | `BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServer` | `AddLogEntryServices<T>()` | none | `ILoggingContext` | [Recipe](#log-entries) |

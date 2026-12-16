@@ -23,7 +23,7 @@ public static partial class EncryptionHelper
 {
     private const int GcmNonceSize = 12;
     private const int GcmTagSize = 16;
-    private const int GcmOverhead = GcmNonceSize + GcmTagSize;
+    internal const int GcmOverhead = GcmNonceSize + GcmTagSize;
 
     /// <summary>Derives an independent 32-byte key from a randomly generated root key and a stable purpose.</summary>
     /// <example><code>var key = EncryptionHelper.DeriveKey(rootKey, "documents.encryption.v1");</code></example>

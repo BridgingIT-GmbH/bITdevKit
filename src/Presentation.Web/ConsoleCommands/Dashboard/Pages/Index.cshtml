@@ -79,6 +79,17 @@
     </div>
 </div>
 
+<dialog id="console-secret-prompt" class="dashboard-dialog border rounded bg-body text-body p-3" aria-labelledby="console-secret-label">
+    <form method="dialog" autocomplete="off">
+        <label id="console-secret-label" for="console-secret-input" class="form-label"></label>
+        <input id="console-secret-input" class="form-control" type="password" autocomplete="new-password" required autofocus />
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="console-secret-cancel">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-primary" value="save">Save</button>
+        </div>
+    </form>
+</dialog>
+
 <div id="dashboard-console-content">
     <div id="console-terminal"></div>
     <div id="console-logstream-panel" class="d-none">
@@ -492,6 +503,30 @@
             sendResize();
         });
 
+        const secretPrompt = document.getElementById('console-secret-prompt');
+        document.getElementById('console-secret-cancel').addEventListener('click', () => secretPrompt.close('cancel'));
+        connection.on('console.readSecret', name => new Promise(resolve => {
+            const input = document.getElementById('console-secret-input');
+            document.getElementById('console-secret-label').textContent = 'New value for ' + name;
+            input.value = '';
+            secretPrompt.returnValue = 'cancel';
+            secretPrompt.addEventListener('close', () => {
+                const value = secretPrompt.returnValue === 'save' ? input.value : null;
+                input.value = '';
+                terminal.focus();
+                resolve(value);
+            }, { once: true });
+            secretPrompt.showModal();
+        }));
+
+        connection.on('console.downloadKey', key => {
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([key], { type: 'application/octet-stream' }));
+            link.download = 'secrets-master.key';
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        });
+
         connection.on('console.history', items => {
             history = Array.isArray(items) ? items.filter(item => item && item.trim()) : [];
             historyIndex = history.length;
@@ -520,6 +555,7 @@
         });
 
         connection.onreconnecting(() => {
+            if (secretPrompt.open) secretPrompt.close('cancel');
             setStatus('Reconnecting', true);
             window.bdkDashboard.showRefreshError(contentElement, 'Console connection lost. The server may not be running. Reconnecting...');
         });
@@ -531,6 +567,7 @@
         });
 
         connection.onclose(() => {
+            if (secretPrompt.open) secretPrompt.close('cancel');
             setStatus('Disconnected', true);
             window.bdkDashboard.showRefreshError(contentElement, 'Console connection is disconnected. The server may not be running.');
         });

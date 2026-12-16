@@ -52,7 +52,7 @@ public sealed class MetricsRegistrationTests
 
     /// <summary>Provides the two annotated sets required by the EF metrics provider.</summary>
     /// <example><code>services.AddDbContext&lt;MetricsRegistrationDbContext&gt;(options => options.UseSqlite(connectionString));</code></example>
-    public sealed class MetricsRegistrationDbContext(DbContextOptions<MetricsRegistrationDbContext> options) : DbContext(options), IMetricsDbContext
+    public sealed class MetricsRegistrationDbContext(DbContextOptions<MetricsRegistrationDbContext> options) : DbContext(options), IMetricsContext
     {
         /// <summary>Gets metrics records and checkpoints.</summary>
         /// <example><code>var records = context.MetricsRecords;</code></example>

@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using IResult = Microsoft.AspNetCore.Http.IResult;
 
@@ -20,6 +21,7 @@ using IResult = Microsoft.AspNetCore.Http.IResult;
 public sealed class BroadcastingEndpointsOptions : EndpointsOptionsBase
 {
     /// <summary>Initializes endpoint defaults isolated from application fallback authorization.</summary>
+    /// <example><code>var options = new BroadcastingEndpointsOptions(httpOptions);</code></example>
     public BroadcastingEndpointsOptions(BroadcastingHttpOptions httpOptions)
     {
         this.GroupPath = httpOptions.ReceiverRoute;
@@ -34,7 +36,6 @@ public sealed class BroadcastingEndpointsOptions : EndpointsOptionsBase
 public sealed class BroadcastingEndpoints(
     BroadcastingOptions broadcastingOptions,
     BroadcastingHttpOptions httpOptions,
-    IBroadcastHttpAuthentication authentication,
     IBroadcastReceiver receiver,
     IMetricsService metrics = null,
     ILogger<BroadcastingEndpoints> logger = null
@@ -46,11 +47,18 @@ public sealed class BroadcastingEndpoints(
     };
 
     /// <inheritdoc />
+    /// <example><code>endpoints.Map(app);</code></example>
     public override void Map(IEndpointRouteBuilder app)
     {
         if (!this.endpointOptions.Enabled)
         {
             return;
+        }
+
+        if (httpOptions.HasInvalidReceiverSettings(app.ServiceProvider))
+        {
+            logger?.LogError("[{LogKey}] Invalid authentication settings for {Receiver}. HTTP broadcasts will be rejected.",
+                "UTL", HttpBroadcastTransport.ClientName);
         }
 
         var group = this.MapGroup(app, this.endpointOptions);
@@ -62,13 +70,44 @@ public sealed class BroadcastingEndpoints(
             .DisableAntiforgery();
     }
 
+    private async ValueTask<bool> AuthorizeAsync(HttpContext context)
+    {
+        try
+        {
+            if (httpOptions.HasPolicyConflict || (!context.Request.IsHttps && (httpOptions.RequireHttps || httpOptions.ClientCertificateValidator != null)))
+            {
+                return false;
+            }
+
+            if (httpOptions.ClientCertificateValidator != null)
+            {
+                var certificate = await context.Connection.GetClientCertificateAsync(context.RequestAborted).ConfigureAwait(false);
+                if (certificate == null || !httpOptions.ClientCertificateValidator(certificate))
+                {
+                    return false;
+                }
+            }
+
+            var policy = context.RequestServices.GetService<IBroadcastHttpReceiverPolicy>();
+            if (httpOptions.ReceiverPolicyType != null && !httpOptions.ReceiverPolicyType.IsInstanceOfType(policy))
+            {
+                return false;
+            }
+
+            return policy == null
+                ? !httpOptions.RequireAuthentication || httpOptions.ClientCertificateValidator != null
+                : (await policy.AuthorizeAsync(context, context.RequestAborted).ConfigureAwait(false)).IsSuccess;
+        }
+        catch (Exception) when (!context.RequestAborted.IsCancellationRequested)
+        {
+            // Policy and provider failures cannot fall through to anonymous delivery.
+            return false;
+        }
+    }
+
     private async Task<IResult> ReceiveAsync(HttpContext context)
     {
-        if (
-            !await authentication
-                .AuthenticateAsync(context, context.RequestAborted)
-                .ConfigureAwait(false)
-        )
+        if (!await this.AuthorizeAsync(context).ConfigureAwait(false))
         {
             metrics?.Increment("bdk_broadcasting_authentication", "rejected");
             if (logger is not null)

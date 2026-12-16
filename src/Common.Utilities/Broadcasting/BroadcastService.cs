@@ -55,6 +55,7 @@ public sealed class BroadcastService(
 ) : IBroadcastService
 {
     /// <inheritdoc />
+    /// <example><code>var result = await service.PublishAsync(payload, ["orders"]);</code></example>
     public async Task<Result<BroadcastResult>> PublishAsync<TBroadcast>(
         TBroadcast payload,
         IEnumerable<string> targetScopes = null,
@@ -276,24 +277,25 @@ public sealed class BroadcastService(
                             }
                             else
                             {
-                                using var deadline =
-                                    CancellationTokenSource.CreateLinkedTokenSource(token);
-                                deadline.CancelAfter(
-                                    remaining < options.DeliveryTimeout
-                                        ? remaining
-                                        : options.DeliveryTimeout
+                                using var timeout = new CancellationDeadline(
+                                    remaining < options.DeliveryTimeout ? remaining : options.DeliveryTimeout,
+                                    timeProvider
                                 );
+                                using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token, timeout.Token);
                                 result = await transport
                                     .SendAsync(target, envelope, deadline.Token)
                                     .ConfigureAwait(false);
                             }
                         }
                     }
-                    catch (OperationCanceledException) when (!token.IsCancellationRequested)
+                    catch (OperationCanceledException error) when (!token.IsCancellationRequested)
                     {
-                        result = new(target.NodeIdentity, BroadcastDeliveryOutcome.TimedOut);
+                        result = new(target.NodeIdentity, BroadcastDeliveryOutcome.TimedOut)
+                        {
+                            IsLocalFailure = error is BroadcastPreparationCanceledException
+                        };
                     }
-                    catch (Exception)
+                    catch (Exception) when (!token.IsCancellationRequested)
                     {
                         result = new(target.NodeIdentity, BroadcastDeliveryOutcome.Unreachable);
                     }
@@ -320,7 +322,8 @@ public sealed class BroadcastService(
                     }
 
                     if (
-                        !string.Equals(
+                        !result.IsLocalFailure
+                        && !string.Equals(
                             target.NodeIdentity,
                             identity,
                             StringComparison.OrdinalIgnoreCase

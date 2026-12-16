@@ -118,7 +118,7 @@ Public endpoints are an explicit AddAuditing builder option. The dashboard is pa
 | REQ-041 | Add filtered and record-detail dashboard downloads through the same export service under global dashboard access rules, without public endpoints or extra feature policies being required. Suppress export/metadata operations recursively. |
 | REQ-042 | Verify original complete protected records before export projection under the detail-read integrity policy. Label transformed output and its source-verification result without implying that the original HMAC authenticates exported bytes or proves extraction completeness. |
 | REQ-043 | Deliver runnable manual/worker, HTTP/Requester, and durable EF/optional-ChangeHistory starter setups, with explicit behavior selection, middleware/mapping order, observable evidence, and a documented no-op context path. |
-| REQ-044 | Supply IAuditingDbContext for client-owned contexts and entity-owned mappings. Ship no concrete audit DbContext, migrations, or migration helpers; clients generate and deploy migrations from their own context. |
+| REQ-044 | Supply IAuditingContext for client-owned contexts and entity-owned mappings. Ship no concrete audit DbContext, migrations, or migration helpers; clients generate and deploy migrations from their own context. |
 | REQ-045 | Explain selected/omitted capture boundaries, exclusions, suppression, limits, and delivery visibility through bounded read-only diagnostics. Distinguish static configuration, observed decisions, and provider state without enabling capture or exposing business payloads. |
 | REQ-046 | Provide framework-neutral application test helpers for real capture composition, bounded flush, isolated observations, positive/negative evidence assertions, and delivery-failure cases. Never insert hidden scopes or behaviors that conceal missing application instrumentation. |
 | REQ-047 | Provide paged resource history through IAuditQueryService using a mandatory typed resource predicate plus existing FilterModel, host access, redaction, archive selection, and query bounds. Keep repeated action occurrences and capture/protection limitations visible. |
@@ -167,7 +167,7 @@ Linked executions form a read projection over immutable records. They do not req
 | `Application.Auditing`                    | Recorder, ambient execution management, policies, contributors, enrichment, provider/extraction contracts, optional integrity/key-provider contracts and HMAC-SHA-256 protection, in-memory provider, query/export services, NDJSON/CSV formatters, formatter contracts, Result errors, fluent builder, and maintenance coordination. |
 | `Application.Auditing` adoption services | Resource-history DTOs/query projection, capture/delivery diagnostics, and opt-in framework-neutral helpers under `Testing`. No UI, EF, or test-framework dependency. |
 | Participating feature packages | Provide explicitly selectable adapters for their behavior contracts. The host chooses where to register them. Resolve Common auditing contracts optionally and pass through when Auditing is unavailable or disabled. |
-| `Infrastructure.EntityFramework/Auditing` | EF provider working directly with a DbContext exposing audit entities, IAuditingDbContext, entity-owned mappings, and provider queries. ChangeHistory exposes explicit selection of its optional audit-evidence bridge through its own builder. |
+| `Infrastructure.EntityFramework/Auditing` | EF provider working directly with a DbContext exposing audit entities, IAuditingContext, entity-owned mappings, and provider queries. ChangeHistory exposes explicit selection of its optional audit-evidence bridge through its own builder. |
 | `Presentation.Web.Auditing`               | HTTP middleware, read/export endpoints, DTOs, protected HTTP continuation tokens, bounded completion-metadata handling, dashboard page provider/downloads, Razor slices, and HTTP capture options. |
 | `Presentation.Web.Auditing` adoption UI | Read-only diagnostics handlers/view and embeddable resource-history Razor slice. Host routes can reuse the fragment/application DTOs without global dashboard registration or public endpoint mapping. |
 | `Application.Auditing/Formatters`         | Includes the explicitly registered CEF formatter and its versioned mapping, without SIEM or enterprise dependencies. |
@@ -770,7 +770,7 @@ The first EF implementation supports SQL Server, PostgreSQL, and SQLite. All thr
 The three audit data tables and singleton control table are discovered from these client DbSets:
 
 ```csharp
-public interface IAuditingDbContext
+public interface IAuditingContext
 {
 	DbSet<AuditRecordEntity> AuditRecords { get; set; }
 
@@ -782,7 +782,7 @@ public interface IAuditingDbContext
 }
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
-	: DbContext(options), IAuditingDbContext
+	: DbContext(options), IAuditingContext
 {
 	public DbSet<AuditRecordEntity> AuditRecords { get; set; }
 
@@ -796,7 +796,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
 
 These are Infrastructure persistence entities, not business-domain entities. `AuditRecordEntity` owns the execution header, `AuditActionEntity` represents an action occurrence, and `AuditEntityChangeEntity` represents one captured entity/change-set group. The application-facing `AuditRecord` remains one immutable logical document, independent of how many tables its provider uses.
 
-The provider's generic constraint is `DbContext, IAuditingDbContext` and storage operations use those audit DbSets directly. Exposing an audit change set does not require the ChangeHistory feature; without change-detail enrichment it can remain empty. No source ChangeHistory entities are part of this context contract.
+The provider's generic constraint is `DbContext, IAuditingContext` and storage operations use those audit DbSets directly. Exposing an audit change set does not require the ChangeHistory feature; without change-detail enrichment it can remain empty. No source ChangeHistory entities are part of this context contract.
 
 Register through `WithEntityFrameworkProvider<TContext>()`; its options callback is optional. This selects buffered persistence with all queue, batching, retry, and shutdown defaults already populated. Calling `Buffered()` explicitly is equivalent, and its optional callback overrides only selected writer settings. Infrastructure owns mappings and context-scoped storage operations; the host owns migrations. Schema/table naming is configured before model creation.
 
@@ -804,7 +804,7 @@ Use a fresh context for audit appends and reads. Do not reuse the business opera
 
 #### 10.3.1 Client-owned audit context and migrations
 
-The feature supplies `IAuditingDbContext` and its persistence entities. Clients add the interface and four DbSets to their own context. Table/key/index/length/required/foreign-key attributes live on the entities; the control entity attaches its singleton constraint configuration. EF discovers these mappings from the DbSets without an audit-specific model-building call.
+The feature supplies `IAuditingContext` and its persistence entities. Clients add the interface and four DbSets to their own context. Table/key/index/length/required/foreign-key attributes live on the entities; the control entity attaches its singleton constraint configuration. EF discovers these mappings from the DbSets without an audit-specific model-building call.
 
 The feature ships no concrete DbContext, migration classes or migration-builder helpers. Clients generate, review and deploy migrations based on their complete application model. They own any optional table/schema overrides and initialize the control row in their creation/deployment transaction using database-generated store/epoch GUIDs and zeroed progress counters. Initialization runs once; ordinary application startup never reseeds missing state.
 
@@ -1462,7 +1462,7 @@ Deliver runnable, copyable starter recipes alongside the feature documentation/e
 | --- | --- |
 | Manual service or worker | AddAuditing with the bounded in-memory provider, resolve IAuditContext, and execute a named RunAsync business action with a typed resource. No HTTP, Requester, EF, repositories, or ChangeHistory is required. Show the finalized record through IAuditQueryService and the resource-history projection. Explain ephemeral storage and graceful shutdown when switching to buffered EF. |
 | HTTP application with Requester | Register the concrete request/handler and explicitly select dispatch/handler audit behaviors on Requester's own builder. Configure HTTP capture, document section 7.1's routing/authentication/Auditing/exception/authorization order, and map optional public endpoints. Demonstrate one root with nested actions, a rejected request, blacklist behavior, and diagnostic selection/visibility. AddDashboard remains an independent optional host choice. |
-| Durable EF with optional ChangeHistory | Enrich the client context with IAuditingDbContext and its entity sets, generate/deploy its own migrations, and select the EF audit provider. Prove buffered admission versus confirmed persistence with a bounded flush. Show a source ChangeHistory context and its explicit source-feature bridge as a separate variation, including omission and Unknown/reference-only evidence. Appendix A supplies the full host-owned Requester/repository/ChangeHistory walkthrough. |
+| Durable EF with optional ChangeHistory | Enrich the client context with IAuditingContext and its entity sets, generate/deploy its own migrations, and select the EF audit provider. Prove buffered admission versus confirmed persistence with a bounded flush. Show a source ChangeHistory context and its explicit source-feature bridge as a separate variation, including omission and Unknown/reference-only evidence. Appendix A supplies the full host-owned Requester/repository/ChangeHistory walkthrough. |
 
 For client-context adoption, registration is:
 
@@ -1860,7 +1860,7 @@ As an application developer, I want runnable starter setups so that I can adopt 
 
 1. When the manual/worker starter runs with only Common/Application auditing services and in-memory storage, then its business action produces one finalized record and resource-history item without HTTP, Requester, repositories, EF, or ChangeHistory.
 2. When the HTTP/Requester starter runs, then its explicitly selected boundaries, middleware order, and mapped routes produce the documented success/rejection evidence. Omitting a behavior remains visible in diagnostics and does not implicitly register it.
-3. When the EF starter enriches a client-owned context with IAuditingDbContext, then entity mappings are discovered from its DbSets and inline/buffered delivery preserve the same storage semantics. Host-owned migration setup enables persistence; missing schema yields a clear readiness/delivery failure without automatic database creation/migration or in-memory fallback.
+3. When the EF starter enriches a client-owned context with IAuditingContext, then entity mappings are discovered from its DbSets and inline/buffered delivery preserve the same storage semantics. Host-owned migration setup enables persistence; missing schema yields a clear readiness/delivery failure without automatic database creation/migration or in-memory fallback.
 4. When a source ChangeHistory bridge is selected or omitted independently of audit storage, then the starter demonstrates the existing snapshot/reference/Unknown boundaries without adding entity-feature dependencies to base auditing.
 5. When a reusable module uses the explicit no-op context fallback, then disabled/absent capture preserves business execution without metadata callbacks or storage. Full AddAuditing replaces only that known fallback in either registration order, with no extra required setup for ordinary hosts.
 
@@ -1980,7 +1980,7 @@ Consuming applications can use the fictional CustomerPortal flow below to plan t
 
 #### Host wiring
 
-Configure Auditing through `AddAuditing` and explicitly select Requester dispatch/handler behaviors, the Customer repository or Active Entity boundary, and any required membership boundary. Reuse optional current-user/module services and correlation conventions. Use a host-owned `AppDbContext` implementing `IAuditingDbContext` with all four audit DbSets and apply reviewed application-owned migrations. Entity-owned configuration supplies the audit mappings. An application may use a separate context for audit storage.
+Configure Auditing through `AddAuditing` and explicitly select Requester dispatch/handler behaviors, the Customer repository or Active Entity boundary, and any required membership boundary. Reuse optional current-user/module services and correlation conventions. Use a host-owned `AppDbContext` implementing `IAuditingContext` with all four audit DbSets and apply reviewed application-owned migrations. Entity-owned configuration supplies the audit mappings. An application may use a separate context for audit storage.
 
 Use buffered EF writes. The host's `AddDashboard` must discover Auditing without another dashboard registration or policy. Enable POST search in this proof to verify the same persisted records through FilterModel. Supply explicit business labels/details through `IAuditDetails`, registered providers, or narrow scopes; attach generated customer IDs when available rather than serializing whole graphs. Demonstrate rough entity actions without duplicate reports when several adapters observe the same operation.
 
@@ -2075,7 +2075,7 @@ Promote significant accepted decisions to ADRs using the repository workflow aft
 
 1. Use the confirmed grill decisions as the behavioral baseline and finalize the public API/mapping details against the implementation checks.
 2. Add Common contracts and the Application recorder, policies, Result errors, in-memory provider, explicit no-op fallback, and framework-neutral test helpers.
-3. Add provider conformance tests, entity-owned EF mappings, IAuditingDbContext and client-owned migration guidance, its queued writer/batch/flush lifecycle, shared configurable archive/remove retention with bounded in-memory storage, resumable commit-visible extraction positions, and optional HMAC-SHA-256 sealing/verification for both built-ins.
+3. Add provider conformance tests, entity-owned EF mappings, IAuditingContext and client-owned migration guidance, its queued writer/batch/flush lifecycle, shared configurable archive/remove retention with bounded in-memory storage, resumable commit-visible extraction positions, and optional HMAC-SHA-256 sealing/verification for both built-ins.
 4. Add HTTP and explicitly selectable current Requester/handler behaviors, with omission, ordering, and registration-order tests.
 5. Add ChangeHistory capture/commit hooks and expose its explicit audit-bridge opt-in on the ChangeHistory builder.
 6. Add current Jobs dispatch/execution causation and the other supported adapters, including rough entity-action behaviors, email notifications, DataPorter import/export, StartupTasks, and file-monitoring processing. Reuse existing behaviors and add compatible operation hooks where needed, with explicit selection on each feature's own builder.
@@ -2351,7 +2351,7 @@ public sealed class Customer : Entity<Guid>
 }
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
-	: DbContext(options), IAuditingDbContext, IChangeHistoryContext
+	: DbContext(options), IAuditingContext, IChangeHistoryContext
 {
 	public DbSet<Customer> Customers { get; set; }
 

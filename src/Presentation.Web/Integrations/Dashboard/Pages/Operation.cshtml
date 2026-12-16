@@ -1,0 +1,14 @@
+@inherits RazorSlice<IntegrationForm>
+@{
+    var token = HttpContext.Items[typeof(AntiforgeryTokenSet)] as AntiforgeryTokenSet;
+}
+@if (token is not null)
+{
+    <form method="post" action="@Model.Url" data-integration-operation data-confirm="@Model.Confirmation" class="d-inline">
+        <input type="hidden" name="@token.FormFieldName" value="@token.RequestToken">
+        <input type="hidden" name="name" value="@Model.Name">
+        <input type="hidden" name="revision" value="@Model.Revision">
+        <input type="hidden" name="version" value="@Model.Version">
+        <button type="submit" class="btn btn-sm btn-outline-primary">@Model.Label</button>
+    </form>
+}

@@ -33,4 +33,9 @@ public interface IConsoleCommand
 
     /// <summary>Executes the command logic asynchronously.</summary>
     Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default);
+
+    /// <summary>Runs a command with the actual frontend identified by the executor.</summary>
+    /// <example><code>await command.ExecuteAsync(console, services, ConsoleCommandExecutionSource.Web, token);</code></example>
+    Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, ConsoleCommandExecutionSource source, CancellationToken cancellationToken) =>
+        this.ExecuteAsync(console, services, cancellationToken);
 }

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 /// <example>
 /// <code>
 /// public sealed class AppDbContext(DbContextOptions&lt;AppDbContext&gt; options)
-///     : DbContext(options), IProfilingDbContext
+///     : DbContext(options), IProfilingContext
 /// {
 ///     protected override void OnModelCreating(ModelBuilder modelBuilder)
 ///     {
@@ -22,7 +22,7 @@ using Microsoft.EntityFrameworkCore;
 /// }
 /// </code>
 /// </example>
-public interface IProfilingDbContext
+public interface IProfilingContext
 {
     /// <summary>Returns an EF set for a configured Profiling entity; inherited DbContext.Set supplies the implementation.</summary>
     /// <example><code>var operations = context.Set&lt;OperationProfilingEntity&gt;();</code></example>

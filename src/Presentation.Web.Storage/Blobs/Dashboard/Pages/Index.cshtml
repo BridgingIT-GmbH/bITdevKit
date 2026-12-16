@@ -28,7 +28,10 @@
         <form class="modal-content" data-blobs-action="@($"{actionBase}/upload")" enctype="multipart/form-data">
             <div class="modal-header">
                 <h5 class="modal-title" id="blobs-upload-modal-title">Upload Blob</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <span data-blobs-replace-metadata-note hidden>
+                    @(await RenderPartialAsync<InfoTooltip, string>("Replacing the file keeps the existing properties, dimensions and expiration."))
+                </span>
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" name="store">
@@ -48,7 +51,6 @@
                               name="properties" rows="4" spellcheck="false" placeholder="{}"></textarea>
                 </div>
                 @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Storage.Dashboard.Pages.DimensionFields>())
-                <div class="small text-body-secondary mb-3" data-blobs-replace-metadata-note hidden>Properties, dimensions, and expiration are kept.</div>
                 <div class="form-check">
                     <input id="blobs-upload-overwrite" class="form-check-input" type="checkbox" name="forceOverwrite" value="true" disabled>
                     <label class="form-check-label" for="blobs-upload-overwrite">Force overwrite</label>

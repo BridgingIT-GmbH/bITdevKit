@@ -195,7 +195,7 @@ public sealed class ProfilingExampleController(IOperationProfiler profiling) : C
 
 /// <summary>Demonstrates an application-owned EF model with JSON aggregates and inherited set access.</summary>
 /// <example>Register with AddDbContext and WithEntityFrameworkProvider.</example>
-public sealed class ProfilingExampleDbContext(DbContextOptions<ProfilingExampleDbContext> options) : DbContext(options), IProfilingDbContext
+public sealed class ProfilingExampleDbContext(DbContextOptions<ProfilingExampleDbContext> options) : DbContext(options), IProfilingContext
 {
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)

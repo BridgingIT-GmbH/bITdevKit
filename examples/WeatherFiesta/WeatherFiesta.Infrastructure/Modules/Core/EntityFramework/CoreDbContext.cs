@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 
+using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Metrics;
 
 using BridgingIT.DevKit.Infrastructure.EntityFramework.Auditing;
@@ -26,9 +27,35 @@ using BridgingIT.DevKit.Infrastructure.Notifications;
 /// <param name="options">The host-owned Core database options.</param>
 public class CoreDbContext(DbContextOptions<CoreDbContext> options) :
     ModuleDbContextBase(options),
-    IOutboxDomainEventContext, IOrchestrationContext, IJobsContext, IMessagingContext, IQueueingContext, ILoggingContext, IFileStorageContext, IDocumentStoreContext, IBlobStoreContext, IStoragePermalinkRegistryContext, IBroadcastingContext, IAuditingDbContext, IApplicationCachingContext,
-    INotificationOutboxContext, IMetricsDbContext
+    IOutboxDomainEventContext,
+    IOrchestrationContext,
+    IJobsContext,
+    IMessagingContext,
+    IQueueingContext,
+    ILoggingContext,
+    IFileStorageContext,
+    IDocumentStoreContext,
+    IBlobStoreContext,
+    IStoragePermalinkRegistryContext,
+    IBroadcastingContext,
+    IAuditingContext,
+    IApplicationCachingContext,
+    INotificationOutboxContext,
+    IMetricsContext,
+    ISecretsContext
 {
+    /// <summary>Gets the metadata for the Open-Meteo API key and other named secrets.</summary>
+    /// <example><code>var names = context.SecretNames;</code></example>
+    public DbSet<SecretNameEntity> SecretNames => this.Set<SecretNameEntity>();
+
+    /// <summary>Gets the encrypted secret versions retained by the SQL provider.</summary>
+    /// <example><code>var versions = context.SecretVersions;</code></example>
+    public DbSet<SecretVersionEntity> SecretVersions => this.Set<SecretVersionEntity>();
+
+    /// <summary>Gets the provider's key table. It stays empty when using the configured master key.</summary>
+    /// <example><code>var keys = context.SecretEncryptionKeys;</code></example>
+    public DbSet<SecretEncryptionKeyEntity> SecretEncryptionKeys => this.Set<SecretEncryptionKeyEntity>();
+
     /// <summary>Gets the durable metrics measurements and checkpoints.</summary>
     /// <example><code>var records = context.MetricsRecords;</code></example>
     public DbSet<MetricsRecordEntity> MetricsRecords => this.Set<MetricsRecordEntity>();

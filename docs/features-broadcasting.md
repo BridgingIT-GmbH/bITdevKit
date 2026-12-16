@@ -40,7 +40,7 @@ The default in-memory registry and local-only transport support one process. Mul
 - Duplicate ID retention on each receiving node
 - In-memory and Entity Framework registry providers
 - Local-only and HTTP transports
-- Built-in shared-secret or custom HTTP receiver authentication
+- Named HTTP sender credentials and separate receiver checks for a shared secret, bearer token, client certificate, or custom policy
 - Correlation ID propagation
 - Metrics, diagnostics, dashboard integration, and console commands
 
@@ -77,10 +77,6 @@ Do not broadcast large data sets. Publish a small identifier or version and let 
 The in-memory setup works in a worker, console application, test host, or a single web process:
 
 ```csharp
-using BridgingIT.DevKit.Common;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.Services
@@ -160,9 +156,6 @@ The method returns a failed `Result` for invalid input or runtime conditions suc
 Use a shared registry and a transport for more than one process. The Entity Framework provider requires the application `DbContext` to implement `IBroadcastingContext`:
 
 ```csharp
-using BridgingIT.DevKit.Infrastructure.EntityFramework.Broadcasting;
-using Microsoft.EntityFrameworkCore;
-
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
 	: DbContext(options), IBroadcastingContext
 {
@@ -183,7 +176,7 @@ builder.Services
 	.WithEntityFrameworkRegistry<AppDbContext>()
 	.WithHttpTransport(options => options
 		.AdvertisedAddress(builder.Configuration["Broadcasting:AdvertisedAddress"])
-		.SharedSecret(builder.Configuration["Broadcasting:SharedSecret"]))
+		.SharedSecretFromConfiguration(builder.Configuration))
 	.AddHandler<RefreshCatalog, RefreshCatalogHandler>();
 ```
 
@@ -199,13 +192,65 @@ The Entity Framework provider uses `__Broadcasting_NodeRegistrations` and `__Bro
 
 ## HTTP transport security
 
-The receiver route defaults to `/_bdk/api/broadcasting`. Broadcasting applies its own `IBroadcastHttpAuthentication` before reading the request body. The route does not use the host's normal endpoint authorization settings.
+The advertised address identifies one HTTP or HTTPS process. The resolver rejects wildcard hosts and appends the receiver route, which defaults to `/_bdk/api/broadcasting`. When the host supplies no address, the resolver can use a concrete Kestrel address.
 
-`WithHttpTransport()` uses `AllowAllBroadcastHttpAuthentication` unless the host selects another implementation. Configure `.SharedSecret(...)` or `WithHttpAuthentication<TAuthentication>()` when another process can reach the receiver.
+`WithHttpTransport()` accepts anonymous requests by default in both local and hosted development. The receiver runs its own checks before reading the envelope. A failed check returns HTTP 401. The route permits anonymous access at the ASP.NET Core authorization layer, so a host fallback policy alone cannot protect it.
 
-The shared-secret implementation sends the value in `X-Bdk-Broadcast-Key`. Use HTTPS and store the secret outside source control. An empty string is still an explicitly selected shared secret, so validate production configuration before building the host.
+### Use a shared secret
 
-The advertised address must identify one concrete HTTP or HTTPS process. Wildcard hosts such as `0.0.0.0`, `*`, and `+` are rejected. When configuration does not supply an address, the resolver chain can use a reachable Kestrel address.
+The [multi-node setup](#multi-node-setup) reads `Broadcasting:SharedSecret` for each send and receiver check. Supply the same value to every peer through protected configuration. The following alternatives select a different source.
+
+- `SharedSecret(value)` captures a fixed value at registration, even if you read it from configuration.
+- `SharedSecretFromSecret("broadcast-key")` reads a text key through [Secrets](./common-secrets.md). A failed lookup blocks delivery. During rotation, each node accepts only its current value. Different cache lifetimes can cause temporary rejections.
+
+The sender encodes the exact UTF-8 bytes as Base64 in `X-Bdk-Broadcast-Key`. The receiver rejects duplicate or malformed values and compares the decoded bytes in fixed time. By default, `SharedSecret()` and a missing configuration value select an empty secret. A missing or empty header then passes the check. This provides no proof of identity.
+
+On the HTTP transport, `RequireAuthentication()` rejects anonymous peers and blank shared secrets. `RequireHttps()` requires HTTPS in both directions. Approve each peer independently of the registry.
+
+```csharp
+builder.Services.AddBroadcasting()
+	.WithHttpTransport(options => options
+		.RequireAuthentication()
+		.RequireHttps()
+		.WithTrustedOrigin("https://shipping-b.example.com")
+		.SharedSecretFromConfiguration(builder.Configuration));
+```
+
+### Migrate sender and receiver authentication
+
+Replace the former `IBroadcastHttpAuthentication` implementation and `WithHttpAuthentication<TAuthentication>()` call in two steps. Keep the existing registry, advertised address, handlers, and `MapEndpoints()` call.
+
+1. Configure the named [HTTP client](./common-utilities-http-clients.md) for outbound requests. Use an [access token](./common-utilities-access-tokens.md) issued for the broadcast audience. An API read token for another audience cannot authorize a broadcast.
+2. Select a receiver policy on every node that accepts broadcasts. Register the authentication scheme in the host and configure it to validate the issuer, signature, lifetime, and audience. Preserve the original claim names.
+
+In this example, `shipping-token` identifies the sending application `shipping-service` for the `shipping-broadcast` audience. The host has registered the `PeerTokens` bearer scheme. On the other node, change the trusted origin to the address of its peer.
+
+```csharp
+builder.Services.AddHttpClient(HttpBroadcastTransport.ClientName)
+	.Configure(client => client
+		.WithTrustedOrigin("https://shipping-b.example.com")
+		.WithAccessToken("shipping-token"));
+
+builder.Services.AddBroadcasting()
+	.WithHttpTransport(options => options
+		.RequireBearerToken("shipping-broadcast", "shipping-service", "PeerTokens"));
+```
+
+`RequireBearerToken` defaults to the `Bearer` scheme. The same authenticated identity must have the expected `aud` and at least one of `client_id`, `azp`, or `appid`. Every such application claim must match. Configuring the sending client alone leaves the receiver policy unchanged.
+
+For mutual TLS, add `WithClientCertificate("shipping-client")` to the sender and configure the receiving server to request client certificates. On the receiver, `RequireClientCertificate(validate)` takes a `Func<X509Certificate2, bool>` that checks the peer. When you also require a bearer token, both checks must pass.
+
+For custom authorization, call `WithHttpTransport().WithHttpReceiverPolicy<TPolicy>()`. Implement `IBroadcastHttpReceiverPolicy.AuthorizeAsync(HttpContext, CancellationToken)` and return a `ValueTask<Result>`. Use this policy for API keys or Basic authentication. Keep the outbound credentials on the named client.
+
+### Approve peer addresses
+
+Senders with `RequireAuthentication()`, an API key, Basic credentials, bearer token, or client certificate need an approved destination. A trusted origin consists of scheme, host, and effective port. Omit the receiver path.
+
+For dynamic addresses, register an `IBroadcastPeerTrustPolicy` in dependency injection. Its `ApproveAsync(BroadcastNodeRegistration, Uri, CancellationToken)` method checks the resolved destination against a trusted source independent of the registry. A failed result blocks the send. Without an explicit origin list, the policy can approve a peer outside the client's base address.
+
+Once you call `WithTrustedOrigin`, the destination must match the client's base address or one of the listed origins. This restriction also applies to anonymous and shared-secret delivery. A dynamic policy can reject an allowed peer but cannot add another origin.
+
+Broadcast POSTs bypass automatic retries, authentication replays, and chaos rules. A local failure such as denied peer approval or an unavailable credential sets `BroadcastNodeDeliveryResult.IsLocalFailure`. The publisher leaves the peer's consecutive failure count unchanged.
 
 ## Delivery limits
 

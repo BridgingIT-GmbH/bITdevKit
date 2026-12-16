@@ -65,7 +65,7 @@ public static partial class ServiceCollectionExtensions
     /// <example>
     /// <code>
     /// services.AddBroadcasting()
-    ///     .WithHttpTransport(options => options.SharedSecret(configuration["Broadcasting:SharedSecret"]));
+    ///     .WithHttpTransport(options => options.SharedSecretFromConfiguration(configuration));
     /// </code>
     /// </example>
     public static BroadcastingBuilderContext WithHttpTransport(
@@ -75,39 +75,66 @@ public static partial class ServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        var options =
-            context
-                .Services.FirstOrDefault(x => x.ServiceType == typeof(BroadcastingHttpOptions))
-                ?.ImplementationInstance as BroadcastingHttpOptions
-            ?? new BroadcastingHttpOptions();
+        var options = GetHttpOptions(context.Services);
+        var previousKey = options.SharedSecretKey;
         configure?.Invoke(new BroadcastingHttpOptionsBuilder(options));
-        options.AuthenticationType ??= typeof(AllowAllBroadcastHttpAuthentication);
+        if (previousKey != options.SharedSecretKey)
+        {
+            if (previousKey != null)
+            {
+                var previous = context.Services.FirstOrDefault(d =>
+                    d.ImplementationInstance is SecretConsumer { Feature: "Broadcasting", Name: HttpBroadcastTransport.ClientName });
+                if (previous != null)
+                {
+                    context.Services.Remove(previous);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(options.SharedSecretKey))
+            {
+                context.Services.AddSingleton(new SecretConsumer(options.SharedSecretKey, "Broadcasting", HttpBroadcastTransport.ClientName));
+            }
+        }
 
         context.UseTransport(typeof(HttpBroadcastTransport));
-        context.Services.TryAddSingleton(options);
-        context.Services.AddHttpClient(HttpBroadcastTransport.ClientName);
+        var client = context.Services.AddHttpClient(HttpBroadcastTransport.ClientName);
+        if (context.Options.Enabled)
+        {
+            client.Configure(sender =>
+            {
+                if (options.RequireHttps)
+                {
+                    sender.RequireHttps();
+                }
+
+                if (options.RequireAuthentication)
+                {
+                    sender.RequireAuthentication();
+                }
+
+                if (options.SharedSecretEnabled)
+                {
+                    sender.WithBroadcastSharedSecret();
+                }
+
+                foreach (var origin in options.TrustedOrigins)
+                {
+                    sender.WithTrustedOrigin(origin);
+                }
+            });
+        }
+
+        if (options.ReceiverPolicyType != null)
+        {
+            context.Services.TryAddScoped(typeof(IBroadcastHttpReceiverPolicy), options.ReceiverPolicyType);
+        }
+
         context.Services.TryAddSingleton<ConfiguredBroadcastNodeAddressResolver>();
         context.Services.TryAddSingleton<KestrelBroadcastNodeAddressResolver>();
         context.Services.TryAddSingleton<
             IBroadcastNodeAddressResolver,
             BroadcastNodeAddressResolverChain
         >();
-
-        if (options.AuthenticationType == typeof(SharedSecretBroadcastHttpAuthentication))
-        {
-            context.Services.RemoveAll<IBroadcastHttpAuthentication>();
-            context.Services.TryAddSingleton<
-                IBroadcastHttpAuthentication,
-                SharedSecretBroadcastHttpAuthentication
-            >();
-        }
-        else
-        {
-            context.Services.TryAddSingleton<
-                IBroadcastHttpAuthentication,
-                AllowAllBroadcastHttpAuthentication
-            >();
-        }
 
         context.Services.TryAddSingleton<BroadcastingEndpointsOptions>();
         context.Services.AddEndpoints<BroadcastingEndpoints>();
@@ -153,35 +180,27 @@ public static partial class ServiceCollectionExtensions
         return context;
     }
 
-    /// <summary>Selects a custom dedicated HTTP authentication implementation.</summary>
-    /// <typeparam name="TAuthentication">The custom transport authentication implementation.</typeparam>
-    public static BroadcastingBuilderContext WithHttpAuthentication<TAuthentication>(
-        this BroadcastingBuilderContext context
-    )
-        where TAuthentication : class, IBroadcastHttpAuthentication
+    /// <summary>Selects the inbound policy independently of the named outbound HTTP client.</summary>
+    /// <example><code>services.AddBroadcasting().WithHttpTransport().WithHttpReceiverPolicy&lt;OrdersReceiverPolicy&gt;();</code></example>
+    public static BroadcastingBuilderContext WithHttpReceiverPolicy<TPolicy>(this BroadcastingBuilderContext context)
+        where TPolicy : class, IBroadcastHttpReceiverPolicy
     {
         ArgumentNullException.ThrowIfNull(context);
-        var options =
-            context
-                .Services.FirstOrDefault(x => x.ServiceType == typeof(BroadcastingHttpOptions))
-                ?.ImplementationInstance as BroadcastingHttpOptions
-            ?? new BroadcastingHttpOptions();
+        GetHttpOptions(context.Services).SelectReceiverPolicy(typeof(TPolicy));
+        context.Services.TryAddScoped<IBroadcastHttpReceiverPolicy, TPolicy>();
+        return context;
+    }
 
-        if (
-            options.AuthenticationType is not null
-            && options.AuthenticationType != typeof(AllowAllBroadcastHttpAuthentication)
-            && options.AuthenticationType != typeof(TAuthentication)
-        )
+    private static BroadcastingHttpOptions GetHttpOptions(IServiceCollection services)
+    {
+        var existing = services.FirstOrDefault(x => x.ServiceType == typeof(BroadcastingHttpOptions));
+        if (existing?.ImplementationInstance is BroadcastingHttpOptions options)
         {
-            throw new InvalidOperationException(
-                "A different explicit broadcast HTTP authentication is already selected."
-            );
+            return options;
         }
 
-        options.AuthenticationType = typeof(TAuthentication);
-        context.Services.TryAddSingleton(options);
-        context.Services.RemoveAll<IBroadcastHttpAuthentication>();
-        context.Services.TryAddSingleton<IBroadcastHttpAuthentication, TAuthentication>();
-        return context;
+        var created = new BroadcastingHttpOptions();
+        services.AddSingleton(created);
+        return created;
     }
 }

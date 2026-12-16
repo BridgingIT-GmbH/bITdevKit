@@ -64,7 +64,7 @@ Each record and state row charges a conservative 4 KiB for headers and indexes, 
 
 ## EF schema and annotations
 
-`IMetricsDbContext` has exactly two members:
+`IMetricsContext` has exactly two members:
 
 ```csharp
 DbSet<MetricsRecordEntity> MetricsRecords { get; }

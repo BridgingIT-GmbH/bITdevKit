@@ -7,12 +7,13 @@ namespace BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling;
 
 using Microsoft.EntityFrameworkCore;
 
-// Combined maintenance always acquires this row before the operation coordination row.
-// Normal operation publication never locks this row, keeping Runtime controls independent.
-internal static class EntityFrameworkProfilingRuntimeGate
+/// <summary>Serializes runtime profiling maintenance within the current EF Core transaction.</summary>
+/// <remarks>Combined maintenance locks this row before the operation coordination row. Operation writers skip this lock.</remarks>
+/// <example>The runtime store acquires this gate before it checks for an active session and creates one if needed.</example>
+public static class EntityFrameworkProfilingRuntimeGate
 {
     internal static async Task<ProfilingRuntimeGateEntity> AcquireAsync<TContext>(TContext context, CancellationToken cancellationToken)
-        where TContext : DbContext, IProfilingDbContext
+        where TContext : DbContext, IProfilingContext
     {
         if (context.Database.CurrentTransaction is null)
         {

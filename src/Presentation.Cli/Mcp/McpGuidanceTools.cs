@@ -408,6 +408,50 @@ public sealed class McpGuidanceTools
                     "bdk_capabilities_get"
                 ],
                 "Use the modules docs to place registrations in the owning module and verify with bdk_project_summary."),
+            ["module_communication"] = new(
+                "module_communication",
+                "Share data between modules using in-process contract lookups (Pull) and change notifications (Push).",
+                "docs/features-modules.md",
+                [
+                    "Identify the data owner. Use Pull for current data, Push to announce a committed change, or both when a subscriber needs a fresh lookup.",
+                    "Give the owning module a Contracts project with one interface per exposed entity. In Customers.Contracts, group ICustomerContract, the immutable CustomerInfo record and public notifications by entity under MyApp.Contracts.Modules.Customers. Keep domain entities, repositories and queries private.",
+                    "As a team convention, reference another module's contracts only from the consuming Application layer. Orders.Application and Billing.Application reference Customers.Contracts. Their domain models use customer IDs.",
+                    "For Pull, implement ICustomerContract in Customers.Application. Register CustomerContract as scoped in CustomerModule and delegate FindAsync and FindManyAsync to internal queries through IRequester.SendAsync to preserve configured behaviors.",
+                    "Inject ICustomerContract into Orders handlers. Use Result.Map to convert successful values to local models and preserve failures.",
+                    "For Push, derive CustomerChangedNotification from NotificationBase. Call INotifier.PublishAsync only after commit and check the returned IResult. A failed publication cannot undo a committed change. In-process delivery is not durable.",
+                    "Implement NotificationHandlerBase<CustomerChangedNotification> independently in Orders and Billing. Load their Application assemblies before calling AddNotifier().AddHandlers() in the host. Keep Customers independent of subscribers and avoid circular calls or recursive notifications.",
+                    "Use the CustomerInfo snapshot for values at the time of the change. For current values, call FindAsync with the ID and handle a missing customer. An ID alone can identify a deleted customer.",
+                    "For the full examples, search for ICustomerContract with bdk_docs_search. Read docs/features-modules.md with bdk_docs_get and follow its next calls to Appendix B."
+                ],
+                [
+                    "bdk_docs_search",
+                    "bdk_docs_get",
+                    "bdk_project_summary"
+                ],
+                "Identify which module owns the data and when each consumer needs it. Follow Appendix B in Modules to define the contract, then test missing IDs, committed changes and each consumer's reaction.",
+                [
+                    new("Pull the current customer name in Orders through an injected ICustomerContract", """
+                        var result = await customers.FindAsync(request.CustomerId, cancellationToken);
+                        return result.Map(customer => new OrderCustomer(customer.Id, customer.DisplayName));
+                        """),
+                    new("Push the CustomerInfo snapshot from Customers after the transaction commits", """
+                        var publication = await notifier.PublishAsync(
+                            new CustomerChangedNotification(snapshot),
+                            cancellationToken: cancellationToken);
+
+                        if (publication.IsFailure)
+                        {
+                            return Result.Failure(publication.Messages, publication.Errors)
+                                .WithMessage("Customer saved, but notification failed.");
+                        }
+
+                        return Result.Success();
+                        """),
+                    new("Use the snapshot in Billing to render an invoice preview", """
+                        return previews.RenderAsync(
+                            notification.Customer.Id, notification.Customer.PreferredLanguage, cancellationToken);
+                        """)
+                ]),
             ["requester_notifier"] = new(
                 "requester_notifier",
                 "Dispatch application requests and notifications through requester/notifier pipelines.",
@@ -711,6 +755,10 @@ public sealed class McpGuidanceTools
         new("domain", ["domain", "aggregate", "aggregates", "entity", "entities", "value object", "value objects", "typed id", "invariant", "ddd"]),
         new("filtering", ["filter", "filters", "filtering"]),
         new("modules", ["module", "modules", "modular"]),
+        new("module_communication", [
+            "module communication", "communication between modules", "communication across modules", "modules communicate", "module contract", "module contracts",
+            "share data between modules", "share data across modules", "modules share data", "data from another module", "cross-module notifications", "notifications between modules"
+        ]),
         new("requester_notifier", ["requester", "notifier", "mediator", "request pipeline", "notification pipeline"]),
         new("results", ["result", "results", "error handling", "recoverable failure"]),
         new("rules", ["rule", "rules", "business rule", "business rules", "validation"]),

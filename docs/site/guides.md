@@ -18,6 +18,7 @@ These guides explain how to use `bITdevKit` features and apply common applicatio
 | [Where to Put Business Logic](decisions-business-logic.md) | Does the code enforce a domain rule or coordinate an application use case? |
 | [When to Use Domain Events](decisions-domain-events.md) | Should a recorded business change trigger separate reactions after persistence? |
 | [Requester or Notifier](decisions-requester-vs-notifier.md) | Does the caller need one handler's result or want to notify all matching handlers? |
+| [Inter-Module Communication with Contracts](decisions-module-communication.md) | When should a module look up data, subscribe to changes, or do both? |
 | [Queueing or Jobs](decisions-queueing-vs-jobs.md) | Does work need consumer dispatch, scheduling, or both? |
 | [Domain Events or Application Events](decisions-domain-vs-application-events.md) | Does the event originate in an aggregate or an application workflow? |
 | [Change History or Event Sourcing](decisions-change-history-vs-event-sourcing.md) | Do you need an audit trail or events that reconstruct aggregate state? |

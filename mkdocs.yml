@@ -123,6 +123,7 @@ nav:
       - Where to Put Business Logic: decisions-business-logic.md
       - When to Use Domain Events: decisions-domain-events.md
       - Requester or Notifier: decisions-requester-vs-notifier.md
+      - Inter-Module Communication with Contracts: decisions-module-communication.md
       - Queueing or Jobs: decisions-queueing-vs-jobs.md
       - Domain Events or Application Events: decisions-domain-vs-application-events.md
       - Change History or Event Sourcing: decisions-change-history-vs-event-sourcing.md

@@ -463,6 +463,7 @@ The current guidance topics cover the major DevKit feature areas:
 - `domain`
 - `filtering`
 - `modules`
+- `module_communication`
 - `requester_notifier`
 - `results`
 - `rules`
@@ -514,6 +515,26 @@ Additional examples:
   "query": "give me guidance for blob storage uploads and downloads"
 }
 ```
+
+### Inter-module communication guidance
+
+Call `bdk_guidance_get` with `module_communication` to decide when to look up data through a module contract, publish a change through `INotifier` or combine both approaches.
+
+```json
+{
+  "topic": "module_communication"
+}
+```
+
+The same tool accepts a question. This query returns both `modules` and `module_communication` guidance.
+
+```json
+{
+  "query": "How do I share data between modules?"
+}
+```
+
+The examples show how Orders reads customer data and how Customers announces a committed change to Orders and Billing. For the full implementation, see [Appendix B in Modules](features-modules.md#appendix-b-inter-module-communication-using-contracts). Agents can read it offline with `bdk_docs_get` using `source="docs/features-modules.md"`. Follow the returned `next` calls to reach the appendix.
 
 ### Project-owned MCP tools guidance
 

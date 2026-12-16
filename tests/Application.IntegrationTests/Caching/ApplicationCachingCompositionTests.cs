@@ -119,4 +119,23 @@ public sealed class ApplicationCachingCompositionTests
         (await sut.SendAsync(new CacheEntryMetadataQuery(access, "private", "one"))).IsFailure.ShouldBeTrue();
         (await sut.SendAsync(new CacheEntryRemoveCommand(access, "cards", "one"))).IsFailure.ShouldBeTrue();
     }
+
+    /// <summary>A scanned management handler resolves without application caching and reports the missing configuration.</summary>
+    [Fact]
+    public async Task ManagementHandler_WithoutApplicationCaching_ResolvesAndFailsAsUnsupported()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddRequester().AddHandler<CacheCollectionsQuery, IReadOnlyList<CacheCollectionInfo>, CacheManagementHandler>();
+        await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
+        await using var scope = provider.CreateAsyncScope();
+        var sut = scope.ServiceProvider.GetRequiredService<IRequester>();
+        var access = new CacheAccessContext("composition", "host-reader", "headless", CacheAccessActions.Read, null);
+
+        var result = await sut.SendAsync(new CacheCollectionsQuery(access));
+
+        scope.ServiceProvider.GetRequiredService<CacheManagementHandler>().ShouldNotBeNull();
+        result.IsFailure.ShouldBeTrue();
+        result.Errors.OfType<CacheError>().ShouldContain(error => error.Code == CacheErrorCode.Unsupported);
+    }
 }

@@ -24,9 +24,14 @@ public sealed class CacheAccessContextValidator : AbstractValidator<CacheAccessC
 }
 
 /// <summary>Handles the common bounded cache requests used by independent HTTP, Dashboard, Console, and MCP adapters.</summary>
+/// <remarks>
+/// Requester assembly scanning can register this handler in hosts that never call <c>AddApplicationCaching().WithManagementRequests()</c>.
+/// The caching dependencies are therefore optional so construction always succeeds; every request then fails with
+/// <see cref="CacheErrorCode.Unsupported"/> until cache management is configured.
+/// </remarks>
 /// <example><code>var response = await requester.SendAsync(new CacheCollectionsQuery(access));</code></example>
-public sealed class CacheManagementHandler(CacheCatalog catalog, CacheCollectionAccessRegistry registry,
-    IServiceProvider services, TimeProvider time) :
+public sealed class CacheManagementHandler(IServiceProvider services, CacheCatalog catalog = null,
+    CacheCollectionAccessRegistry registry = null, TimeProvider time = null) :
     IRequestHandler<CacheCollectionsQuery, IReadOnlyList<CacheCollectionInfo>>,
     IRequestHandler<CacheEntriesQuery, CacheEntriesPage>,
     IRequestHandler<CacheEntryMetadataQuery, CacheLookup<CacheEntryMetadata>>,
@@ -61,7 +66,7 @@ public sealed class CacheManagementHandler(CacheCatalog catalog, CacheCollection
         var authorized = this.Authorize(request.Access, request.Collection, CacheAccessActions.Read);
         if (authorized.IsFailure) { return Result<CacheEntriesPage>.Failure(authorized); }
 
-        var observedAt = time.GetUtcNow();
+        var observedAt = (time ?? TimeProvider.System).GetUtcNow();
         var cutoff = request.Cutoff ?? observedAt;
         if ((request.Continuation is not null && !request.Cutoff.HasValue) || cutoff > observedAt)
         {
@@ -251,7 +256,13 @@ public sealed class CacheManagementHandler(CacheCatalog catalog, CacheCollection
     private Result Authorize(CacheAccessContext access, string collection, CacheAccessActions action, string key = null,
         bool allowGlobal = false, bool requireKey = false)
     {
-        var authorized = services.GetRequiredService<CacheManagementAccessValidator>().Validate(access, collection, action, allowGlobal);
+        var validator = services.GetService<CacheManagementAccessValidator>();
+        if (catalog is null || registry is null || validator is null)
+        {
+            return Result.Failure(new CacheError(CacheErrorCode.Unsupported, "Application cache management is not configured."));
+        }
+
+        var authorized = validator.Validate(access, collection, action, allowGlobal);
         if (authorized.IsFailure || collection is null) { return authorized; }
 
         try

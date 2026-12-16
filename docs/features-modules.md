@@ -317,3 +317,366 @@ Modules in a monolith contrast with microservices, which are independently deplo
 ### Practical considerations
 
 Choose modules when one deployment and runtime fit the operational requirements but explicit feature boundaries are still useful. Choose separate services when independent deployment, scaling or failure isolation justify the additional network and operational concerns. The Modules feature does not automate a later migration; it provides lifecycle boundaries that can support one.
+
+## Appendix B: Inter-module communication using contracts
+
+### Problem
+
+Customers owns customer information. Orders needs a display name for an order preview. Billing needs the customer's preferred language for an invoice preview. Both modules may need to react when those details change.
+
+If Orders builds a display name from the `Customer` domain entity, renaming a property in Customers can break Orders. Using a Customers repository or `DbContext` ties Orders to how Customers stores and retrieves data. Calling an internal application service forces Customers to preserve that service's interface for external callers.
+
+### Recommended approach
+
+Each module can have one optional `.Contracts` project. It defines the module's public API for other modules in the same application process. The providing module retains exclusive ownership of its data and maintains the contracts for both lookups and change notifications.
+
+Orders and Billing depend explicitly on `Customers.Contracts`. Customers can change its domain model, queries and persistence independently as long as it preserves the contract. These are recommended conventions based on [ADR-0003](./adr/0003-modular-monolith-architecture.md). The Modules feature does not enforce project references.
+
+### Communication scenarios
+
+| Aspect | On-demand data retrieval (Pull) | Change notifications (Push) |
+|---|---|---|
+| Purpose | Read current information | Announce a committed change |
+| Initiator | Consumer, such as Orders | Provider, such as Customers |
+| Communication mechanism | Injected `ICustomerContract` | `INotifier.PublishAsync` |
+| Direction | Consumer calls provider and receives a result | Provider publishes to registered handlers |
+| Number of consumers | One caller per lookup | Zero or more subscribers per notification |
+| Typical use cases | Look up one customer or resolve a set of customer IDs | React to customer creation, changes or deletion |
+
+Use Pull when a handler needs data to answer a query. Use Push when the change itself triggers work. Combine them when a notification tells a consumer which customer changed and the consumer needs the latest details.
+
+### Project structure and dependencies
+
+Expose only the entities and operations that consumers need. Give each exposed entity one contract interface. Keep its data transfer objects (DTOs) and notifications in the same folder.
+
+```text
+Modules/
+  Customers/
+    Customers.Domain/
+    Customers.Application/
+    Customers.Infrastructure/
+    Customers.Presentation/
+    Customers.Contracts/
+      Customers/
+        ICustomerContract.cs
+        CustomerInfo.cs
+        CustomerCreatedNotification.cs
+        CustomerChangedNotification.cs
+        CustomerDeletedNotification.cs
+      Addresses/
+        IAddressContract.cs
+        AddressInfo.cs
+        AddressCreatedNotification.cs
+        AddressChangedNotification.cs
+        AddressDeletedNotification.cs
+
+  Orders/
+    Orders.Domain/
+    Orders.Application/
+    Orders.Infrastructure/
+    Orders.Presentation/
+
+  Billing/
+    Billing.Domain/
+    Billing.Application/
+    Billing.Infrastructure/
+    Billing.Presentation/
+```
+
+Each arrow points to a referenced project. `Orders.Application` and `Billing.Application` reference `Customers.Contracts` without referencing any internal Customers project.
+
+```mermaid
+flowchart LR
+    Orders[Orders.Application] --> Contracts[Customers.Contracts]
+    Billing[Billing.Application] --> Contracts
+    Application[Customers.Application] --> Contracts
+    Presentation[Customers.Presentation] --> Application
+    Presentation --> Contracts
+```
+
+Keep dependencies minimal. In this example, `BridgingIT.DevKit.Common.Utilities` provides `NotificationBase` and references `BridgingIT.DevKit.Common.Results` for `Result<T>`. Keep the Contracts project independent of its module's internal projects and of other modules' Contracts projects.
+
+### Namespace and naming conventions
+
+Use `<Solution>.Contracts.Modules.<ModuleName>` for every contract type in a module. Files in both `Customers/` and `Addresses/` declare `MyApp.Contracts.Modules.Customers`. If Orders and Billing later expose contracts, their namespaces are `MyApp.Contracts.Modules.Orders` and `MyApp.Contracts.Modules.Billing`.
+
+| Artifact | Convention | Example |
+|---|---|---|
+| Contracts project | `<Module>.Contracts` | `Customers.Contracts` |
+| Contract interface | `I<Entity>Contract` | `ICustomerContract` |
+| Contract implementation | `<Entity>Contract` | `CustomerContract` |
+| Data transfer model | `<Entity>Info` | `CustomerInfo` |
+| Created notification | `<Entity>CreatedNotification` | `CustomerCreatedNotification` |
+| Changed notification | `<Entity>ChangedNotification` | `CustomerChangedNotification` |
+| Deleted notification | `<Entity>DeletedNotification` | `CustomerDeletedNotification` |
+
+### Layer dependencies
+
+Allow only the consuming module's Application layer to reference another module's Contracts project. Use architecture tests to check these dependencies.
+
+| Consuming project | Reference to `Customers.Contracts` |
+|---|---|
+| `Orders.Domain` | Not allowed |
+| `Orders.Application` | Allowed |
+| `Orders.Infrastructure` | Not allowed |
+| `Orders.Presentation` | Not allowed |
+| `Orders.Contracts` | Not allowed |
+| `Billing.Application` | Allowed |
+
+Application handlers coordinate calls and map incoming DTOs to local models. For example, an order can store a `CustomerId` and leave `CustomerInfo` out of its domain model. Infrastructure handles local technical concerns. Presentation calls its own Application layer. Each module's public contracts remain self-contained.
+
+On the provider side, `Customers.Application` references `Customers.Contracts` to implement the interfaces. The module's composition root in `Customers.Presentation` can reference its own contracts to register the implementations with dependency injection.
+
+### Scenario 1 - On-demand data retrieval (Pull)
+
+#### Define the public contract
+
+In `Customers.Contracts`, define the immutable snapshot and the operations available to consumers.
+
+```csharp
+namespace MyApp.Contracts.Modules.Customers;
+
+public sealed record CustomerInfo(Guid Id, string DisplayName, string PreferredLanguage);
+
+public interface ICustomerContract
+{
+    Task<Result<CustomerInfo>> FindAsync(
+        Guid id,
+        CancellationToken cancellationToken = default);
+
+    Task<Result<IReadOnlyList<CustomerInfo>>> FindManyAsync(
+        IReadOnlyCollection<Guid> ids,
+        CancellationToken cancellationToken = default);
+}
+```
+
+Define how the contract handles missing IDs. In this example, `FindAsync` returns `Result<CustomerInfo>.Failure<NotFoundError>()` for an unknown ID. `FindManyAsync` returns each matching customer once and omits unknown IDs. Match results by `Id` regardless of their order.
+
+#### Implement and register the contract
+
+In `Customers.Application`, implement `CustomerContract` as a thin facade over two internal [queries](./features-application-commands-queries.md). The queries derive from `RequestBase<CustomerInfo>` and `RequestBase<IReadOnlyList<CustomerInfo>>`. Their handlers project customer data into `CustomerInfo`.
+
+```csharp
+namespace MyApp.Application.Modules.Customers;
+
+public sealed class CustomerContract(IRequester requester) : ICustomerContract
+{
+    public Task<Result<CustomerInfo>> FindAsync(
+        Guid id,
+        CancellationToken cancellationToken = default) =>
+        requester.SendAsync(
+            new CustomerInfoFindOneQuery(id), cancellationToken: cancellationToken);
+
+    public Task<Result<IReadOnlyList<CustomerInfo>>> FindManyAsync(
+        IReadOnlyCollection<Guid> ids,
+        CancellationToken cancellationToken = default) =>
+        requester.SendAsync(
+            new CustomerInfoFindManyQuery(ids), cancellationToken: cancellationToken);
+}
+```
+
+Keep both queries and handlers in `Customers.Application`. Calling `IRequester.SendAsync` runs each query through the [configured Requester pipeline](./features-requester-notifier.md), including any applicable validation and module scope behaviors.
+
+Add the scoped registration to [`CustomerModule.Register`](#module-definition-and-setup) before it returns the service collection. Configure [handler discovery](#register-the-handlers) in the host.
+
+```csharp
+services.AddScoped<ICustomerContract, CustomerContract>();
+```
+
+#### Retrieve customer information in Orders
+
+Inject `ICustomerContract` into the Orders query handler. The handler returns an Orders model that contains only the fields the preview needs.
+
+```csharp
+namespace MyApp.Application.Modules.Orders;
+
+public sealed record OrderCustomer(Guid Id, string DisplayName);
+
+public sealed class OrderCustomerQuery(Guid customerId) : RequestBase<OrderCustomer>
+{
+    public Guid CustomerId { get; } = customerId;
+}
+
+public sealed class OrderCustomerQueryHandler(ICustomerContract customers)
+    : RequestHandlerBase<OrderCustomerQuery, OrderCustomer>
+{
+    protected override async Task<Result<OrderCustomer>> HandleAsync(
+        OrderCustomerQuery request, SendOptions options, CancellationToken cancellationToken)
+    {
+        var result = await customers.FindAsync(request.CustomerId, cancellationToken);
+        return result.Map(customer => new OrderCustomer(customer.Id, customer.DisplayName));
+    }
+}
+```
+
+[`Map`](./features-results.md) transforms only a successful value. On failure it preserves the messages and errors, including `NotFoundError`, without reading `Value`.
+
+For a list of orders, an Orders handler can return a `Result<Dictionary<Guid, string>>` keyed by customer ID.
+
+```csharp
+var result = await customers.FindManyAsync(customerIds, cancellationToken);
+return result.Map(matches => matches.ToDictionary(c => c.Id, c => c.DisplayName));
+```
+
+Dependency injection resolves `ICustomerContract` to `CustomerContract` in the current scope.
+
+```mermaid
+sequenceDiagram
+    participant O as Orders handler
+    participant C as CustomerContract
+    participant R as IRequester
+    participant H as Customers query handler
+    O->>C: ICustomerContract.FindAsync(id)
+    C->>R: SendAsync(query)
+    R->>H: HandleAsync through pipeline
+    H-->>R: Result<CustomerInfo>
+    R-->>C: Result<CustomerInfo>
+    C-->>O: Result<CustomerInfo>
+```
+
+### Scenario 2 - Change notifications (Push)
+
+Customers uses `INotifier` to announce what changed without knowing which modules subscribe. Each module decides whether to register a handler, how to react and whether to retrieve more information. See [Application Events](./features-application-events.md) for the underlying notification model.
+
+#### Notification payloads
+
+Define a separate type for each change alongside `ICustomerContract` and `CustomerInfo` in `Customers.Contracts`.
+
+```csharp
+namespace MyApp.Contracts.Modules.Customers;
+
+public sealed class CustomerCreatedNotification(CustomerInfo customer) : NotificationBase
+{
+    public CustomerInfo Customer { get; } = customer;
+}
+
+public sealed class CustomerChangedNotification(CustomerInfo customer) : NotificationBase
+{
+    public CustomerInfo Customer { get; } = customer;
+}
+
+public sealed class CustomerDeletedNotification(Guid customerId) : NotificationBase
+{
+    public Guid CustomerId { get; } = customerId;
+}
+```
+
+An ID alone identifies the affected customer, even after deletion. A complete `CustomerInfo` snapshot lets handlers use the values at the time of creation or change without another lookup. If only selected fields matter, include just those fields and the ID. Never expose a domain entity or persistence model in the payload.
+
+#### Publish after the commit
+
+In `Customers.Application`, inject `INotifier` into the service that commits the change. This excerpt starts after a successful save within an explicit transaction. The service has prepared a `CustomerInfo` snapshot for that change.
+
+```csharp
+await transaction.CommitAsync(cancellationToken);
+
+var publication = await notifier.PublishAsync(
+    new CustomerChangedNotification(snapshot),
+    cancellationToken: cancellationToken);
+
+if (publication.IsFailure)
+{
+    return Result.Failure(publication.Messages, publication.Errors)
+        .WithMessage("Customer saved, but notification failed.");
+}
+
+return Result.Success();
+```
+
+If a Requester pipeline behavior owns the transaction, publish after that behavior has committed. The wrapped handler finishes before the commit.
+
+Check the `IResult` returned by `PublishAsync`. A notification failure does not roll back the committed customer change. In-process notifications have no durable delivery guarantee.
+
+#### Handle the same notification in Orders and Billing
+
+Orders displays the new name on order previews. Billing renders invoice previews in the customer's preferred language. Each module registers its own preview service. Both service methods return `Task<Result>`, so each handler can pass its outcome directly to Notifier.
+
+```csharp
+namespace MyApp.Application.Modules.Orders;
+
+public sealed class OrderPreviewHandler(IOrderPreviews previews)
+    : NotificationHandlerBase<CustomerChangedNotification>
+{
+    protected override Task<Result> HandleAsync(
+        CustomerChangedNotification notification,
+        PublishOptions options,
+        CancellationToken cancellationToken) =>
+        previews.ShowCustomerNameAsync(
+            notification.Customer.Id, notification.Customer.DisplayName, cancellationToken);
+}
+```
+
+```csharp
+namespace MyApp.Application.Modules.Billing;
+
+public sealed class InvoicePreviewHandler(IInvoicePreviews previews)
+    : NotificationHandlerBase<CustomerChangedNotification>
+{
+    protected override Task<Result> HandleAsync(
+        CustomerChangedNotification notification,
+        PublishOptions options,
+        CancellationToken cancellationToken) =>
+        previews.RenderAsync(
+            notification.Customer.Id, notification.Customer.PreferredLanguage, cancellationToken);
+}
+```
+
+#### Register the handlers
+
+`AddHandlers()` scans loaded assemblies. Load the Application assemblies for all three modules before discovery. Configure each dispatcher once in the host and keep any behaviors already configured on its builder.
+
+```csharp
+services.AddRequester().AddHandlers();
+services.AddNotifier().AddHandlers();
+```
+
+Customers publishes once. Orders and Billing each handle the same notification.
+
+```mermaid
+sequenceDiagram
+    participant C as Customers
+    participant N as INotifier
+    participant O as Orders handler
+    participant B as Billing handler
+    C->>C: Save and commit customer change
+    C->>N: PublishAsync(CustomerChangedNotification)
+    N->>O: HandleAsync
+    O->>O: Show customer name
+    O-->>N: Result.Success()
+    N->>B: HandleAsync
+    B->>B: Render invoice preview
+    B-->>N: Result.Success()
+    N-->>C: IResult
+```
+
+### Combining both scenarios
+
+Suppose Customers publishes only the customer ID for a change. In this version of the contract, `CustomerChangedNotification` exposes `Guid CustomerId` in place of the snapshot.
+
+1. Customers updates and commits the customer information.
+2. Customers publishes `CustomerChangedNotification` with the ID.
+3. Orders receives the notification and calls `customers.FindAsync(notification.CustomerId, cancellationToken)` through `ICustomerContract`.
+4. Billing decides independently whether it needs a lookup or can act on the ID alone.
+
+A lookup returns the latest available information. Another change or deletion may have occurred since publication. With the snapshot contract shown above, Orders can use `notification.Customer` directly when it needs the name at the time of the change.
+
+### Contract boundaries
+
+| Include in the Contracts project | Keep internal to the relevant module |
+|---|---|
+| Public contract interfaces | Implementation classes, repositories and `DbContext` types |
+| Immutable DTOs and public enumerations | Domain entities, aggregates and persistence-specific types |
+| Query parameters and response models | Internal commands, queries, handlers and `IQueryable` expressions |
+| Public notification types | Internal domain events and notification handlers |
+
+An aggregate raises a [domain event](./features-domain-events.md) within its own module. The Application layer chooses which committed changes to announce to other modules through public notifications. This keeps other modules independent of the aggregate and its event types.
+
+### Best practices for module contracts
+
+- Assign each data set to one module. Reference its entities by ID and keep each domain model independent.
+- Keep contracts small and stable. Expose one interface per entity and only the operations and fields consumers need.
+- Group files by entity and use the same module namespace and naming conventions throughout the Contracts project.
+- Restrict cross-module references to the consuming Application layer. Check the dependency matrix with architecture tests.
+- Route lookups through the provider's `IRequester` pipeline. Avoid circular calls such as `Orders -> Customers -> Orders`.
+- Publish only committed changes. Keep payloads focused and immutable, and let each subscriber choose its reaction.
+- Prevent recursive notification chains. A handler must not trigger the same notification again, directly or through another module.

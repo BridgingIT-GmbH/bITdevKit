@@ -2,6 +2,19 @@
 
 This changelog includes unreleased changes on `main` and the full tagged release history from the `main` branch.
 
+## [10.0.137] - 2026-12-16
+
+- Added **Caching:** Enhanced CacheManagementHandler to support optional dependencies with validation and test coverage
+- Added **Metrics:** Durable node-aware metrics system with historical storage usage snapshots, on-demand collection, and dashboard filters for analysis
+- Added **Domain modeling:** Smart enumerations, improved value object serialization, and purchasing domain examples
+- Added **ActiveEntity:** Query and bulk APIs; LiteDB audit soft delete support; EF persistence fixes; generated ID support
+- Added **Notifications:** Email templating foundation with resolver-backed and fallback content support
+- Added **Encryption:** AES-GCM notification encryption with aligned key rotation across notifications, blobs, and documents
+- Added **Storage:** In-process typed blob uploads with payload markers and simplified API
+- Changed **Notifications (BREAKING):** Unified typed outbox and delivery modernization with hosted worker, queued SMTP, operator dashboard controls, and new delivery patterns. Configure `AddNotifications` and initialize the fresh shared outbox schema before switching from the email-only pipeline.
+- Changed **Encryption (BREAKING):** Notification encryption and storage key rotation alignment across all encrypted resources
+- Improved **Storage:** Compacted EF lookup indexes for better query performance
+
 ## [10.0.136] - 2026-12-01
 
 - Added server-side blob payload codecs through `WithPayloadType<T, TRepresentation>()` and `IBlobPayloadRepresentation<T>`. HTTP uploads select a registered type with `payloadType`, and read, permalink, and dashboard downloads return its decoded representation. Typed payloads require a finite `MaxBlobSize` and enforce limits on request, encoded, and decoded bytes.

@@ -13,6 +13,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command that shows weather forecast for a specific city.
 /// </summary>
+/// <example><code>var command = new CityForecastConsoleCommand { CityName = "Berlin" };</code></example>
 public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the city name to look up.</summary>
@@ -31,6 +32,7 @@ public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
     public CityForecastConsoleCommand() : base("forecast", "Get weather forecast for a city", "city-forecast", "cf") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         var cityResult = await City.FindAllAsync(
@@ -57,7 +59,7 @@ public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
             console.MarkupLine($"[yellow]Multiple cities match '{Markup.Escape(this.CityName)}'. Please be more specific:[/]");
             foreach (var c in cities)
             {
-                console.MarkupLine($"  • {Markup.Escape(c.Name)}, {Markup.Escape(c.Country)} ({Markup.Escape(c.CountryCode)})");
+                console.MarkupLine($"  • {Markup.Escape(c.Name)}, {Markup.Escape(c.CountryCode.Name)} ({Markup.Escape(c.CountryCode.Value)})");
             }
 
             return;
@@ -83,7 +85,7 @@ public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
             return;
         }
 
-        console.MarkupLine($"[bold blue]Forecast for {Markup.Escape(city.Name)}, {Markup.Escape(city.Country)}[/]\n");
+        console.MarkupLine($"[bold blue]Forecast for {Markup.Escape(city.Name)}, {Markup.Escape(city.CountryCode.Name)}[/]\n");
 
         var table = new Table().Border(TableBorder.Rounded);
         table.AddColumn("Date");
@@ -104,8 +106,8 @@ public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
             table.AddRow(
                 f.ForecastDate.ToString("ddd MMM dd"),
                 Markup.Escape(weatherDesc),
-                $"{f.TemperatureMin}–{f.TemperatureMax}°C",
-                $"{f.ApparentTemperatureMin}–{f.ApparentTemperatureMax}°C",
+                $"{f.TemperatureMin.Celsius}–{f.TemperatureMax.Celsius}°C",
+                $"{f.ApparentTemperatureMin.Celsius}–{f.ApparentTemperatureMax.Celsius}°C",
                 $"{f.PrecipitationSum}mm ({f.PrecipitationProbabilityMax}%)",
                 $"{f.WindSpeedMax} km/h",
                 f.UvIndexMax.ToString("F1"),
@@ -139,12 +141,12 @@ public class CityForecastConsoleCommand : AppGroupConsoleCommandBase
                 {
                     hourlyTable.AddRow(
                         $"{h.Hour:D2}",
-                        $"{h.Temperature}°",
-                        $"{h.ApparentTemperature}°",
+                        $"{h.Temperature.Celsius}°",
+                        $"{h.ApparentTemperature.Celsius}°",
                         h.WeatherCode.ToString(),
                         $"{h.WindSpeed}",
                         $"{h.WindGusts}",
-                        $"{h.RelativeHumidity}%",
+                        $"{h.RelativeHumidity.Value:G29}%",
                         $"{h.PrecipitationProbability}%");
                 }
 

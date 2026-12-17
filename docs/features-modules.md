@@ -1,4 +1,3 @@
-
 <img class="bdk-doc-icon" src="assets/features/modules.svg" width="32" height="32" alt="" align="right">
 
 # Modules
@@ -12,6 +11,8 @@
 The `Modules` feature in bITdevKit supports modular monoliths: applications organized into feature modules within one host and repository. A module owns service registration, can contribute middleware and, for web modules, can map endpoints. Teams can use those lifecycle boundaries to keep business logic, data access and presentation code grouped by domain.
 
 The feature also provides configuration binding, module enablement and request-context resolution. Modules can use other bITdevKit components, including Requester, Notifier and repositories, through normal dependency injection.
+
+Modules running in the same host process can use [module contracts](#appendix-b-inter-module-communication-using-contracts) to look up data on demand (Pull) or announce changes (Push).
 
 ### Background
 
@@ -320,6 +321,8 @@ Choose modules when one deployment and runtime fit the operational requirements 
 
 ## Appendix B: Inter-module communication using contracts
 
+Module contracts support **in-process communication in a modular monolith**. The provider and its consumers must run in the same application host and process. Referencing the same `.Contracts` assembly in separate hosts shares only the type definitions.
+
 ### Problem
 
 Customers owns customer information. Orders needs a display name for an order preview. Billing needs the customer's preferred language for an invoice preview. Both modules may need to react when those details change.
@@ -328,26 +331,56 @@ If Orders builds a display name from the `Customer` domain entity, renaming a pr
 
 ### Recommended approach
 
-Each module can have one optional `.Contracts` project. It defines the module's public API for other modules in the same application process. The providing module retains exclusive ownership of its data and maintains the contracts for both lookups and change notifications.
+Each module can have one optional `.Contracts` project. It defines the module's public API for other modules. The providing module retains exclusive ownership of its data and maintains the contracts for lookups, notifications, broker messages and queued work.
 
 Orders and Billing depend explicitly on `Customers.Contracts`. Customers can change its domain model, queries and persistence independently as long as it preserves the contract. These are recommended conventions based on [ADR-0003](./adr/0003-modular-monolith-architecture.md). The Modules feature does not enforce project references.
 
 ### Communication scenarios
 
-| Aspect | On-demand data retrieval (Pull) | Change notifications (Push) |
-|---|---|---|
-| Purpose | Read current information | Announce a committed change |
-| Initiator | Consumer, such as Orders | Provider, such as Customers |
-| Communication mechanism | Injected `ICustomerContract` | `INotifier.PublishAsync` |
-| Direction | Consumer calls provider and receives a result | Provider publishes to registered handlers |
-| Number of consumers | One caller per lookup | Zero or more subscribers per notification |
-| Typical use cases | Look up one customer or resolve a set of customer IDs | React to customer creation, changes or deletion |
+For Pull, the host resolves `ICustomerContract` to `CustomerContract` in `Customers.Application`. For Push, choose how many modules need to react. Notifier and Messaging can reach several handlers. Queueing assigns the work to one handler. Customers defines all four public contracts in `Customers.Contracts`.
 
-Use Pull when a handler needs data to answer a query. Use Push when the change itself triggers work. Combine them when a notification tells a consumer which customer changed and the consumer needs the latest details.
+```mermaid
+flowchart TB
+    accTitle: Pull and Push in the same application process
+    subgraph pull["Pull on demand"]
+        direction LR
+        Orders[Orders.Application] -->|"ICustomerContract.FindAsync(id)<br/>defined in Customers.Contracts"| Customers[Customers.Application]
+        Customers -.->|"Result#lt;CustomerInfo#gt;"| Orders
+    end
+    subgraph push["Push via Notifier"]
+        direction LR
+        Publisher[Customers.Application] -->|"CustomerChangedNotification<br/>defined in Customers.Contracts"| INotifier
+        INotifier --> OrdersHandler[Orders handler]
+        INotifier --> BillingHandler[Billing handler]
+    end
+    subgraph messages["Push via the shared message broker"]
+        direction LR
+        Producer[Customers.Application] -->|"CustomerChangedMessage<br/>defined in Customers.Contracts"| IMessageBroker
+        IMessageBroker --> OrdersSubscriber[Orders subscriber]
+        IMessageBroker --> BillingSubscriber[Billing subscriber]
+    end
+    subgraph queue["Push via the shared queue broker"]
+        direction LR
+        Enqueuer[Customers.Application] -->|"CustomerLanguageChangedQueueMessage<br/>defined in Customers.Contracts"| IQueueBroker
+        IQueueBroker --> BillingWorker[Billing queue handler]
+    end
+    pull ~~~ push ~~~ messages ~~~ queue
+```
+
+| Aspect | [Data retrieval (Pull)](#scenario-1-on-demand-data-retrieval-pull) | [Change notifications (Push)](#scenario-2-change-notifications-push) | [Change messages (Push)](#scenario-3-change-messages-push) | [Queued work (Push)](#scenario-4-queued-work-push) |
+|---|---|---|---|---|
+| Purpose | Read current data | Announce a change | Publish a change | Queue one reaction |
+| Initiator | Orders | Customers | Customers | Customers |
+| Mechanism | `ICustomerContract` | `INotifier.PublishAsync` | `IMessageBroker.Publish` | `IQueueBroker.Enqueue` |
+| Direction | Caller to provider and back | Provider to handlers | Provider through broker to subscribers | Provider through queue to worker |
+| Consumers | One caller | Zero or more handlers | Zero or more subscribers | One logical handler per type |
+| Typical use | Resolve customer IDs | Check a publication result | Reach Orders and Billing through subscriptions | Render an invoice preview in Billing |
+
+Use Pull when a handler needs current data. Use Push when a committed change triggers work. Choose Notifier for its `IResult` or deferred publication support. Choose Messaging for independent broker subscriptions. Choose Queueing when one handler owns the work and the producer can continue after enqueueing it.
 
 ### Project structure and dependencies
 
-Expose only the entities and operations that consumers need. Give each exposed entity one contract interface. Keep its data transfer objects (DTOs) and notifications in the same folder.
+Expose only the entities and operations that consumers need. Start with one contract interface per exposed entity. Keep its data transfer objects (DTOs), notifications and messages in the same folder.
 
 ```text
 Modules/
@@ -363,6 +396,8 @@ Modules/
         CustomerCreatedNotification.cs
         CustomerChangedNotification.cs
         CustomerDeletedNotification.cs
+        CustomerChangedMessage.cs
+        CustomerLanguageChangedQueueMessage.cs
       Addresses/
         IAddressContract.cs
         AddressInfo.cs
@@ -394,7 +429,7 @@ flowchart LR
     Presentation --> Contracts
 ```
 
-Keep dependencies minimal. In this example, `BridgingIT.DevKit.Common.Utilities` provides `NotificationBase` and references `BridgingIT.DevKit.Common.Results` for `Result<T>`. Keep the Contracts project independent of its module's internal projects and of other modules' Contracts projects.
+Keep the Contracts project independent of its module's internal projects and of other modules' Contracts projects. Reference only the packages needed by the public types. In this example, `BridgingIT.DevKit.Common.Utilities` provides `NotificationBase` and references `BridgingIT.DevKit.Common.Results` for `Result<T>`. The message examples use `MessageBase` from `BridgingIT.DevKit.Application.Messaging` and `QueueMessageBase` from `BridgingIT.DevKit.Application.Queueing`.
 
 ### Namespace and naming conventions
 
@@ -409,6 +444,8 @@ Use `<Solution>.Contracts.Modules.<ModuleName>` for every contract type in a mod
 | Created notification | `<Entity>CreatedNotification` | `CustomerCreatedNotification` |
 | Changed notification | `<Entity>ChangedNotification` | `CustomerChangedNotification` |
 | Deleted notification | `<Entity>DeletedNotification` | `CustomerDeletedNotification` |
+| Change message | `<Entity>ChangedMessage` | `CustomerChangedMessage` |
+| Queue message | `<Entity><Change>QueueMessage` | `CustomerLanguageChangedQueueMessage` |
 
 ### Layer dependencies
 
@@ -429,6 +466,17 @@ On the provider side, `Customers.Application` references `Customers.Contracts` t
 
 ### Scenario 1 - On-demand data retrieval (Pull)
 
+Orders calls `FindAsync` for one order preview or `FindManyAsync` for a list of orders. Its handlers map each `CustomerInfo` to the local `OrderCustomer` model. Customers implements `ICustomerContract` and keeps both queries inside `Customers.Application`.
+
+```mermaid
+flowchart TB
+    accTitle: Orders calls the interface that Customers implements
+    Orders["Orders.Application<br/>Order query handlers"] -->|map CustomerInfo to| Local[OrderCustomer]
+    Orders -->|"FindAsync(id)<br/>FindManyAsync(ids)"| Contract["Customers.Contracts<br/>ICustomerContract"]
+    Customers["Customers.Application<br/>CustomerContract"] -.->|implements| Contract
+    Customers -->|via IRequester| Queries["CustomerInfoFindOneQuery<br/>CustomerInfoFindManyQuery"]
+```
+
 #### Define the public contract
 
 In `Customers.Contracts`, define the immutable snapshot and the operations available to consumers.
@@ -438,7 +486,7 @@ namespace MyApp.Contracts.Modules.Customers;
 
 public sealed record CustomerInfo(Guid Id, string DisplayName, string PreferredLanguage);
 
-public interface ICustomerContract
+public interface ICustomerContract : IModuleContract
 {
     Task<Result<CustomerInfo>> FindAsync(
         Guid id,
@@ -477,11 +525,42 @@ public sealed class CustomerContract(IRequester requester) : ICustomerContract
 
 Keep both queries and handlers in `Customers.Application`. Calling `IRequester.SendAsync` runs each query through the [configured Requester pipeline](./features-requester-notifier.md), including any applicable validation and module scope behaviors.
 
-Add the scoped registration to [`CustomerModule.Register`](#module-definition-and-setup) before it returns the service collection. Configure [handler discovery](#register-the-handlers) in the host.
+#### Register the module once
+
+Existing `AddScoped<ICustomerContract, CustomerContract>()` registrations can stay manual. To include a provider in discovery, mark its public Pull interfaces with `IModuleContract` and replace those individual registrations in [`CustomerModule.Register`](#module-definition-and-setup) with one call.
 
 ```csharp
-services.AddScoped<ICustomerContract, CustomerContract>();
+services.AddModuleContracts<ICustomerContract, CustomerContract>(this);
 ```
+
+The first type identifies the Contracts assembly. The second identifies the Application assembly. These references load both assemblies regardless of their names. Adding an interface, notification or message to these assemblies requires no change to the provider's registration.
+
+For markers supplied as `Type` values, pass an ordered pair or a collection of exactly two types. Choose one form per provider.
+
+```csharp
+services.AddModuleContracts([typeof(ICustomerContract), typeof(CustomerContract)]);
+```
+
+Inside `IModule.Register`, DevKit uses the module being registered as the owner when you omit it. Outside that call, pass the registered module instance explicitly, for example `services.AddModuleContracts(contractsMarker, applicationMarker, customerModule)`. The same ownership rule applies to all three forms.
+
+- Each public, closed interface derived from `IModuleContract` needs exactly one concrete implementation in the selected Application assembly. Discovery registers it as scoped. Missing or ambiguous implementations and conflicting ownership fail registration.
+- Each public, concrete, closed class implementing `INotification`, `IMessage` or `IQueueMessage` in the Contracts assembly appears as a Push contract. A Push-only module can use any of these types as its first marker and a local Application type as its second. Configure [Notifier handlers](#register-the-handlers), [message subscriptions](#subscribe-on-the-hosts-shared-broker) and [queue subscriptions](#subscribe-one-queue-handler) separately.
+- Keep ordinary DI semantics. For example, a test host can call `services.Replace(ServiceDescriptor.Scoped<ICustomerContract, TestCustomerContract>())` after module registration. The registry describes the discovered implementation. A direct call through DI has no automatic enablement check. Requester applies its configured module scope behavior to the provider query.
+
+For the two standard operations, the following declarations can replace the explicit interface and facade above. A narrow, custom interface can inherit `IModuleContract` directly. Use one interface per entity by default and split it when consumers need distinct APIs.
+
+```csharp
+public interface ICustomerContract : ILookupContract<Guid, CustomerInfo> { }
+
+public sealed class CustomerContract(IRequester requester)
+    : LookupContractBase<Guid, CustomerInfo>(requester,
+        id => new CustomerInfoFindOneQuery(id),
+        ids => new CustomerInfoFindManyQuery(ids)), ICustomerContract;
+```
+
+The base class forwards the IDs and cancellation token to project-owned queries. The handlers define the results. A useful convention is an empty success for an empty batch or no matches, with each matching ID returned once in any order. The helper also forwards empty batches and duplicate IDs unchanged.
+
+Customers can also read order numbers through `Orders.Contracts`. Add that reference to `Customers.Application`. Both Contracts projects stay independent, so each Application can consume the other's public API without a project cycle. Answer each lookup locally to avoid a call back into the initiating lookup.
 
 #### Retrieve customer information in Orders
 
@@ -538,9 +617,20 @@ sequenceDiagram
 
 Customers uses `INotifier` to announce what changed without knowing which modules subscribe. Each module decides whether to register a handler, how to react and whether to retrieve more information. See [Application Events](./features-application-events.md) for the underlying notification model.
 
+```mermaid
+flowchart TB
+    accTitle: Orders and Billing use different fields from the same customer snapshot
+    Publisher[Customers.Application] -->|publishes after commit| Notifier[INotifier]
+    Publisher -.->|wraps CustomerInfo in| Notice["Customers.Contracts<br/>CustomerChangedNotification"]
+    Notifier --> Orders["Orders.Application<br/>OrderPreviewHandler"]
+    Notifier --> Billing["Billing.Application<br/>InvoicePreviewHandler"]
+    Orders -->|uses DisplayName| Name[Show customer name]
+    Billing -->|uses PreferredLanguage| Language[Render invoice preview]
+```
+
 #### Notification payloads
 
-Define a separate type for each change alongside `ICustomerContract` and `CustomerInfo` in `Customers.Contracts`.
+Define a separate type for each change alongside `ICustomerContract` and `CustomerInfo` in `Customers.Contracts`. Use a general change notification when subscribers can react to any update. If they only need one distinct fact, a more specific type such as `CustomerBillingAddressChangedNotification` can carry just that information.
 
 ```csharp
 namespace MyApp.Contracts.Modules.Customers;
@@ -583,7 +673,19 @@ if (publication.IsFailure)
 return Result.Success();
 ```
 
-If a Requester pipeline behavior owns the transaction, publish after that behavior has committed. The wrapped handler finishes before the commit.
+When [the EF Core Requester behavior](./features-requester-notifier.md#publishing-after-commit) owns the transaction, the handler finishes before commit. Inside that handler, schedule the snapshot after saving and propagate a failed scheduling result.
+
+```csharp
+var scheduled = await notifier.PublishAfterCommitAsync(
+    new CustomerChangedNotification(snapshot),
+    cancellationToken: cancellationToken);
+
+return scheduled.IsSuccess
+    ? Result.Success()
+    : Result.Failure(scheduled.Messages, scheduled.Errors);
+```
+
+A successful result accepts the snapshot for publication after commit. A rollback discards it. A missing or externally owned transaction returns a failure. The behavior logs post-commit publication failures and preserves the successful request result.
 
 Check the `IResult` returned by `PublishAsync`. A notification failure does not roll back the committed customer change. In-process notifications have no durable delivery guarantee.
 
@@ -626,9 +728,15 @@ public sealed class InvoicePreviewHandler(IInvoicePreviews previews)
 `AddHandlers()` scans loaded assemblies. Load the Application assemblies for all three modules before discovery. Configure each dispatcher once in the host and keep any behaviors already configured on its builder.
 
 ```csharp
-services.AddRequester().AddHandlers();
-services.AddNotifier().AddHandlers();
+services.AddRequester().AddHandlers()
+    .WithBehavior(typeof(ModuleScopeBehavior<,>));
+services.AddNotifier().AddHandlers()
+    .WithBehavior(typeof(ModuleScopeNotificationHandlerBehavior<,>));
 ```
+
+The optional subscriber behavior uses the handler's module for logging and enablement. When you register subscribers through `AddHandler` or `AddHandlers`, Notifier checks each module before constructing its handler. If Billing is disabled, Notifier skips its constructor and delivers the notification to Orders.
+
+Handlers with unknown ownership run normally. If a factory hides the handler type or DI must resolve the full collection to include open generic subscribers, the behavior checks enablement after construction.
 
 Customers publishes once. Orders and Billing each handle the same notification.
 
@@ -649,16 +757,198 @@ sequenceDiagram
     N-->>C: IResult
 ```
 
-### Combining both scenarios
+### Scenario 3 - Change messages (Push)
 
-Suppose Customers publishes only the customer ID for a change. In this version of the contract, `CustomerChangedNotification` exposes `Guid CustomerId` in place of the snapshot.
+Customers can announce the same change through [Messaging](./features-messaging.md). The application host configures **one shared `IMessageBroker`**. Customers publishes once. Orders and Billing each own a handler and subscribe to the message through the host's messaging builder. Customers has no reference to either handler.
+
+```mermaid
+flowchart TB
+    accTitle: One host broker routes a customer change to two subscribers
+    Publisher[Customers.Application] -.->|wraps CustomerInfo in| Message["Customers.Contracts<br/>CustomerChangedMessage"]
+    Publisher -->|publishes after commit| Broker["IMessageBroker<br/>shared by the host"]
+    Broker -->|subscription| Orders["Orders.Application<br/>OrderPreviewMessageHandler"]
+    Broker -->|subscription| Billing["Billing.Application<br/>InvoicePreviewMessageHandler"]
+```
+
+#### Define the message in Customers.Contracts
+
+Place `CustomerChangedMessage` beside `CustomerInfo`. Derive it from `MessageBase` and expose the immutable snapshot. The existing `AddModuleContracts` call discovers the message even if no module subscribes.
+
+```csharp
+namespace MyApp.Contracts.Modules.Customers;
+
+public sealed class CustomerChangedMessage(CustomerInfo customer) : MessageBase
+{
+    public CustomerInfo Customer { get; } = customer;
+}
+```
+
+#### Handle the message in Orders and Billing
+
+Each consumer implements `IMessageHandler<CustomerChangedMessage>`. Its `Handle` method returns `Task`. The preview services from Scenario 2 return `Task<Result>`, so the handlers use `ThrowIfFailed()` to report a failed operation to the messaging pipeline.
+
+```csharp
+namespace MyApp.Application.Modules.Orders;
+
+public sealed class OrderPreviewMessageHandler(IOrderPreviews previews)
+    : IMessageHandler<CustomerChangedMessage>
+{
+    public Task Handle(CustomerChangedMessage message, CancellationToken cancellationToken) =>
+        previews.ShowCustomerNameAsync(
+            message.Customer.Id, message.Customer.DisplayName, cancellationToken).ThrowIfFailed();
+}
+```
+
+```csharp
+namespace MyApp.Application.Modules.Billing;
+
+public sealed class InvoicePreviewMessageHandler(IInvoicePreviews previews)
+    : IMessageHandler<CustomerChangedMessage>
+{
+    public Task Handle(CustomerChangedMessage message, CancellationToken cancellationToken) =>
+        previews.RenderAsync(
+            message.Customer.Id, message.Customer.PreferredLanguage, cancellationToken).ThrowIfFailed();
+}
+```
+
+#### Subscribe on the host's shared broker
+
+Configure Messaging once in the application host. `AddMessaging` scans for handler classes. Each `WithSubscription` pairs a message with a handler that should receive it. If the host already configures a broker, add the two subscriptions to its existing builder and keep its broker selection and behaviors.
+
+```csharp
+builder.Services.AddMessaging(builder.Configuration)
+    .WithSubscription<CustomerChangedMessage, OrderPreviewMessageHandler>()
+    .WithSubscription<CustomerChangedMessage, InvoicePreviewMessageHandler>()
+    .WithInProcessBroker();
+```
+
+To keep references to `Customers.Contracts` inside the consuming Application projects, each project can wrap its `WithSubscription` call in a [registration method](./features-messaging.md#subscribe-a-handler) that accepts the shared `MessagingBuilderContext`.
+
+#### Publish the message after commit
+
+Inject `IMessageBroker` into the Customers application service that owns the transaction. Once it has saved the change and prepared the snapshot, commit before publishing.
+
+```csharp
+await transaction.CommitAsync(cancellationToken);
+await broker.Publish(new CustomerChangedMessage(snapshot), cancellationToken);
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Customers.Application
+    participant M as Shared IMessageBroker
+    participant O as Orders handler
+    participant B as Billing handler
+    C->>C: Save and commit customer change
+    C->>M: Publish(CustomerChangedMessage)
+    M->>O: Handle(message, cancellationToken)
+    O->>O: Show customer name
+    M->>B: Handle(message, cancellationToken)
+    B->>B: Render invoice preview
+    M-->>C: Publish task completes
+```
+
+The in-process broker shown here waits for processing and keeps no durable copy. `Publish` returns a `Task` without individual handler results. Other [broker implementations](./features-messaging.md#di-setup) can process messages later.
+
+Commit and publication are separate operations. A failure between them can leave the change committed with no message sent. `PublishAfterCommitAsync` applies only to Notifier. If a Requester behavior owns the transaction, the handler runs before commit, so publish from code that observes the successful commit.
+
+### Scenario 4 - Queued work (Push)
+
+Suppose only Billing needs to render an invoice preview when a customer changes their preferred language. Customers can enqueue the change through the host's shared [Queueing](./features-queueing.md) broker. Billing owns the handler. Customers can continue without waiting for the preview.
+
+```mermaid
+flowchart TB
+    accTitle: One Billing handler processes a public queue message from Customers
+    Customers[Customers.Application] -.->|creates| Message["Customers.Contracts<br/>CustomerLanguageChangedQueueMessage"]
+    Customers -->|enqueues after commit| Broker["IQueueBroker<br/>shared by the host"]
+    Broker -->|one subscription| Billing["Billing.Application<br/>InvoicePreviewQueueHandler"]
+```
+
+#### Define the queue message
+
+Place the public type beside `CustomerInfo` in `Customers.Contracts`. Include only the values Billing needs. The existing `AddModuleContracts` call discovers the type even before a handler subscribes. Keep queue messages used only within Customers private to that module.
+
+```csharp
+namespace MyApp.Contracts.Modules.Customers;
+
+public sealed class CustomerLanguageChangedQueueMessage(Guid customerId, string preferredLanguage)
+    : QueueMessageBase
+{
+    public Guid CustomerId { get; } = customerId;
+
+    public string PreferredLanguage { get; } = preferredLanguage;
+}
+```
+
+#### Subscribe one queue handler
+
+Implement `IQueueMessageHandler<TMessage>` in `Billing.Application`. As in Scenario 3, `ThrowIfFailed()` lets the broker observe a failed preview operation.
+
+```csharp
+namespace MyApp.Application.Modules.Billing;
+
+public sealed class InvoicePreviewQueueHandler(IInvoicePreviews previews)
+    : IQueueMessageHandler<CustomerLanguageChangedQueueMessage>
+{
+    public Task Handle(CustomerLanguageChangedQueueMessage message, CancellationToken cancellationToken) =>
+        previews.RenderAsync(
+            message.CustomerId, message.PreferredLanguage, cancellationToken).ThrowIfFailed();
+}
+```
+
+Configure the queue broker once in the application host. If the host already uses Queueing, add the subscription to its existing builder. Billing can wrap the subscription in an Application registration method to keep the reference to `Customers.Contracts` there.
+
+```csharp
+builder.Services.AddQueueing(builder.Configuration)
+    .WithSubscription<CustomerLanguageChangedQueueMessage, InvoicePreviewQueueHandler>()
+    .WithInProcessBroker();
+```
+
+Use a unique short queue message name across the host. The broker matches names without regard to case and rejects a second handler for the same key. Several workers can process different items. If Orders and Billing each need a copy of the change, use Scenario 2 or 3.
+
+#### Enqueue after commit
+
+Inject `IQueueBroker` into the Customers service that owns the transaction. Prepare the snapshot, commit the change and enqueue the item.
+
+```csharp
+await transaction.CommitAsync(cancellationToken);
+await queueBroker.Enqueue(
+    new CustomerLanguageChangedQueueMessage(snapshot.Id, snapshot.PreferredLanguage),
+    cancellationToken);
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Customers.Application
+    participant Q as Shared IQueueBroker
+    participant B as Billing queue handler
+    C->>C: Save and commit preferred language
+    C->>Q: Enqueue(CustomerLanguageChangedQueueMessage)
+    Q-->>C: Item accepted
+    Q->>B: Handle(message, cancellationToken)
+    B->>B: Render invoice preview
+```
+
+Completion of `Enqueue` does not confirm that Billing rendered the preview. Commit and enqueue are separate operations. If enqueue fails, the customer change remains committed. The [in-process queue](./features-queueing.md#in-process-semantics) loses pending items on restart. Make repeated processing safe because a retry can run the handler again.
+
+### Combining Pull and Push
+
+Suppose Customers publishes only the customer ID for a change. In this version of the contract, `CustomerChangedNotification` or `CustomerChangedMessage` exposes `Guid CustomerId` in place of the snapshot.
 
 1. Customers updates and commits the customer information.
-2. Customers publishes `CustomerChangedNotification` with the ID.
-3. Orders receives the notification and calls `customers.FindAsync(notification.CustomerId, cancellationToken)` through `ICustomerContract`.
+2. Customers publishes the ID through the chosen Push mechanism.
+3. The Orders handler calls `customers.FindAsync(customerId, cancellationToken)` through `ICustomerContract`.
 4. Billing decides independently whether it needs a lookup or can act on the ID alone.
 
-A lookup returns the latest available information. Another change or deletion may have occurred since publication. With the snapshot contract shown above, Orders can use `notification.Customer` directly when it needs the name at the time of the change.
+A lookup returns the latest available information. Another change or deletion may have occurred since publication. With the snapshot contracts above, Orders can use `notification.Customer` or `message.Customer` directly when it needs the name at the time of the change.
+
+A queued item may wait before Billing handles it. Use `message.PreferredLanguage` for the language at the time of the change. To render with the latest language, call `FindAsync(message.CustomerId, cancellationToken)` and handle a missing customer.
+
+### Inspect registered dependencies
+
+Read `IModuleRegistry.Contracts` or open [Modules in the dashboard](./features-presentation-dashboard.md#modules). Select `ICustomerContract` to see which registered types inject it. The **Push** filter distinguishes **Push · Notification**, **Push · Message** and **Push · Queue**. For broker consumers, discovery reads the host's `WithSubscription` declarations. Scanning a handler class alone does not subscribe it. [Queueing Overview](./features-queueing.md#dashboard-guide) also lists subscriptions outside module contracts.
+
+The registry shows direct dependencies, including disabled modules. It excludes runtime subscription changes and cannot infer lookups hidden behind a factory, a service locator or an intermediate service. Unresolved consumers appear under **Unknown module**.
 
 ### Contract boundaries
 
@@ -667,16 +957,17 @@ A lookup returns the latest available information. Another change or deletion ma
 | Public contract interfaces | Implementation classes, repositories and `DbContext` types |
 | Immutable DTOs and public enumerations | Domain entities, aggregates and persistence-specific types |
 | Query parameters and response models | Internal commands, queries, handlers and `IQueryable` expressions |
-| Public notification types | Internal domain events and notification handlers |
+| Public notifications, broker messages and queue messages | Internal domain events and all handler implementations |
 
-An aggregate raises a [domain event](./features-domain-events.md) within its own module. The Application layer chooses which committed changes to announce to other modules through public notifications. This keeps other modules independent of the aggregate and its event types.
+An aggregate raises a [domain event](./features-domain-events.md) within its own module. The Application layer chooses which committed changes to announce to other modules through public notifications or messages. This keeps other modules independent of the aggregate and its event types.
 
 ### Best practices for module contracts
 
 - Assign each data set to one module. Reference its entities by ID and keep each domain model independent.
-- Keep contracts small and stable. Expose one interface per entity and only the operations and fields consumers need.
+- Keep contracts small and stable. Start with one interface per entity and expose only the operations and fields consumers need.
 - Group files by entity and use the same module namespace and naming conventions throughout the Contracts project.
 - Restrict cross-module references to the consuming Application layer. Check the dependency matrix with architecture tests.
 - Route lookups through the provider's `IRequester` pipeline. Avoid circular calls such as `Orders -> Customers -> Orders`.
 - Publish only committed changes. Keep payloads focused and immutable, and let each subscriber choose its reaction.
-- Prevent recursive notification chains. A handler must not trigger the same notification again, directly or through another module.
+- Share each configured broker across the host. Register one queue handler per queue message type. Use Notifier or Messaging for multiple independent reactions.
+- Prevent recursive publication. A handler must not trigger the same notification or message again, directly or through another module.

@@ -15,7 +15,7 @@ The requirements define scope, data, failure behavior, dependencies, and accepta
 
 Developers and coding agents must be able to start multiple development hosts without interrupting another checkout or changing its data. Windows and Linux are required. The initial SQL Server adapter uses the existing database service and credential sources. Core host isolation does not require a database provider.
 
-This specification defines a default-on DevKit capability for applications built with the kit. It supports developers and coding agents running independent application instances from linked worktrees. The repository's two web development applications (dofiesta/weatherfiesta) are the first adopters, not the boundary of the public feature. The fictional applications TaskHarbor and ForecastHub illustrate consumer applications throughout this specification.
+DevKit enables worktree isolation by default so developers and coding agents can run independent application instances from linked worktrees. This specification uses two fictional applications, TaskHarbor and ForecastHub, to illustrate the behavior.
 
 The public capability must be reusable without copying sample startup code, referencing a sample project, or using a repository-specific launcher. Existing applications do not acquire worktree behavior merely by updating DevKit packages.
 

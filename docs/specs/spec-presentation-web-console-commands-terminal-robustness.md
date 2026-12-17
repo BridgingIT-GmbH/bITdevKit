@@ -188,7 +188,7 @@ The example is behavioral, not a required method shape.
 
 ### Acceptance Criteria
 
-1. **QF-1:** Given WeatherFiesta is running in Development on Linux with an
+1. **QF-1:** Given a DevKit host is running in Development on Linux with an
    interactive terminal, when the prompt is waiting and background services
    emit logs, then those services and log calls continue without requiring a
    keypress.

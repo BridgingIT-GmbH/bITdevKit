@@ -5,12 +5,14 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Application;
 
+using BridgingIT.DevKit.Domain.Model;
 using Microsoft.Data.SqlClient;
 
 /// <summary>
 /// Direct query handler tests using IRequester.SendAsync with SQL Server EF Core.
 /// Tests the full pipeline (validation, retry, timeout) without HTTP.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~ApplicationQueryTests</code></example>
 [Trait("Category", "Integration")]
 [Collection(WeatherFiestaSqlServerCollection.Name)]
 public class ApplicationQueryTests : IAsyncLifetime
@@ -81,10 +83,24 @@ public class ApplicationQueryTests : IAsyncLifetime
     // CityWeatherQuery
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Maps stored current, daily and hourly readings to numeric Celsius values.</summary>
+    /// <example><code>await tests.CityWeatherQuery_WhenSubscribed_ReturnsSuccess();</code></example>
     [Fact]
     public async Task CityWeatherQuery_WhenSubscribed_ReturnsSuccess()
     {
-        // Arrange — seeded with London subscription
+        // Arrange
+        using var scope = this.testHost.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var forecast = await dbContext.WeatherForecasts.SingleAsync();
+        forecast.HourlyForecasts.Add(new HourlyForecast
+        {
+            Hour = 6,
+            Temperature = Temperature.FromCelsius(12.3456789012).ThrowIfFailed().Value,
+            ApparentTemperature = Temperature.FromCelsius(9.987654321).ThrowIfFailed().Value,
+            RelativeHumidity = Percentage.FromPercent(73.125m).ThrowIfFailed().Value,
+            CloudCover = Percentage.FromPercent(27.5m).ThrowIfFailed().Value
+        });
+        await dbContext.SaveChangesAsync();
 
         // Act
         var result = await this.requester.SendAsync(
@@ -96,7 +112,20 @@ public class ApplicationQueryTests : IAsyncLifetime
         result.Value.ForecastPeriod.ShouldNotBeNullOrWhiteSpace();
         result.Value.CurrentWeather.LastUpdatedText.ShouldNotBeNullOrWhiteSpace();
         result.Value.Forecasts.ShouldNotBeEmpty();
-        result.Value.Forecasts[0].DaylightPeriod.ShouldNotBeNullOrWhiteSpace();
+        result.Value.CurrentWeather.Temperature.ShouldBe(16);
+        result.Value.CurrentWeather.Humidity.ShouldBe(82.25m);
+        result.Value.CurrentWeather.CloudCover.ShouldBe(90.5m);
+        result.Value.CurrentWeather.ApparentTemperature.ShouldBe(14);
+        var day = result.Value.Forecasts[0];
+        day.TemperatureMax.ShouldBe(17);
+        day.TemperatureMin.ShouldBe(11);
+        day.ApparentTemperatureMax.ShouldBe(15);
+        day.ApparentTemperatureMin.ShouldBe(9);
+        day.HourlyForecasts.Single().Temperature.ShouldBe(12.3456789012);
+        day.HourlyForecasts.Single().ApparentTemperature.ShouldBe(9.987654321);
+        day.HourlyForecasts.Single().RelativeHumidity.ShouldBe(73.125m);
+        day.HourlyForecasts.Single().CloudCover.ShouldBe(27.5m);
+        day.DaylightPeriod.ShouldNotBeNullOrWhiteSpace();
         result.Value.Forecasts[0].DaylightDurationText.ShouldNotBeNullOrWhiteSpace();
     }
 
@@ -198,7 +227,7 @@ public class ApplicationQueryTests : IAsyncLifetime
         await this.testHost.ResetDatabaseAsync();
         // Delete the seeded subscription directly from DB
         using var scope = this.testHost.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subs = db.UserSubscriptions.Where(s => s.UserId == TestData.TestUserId).ToList();
         db.UserSubscriptions.RemoveRange(subs);
         await db.SaveChangesAsync();
@@ -227,7 +256,7 @@ public class ApplicationQueryTests : IAsyncLifetime
         result.Value.Plan.ShouldBe("Basic");
 
         using var scope = this.testHost.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subscriptions = dbContext.UserSubscriptions.Where(s => s.UserId == TestData.TestUserId).ToList();
         subscriptions.Count.ShouldBe(1);
         subscriptions.Single().AuditState.IsDeleted().ShouldBeFalse();
@@ -331,6 +360,8 @@ public class ApplicationQueryTests : IAsyncLifetime
     // CitySuggestionQuery
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Checks the suggestions returned for a matching city.</summary>
+    /// <example><code>await tests.CitySuggestionQuery_WhenResultsFound_ReturnsSuccess();</code></example>
     [Fact]
     public async Task CitySuggestionQuery_WhenResultsFound_ReturnsSuccess()
     {
@@ -344,7 +375,7 @@ public class ApplicationQueryTests : IAsyncLifetime
                     new()
                     {
                         Name = "London", Country = "United Kingdom", CountryCode = "GB",
-                        Latitude = 51.5m, Longitude = -0.1m,
+                        Latitude = 51.5, Longitude = -0.1,
                         TimeZone = "Europe/London", ExternalId = 2643743
                     }
                 ]
@@ -383,17 +414,24 @@ public class ApplicationQueryTests : IAsyncLifetime
     // CityAlertsQuery
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Only heat alerts carry the Celsius reading that triggered the alert.</summary>
+    /// <example><code>await tests.CityAlertsQuery_HeatAndWind_MapsOptionalTemperature();</code></example>
     [Fact]
-    public async Task CityAlertsQuery_ReturnsSuccess()
+    public async Task CityAlertsQuery_HeatAndWind_MapsOptionalTemperature()
     {
-        // Arrange
+        using var scope = this.testHost.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var weather = await dbContext.CurrentWeathers.SingleAsync();
+        weather.Temperature = Temperature.FromCelsius(40.0123456789).ThrowIfFailed().Value;
+        weather.WindSpeed = 85m;
+        await dbContext.SaveChangesAsync();
 
-        // Act
         var result = await this.requester.SendAsync(new CityAlertsQuery());
 
-        // Assert
         result.IsSuccess.ShouldBeTrue();
-        result.Value.ShouldNotBeNull();
+        var alerts = result.Value.Single().Alerts;
+        alerts.Single(a => a.Type == AlertType.ExtremeHeat.Value).Temperature.ShouldBe(40.0123456789);
+        alerts.Single(a => a.Type == AlertType.SevereWind.Value).Temperature.ShouldBeNull();
     }
 
     // ──────────────────────────────────────────────────────────────────────────────
@@ -436,6 +474,8 @@ public class ApplicationQueryTests : IAsyncLifetime
         result.IsFailure.ShouldBeTrue();
     }
 
+    /// <summary>Checks that the export includes the display name for the city's country code.</summary>
+    /// <example><code>await tests.CityExportQuery_WhenPlanAllowsExport_ReturnsSuccess();</code></example>
     [Fact]
     public async Task CityExportQuery_WhenPlanAllowsExport_ReturnsSuccess()
     {
@@ -449,7 +489,7 @@ public class ApplicationQueryTests : IAsyncLifetime
         // Assert
         result.IsSuccess.ShouldBeTrue();
         result.Value.ShouldNotBeNull();
-        result.Value.CsvContent.ShouldNotBeNullOrEmpty();
+        result.Value.CsvContent.ShouldContain("\"London\",\"United Kingdom\",16,14,82.25,51,");
     }
 
     [Fact]
@@ -467,7 +507,7 @@ public class ApplicationQueryTests : IAsyncLifetime
         result.IsSuccess.ShouldBeTrue();
 
         using var scope = this.testHost.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subscriptions = dbContext.UserSubscriptions.Where(s => s.UserId == TestData.TestUserId).ToList();
         subscriptions.Count.ShouldBe(1);
         subscriptions.Single().AuditState.IsDeleted().ShouldBeFalse();
@@ -555,7 +595,7 @@ public class ApplicationQueryTests : IAsyncLifetime
     private async Task SetSubscriptionPlanAsync(SubscriptionPlan plan)
     {
         using var scope = this.testHost.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subscription = dbContext.UserSubscriptions.Single(s => s.UserId == TestData.TestUserId);
         var billingCycle = plan == SubscriptionPlan.Free
             ? SubscriptionBillingCycle.Never
@@ -568,7 +608,7 @@ public class ApplicationQueryTests : IAsyncLifetime
     private async Task SoftDeleteSubscriptionAsync()
     {
         using var scope = this.testHost.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subscription = dbContext.UserSubscriptions.Single(s => s.UserId == TestData.TestUserId);
         subscription.AuditState.SetDeleted("test", "soft-delete subscription");
         await dbContext.SaveChangesAsync();
@@ -590,10 +630,10 @@ public class ApplicationQueryTests : IAsyncLifetime
             var forecast = WeatherForecast.Create(londonId);
             forecast.ForecastDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(i));
             forecast.DayWeatherCode = 0;
-            forecast.TemperatureMax = 20m + i;
-            forecast.TemperatureMin = 12m + i;
-            forecast.ApparentTemperatureMax = 18m + i;
-            forecast.ApparentTemperatureMin = 10m + i;
+            forecast.TemperatureMax = Temperature.FromCelsius(20 + i).ThrowIfFailed().Value;
+            forecast.TemperatureMin = Temperature.FromCelsius(12 + i).ThrowIfFailed().Value;
+            forecast.ApparentTemperatureMax = Temperature.FromCelsius(18 + i).ThrowIfFailed().Value;
+            forecast.ApparentTemperatureMin = Temperature.FromCelsius(10 + i).ThrowIfFailed().Value;
             forecast.PrecipitationSum = 0m;
             forecast.PrecipitationProbabilityMax = 10;
             forecast.WindSpeedMax = 15m;

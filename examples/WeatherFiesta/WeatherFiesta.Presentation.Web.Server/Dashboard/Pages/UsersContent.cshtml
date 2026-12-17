@@ -1,0 +1,123 @@
+@using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Subscriptions
+@using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure
+@using Microsoft.AspNetCore.Antiforgery
+@using Microsoft.Extensions.DependencyInjection
+@inherits DashboardContentSlice
+
+@{
+    var services = HttpContext.RequestServices;
+    if (services.GetService<IDatabaseReadyService>()?.IsReady(nameof(CoreDbContext)) == false)
+    {
+        <div class="alert alert-info py-2" role="status">The database is starting. Refresh to load users.</div>
+        return;
+    }
+
+    var requester = services.GetRequiredService<IRequester>();
+    var profiles = await requester.SendAsync(new AdminUserProfilesQuery(), cancellationToken: HttpContext.RequestAborted);
+    var subscriptions = await requester.SendAsync(new AdminUserSubscriptionsQuery(), cancellationToken: HttpContext.RequestAborted);
+    if (profiles.IsFailure || subscriptions.IsFailure)
+    {
+        <div class="alert alert-danger py-2" role="alert">Could not load users and plans. Refresh to try again.</div>
+        return;
+    }
+
+    var users = profiles.Value.ToDictionary(p => p.UserId, StringComparer.OrdinalIgnoreCase);
+    var plans = subscriptions.Value.ToDictionary(s => s.UserId, StringComparer.OrdinalIgnoreCase);
+    var search = HttpContext.Request.Query["search"].ToString().Trim();
+    var plan = HttpContext.Request.Query["plan"].ToString();
+    var status = HttpContext.Request.Query["status"].ToString();
+    var rows = users.Keys.Union(plans.Keys, StringComparer.OrdinalIgnoreCase)
+        .Select(id => new { Id = id, Profile = users.GetValueOrDefault(id), Subscription = plans.GetValueOrDefault(id) })
+        .Where(row => (plan.Length == 0 || row.Subscription?.Plan == plan)
+            && (status.Length == 0 || row.Subscription?.Status == status)
+            && (row.Id.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || row.Profile?.Name?.Contains(search, StringComparison.OrdinalIgnoreCase) == true
+                || row.Profile?.Email?.Contains(search, StringComparison.OrdinalIgnoreCase) == true))
+        .OrderBy(row => row.Profile?.Name ?? row.Id, StringComparer.OrdinalIgnoreCase)
+        .ThenBy(row => row.Id)
+        .ToList();
+    var tokens = (AntiforgeryTokenSet)HttpContext.Items[typeof(AntiforgeryTokenSet)];
+}
+
+<div class="card" data-token="@tokens.RequestToken" data-header="@tokens.HeaderName">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+        <h2 class="h6 mb-0">Users <span class="badge">@rows.Count</span></h2>
+        <span class="small text-muted ms-auto">@rows.Count(row => row.Subscription?.IsActive == true) with active access</span>
+    </div>
+    @if (rows.Count == 0)
+    {
+        <div class="card-body text-muted small">@(users.Count + plans.Count == 0 ? "No users or subscriptions yet." : "No users match these filters.")</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">User</th>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Billing</th>
+                        <th scope="col">Ends (UTC)</th>
+                        <th scope="col" class="text-end pe-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var row in rows)
+                {
+                    var profile = row.Profile;
+                    var sub = row.Subscription;
+                    <tr data-id="@row.Id" data-name="@profile?.Name" data-email="@profile?.Email"
+                        data-plan="@sub?.Plan" data-status="@sub?.Status" data-cycle="@sub?.BillingCycle"
+                        data-start="@(sub?.StartDate.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture))"
+                        data-end="@(sub?.EndDate?.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture))">
+                        <td class="ps-3 text-break">
+                            <div class="fw-semibold">@(profile?.Name ?? "No profile")</div>
+                            @if (profile is not null)
+                            {
+                                <div class="small">@profile.Email</div>
+                            }
+                            <div class="small text-muted font-monospace">@row.Id</div>
+                        </td>
+                        @if (sub is null)
+                        {
+                            <td colspan="4" class="text-muted small">No subscription</td>
+                        }
+                        else
+                        {
+                            <td>
+                                <div class="fw-semibold">@sub.Plan</div>
+                                <div class="small text-muted text-nowrap">@(sub.MaxCities < 0 ? "Unlimited cities" : $"{sub.MaxCities} cities") · @sub.MaxForecastDays days</div>
+                            </td>
+                            <td>
+                                <span class="badge @(sub.IsActive ? "text-bg-success" : "text-bg-secondary")">@sub.Status</span>
+                                @if (!sub.IsActive && sub.Status == "Active")
+                                {
+                                    <div class="small text-muted">Outside plan dates</div>
+                                }
+                            </td>
+                            <td>@sub.BillingCycle</td>
+                            <td class="text-nowrap">@(sub.EndDate?.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) ?? "—")</td>
+                        }
+                        <td class="text-end pe-3 text-nowrap">
+                            @if (sub is not null)
+                            {
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-action="subscription">Edit plan</button>
+                            }
+                            @if (profile is not null)
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="profile" title="Edit profile" aria-label="Edit profile for @profile.Name">
+                                    <i class="bi bi-person-gear" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm" data-action="delete" title="Delete profile" aria-label="Delete profile for @profile.Name">
+                                    <i class="bi bi-trash" aria-hidden="true"></i>
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

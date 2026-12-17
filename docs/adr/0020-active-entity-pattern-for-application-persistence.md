@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-bITdevKit applications need a persistence style for command/query handlers, jobs, startup tasks, and examples. ADR-0004 documents repository abstractions with decorator behaviors. Several newer examples, including WeatherFiesta, use `ActiveEntity<TEntity, TId>` instead, where domain entities expose persistence operations such as `FindAllAsync`, `InsertAsync`, `UpdateAsync`, `UpsertAsync`, `DeleteAsync`, and `ExistsAsync`.
+bITdevKit applications need a persistence style for command/query handlers, jobs, startup tasks, and examples. ADR-0004 documents repository abstractions with decorator behaviors. Modules that use `ActiveEntity<TEntity, TId>` expose persistence operations on domain entities, including `FindAllAsync`, `InsertAsync`, `UpdateAsync`, `UpsertAsync`, `DeleteAsync`, and `ExistsAsync`.
 
 This choice affects architecture because Application handlers no longer inject `IGenericRepository<TEntity>`. Instead, entities resolve configured persistence providers through the ActiveEntity runtime registrations made in the outer composition root.
 
@@ -21,7 +21,7 @@ Risks must be explicit because ActiveEntity can look like a classic Active Recor
 
 ## Decision
 
-Prefer the bITdevKit **ActiveEntity pattern** for application persistence in modules that opt into it, including WeatherFiesta.
+Prefer the bITdevKit **ActiveEntity pattern** for application persistence in modules that opt into it.
 
 Application code may call ActiveEntity persistence methods directly:
 

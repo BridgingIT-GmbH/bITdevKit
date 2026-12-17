@@ -8,9 +8,13 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.Mcp;
 using System.Text.Json;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 
+/// <summary>Checks weather diagnostics returned by the Core module MCP handler.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~CoreModuleMcpHandlerTests</code></example>
 [UnitTest("WeatherFiesta")]
 public class CoreModuleMcpHandlerTests
 {
+    /// <summary>Checks the weather diagnostic returned for a city name.</summary>
+    /// <example><code>await tests.HandleAsync_WhenInspectCityUsesName_ReturnsCityWeatherDiagnostic();</code></example>
     [Fact]
     public async Task HandleAsync_WhenInspectCityUsesName_ReturnsCityWeatherDiagnostic()
     {
@@ -25,8 +29,8 @@ public class CoreModuleMcpHandlerTests
                     Country = "Germany",
                     CountryCode = "DE",
                     TimeZone = "Europe/Berlin",
-                    Latitude = 52.52m,
-                    Longitude = 13.405m,
+                    Latitude = 52.52,
+                    Longitude = 13.405,
                     ExternalId = 2950159,
                     SubscriptionCount = 2
                 }
@@ -34,7 +38,7 @@ public class CoreModuleMcpHandlerTests
             WeatherResult = Result<CurrentWeatherModel>.Success(new CurrentWeatherModel
             {
                 CityId = "4a6b2d63-95c3-4f20-89df-a4dd642ba7d1",
-                Temperature = 21.5m,
+                Temperature = 21.5,
                 WeatherDescription = "Clear sky"
             })
         };

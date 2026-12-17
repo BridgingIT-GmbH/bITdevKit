@@ -13,6 +13,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command that shows current weather for a specific city.
 /// </summary>
+/// <example><code>var command = new CityCurrentConsoleCommand { CityName = "Berlin" };</code></example>
 public class CityCurrentConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the city name to look up.</summary>
@@ -27,6 +28,7 @@ public class CityCurrentConsoleCommand : AppGroupConsoleCommandBase
     public CityCurrentConsoleCommand() : base("current", "Get current weather for a city", "city-current", "cc") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         var cityResult = await City.FindAllAsync(
@@ -53,7 +55,7 @@ public class CityCurrentConsoleCommand : AppGroupConsoleCommandBase
             console.MarkupLine($"[yellow]Multiple cities match '{Markup.Escape(this.CityName)}'. Please be more specific:[/]");
             foreach (var c in cities)
             {
-                console.MarkupLine($"  • {Markup.Escape(c.Name)}, {Markup.Escape(c.Country)} ({Markup.Escape(c.CountryCode)})");
+                console.MarkupLine($"  • {Markup.Escape(c.Name)}, {Markup.Escape(c.CountryCode.Name)} ({Markup.Escape(c.CountryCode.Value)})");
             }
 
             return;
@@ -71,13 +73,13 @@ public class CityCurrentConsoleCommand : AppGroupConsoleCommandBase
         var weather = weatherResult.Value.First();
         var condition = Enumeration.GetAll<WeatherConditionCode>().FirstOrDefault(c => c.Id == weather.WeatherCode);
 
-        var panel = new Panel($"[bold]{Markup.Escape(city.Name)}, {Markup.Escape(city.Country)}[/]\n\n" +
-            $"  [bold]Temperature:[/]     {weather.Temperature}°C (feels {weather.ApparentTemperature}°C)\n" +
+        var panel = new Panel($"[bold]{Markup.Escape(city.Name)}, {Markup.Escape(city.CountryCode.Name)}[/]\n\n" +
+            $"  [bold]Temperature:[/]     {weather.Temperature.Celsius}°C (feels {weather.ApparentTemperature.Celsius}°C)\n" +
             $"  [bold]Conditions:[/]      {condition?.Value ?? weather.WeatherCode.ToString()}\n" +
-            $"  [bold]Humidity:[/]        {weather.Humidity}%\n" +
+            $"  [bold]Humidity:[/]        {weather.Humidity.Value:G29}%\n" +
             $"  [bold]Wind:[/]            {weather.WindSpeed} km/h from {weather.WindDirection}° (gusts {weather.WindGusts} km/h)\n" +
             $"  [bold]Pressure:[/]        {weather.Pressure} hPa\n" +
-            $"  [bold]Cloud Cover:[/]     {weather.CloudCover}%\n" +
+            $"  [bold]Cloud Cover:[/]     {weather.CloudCover.Value:G29}%\n" +
             $"  [bold]Precipitation:[/]   {weather.Precipitation} mm\n" +
             $"  [bold]Retrieved:[/]       {weather.RetrievedAt:yyyy-MM-dd HH:mm} UTC")
         {

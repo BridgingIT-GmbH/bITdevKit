@@ -174,7 +174,6 @@ Content-Type: application/json
 
 {
   "name": "Berlin",
-  "country": "Germany",
   "countryCode": "DE",
   "latitude": 52.52,
   "longitude": 13.405,
@@ -189,7 +188,6 @@ Content-Type: application/json
 
 {
   "name": "Berlin",
-  "country": "Germany",
   "countryCode": "DE",
   "latitude": 52.52,
   "longitude": 13.405,
@@ -256,3 +254,51 @@ Content-Type: application/json
 
 ### Health Check
 GET {{baseUrl}}/healthz
+
+### Module communication — start with the Login request above for the administrator
+
+### Sign in as the seeded Free user with four saved cities
+# @name memberLogin
+POST {{baseUrl}}/_bdk/api/identity/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password
+&client_id=weatherfiesta-api
+&username=han.solo@starwars.com
+&password=starwars
+&scope=openid profile email roles
+
+### Read the current plan and capture the seeded user ID
+# @name memberPlan
+GET {{baseUrl}}/api/core/users/subscription
+Authorization: Bearer {{memberLogin.response.body.$.access_token}}
+
+### Export as the member — denied on Free
+GET {{baseUrl}}/api/core/cities/export
+Authorization: Bearer {{memberLogin.response.body.$.access_token}}
+
+### Upgrade as administrator
+PUT {{baseUrl}}/api/core/admin/subscriptions/{{memberPlan.response.body.$.userId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "plan": "Basic", "status": "Active", "billingCycle": "Monthly" }
+
+### Export as the member — CSV on Basic
+GET {{baseUrl}}/api/core/cities/export
+Authorization: Bearer {{memberLogin.response.body.$.access_token}}
+
+### Downgrade as administrator — check the saved cities warning after commit
+PUT {{baseUrl}}/api/core/admin/subscriptions/{{memberPlan.response.body.$.userId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "plan": "Free", "status": "Active", "billingCycle": "Monthly" }
+
+### All four cities remain
+GET {{baseUrl}}/api/core/cities
+Authorization: Bearer {{memberLogin.response.body.$.access_token}}
+
+### Export as the member — denied again
+GET {{baseUrl}}/api/core/cities/export
+Authorization: Bearer {{memberLogin.response.body.$.access_token}}

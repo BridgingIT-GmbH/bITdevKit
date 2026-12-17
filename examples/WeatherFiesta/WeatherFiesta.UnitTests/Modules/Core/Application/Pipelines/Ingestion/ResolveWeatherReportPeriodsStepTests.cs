@@ -6,11 +6,13 @@
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.WeatherReports;
 
 using System.Globalization;
+using BridgingIT.DevKit.Domain.Model;
 using Microsoft.Extensions.Logging.Abstractions;
 
 /// <summary>
 /// Unit tests for <see cref="ResolveWeatherReportPeriodsStep" />.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~ResolveWeatherReportPeriodsStepTests</code></example>
 public sealed class ResolveWeatherReportPeriodsStepTests
 {
     [Fact]
@@ -93,10 +95,9 @@ public sealed class ResolveWeatherReportPeriodsStepTests
     {
         var city = City.Create(
             "Test City",
-            "Test Country",
-            "TC",
+            CountryCode.Create("TC").ThrowIfFailed().Value,
             timeZoneId,
-            Location.Create(51.5074m, -0.1278m).Value,
+            GeoCoordinate.Create(51.5074, -0.1278).Value,
             123,
             11m);
         city.Id = CityId.Create(Guid.NewGuid());

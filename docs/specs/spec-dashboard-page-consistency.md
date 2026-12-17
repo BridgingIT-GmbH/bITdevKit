@@ -490,9 +490,7 @@ The 24 selected PNGs are stored in `assets/dashboard-page-consistency/` and trav
 
 ### Logs
 
-A wide Apply button, icon-only Reset, and a second row of identifier fields.
-
-[![Logs before dashboard consistency changes](assets/dashboard-page-consistency/logs.png)](assets/dashboard-page-consistency/logs.png)
+The original filter bar had a wide Apply button, an icon-only Reset button and a second row of identifier fields. See the [updated Logs filters](assets/dashboard-page-consistency/after-logs-1440.png).
 
 ### Messaging
 
@@ -672,7 +670,7 @@ Completed on 2026-11-04. The original assessment images above remain unchanged. 
 
 [Messaging footer](assets/dashboard-page-consistency/after-messaging-footer-390.png), [Queueing footer](assets/dashboard-page-consistency/after-queueing-footer-390.png), and [Jobs occurrence footer](assets/dashboard-page-consistency/after-jobs-occurrences-footer-390.png) retain Load more beside Rows per load. Exhausted buttons remain visible and disabled.
 
-Orchestrations follow-up: [before the split](assets/dashboard-page-consistency/before-orchestrations-view-split.png), [unfiltered definitions Overview](assets/dashboard-page-consistency/after-orchestrations-overview-1440.png), [filterable Instances](assets/dashboard-page-consistency/after-orchestrations-instances-1440.png), and [Diagnostics charts](assets/dashboard-page-consistency/after-orchestrations-diagnostics-1440.png). Definitions now come from the registration catalog, including definitions with no persisted instances.
+Orchestrations follow-up: [before the split](assets/dashboard-page-consistency/before-orchestrations-view-split.png), [unfiltered definitions Overview on mobile](assets/dashboard-page-consistency/after-orchestrations-overview-390.png), [filterable Instances](assets/dashboard-page-consistency/after-orchestrations-instances-1440.png), and [Diagnostics charts](assets/dashboard-page-consistency/after-orchestrations-diagnostics-1440.png). Definitions now come from the registration catalog, including definitions with no persisted instances.
 
 Broker follow-up: Messaging and Queueing now have separate Overview, Messages and Diagnostics routes. [Messaging Messages](assets/dashboard-page-consistency/after-messaging-messages-1440.png) and [Queueing Messages](assets/dashboard-page-consistency/after-queueing-messages-1440.png) keep filters and bounded Load more controls with the retained items. Overview contains unfiltered counters and subscriptions.
 

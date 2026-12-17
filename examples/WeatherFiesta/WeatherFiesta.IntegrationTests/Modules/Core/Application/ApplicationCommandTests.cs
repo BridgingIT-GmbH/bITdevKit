@@ -46,6 +46,8 @@ public class ApplicationCommandTests : IAsyncLifetime
     // CityCreateCommand
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Checks city creation with coordinates from the geocoder.</summary>
+    /// <example><code>await tests.CityCreateCommand_WithValidData_ReturnsSuccess();</code></example>
     [Fact]
     public async Task CityCreateCommand_WithValidData_ReturnsSuccess()
     {
@@ -58,8 +60,8 @@ public class ApplicationCommandTests : IAsyncLifetime
                 Name = "Amsterdam",
                 Country = "Netherlands",
                 CountryCode = "NL",
-                Latitude = 52.3676m,
-                Longitude = 4.9041m,
+                Latitude = 52.3676,
+                Longitude = 4.9041,
                 TimeZone = "Europe/Amsterdam",
                 ExternalId = 2759794
             });
@@ -113,17 +115,41 @@ public class ApplicationCommandTests : IAsyncLifetime
         restored.DisplayOrder.ShouldBe(4);
     }
 
+    /// <summary>Rejects an unassigned code from the geocoder before saving a new city.</summary>
+    /// <example><code>await tests.CityCreateCommand_InvalidGeocodedCountryCode_DoesNotSaveCity();</code></example>
+    [Fact]
+    public async Task CityCreateCommand_InvalidGeocodedCountryCode_DoesNotSaveCity()
+    {
+        this.testHost.GeocodingClient
+            .SearchCityAsync("Amsterdam", "NL", Arg.Any<CancellationToken>())
+            .Returns(new GeocodingResultModel
+            {
+                Name = "Amsterdam", CountryCode = "XX", ExternalId = 2759794,
+                Latitude = 52.3676, Longitude = 4.9041, TimeZone = "Europe/Amsterdam"
+            });
+        var command = new CityCreateCommand { Model = new() { Name = "Amsterdam", CountryCode = "NL" } };
+
+        var result = await this.requester.SendAsync(command);
+
+        result.IsFailure.ShouldBeTrue();
+        using var scope = this.testHost.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        (await dbContext.Cities.AnyAsync(city => city.ExternalId == 2759794)).ShouldBeFalse();
+    }
+
+    /// <summary>A valid country code can still yield no geocoding result.</summary>
+    /// <example><code>await tests.CityCreateCommand_WhenGeocodingFails_ReturnsFailure();</code></example>
     [Fact]
     public async Task CityCreateCommand_WhenGeocodingFails_ReturnsFailure()
     {
         // Arrange
         this.testHost.GeocodingClient
-            .SearchCityAsync("Unknown", "XX", Arg.Any<CancellationToken>())
+            .SearchCityAsync("Unknown", "GB", Arg.Any<CancellationToken>())
             .Returns(Task.FromResult<GeocodingResultModel>(null));
 
         var command = new CityCreateCommand
         {
-            Model = new CityCreateModel { Name = "Unknown", CountryCode = "XX" }
+            Model = new CityCreateModel { Name = "Unknown", CountryCode = "GB" }
         };
 
         // Act
@@ -133,6 +159,8 @@ public class ApplicationCommandTests : IAsyncLifetime
         result.IsFailure.ShouldBeTrue();
     }
 
+    /// <summary>Checks that a free account cannot exceed its city limit.</summary>
+    /// <example><code>await tests.CityCreateCommand_WhenFreePlanCityLimitReached_ReturnsFailure();</code></example>
     [Fact]
     public async Task CityCreateCommand_WhenFreePlanCityLimitReached_ReturnsFailure()
     {
@@ -149,8 +177,8 @@ public class ApplicationCommandTests : IAsyncLifetime
                 Name = "Amsterdam",
                 Country = "Netherlands",
                 CountryCode = "NL",
-                Latitude = 52.3676m,
-                Longitude = 4.9041m,
+                Latitude = 52.3676,
+                Longitude = 4.9041,
                 TimeZone = "Europe/Amsterdam",
                 ExternalId = 2759794
             });
@@ -218,6 +246,8 @@ public class ApplicationCommandTests : IAsyncLifetime
     // SetPrimaryCityCommand
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Checks that a user can make a subscribed city the primary city.</summary>
+    /// <example><code>await tests.SetPrimaryCityCommand_WhenSubscribed_ReturnsSuccess();</code></example>
     [Fact]
     public async Task SetPrimaryCityCommand_WhenSubscribed_ReturnsSuccess()
     {
@@ -231,8 +261,8 @@ public class ApplicationCommandTests : IAsyncLifetime
                 Name = "Paris",
                 Country = "France",
                 CountryCode = "FR",
-                Latitude = 48.8566m,
-                Longitude = 2.3522m,
+                Latitude = 48.8566,
+                Longitude = 2.3522,
                 TimeZone = "Europe/Paris",
                 ExternalId = 2988507
             });
@@ -267,6 +297,8 @@ public class ApplicationCommandTests : IAsyncLifetime
     // ReorderCitiesCommand
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Checks that a user can reorder subscribed cities.</summary>
+    /// <example><code>await tests.ReorderCitiesCommand_WithMultipleCities_ReturnsSuccess();</code></example>
     [Fact]
     public async Task ReorderCitiesCommand_WithMultipleCities_ReturnsSuccess()
     {
@@ -280,8 +312,8 @@ public class ApplicationCommandTests : IAsyncLifetime
                 Name = "Paris",
                 Country = "France",
                 CountryCode = "FR",
-                Latitude = 48.8566m,
-                Longitude = 2.3522m,
+                Latitude = 48.8566,
+                Longitude = 2.3522,
                 TimeZone = "Europe/Paris",
                 ExternalId = 2988507
             });
@@ -384,6 +416,8 @@ public class ApplicationCommandTests : IAsyncLifetime
     // AdminCityCreateCommand
     // ──────────────────────────────────────────────────────────────────────────────
 
+    /// <summary>Checks city creation with administrator-provided coordinates.</summary>
+    /// <example><code>await tests.AdminCityCreateCommand_WithValidData_ReturnsSuccess();</code></example>
     [Fact]
     public async Task AdminCityCreateCommand_WithValidData_ReturnsSuccess()
     {
@@ -394,11 +428,10 @@ public class ApplicationCommandTests : IAsyncLifetime
             Model = new AdminCityCreateModel
             {
                 Name = "Berlin",
-                Country = "Germany",
                 CountryCode = "DE",
                 TimeZone = "Europe/Berlin",
-                Latitude = 52.52m,
-                Longitude = 13.405m
+                Latitude = 52.52,
+                Longitude = 13.405
             }
         };
 
@@ -410,6 +443,8 @@ public class ApplicationCommandTests : IAsyncLifetime
         result.Value.Name.ShouldBe("Berlin");
     }
 
+    /// <summary>Checks that an empty city name fails even with a valid code.</summary>
+    /// <example><code>await tests.AdminCityCreateCommand_WithInvalidData_ReturnsFailure();</code></example>
     [Fact]
     public async Task AdminCityCreateCommand_WithInvalidData_ReturnsFailure()
     {
@@ -419,7 +454,6 @@ public class ApplicationCommandTests : IAsyncLifetime
             Model = new AdminCityCreateModel
             {
                 Name = "", // empty
-                Country = "Germany",
                 CountryCode = "DE",
                 TimeZone = "Europe/Berlin"
             }

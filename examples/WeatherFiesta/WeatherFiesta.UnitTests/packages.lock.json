@@ -1456,7 +1456,7 @@
           "Microsoft.Extensions.Hosting.Abstractions": "[10.0.15, )"
         }
       },
-      "BridgingIT.DevKit.Examples.WeatherFiesta.Application": {
+      "BridgingIT.DevKit.Examples.WeatherFiesta.Core": {
         "type": "Project",
         "dependencies": {
           "BridgingIT.DevKit.Application.Caching": "[1.0.0, )",
@@ -1470,31 +1470,17 @@
           "BridgingIT.DevKit.Common.Caching": "[1.0.0, )",
           "BridgingIT.DevKit.Common.Mapping": "[1.0.0, )",
           "BridgingIT.DevKit.Common.Utilities": "[1.0.0, )",
-          "BridgingIT.DevKit.Examples.WeatherFiesta.Domain": "[1.0.0, )",
-          "Ensure.That": "[10.1.0, )",
-          "Microsoft.Extensions.Http": "[10.0.15, )"
-        }
-      },
-      "BridgingIT.DevKit.Examples.WeatherFiesta.Domain": {
-        "type": "Project",
-        "dependencies": {
-          "BridgingIT.DevKit.Common.Utilities": "[1.0.0, )",
           "BridgingIT.DevKit.Domain": "[1.0.0, )",
           "BridgingIT.DevKit.Domain.CodeGen": "[1.0.0, )",
-          "Ensure.That": "[10.1.0, )"
-        }
-      },
-      "BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure": {
-        "type": "Project",
-        "dependencies": {
-          "BridgingIT.DevKit.Examples.WeatherFiesta.Application": "[1.0.0, )",
-          "BridgingIT.DevKit.Examples.WeatherFiesta.Domain": "[1.0.0, )",
           "BridgingIT.DevKit.Infrastructure.EntityFramework": "[1.0.0, )",
           "BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServer": "[1.0.0, )",
           "Ensure.That": "[10.1.0, )",
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, )",
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.15, )",
-          "Microsoft.Extensions.AI.OpenAI": "[10.11.1, )"
+          "Microsoft.Extensions.AI.OpenAI": "[10.11.1, )",
+          "Microsoft.Extensions.Http": "[10.0.15, )",
+          "WeatherFiesta.Core.Contracts": "[1.0.0, )",
+          "WeatherFiesta.Subscriptions.Contracts": "[1.0.0, )"
         }
       },
       "BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server": {
@@ -1510,8 +1496,8 @@
           "BridgingIT.DevKit.Common.Extensions": "[1.0.0, )",
           "BridgingIT.DevKit.Common.Extensions.Web": "[1.0.0, )",
           "BridgingIT.DevKit.Common.Secrets": "[1.0.0, )",
-          "BridgingIT.DevKit.Examples.WeatherFiesta.Application": "[1.0.0, )",
-          "BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure": "[1.0.0, )",
+          "BridgingIT.DevKit.Examples.WeatherFiesta.Core": "[1.0.0, )",
+          "BridgingIT.DevKit.Examples.WeatherFiesta.Subscriptions": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Configuration": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Serilog": "[1.0.0, )",
           "BridgingIT.DevKit.Presentation.Web": "[1.0.0, )",
@@ -1546,7 +1532,24 @@
           "Serilog.Sinks.File": "[8.0.0, )",
           "Serilog.Sinks.MSSqlServer": "[10.0.1, )",
           "Serilog.Sinks.Seq": "[9.2.0, )",
-          "Serilog.Sinks.Trace": "[4.0.0, )"
+          "Serilog.Sinks.Trace": "[4.0.0, )",
+          "WeatherFiesta.Core.Contracts": "[1.0.0, )",
+          "WeatherFiesta.Subscriptions.Contracts": "[1.0.0, )"
+        }
+      },
+      "BridgingIT.DevKit.Examples.WeatherFiesta.Subscriptions": {
+        "type": "Project",
+        "dependencies": {
+          "BridgingIT.DevKit.Application.Commands": "[1.0.0, )",
+          "BridgingIT.DevKit.Application.Identity": "[1.0.0, )",
+          "BridgingIT.DevKit.Application.Queries": "[1.0.0, )",
+          "BridgingIT.DevKit.Common.Mapping": "[1.0.0, )",
+          "BridgingIT.DevKit.Common.Utilities": "[1.0.0, )",
+          "BridgingIT.DevKit.Domain": "[1.0.0, )",
+          "BridgingIT.DevKit.Infrastructure.EntityFramework.SqlServer": "[1.0.0, )",
+          "Ensure.That": "[10.1.0, )",
+          "WeatherFiesta.Core.Contracts": "[1.0.0, )",
+          "WeatherFiesta.Subscriptions.Contracts": "[1.0.0, )"
         }
       },
       "BridgingIT.DevKit.Infrastructure.EntityFramework": {
@@ -1744,6 +1747,20 @@
           "BridgingIT.DevKit.Presentation.Web": "[1.0.0, )",
           "Ensure.That": "[10.1.0, )",
           "RazorSlices": "[0.12.2, )"
+        }
+      },
+      "weatherfiesta.core.contracts": {
+        "type": "Project",
+        "dependencies": {
+          "BridgingIT.DevKit.Common.Utilities": "[1.0.0, )",
+          "Ensure.That": "[10.1.0, )"
+        }
+      },
+      "weatherfiesta.subscriptions.contracts": {
+        "type": "Project",
+        "dependencies": {
+          "BridgingIT.DevKit.Common.Utilities": "[1.0.0, )",
+          "Ensure.That": "[10.1.0, )"
         }
       },
       "Azure.Core": {

@@ -9,6 +9,7 @@ using System.Globalization;
 using BridgingIT.DevKit.Application.Messaging;
 using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
+using BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -30,7 +31,7 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
             Group = "bdk",
             GroupOrder = 0,
             Order = 45,
-            Description = "Persisted broker messages, subscriptions, and handler state",
+            Description = "Message subscriptions, handlers and retained messages when available",
             Tooltip = "Broker messages and subscriptions",
             RememberedViews = new Dictionary<string, string>
             {
@@ -46,16 +47,22 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
     {
         var service = context.RequestServices.GetService<IMessageBrokerService>();
         var url = DashboardEndpoints.BuildMessagingPath(context.RequestServices.GetRequiredService<DashboardEndpointsOptions>());
-        var databaseReadyService = context.RequestServices.GetService<IDatabaseReadyService>();
-
-        if (databaseReadyService?.IsReady() == false)
-        {
-            return CreateCard("-", "Database starting", url);
-        }
-
         if (service is null)
         {
-            return CreateCard("Unavailable", "AddMessaging() is not registered", url);
+            if (!DashboardMessagingViewModel.HasMessaging(context.RequestServices))
+            {
+                return CreateCard("Unavailable", "AddMessaging() is not registered", url);
+            }
+
+            var subscriptions = context.RequestServices.GetServices<MessageSubscriptionRegistration>().Distinct().ToArray();
+            var types = subscriptions.Select(s => s.MessageType).Distinct().Count();
+            return CreateCard(subscriptions.Length.ToString("N0", CultureInfo.InvariantCulture),
+                $"{types} message {(types == 1 ? "type" : "types")}", url, "Subscriptions");
+        }
+
+        if (context.RequestServices.GetService<IDatabaseReadyService>()?.IsReady() == false)
+        {
+            return CreateCard("-", "Database starting", url);
         }
 
         try
@@ -71,8 +78,8 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
         }
     }
 
-    private static DashboardPageCard CreateCard(string value, string detail, string url) =>
-        new("Messaging", "Broker messages", value)
+    private static DashboardPageCard CreateCard(string value, string detail, string url, string subtitle = "Broker messages") =>
+        new("Messaging", subtitle, value)
         {
             Detail = detail,
             Icon = "envelope-paper",

@@ -1,0 +1,59 @@
+@inherits RazorSlice<ModulesDashboardViewModel>
+@if (Model.Error is not null)
+{
+    <div class="alert alert-warning" role="status">@Model.Error</div>
+}
+else if (Model.Matches.Count == 0)
+{
+    <p class="text-muted">@(Model.HasContracts ? "No matching contracts" : "No public contracts registered")</p>
+}
+else
+{
+    <div class="text-muted mb-2">Registered dependencies</div>
+    @foreach (var provider in Model.Matches.GroupBy(c => c.Provider))
+    {
+        <section class="mb-3">
+            <h2 class="h6 text-break"><a href="@Model.ModuleUrl(provider.Key)">@provider.Key.Name</a> @if (!provider.Key.Enabled) { <span class="badge text-bg-secondary">Disabled</span> }</h2>
+            <div class="list-group">
+                @foreach (var item in provider)
+                {
+                    var type = item.ContractType;
+                    var key = type.AssemblyQualifiedName;
+                    <details class="list-group-item text-break" data-preserve-key="@key" open="@(Model.Selection == key ? "open" : null)">
+                        <summary class="py-1" data-key="@key">
+                            <span class="badge text-bg-secondary me-1">@ModulesDashboardViewModel.ContractLabel(item)</span>
+                            <span title="@type.FullName">@Shortener.Apply(type.Name, 65, ".")</span>
+                            @if (item.Consumers.Count == 0) { <span class="small text-muted ms-2">No known consumers</span> }
+                        </summary>
+                        <div class="ms-3 py-2">
+                            <div class="text-muted small mb-2">@type.FullName · @type.Assembly.GetName().Name</div>
+                            @if (item.ImplementationType is { } implementation)
+                            {
+                                <div class="mb-2"><strong>Implementation</strong> <code title="@implementation.FullName">@Shortener.Apply(implementation.FullName, 75, ".")</code></div>
+                            }
+                            @foreach (var group in item.Consumers.GroupBy(c => c.Module))
+                            {
+                                <div class="row g-1 mt-1">
+                                    <div class="col-sm-3">
+                                        @if (group.Key is null) { <span>Unknown module</span> }
+                                        else
+                                        {
+                                            <a href="@Model.ModuleUrl(group.Key)">@group.Key.Name</a>
+                                            @if (!group.Key.Enabled) { <span class="badge text-bg-secondary">Disabled</span> }
+                                        }
+                                    </div>
+                                    <div class="col-sm-9">
+                                        @foreach (var user in group)
+                                        {
+                                            <div><code title="@user.ConsumerType.FullName">@Shortener.Apply(user.ConsumerType.FullName, 75, ".")</code></div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </details>
+                }
+            </div>
+        </section>
+    }
+}

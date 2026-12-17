@@ -1,0 +1,86 @@
+@inherits RazorSlice<ModulesDashboardViewModel>
+@if (Model.Error is not null)
+{
+    <div class="alert alert-warning" role="status">@Model.Error</div>
+}
+@if (Model.Rows.Count == 0 && Model.Error is null)
+{
+    <p class="text-muted">No modules registered</p>
+}
+@if (Model.Rows.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <caption class="caption-top">Registered dependencies</caption>
+            <thead><tr><th>Module</th><th>State</th><th>Provides</th><th>Consumes</th></tr></thead>
+            @for (var index = 0; index < Model.Rows.Count; index++)
+            {
+                var row = Model.Rows[index];
+                var module = row.Module;
+                var type = module.GetType();
+                var assembly = type.Assembly.GetName();
+                var expanded = Model.Selection == module.Name;
+                var id = "module-" + index;
+                <tbody>
+                    <tr>
+                        <th scope="row"><button class="btn btn-link btn-sm text-start text-break p-0" type="button" aria-controls="@id" aria-expanded="@(expanded ? "true" : "false")" data-key="@module.Name"><i class="bi @(expanded ? "bi-chevron-down" : "bi-chevron-right")" aria-hidden="true"></i> @module.Name</button></th>
+                        <td><span class="badge @(module.Enabled ? "text-bg-success" : "text-bg-secondary")">@(module.Enabled ? "Enabled" : "Disabled")</span></td>
+                        <td>@(Model.Error is null ? row.Provided.Count.ToString() : "Unavailable")</td>
+                        <td>@(Model.Error is null ? row.Consumed.Count.ToString() : "Unavailable")</td>
+                    </tr>
+                    <tr id="@id" hidden="@(expanded ? null : "hidden")">
+                        <td colspan="4" class="bg-body-tertiary">
+                            <div class="p-2 text-break">
+                                <div><code title="@type.FullName">@Shortener.Apply(type.FullName, 90, ".")</code></div>
+                                <div class="small text-muted">@assembly.Name · @assembly.Version</div>
+                                <div class="small text-muted mb-2">@row.Registration · Priority @module.Priority</div>
+                                @if (Model.Error is not null)
+                                {
+                                    <span>Unavailable</span>
+                                }
+                                else if (row.Provided.Count + row.Consumed.Count == 0)
+                                {
+                                    <span>No registered dependencies</span>
+                                }
+                                else
+                                {
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <strong>Provided contracts</strong>
+                                            @if (row.Provided.Count == 0) { <div>None</div> }
+                                            @foreach (var item in row.Provided)
+                                            {
+                                                var count = item.Consumers.Where(u => u.Module is not null).Select(u => u.Module).Distinct().Count();
+                                                var unknown = item.Consumers.Count(u => u.Module is null);
+                                                <div class="mt-1">@ModulesDashboardViewModel.ContractLabel(item) · <a href="@Model.ContractUrl(item)" title="@item.ContractType.FullName">@item.ContractType.Name</a>
+                                                    <span class="small text-muted">(@count @(count == 1 ? "module" : "modules"))</span>
+                                                    @if (unknown > 0) { <span>Unknown module (@unknown)</span> }
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>Consumed contracts</strong>
+                                            @if (row.Consumed.Count == 0) { <div>None</div> }
+                                            @foreach (var group in row.Consumed.GroupBy(c => c.Provider))
+                                            {
+                                                <div class="mt-1 fw-semibold">@group.Key.Name</div>
+                                                @foreach (var item in group)
+                                                {
+                                                    <div>@ModulesDashboardViewModel.ContractLabel(item) · <a href="@Model.ContractUrl(item)" title="@item.ContractType.FullName">@item.ContractType.Name</a></div>
+                                                    @foreach (var consumer in item.Consumers.Where(u => u.Module == module))
+                                                    {
+                                                        <div class="small text-muted" title="@consumer.ConsumerType.FullName">@Shortener.Apply(consumer.ConsumerType.FullName, 55, ".")</div>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            }
+        </table>
+    </div>
+}

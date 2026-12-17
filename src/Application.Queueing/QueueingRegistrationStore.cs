@@ -1,9 +1,12 @@
 namespace BridgingIT.DevKit.Application.Queueing;
 
+using BridgingIT.DevKit.Common;
+
 /// <summary>
 /// Stores queue subscriptions collected from one or more <c>AddQueueing</c> calls.
 /// </summary>
-public class QueueingRegistrationStore
+/// <example><code>var subscriptions = services.AddQueueing().RegistrationStore.Subscriptions;</code></example>
+public class QueueingRegistrationStore : IQueueSubscriptionSource
 {
     private readonly List<QueueSubscriptionRegistration> subscriptions = [];
 
@@ -11,6 +14,10 @@ public class QueueingRegistrationStore
     /// Gets the collected subscriptions.
     /// </summary>
     public IReadOnlyCollection<QueueSubscriptionRegistration> Subscriptions => this.subscriptions.AsReadOnly();
+
+    /// <inheritdoc />
+    IEnumerable<(Type MessageType, Type HandlerType)> IQueueSubscriptionSource.Subscriptions =>
+        this.subscriptions.Select(item => (item.MessageType, item.HandlerType));
 
     /// <summary>
     /// Adds a queue subscription when it has not already been registered.

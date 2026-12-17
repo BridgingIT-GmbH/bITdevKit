@@ -15,6 +15,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command to create a city by name using geocoding lookup.
 /// </summary>
+/// <example><code>var command = new CityCreateConsoleCommand { CityName = "Berlin" };</code></example>
 public class CityCreateConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the city name to search for.</summary>
@@ -29,6 +30,7 @@ public class CityCreateConsoleCommand : AppGroupConsoleCommandBase
     public CityCreateConsoleCommand() : base("create", "Create a city by name using geocoding lookup", "add") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         var geocodingClient = services.GetRequiredService<IWeatherGeocodingClient>();
@@ -107,8 +109,7 @@ public class CityCreateConsoleCommand : AppGroupConsoleCommandBase
         var model = new AdminCityCreateModel
         {
             Name = geocodingResult.Name ?? "Unknown",
-            Country = geocodingResult.Country ?? "Unknown",
-            CountryCode = geocodingResult.CountryCode ?? "XX",
+            CountryCode = geocodingResult.CountryCode,
             TimeZone = geocodingResult.TimeZone ?? "UTC",
             Latitude = geocodingResult.Latitude,
             Longitude = geocodingResult.Longitude,

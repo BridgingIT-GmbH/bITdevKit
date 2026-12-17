@@ -5,7 +5,7 @@ namespace BridgingIT.DevKit.Common;
 /// </summary>
 /// <example>
 /// <code>
-/// var descriptor = new HostRuntimeDescriptor { RuntimeId = "weatherfiesta-1234", ProcessId = Environment.ProcessId };
+/// var descriptor = new HostRuntimeDescriptor { RuntimeId = "parcels-1234", ProcessId = Environment.ProcessId };
 /// </code>
 /// </example>
 public sealed class HostRuntimeDescriptor

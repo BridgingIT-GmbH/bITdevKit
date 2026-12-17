@@ -28,7 +28,10 @@ public sealed class ModuleRegistry : IModuleRegistry
     private readonly ReadOnlyCollection<IModule> readOnlyModules;
     private readonly HashSet<Type> registeredModuleTypes = [];
     private readonly List<ServiceDescriptor> moduleServiceDescriptors = [];
+    private IModule registeringModule;
     private bool infrastructureRegistered;
+    private readonly Dictionary<Type, (ModuleContractInfo Info, ServiceDescriptor Descriptor)> contracts = [];
+    private Lazy<IReadOnlyList<ModuleContractInfo>> snapshot;
 
     /// <summary>
     ///     Initializes an empty module registry.
@@ -40,6 +43,118 @@ public sealed class ModuleRegistry : IModuleRegistry
 
     /// <inheritdoc />
     public IReadOnlyList<IModule> Modules => this.readOnlyModules;
+
+    /// <inheritdoc/>
+    public IReadOnlyList<ModuleContractInfo> Contracts => this.snapshot?.Value ??
+        this.contracts.Values.Select(entry => entry.Info).ToList().AsReadOnly();
+
+    /// <summary>Captures the registered modules and contracts for one host.</summary>
+    /// <param name="services">The service collection whose registrations identify direct consumers.</param>
+    /// <param name="provider">The host provider that resolves module accessors when contracts are first read.</param>
+    /// <returns>A separate registry that computes and caches the host's contract consumers on first access.</returns>
+    /// <example><code>var hostRegistry = registry.CreateHostRegistry(services, provider);</code></example>
+    public ModuleRegistry CreateHostRegistry(IServiceCollection services, IServiceProvider provider)
+    {
+        var host = new ModuleRegistry();
+        host.modules.AddRange(this.modules);
+        host.registeredModuleTypes.UnionWith(this.registeredModuleTypes);
+        host.infrastructureRegistered = this.infrastructureRegistered;
+        if (this.contracts.Count > 0)
+        {
+            var registrations = services.ToArray();
+            var provided = this.contracts.Values.Select(entry => entry.Info).ToArray();
+            // Accessors may depend on the registry. Resolve them only after its construction.
+            host.snapshot = new(() => ModuleContractConsumerDiscovery.Build(
+                provided, registrations, provider.GetServices<IModuleContextAccessor>()));
+        }
+
+        return host;
+    }
+
+    /// <summary>Runs a module's registration callback with that module as the default contract owner.</summary>
+    /// <param name="module">The selected module whose services should be registered.</param>
+    /// <param name="context">The service collection, configuration and hosting environment supplied to the callback.</param>
+    /// <remarks>The previous owner is restored when the callback returns or throws.</remarks>
+    /// <example><code>registry.RegisterServices(customerModule, context);</code></example>
+    public void RegisterServices(IModule module, ModuleBuilderContext context)
+    {
+        var previous = this.registeringModule;
+        this.registeringModule = module;
+        try
+        {
+            module.Register(context.Services, context.Configuration, context.Environment);
+        }
+        finally
+        {
+            this.registeringModule = previous;
+        }
+    }
+
+    /// <summary>Records a module's public contracts and registers its Pull implementations as scoped services.</summary>
+    /// <param name="services">The service collection to receive the Pull registrations.</param>
+    /// <param name="module">The selected module instance, or <see langword="null"/> to use the module currently registering services.</param>
+    /// <param name="contractsMarker">A type in the assembly that defines the public contracts.</param>
+    /// <param name="applicationMarker">A type in the assembly that implements the Pull interfaces.</param>
+    /// <remarks>Repeating the same registration has no effect. Configure Notifier handlers and broker subscriptions separately.</remarks>
+    /// <exception cref="InvalidOperationException">
+    /// The owner is missing or unregistered, a Pull interface lacks a unique implementation,
+    /// or an existing contract has a different owner or implementation.
+    /// </exception>
+    /// <example><code>registry.RegisterContracts(services, customerModule, typeof(ICustomerContract), typeof(CustomerContract));</code></example>
+    public void RegisterContracts(IServiceCollection services, IModule module, Type contractsMarker, Type applicationMarker)
+    {
+        module ??= this.registeringModule ?? throw new InvalidOperationException(
+            "Call AddModuleContracts inside IModule.Register or pass the registered module explicitly.");
+        if (!ReferenceEquals(this.Find(module.GetType()), module))
+        {
+            throw new InvalidOperationException($"Register contracts from the selected '{module.Name}' module instance.");
+        }
+
+        var pending = new List<ModuleContractInfo>();
+        foreach (var contract in ModuleContractDiscovery.Discover(module, contractsMarker.Assembly, applicationMarker.Assembly))
+        {
+            if (!this.contracts.TryGetValue(contract.ContractType, out var existing))
+            {
+                pending.Add(contract);
+            }
+            else if (!ReferenceEquals(existing.Info.Provider, module) || existing.Info.ImplementationType != contract.ImplementationType)
+            {
+                throw new InvalidOperationException(
+                    $"Contract '{contract.ContractType.FullName}' already belongs to '{existing.Info.Provider.Name}' " +
+                    $"({existing.Info.ImplementationType}). Conflicting registration by '{module.Name}' ({contract.ImplementationType}).");
+            }
+        }
+
+        foreach (var contract in pending)
+        {
+            ServiceDescriptor descriptor = null;
+            if (contract.Kind == ModuleContractKind.Pull)
+            {
+                descriptor = ServiceDescriptor.Scoped(contract.ContractType, contract.ImplementationType);
+                services.Add(descriptor);
+            }
+
+            this.contracts.Add(contract.ContractType, (contract, descriptor));
+        }
+    }
+
+    /// <summary>Removes the contracts owned by a module and the scoped registrations added for its Pull interfaces.</summary>
+    /// <param name="module">The same module instance that provided the contracts.</param>
+    /// <param name="services">The service collection used for contract registration.</param>
+    /// <remarks>The module, notification handlers, message subscriptions and queue subscriptions remain registered.</remarks>
+    /// <example><code>registry.RemoveContracts(customerModule, services);</code></example>
+    public void RemoveContracts(IModule module, IServiceCollection services)
+    {
+        foreach (var entry in this.contracts.Values.Where(c => ReferenceEquals(c.Info.Provider, module)).ToArray())
+        {
+            if (entry.Descriptor is not null)
+            {
+                services.Remove(entry.Descriptor);
+            }
+
+            this.contracts.Remove(entry.Info.ContractType);
+        }
+    }
 
     /// <summary>
     ///     Finds the registered module whose concrete type exactly matches the specified type.

@@ -175,6 +175,29 @@ public abstract class NotificationHandlerBase<TNotification> : INotificationHand
 /// </example>
 public class PublishOptions
 {
+    /// <summary>Copies the publication settings and the entries in the request context for later delivery.</summary>
+    /// <returns>New options with a separate context dictionary. The property values and progress reporter are shared.</returns>
+    /// <example><code>var scheduledOptions = options.Copy();</code></example>
+    public PublishOptions Copy()
+    {
+        var context = this.Context is null ? null : new RequestContext();
+        if (context is not null)
+        {
+            foreach (var pair in this.Context.Properties)
+            {
+                context.Properties.Add(pair.Key, pair.Value);
+            }
+        }
+
+        return new PublishOptions
+        {
+            Context = context,
+            Progress = this.Progress,
+            ExecutionMode = this.ExecutionMode,
+            HandleExceptionsAsResultError = this.HandleExceptionsAsResultError
+        };
+    }
+
     /// <summary>
     /// Gets or sets the execution mode for handling notifications.
     /// </summary>
@@ -251,77 +274,67 @@ public interface INotificationHandlerProvider
     /// <typeparam name="TNotification">The type of the notification.</typeparam>
     /// <param name="serviceProvider">The service provider for resolving services.</param>
     /// <returns>A read-only list of handlers for the notification.</returns>
-    /// <exception cref="NotifierException">Thrown when no handlers are found for the notification type.</exception>
+    /// <exception cref="NotifierException">Thrown when a registered handler cannot be resolved.</exception>
     IReadOnlyList<INotificationHandler<TNotification>> GetHandlers<TNotification>(IServiceProvider serviceProvider)
         where TNotification : class, INotification;
 }
 
-/// <summary>
-/// Provides handlers for notifications using a cached dictionary of handler types.
-/// </summary>
-/// <remarks>
-/// This class implements <see cref="INotificationHandlerProvider"/> to resolve notification handlers from a cached
-/// dictionary populated during dependency injection registration. It uses the provided
-/// <see cref="IServiceProvider"/> to instantiate handlers, ensuring scoped lifetime resolution.
-/// </remarks>
-/// <example>
-/// <code>
-/// <![CDATA[
-/// var provider = new NotificationHandlerProvider(handlerCache);
-/// var handlers = provider.GetHandlers<EmailSentNotification>(serviceProvider);
-/// ]]>
-/// </code>
-/// </example>
-/// <remarks>
-/// Initializes a new instance of the <see cref="NotificationHandlerProvider"/> class.
-/// </remarks>
-/// <param name="handlerCache">The cache of handler types, mapping notification handler interfaces to concrete types.</param>
-public class NotificationHandlerProvider(IHandlerCache handlerCache) : INotificationHandlerProvider
+/// <summary>Resolves notification handlers within the current dependency injection scope.</summary>
+/// <example><code>var handlers = provider.GetHandlers&lt;CustomerChanged&gt;(scope.ServiceProvider);</code></example>
+public class NotificationHandlerProvider : INotificationHandlerProvider
 {
-    private readonly IHandlerCache handlerCache = handlerCache ?? throw new ArgumentNullException(nameof(handlerCache));
+    private readonly Dictionary<Type, NotifierBuilder.HandlerRegistration[]> registrations;
 
-    /// <summary>
-    /// Resolves the handlers for a specific notification type.
-    /// </summary>
-    /// <typeparam name="TNotification">The type of the notification.</typeparam>
-    /// <param name="serviceProvider">The service provider for resolving services.</param>
-    /// <returns>A read-only list of handlers for the notification.</returns>
-    /// <exception cref="NotifierException">Thrown when no handlers are found for the notification type.</exception>
+    /// <summary>Creates a provider compatible with the shared Requester and Notifier handler cache.</summary>
+    /// <example><code>var provider = new NotificationHandlerProvider(handlerCache);</code></example>
+    public NotificationHandlerProvider(IHandlerCache handlerCache)
+        : this(handlerCache, null)
+    {
+    }
+
+    /// <summary>Creates a provider that can filter handlers before resolving them from the current scope.</summary>
+    /// <param name="handlerCache">The shared Requester and Notifier handler cache.</param>
+    /// <param name="services">The service registrations to inspect, or <see langword="null"/> to resolve handlers directly through DI.</param>
+    /// <remarks>Open generic handlers require DI resolution. For closed types, filtering applies when all handlers for that type use Notifier's keyed registrations.</remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="handlerCache"/> is null.</exception>
+    /// <example><code>var provider = new NotificationHandlerProvider(handlerCache, services);</code></example>
+    public NotificationHandlerProvider(IHandlerCache handlerCache, IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(handlerCache);
+        // Let DI close open generic registrations and combine them with typed handlers in order.
+        if (services is null || services.Any(d => !d.IsKeyedService && d.ServiceType == typeof(INotificationHandler<>)))
+        {
+            return;
+        }
+
+        this.registrations = services.Where(d => !d.IsKeyedService && d.ServiceType.IsConstructedGenericType &&
+                d.ServiceType.GetGenericTypeDefinition() == typeof(INotificationHandler<>))
+            .GroupBy(d => d.ServiceType)
+            .Where(group => group.All(d => d.ImplementationFactory?.Target is NotifierBuilder.HandlerRegistration))
+            .ToDictionary(group => group.Key, group => group.Select(d =>
+                (NotifierBuilder.HandlerRegistration)d.ImplementationFactory.Target).ToArray());
+    }
+
+    /// <inheritdoc/>
     public IReadOnlyList<INotificationHandler<TNotification>> GetHandlers<TNotification>(IServiceProvider serviceProvider)
         where TNotification : class, INotification
     {
-        var handlerInterface = typeof(INotificationHandler<TNotification>);
-        var notifierType = typeof(TNotification);
-
-        // Only use the handlerCache for non-generic request types
-        if (!notifierType.IsGenericType && this.handlerCache.TryGetValue(handlerInterface, out _))
-        {
-            try
-            {
-                return [.. serviceProvider.GetServices(handlerInterface).Cast<INotificationHandler<TNotification>>()];
-            }
-            catch (InvalidOperationException)
-            {
-                return [];
-            }
-            catch (Exception ex)
-            {
-                throw new NotifierException($"No handlers found for notification type {notifierType.Name}", ex);
-            }
-        }
-
-        // Resolve directly from IServiceProvider (for generic handlers or if not found in cache)
         try
         {
-            return [.. serviceProvider.GetServices<INotificationHandler<TNotification>>()];
-        }
-        catch (InvalidOperationException)
-        {
-            return [];
+            if (this.registrations?.TryGetValue(typeof(INotificationHandler<TNotification>), out var entries) == true)
+            {
+                var filters = serviceProvider.GetRequiredService<INotificationBehaviorsProvider>()
+                    .GetBehaviors<TNotification>(serviceProvider).OfType<INotificationHandlerFilter>().ToArray();
+                return entries.Where(entry => entry.Implementation is null || filters.All(f => f.IsEnabled(entry.Implementation)))
+                    .Select(entry => (INotificationHandler<TNotification>)entry.Resolve(serviceProvider)).ToArray();
+            }
+
+            // An empty collection means no subscribers. A failing constructor is a delivery failure.
+            return serviceProvider.GetService<IEnumerable<INotificationHandler<TNotification>>>()?.ToArray() ?? [];
         }
         catch (Exception ex)
         {
-            throw new NotifierException($"No handlers found for notification type {notifierType.Name}", ex);
+            throw new NotifierException($"Failed to resolve handlers for notification type {typeof(TNotification).Name}", ex);
         }
     }
 }
@@ -458,6 +471,14 @@ public class NotificationBehaviorsProvider(IReadOnlyList<Type> pipelineBehaviorT
 /// </example>
 public interface INotifier
 {
+    /// <summary>Schedules publication after the current supported Requester transaction commits.
+    /// Success confirms scheduling only. Without a supported transaction the operation fails.</summary>
+    /// <example><code>var scheduled = await notifier.PublishAfterCommitAsync(changed, cancellationToken: token);</code></example>
+    Task<IResult> PublishAfterCommitAsync<TNotification>(
+        TNotification notification, PublishOptions options = null, CancellationToken cancellationToken = default)
+        where TNotification : class, INotification
+        => Task.FromResult<IResult>(Result.Failure("This notifier does not support deferred publication."));
+
     /// <summary>
     /// Dispatches a notification to its handlers asynchronously.
     /// </summary>
@@ -520,6 +541,7 @@ public interface INotifier
 /// <param name="behaviorsProvider">The provider for resolving pipeline behaviors.</param>
 /// <param name="handlerCache">The cache of handler types, mapping notification handler interfaces to concrete types.</param>
 /// <param name="pipelineBehaviorTypes">The list of registered behavior types.</param>
+/// <param name="notificationHandlerCount">Optional handler count by notification type for detached execution with the default handler provider.</param>
 public partial class Notifier(
     IServiceProvider serviceProvider,
     ILogger<Notifier> logger,
@@ -540,6 +562,19 @@ public partial class Notifier(
     private const string NotificationTypeLogKey = "NotificationType";
     private static readonly ConcurrentDictionary<Type, string> TypeNameCache = [];
     private static readonly PublishOptions DefaultOptions = new();
+
+    /// <inheritdoc/>
+    public Task<IResult> PublishAfterCommitAsync<TNotification>(
+        TNotification notification, PublishOptions options = null, CancellationToken cancellationToken = default)
+        where TNotification : class, INotification
+    {
+        ArgumentNullException.ThrowIfNull(notification);
+        cancellationToken.ThrowIfCancellationRequested();
+        var context = this.serviceProvider.GetService<DeferredNotificationContext>();
+        return Task.FromResult<IResult>(context?.TrySchedule(this, notification, options) == true
+            ? Result.Success()
+            : Result.Failure("Deferred publication requires an active Requester database transaction."));
+    }
 
     /// <summary>
     /// Dispatches a notification to its handlers asynchronously.
@@ -570,7 +605,6 @@ public partial class Notifier(
             cancellationToken.ThrowIfCancellationRequested();
             options ??= DefaultOptions;
             var startTicks = Environment.TickCount64;
-            var handlers = options.ExecutionMode == ExecutionMode.FireAndForget ? [] : this.handlerProvider.GetHandlers<TNotification>(this.serviceProvider);
             var behaviors = this.behaviorsProvider.GetBehaviors<TNotification>(this.serviceProvider);
 
             var notificationLevelBehaviors = behaviors.Where(behavior => !behavior.IsHandlerSpecific())
@@ -580,6 +614,7 @@ public partial class Notifier(
 
             Func<Task<IResult>> next = async () =>
             {
+                var handlers = options.ExecutionMode == ExecutionMode.FireAndForget ? [] : this.handlerProvider.GetHandlers<TNotification>(this.serviceProvider);
                 var handlerResults = new List<IResult>();
                 if (options.ExecutionMode != ExecutionMode.FireAndForget && !handlers.SafeAny())
                 {

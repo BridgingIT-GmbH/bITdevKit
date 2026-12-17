@@ -24,11 +24,20 @@ using Microsoft.Extensions.Options;
 public class DatabaseTransactionPipelineBehavior<TRequest, TResponse>(
     ILoggerFactory loggerFactory,
     IDbContextResolver contextResolver,
-    IOptions<DatabaseTransactionOptions> options = null)
+    IOptions<DatabaseTransactionOptions> options,
+    DeferredNotificationContext notifications)
     : PipelineBehaviorBase<TRequest, TResponse>(loggerFactory)
     where TRequest : class
     where TResponse : IResult
 {
+    /// <summary>Creates a transaction behavior for hosts without deferred publication.</summary>
+    /// <example><code>var behavior = new DatabaseTransactionPipelineBehavior&lt;Save, IResult&gt;(factory, resolver);</code></example>
+    public DatabaseTransactionPipelineBehavior(
+        ILoggerFactory loggerFactory, IDbContextResolver contextResolver, IOptions<DatabaseTransactionOptions> options = null)
+        : this(loggerFactory, contextResolver, options, null)
+    {
+    }
+
     private readonly IDbContextResolver dbContextResolver =
         contextResolver ?? throw new ArgumentNullException(nameof(contextResolver));
     private readonly DatabaseTransactionOptions transactionOptions = options?.Value ?? new DatabaseTransactionOptions();
@@ -108,23 +117,25 @@ public class DatabaseTransactionPipelineBehavior<TRequest, TResponse>(
         var strategy = dbContext.Database.CreateExecutionStrategy();
 
         // Execute the entire transactional unit within the strategy.
-        return await strategy.ExecuteAsync(async () =>
+        var (response, dispatch) = await strategy.ExecuteAsync(async () =>
         {
             this.Logger.LogInformation("[{LogKey}] behavior: database transaction starting (context={DbContextType}/{DbContextId}, isolationLevel={IsolationLevel}, requestId={RequestId}, type={BehaviorType})", LogKey, dbContext.GetType().Name, dbContext.ContextId, isolationLevel, requestId, this.GetType().Name);
 
             // If a transaction already exists, avoid nesting
             if (dbContext.Database.CurrentTransaction is not null)
             {
+                using var join = notifications?.Join(dbContext.Database.CurrentTransaction);
                 var resultExisting = await next();
 
                 this.Logger.LogInformation(
                     "[{LogKey}] behavior: database transaction reused existing (context={DbContextType}/{DbContextId}, requestId={RequestId}, type={BehaviorType}, trxId={TransactionId})",
                     LogKey, dbContext.GetType().Name, dbContext.ContextId, requestId, this.GetType().Name, dbContext.Database.CurrentTransaction?.TransactionId);
 
-                return resultExisting;
+                return (resultExisting, (Func<Task>)null);
             }
 
             await using var transaction = await dbContext.Database.BeginTransactionAsync(isolationLevel, cancellationToken); // https://learn.microsoft.com/en-us/ef/core/saving/transactions
+            using var attempt = notifications?.Begin(transaction, requestId);
             var trxId = dbContext.Database.CurrentTransaction?.TransactionId;
 
             try
@@ -163,7 +174,7 @@ public class DatabaseTransactionPipelineBehavior<TRequest, TResponse>(
                     }
                 }
 
-                return result;
+                return (result, result.IsSuccess ? attempt?.Detach() : null);
             }
             catch (Exception ex)
             {
@@ -198,6 +209,14 @@ public class DatabaseTransactionPipelineBehavior<TRequest, TResponse>(
                 throw; // Let Requester decide based on HandleExceptionsAsResultError
             }
         });
+
+        // Leave the execution strategy and dispose the transaction before invoking any subscriber.
+        if (dispatch is not null)
+        {
+            await dispatch().ConfigureAwait(false);
+        }
+
+        return response;
     }
 
     /// <summary>

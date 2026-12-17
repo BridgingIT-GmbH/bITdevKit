@@ -5,7 +5,7 @@ namespace BridgingIT.DevKit.Common;
 /// </summary>
 /// <example>
 /// <code>
-/// builder.Properties[DevKitBuilderProperties.ApplicationName] = "WeatherFiesta";
+/// builder.Properties[DevKitBuilderProperties.ApplicationName] = "Parcels";
 /// </code>
 /// </example>
 public static class DevKitBuilderProperties

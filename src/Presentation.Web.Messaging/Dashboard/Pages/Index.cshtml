@@ -12,23 +12,30 @@
     var purgePath = $"{actionBase}/purge";
     var logEntriesPath = BridgingIT.DevKit.Presentation.Web.Logging.Dashboard.DashboardEndpoints.BuildLogEntriesPath(dashboardOptions);
     var aliveEnabled = HttpContext.RequestServices.GetService<MessagingAliveOptions>()?.Enabled == true;
+    var hasStore = HttpContext.RequestServices.GetRequiredService<IServiceProviderIsService>().IsService(typeof(IMessageBrokerService));
 }
 
 <div class="dashboard-page-toolbar">
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
 
         @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("messaging", "Refresh messaging")))
-        <details class="dashboard-tools"><summary class="btn btn-outline-secondary btn-sm">Tools</summary><div class="dashboard-tools-menu">
-        @if (aliveEnabled)
+        @if (aliveEnabled || hasStore)
         {
-            <button type="button" class="btn btn-outline-primary btn-sm" title="Publish alive message" onclick="window.bdkMessagingAction('@($"{actionBase}/alive")')" aria-label="Publish alive message">
-                <i class="bi bi-broadcast" aria-hidden="true"></i>
-            </button>
+            <details class="dashboard-tools"><summary class="btn btn-outline-secondary btn-sm">Tools</summary><div class="dashboard-tools-menu">
+            @if (aliveEnabled)
+            {
+                <button type="button" class="btn btn-outline-primary btn-sm" title="Publish alive message" onclick="window.bdkMessagingAction('@($"{actionBase}/alive")')" aria-label="Publish alive message">
+                    <i class="bi bi-broadcast" aria-hidden="true"></i>
+                </button>
+            }
+            @if (hasStore)
+            {
+                <button type="button" class="btn btn-outline-danger btn-sm" title="Purge broker messages" onclick="window.bdkMessagingPurge('@purgePath')" aria-label="Purge broker messages">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                </button>
+            }
+            </div></details>
         }
-        <button type="button" class="btn btn-outline-danger btn-sm" title="Purge broker messages" onclick="window.bdkMessagingPurge('@purgePath')" aria-label="Purge broker messages">
-            <i class="bi bi-trash3" aria-hidden="true"></i>
-        </button>
-        </div></details>
     </div>
 </div>
 
@@ -38,7 +45,7 @@
     <a class="nav-link @(diagnostics ? "active" : "")" href="@(actionBase + "/diagnostics")@HttpContext.Request.QueryString" aria-current="@(diagnostics ? "page" : null)">Diagnostics</a>
 </nav>
 
-@if (messages)
+@if (messages && hasStore)
 {
 <div class="dashboard-filter-panel">
     <div class="card-body py-2">
@@ -184,7 +191,7 @@
             owner: shellElement,
             root: () => shellElement.querySelector('#dashboard-messaging-content'),
             appliedUrl: () => filters.applied(), hasPending: () => filters.hasPending(),
-            lists: @(messages ? "true" : "false") ? [{ key: 'messaging', historyVersion: 2, cursor: 'cursor', boundary: 'boundary', size: 'take' }] : [],
+            lists: @(messages && hasStore ? "true" : "false") ? [{ key: 'messaging', historyVersion: 2, cursor: 'cursor', boundary: 'boundary', size: 'take' }] : [],
             onSizeChange: (list, size) => { filters.stageApplied(url => url.searchParams.set(list.size, size)); refresher.refresh(true); }
         });
         const refresher = window.bdkDashboard.createRefresher({

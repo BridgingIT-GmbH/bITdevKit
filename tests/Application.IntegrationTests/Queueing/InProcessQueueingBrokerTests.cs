@@ -1,11 +1,70 @@
 namespace BridgingIT.DevKit.Application.IntegrationTests.Queueing;
 
+using System.Transactions;
 using BridgingIT.DevKit.Application.Queueing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
+/// <summary>Exercises in-process queue subscriptions and delivery through the broker.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~InProcessQueueingBrokerTests</code></example>
 [IntegrationTest("Application")]
 public class InProcessQueueingBrokerTests
 {
+    /// <summary>The host applies a single subscription and the handler receives the committed item.</summary>
+    /// <example><code>await tests.Enqueue_CommittedChange_ReachesSubscribedHandler();</code></example>
+    [Fact]
+    public async Task Enqueue_CommittedChange_ReachesSubscribedHandler()
+    {
+        // Arrange
+        InProcessQueueMessageHandler.Reset();
+        using var host = new HostBuilder().ConfigureServices(services =>
+            services.AddQueueing().AliveEnabled(false)
+                .WithSubscription<InProcessQueueMessage, InProcessQueueMessageHandler>()
+                .WithInProcessBroker(new InProcessQueueBrokerConfiguration { ProcessDelay = 0 })).Build();
+        await host.StartAsync();
+        try
+        {
+            var sut = host.Services.GetRequiredService<IQueueBroker>();
+            var diagnostics = host.Services.GetRequiredService<IQueueBrokerService>();
+            using var transaction = new CommittableTransaction();
+            var message = new InProcessQueueMessage("de");
+
+            // Act
+            await CommitAndEnqueueAsync(transaction, sut, message);
+
+            // Assert
+            (await QueueingBrokerTestSupport.WaitForAsync(async () => (await diagnostics.GetSummaryAsync()).Succeeded == 1))
+                .ShouldBeTrue();
+            InProcessQueueMessageHandler.LastProcessedMessageId.ShouldBe(message.MessageId);
+            InProcessQueueMessageHandler.ProcessCount.ShouldBe(1);
+        }
+        finally
+        {
+            await host.StopAsync();
+        }
+    }
+
+    /// <summary>An aborted commit prevents the producer from enqueueing the item.</summary>
+    /// <example><code>await tests.Enqueue_AbortedCommit_SkipsQueue();</code></example>
+    [Fact]
+    public async Task Enqueue_AbortedCommit_SkipsQueue()
+    {
+        var sut = Substitute.For<IQueueBroker>();
+        using var transaction = new CommittableTransaction();
+        using var pending = transaction.DependentClone(DependentCloneOption.RollbackIfNotComplete);
+
+        await Should.ThrowAsync<TransactionAbortedException>(() =>
+            CommitAndEnqueueAsync(transaction, sut, new InProcessQueueMessage("de")));
+
+        await sut.DidNotReceiveWithAnyArgs().Enqueue(default);
+    }
+
+    private static async Task CommitAndEnqueueAsync(CommittableTransaction transaction, IQueueBroker broker, IQueueMessage message)
+    {
+        transaction.Commit();
+        await broker.Enqueue(message);
+    }
+
     [Fact]
     public async Task InProcessBroker_WhenHandlerIsRegisteredAfterWaiting_RequeuesAndProcessesMessage()
     {

@@ -474,6 +474,51 @@ public static class ModuleExtensions
         return context;
     }
 
+    /// <summary>Registers scoped lookups and records public notifications, broker messages and queue messages.</summary>
+    /// <typeparam name="TContractsMarker">A type from the public Contracts assembly.</typeparam>
+    /// <typeparam name="TApplicationMarker">A type from the provider's Application assembly.</typeparam>
+    /// <param name="services">The host's service collection.</param>
+    /// <param name="module">The owner. Defaults to the module whose Register method is running.</param>
+    /// <example><code>services.AddModuleContracts&lt;ICustomerContract, CustomerContract&gt;(this);</code></example>
+    public static IServiceCollection AddModuleContracts<TContractsMarker, TApplicationMarker>(
+        this IServiceCollection services, IModule module = null)
+        => services.AddModuleContracts(typeof(TContractsMarker), typeof(TApplicationMarker), module);
+
+    /// <summary>Discovers a module's contracts from an ordered pair of marker types.</summary>
+    /// <param name="services">The host's service collection.</param>
+    /// <param name="types">Exactly two markers, first from Contracts and then from Application.</param>
+    /// <param name="module">The owner. Defaults to the module whose Register method is running.</param>
+    /// <example><code>services.AddModuleContracts([typeof(ICustomerContract), typeof(CustomerContract)]);</code></example>
+    public static IServiceCollection AddModuleContracts(
+        this IServiceCollection services, IEnumerable<Type> types, IModule module = null)
+    {
+        ArgumentNullException.ThrowIfNull(types);
+        var markers = types.Take(3).ToArray();
+        if (markers.Length != 2)
+        {
+            throw new ArgumentException("Supply exactly two marker types in Contracts, Application order.", nameof(types));
+        }
+
+        return services.AddModuleContracts(markers[0], markers[1], module);
+    }
+
+    /// <summary>Discovers the public contracts and scoped implementations in the two selected assemblies.</summary>
+    /// <param name="services">The host's service collection.</param>
+    /// <param name="contractsMarker">A type from the public Contracts assembly.</param>
+    /// <param name="applicationMarker">A type from the provider's Application assembly.</param>
+    /// <param name="module">The owner. Defaults to the module whose Register method is running.</param>
+    /// <example><code>services.AddModuleContracts(typeof(ICustomerContract), typeof(CustomerContract), this);</code></example>
+    public static IServiceCollection AddModuleContracts(
+        this IServiceCollection services, Type contractsMarker, Type applicationMarker, IModule module = null)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(contractsMarker);
+        ArgumentNullException.ThrowIfNull(applicationMarker);
+
+        GetRegistry(services).RegisterContracts(services, module, contractsMarker, applicationMarker);
+        return services;
+    }
+
     private static ModuleBuilderContext RegisterModule(ModuleBuilderContext context, IModule module)
     {
         ValidateModuleType(module.GetType());
@@ -498,13 +543,14 @@ public static class ModuleExtensions
                 result.Module.Enabled,
                 result.Module.Priority);
 
-            result.Module.Register(context.Services, context.Configuration, context.Environment);
+            registry.RegisterServices(result.Module, context);
             registry.MarkRegistered(result.Module.GetType());
             result.Module.IsRegistered = true;
         }
         catch
         {
             context.Services.Remove(activitySourceDescriptor);
+            registry.RemoveContracts(result.Module, context.Services);
             registry.Remove(result.Module);
             registry.SynchronizeModuleServices(context.Services);
             throw;
@@ -591,11 +637,7 @@ public static class ModuleExtensions
 
     private static ModuleRegistry GetRegistry(IServiceCollection services)
     {
-        return services
-            .Where(descriptor => descriptor.ServiceType == typeof(ModuleRegistry))
-            .Select(descriptor => descriptor.ImplementationInstance)
-            .OfType<ModuleRegistry>()
-            .LastOrDefault() ??
+        return ModuleBuilderContext.FindRegistry(services) ??
             throw new InvalidOperationException(
                 "No host-scoped module registry was found. Create a ModuleBuilderContext before registering modules.");
     }

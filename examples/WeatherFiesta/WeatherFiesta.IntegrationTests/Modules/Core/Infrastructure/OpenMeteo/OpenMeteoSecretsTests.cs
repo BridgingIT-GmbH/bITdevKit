@@ -66,7 +66,7 @@ public sealed class OpenMeteoSecretsTests(WeatherFiestaApplicationFactory factor
         var status = services.GetRequiredService<IHttpClientStatusProvider>();
         status.GetStatus("open-meteo").Value.SecretKeys.ShouldBe(new[] { SecretName });
 
-        var pending = await Should.ThrowAsync<OutboundRequestException>(() => sut.GetWeatherAsync(52m, 13m, "auto", 1));
+        var pending = await Should.ThrowAsync<OutboundRequestException>(() => sut.GetWeatherAsync(52d, 13d, "auto", 1));
         pending.Code.ShouldBe("SecretsNotReady");
         wire.Requests.ShouldBeEmpty();
 
@@ -84,7 +84,7 @@ public sealed class OpenMeteoSecretsTests(WeatherFiestaApplicationFactory factor
 
         (await sut.SearchCitiesAsync("Berlin", "DE")).Name.ShouldBe("Berlin");
         (await sut.LookupCityAsync(2950159)).Name.ShouldBe("Berlin");
-        (await sut.GetWeatherAsync(52m, 13m, "Europe/Berlin", 2)).Current.Temperature.ShouldBe(18m);
+        (await sut.GetWeatherAsync(52d, 13d, "Europe/Berlin", 2)).Current.Temperature.ShouldBe(18d);
         wire.Requests.Select(r => r.AbsolutePath).ShouldBe(new[] { "/v1/search", "/v1/get", "/v1/forecast" });
         wire.Requests.ShouldAllBe(r => r.Host.StartsWith("customer-", StringComparison.Ordinal) == customer);
         wire.Requests.ShouldAllBe(r => QueryHelpers.ParseQuery(r.Query)[parameter].Single() == "weatherfiesta-demo");

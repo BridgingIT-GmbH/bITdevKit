@@ -97,7 +97,7 @@ Use messaging when a producer should hand work to one or more handlers without a
 
 ### DI setup
 
-The following registration uses the in-process broker so the example requires no external infrastructure. `WithSubscription` registers the handler before the broker is created.
+Configure `AddMessaging` once in the application host. All modules share its `IMessageBroker`. The following example uses the in-process broker. `AddMessaging` discovers handler classes and `WithSubscription` pairs each message with a handler before the broker is created.
 
 ```csharp
 // In Program.cs or your composition root
@@ -134,7 +134,11 @@ public sealed class UserRegisteredHandler(ILogger<UserRegisteredHandler> logger)
 
 ### Subscribe a handler
 
-`WithSubscription` is the normal dependency-injection setup. A broker also supports runtime subscription when an application needs it:
+In a modular monolith, put the public message in the providing module's Contracts project and each handler in its consuming Application layer. Add one `WithSubscription<TMessage, THandler>()` per subscriber to the shared builder. [Change messages in Modules](./features-modules.md#scenario-3-change-messages-push) shows two modules handling the same change.
+
+When the provider calls `AddModuleContracts`, the [Modules dashboard](./features-presentation-dashboard.md#modules) lists its public messages and the host's declared subscriptions. Scanning a handler alone does not subscribe it. Runtime subscription changes fall outside this startup view.
+
+For runtime subscriptions, the following hosted service adds the same pair through `IMessageBrokerRuntime`. Choose one registration path for each pair.
 
 ```csharp
 public sealed class MessagingSubscriptionsStartupTask : IHostedService
@@ -151,11 +155,11 @@ public sealed class MessagingSubscriptionsStartupTask : IHostedService
 }
 ```
 
-Register the same subscription during application initialization, for example in a module's `IModule.Register`:
+For startup subscriptions, a consuming module can expose a registration method that accepts the host's existing `MessagingBuilderContext`. This keeps the handler reference in the consumer and lets the host choose the broker.
 
 ```csharp
-services.AddMessaging(configuration)
-  .WithSubscription<UserRegisteredMessage, UserRegisteredHandler>();
+public static MessagingBuilderContext WithUserSubscriptions(this MessagingBuilderContext messaging) =>
+    messaging.WithSubscription<UserRegisteredMessage, UserRegisteredHandler>();
 ```
 
 ### Publish a message
@@ -466,9 +470,15 @@ public class AppDbContext : DbContext, IMessagingContext
 
 ## Dashboard guide
 
-Open Messaging at `/_bdk/dashboard/messaging` to inspect retained broker messages and their handler registrations. Reference `Presentation.Web.Messaging`, register messaging with a broker, and enable the [Dashboard](features-presentation-dashboard.md). The page reads `IMessageBrokerService` directly and uses the dashboard's authorization.
+Open **Messaging** at `/_bdk/dashboard/messaging` to see which handlers subscribe to each message type. Reference `Presentation.Web.Messaging`, configure Messaging in the host and enable the [Dashboard](features-presentation-dashboard.md). The page uses the dashboard's authorization.
 
-Overview shows broker counts and registered message-to-handler subscriptions without a message filter. Select Messages (`/_bdk/dashboard/messaging/messages`), choose Status and Archive, enter a type or message-ID filter, then select Apply. Archive defaults to Active; select All when a completed message is no longer in that list. The Messages counters show the selected archive working set. Rows per load controls each batch, and the footer reports the cumulative loaded count. Overview contains the subscription controls. The Messages view also has a waiting-for-handler preview for all messages, independent of the filters.
+**Overview** groups subscriptions by message type and lists each handler once. When a module context accessor recognizes a handler, its module name appears beside it. This works in a single-module application, in a modular monolith and in a host without modules. No message needs to have been published.
+
+Each `WithSubscription` call records a `MessageSubscriptionRegistration` in the host. The dashboard can read those declarations with the in-process broker, without a message store or `AddModuleContracts`. The dashboard card then counts subscriptions. A declaration shows how the host was configured at startup. It does not show whether a handler ran.
+
+When the broker provides `IMessageBrokerService`, Overview also shows retained-message counts and any additional subscriptions the service reports. Brokers that support pause and resume expose one control per message type. The action affects all handlers for that type.
+
+For retained messages, select **Messages** (`/_bdk/dashboard/messaging/messages`), choose **Status** and **Archive**, enter a type or message-ID filter, then select **Apply**. Archive defaults to Active. Select All when a completed message is no longer in that list. The counters show the selected archive scope. Rows per load controls each batch, and the footer reports the cumulative loaded count. The waiting-for-handler preview covers all messages independently of the filters.
 
 This illustration predates the separate Overview and Messages tabs.
 

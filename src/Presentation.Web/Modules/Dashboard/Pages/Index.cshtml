@@ -1,0 +1,55 @@
+@inherits RazorSlice<ModulesDashboardViewModel>
+@implements IUsesLayout<BridgingIT.DevKit.Presentation.Web.Dashboard.Pages._DashboardLayout, DashboardLayoutModel>
+@functions {
+    public DashboardLayoutModel LayoutModel => new() { Title = "Modules" };
+}
+@{
+    var query = HttpContext.Request.Query;
+    var contractsUrl = Model.Path + "/contracts";
+}
+<section data-dashboard-view>
+    <div class="dashboard-page-toolbar">
+        <div class="d-flex align-items-center gap-2">
+            @(await RenderPartialAsync<RefreshControls, DashboardRefreshModel>(new("modules", "Refresh registered dependencies", true)))
+        </div>
+    </div>
+    @(await RenderPartialAsync<BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ViewNavigation, ModulesDashboardViewModel>(Model))
+    @if (Model.ShowContracts)
+    {
+        <form class="dashboard-filter-panel row g-2 align-items-end mb-3" action="@contractsUrl" method="get">
+            @foreach (var key in new[] { "provider", "consumer", "kind" })
+            {
+                var labels = key == "kind" ? new[] { "Pull", "Push" } : Model.Rows.Select(r => r.Module.Name).ToArray();
+                if (key == "consumer" && Model.HasUnknown) labels = [.. labels, "Unknown module"];
+                <div class="col-md-2">
+                    <label class="form-label text-capitalize" for="modules-@key">@key</label>
+                    <select class="form-select form-select-sm" id="modules-@key" name="@key">
+                        <option value="">All</option>
+                        @foreach (var label in labels)
+                        {
+                            <option value="@label" selected="@(query[key] == label ? "selected" : null)">@label</option>
+                        }
+                    </select>
+                </div>
+            }
+            <div class="col-md">
+                <label class="form-label" for="modules-name">Contract name</label>
+                <input id="modules-name" class="form-control form-control-sm" name="q" value="@query["q"].ToString()" type="search" />
+            </div>
+            <div class="col-auto ms-auto">
+                @(await RenderPartialAsync<FilterActions, DashboardFilterActionsModel>(new(ResetUrl: contractsUrl)))
+            </div>
+        </form>
+    }
+    <div id="modules-content" data-content-path="@((Model.ShowContracts ? contractsUrl : Model.Path) + "/content")">
+        @if (Model.ShowContracts)
+        {
+            @(await RenderPartialAsync<Contracts, ModulesDashboardViewModel>(Model))
+        }
+        else
+        {
+            @(await RenderPartialAsync<Overview, ModulesDashboardViewModel>(Model))
+        }
+    </div>
+</section>
+@(await RenderPartialAsync<Script>())

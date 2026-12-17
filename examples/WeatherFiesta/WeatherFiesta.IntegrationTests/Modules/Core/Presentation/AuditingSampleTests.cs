@@ -29,12 +29,14 @@ public sealed class AuditingSampleTests(WeatherFiestaApplicationFactory factory,
         return Task.CompletedTask;
     }
 
+    /// <summary>Checks the audit records for city creation and reuse.</summary>
+    /// <example><code>await tests.CreateCity_RecordsReuseDecisionAndActiveEntityMutationsWithoutChangeHistory();</code></example>
     [Fact]
     public async Task CreateCity_RecordsReuseDecisionAndActiveEntityMutationsWithoutChangeHistory()
     {
         factory.GeocodingClient.SearchCityAsync("Audit city", "NL", Arg.Any<CancellationToken>()).Returns(new GeocodingResultModel
         {
-            Name = "Audit city", Country = "Netherlands", CountryCode = "NL", Latitude = 52m, Longitude = 4m,
+            Name = "Audit city", Country = "Netherlands", CountryCode = "NL", Latitude = 52, Longitude = 4,
             TimeZone = "Europe/Amsterdam", ExternalId = 99887766
         });
         using var response = await this.client.PostAsJsonAsync("/api/core/cities", new CityCreateModel { Name = "Audit city", CountryCode = "NL" });

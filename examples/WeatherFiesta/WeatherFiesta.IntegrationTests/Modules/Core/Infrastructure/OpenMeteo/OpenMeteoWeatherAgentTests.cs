@@ -15,6 +15,7 @@ using Xunit;
 /// Integration tests for OpenMeteoWeatherAgent against the real Open-Meteo API.
 /// Tests the full pipeline: HTTP → OpenMeteoClient → OpenMeteoWeatherAgent → IWeatherAgent result.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~OpenMeteoWeatherAgentTests</code></example>
 [Trait("Category", "Integration")]
 [Trait("Category", "ExternalApi")]
 public class OpenMeteoWeatherAgentTests
@@ -121,6 +122,8 @@ public class OpenMeteoWeatherAgentTests
         result.TimeZone.ShouldNotBeNullOrEmpty();
     }
 
+    /// <summary>Checks the coordinates of Berlin in the geocoding results.</summary>
+    /// <example><code>await tests.GeocodingClient_SearchCities_Berlin_ReturnsMultiple();</code></example>
     [Fact]
     public async Task GeocodingClient_SearchCities_Berlin_ReturnsMultiple()
     {
@@ -132,7 +135,7 @@ public class OpenMeteoWeatherAgentTests
 
         var berlin = response.Results.FirstOrDefault(r => r.Name == "Berlin" && r.CountryCode == "DE");
         berlin.ShouldNotBeNull();
-        berlin.Latitude.ShouldBeInRange(52m, 53m);
+        berlin.Latitude.ShouldBeInRange(52, 53);
     }
 
     [Fact]

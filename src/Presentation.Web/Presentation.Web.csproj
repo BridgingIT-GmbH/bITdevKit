@@ -17,6 +17,7 @@
   <ItemGroup>
     <EmbeddedResource Include="../../docs/assets/features/dashboard.svg;
                                ../../docs/assets/features/system.svg;
+                               ../../docs/assets/features/modules.svg;
                                ../../docs/assets/features/metrics.svg;
                                ../../docs/assets/features/profiling.svg;
                                ../../docs/assets/features/profiling-operations.svg;

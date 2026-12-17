@@ -1,0 +1,50 @@
+@inherits RazorSlice
+<script>
+(() => {
+    const content = document.getElementById('modules-content');
+    const expanded = item => item.matches('summary') ? item.parentElement.open : item.getAttribute('aria-expanded') === 'true';
+    const toggle = (item, open) => {
+        if (item.matches('summary')) {
+            item.parentElement.open = open;
+            return;
+        }
+        item.setAttribute('aria-expanded', String(open));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !open;
+        item.querySelector('i').className = open ? 'bi bi-chevron-down' : 'bi bi-chevron-right';
+    };
+    content.addEventListener('click', event => {
+        const item = event.target.closest('[data-key]');
+        if (!item) return;
+        event.preventDefault();
+        const open = !expanded(item);
+        toggle(item, open);
+        const url = new URL(location.href);
+        const key = item.matches('summary') ? 'contract' : 'module';
+        if (open) url.searchParams.set(key, item.dataset.key);
+        else if (url.searchParams.get(key) === item.dataset.key) url.searchParams.delete(key);
+        history.replaceState(history.state, '', url);
+    });
+    window.bdkDashboard.createRefresher({
+        buildUrl: () => content.dataset.contentPath + location.search,
+        contentSelector: '#modules-content',
+        statusSelector: '#modules-refresh-status',
+        intervalSelector: '#modules-refresh-interval',
+        refreshButtonSelector: '#modules-refresh-now',
+        storageKey: 'bdk.dashboard.modules.refreshInterval',
+        applyResponse: (root, html) => {
+            const focus = document.activeElement;
+            const key = focus.closest('[data-key],details,tbody')?.querySelector('[data-key]')?.dataset.key ?? focus.dataset.key;
+            const open = new Set([...root.querySelectorAll('[data-key]')].filter(expanded).map(i => i.dataset.key));
+            const href = root.contains(focus) ? focus.getAttribute('href') : null;
+            root.innerHTML = html;
+            for (const item of root.querySelectorAll('[data-key]')) {
+                toggle(item, open.has(item.dataset.key));
+                if (item.dataset.key === key) {
+                    const target = href && [...item.closest('details,tbody').querySelectorAll('a')].find(a => a.getAttribute('href') === href);
+                    (target || item).focus({preventScroll: true});
+                }
+            }
+        }
+    });
+})();
+</script>

@@ -5,6 +5,7 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Presentation;
 
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 
 /// <summary>Exercises stored-weather streaming through real application and Active Entity operations.</summary>
@@ -32,6 +33,8 @@ public sealed class WeatherStreamingEndpointsTests(WeatherFiestaApplicationFacto
         return Task.CompletedTask;
     }
 
+    /// <summary>Checks the order and freshness of weather data across batches.</summary>
+    /// <example><code>await tests.WeatherStream_MoreThanTwoBatches_PreservesStableOrderAndStoredStaleness();</code></example>
     [Fact]
     public async Task WeatherStream_MoreThanTwoBatches_PreservesStableOrderAndStoredStaleness()
     {
@@ -40,13 +43,18 @@ public sealed class WeatherStreamingEndpointsTests(WeatherFiestaApplicationFacto
         {
             var context = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
             await context.UserCities.ExecuteDeleteAsync();
+            var countryCode = CountryCode.Create("GB").ThrowIfFailed().Value;
             for (var index = 0; index < 205; index++)
             {
-                var city = City.Create($"NDJSON city {index:000}", "Fictional country", "GB", "Europe/London", Location.Create(51m + (index / 1000m), 1m).Value, 9000000000L + index, 10m);
+                var location = GeoCoordinate.Create(51 + (index / 1000d), 1).ThrowIfFailed().Value;
+                var city = City.Create($"NDJSON city {index:000}", countryCode, "Europe/London", location, 9000000000L + index, 10m);
                 context.Cities.Add(city);
                 context.UserCities.Add(UserCity.Create(TestData.TestUserId, city.Id, displayOrder: index / 2));
                 var weather = CurrentWeather.Create(city.Id);
-                weather.Temperature = 15m + (index / 100m);
+                weather.Temperature = Temperature.FromCelsius(15 + (index / 100d)).ThrowIfFailed().Value;
+                weather.ApparentTemperature = weather.Temperature;
+                weather.Humidity = Percentage.FromPercent(100).ThrowIfFailed().Value;
+                weather.CloudCover = Percentage.FromPercent(0).ThrowIfFailed().Value;
                 weather.RetrievedAt = DateTime.UtcNow.AddDays(-2);
                 context.CurrentWeathers.Add(weather);
             }
@@ -128,7 +136,7 @@ public sealed class WeatherStreamingEndpointsTests(WeatherFiestaApplicationFacto
     {
         await using (var scope = factory.Services.CreateAsyncScope())
         {
-            var context = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+            var context = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
             var subscription = await context.UserSubscriptions.SingleAsync(s => s.UserId == TestData.TestUserId);
             subscription.ChangePlan(SubscriptionPlan.Basic, SubscriptionBillingCycle.Monthly);
             await context.SaveChangesAsync();

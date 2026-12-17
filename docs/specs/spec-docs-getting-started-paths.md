@@ -29,7 +29,7 @@ The pieces exist but are scattered:
 - `reference/features-presentation.md` has "Recommended setup" and "Migrating an existing host". Both stop after replacing `WebApplication.CreateBuilder` with `DevKitWebApplication.CreateBuilder`.
 - Each feature guide explains its own registration. No page says what a host needs first, how several features combine, or what order their middleware needs.
 
-The WeatherFiesta host, `examples/WeatherFiesta/WeatherFiesta.Presentation.Web.Server/Program.cs`, is a working host assembled feature by feature. It is the source material for Path B. Section 12 explains why the new pages must not show it.
+Path B uses the fictional Parcels application to show how registrations in `Program.cs` fit together. Section 12 defines the sample and naming rules.
 
 ## 2. Goals
 
@@ -103,17 +103,17 @@ All onboarding pages are curated site pages and belong in `docs/site/`.
 - The getting-started pages add the components in section 11.4. They follow the same rules: theme tokens only, `--bdk-radius` corners, IBM Plex headings. Most of them are site components that other pages can use too, see section 11.11.
 - Writing follows the `technical-writing` and `unslop` repository skills.
 
-### 5.3 What WeatherFiesta's host demonstrates
+### 5.3 How the host combines features
 
-The host is a single `Program.cs` built from these layers:
+Use one `Program.cs` to show how a host can combine these features.
 
 1. **Host builder.** `DevKitWebApplication.CreateBuilder(args)` with `AddConfiguration()`, `AddLogging()`, `AddModules(...)` and `AddMcp(...)`.
 2. **Application flow.** `AddRequester()` and `AddNotifier()` with `AddHandlers()` and an explicit behavior chain: profiling, metrics, tracing, module scope, database transaction, validation, retry, timeout.
-3. **Infrastructure features.** Auditing, messaging, queueing, orchestrations, broadcasting, storage permalinks, file, document and blob storage, and log entries. Each is opt-in and most use the same `CoreDbContext`.
+3. **Infrastructure features.** Auditing, messaging, queueing, orchestrations, broadcasting, storage permalinks, file, document and blob storage, and log entries. Each is optional. Several can share the same application database context.
 4. **Operations.** Profiling, metrics, dashboard, entities dashboard, console commands, health checks, OpenTelemetry.
 5. **Request pipeline.** `UseRequestCorrelation`, `UseRequestProfiling`, `UseRuleLogger`, `UseResultLogger`, `UseRequestProfilingExceptionObserver`, `UseRouting`, `UseRequestModuleContext`, `UseRequestLogging`, `UseRequestMetrics`, `UseModules`, `UseAuthentication`, `UseAuditing`, `UseProblemDetails`, `UseAuthorization`, `MapModules`, `MapEndpoints`, `UseConsoleCommandsInteractive`.
 
-`CoreDbContext` derives from `ModuleDbContextBase` and implements `IOutboxDomainEventContext`, `IOrchestrationContext`, `IJobsContext`, `IMessagingContext`, `IQueueingContext`, `ILoggingContext`, `IFileStorageContext`, `IDocumentStoreContext`, `IBlobStoreContext`, `IStoragePermalinkRegistryContext`, `IBroadcastingContext` and `IAuditingContext`. Each interface adds one or more `DbSet` properties. Path B has to explain this mechanism. It is how a plain `DbContext` takes on durable features.
+A module's database context can derive from `ModuleDbContextBase` and implement `IOutboxDomainEventContext`, `IOrchestrationContext`, `IJobsContext`, `IMessagingContext`, `IQueueingContext`, `ILoggingContext`, `IFileStorageContext`, `IDocumentStoreContext`, `IBlobStoreContext`, `IStoragePermalinkRegistryContext`, `IBroadcastingContext` and `IAuditingContext`. Each interface adds one or more `DbSet` properties. Path B has to explain this mechanism. It is how a plain `DbContext` takes on durable features.
 
 ### 5.4 What a host needs before any feature
 
@@ -1156,7 +1156,7 @@ Notes for this group:
 
 #### 10.2.4 Pipeline order
 
-One annotated block with every pipeline call from the basics page and the recipes, in the order the WeatherFiesta host uses. Each line has a short comment that names the recipe it comes from and why it sits there:
+Show every pipeline call from the basics page and the recipes in one block, following the order in section 5.3. Add a short comment to each line naming the recipe and explaining the call's position.
 
 ```csharp
 app.UseRequestCorrelation();                 // basics: first, so every later log line carries the ID
@@ -1859,9 +1859,9 @@ The `next-step-strip` rule gets a `small` kicker above the link label and an acc
 
 `AGENTS.md` requires fictional, self-contained samples in guides and forbids naming, linking or showing repository example applications in them. Therefore:
 
-- The Path B pages use the `Parcels` sample only. They do not mention WeatherFiesta, DoFiesta or GettingStarted, and the sample does not resemble them in names, entities or routes.
+- The Path B pages use only the fictional `Parcels` sample, with its own names, entities and routes.
 - The Path A walkthrough keeps its existing link to the GettingStarted example repository.
-- `examples.md`, which already describes repository examples, gets the WeatherFiesta reference. See section 13.
+- `examples.md` links to the Path B walkthrough and feature recipes. See section 13.
 
 ## 13. Changes to existing pages
 
@@ -1876,7 +1876,7 @@ The `next-step-strip` rule gets a `small` kicker above the link label and an acc
 | `docs/site/templates.md` | Add the Path A banner and update walkthrough links. Add the `verify` admonition, `solution-tree` and `flow-strip` from section 11.11.7 |
 | `docs/site/index.md` | Hero: replace "Create a project" with two equal buttons, "New solution" for `getting-started-template/` and "Existing app" for `getting-started-existing-app/`, each with its path badge and accent. Rename "Start in two commands" to "Choose your path" and turn it into two `pymdownx.tabbed` tabs. "Path A: New solution" keeps the current commands. "Path B: Existing app" shows the `dotnet add package BridgingIT.DevKit.Presentation.Web` line and the one-line builder swap. Each tab ends with a link to its first page. Add a `small` kicker to each next-step strip link, see section 11.11.7 |
 | `docs/site/why.md` | Reword "Generated project structure" so it covers both paths and says features can be adopted one at a time |
-| `docs/site/examples.md` | Extend the WeatherFiesta entry: its `Program.cs` shows a host assembled from individual features and is the full reference for Path B |
+| `docs/site/examples.md` | Link to the Path B walkthrough and feature recipes for an existing application |
 | `docs/site/docs.md` | Link the Add features page from the introduction |
 | `docs/site/packages.md`, `README.md` | Update links that mean the template walkthrough to `getting-started-template.md` |
 | `docs/features-presentation.md` | In "Migrating an existing host", link to the basics page for the minimum setup and to the Add features page for the next steps |
@@ -1923,7 +1923,7 @@ The feature guides and the decision pages need no source change. The hook and CS
 
 1. **`bdkmodule` in a non-template solution.** The templates live outside this repository. Confirm whether `dotnet new bdkmodule` works in a solution the templates did not create. If it does, basics step 7 mentions it as the way to add the next module with its own layer projects. If not, step 7 links to `templates.md` only.
 2. **Shared versions.** Decided. Step 2 has a `tip` admonition: all DevKit packages must share one version, and an app that already uses Central Package Management adds them to `Directory.Packages.props`. The page does not ask other apps to adopt it.
-3. **Behavior chain defaults.** The requester behavior chain in the WeatherFiesta host has eight entries. A follow-up could add a `WithDefaultBehaviors()` convenience so basics step 6 and the notifications recipe need fewer lines. That change is out of scope here and needs its own specification.
+3. **Behavior chain defaults.** Section 5.3 lists eight requester behaviors. A follow-up could add a `WithDefaultBehaviors()` convenience so basics step 6 and the notifications recipe need fewer lines. That change is out of scope here and needs its own specification.
 4. **Log entries on other providers.** `AddLogEntryServices` is SQL Server only. The recipe documents the limitation. Extending it is separate work.
 5. **Correlation ID on request log lines.** Resolved. A run of the spec listings printed `cid:parcels-test-1` on the `[REQ]` lines from request logging and from the requester. Section 11.10 has the output.
 6. **Correlation in queue handlers.** Resolved. The queueing recipe run retained `cid:parcels-queue-1` on the background handler's line after the HTTP request finished. The page's check now shows that correlation ID.

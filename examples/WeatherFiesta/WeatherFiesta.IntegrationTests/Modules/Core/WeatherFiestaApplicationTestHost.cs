@@ -33,7 +33,8 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
     public IWeatherGeocodingClient GeocodingClient { get; } = Substitute.For<IWeatherGeocodingClient>();
 
     /// <summary>Builds the application-only service provider.</summary>
-    public void Build()
+    /// <example><code>host.Build(services => services.AddSingleton&lt;INotifier, NoOpNotifier&gt;());</code></example>
+    public void Build(Action<IServiceCollection> configure = null)
     {
         var services = new ServiceCollection();
 
@@ -46,7 +47,7 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
 
         services.AddOptions();
         services.AddNoOpAuditContext();
-        RegisterCoreModule(services, connectionString);
+        RegisterModules(services, connectionString);
 
         services.AddMapping().WithMapster<CoreModuleMapperRegister>();
         services.AddRequester()
@@ -61,6 +62,7 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
 
         services.AddNotifier()
             .AddHandlers()
+            .WithBehavior(typeof(ModuleScopeNotificationHandlerBehavior<,>))
             .WithBehavior(typeof(MetricsNotificationBehavior<,>))
             .WithBehavior(typeof(MetricsNotificationHandlerBehavior<,>))
             .WithBehavior(typeof(TracingBehavior<,>))
@@ -74,11 +76,14 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
         services.AddSingleton(this.GeocodingClient);
         services.AddScoped(_ => CreateFakeCurrentUserAccessor());
 
+        configure?.Invoke(services);
         this.serviceProvider = services.BuildServiceProvider();
         ActiveEntityConfigurator.SetGlobalServiceProvider(this.serviceProvider);
     }
 
-    internal static void RegisterCoreModule(IServiceCollection services, string connectionString)
+    /// <summary>Registers both modules in the selected order against the isolated test database.</summary>
+    /// <example><code>WeatherFiestaApplicationTestHost.RegisterModules(services, connectionString, subscriptionsFirst: true);</code></example>
+    public static void RegisterModules(IServiceCollection services, string connectionString, bool subscriptionsFirst = false)
     {
         var configuration = new ConfigurationManager
         {
@@ -87,7 +92,17 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
             ["Caching:Application:Collections:city-suggestions:Loading:CoordinationScope"] = "NodeLocal"
         };
         services.AddSingleton<IConfiguration>(configuration);
-        new CoreModule().Register(services, configuration);
+        services.AddModules(configuration, modules =>
+        {
+            if (subscriptionsFirst)
+            {
+                modules.WithModule<SubscriptionsModule>().WithModule<CoreModule>();
+            }
+            else
+            {
+                modules.WithModule<CoreModule>().WithModule<SubscriptionsModule>();
+            }
+        });
     }
 
     /// <summary>Resets and seeds the SQL Server database.</summary>
@@ -99,7 +114,7 @@ public sealed class WeatherFiestaApplicationTestHost(string connectionString, IT
         await dbContext.Database.EnsureDeletedAsync();
         await dbContext.Database.EnsureCreatedAsync();
         this.Services.GetService<IDatabaseReadyService>()?.SetReady(nameof(CoreDbContext));
-        await TestData.SeedAsync(dbContext);
+        await TestData.SeedAsync(dbContext, scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>());
         var cleared = await this.Services.GetRequiredService<IApplicationCache>()
             .GetCollection<CitySuggestionModel[]>(CitySuggestionService.CollectionName).ClearAsync();
         if (cleared.IsFailure) { throw new InvalidOperationException("The test geocoding collection did not clear."); }

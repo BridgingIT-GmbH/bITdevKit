@@ -101,7 +101,7 @@ public class GeneralValueObjectJsonTests
     /// <summary>Supplies each type with both DevKit defaults and explicitly registered factory options.</summary>
     /// <example><code>var cases = JsonTypes();</code></example>
     public static IEnumerable<object[]> JsonTypes() =>
-        new[] { typeof(Percentage), typeof(TimeInterval), typeof(WebAddress), typeof(NonBlankString), typeof(ExchangeRate), typeof(GeoCoordinate), typeof(CountryCode) }
+        new[] { typeof(Percentage), typeof(Temperature), typeof(TimeInterval), typeof(WebAddress), typeof(NonBlankString), typeof(ExchangeRate), typeof(GeoCoordinate), typeof(CountryCode) }
             .SelectMany(type => new[] { new object[] { type, true }, new object[] { type, false } });
 
     /// <summary>Restores each concrete value and keeps null references distinct from present values.</summary>
@@ -119,7 +119,7 @@ public class GeneralValueObjectJsonTests
         restored.ShouldBe(sut);
         restored.GetHashCode().ShouldBe(sut.GetHashCode());
         JsonSerializer.Deserialize("null", type, options).ShouldBeNull();
-        if (type == typeof(Percentage) || type == typeof(WebAddress) || type == typeof(NonBlankString))
+        if (type == typeof(Percentage) || type == typeof(Temperature) || type == typeof(WebAddress) || type == typeof(NonBlankString))
         {
             json.EnumerateObject().ShouldHaveSingleItem().Name.ShouldBe("value");
         }
@@ -140,6 +140,7 @@ public class GeneralValueObjectJsonTests
     /// <summary>Rejects missing, malformed, and factory-invalid data, including nested currencies and non-finite coordinates.</summary>
     /// <example><code>JsonSerializer.Deserialize&lt;CountryCode&gt;("{\"value\":\"ZZ\"}", options);</code></example>
     [Theory]
+    [InlineData(typeof(Temperature), "{\"value\":-274}")]
     [InlineData(typeof(Percentage), "{}")]
     [InlineData(typeof(Percentage), "{\"value\":null}")]
     [InlineData(typeof(Percentage), "{\"value\":\"bad\"}")]
@@ -287,7 +288,7 @@ public class GeneralValueObjectJsonTests
             options.PropertyNameCaseInsensitive = false;
             options.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow;
         });
-        foreach (var type in new[] { typeof(Percentage), typeof(TimeInterval), typeof(WebAddress), typeof(NonBlankString), typeof(ExchangeRate), typeof(GeoCoordinate), typeof(CountryCode) })
+        foreach (var type in new[] { typeof(Percentage), typeof(Temperature), typeof(TimeInterval), typeof(WebAddress), typeof(NonBlankString), typeof(ExchangeRate), typeof(GeoCoordinate), typeof(CountryCode) })
         {
             var value = CreateValue(type);
             JsonSerializer.Deserialize(JsonSerializer.Serialize(value, type, sut), type, sut).ShouldBe(value);
@@ -305,6 +306,7 @@ public class GeneralValueObjectJsonTests
         var start = new DateTimeOffset(2026, 12, 9, 10, 0, 0, TimeSpan.FromHours(2));
         return type.Name switch
         {
+            nameof(Temperature) => Temperature.FromCelsius(-12.3456789012345).Value,
             nameof(Percentage) => Percentage.Create(15m).Value,
             nameof(TimeInterval) => TimeInterval.Create(start, start.AddHours(2)).Value,
             nameof(WebAddress) => WebAddress.Create("https://supplier.example/Orders#details").Value,

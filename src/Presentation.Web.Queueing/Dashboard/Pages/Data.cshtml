@@ -9,9 +9,10 @@
     var messagesView = IsMessagesView();
     var vm = await CreateModelAsync();
     var actionBase = vm.ActionBase;
+    var store = HttpContext.RequestServices.GetService<QueueingRegistrationStore>();
 }
 
-@if (!vm.IsAvailable)
+@if (!vm.IsAvailable && store is null)
 {
     <div class="alert alert-warning py-2 mb-0">
         Queueing is not registered. Call <code>AddQueueing()</code> to populate this page.
@@ -19,26 +20,38 @@
 }
 else
 {
+    @if (messagesView && !vm.IsAvailable)
+    {
+        <div class="text-muted">Retained messages are unavailable for this broker.</div>
+        return;
+    }
     @if (vm.Errors.Count > 0)
     {
-        <div class="alert alert-danger py-2 mb-2" data-dashboard-query-error>
+        @if (messagesView)
+        {
+            <span hidden data-dashboard-query-error></span>
+        }
+        <div class="alert alert-danger py-2 mb-2" role="alert">
             @foreach (var error in vm.Errors)
             {
                 <div>@error</div>
             }
         </div>
-        return;
+        if (messagesView) return;
     }
 
-    <div class="dashboard-history-scope">All retained messages Â· selected archive scope</div>
-    <div class="row g-2 queueing-card-grid dashboard-history-summary">
-        @RenderMetricCard("Total", vm.Stats.Total, "text-primary")
-        @RenderMetricCard("Pending", vm.Stats.Pending, "text-info")
-        @RenderMetricCard("Waiting", vm.Stats.WaitingForHandler, "text-warning")
-        @RenderMetricCard("Processing", vm.Stats.Processing, "text-warning")
-        @RenderMetricCard("Failed", vm.Stats.Failed, vm.Stats.Failed > 0 ? "text-danger" : null)
-        @RenderMetricCard("Open circuits", vm.Stats.OpenCircuits?.Count ?? 0, vm.Stats.OpenCircuits?.Count > 0 ? "text-danger" : null)
-    </div>
+    @if (vm.IsAvailable && vm.Stats is not null)
+    {
+        <div class="dashboard-history-scope">All retained messages · selected archive scope</div>
+        <div class="row g-2 queueing-card-grid dashboard-history-summary">
+            @RenderMetricCard("Total", vm.Stats.Total, "text-primary")
+            @RenderMetricCard("Pending", vm.Stats.Pending, "text-info")
+            @RenderMetricCard("Waiting", vm.Stats.WaitingForHandler, "text-warning")
+            @RenderMetricCard("Processing", vm.Stats.Processing, "text-warning")
+            @RenderMetricCard("Failed", vm.Stats.Failed, vm.Stats.Failed > 0 ? "text-danger" : null)
+            @RenderMetricCard("Open circuits", vm.Stats.OpenCircuits?.Count ?? 0, vm.Stats.OpenCircuits?.Count > 0 ? "text-danger" : null)
+        </div>
+    }
 
     <div class="queueing-data-zone" data-view="@(messagesView ? "messages" : "overview")">
         @if (messagesView)
@@ -132,66 +145,87 @@ else
         <div class="queueing-side-zone">
             @if (!messagesView)
             {
-            <section class="queueing-panel">
-                <div class="queueing-panel-header">
-                    <span>Subscriptions</span>
-                    <span class="badge rounded-pill text-bg-secondary">@vm.Subscriptions.Count</span>
-                </div>
-                <div class="queueing-panel-body">
-                @if (vm.Subscriptions.Count == 0)
-                {
-                    <div class="text-muted small py-2">No queue subscriptions are registered.</div>
-                }
-                else
-                {
-                    @foreach (var subscription in vm.Subscriptions)
-                    {
-                        var pauseQueueUrl = $"{actionBase}/queues/{Uri.EscapeDataString(subscription.QueueName)}/pause";
-                        var resumeQueueUrl = $"{actionBase}/queues/{Uri.EscapeDataString(subscription.QueueName)}/resume";
-                        var pauseTypeUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/pause";
-                        var resumeTypeUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/resume";
-                        var resetCircuitUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/circuit/reset";
-                        <div class="border-bottom py-2 d-flex align-items-center justify-content-between gap-2" data-subscription-row>
-                            <div style="min-width: 0" class="flex-grow-1">
-                                <div class="fw-medium text-break" title="@subscription.MessageType">@TrimValue(subscription.MessageType, 54)</div>
-                                <div class="text-muted small text-break">Queue: @DisplayValue(subscription.QueueName)</div>
-                                <div class="text-muted small text-break" title="@subscription.HandlerType">@TrimValue(subscription.HandlerType, 54)</div>
-                                @if (subscription.IsQueuePaused)
+                var rows = QueueSubscriptionRow.Build(store?.Subscriptions ?? [], vm.Subscriptions,
+                    HttpContext.RequestServices.GetServices<IModuleContextAccessor>());
+                <section class="queueing-panel">
+                    <div class="queueing-panel-header">
+                        <span>Subscriptions</span>
+                        <span class="badge rounded-pill text-bg-secondary">@rows.Count</span>
+                    </div>
+                    <div class="queueing-panel-body">
+                        @if (rows.Count == 0 && vm.Errors.Count == 0)
+                        {
+                            <div class="text-muted small py-2">No queue subscriptions are registered.</div>
+                        }
+                        @foreach (var row in rows)
+                        {
+                            <div class="border-bottom py-2 d-flex flex-column flex-sm-row align-items-sm-center gap-2" data-subscription-row>
+                                <div style="min-width: 0" class="flex-grow-1">
+                                    <div class="fw-medium text-break" title="@row.MessageType">@TrimValue(row.MessageType, 54)</div>
+                                    <div class="small text-break">
+                                        <span class="text-muted">Handler</span>
+                                        <span title="@row.HandlerType">@TrimValue(row.HandlerType, 54)</span>
+                                        @if (!string.IsNullOrWhiteSpace(row.ModuleName))
+                                        {
+                                            <span class="badge text-bg-secondary text-wrap text-break">@row.ModuleName</span>
+                                        }
+                                    </div>
+                                    @if (row.HasConflict)
+                                    {
+                                        <span class="badge text-bg-warning">Conflicting subscriptions</span>
+                                    }
+                                    @if (row.Report is null)
+                                    {
+                                        <span class="badge text-bg-secondary">Declared only</span>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-muted small text-break">Queue: @DisplayValue(row.Report.QueueName)</div>
+                                        @if (row.Report.IsQueuePaused)
+                                        {
+                                            <span class="badge text-bg-warning mt-1">Queue paused</span>
+                                        }
+                                        @if (row.Report.IsMessageTypePaused)
+                                        {
+                                            <span class="badge text-bg-warning mt-1">Type paused</span>
+                                        }
+                                    }
+                                </div>
+                                @if (row.Report is { } subscription && !string.IsNullOrWhiteSpace(subscription.MessageType))
                                 {
-                                    <span class="badge text-bg-warning mt-1">Queue paused</span>
-                                }
-                                @if (subscription.IsMessageTypePaused)
-                                {
-                                    <span class="badge text-bg-warning mt-1">Type paused</span>
+                                    var pauseTypeUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/pause";
+                                    var resumeTypeUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/resume";
+                                    var resetCircuitUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/circuit/reset";
+                                    <div class="d-flex flex-nowrap gap-2 align-items-center flex-shrink-0 ms-auto">
+                                        @if (!string.IsNullOrWhiteSpace(subscription.QueueName))
+                                        {
+                                            var pauseQueueUrl = $"{actionBase}/queues/{Uri.EscapeDataString(subscription.QueueName)}/pause";
+                                            var resumeQueueUrl = $"{actionBase}/queues/{Uri.EscapeDataString(subscription.QueueName)}/resume";
+                                            @if (subscription.IsQueuePaused)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-success" onclick="window.bdkQueueingAction('@resumeQueueUrl')" title="Resume queue" aria-label="Resume queue"><i class="bi bi-play-circle" aria-hidden="true"></i></button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-warning" onclick="window.bdkQueueingAction('@pauseQueueUrl')" title="Pause queue" aria-label="Pause queue"><i class="bi bi-pause-circle" aria-hidden="true"></i></button>
+                                            }
+                                        }
+                                        @if (subscription.IsMessageTypePaused)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-success" onclick="window.bdkQueueingAction('@resumeTypeUrl')" title="Resume message type" aria-label="Resume message type"><i class="bi bi-play-btn" aria-hidden="true"></i></button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-warning" onclick="window.bdkQueueingAction('@pauseTypeUrl')" title="Pause message type" aria-label="Pause message type"><i class="bi bi-pause-btn" aria-hidden="true"></i></button>
+                                        }
+
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.bdkQueueingAction('@resetCircuitUrl')" title="Reset circuit" aria-label="Reset circuit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                                    </div>
                                 }
                             </div>
-                            <div class="d-flex flex-nowrap gap-2 align-items-center flex-shrink-0 ms-auto">
-                                @if (subscription.IsQueuePaused)
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-success" onclick="window.bdkQueueingAction('@resumeQueueUrl')" title="Resume queue" aria-label="Resume queue"><i class="bi bi-play-circle" aria-hidden="true"></i></button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="window.bdkQueueingAction('@pauseQueueUrl')" title="Pause queue" aria-label="Pause queue"><i class="bi bi-pause-circle" aria-hidden="true"></i></button>
-                                }
-
-                                @if (subscription.IsMessageTypePaused)
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-success" onclick="window.bdkQueueingAction('@resumeTypeUrl')" title="Resume message type" aria-label="Resume message type"><i class="bi bi-play-btn" aria-hidden="true"></i></button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="window.bdkQueueingAction('@pauseTypeUrl')" title="Pause message type" aria-label="Pause message type"><i class="bi bi-pause-btn" aria-hidden="true"></i></button>
-                                }
-
-                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.bdkQueueingAction('@resetCircuitUrl')" title="Reset circuit" aria-label="Reset circuit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
-                            </div>
-                        </div>
-                    }
-                }
-                </div>
-            </section>
-
+                        }
+                    </div>
+                </section>
             }
             @if (messagesView)
             {
@@ -261,6 +295,7 @@ else
         catch (Exception ex)
         {
             logger?.LogWarning(ex, "Queueing dashboard: stats failed.");
+            model.Stats = null;
             model.Errors.Add("Queue message statistics could not be loaded.");
         }
 
@@ -315,7 +350,7 @@ else
             catch (Exception ex)
             {
                 logger?.LogWarning(ex, "Queueing dashboard: subscriptions query failed.");
-                model.Errors.Add("Subscriptions could not be loaded.");
+                model.Errors.Add("Broker subscriptions could not be loaded.");
             }
         }
 

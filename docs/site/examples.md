@@ -58,24 +58,10 @@ dotnet run --project examples/EventSourcingDemo/EventSourcingDemo.Presentation.W
 
 For persistence and API contracts, see [Event Sourcing](reference/features-event-sourcing.md) and [Endpoints](reference/features-presentation-endpoints.md).
 
-### WeatherFiesta
+## Add features to an existing application
 
-Source: [`examples/WeatherFiesta`](https://github.com/bridgingIT/bITdevKit/tree/main/examples/WeatherFiesta)
+Follow [Build an app with DevKit](getting-started-existing-app.md) to add a Customers module to a minimal ASP.NET Core API. The walkthrough covers request handling, the domain model and persistence.
 
-Use it to:
-
-- examine ActiveEntity and modular vertical slices in a weather dashboard
-- learn service-agent abstractions through the Open-Meteo integration
-- trace commands, queries, requester pipelines, scheduled ingestion, and data export
-- inspect subscription-gated features, developer dashboards, console commands, and MCP integration
-- read a host assembled from individual features
-
-Its `Program.cs` starts from `DevKitWebApplication.CreateBuilder` and registers each feature with its own `Add...` call, such as requester, messaging, queueing, storage, profiling and the dashboard. It is the full reference for [adding DevKit to an existing app](getting-started-existing-app.md), which adds the same registrations one at a time.
-
-Run it from the repository root:
-
-```bash
-dotnet run --project examples/WeatherFiesta/WeatherFiesta.Presentation.Web.Server
-```
+Use the [feature recipes](getting-started-existing-app-features.md) to add individual capabilities and see where each middleware call belongs in the request pipeline.
 
 For architecture, host configuration, and test support, see [Architecture](architecture.md), [Configuration](reference/features-presentation-configuration.md), and [Testing Common XUnit](reference/testing-common-xunit.md).

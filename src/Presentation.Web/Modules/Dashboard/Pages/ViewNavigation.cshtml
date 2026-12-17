@@ -1,0 +1,5 @@
+@inherits RazorSlice<ModulesDashboardViewModel>
+<nav class="nav nav-pills dashboard-view-tabs mb-2" aria-label="Module views" data-dashboard-view="@(Model.ShowContracts ? "contracts" : "overview")">
+    <a class="nav-link @(!Model.ShowContracts ? "active" : "")" aria-current="@(!Model.ShowContracts ? "page" : null)" href="@Model.Path">Overview</a>
+    <a class="nav-link @(Model.ShowContracts ? "active" : "")" aria-current="@(Model.ShowContracts ? "page" : null)" href="@(Model.Path + "/contracts")">Contracts</a>
+</nav>

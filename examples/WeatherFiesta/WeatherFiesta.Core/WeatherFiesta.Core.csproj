@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BridgingIT.DevKit.Examples.WeatherFiesta.Core</AssemblyName>
+    <RootNamespace>BridgingIT.DevKit.Examples.WeatherFiesta</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WeatherFiesta.Core.Contracts\WeatherFiesta.Core.Contracts.csproj" />
+    <ProjectReference Include="..\WeatherFiesta.Subscriptions.Contracts\WeatherFiesta.Subscriptions.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Caching\Application.Caching.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Identity\Application.Identity.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Jobs\Application.Jobs.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Messaging\Application.Messaging.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Notifications\Application.Notifications.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Orchestrations\Application.Orchestrations.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Queueing\Application.Queueing.csproj" />
+    <ProjectReference Include="..\..\..\src\Application.Storage\Application.Storage.csproj" />
+    <ProjectReference Include="..\..\..\src\Common.Caching\Common.Caching.csproj" />
+    <ProjectReference Include="..\..\..\src\Common.Mapping\Common.Mapping.csproj" />
+    <ProjectReference Include="..\..\..\src\Common.Utilities\Common.Utilities.csproj" />
+    <ProjectReference Include="..\..\..\src\Domain\Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Infrastructure.EntityFramework.SqlServer\Infrastructure.EntityFramework.SqlServer.csproj" />
+    <ProjectReference Include="..\..\..\src\Infrastructure.EntityFramework\Infrastructure.EntityFramework.csproj" />
+    <ProjectReference Include="..\..\..\src\Common.Utilities.CodeGen\Common.Utilities.CodeGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\..\src\Domain.CodeGen\Domain.CodeGen.csproj" OutputItemType="Analyzer" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Infrastructure\EntityFramework\Migrations\" />
+  </ItemGroup>
+</Project>

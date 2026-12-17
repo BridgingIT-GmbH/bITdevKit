@@ -72,6 +72,8 @@ public class OpenMeteoClientTests
         result.ShouldBeNull();
     }
 
+    /// <summary>Checks the coordinates of Berlin in the provider response.</summary>
+    /// <example><code>await tests.SearchCitiesAllAsync_Berlin_ReturnsMultipleResults();</code></example>
     [Fact]
     public async Task SearchCitiesAllAsync_Berlin_ReturnsMultipleResults()
     {
@@ -84,8 +86,8 @@ public class OpenMeteoClientTests
         var berlin = response.Results.FirstOrDefault(r => r.CountryCode == "DE" && r.Name == "Berlin");
         berlin.ShouldNotBeNull();
         berlin.CountryCode.ShouldBe("DE");
-        berlin.Latitude.ShouldBeInRange(52m, 53m);
-        berlin.Longitude.ShouldBeInRange(13m, 14m);
+        berlin.Latitude.ShouldBeInRange(52, 53);
+        berlin.Longitude.ShouldBeInRange(13, 14);
     }
 
     [Fact]
@@ -125,12 +127,12 @@ public class OpenMeteoClientTests
     public async Task GetWeatherAsync_Paris_ReturnsCurrentAndDailyAndHourly()
     {
         // Paris coordinates
-        var result = await this.client.GetWeatherAsync(48.8566m, 2.3522m, "Europe/Paris", 3);
+        var result = await this.client.GetWeatherAsync(48.8566, 2.3522, "Europe/Paris", 3);
 
         // Current weather
         result.ShouldNotBeNull();
         result.Current.ShouldNotBeNull();
-        result.Current.Temperature.ShouldBeInRange(-30m, 50m);
+        result.Current.Temperature.ShouldBeInRange(-30d, 50d);
         result.Current.WeatherCode.ShouldBeInRange(0, 99); // WMO code range
         result.Current.WindSpeed.ShouldBeGreaterThan(0);
         result.Current.Humidity.ShouldBeInRange(0, 100);
@@ -157,28 +159,32 @@ public class OpenMeteoClientTests
 
         foreach (var hour in result.Hourly)
         {
-            hour.Temperature.ShouldBeInRange(-30m, 50m);
+            hour.Temperature.ShouldBeInRange(-30d, 50d);
             hour.WeatherCode.ShouldBeInRange(0, 99);
             hour.RelativeHumidity.ShouldBeInRange(0, 100);
         }
     }
 
+    /// <summary>Checks the forecast for Amsterdam.</summary>
+    /// <example><code>await tests.GetWeatherAsync_Amsterdam_ReturnsValidData();</code></example>
     [Fact]
     public async Task GetWeatherAsync_Amsterdam_ReturnsValidData()
     {
-        var result = await this.client.GetWeatherAsync(52.3676m, 4.9041m, "Europe/Amsterdam", 1);
+        var result = await this.client.GetWeatherAsync(52.3676, 4.9041, "Europe/Amsterdam", 1);
 
         result.ShouldNotBeNull();
         result.Current.ShouldNotBeNull();
-        result.Current.Temperature.ShouldBeInRange(-30m, 50m); // Reasonable temperature range
+        result.Current.Temperature.ShouldBeInRange(-30d, 50d); // Reasonable temperature range
     }
 
+    /// <summary>Checks that a forecast can include missing measurements.</summary>
+    /// <example><code>await tests.GetWeatherAsync_NullableFields_HandleGracefully();</code></example>
     [Fact]
     public async Task GetWeatherAsync_NullableFields_HandleGracefully()
     {
         // Verify that nullable fields (precipitation_probability_max, uv_index_max, etc.)
         // don't crash the parser
-        var result = await this.client.GetWeatherAsync(51.5074m, -0.1278m, "Europe/London", 7);
+        var result = await this.client.GetWeatherAsync(51.5074, -0.1278, "Europe/London", 7);
 
         result.ShouldNotBeNull();
         result.Daily.ShouldNotBeNull();

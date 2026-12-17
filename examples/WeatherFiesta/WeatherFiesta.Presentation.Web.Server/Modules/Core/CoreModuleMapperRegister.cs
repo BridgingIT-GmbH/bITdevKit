@@ -11,17 +11,21 @@ using Mapster;
 /// <summary>
 /// Mapster registration for Core module entity-to-model mappings.
 /// </summary>
+/// <example><code>new CoreModuleMapperRegister().Register(config);</code></example>
 public class CoreModuleMapperRegister : IRegister
 {
     /// <summary>
     /// Registers all entity-to-model mappings for the Core module.
     /// </summary>
     /// <param name="config">The TypeAdapterConfig to register mappings on.</param>
+    /// <example><code>new CoreModuleMapperRegister().Register(config);</code></example>
     public void Register(TypeAdapterConfig config)
     {
         // City → CityModel
         config.ForType<City, CityModel>()
             .Map(dest => dest.Id, src => src.Id.Value.ToString())
+            .Map(dest => dest.Country, src => src.CountryCode.Name)
+            .Map(dest => dest.CountryCode, src => src.CountryCode.Value)
             .Map(dest => dest.Latitude, src => src.Location != null ? src.Location.Latitude : 0)
             .Map(dest => dest.Longitude, src => src.Location != null ? src.Location.Longitude : 0)
             .Map(dest => dest.ConcurrencyVersion, src => src.ConcurrencyVersion.ToString());
@@ -29,6 +33,8 @@ public class CoreModuleMapperRegister : IRegister
         // City → AdminCityModel
         config.ForType<City, AdminCityModel>()
             .Map(dest => dest.Id, src => src.Id.Value.ToString())
+            .Map(dest => dest.Country, src => src.CountryCode.Name)
+            .Map(dest => dest.CountryCode, src => src.CountryCode.Value)
             .Map(dest => dest.Latitude, src => src.Location != null ? src.Location.Latitude : 0)
             .Map(dest => dest.Longitude, src => src.Location != null ? src.Location.Longitude : 0)
             .Map(dest => dest.ConcurrencyVersion, src => src.ConcurrencyVersion.ToString())
@@ -43,6 +49,10 @@ public class CoreModuleMapperRegister : IRegister
 
         // CurrentWeather → CurrentWeatherModel
         config.ForType<CurrentWeather, CurrentWeatherModel>()
+            .Map(dest => dest.Humidity, src => src.Humidity.Value)
+            .Map(dest => dest.CloudCover, src => src.CloudCover.Value)
+            .Map(dest => dest.Temperature, src => src.Temperature.Celsius)
+            .Map(dest => dest.ApparentTemperature, src => src.ApparentTemperature.Celsius)
             .Map(dest => dest.Id, src => src.Id.Value.ToString())
             .Map(dest => dest.CityId, src => src.CityId.Value.ToString())
             .Map(dest => dest.WeatherDescription, src => GetWeatherDescription(src.WeatherCode))
@@ -51,6 +61,10 @@ public class CoreModuleMapperRegister : IRegister
 
         // WeatherForecast → WeatherForecastModel
         config.ForType<WeatherForecast, WeatherForecastModel>()
+            .Map(dest => dest.TemperatureMin, src => src.TemperatureMin.Celsius)
+            .Map(dest => dest.TemperatureMax, src => src.TemperatureMax.Celsius)
+            .Map(dest => dest.ApparentTemperatureMin, src => src.ApparentTemperatureMin.Celsius)
+            .Map(dest => dest.ApparentTemperatureMax, src => src.ApparentTemperatureMax.Celsius)
             .Map(dest => dest.Id, src => src.Id.Value.ToString())
             .Map(dest => dest.CityId, src => src.CityId.Value.ToString())
             .Map(dest => dest.DayWeatherDescription, src => GetWeatherDescription(src.DayWeatherCode))
@@ -61,6 +75,10 @@ public class CoreModuleMapperRegister : IRegister
 
         // HourlyForecast → HourlyForecastModel
         config.ForType<HourlyForecast, HourlyForecastModel>()
+            .Map(dest => dest.RelativeHumidity, src => src.RelativeHumidity.Value)
+            .Map(dest => dest.CloudCover, src => src.CloudCover.Value)
+            .Map(dest => dest.Temperature, src => src.Temperature.Celsius)
+            .Map(dest => dest.ApparentTemperature, src => src.ApparentTemperature.Celsius)
             .Map(dest => dest.WeatherDescription, src => GetWeatherDescription(src.WeatherCode));
 
         // UserProfile → UserProfileModel
@@ -74,6 +92,7 @@ public class CoreModuleMapperRegister : IRegister
 
         // WeatherAlert → WeatherAlertModel
         config.ForType<WeatherAlert, WeatherAlertModel>()
+            .Map(dest => dest.Temperature, src => src.Temperature == null ? (double?)null : src.Temperature.Celsius)
             .Map(dest => dest.Type, src => src.Type.Value)
             .Map(dest => dest.Severity, src => src.Severity.Value);
 
@@ -82,27 +101,9 @@ public class CoreModuleMapperRegister : IRegister
             .Map(dest => dest.Category, src => src.Category.Value)
             .Map(dest => dest.Severity, src => src.Severity.Value);
 
-        // UserSubscription → UserSubscriptionModel
-        config.ForType<UserSubscription, UserSubscriptionModel>()
-            .Map(dest => dest.Id, src => src.Id.Value.ToString())
-            .Map(dest => dest.Plan, src => src.Plan.Value)
-            .Map(dest => dest.PlanDescription, src => src.Plan.Description)
-            .Map(dest => dest.MaxCities, src => src.Plan.Details.MaxCities)
-            .Map(dest => dest.MaxForecastDays, src => src.Plan.Details.MaxForecastDays)
-            .Map(dest => dest.AllowsComparison, src => src.Plan.Details.AllowsComparison)
-            .Map(dest => dest.AllowsExport, src => src.Plan.Details.AllowsExport)
-            .Map(dest => dest.Status, src => src.Status.Value)
-            .Map(dest => dest.BillingCycle, src => src.BillingCycle.Value)
-            .Map(dest => dest.ActivePeriod, src => src.ActivePeriod.ToIsoRangeString())
-            .Map(dest => dest.IsActive, src => src.IsActive)
-            .Map(dest => dest.ConcurrencyVersion, src => src.ConcurrencyVersion.ToString());
-
         // Enumeration converters
         RegisterConverter<TemperatureUnit>(config);
         RegisterConverter<WindSpeedUnit>(config);
-        RegisterConverter<SubscriptionPlan>(config);
-        RegisterConverter<SubscriptionStatus>(config);
-        RegisterConverter<SubscriptionBillingCycle>(config);
     }
 
     private static string GetWeatherDescription(int weatherCode)

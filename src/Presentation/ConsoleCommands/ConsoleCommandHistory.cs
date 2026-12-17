@@ -16,7 +16,7 @@ using System.Text;
 /// </summary>
 /// <example>
 /// <code>
-/// ConsoleCommandHistory.Initialize("WeatherFiesta");
+/// ConsoleCommandHistory.Initialize("Parcels");
 /// ConsoleCommandHistory.Append("storage blobs clients");
 /// </code>
 /// </example>
@@ -64,7 +64,7 @@ public static class ConsoleCommandHistory
     /// <param name="assemblyName">The application or assembly name used to isolate history files.</param>
     /// <example>
     /// <code>
-    /// ConsoleCommandHistory.Initialize("WeatherFiesta");
+    /// ConsoleCommandHistory.Initialize("Parcels");
     /// </code>
     /// </example>
     public static void Initialize(string assemblyName = null)

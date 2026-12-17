@@ -13,6 +13,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command that lists all cities with their current weather conditions.
 /// </summary>
+/// <example><code>var command = new CityListConsoleCommand { Filter = "Berlin" };</code></example>
 public class CityListConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the optional city, country, or country-code filter.</summary>
@@ -27,6 +28,7 @@ public class CityListConsoleCommand : AppGroupConsoleCommandBase
     public CityListConsoleCommand() : base("cities", "List all cities with current weather", "list", "ls", "city-list", "cl") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         var cityResult = await City.FindAllAsync(null, CancellationToken.None);
@@ -42,8 +44,8 @@ public class CityListConsoleCommand : AppGroupConsoleCommandBase
         {
             cities = cities
                 .Where(city => city.Name.Contains(this.Filter, StringComparison.OrdinalIgnoreCase)
-                    || city.Country.Contains(this.Filter, StringComparison.OrdinalIgnoreCase)
-                    || city.CountryCode.Contains(this.Filter, StringComparison.OrdinalIgnoreCase))
+                    || city.CountryCode.Name.Contains(this.Filter, StringComparison.OrdinalIgnoreCase)
+                    || city.CountryCode.Value.Contains(this.Filter, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 
@@ -83,13 +85,13 @@ public class CityListConsoleCommand : AppGroupConsoleCommandBase
 
                 table.AddRow(
                     Markup.Escape(city.Name),
-                    Markup.Escape(city.Country),
-                    Markup.Escape(city.CountryCode),
+                    Markup.Escape(city.CountryCode.Name),
+                    Markup.Escape(city.CountryCode.Value),
                     city.Location?.Latitude.ToString("F4") ?? "-",
                     city.Location?.Longitude.ToString("F4") ?? "-",
                     Markup.Escape(city.TimeZone ?? "-"),
                     city.Elevation?.ToString() ?? "-",
-                    weather is not null ? $"{weather.Temperature}°C" : "-",
+                    weather is not null ? $"{weather.Temperature.Celsius}°C" : "-",
                     condition is not null ? condition.Value : (weather?.WeatherCode.ToString() ?? "-"));
             }
 
@@ -112,8 +114,8 @@ public class CityListConsoleCommand : AppGroupConsoleCommandBase
 
                 table.AddRow(
                     Markup.Escape(city.Name),
-                    Markup.Escape(city.Country),
-                    weather is not null ? $"{weather.Temperature}°C" : "-",
+                    Markup.Escape(city.CountryCode.Name),
+                    weather is not null ? $"{weather.Temperature.Celsius}°C" : "-",
                     condition is not null ? condition.Value : (weather?.WeatherCode.ToString() ?? "-"));
             }
 
@@ -141,7 +143,7 @@ public class CityListConsoleCommand : AppGroupConsoleCommandBase
                 var (city, weather) = citiesWithWeather[i];
                 chart.AddItem(
                     city.Name,
-                    (double)weather.Temperature,
+                    weather.Temperature.Celsius,
                     colors[i % colors.Length]);
             }
 

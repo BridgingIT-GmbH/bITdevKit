@@ -112,8 +112,8 @@
                 <div class="col-6 col-lg-3">
                     <div class="border rounded p-2 h-100">
                         <div class="text-muted small">Humidity</div>
-                        <div class="fs-5 fw-semibold">@citiesModel.CurrentWeather.Humidity%</div>
-                        <div class="text-muted small">@citiesModel.CurrentWeather.CloudCover% cloud cover</div>
+                        <div class="fs-5 fw-semibold">@FormatDecimal(citiesModel.CurrentWeather.Humidity)%</div>
+                        <div class="text-muted small">@FormatDecimal(citiesModel.CurrentWeather.CloudCover)% cloud cover</div>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
@@ -369,10 +369,10 @@
             DayWeatherCode = forecast.DayWeatherCode,
             DayWeatherDescription = GetWeatherDescription(forecast.DayWeatherCode),
             DayWeatherIcon = GetWeatherIcon(forecast.DayWeatherCode),
-            TemperatureMax = forecast.TemperatureMax,
-            TemperatureMin = forecast.TemperatureMin,
-            ApparentTemperatureMax = forecast.ApparentTemperatureMax,
-            ApparentTemperatureMin = forecast.ApparentTemperatureMin,
+            TemperatureMax = forecast.TemperatureMax.Celsius,
+            TemperatureMin = forecast.TemperatureMin.Celsius,
+            ApparentTemperatureMax = forecast.ApparentTemperatureMax.Celsius,
+            ApparentTemperatureMin = forecast.ApparentTemperatureMin.Celsius,
             PrecipitationSum = forecast.PrecipitationSum,
             PrecipitationProbabilityMax = forecast.PrecipitationProbabilityMax,
             WindSpeedMax = forecast.WindSpeedMax,
@@ -397,9 +397,9 @@
         {
             Id = hourlyForecast.Id,
             Hour = hourlyForecast.Hour,
-            Temperature = hourlyForecast.Temperature,
-            RelativeHumidity = hourlyForecast.RelativeHumidity,
-            ApparentTemperature = hourlyForecast.ApparentTemperature,
+            Temperature = hourlyForecast.Temperature.Celsius,
+            RelativeHumidity = hourlyForecast.RelativeHumidity.Value,
+            ApparentTemperature = hourlyForecast.ApparentTemperature.Celsius,
             PrecipitationProbability = hourlyForecast.PrecipitationProbability,
             Precipitation = hourlyForecast.Precipitation,
             WeatherCode = hourlyForecast.WeatherCode,
@@ -407,7 +407,7 @@
             WindSpeed = hourlyForecast.WindSpeed,
             WindDirection = hourlyForecast.WindDirection,
             WindGusts = hourlyForecast.WindGusts,
-            CloudCover = hourlyForecast.CloudCover,
+            CloudCover = hourlyForecast.CloudCover.Value,
             Visibility = hourlyForecast.Visibility,
             IsDay = hourlyForecast.IsDay
         };
@@ -469,7 +469,7 @@
             : $"{DisplayValue(city.Country)} ({city.CountryCode})";
     }
 
-    private static string FormatCoordinate(decimal value)
+    private static string FormatCoordinate(double value)
     {
         return value.ToString("0.####", CultureInfo.InvariantCulture);
     }
@@ -479,9 +479,9 @@
         return value?.ToString("N0", CultureInfo.InvariantCulture) ?? "0";
     }
 
-    private static string FormatTemperature(decimal value)
+    private static string FormatTemperature(double value)
     {
-        return $"{FormatDecimal(value)} °C";
+        return value.ToString("0.#", CultureInfo.InvariantCulture) + " °C";
     }
 
     private static string FormatDecimal(decimal value)

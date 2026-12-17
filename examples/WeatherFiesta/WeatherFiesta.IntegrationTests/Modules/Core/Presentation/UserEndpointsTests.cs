@@ -7,8 +7,9 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Presentation
 
 /// <summary>
 /// Integration tests for user profile and preferences endpoints.
-/// Uses real IRequester pipeline with InMemory EF Core.
+/// Exercises the Requester pipeline and SQL Server persistence through HTTP.
 /// </summary>
+/// <example><code>await tests.UpdateUserProfile_ReturnsOk();</code></example>
 [Trait("Category", "Integration")]
 [Collection(WeatherFiestaTestCollection.Name)]
 public class UserEndpointsTests
@@ -40,6 +41,8 @@ public class UserEndpointsTests
         content.Email.ShouldBe("test@example.com");
     }
 
+    /// <summary>Checks that both endpoints return the normalized address as a string.</summary>
+    /// <example><code>await tests.UpdateUserProfile_ReturnsOk();</code></example>
     [Fact]
     public async Task UpdateUserProfile_ReturnsOk()
     {
@@ -48,7 +51,7 @@ public class UserEndpointsTests
         var updateModel = new UserProfileUpdateModel
         {
             Name = "Updated Name",
-            Email = "updated@example.com"
+            Email = " Updated@EXAMPLE.COM "
         };
 
         // Act
@@ -59,12 +62,28 @@ public class UserEndpointsTests
         var result = await response.Content.ReadFromJsonAsync<UserProfileModel>();
         result.ShouldNotBeNull();
         result.Name.ShouldBe("Updated Name");
-        result.Email.ShouldBe("updated@example.com");
+        result.Email.ShouldBe("Updated@example.com");
 
         // Verify via GET
         var getResponse = await this.client.GetAsync("/api/core/users/me");
         var profile = await getResponse.Content.ReadFromJsonAsync<UserProfileModel>();
         profile.Name.ShouldBe("Updated Name");
+        profile.Email.ShouldBe("Updated@example.com");
+    }
+
+    /// <summary>Rejects a display name in the email field without changing either profile field.</summary>
+    /// <example><code>await tests.UpdateUserProfile_WithDisplayNameInEmail_LeavesProfileUnchanged();</code></example>
+    [Fact]
+    public async Task UpdateUserProfile_WithDisplayNameInEmail_LeavesProfileUnchanged()
+    {
+        var update = new UserProfileUpdateModel { Name = "Updated Name", Email = "Lee <lee@example.org>" };
+
+        var response = await this.client.PutAsJsonAsync("/api/core/users/me", update);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        var profile = await this.client.GetFromJsonAsync<UserProfileModel>("/api/core/users/me");
+        profile.Name.ShouldBe("Test User");
+        profile.Email.ShouldBe("test@example.com");
     }
 
     [Fact]

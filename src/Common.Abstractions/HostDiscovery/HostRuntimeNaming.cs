@@ -7,7 +7,7 @@ using System.Text;
 /// </summary>
 /// <example>
 /// <code>
-/// var runtimeId = HostRuntimeNaming.CreateRuntimeId("BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server", 1234);
+/// var runtimeId = HostRuntimeNaming.CreateRuntimeId("Parcels.Presentation.Web.Server", 1234);
 /// </code>
 /// </example>
 public static class HostRuntimeNaming

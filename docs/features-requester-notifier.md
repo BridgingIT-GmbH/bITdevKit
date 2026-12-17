@@ -1038,6 +1038,36 @@ public class EmailSentNotification : NotificationBase
 }
 ```
 
+#### Publishing after commit
+
+Use `PublishAsync` when the fact is already established. If application code owns the transaction, commit it first.
+
+```csharp
+await transaction.CommitAsync(cancellationToken);
+var published = await notifier.PublishAsync(
+    new CustomerChangedNotification(snapshot), cancellationToken: cancellationToken);
+```
+
+When `DatabaseTransactionPipelineBehavior<,>` owns an EF Core transaction, the handler returns before the commit. Register the behavior on Requester, register Notifier normally, and apply `[HandlerDatabaseTransaction(contextName: "Customers")]` to the request handler. No module registration is required. After a successful save, check the scheduling result inside the handler.
+
+```csharp
+var scheduled = await notifier.PublishAfterCommitAsync(
+    new CustomerChangedNotification(snapshot), cancellationToken: cancellationToken);
+
+if (scheduled.IsFailure)
+{
+    return Result.Failure(scheduled.Messages, scheduled.Errors);
+}
+
+return Result.Success();
+```
+
+- A successful result accepts a notification for the current transaction attempt. Pass an immutable payload. The scheduler copies the publication options. Without an active transaction owned by this behavior, including when it joins an external transaction, scheduling fails and nothing publishes immediately.
+- Caller cancellation applies through the commit. A failed request, rollback or failed commit discards the pending notifications. If `[HandlerRetry]` retries a handler, only the successful attempt contributes notifications. The same rule applies when EF Core retries the transaction.
+- After commit, Notifier selects handlers by the concrete notification type, even if the caller passed an `INotification` variable. The behavior awaits each publication in scheduling order using the host stopping token, or `CancellationToken.None` without a host.
+- If publication fails, the behavior tries to log the failure and continues with the next notification. A logging failure also leaves the committed result intact.
+- This is in-process delivery. Shutdown can interrupt it. Use [module contracts](./features-modules.md#appendix-b-inter-module-communication-using-contracts) only when a notification is part of a module's public API.
+
 #### Using `PublishOptions`
 
 ```csharp

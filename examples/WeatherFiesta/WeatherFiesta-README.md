@@ -1,6 +1,8 @@
 # WeatherFiesta
 
-Weather dashboard module built on [bITdevKit](../../README.md). Demonstrates ActiveEntity pattern, service agent abstraction, subscription plans, and the full IRequester pipeline.
+Two-module weather application built on [bITdevKit](../../README.md). Demonstrates ActiveEntity pattern, service agent abstraction, subscription plans, and the full IRequester pipeline.
+
+See the [application documentation index](docs/INDEX.md) for requirements, architecture and design decisions.
 
 ## Overview
 
@@ -10,13 +12,16 @@ Weather data comes from [Open-Meteo](https://open-meteo.com/). The typed HTTP cl
 
 ## Architecture
 
-Clean Onion / Modular vertical slices:
+[WeatherFiesta.Core](WeatherFiesta.Core/WeatherFiesta.Core.csproj) and [WeatherFiesta.Subscriptions](WeatherFiesta.Subscriptions/WeatherFiesta.Subscriptions.csproj) run in the same web host. Each module has its own implementation project with `Application/`, `Domain/` and `Infrastructure/` folders.
+
+Each implementation references both Contracts projects. Neither references the other implementation. Application services and handlers use the public contracts for lookups and notifications. The host registers the modules and exposes their endpoints under `Modules/Core/` and `Modules/Subscriptions/`.
 
 ```
 Domain          →  Aggregates, Value Objects, Enumerations, Specifications, Domain Events, Rules
-Application     →  Commands, Queries, Models, Abstractions (IWeatherAgent, IWeatherGeocodingClient), Tasks
-Infrastructure  →  EF Core (CoreDbContext, configurations), OpenMeteo client, WeatherAgent implementation
-Presentation    →  Minimal API endpoints, CoreModule registration
+Application     →  Commands, queries, contract implementations, notification handlers and application services
+Contracts       →  Public lookup interfaces, immutable snapshots and notifications
+Infrastructure  →  EF Core (CoreDbContext, SubscriptionsDbContext, configurations), OpenMeteo client, WeatherAgent implementation
+Presentation    →  Minimal API endpoints, CoreModule and SubscriptionsModule registration
 ```
 
 ### Domain
@@ -24,7 +29,7 @@ Presentation    →  Minimal API endpoints, CoreModule registration
 | Artifact | Examples |
 |---|---|
 | **Aggregates / Entities** | `City`, `UserCity`, `UserProfile`, `UserSubscription`, `CurrentWeather`, `WeatherForecast`, `HourlyForecast`, `WeatherAlert`, `WeatherRecommendation` |
-| **Value Objects** | `Location` (latitude/longitude) |
+| **Value Objects** | `Temperature` for current conditions, forecasts and alerts, `Percentage` for humidity and cloud cover, `CountryCode` for `City.CountryCode`, `GeoCoordinate` for `City.Location`, `EmailAddress` for `UserProfile.Email` |
 | **Enumerations** | `TemperatureUnit`, `WindSpeedUnit`, `WeatherConditionCode` (WMO codes), `AlertType`, `AlertSeverity`, `RecommendationCategory`, `RecommendationSeverity`, `SubscriptionPlan`, `SubscriptionStatus`, `SubscriptionBillingCycle` |
 | **Specifications** | `CitySpecifications`, `UserSubscriptionSpecifications` |
 | **Domain Events** | `CityCreatedDomainEvent` |
@@ -34,29 +39,31 @@ Presentation    →  Minimal API endpoints, CoreModule registration
 
 | Artifact | Purpose |
 |---|---|
-| **Commands** | `CityCreateCommand`, `CityUnsubscribeCommand`, `CityIngestCommand`, `SetPrimaryCityCommand`, `ReorderCitiesCommand`, `UserProfileUpdateCommand`, `UserPreferencesUpdateCommand`, `UserDeleteCommand`, `AdminCityCreateCommand`, `AdminCityUpdateCommand`, `AdminCityDeleteCommand`, `AdminCityIngestCommand`, `AdminCityWeatherResetCommand`, `AdminUserSubscriptionUpdateCommand` |
-| **Queries** | `CitySuggestionQuery`, `UserCitiesQuery`, `CityWeatherQuery`, `CitySunQuery`, `CityAlertsQuery`, `CityCompareQuery`, `CityExportQuery`, `CityWeatherExportQuery`, `CityRecommendationsQuery`, `DashboardQuery`, `UserProfileQuery`, `UserPreferencesQuery`, `UserSubscriptionQuery`, `AdminCitiesQuery`, `AdminCitySubscriptionsQuery`, `AdminUserSubscriptionsQuery`, `AdminUserSubscriptionQuery` |
+| **Commands** | `CityCreateCommand`, `CityUnsubscribeCommand`, `CityIngestCommand`, `SetPrimaryCityCommand`, `ReorderCitiesCommand`, `UserProfileUpdateCommand`, `UserPreferencesUpdateCommand`, `UserDeleteCommand`, `AdminCityCreateCommand`, `AdminCityUpdateCommand`, `AdminCityDeleteCommand`, `AdminCityIngestCommand`, `AdminCityWeatherResetCommand`, `AdminUserDeleteCommand`, `AdminUserSubscriptionUpdateCommand` |
+| **Queries** | `CitySuggestionQuery`, `UserCitiesQuery`, `CityWeatherQuery`, `CitySunQuery`, `CityAlertsQuery`, `CityCompareQuery`, `CityExportQuery`, `ForecastExportAccessQuery`, `CityRecommendationsQuery`, `DashboardQuery`, `UserProfileQuery`, `UserPreferencesQuery`, `UserSubscriptionQuery`, `AdminCitiesQuery`, `AdminCitySubscriptionsQuery`, `AdminUserSubscriptionsQuery`, `AdminUserSubscriptionQuery`, `SubscriptionInfoQuery` |
 | **Models (DTOs)** | `CityModel`, `UserCityModel`, `CitySuggestionModel`, `CurrentWeatherModel`, `WeatherForecastModel`, `HourlyForecastModel`, `WeatherAlertModel`, `WeatherRecommendationModel`, `DashboardModel`, `UserProfileModel`, `UnitPreferencesModel`, `UserSubscriptionModel`, `AdminCityModel`, `AdminCityCreateModel`, `AdminCityUpdateModel`, `AdminCitySubscriptionModel` |
 | **Abstractions** | `IWeatherAgent` — ingests weather data; `IWeatherGeocodingClient` — city search/geocoding |
-| **Tasks** | `WeatherIngestionJob` (Jobs scheduled weather ingestion), `WeatherCleanupJob` (Jobs scheduled weather retention cleanup), `CoreSubscriptionSeederTask` (seeds default subscriptions on startup) |
+| **Tasks** | `WeatherIngestionJob` (Jobs scheduled weather ingestion), `WeatherCleanupJob` (Jobs scheduled weather retention cleanup), `SubscriptionsSeederTask` (seeds default subscriptions on startup) |
 | **Messages** | `WeatherActivityMessage` / `WeatherActivityMessageHandler` |
 
 ### Infrastructure
 
+Keep each EF Core configuration in the project that owns the entity. `ModuleDbContextBase` discovers mappings in the assembly of each context.
+
 | Artifact | Purpose |
 |---|---|
-| **EF Core** | `CoreDbContext` with entity type configurations for all aggregates |
+| **EF Core** | `CoreDbContext` for weather and profiles, `SubscriptionsDbContext` for user plans |
 | **Configurations** | `CityEntityTypeConfiguration`, `UserCityEntityTypeConfiguration`, `UserProfileEntityTypeConfiguration`, `UserSubscriptionEntityTypeConfiguration`, `CurrentWeatherEntityTypeConfiguration`, `WeatherForecastEntityTypeConfiguration` |
-| **OpenMeteo** | `OpenMeteoClient` (HTTP), `OpenMeteoWeatherAgent` (implements `IWeatherAgent`), `WeatherGeocodingClientAdapter` (implements `IWeatherGeocodingClient`), `IOpenMeteoClient`, `GeocodingResult`, `WeatherData` |
+| **OpenMeteo** | `OpenMeteoClient` (HTTP), `OpenMeteoWeatherAgent` (implements `IWeatherAgent`), `OpenMeteoGeocodingClient` (implements `IWeatherGeocodingClient`), `IOpenMeteoClient`, `GeocodingResult`, `WeatherData` |
 
 ### Presentation
 
 | Artifact | Purpose |
 |---|---|
-| **Endpoints** | `CoreCityEndpoints`, `CoreWeatherEndpoints`, `CoreUserEndpoints`, `CoreDashboardEndpoints`, `CoreAdminEndpoints`, `CoreSubscriptionEndpoints` |
-| **Module** | `CoreModule` — registers all services, DbContext, Jobs scheduler, startup tasks |
+| **Endpoints** | `CityEndpoints`, `WeatherEndpoints`, `UserEndpoints`, `DashboardEndpoints`, `AdminEndpoints`, `SubscriptionEndpoints` |
+| **Modules** | `CoreModule` and `SubscriptionsModule` each register their contracts, services, endpoints and persistence. |
 | **Configuration** | `CoreModuleConfiguration` with `OpenMeteoOptions` |
-| **Mapping** | `CoreModuleMapperRegister` (Mapster profiles) |
+| **Mapping** | `CoreModuleMapperRegister` and `SubscriptionsMapperRegister` (Mapster profiles) |
 
 ## Application caching
 
@@ -125,13 +132,21 @@ Domain entities extend `ActiveEntity<TEntity, TId>` and implement `IAuditable`, 
 ```csharp
 public class City : ActiveEntity<City, CityId>, IAuditable, IConcurrency
 {
-    public string Name { get; set; }
-    public string CountryCode { get; set; }
-    public Location Location { get; set; }
+    public string Name { get; private set; }
+    public CountryCode CountryCode { get; private set; }
+    public GeoCoordinate Location { get; private set; }
     public AuditState AuditState { get; set; } = new();
     public Guid ConcurrencyVersion { get; set; }
 }
 ```
+
+City create and update requests take a two-letter `countryCode`. `CountryCode.Create(" de ")` validates the code and normalizes it to `DE`. EF Core stores only the code. City responses and CSV exports get the English name (`Germany`) from `CountryCode.Name`.
+
+`GeoCoordinate.Create(latitude, longitude)` validates both coordinates in degrees. The API uses `double` for each coordinate. EF Core maps them to the `Latitude` and `Longitude` columns in SQL Server as `float(53)`.
+
+`Temperature.FromCelsius` validates current, daily and hourly readings, including apparent temperatures. EF Core stores each reading as a Celsius `float(53)` in SQL Server. API responses expose numeric Celsius values. Alerts include the triggering temperature only when it applies.
+
+The ingestion pipeline accepts humidity and cloud cover from 0% through 100% for current conditions and hourly forecasts. It converts these readings with `Percentage.FromPercent`. A reading of 65.5% appears as `65.5` in the API and CSV export.
 
 ActiveEntity provides built-in domain event publishing, audit state tracking, and typed IDs via `[TypedEntityId<Guid>]`.
 
@@ -164,7 +179,34 @@ Queries use `CitySpecifications` and `UserSubscriptionSpecifications` for reusab
 | **Pro** | 25 | 16 | Yes | Yes |
 | **Enterprise** | Unlimited | 16 | Yes | Yes |
 
-Each plan has a `SubscriptionPlanDetails` with `MaxCities`, `MaxForecastDays`, `AllowsComparison`, `AllowsExport`. The `SubscriptionSeederTask` assigns the configured default plan to new users.
+Each plan has a `SubscriptionPlanDetails` with `MaxCities`, `MaxForecastDays`, `AllowsComparison`, `AllowsExport`. Both modules use the host database connection. `SubscriptionsSeederTask` creates the `subscriptions.Subscriptions` table when needed and seeds missing example accounts. Existing plans in the old Core schema are ignored. The first lookup for a new user provisions Free.
+
+### Manage users and plans
+
+Sign in to the development dashboard as an administrator and open [Subscriptions → Users & Plans](https://localhost:5001/_bdk/dashboard/app/subscriptions/users). Search by name, email or user ID. Use the plan and status filters to narrow the list.
+
+- **Edit profile** changes the WeatherFiesta display name and email. The sign-in account stays with the identity provider.
+- **Edit plan** changes the plan, status, billing cycle and optional end date in UTC. To restore access, select Active and clear any past end date.
+- **Delete profile** asks for confirmation, then removes the profile and city follows. After Core commits, Subscriptions receives a notification to remove the plan.
+
+The list matches profiles and plans by user ID. Opening it does not create missing records.
+
+### Try Pull and Push
+
+Start the local host with seed data and use the **Module communication** section of [WeatherFiesta-REST.http](WeatherFiesta-REST.http). Run the existing **Login** request for the administrator first. Use a fresh example database so Han Solo has Free and four saved cities.
+
+1. Sign in as Han and read his subscription. Use the returned user ID for the two administrator requests. As Han, request the cities export. Free denies it.
+2. As the administrator, set Han's plan to Basic using **Users & Plans** or the admin API. Retry the export as Han and check the CSV response. Core calls `ISubscriptionContract.GetCurrentAsync` through `WeatherAccessService` for each check.
+3. Return Han to Free. After the change commits, Core's `SubscriptionChangedHandler` logs one warning with a count of four and a limit of three. List cities to confirm that all four remain. Export is denied again.
+4. Open [Modules](https://localhost:5001/_bdk/dashboard/modules) as the administrator. The Contracts tab shows both relationships above and `UserDeletedNotification` from Core to `UserDeletedHandler` in Subscriptions. An administrator's deletion triggers that cleanup. Self-service profile deletion preserves the plan.
+
+Both notification handlers run in process. A failure after commit is logged and can leave cleanup incomplete. A failed warning cannot grant access because Core reads the current limits for every operation.
+
+To check the flow with an isolated SQL Server container, run the [module communication tests](WeatherFiesta.IntegrationTests/Modules/Subscriptions/ModuleCommunicationTests.cs) from the repository root with Docker running.
+
+```sh
+dotnet test examples/WeatherFiesta/WeatherFiesta.IntegrationTests --filter FullyQualifiedName~ModuleCommunicationTests
+```
 
 ## API Endpoints
 
@@ -379,138 +421,153 @@ dotnet test examples/WeatherFiesta/WeatherFiesta.IntegrationTests
 
 ```
 WeatherFiesta/
-├── WeatherFiesta.Domain/
-│   └── Modules/
-│       └── Core/
-│           ├── Events/
-│           │   └── CityCreatedDomainEvent.cs
-│           ├── Model/
-│           │   ├── City.cs
-│           │   ├── CurrentWeather.cs
-│           │   ├── Enumerations.cs
-│           │   ├── HourlyForecast.cs
-│           │   ├── Location.cs
-│           │   ├── UserCity.cs
-│           │   ├── UserProfile.cs
-│           │   ├── UserSubscription.cs
-│           │   ├── WeatherAlert.cs
-│           │   ├── WeatherForecast.cs
-│           │   └── WeatherRecommendation.cs
-│           ├── Rules/
-│           │   └── WeatherRuleEngine.cs
-│           └── Specifications/
-│               ├── CitySpecifications.cs
-│               └── UserSubscriptionSpecifications.cs
-├── WeatherFiesta.Application/
-│   └── Modules/
-│       └── Core/
-│           ├── Abstractions/
-│           │   ├── IWeatherAgent.cs
-│           │   └── IWeatherGeocodingClient.cs
-│           ├── Commands/
-│           │   ├── AdminCityCreateCommand.cs
-│           │   ├── AdminCityDeleteCommand.cs
-│           │   ├── AdminCityIngestCommand.cs
-│           │   ├── AdminCityUpdateCommand.cs
-│           │   ├── AdminCityWeatherResetCommand.cs
-│           │   ├── AdminUserSubscriptionUpdateCommand.cs
-│           │   ├── CityCreateCommand.cs
-│           │   ├── CityIngestCommand.cs
-│           │   ├── CityUnsubscribeCommand.cs
-│           │   ├── ReorderCitiesCommand.cs
-│           │   ├── SetPrimaryCityCommand.cs
-│           │   ├── UserDeleteCommand.cs
-│           │   ├── UserPreferencesUpdateCommand.cs
-│           │   └── UserProfileUpdateCommand.cs
-│           ├── Messages/
-│           │   ├── WeatherActivityMessage.cs
-│           │   └── WeatherActivityMessageHandler.cs
-│           ├── Models/
-│           │   ├── AdminCityCreateModel.cs
-│           │   ├── AdminCityModel.cs
-│           │   ├── AdminCitySubscriptionModel.cs
-│           │   ├── AdminCityUpdateModel.cs
-│           │   ├── CityModel.cs
-│           │   ├── CitySuggestionModel.cs
-│           │   ├── CurrentWeatherModel.cs
-│           │   ├── DashboardModel.cs
-│           │   ├── HourlyForecastModel.cs
-│           │   ├── UnitPreferencesModel.cs
-│           │   ├── UserCityModel.cs
-│           │   ├── UserProfileModel.cs
-│           │   ├── UserSubscriptionModel.cs
-│           │   ├── WeatherAlertModel.cs
-│           │   ├── WeatherForecastModel.cs
-│           │   └── WeatherRecommendationModel.cs
-│           ├── Queries/
-│           │   ├── AdminCitiesQuery.cs
-│           │   ├── AdminCitySubscriptionsQuery.cs
-│           │   ├── AdminUserSubscriptionQuery.cs
-│           │   ├── AdminUserSubscriptionsQuery.cs
-│           │   ├── CityAlertsQuery.cs
-│           │   ├── CityCompareQuery.cs
-│           │   ├── CityExportQuery.cs
-│           │   ├── CityRecommendationsQuery.cs
-│           │   ├── CitySuggestionQuery.cs
-│           │   ├── CitySunQuery.cs
-│           │   ├── CityWeatherExportQuery.cs
-│           │   ├── CityWeatherQuery.cs
-│           │   ├── DashboardQuery.cs
-│           │   ├── UserCitiesQuery.cs
-│           │   ├── UserPreferencesQuery.cs
-│           │   ├── UserProfileQuery.cs
-│           │   └── UserSubscriptionQuery.cs
-│           ├── Jobs/
-│           │   ├── WeatherCleanupJob.cs
-│           │   └── WeatherIngestionJob.cs
-│           └── Tasks/
-│               └── CoreSeederTask.cs
-├── WeatherFiesta.Infrastructure/
-│   └── Modules/
-│       └── Core/
-│           ├── EntityFramework/
-│           │   ├── Configurations/
-│           │   │   ├── CityEntityTypeConfiguration.cs
-│           │   │   ├── CurrentWeatherEntityTypeConfiguration.cs
-│           │   │   ├── UserCityEntityTypeConfiguration.cs
-│           │   │   ├── UserProfileEntityTypeConfiguration.cs
-│           │   │   ├── UserSubscriptionEntityTypeConfiguration.cs
-│           │   │   └── WeatherForecastEntityTypeConfiguration.cs
-│           │   ├── CoreDbContext.cs
-│           │   └── CoreDbContextFactory.cs
-│           └── OpenMeteo/
-│               ├── GeocodingResult.cs
-│               ├── IOpenMeteoClient.cs
-│               ├── OpenMeteoClient.cs
-│               ├── OpenMeteoWeatherAgent.cs
-│               ├── WeatherData.cs
-│               └── WeatherGeocodingClientAdapter.cs
+├── WeatherFiesta.Core/
+│   ├── Application/
+│   │   ├── Abstractions/
+│   │   │   ├── IWeatherAgent.cs
+│   │   │   └── IWeatherGeocodingClient.cs
+│   │   ├── Commands/
+│   │   │   ├── AdminCityCreateCommand.cs
+│   │   │   ├── AdminCityDeleteCommand.cs
+│   │   │   ├── AdminCityIngestCommand.cs
+│   │   │   ├── AdminCityUpdateCommand.cs
+│   │   │   ├── AdminCityWeatherResetCommand.cs
+│   │   │   ├── AdminUserDeleteCommand.cs
+│   │   │   ├── CityCreateCommand.cs
+│   │   │   ├── CityIngestCommand.cs
+│   │   │   ├── CityUnsubscribeCommand.cs
+│   │   │   ├── ReorderCitiesCommand.cs
+│   │   │   ├── SetPrimaryCityCommand.cs
+│   │   │   ├── UserDeleteCommand.cs
+│   │   │   ├── UserPreferencesUpdateCommand.cs
+│   │   │   └── UserProfileUpdateCommand.cs
+│   │   ├── Messages/
+│   │   │   ├── WeatherActivityMessage.cs
+│   │   │   └── WeatherActivityMessageHandler.cs
+│   │   ├── Models/
+│   │   │   ├── AdminCityCreateModel.cs
+│   │   │   ├── AdminCityModel.cs
+│   │   │   ├── AdminCitySubscriptionModel.cs
+│   │   │   ├── AdminCityUpdateModel.cs
+│   │   │   ├── CityModel.cs
+│   │   │   ├── CitySuggestionModel.cs
+│   │   │   ├── CurrentWeatherModel.cs
+│   │   │   ├── DashboardModel.cs
+│   │   │   ├── HourlyForecastModel.cs
+│   │   │   ├── UnitPreferencesModel.cs
+│   │   │   ├── UserCityModel.cs
+│   │   │   ├── UserProfileModel.cs
+│   │   │   ├── WeatherAlertModel.cs
+│   │   │   ├── WeatherForecastModel.cs
+│   │   │   └── WeatherRecommendationModel.cs
+│   │   ├── Notifications/SubscriptionChangedHandler.cs
+│   │   ├── Services/WeatherAccessService.cs
+│   │   ├── Queries/
+│   │   │   ├── AdminCitiesQuery.cs
+│   │   │   ├── AdminCitySubscriptionsQuery.cs
+│   │   │   ├── CityAlertsQuery.cs
+│   │   │   ├── CityCompareQuery.cs
+│   │   │   ├── CityExportQuery.cs
+│   │   │   ├── CityRecommendationsQuery.cs
+│   │   │   ├── CitySuggestionQuery.cs
+│   │   │   ├── CitySunQuery.cs
+│   │   │   ├── ForecastExportAccessQuery.cs
+│   │   │   ├── CityWeatherQuery.cs
+│   │   │   ├── DashboardQuery.cs
+│   │   │   ├── UserCitiesQuery.cs
+│   │   │   ├── UserPreferencesQuery.cs
+│   │   │   └── UserProfileQuery.cs
+│   │   ├── Jobs/
+│   │   │   ├── WeatherCleanupJob.cs
+│   │   │   └── WeatherIngestionJob.cs
+│   │   └── Tasks/
+│   │       └── CoreSeederTask.cs
+│   ├── Domain/
+│   │   ├── Events/
+│   │   │   └── CityCreatedDomainEvent.cs
+│   │   ├── Model/
+│   │   │   ├── City.cs
+│   │   │   ├── CurrentWeather.cs
+│   │   │   ├── Enumerations.cs
+│   │   │   ├── HourlyForecast.cs
+│   │   │   ├── UserCity.cs
+│   │   │   ├── UserProfile.cs
+│   │   │   ├── WeatherAlert.cs
+│   │   │   ├── WeatherForecast.cs
+│   │   │   └── WeatherRecommendation.cs
+│   │   ├── Rules/
+│   │   │   └── WeatherRuleEngine.cs
+│   │   └── Specifications/
+│   │       └── CitySpecifications.cs
+│   └── Infrastructure/
+│       ├── EntityFramework/
+│       │   ├── Configurations/
+│       │   │   ├── CityEntityTypeConfiguration.cs
+│       │   │   ├── CurrentWeatherEntityTypeConfiguration.cs
+│       │   │   ├── UserCityEntityTypeConfiguration.cs
+│       │   │   ├── UserProfileEntityTypeConfiguration.cs
+│       │   │   └── WeatherForecastEntityTypeConfiguration.cs
+│       │   ├── CoreDbContext.cs
+│       │   └── CoreDbContextFactory.cs
+│       └── OpenMeteo/
+│           ├── GeocodingResult.cs
+│           ├── IOpenMeteoClient.cs
+│           ├── OpenMeteoClient.cs
+│           ├── OpenMeteoGeocodingClient.cs
+│           ├── OpenMeteoWeatherAgent.cs
+│           └── WeatherData.cs
+├── WeatherFiesta.Core.Contracts/
+│   └── Users/UserDeletedNotification.cs
+├── WeatherFiesta.Subscriptions/
+│   ├── Application/
+│   │   ├── Commands/AdminUserSubscriptionUpdateCommand.cs
+│   │   ├── Contracts/
+│   │   │   ├── SubscriptionContract.cs
+│   │   │   └── SubscriptionInfoQuery.cs
+│   │   ├── Models/
+│   │   ├── Notifications/UserDeletedHandler.cs
+│   │   ├── Queries/
+│   │   └── Services/UserSubscriptionService.cs
+│   ├── Domain/
+│   │   ├── Model/
+│   │   │   ├── Enumerations.cs
+│   │   │   └── UserSubscription.cs
+│   │   └── Specifications/UserSubscriptionSpecifications.cs
+│   └── Infrastructure/
+│       ├── EntityFramework/
+│       │   ├── Configurations/UserSubscriptionEntityTypeConfiguration.cs
+│       │   └── SubscriptionsDbContext.cs
+│       └── SubscriptionsSeederTask.cs
+├── WeatherFiesta.Subscriptions.Contracts/
+│   └── Subscriptions/
+│       ├── ISubscriptionContract.cs
+│       ├── SubscriptionInfo.cs
+│       └── SubscriptionChangedNotification.cs
 ├── WeatherFiesta.Presentation.Web.Server/
 │   ├── Modules/
+│   │   ├── Subscriptions/                    SubscriptionsModule, SubscriptionEndpoints and mapping
 │   │   └── Core/
 │   │       ├── CoreModule.cs
 │   │       ├── CoreModuleMapperRegister.cs
 │   │       └── Endpoints/
-│   │           ├── CoreAdminEndpoints.cs
-│   │           ├── CoreCityEndpoints.cs
-│   │           ├── CoreDashboardEndpoints.cs
-│   │           ├── CoreSubscriptionEndpoints.cs
-│   │           ├── CoreUserEndpoints.cs
-│   │           └── CoreWeatherEndpoints.cs
+│   │           ├── AdminEndpoints.cs
+│   │           ├── CityEndpoints.cs
+│   │           ├── DashboardEndpoints.cs
+│   │           ├── UserEndpoints.cs
+│   │           └── WeatherEndpoints.cs
 │   ├── Program.cs
 │   └── ProgramExtensions.cs
+├── WeatherFiesta.UnitTests/
+│   └── Modules/Subscriptions/SubscriptionContractTests.cs
 └── WeatherFiesta.IntegrationTests/
-    ├── ApplicationCommandTests.cs
-    ├── ApplicationQueryTests.cs
-    ├── CoreAdminEndpointsTests.cs
-    ├── CoreCityEndpointsTests.cs
-    ├── CoreDashboardEndpointsTests.cs
-    ├── CoreSubscriptionEndpointsTests.cs
-    ├── CoreUserEndpointsTests.cs
-    ├── CoreWeatherEndpointsTests.cs
-    ├── WeatherFiestaApplicationFactory.cs
-    └── TestData.cs
+    └── Modules/
+        ├── Core/
+        │   ├── Application/                   Command and query tests
+        │   ├── Presentation/                  HTTP, authorization and dashboard tests
+        │   └── WeatherFiestaApplicationFactory.cs
+        └── Subscriptions/ModuleCommunicationTests.cs
 ```
+
 ## Node-aware metrics
 
 The host uses `AddNodeIdentity(configuration.GetSection("NodeIdentity"))` and `AddMetrics(...WithEntityFramework<CoreDbContext>().WithBroadcastingControls())`. The default node ID is the normalized machine name. Set `NodeIdentity:NodeId` only when a different stable logical identity is needed. A fresh process gets a new RunId automatically, shared with Profiling.

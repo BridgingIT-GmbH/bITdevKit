@@ -11,6 +11,7 @@ using BridgingIT.DevKit.Application.Messaging;
 using BridgingIT.DevKit.Application.Orchestrations;
 using BridgingIT.DevKit.Application.Queueing;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core.Orchestrations;
+using BridgingIT.DevKit.Examples.WeatherFiesta.Contracts.Modules.Subscriptions;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 using BridgingIT.DevKit.Presentation.Web.Dashboard;
 using Microsoft.AspNetCore.Hosting;
@@ -138,7 +139,7 @@ public sealed class ProfilingEndpointsTests(
 
         using (var scope = this.host.Services.CreateScope())
         {
-            var context = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+            var context = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
             var subscription = await context.UserSubscriptions.SingleAsync(value =>
                 value.UserId == TestData.TestUserId
             );
@@ -175,6 +176,10 @@ public sealed class ProfilingEndpointsTests(
         var routes = new[]
         {
             "/app/core",
+            "/modules",
+            "/modules/content",
+            "/modules/contracts",
+            "/modules/contracts/content",
             "/app/core/profiling",
             "/app/core/profiling/content",
             "/app/core/api-requests",
@@ -202,7 +207,15 @@ public sealed class ProfilingEndpointsTests(
             using var authorized = await SendDashboardAsync(this.client, url, "admin");
             authorized.StatusCode.ShouldBe(HttpStatusCode.OK, route);
             authorized.Headers.Contains("X-Request-Profiling-Id").ShouldBeFalse();
-            (await authorized.Content.ReadAsStringAsync()).ShouldNotBeNullOrWhiteSpace();
+            var content = await authorized.Content.ReadAsStringAsync();
+            content.ShouldNotBeNullOrWhiteSpace();
+            if (route == "/modules/contracts")
+            {
+                content.ShouldContain(nameof(ISubscriptionContract));
+                content.ShouldContain(nameof(WeatherAccessService));
+                content.ShouldContain(nameof(SubscriptionChangedHandler));
+                content.ShouldContain(nameof(UserDeletedHandler));
+            }
         }
 
         using var health = await this.client.GetAsync("/healthz");

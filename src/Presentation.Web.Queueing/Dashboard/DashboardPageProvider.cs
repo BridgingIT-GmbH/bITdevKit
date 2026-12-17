@@ -46,15 +46,18 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
     {
         var service = context.RequestServices.GetService<IQueueBrokerService>();
         var url = DashboardEndpoints.BuildQueueingPath(context.RequestServices.GetRequiredService<DashboardEndpointsOptions>());
-        var databaseReadyService = context.RequestServices.GetService<IDatabaseReadyService>();
-        if (databaseReadyService?.IsReady() == false)
-        {
-            return CreateCard("-", "Database starting", url);
-        }
-
         if (service is null)
         {
-            return CreateCard("Unavailable", "AddQueueing() is not registered", url);
+            var store = context.RequestServices.GetService<QueueingRegistrationStore>();
+            return store is null
+                ? CreateCard("Unavailable", "AddQueueing() is not registered", url)
+                : CreateCard(store.Subscriptions.Count.ToString("N0", CultureInfo.InvariantCulture),
+                    "Declared in this host", url, "Subscriptions");
+        }
+
+        if (context.RequestServices.GetService<IDatabaseReadyService>()?.IsReady() == false)
+        {
+            return CreateCard("-", "Database starting", url);
         }
 
         try
@@ -70,8 +73,8 @@ public sealed class DashboardPageProvider(DashboardEndpointsOptions options) : I
         }
     }
 
-    private static DashboardPageCard CreateCard(string value, string detail, string url) =>
-        new("Queueing", "Queue messages", value)
+    private static DashboardPageCard CreateCard(string value, string detail, string url, string subtitle = "Queue messages") =>
+        new("Queueing", subtitle, value)
         {
             Detail = detail,
             Icon = "inboxes",

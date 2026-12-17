@@ -40,7 +40,7 @@ that quantity or posting a receipt. See [Domain Aggregates](features-domain-aggr
 
 - `ValueObject` provides equality over the concrete type and its ordered components.
 - Scalar base classes remove repeated equality and comparison code.
-- Built-in values cover mailboxes, web links, text, percentages, currencies, exchange rates, and locations.
+- Built-in values cover mailboxes, web links, text, percentages, currencies, exchange rates, temperatures, and locations.
 - `TimeInterval` expresses UTC delivery windows with an exclusive end.
 - `InclusiveRange<T>` and `NonEmptyList<T>` express bounds and collection cardinality.
 - Factory contracts let DevKit JSON deserialization reuse validation and normalization.
@@ -65,6 +65,7 @@ value. Factories on the concrete types supply the domain rules.
 | `Money` | Decimal amount together with a currency |
 | `ExchangeRate` | Positive multiplier between a source and target currency |
 | `TimeInterval` | Nonempty UTC interval with an inclusive start and exclusive end |
+| `Temperature` | Celsius and Fahrenheit readings stored as a Celsius `double` |
 | `GeoCoordinate` | Finite latitude and longitude in degrees |
 | `CountryCode` | Assigned ISO 3166-1 alpha-2 code and its English display name |
 | `InclusiveRange<T>` | Inclusive lower and upper bounds |
@@ -326,6 +327,17 @@ if (deliveryWindow.IsSuccess)
     var includesEnd = deliveryWindow.Value.Contains(deliveryStart.AddHours(2)); // false
 }
 ```
+
+## Temperatures
+
+Use `Temperature.FromCelsius` or `Temperature.FromFahrenheit` at the point where you know
+the input unit. Both factories return a failed result for non-finite readings and values
+below absolute zero (−273.15 °C or −459.67 °F). `Temperature.Create` takes Celsius.
+
+For example, `Temperature.FromFahrenheit(68)` and `Temperature.FromCelsius(20)` produce
+equal temperatures. `Value` and `Celsius` both return `20`, and `Fahrenheit` returns `68`.
+Equality and ordering use the stored `double` without rounding. Round for display after
+converting to the desired unit.
 
 ## Countries and coordinates
 

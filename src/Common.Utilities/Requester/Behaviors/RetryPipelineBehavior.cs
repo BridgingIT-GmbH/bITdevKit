@@ -19,15 +19,26 @@ using Polly.Retry;
 /// <param name="loggerFactory">The factory used to create the behavior logger.</param>
 /// <param name="policyCache">The handler policy cache.</param>
 /// <param name="options">Default retry settings used when an attribute omits values.</param>
+/// <param name="notifications">The scoped queue for notifications scheduled by a retryable handler.</param>
+/// <example><code>services.AddRequester().WithBehavior(typeof(RetryPipelineBehavior&lt;,&gt;));</code></example>
 public class RetryPipelineBehavior<TRequest, TResponse>(
     ILoggerFactory loggerFactory,
     ConcurrentDictionary<Type, PolicyConfig> policyCache,
-    IOptions<RetryOptions> options = null) : PipelineBehaviorBase<TRequest, TResponse>(loggerFactory)
+    IOptions<RetryOptions> options,
+    DeferredNotificationContext notifications) : PipelineBehaviorBase<TRequest, TResponse>(loggerFactory)
     where TRequest : class
     where TResponse : IResult
 {
     private readonly ConcurrentDictionary<Type, PolicyConfig> policyCache = policyCache ?? throw new ArgumentNullException(nameof(policyCache));
     private readonly RetryOptions retryOptions = options?.Value ?? new RetryOptions();
+
+    /// <summary>Creates a retry behavior for hosts without deferred publication.</summary>
+    /// <example><code>var behavior = new RetryPipelineBehavior&lt;Save, IResult&gt;(factory, policies);</code></example>
+    public RetryPipelineBehavior(
+        ILoggerFactory loggerFactory, ConcurrentDictionary<Type, PolicyConfig> policyCache, IOptions<RetryOptions> options = null)
+        : this(loggerFactory, policyCache, options, null)
+    {
+    }
 
     /// <inheritdoc/>
     protected override bool CanProcess(TRequest request, Type handlerType)
@@ -78,7 +89,17 @@ public class RetryPipelineBehavior<TRequest, TResponse>(
             })
             .Build();
 
-        return await pipeline.ExecuteAsync(async _ => await next().AnyContext(), cancellationToken).AnyContext();
+        return await pipeline.ExecuteAsync(async _ =>
+        {
+            using var attempt = notifications?.BeginRetry();
+            var result = await next().AnyContext();
+            if (result.IsSuccess)
+            {
+                attempt?.CompleteRetry();
+            }
+
+            return result;
+        }, cancellationToken).AnyContext();
     }
 
     /// <inheritdoc/>

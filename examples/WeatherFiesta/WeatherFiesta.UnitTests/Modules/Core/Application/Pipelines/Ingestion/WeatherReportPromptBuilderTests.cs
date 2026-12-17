@@ -11,6 +11,7 @@ using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 /// <summary>
 /// Unit tests for <see cref="WeatherReportPromptBuilder" />.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~WeatherReportPromptBuilderTests</code></example>
 public sealed class WeatherReportPromptBuilderTests
 {
     [Theory]
@@ -46,10 +47,10 @@ public sealed class WeatherReportPromptBuilderTests
                 new WeatherForecastDayInput(
                     new DateOnly(2026, 06, 09),
                     2,
-                    16m,
-                    24m,
-                    15m,
-                    25m,
+                    16,
+                    24,
+                    15,
+                    25,
                     1.2m,
                     20,
                     18m,
@@ -60,6 +61,6 @@ public sealed class WeatherReportPromptBuilderTests
                     54000,
                     [])
             ],
-            new CurrentWeatherInput(21m, 20m, 55, 2, 14m, 180, 28m, 0.1m, 40, 1015m, DateTime.UtcNow));
+            new CurrentWeatherInput(21, 20, 55, 2, 14m, 180, 28m, 0.1m, 40, 1015m, DateTime.UtcNow));
     }
 }

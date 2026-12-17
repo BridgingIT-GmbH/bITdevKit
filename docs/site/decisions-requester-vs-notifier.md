@@ -46,6 +46,10 @@ Notifier returns success when no handlers match. Use Requester for a required op
 
 Requester and Notifier do not provide durable broker delivery by themselves. Use Messaging, Queueing, or a domain-event outbox when that delivery requirement matters.
 
+## When to publish
+
+If your code owns the transaction, call `PublishAsync` after committing. Inside a Requester handler whose transaction is owned by the EF Core pipeline, call `PublishAfterCommitAsync` and check its result. This works without modules. Success means acceptance. Scheduling fails with no supported transaction or an externally owned transaction. Rollback discards pending notifications. Once committed, publication uses host shutdown cancellation and logs failures without changing the successful result. See [Publishing after commit](reference/features-requester-notifier.md#publishing-after-commit).
+
 ## Example
 
 Send an application-defined `ReserveStockRequest` through Requester because checkout needs a reservation result before it can continue.

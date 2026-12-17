@@ -19,6 +19,11 @@
 }
 else
 {
+    @if (messagesView && !vm.HasMessageStore)
+    {
+        <div class="text-muted">Retained messages are unavailable for this broker.</div>
+        return;
+    }
     @if (vm.Errors.Count > 0)
     {
         <div class="alert alert-danger py-2 mb-2" data-dashboard-query-error>
@@ -27,18 +32,21 @@ else
                 <div>@error</div>
             }
         </div>
-        return;
+        if (messagesView) return;
     }
 
-    <div class="dashboard-history-scope">All retained messages Â· selected archive scope</div>
-    <div class="row g-2 messaging-card-grid dashboard-history-summary">
-        @RenderMetricCard("Total", vm.Stats.Total, "text-primary")
-        @RenderMetricCard("Pending", vm.Stats.Pending, "text-info")
-        @RenderMetricCard("Processing", vm.Stats.Processing, "text-warning")
-        @RenderMetricCard("Succeeded", vm.Stats.Succeeded, "text-success")
-        @RenderMetricCard("Failed", vm.Stats.Failed, vm.Stats.Failed > 0 ? "text-danger" : null)
-        @RenderMetricCard("Dead-lettered", vm.Stats.DeadLettered, vm.Stats.DeadLettered > 0 ? "text-danger" : null)
-    </div>
+    @if (vm.HasMessageStore && vm.Stats is not null)
+    {
+        <div class="dashboard-history-scope">All retained messages · selected archive scope</div>
+        <div class="row g-2 messaging-card-grid dashboard-history-summary">
+            @RenderMetricCard("Total", vm.Stats.Total, "text-primary")
+            @RenderMetricCard("Pending", vm.Stats.Pending, "text-info")
+            @RenderMetricCard("Processing", vm.Stats.Processing, "text-warning")
+            @RenderMetricCard("Succeeded", vm.Stats.Succeeded, "text-success")
+            @RenderMetricCard("Failed", vm.Stats.Failed, vm.Stats.Failed > 0 ? "text-danger" : null)
+            @RenderMetricCard("Dead-lettered", vm.Stats.DeadLettered, vm.Stats.DeadLettered > 0 ? "text-danger" : null)
+        </div>
+    }
 
     <div class="messaging-data-zone" data-view="@(messagesView ? "messages" : "overview")">
         @if (messagesView)
@@ -133,47 +141,56 @@ else
         <div class="messaging-side-zone">
             @if (!messagesView)
             {
-            <section class="messaging-panel">
-                <div class="messaging-panel-header">
-                    <span>Subscriptions</span>
-                    <span class="badge rounded-pill text-bg-secondary">@vm.Subscriptions.Count</span>
-                </div>
-                <div class="messaging-panel-body">
-                @if (vm.Subscriptions.Count == 0)
-                {
-                    <div class="text-muted small py-2">No message subscriptions are registered.</div>
-                }
-                else
-                {
-                    @foreach (var subscription in vm.Subscriptions)
-                    {
-                        var pauseUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/pause";
-                        var resumeUrl = $"{actionBase}/types/{Uri.EscapeDataString(subscription.MessageType)}/resume";
-                        <div class="border-bottom py-2 d-flex align-items-center justify-content-between gap-2" data-subscription-row>
-                            <div style="min-width: 0" class="flex-grow-1">
-                                <div class="fw-medium text-break" title="@subscription.MessageType">@TrimValue(subscription.MessageType, 54)</div>
-                                <div class="text-muted small text-break" title="@subscription.HandlerType">@TrimValue(subscription.HandlerType, 54)</div>
-                                @if (subscription.IsMessageTypePaused)
-                                {
-                                    <span class="badge text-bg-warning mt-1">Paused</span>
-                                }
+                var groups = MessageSubscriptionGroup.Build(
+                    HttpContext.RequestServices.GetServices<MessageSubscriptionRegistration>(),
+                    vm.Subscriptions, HttpContext.RequestServices.GetServices<IModuleContextAccessor>());
+                <section class="messaging-panel">
+                    <div class="messaging-panel-header">
+                        <span>Subscriptions</span>
+                        <span class="badge rounded-pill text-bg-secondary">@groups.Sum(g => g.Handlers.Count)</span>
+                    </div>
+                    <div class="messaging-panel-body">
+                        @if (groups.Count == 0 && vm.Errors.Count == 0)
+                        {
+                            <div class="text-muted small py-2">No message subscriptions are registered.</div>
+                        }
+                        @foreach (var group in groups)
+                        {
+                            var count = group.Handlers.Count;
+                            <div class="border-bottom py-2" data-subscription-row>
+                                <div class="d-flex flex-wrap gap-2 align-items-center">
+                                    <span class="fw-medium text-break" title="@group.MessageType">@TrimValue(group.MessageType, 65)</span>
+                                    <span class="small text-muted">@count @(count == 1 ? "handler" : "handlers")</span>
+                                    @if (group.IsPaused == true)
+                                    {
+                                        <span class="badge text-bg-warning">Paused</span>
+                                    }
+                                    @if (vm.Summary?.Capabilities?.SupportsPauseResume == true && group.IsPaused is bool paused)
+                                    {
+                                        var url = $"{actionBase}/types/{Uri.EscapeDataString(group.BrokerType)}/{(paused ? "resume" : "pause")}";
+                                        var label = paused ? "Resume message type" : "Pause message type";
+                                        <button type="button" class="btn btn-sm ms-auto @(paused ? "btn-outline-success" : "btn-outline-warning")"
+                                                onclick="window.bdkMessagingAction('@url')" title="@label" aria-label="@label">
+                                            <i class="bi @(paused ? "bi-play-circle" : "bi-pause-circle")" aria-hidden="true"></i>
+                                        </button>
+                                    }
+                                </div>
+                                <ul class="list-unstyled mb-0 ms-2 ps-3 border-start">
+                                    @foreach (var handler in group.Handlers)
+                                    {
+                                        <li class="d-flex align-items-center flex-wrap gap-2 small mt-1">
+                                            <span class="text-muted text-break" title="@handler.HandlerType">@TrimValue(handler.HandlerType, 65)</span>
+                                            @if (!string.IsNullOrWhiteSpace(handler.ModuleName))
+                                            {
+                                                <span class="badge text-bg-secondary text-wrap text-break">@handler.ModuleName</span>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
                             </div>
-                            <div class="d-flex flex-nowrap gap-2 align-items-center flex-shrink-0 ms-auto">
-                                @if (subscription.IsMessageTypePaused)
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-success" onclick="window.bdkMessagingAction('@resumeUrl')" title="Resume message type" aria-label="Resume message type"><i class="bi bi-play-circle" aria-hidden="true"></i></button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="window.bdkMessagingAction('@pauseUrl')" title="Pause message type" aria-label="Pause message type"><i class="bi bi-pause-circle" aria-hidden="true"></i></button>
-                                }
-                            </div>
-                        </div>
-                    }
-                }
-                </div>
-            </section>
-
+                        }
+                    </div>
+                </section>
             }
             @if (messagesView)
             {
@@ -224,10 +241,11 @@ else
 
         if (service is null)
         {
-            model.IsAvailable = false;
+            model.IsAvailable = DashboardMessagingViewModel.HasMessaging(HttpContext.RequestServices);
             return model;
         }
 
+        model.HasMessageStore = true;
         var messagesView = IsMessagesView();
         var status = TryParseEnum<BrokerMessageStatus>(GetQuery("status"));
         var archive = messagesView ? GetArchiveFilter(GetQuery("archive")) : false;
@@ -242,6 +260,7 @@ else
         catch (Exception ex)
         {
             logger?.LogWarning(ex, "Messaging dashboard: stats failed.");
+            model.Stats = null;
             model.Errors.Add("Message statistics could not be loaded.");
         }
 
@@ -297,7 +316,7 @@ else
             catch (Exception ex)
             {
                 logger?.LogWarning(ex, "Messaging dashboard: subscriptions query failed.");
-                model.Errors.Add("Subscriptions could not be loaded.");
+                model.Errors.Add("Broker subscription state could not be loaded. Only startup registrations are available.");
             }
         }
 

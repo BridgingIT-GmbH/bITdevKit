@@ -114,7 +114,7 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
 
         await dbContext.Database.EnsureCreatedAsync();
         this.Services.GetService<IDatabaseReadyService>()?.SetReady(nameof(CoreDbContext));
-        await TestData.SeedAsync(dbContext);
+        await TestData.SeedAsync(dbContext, scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>());
         this.seeded = true;
     }
 
@@ -130,7 +130,7 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
         this.RequireOwnedTarget(dbContext);
         await dbContext.Database.EnsureDeletedAsync();
         await dbContext.Database.EnsureCreatedAsync();
-        await TestData.SeedAsync(dbContext);
+        await TestData.SeedAsync(dbContext, scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>());
         var cleared = await this.Services.GetRequiredService<IApplicationCache>()
             .GetCollection<CitySuggestionModel[]>(CitySuggestionService.CollectionName).ClearAsync();
         if (cleared.IsFailure) { throw new InvalidOperationException("The test geocoding collection did not clear."); }
@@ -170,6 +170,10 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
                         t => t?.Assembly?.GetName().Name == "Microsoft.EntityFrameworkCore.SqlServer"));
 
                 if (st == typeof(DbContextOptions<CoreDbContext>) ||
+                    st == typeof(SubscriptionsDbContext) ||
+                    st == typeof(DbContextOptions<SubscriptionsDbContext>) ||
+                    st == typeof(Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<SubscriptionsDbContext>) ||
+                    st == typeof(Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<CoreDbContext>) ||
                     st == typeof(DbContextOptions) ||
                     st == typeof(CoreDbContext) ||
                     st == typeof(IDbContextResolver) ||
@@ -214,10 +218,14 @@ public class WeatherFiestaApplicationFactory : WebApplicationFactory<Program>, I
                     .UseInMemoryDatabase(this.dbName).Options;
                 services.AddSingleton(inMemoryOptions);
                 services.AddScoped<CoreDbContext>();
+                services.AddSingleton(new DbContextOptionsBuilder<SubscriptionsDbContext>()
+                    .UseInMemoryDatabase(this.dbName + "-subscriptions").Options);
+                services.AddScoped<SubscriptionsDbContext>();
             }
             else
             {
                 services.AddDbContext<CoreDbContext>(options => options.UseSqlServer(this.sqlServerConnectionString));
+                services.AddDbContext<SubscriptionsDbContext>(options => options.UseSqlServer(this.sqlServerConnectionString));
                 services.Replace(ServiceDescriptor.Singleton<IDbContextFactory<CoreDbContext>>(provider => new SqlServerDbContextFactory<CoreDbContext>(provider,
                     new DbContextOptionsBuilder<CoreDbContext>().UseSqlServer(this.sqlServerConnectionString).Options)));
             }

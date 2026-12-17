@@ -32,6 +32,24 @@ public sealed class CoreDbContextModelTests
         first.Database.CreateExecutionStrategy().RetriesOnFailure.ShouldBeFalse();
     }
 
+    /// <summary>Checks that a city stores its country as one required two-letter code.</summary>
+    /// <example><code>tests.Model_CityCountry_StoresOnlyTheCode();</code></example>
+    [Fact]
+    public void Model_CityCountry_StoresOnlyTheCode()
+    {
+        var options = new DbContextOptionsBuilder<CoreDbContext>()
+            .UseSqlServer("Server=localhost;Database=ModelOnly;Integrated Security=True;TrustServerCertificate=True").Options;
+        using var sut = new CoreDbContext(options);
+
+        var city = sut.Model.FindEntityType(typeof(City));
+        var code = city.FindProperty(nameof(City.CountryCode));
+
+        city.FindProperty("Country").ShouldBeNull();
+        code.IsNullable.ShouldBeFalse();
+        code.GetMaxLength().ShouldBe(2);
+        code.GetTypeMapping().Converter.ProviderClrType.ShouldBe(typeof(string));
+    }
+
     /// <summary>Checks that the core schema includes the shared notification outbox.</summary>
     /// <example><code>dotnet test --filter FullyQualifiedName~Model_NotificationOutbox_UsesAnnotatedTable</code></example>
     [Fact]

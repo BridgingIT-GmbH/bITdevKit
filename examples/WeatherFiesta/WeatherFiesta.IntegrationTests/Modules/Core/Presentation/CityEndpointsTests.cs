@@ -10,6 +10,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Presentation
 /// Uses real IRequester pipeline with InMemory EF Core.
 /// Only external services (IWeatherGeocodingClient) are mocked.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~CityEndpointsTests</code></example>
 [Trait("Category", "Integration")]
 [Collection(WeatherFiestaTestCollection.Name)]
 public class CityEndpointsTests
@@ -25,6 +26,8 @@ public class CityEndpointsTests
         this.client = factory.CreateClient();
     }
 
+    /// <summary>Checks the suggestions endpoint with geocoded results.</summary>
+    /// <example><code>await tests.GetCitySuggestions_ReturnsOk();</code></example>
     [Fact]
     public async Task GetCitySuggestions_ReturnsOk()
     {
@@ -40,8 +43,8 @@ public class CityEndpointsTests
                         Name = "London",
                         Country = "United Kingdom",
                         CountryCode = "GB",
-                        Latitude = 51.5m,
-                        Longitude = -0.1m,
+                        Latitude = 51.5,
+                        Longitude = -0.1,
                         TimeZone = "Europe/London",
                         ExternalId = 2643743
                     }
@@ -77,6 +80,8 @@ public class CityEndpointsTests
         suggestions.ShouldBeEmpty();
     }
 
+    /// <summary>Checks city creation through the geocoding service.</summary>
+    /// <example><code>await tests.PostCity_WithGeocoding_ReturnsCreated();</code></example>
     [Fact]
     public async Task PostCity_WithGeocoding_ReturnsCreated()
     {
@@ -86,15 +91,15 @@ public class CityEndpointsTests
             .Returns(new GeocodingResultModel
             {
                 Name = "Amsterdam",
-                Country = "Netherlands",
-                CountryCode = "NL",
-                Latitude = 52.3676m,
-                Longitude = 4.9041m,
+                Country = "Nederland",
+                CountryCode = "nl",
+                Latitude = 52.3676,
+                Longitude = 4.9041,
                 TimeZone = "Europe/Amsterdam",
                 ExternalId = 2759794
             });
 
-        var createModel = new CityCreateModel { Name = "Amsterdam", CountryCode = "NL" };
+        var createModel = new CityCreateModel { Name = "Amsterdam", CountryCode = " nl " };
 
         // Act
         var response = await this.client.PostAsJsonAsync("/api/core/cities", createModel);
@@ -105,17 +110,34 @@ public class CityEndpointsTests
         result.ShouldNotBeNull();
         result.Name.ShouldBe("Amsterdam");
         result.CountryCode.ShouldBe("NL");
+        result.Country.ShouldBe("Netherlands");
     }
 
+    /// <summary>Rejects an unassigned code before contacting the geocoder.</summary>
+    /// <example><code>await tests.PostCity_InvalidCountryCode_SkipsGeocoding();</code></example>
+    [Fact]
+    public async Task PostCity_InvalidCountryCode_SkipsGeocoding()
+    {
+        var model = new CityCreateModel { Name = "Amsterdam", CountryCode = "XX" };
+
+        var response = await this.client.PostAsJsonAsync("/api/core/cities", model);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        await this.factory.GeocodingClient.DidNotReceive()
+            .SearchCityAsync("Amsterdam", "XX", Arg.Any<CancellationToken>());
+    }
+
+    /// <summary>Checks the missing geocoding result for a valid country code.</summary>
+    /// <example><code>await tests.PostCity_WhenGeocodingReturnsNull_ReturnsInternalServerError();</code></example>
     [Fact]
     public async Task PostCity_WhenGeocodingReturnsNull_ReturnsInternalServerError()
     {
         // Arrange
         this.factory.GeocodingClient
-            .SearchCityAsync("NonExistentCity", "XX", Arg.Any<CancellationToken>())
+            .SearchCityAsync("NonExistentCity", "GB", Arg.Any<CancellationToken>())
             .Returns(Task.FromResult<GeocodingResultModel>(null));
 
-        var createModel = new CityCreateModel { Name = "NonExistentCity", CountryCode = "XX" };
+        var createModel = new CityCreateModel { Name = "NonExistentCity", CountryCode = "GB" };
 
         // Act
         var response = await this.client.PostAsJsonAsync("/api/core/cities", createModel);
@@ -160,6 +182,8 @@ public class CityEndpointsTests
         cities.ShouldNotContain(c => c.CityId == cityId);
     }
 
+    /// <summary>Checks that a user can select a primary city through the API.</summary>
+    /// <example><code>await tests.PutCityPrimary_SetsPrimary_ReturnsNoContent();</code></example>
     [Fact]
     public async Task PutCityPrimary_SetsPrimary_ReturnsNoContent()
     {
@@ -172,8 +196,8 @@ public class CityEndpointsTests
                 Name = "Paris",
                 Country = "France",
                 CountryCode = "FR",
-                Latitude = 48.8566m,
-                Longitude = 2.3522m,
+                Latitude = 48.8566,
+                Longitude = 2.3522,
                 TimeZone = "Europe/Paris",
                 ExternalId = 2988507
             });
@@ -190,6 +214,8 @@ public class CityEndpointsTests
         response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
     }
 
+    /// <summary>Checks the requested forecast period and numeric weather readings returned for a subscribed city.</summary>
+    /// <example><code>await tests.GetCityWeather_ReturnsOk();</code></example>
     [Fact]
     public async Task GetCityWeather_ReturnsOk()
     {
@@ -207,6 +233,8 @@ public class CityEndpointsTests
         weather.ShouldNotBeNull();
         weather.ForecastPeriod.ShouldBe(range);
         weather.CurrentWeather.ShouldNotBeNull();
+        weather.CurrentWeather.Humidity.ShouldBe(82.25m);
+        weather.CurrentWeather.CloudCover.ShouldBe(90.5m);
         weather.CurrentWeather.LastUpdatedText.ShouldNotBeNullOrWhiteSpace();
         weather.Forecasts.ShouldNotBeEmpty();
         weather.Forecasts[0].DaylightPeriod.ShouldNotBeNullOrWhiteSpace();

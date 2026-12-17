@@ -45,8 +45,22 @@ public sealed class McpModuleCommunicationGuidanceTests
         data.GetProperty("docs").GetString().ShouldBe(ModulesDoc);
         var examples = data.GetProperty("examples").EnumerateArray().Select(example => example.GetProperty("code").GetString()).ToArray();
         examples.ShouldContain(code => code.Contains("FindAsync(") && code.Contains(".Map("));
+        examples.ShouldContain(code => code.Contains("AddModuleContracts<ICustomerContract, CustomerContract>(this)"));
+        examples.ShouldContain(code => code.Contains("AddModuleContracts([typeof(ICustomerContract), typeof(CustomerContract)])"));
+        examples.ShouldContain(code => code.Contains("PublishAfterCommitAsync("));
         examples.ShouldContain(code => code.Contains("PublishAsync(") && code.Contains("CustomerChangedNotification"));
         examples.ShouldContain(code => code.Contains("notification.Customer.PreferredLanguage"));
+        examples.ShouldContain(code => code.Contains("CustomerChangedMessage(CustomerInfo customer) : MessageBase"));
+        examples.ShouldContain(code => code.Contains("AddMessaging(") &&
+            code.Contains("WithSubscription<CustomerChangedMessage, OrderPreviewMessageHandler>") &&
+            code.Contains("WithSubscription<CustomerChangedMessage, InvoicePreviewMessageHandler>"));
+        examples.ShouldContain(code => code.Contains("broker.Publish(new CustomerChangedMessage(snapshot)"));
+        examples.ShouldContain(code => code.Contains("IMessageHandler<CustomerChangedMessage>"));
+        examples.ShouldContain(code => code.Contains("CustomerLanguageChangedQueueMessage") && code.Contains("QueueMessageBase"));
+        examples.ShouldContain(code => code.Contains("AddQueueing(") &&
+            code.Contains("WithSubscription<CustomerLanguageChangedQueueMessage, InvoicePreviewQueueHandler>"));
+        examples.ShouldContain(code => code.Contains("queueBroker.Enqueue(") && code.Contains("snapshot.PreferredLanguage"));
+        examples.ShouldContain(code => code.Contains("IQueueMessageHandler<CustomerLanguageChangedQueueMessage>"));
 
         var next = response.Next.Single(call => call.Tool == "bdk_docs_get");
         var source = JsonSerializer.SerializeToElement(next.Arguments, CliJson.Options).GetProperty("source").GetString();
@@ -56,6 +70,18 @@ public sealed class McpModuleCommunicationGuidanceTests
         document.Content.ShouldContain("## Appendix B: Inter-module communication using contracts");
         document.Content.ShouldContain("ICustomerContract");
         document.Content.ShouldContain("CustomerChangedNotification");
+        document.Content.ShouldContain("### Scenario 3 - Change messages (Push)");
+        document.Content.ShouldContain("IMessageBroker");
+        document.Content.ShouldContain("### Scenario 4 - Queued work (Push)");
+        document.Content.ShouldContain("IQueueBroker");
+        document.Content.ShouldContain("IModuleRegistry.Contracts");
+        document.Content.ShouldContain("PublishAfterCommitAsync");
+        document.Content.ShouldContain("AddModuleContracts<ICustomerContract, CustomerContract>");
+        document.Content.ShouldContain("AddModuleContracts([typeof(ICustomerContract), typeof(CustomerContract)])");
+        var dashboard = await docs.GetAsync("docs/features-presentation-dashboard.md", CancellationToken.None);
+        dashboard.Content.ShouldContain("modules/contracts");
+        var requester = await docs.GetAsync("docs/features-requester-notifier.md", CancellationToken.None);
+        requester.Content.ShouldContain("PublishAfterCommitAsync");
     }
 
     /// <summary>Checks that specific questions preserve the general module guidance.</summary>
@@ -78,11 +104,45 @@ public sealed class McpModuleCommunicationGuidanceTests
             .ShouldBe(["modules", Topic], ignoreOrder: true);
     }
 
+    /// <summary>Routes questions about inter-module messages to both contracts and broker setup.</summary>
+    /// <example>Ask how to send messages between modules.</example>
+    [Fact]
+    public void Get_MessagesBetweenModules_IncludesBrokerAndContractGuidance()
+    {
+        var sut = new McpGuidanceTools();
+
+        var response = sut.Get(JsonSerializer.SerializeToElement(new { query = "How do I send messages between modules?" }));
+
+        var topics = JsonSerializer.SerializeToElement(response.Data, CliJson.Options).GetProperty("topics");
+        topics.EnumerateArray().Select(topic => topic.GetProperty("topic").GetString())
+            .ShouldBe(["messaging", "modules", Topic], ignoreOrder: true);
+    }
+
+    /// <summary>Directs questions about one queued reaction to the shared broker and contract examples.</summary>
+    /// <example>Ask how to queue work between modules.</example>
+    [Fact]
+    public void Get_QueuedWorkBetweenModules_IncludesQueueingAndContractGuidance()
+    {
+        var sut = new McpGuidanceTools();
+
+        var response = sut.Get(JsonSerializer.SerializeToElement(new { query = "How do I queue work between modules?" }));
+
+        var topics = JsonSerializer.SerializeToElement(response.Data, CliJson.Options).GetProperty("topics");
+        topics.EnumerateArray().Select(topic => topic.GetProperty("topic").GetString())
+            .ShouldBe(["queueing", "modules", Topic], ignoreOrder: true);
+    }
+
     /// <summary>Checks that broad terms keep their existing topic matches.</summary>
     /// <example>Registering a module only requires the modules topic.</example>
     [Theory]
     [InlineData("Register a module", "modules")]
+    [InlineData("How do I use AddModuleContracts?", Topic)]
+    [InlineData("Configure reciprocal reads", Topic)]
+    [InlineData("Show contract consumers", Topic)]
+    [InlineData("How do I publish after commit?", "requester_notifier")]
+    [InlineData("PublishAfterCommitAsync", "requester_notifier")]
     [InlineData("Configure a messaging contract", "messaging")]
+    [InlineData("Use IQueueBroker", "queueing")]
     public void Get_UnrelatedQuery_ReturnsOnlyOriginalTopic(string query, string expectedTopic)
     {
         var sut = new McpGuidanceTools();
@@ -91,5 +151,17 @@ public sealed class McpModuleCommunicationGuidanceTests
 
         response.Available.ShouldBeTrue();
         JsonSerializer.SerializeToElement(response.Data, CliJson.Options).GetProperty("topic").GetString().ShouldBe(expectedTopic);
+    }
+
+    /// <summary>Checks that module inspection leads to the existing built-in dashboard page.</summary>
+    /// <example>Find consumers on the Modules page.</example>
+    [Fact]
+    public void Get_ModulesPage_IncludesDashboardAndCommunication()
+    {
+        var sut = new McpGuidanceTools();
+        var response = sut.Get(JsonSerializer.SerializeToElement(new { query = "Show the Modules page" }));
+        var topics = JsonSerializer.SerializeToElement(response.Data, CliJson.Options).GetProperty("topics");
+        topics.EnumerateArray().Select(topic => topic.GetProperty("topic").GetString())
+            .ShouldBe(["modules", Topic, "dashboard"], ignoreOrder: true);
     }
 }

@@ -15,3 +15,5 @@ global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.Extensions.Diagnostics.HealthChecks;
 global using Scalar.AspNetCore;
+
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Subscriptions;

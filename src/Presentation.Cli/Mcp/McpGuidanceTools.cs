@@ -43,9 +43,10 @@ public sealed class McpGuidanceTools
                 [
                     "Read the Messaging documentation before changing message flow.",
                     "Find existing message contracts, handlers, publisher usage and module registration.",
+                    "For messages between modules in one host, see module_communication. Add WithSubscription pairs to the host's shared messaging builder.",
                     "Keep message contracts small and version-tolerant.",
                     "Add handler tests around idempotency, failure behavior and side effects.",
-                    "Run the app and inspect bdk_messages_summary, bdk_messages_subscriptions and retained messages."
+                    "Open Messaging Overview to inspect WithSubscription registrations grouped by message type, even without modules or a message store. Module names appear when known. For brokers with IMessageBrokerService, also inspect bdk_messages_summary, bdk_messages_subscriptions and retained messages."
                 ],
                 [
                     "bdk_docs_search",
@@ -62,7 +63,9 @@ public sealed class McpGuidanceTools
                 [
                     "Read the Queueing documentation before adding queue processors.",
                     "Find existing queue message contracts, handlers and queue registration.",
-                    "Decide the logical queue name and message type deliberately.",
+                    "Choose a unique short message type name in the host. Declare one WithSubscription<TMessage, THandler>() per queue message type. Multiple workers can process items, and retries can repeat work.",
+                    "For queued work between modules, see module_communication. Keep the public queue message in the provider's Contracts assembly and the handler in the consumer's Application layer.",
+                    "Inspect Queueing Overview for handlers and known modules. Declared only means the host has a subscription without a matching broker report.",
                     "Add tests for handler success, failure and retry-safe behavior.",
                     "Run the app and inspect bdk_queueing_summary, bdk_queueing_subscriptions and bdk_queueing_waiting."
                 ],
@@ -279,6 +282,7 @@ public sealed class McpGuidanceTools
                     "Read the Application Events documentation before adding event publication.",
                     "Use application events for application-level integration or coordination, not domain invariants.",
                     "Keep event payloads stable and small.",
+                    "Use INotifier.PublishAfterCommitAsync inside the EF Core Requester transaction behavior. Check the scheduling result. Without an owned transaction, call PublishAsync after your own commit. Neither method requires modules.",
                     "Handle idempotency and failure behavior explicitly in event handlers.",
                     "Add tests for event publication and handler behavior where the event changes observable state."
                 ],
@@ -398,6 +402,7 @@ public sealed class McpGuidanceTools
                     "Read the Modules documentation before adding or moving feature registration.",
                     "Place services, endpoints, jobs and handlers in the owning module boundary.",
                     "Keep module dependencies explicit and avoid cross-module service leakage.",
+                    "For optional public contracts, call services.AddModuleContracts<ICustomerContract, CustomerContract>(this) in CustomerModule.Register. Inspect IModuleRegistry.Contracts or the Modules dashboard for registered providers and direct consumers.",
                     "Use existing module registration conventions in the host builder.",
                     "Verify the app starts and the selected runtime advertises the expected capabilities."
                 ],
@@ -410,16 +415,26 @@ public sealed class McpGuidanceTools
                 "Use the modules docs to place registrations in the owning module and verify with bdk_project_summary."),
             ["module_communication"] = new(
                 "module_communication",
-                "Share data between modules using in-process contract lookups (Pull) and change notifications (Push).",
+                "Share data between modules in one host through lookups (Pull), notifications, broker messages or queued work (Push).",
                 "docs/features-modules.md",
                 [
                     "Identify the data owner. Use Pull for current data, Push to announce a committed change, or both when a subscriber needs a fresh lookup.",
-                    "Give the owning module a Contracts project with one interface per exposed entity. In Customers.Contracts, group ICustomerContract, the immutable CustomerInfo record and public notifications by entity under MyApp.Contracts.Modules.Customers. Keep domain entities, repositories and queries private.",
+                    "Give the owning module a Contracts project with one interface per exposed entity by default. Split interfaces when needed. In Customers.Contracts, group ICustomerContract, the immutable CustomerInfo record, notifications and messages by entity under MyApp.Contracts.Modules.Customers. Keep domain entities, repositories and queries private.",
                     "As a team convention, reference another module's contracts only from the consuming Application layer. Orders.Application and Billing.Application reference Customers.Contracts. Their domain models use customer IDs.",
-                    "For Pull, implement ICustomerContract in Customers.Application. Register CustomerContract as scoped in CustomerModule and delegate FindAsync and FindManyAsync to internal queries through IRequester.SendAsync to preserve configured behaviors.",
+                    "For Pull, implement ICustomerContract in Customers.Application. Replace individual scoped registrations with AddModuleContracts in CustomerModule.Register and delegate FindAsync and FindManyAsync to internal queries through IRequester.SendAsync to preserve configured behaviors.",
+                    "Supply the Contracts and Application markers in that order as generic arguments, two Type arguments or a collection of exactly two types. Inside IModule.Register the owner is implicit. Elsewhere pass the registered module as the final argument.",
+                    "Each public IModuleContract interface needs exactly one concrete implementation. Use ILookupContract<Guid, CustomerInfo> and LookupContractBase<Guid, CustomerInfo> for standard lookups or define a narrower interface. Replace a service through normal DI after discovery.",
+                    "Prefer NotFoundError for a missing ID. For batches, return one match per distinct known ID in any order and an empty success for no matches. Provider queries implement those conventions.",
+                    "Reciprocal reads can use separate public assemblies. Customers.Application may use Orders.Contracts while Orders.Application uses Customers.Contracts. Never call back into the initiating lookup.",
                     "Inject ICustomerContract into Orders handlers. Use Result.Map to convert successful values to local models and preserve failures.",
-                    "For Push, derive CustomerChangedNotification from NotificationBase. Call INotifier.PublishAsync only after commit and check the returned IResult. A failed publication cannot undo a committed change. In-process delivery is not durable.",
-                    "Implement NotificationHandlerBase<CustomerChangedNotification> independently in Orders and Billing. Load their Application assemblies before calling AddNotifier().AddHandlers() in the host. Keep Customers independent of subscribers and avoid circular calls or recursive notifications.",
+                    "Choose one Push mechanism for each fact. For a notification, derive CustomerChangedNotification from NotificationBase. Call INotifier.PublishAsync after commit and check the returned IResult. A failed publication cannot undo a committed change. Notifications have no durable delivery guarantee.",
+                    "For notifications inside an EF Core Requester-owned transaction use PublishAfterCommitAsync. Propagate scheduling failures. Success means acceptance, rollback discards the snapshot and post-commit failures are logged. There is no immediate fallback.",
+                    "Implement NotificationHandlerBase<CustomerChangedNotification> independently in Orders and Billing. Load their Application assemblies before calling AddNotifier().AddHandlers() in the host. ModuleScopeNotificationHandlerBehavior<,> skips disabled subscribers.",
+                    "For broker subscriptions, derive CustomerChangedMessage from MessageBase in Customers.Contracts. Implement IMessageHandler<CustomerChangedMessage> in each subscribing Application layer. Configure AddMessaging and one shared IMessageBroker once in the host. Add one WithSubscription per handler to the existing builder.",
+                    "Call IMessageBroker.Publish after a successful explicit commit. It returns Task and has no automatic commit hook. WithInProcessBroker waits for processing and has no durable storage. See docs/features-messaging.md for broker behavior.",
+                    "For work with one responsible handler, define CustomerLanguageChangedQueueMessage in Customers.Contracts. Configure one shared IQueueBroker through AddQueueing in the host. Subscribe one IQueueMessageHandler<CustomerLanguageChangedQueueMessage> from Billing.Application. Use Notifier or Messaging if Orders and Billing each need a reaction.",
+                    "Call IQueueBroker.Enqueue after an explicit commit. A successful enqueue does not confirm that the handler finished. The in-process queue loses pending items on restart. Make repeated processing safe. See docs/features-queueing.md.",
+                    "AddModuleContracts discovers public concrete INotification, IMessage and IQueueMessage types as Push contracts. Inspect IModuleRegistry.Contracts or the Modules dashboard for direct constructor consumers, notification handlers and WithSubscription declarations. Handler scanning alone never subscribes a broker consumer. Disabled modules stay visible. Unknown module means attribution was unavailable.",
                     "Use the CustomerInfo snapshot for values at the time of the change. For current values, call FindAsync with the ID and handle a missing customer. An ID alone can identify a deleted customer.",
                     "For the full examples, search for ICustomerContract with bdk_docs_search. Read docs/features-modules.md with bdk_docs_get and follow its next calls to Appendix B."
                 ],
@@ -430,6 +445,20 @@ public sealed class McpGuidanceTools
                 ],
                 "Identify which module owns the data and when each consumer needs it. Follow Appendix B in Modules to define the contract, then test missing IDs, committed changes and each consumer's reaction.",
                 [
+                    new("Register both assemblies once inside CustomerModule.Register", """
+                        services.AddModuleContracts<ICustomerContract, CustomerContract>(this);
+                        """),
+                    new("Alternatively, supply both marker types inside CustomerModule.Register", """
+                        services.AddModuleContracts([typeof(ICustomerContract), typeof(CustomerContract)]);
+                        """),
+                    new("Schedule a snapshot inside an EF Core Requester transaction", """
+                        var scheduled = await notifier.PublishAfterCommitAsync(
+                            new CustomerChangedNotification(snapshot),
+                            cancellationToken: cancellationToken);
+                        return scheduled.IsSuccess
+                            ? Result.Success()
+                            : Result.Failure(scheduled.Messages, scheduled.Errors);
+                        """),
                     new("Pull the current customer name in Orders through an injected ICustomerContract", """
                         var result = await customers.FindAsync(request.CustomerId, cancellationToken);
                         return result.Map(customer => new OrderCustomer(customer.Id, customer.DisplayName));
@@ -450,6 +479,60 @@ public sealed class McpGuidanceTools
                     new("Use the snapshot in Billing to render an invoice preview", """
                         return previews.RenderAsync(
                             notification.Customer.Id, notification.Customer.PreferredLanguage, cancellationToken);
+                        """),
+                    new("For broker delivery, declare the message in Customers.Contracts", """
+                        public sealed class CustomerChangedMessage(CustomerInfo customer) : MessageBase
+                        {
+                            public CustomerInfo Customer { get; } = customer;
+                        }
+                        """),
+                    new("Subscribe both consumers on the host's shared broker", """
+                        builder.Services.AddMessaging(builder.Configuration)
+                            .WithSubscription<CustomerChangedMessage, OrderPreviewMessageHandler>()
+                            .WithSubscription<CustomerChangedMessage, InvoicePreviewMessageHandler>()
+                            .WithInProcessBroker();
+                        """),
+                    new("Publish the change in Customers.Application after its explicit commit", """
+                        await transaction.CommitAsync(cancellationToken);
+                        await broker.Publish(new CustomerChangedMessage(snapshot), cancellationToken);
+                        """),
+                    new("Handle the message in Orders.Application", """
+                        public sealed class OrderPreviewMessageHandler(IOrderPreviews previews)
+                            : IMessageHandler<CustomerChangedMessage>
+                        {
+                            public Task Handle(CustomerChangedMessage message, CancellationToken cancellationToken) =>
+                                previews.ShowCustomerNameAsync(
+                                    message.Customer.Id, message.Customer.DisplayName, cancellationToken).ThrowIfFailed();
+                        }
+                        """),
+                    new("Define the queue message in Customers.Contracts", """
+                        public sealed class CustomerLanguageChangedQueueMessage(Guid customerId, string preferredLanguage)
+                            : QueueMessageBase
+                        {
+                            public Guid CustomerId { get; } = customerId;
+
+                            public string PreferredLanguage { get; } = preferredLanguage;
+                        }
+                        """),
+                    new("Subscribe one Billing handler on the host's queue broker", """
+                        builder.Services.AddQueueing(builder.Configuration)
+                            .WithSubscription<CustomerLanguageChangedQueueMessage, InvoicePreviewQueueHandler>()
+                            .WithInProcessBroker();
+                        """),
+                    new("Enqueue the committed change in Customers.Application", """
+                        await transaction.CommitAsync(cancellationToken);
+                        await queueBroker.Enqueue(
+                            new CustomerLanguageChangedQueueMessage(snapshot.Id, snapshot.PreferredLanguage),
+                            cancellationToken);
+                        """),
+                    new("Handle queued work in Billing.Application", """
+                        public sealed class InvoicePreviewQueueHandler(IInvoicePreviews previews)
+                            : IQueueMessageHandler<CustomerLanguageChangedQueueMessage>
+                        {
+                            public Task Handle(CustomerLanguageChangedQueueMessage message, CancellationToken cancellationToken) =>
+                                previews.RenderAsync(
+                                    message.CustomerId, message.PreferredLanguage, cancellationToken).ThrowIfFailed();
+                        }
                         """)
                 ]),
             ["requester_notifier"] = new(
@@ -459,6 +542,7 @@ public sealed class McpGuidanceTools
                 [
                     "Read the Requester and Notifier documentation before adding dispatch behavior.",
                     "Use requester for request/response use cases and notifier for fan-out notifications.",
+                    "Use PublishAsync for immediate publication after your commit. PublishAfterCommitAsync accepts work only in a supported EF Core Requester transaction. Check the scheduling result. Caller cancellation applies through commit, then host shutdown governs publication. Rollback discards pending items and publication failures are logged.",
                     "Keep pipeline behaviors focused on cross-cutting concerns.",
                     "Avoid service locator patterns in handlers; depend on explicit abstractions.",
                     "Add tests for handler behavior and pipeline effects that change outcomes."
@@ -603,6 +687,7 @@ public sealed class McpGuidanceTools
                 "docs/features-presentation-dashboard.md",
                 [
                     "Read the Dashboard documentation before adding a page.",
+                    "Use the built-in Modules page (key modules) at {groupPath}/modules and /modules/contracts to inspect providers, registered direct consumers and disabled subscribers. These views show registration metadata, with no runtime call counts.",
                     "Choose whether the page belongs to a DevKit package or a project module.",
                     "Use a dashboard page provider or page set matching existing project conventions.",
                     "Keep page data bounded and read through in-process services, not ad hoc HTTP calls.",
@@ -738,7 +823,7 @@ public sealed class McpGuidanceTools
     [
         new("jobs", ["job", "jobs", "background job", "scheduled job", "recurring job"]),
         new("messaging", ["message", "messages", "messaging", "broker", "publisher", "subscriber", "subscription"]),
-        new("queueing", ["queue", "queues", "queued", "queueing", "queue message", "queue processor"]),
+        new("queueing", ["queue", "queues", "queued", "queueing", "queue message", "queue processor", "IQueueMessage", "IQueueBroker", "AddQueueing"]),
         new("orchestration", ["orchestration", "orchestrations", "orchestrator", "workflow", "signal", "timer"]),
         new("pipelines", ["pipeline", "pipelines", "step", "steps"]),
         new("profiling", ["profiling", "operation profiling", "request profiling", "operation recording", "record operations", "recordings", "segment", "segments", "ioperationprofiler", "runsegmentasync", "beginsegment", "joinorstartasync"]),
@@ -757,9 +842,13 @@ public sealed class McpGuidanceTools
         new("modules", ["module", "modules", "modular"]),
         new("module_communication", [
             "module communication", "communication between modules", "communication across modules", "modules communicate", "module contract", "module contracts",
-            "share data between modules", "share data across modules", "modules share data", "data from another module", "cross-module notifications", "notifications between modules"
+            "share data between modules", "share data across modules", "modules share data", "data from another module", "cross-module notifications", "notifications between modules",
+            "messages between modules", "cross-module messages", "module message", "module messages", "change messages",
+            "queue between modules", "queue work between modules", "queued work between modules", "queue messages between modules", "cross-module queue", "module queue",
+            "AddModuleContracts", "IModuleContract", "ILookupContract", "reciprocal reads", "reciprocal module dependencies",
+            "contract consumers", "register contracts", "module dependencies", "modules dashboard", "modules page"
         ]),
-        new("requester_notifier", ["requester", "notifier", "mediator", "request pipeline", "notification pipeline"]),
+        new("requester_notifier", ["requester", "notifier", "mediator", "request pipeline", "notification pipeline", "PublishAfterCommitAsync", "publish after commit", "deferred publication"]),
         new("results", ["result", "results", "error handling", "recoverable failure"]),
         new("rules", ["rule", "rules", "business rule", "business rules", "validation"]),
         new("startuptasks", ["startup task", "startup tasks", "startuptask", "initialization", "startup work"]),
@@ -769,7 +858,7 @@ public sealed class McpGuidanceTools
         new("monitoring", ["monitoring", "storage monitoring", "file monitoring", "watcher", "watchers", "file watcher"]),
         new("project_mcp_tools", ["project mcp", "project mcp tool", "project mcp tools", "project mcp operation", "project mcp operations", "project owned operation", "project owned operations", "project operation", "project operations", "project specific mcp", "custom mcp tool", "custom mcp tools", "custom mcp operation", "mcp handler", "mcp handlers", "imcphandler", "mcpcapability", "bdk project call", "bdk project operations"]),
         new("project_dashboard_page", ["project dashboard", "project dashboard page", "module dashboard"]),
-        new("dashboard", ["dashboard", "dashboard page", "razor dashboard", "developer dashboard"])
+        new("dashboard", ["dashboard", "dashboard page", "razor dashboard", "developer dashboard", "modules page"])
     ];
 
     private static readonly ISet<string> ApiReferenceTopics = new HashSet<string>(StringComparer.OrdinalIgnoreCase)

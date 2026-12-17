@@ -6948,8 +6948,8 @@
                           "format": "double"
                         },
                         "humidity": {
-                          "type": "integer",
-                          "format": "int32"
+                          "type": "number",
+                          "format": "double"
                         },
                         "weatherCode": {
                           "type": "integer",
@@ -6984,8 +6984,8 @@
                           "format": "double"
                         },
                         "cloudCover": {
-                          "type": "integer",
-                          "format": "int32"
+                          "type": "number",
+                          "format": "double"
                         },
                         "pressure": {
                           "type": "number",
@@ -14329,12 +14329,6 @@
               "string"
             ]
           },
-          "country": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "countryCode": {
             "type": [
               "null",
@@ -14487,12 +14481,6 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "country": {
             "type": [
               "null",
               "string"
@@ -15898,8 +15886,8 @@
             "format": "double"
           },
           "humidity": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "weatherCode": {
             "type": "integer",
@@ -15934,8 +15922,8 @@
             "format": "double"
           },
           "cloudCover": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "pressure": {
             "type": "number",
@@ -17088,8 +17076,8 @@
             "format": "double"
           },
           "relativeHumidity": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "apparentTemperature": {
             "type": "number",
@@ -17126,8 +17114,8 @@
             "format": "double"
           },
           "cloudCover": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "visibility": {
             "type": "number",

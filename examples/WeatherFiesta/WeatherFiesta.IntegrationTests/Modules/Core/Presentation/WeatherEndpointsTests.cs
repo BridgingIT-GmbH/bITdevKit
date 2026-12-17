@@ -169,7 +169,7 @@ public class WeatherEndpointsTests
     private async Task SetSubscriptionPlanAsync(SubscriptionPlan plan)
     {
         using var scope = this.factory.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<CoreDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<SubscriptionsDbContext>();
         var subscription = dbContext.UserSubscriptions.Single(s => s.UserId == TestData.TestUserId);
         var billingCycle = plan == SubscriptionPlan.Free
             ? SubscriptionBillingCycle.Never

@@ -15,3 +15,9 @@ global using Microsoft.Extensions.Options;
 global using NSubstitute;
 global using Shouldly;
 global using Xunit;
+
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Subscriptions;
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Subscriptions.Models;
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Subscriptions.Model;
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure.Modules.Subscriptions;
+global using BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Subscriptions;

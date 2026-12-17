@@ -7,8 +7,9 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests.Presentation
 
 /// <summary>
 /// Integration tests for subscription management endpoints.
-/// Uses real IRequester pipeline with InMemory EF Core.
+/// Uses the Requester pipeline and both modules against SQL Server.
 /// </summary>
+/// <example><code>await tests.Export_RechecksAccessAfterEachPlanChange();</code></example>
 [Trait("Category", "Integration")]
 [Collection(WeatherFiestaTestCollection.Name)]
 public class SubscriptionEndpointsTests
@@ -73,6 +74,23 @@ public class SubscriptionEndpointsTests
         subscription.UserId.ShouldBe(userId);
         subscription.Plan.ShouldBe("Free");
         subscription.ActivePeriod.ShouldNotBeNullOrWhiteSpace();
+    }
+
+    /// <summary>Exercises the public Core export route across two committed subscription changes.</summary>
+    /// <example><code>await tests.Export_RechecksAccessAfterEachPlanChange();</code></example>
+    [Fact]
+    public async Task Export_RechecksAccessAfterEachPlanChange()
+    {
+        const string export = "/api/core/cities/export";
+        var update = $"/api/core/admin/subscriptions/{TestData.TestUserId}";
+        var model = new AdminSubscriptionUpdateModel { Plan = "Basic", Status = "Active", BillingCycle = "Monthly" };
+
+        (await this.client.GetAsync(export)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await this.client.PutAsJsonAsync(update, model)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await this.client.GetAsync(export)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        model.Plan = "Free";
+        (await this.client.PutAsJsonAsync(update, model)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await this.client.GetAsync(export)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
     }
 
     [Fact]

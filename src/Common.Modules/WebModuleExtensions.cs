@@ -199,11 +199,7 @@ public static class WebModuleExtensions
 
     private static ModuleRegistry GetRegistry(IServiceCollection services)
     {
-        return services
-            .Where(descriptor => descriptor.ServiceType == typeof(ModuleRegistry))
-            .Select(descriptor => descriptor.ImplementationInstance)
-            .OfType<ModuleRegistry>()
-            .LastOrDefault() ??
+        return ModuleBuilderContext.FindRegistry(services) ??
             throw new InvalidOperationException(
                 "No host-scoped module registry was found. Create a ModuleBuilderContext before configuring module controllers.");
     }

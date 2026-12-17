@@ -15,6 +15,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command to delete a city by name (with confirmation).
 /// </summary>
+/// <example><code>var command = new CityDeleteConsoleCommand { CityName = "Berlin" };</code></example>
 public class CityDeleteConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the city name to delete.</summary>
@@ -29,6 +30,7 @@ public class CityDeleteConsoleCommand : AppGroupConsoleCommandBase
     public CityDeleteConsoleCommand() : base("delete", "Delete a city and all its weather data", "remove", "rm") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         // Resolve city name to ID
@@ -85,7 +87,7 @@ public class CityDeleteConsoleCommand : AppGroupConsoleCommandBase
             console.MarkupLine($"[yellow]Multiple cities match '{Markup.Escape(this.CityName)}'. Please be more specific:[/]");
             foreach (var c in cities)
             {
-                console.MarkupLine($"  - {Markup.Escape(c.Name)}, {Markup.Escape(c.Country)} ({Markup.Escape(c.CountryCode)}) [grey]id={c.Id}[/]");
+                console.MarkupLine($"  - {Markup.Escape(c.Name)}, {Markup.Escape(c.CountryCode.Name)} ({Markup.Escape(c.CountryCode.Value)}) [grey]id={c.Id}[/]");
             }
 
             return null;

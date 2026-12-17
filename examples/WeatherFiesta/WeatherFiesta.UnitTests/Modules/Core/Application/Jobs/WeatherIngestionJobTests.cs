@@ -7,13 +7,17 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.Jobs;
 
 using BridgingIT.DevKit.Application.Jobs;
 using BridgingIT.DevKit.Domain;
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 
 /// <summary>
 /// Unit tests for <see cref="WeatherIngestionJob"/>.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~WeatherIngestionJobTests</code></example>
 public class WeatherIngestionJobTests
 {
+    /// <summary>Checks persisted weather data after the job fetches a forecast for the city.</summary>
+    /// <example><code>await tests.DispatchAndWaitAsync_StaleCity_PersistsWeatherData();</code></example>
     [Fact]
     public async Task DispatchAndWaitAsync_StaleCity_PersistsWeatherData()
     {
@@ -33,13 +37,13 @@ public class WeatherIngestionJobTests
                 {
                     TemperatureCelsius = 21.5,
                     ApparentTemperatureCelsius = 20.2,
-                    RelativeHumidity = 55,
+                    RelativeHumidity = 55.125,
                     WindSpeedKmh = 14,
                     WindGustsKmh = 28,
                     WindDirectionDegrees = 180,
                     WeatherCode = 2,
                     PressureHpa = 1015,
-                    CloudCoverPercent = 40,
+                    CloudCoverPercent = 40.75,
                     PrecipitationMm = 0.1,
                     RetrievedAt = DateTime.UtcNow
                 },
@@ -62,7 +66,18 @@ public class WeatherIngestionJobTests
                         SunshineDurationSeconds = 18000,
                         DaylightDurationSeconds = 54000,
                         Sunrise = DateTime.UtcNow.Date.AddHours(5),
-                        Sunset = DateTime.UtcNow.Date.AddHours(21)
+                        Sunset = DateTime.UtcNow.Date.AddHours(21),
+                        HourlyForecasts =
+                        [
+                            new HourlyForecastData
+                            {
+                                Hour = DateTime.UtcNow.Date.AddDays(1).AddHours(12),
+                                TemperatureCelsius = 19.123456789,
+                                ApparentTemperatureCelsius = 17.12,
+                                RelativeHumidity = 68.5,
+                                CloudCoverPercent = 18.25
+                            }
+                        ]
                     }
                 ]
             }));
@@ -100,10 +115,9 @@ public class WeatherIngestionJobTests
         ActiveEntityConfigurator.SetGlobalServiceProvider(harness.Services);
         var city = City.Create(
             "London",
-            "United Kingdom",
-            "GB",
+            CountryCode.Create("GB").ThrowIfFailed().Value,
             "Europe/London",
-            Location.Create(51.5074m, -0.1278m).Value,
+            GeoCoordinate.Create(51.5074, -0.1278).Value,
             2643743,
             11m);
         city.Id = CityId.Create(Guid.NewGuid());
@@ -135,13 +149,20 @@ public class WeatherIngestionJobTests
             var currentWeather = await dbContext.CurrentWeathers.SingleAsync(w => w.CityId == city.Id);
             var forecast = await dbContext.WeatherForecasts.SingleAsync(w => w.CityId == city.Id);
 
-            currentWeather.Temperature.ShouldBe(21.5m);
+            currentWeather.Temperature.Celsius.ShouldBe(21.5);
+            currentWeather.ApparentTemperature.Celsius.ShouldBe(20.2);
+            currentWeather.Humidity.Value.ShouldBe(55.125m);
+            currentWeather.CloudCover.Value.ShouldBe(40.75m);
+            forecast.HourlyForecasts.Single().RelativeHumidity.Value.ShouldBe(68.5m);
+            forecast.HourlyForecasts.Single().CloudCover.Value.ShouldBe(18.25m);
+            forecast.HourlyForecasts.Single().Temperature.Celsius.ShouldBe(19.123456789);
+            forecast.HourlyForecasts.Single().ApparentTemperature.Celsius.ShouldBe(17.12);
             currentWeather.WeatherCode.ShouldBe(2);
             currentWeather.WindGusts.ShouldBe(28m);
-            forecast.TemperatureMax.ShouldBe(24m);
+            forecast.TemperatureMax.Celsius.ShouldBe(24);
             forecast.DayWeatherCode.ShouldBe(3);
-            forecast.ApparentTemperatureMax.ShouldBe(25m);
-            forecast.ApparentTemperatureMin.ShouldBe(15m);
+            forecast.ApparentTemperatureMax.Celsius.ShouldBe(25);
+            forecast.ApparentTemperatureMin.Celsius.ShouldBe(15);
             forecast.PrecipitationSum.ShouldBe(2.4m);
             forecast.WindGustsMax.ShouldBe(31m);
             forecast.DominantWindDirection.ShouldBe(225);

@@ -9,10 +9,9 @@
 
 ## Overview
 
-Queueing provides an application-level abstraction for background work that must be processed by exactly one logical handler per queued message type. It complements Messaging rather than replacing it:
+Use Queueing for background work with one logical handler per queue message type. Several workers can process different items. A retry can deliver the same item again, so make handlers safe to repeat.
 
-- Messaging is for pub/sub fan-out where multiple handlers may react to the same event.
-- Queueing is for work dispatch where one queued item must be processed once by one handler when a compatible handler is available.
+Use [Messaging](features-messaging.md) when several handlers each need a copy of the same event.
 
 The current queueing implementation ships with several brokers:
 
@@ -228,11 +227,21 @@ app.Run();
 
 A successful request returns HTTP 202. The in-process consumer then writes `Processing queued order ...` to the application log. Enqueue validation and cancellation exceptions flow to the application's standard exception handling instead of being reported as accepted.
 
+### Queue work between modules
+
+In a modular monolith, modules in the same process share the host's queue broker. For example, Customers enqueues a committed language change and Billing renders an invoice preview. Customers defines the public queue message in `Customers.Contracts`. Billing implements the handler in `Billing.Application`.
+
+Add one `WithSubscription<CustomerLanguageChangedQueueMessage, InvoicePreviewQueueHandler>()` to the host's Queueing builder. The module registry reads the declared pair from `QueueingRegistrationStore`. Scanning a handler class alone does not subscribe it. See [Queued work in Appendix B](features-modules.md#scenario-4-queued-work-push) for the complete example.
+
 ## Dashboard guide
 
 Open Queueing at `/_bdk/dashboard/queueing` to inspect work items, subscriptions and processing pressure. Reference `Presentation.Web.Queueing`, register queueing with a broker, and enable the [Dashboard](features-presentation-dashboard.md). The page queries `IQueueBrokerService` in process.
 
-Overview shows broker counts and registered queue subscriptions without message filters. Select Messages (`/_bdk/dashboard/queueing/messages`) to filter by status, archive state, queue and message type, then select Apply. Use All under Archive to include retained completed work. The summary separates pending, waiting-for-handler, processing and failed messages, and reports open circuits. Overview subscription controls can pause an entire queue, pause a message type, or reset that type's circuit. Messages also includes a waiting-for-handler preview for all messages, independent of the filters.
+**Overview** shows broker counts and subscriptions across the host, including applications without modules. Each row shows the queue message, its handler and the handler's module when known. A **Declared only** row comes from the host's registrations and has no matching broker report. **Conflicting subscriptions** flags declarations that share a queue message key.
+
+For subscriptions reported by the broker, use the controls to pause or resume a queue or message type, or reset the type's circuit. A subscription identifies the configured handler. Check the message details to see what happened to a specific item.
+
+Select **Messages** (`/_bdk/dashboard/queueing/messages`) to filter by status, archive state, queue and message type, then select Apply. Use All under Archive to include retained completed work. The summary separates pending, waiting-for-handler, processing and failed messages, and reports open circuits. Messages also includes a waiting-for-handler preview for all messages, independent of the filters.
 
 This illustration predates the separate Overview and Messages tabs.
 
@@ -285,11 +294,11 @@ Routes:
 
 ### In-process semantics
 
-The in-process broker is the simplest queue transport. It uses an in-memory channel per message type and dispatches work within the same process.
+The in-process broker is the simplest queue transport. It dispatches work within the same process.
 
 **Queue topology:**
 
-- One in-memory channel is created per registered queue message type.
+- The broker's workers share one in-memory channel. The message type selects the handler.
 - There is no external broker or persistence layer.
 
 **Competing consumers:**
@@ -306,13 +315,13 @@ The in-process broker is the simplest queue transport. It uses an in-memory chan
 
 **Waiting for handler:**
 
-- Messages can be enqueued before a handler subscribes; they wait in the channel until a consumer is available.
-- When a subscription is added, the consumer starts reading from the channel and processes any backlog.
+- The broker tracks items that arrive before a handler subscribes as `WaitingForHandler`.
+- When a handler subscribes, the broker puts waiting items of that type back on the channel.
 
 **Pause/resume:**
 
-- When paused, the consumer stops reading from the channel.
-- Messages remain in the in-memory channel and are processed when consumption resumes.
+- Workers set aside items for a paused queue or message type.
+- The broker returns those items to the channel when processing resumes.
 
 **Expiration:**
 
@@ -562,7 +571,8 @@ Bounded dimensions identify the full message and handler types. Brokers carry th
 
 ## Runtime behavior
 
-- Duplicate handlers fail fast. A second handler for the same queue message type is rejected.
+- Repeating the same `WithSubscription` pair adds one entry to the host's registration store. When the broker applies subscriptions, it rejects a second handler for the same key.
+- Use distinct short queue message names across the host. The broker ignores namespace and case when matching the message key.
 - Missing handlers produce `WaitingForHandler` instead of immediate failure.
 - Durable providers use at-least-once delivery semantics; handlers should remain idempotent.
 - `AddQueueing(...)` may be called from multiple modules. Registrations accumulate, but queueing still uses one hosted service.
@@ -580,4 +590,4 @@ Bounded dimensions identify the full message and handler types. Brokers carry th
 
 ## Relation to Messaging
 
-Use Messaging when one event should fan out to many handlers. Use Queueing when one work item should be owned by one handler execution. The APIs are intentionally similar so the developer experience stays familiar, but the runtime semantics are different.
+Use [Messaging](features-messaging.md) when each subscriber needs to react to the same event. Use Queueing when one handler owns the work. [Compare the communication scenarios](features-modules.md#communication-scenarios) for modules in one application host.

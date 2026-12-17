@@ -32,4 +32,8 @@ public interface IModuleRegistry
     /// </code>
     /// </example>
     IReadOnlyList<IModule> Modules { get; }
+
+    /// <summary>Gets public contracts and known direct consumers registered in this host.</summary>
+    /// <example><code>var providers = registry.Contracts.Select(c => c.Provider).Distinct();</code></example>
+    IReadOnlyList<ModuleContractInfo> Contracts => [];
 }

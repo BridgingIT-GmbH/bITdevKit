@@ -146,10 +146,11 @@
     <File Path="examples/WeatherFiesta/WeatherFiesta-REST.http" />
   </Folder>
   <Folder Name="/examples/WeatherFiesta/src/">
-    <Project Path="examples/WeatherFiesta/WeatherFiesta.Application/WeatherFiesta.Application.csproj" />
-    <Project Path="examples/WeatherFiesta/WeatherFiesta.Domain/WeatherFiesta.Domain.csproj" />
-    <Project Path="examples/WeatherFiesta/WeatherFiesta.Infrastructure/WeatherFiesta.Infrastructure.csproj" />
+    <Project Path="examples/WeatherFiesta/WeatherFiesta.Core.Contracts/WeatherFiesta.Core.Contracts.csproj" />
+    <Project Path="examples/WeatherFiesta/WeatherFiesta.Subscriptions.Contracts/WeatherFiesta.Subscriptions.Contracts.csproj" />
+    <Project Path="examples/WeatherFiesta/WeatherFiesta.Core/WeatherFiesta.Core.csproj" />
     <Project Path="examples/WeatherFiesta/WeatherFiesta.Presentation.Web.Server/WeatherFiesta.Presentation.Web.Server.csproj" />
+    <Project Path="examples/WeatherFiesta/WeatherFiesta.Subscriptions/WeatherFiesta.Subscriptions.csproj" />
   </Folder>
   <Folder Name="/examples/WeatherFiesta/tests/">
     <Project Path="examples/WeatherFiesta/WeatherFiesta.IntegrationTests/WeatherFiesta.IntegrationTests.csproj" />

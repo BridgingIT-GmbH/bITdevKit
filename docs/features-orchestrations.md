@@ -1340,11 +1340,7 @@ This illustration predates the separate Overview, Instances and Diagnostics tabs
 
 [![Earlier Orchestrations dashboard with completed instances and persisted state summaries](assets/dashboard/12-orchestrations-orchestrations.png)](assets/dashboard/12-orchestrations-orchestrations.png)
 
-Select the information button to inspect instance details, properties, typed data, history and timers. The correlation ID links to Logs and can be copied. History helps identify the activity or transition associated with a failure or wait.
-
-[![Orchestration instance dialog with state, correlation and execution history](assets/dashboard/orchestrations/instance-details.png)](assets/dashboard/orchestrations/instance-details.png)
-
-This detail figure predates the common dialog spacing; its fields and workflow remain representative.
+On **Instances**, select the information button to inspect an instance's properties, typed data, history and timers. For a waiting instance, check the last transition in its history and look for a pending timer. Copy the correlation ID or follow its link to **Logs** to see related entries.
 
 Pause, resume, cancel, terminate and archive actions appear according to instance state. Lease-release and timer-requeue controls support recovery workflows. Refresh manually or choose an interval. Runtime measurements use completed one-second buckets, retaining up to fifteen minutes independently of browser visits. Instance duration includes waiting time. Activity returns count delegate returns, including retry and wait outcomes; they are not completed instances. Register `IMetricsService` with `AddMetrics()` to collect instance measurements and add `MetricsOrchestrationBehavior` for activity measurements. Missing timings remain gaps; unavailable metrics are labelled. The collapsed Retained orchestration history panel queries retained instances separately, and retention or archive changes can affect those historical counts.
 

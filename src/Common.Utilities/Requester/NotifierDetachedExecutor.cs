@@ -18,9 +18,7 @@ public static class NotifierDetachedExecutor
     public static Task Start<TNotification>(IServiceScopeFactory scopes, TNotification notification, PublishOptions options, AuditExecutionLink trustedLink, Func<Type, int> handlerCount = null)
         where TNotification : class, INotification
     {
-        var copiedContext = options.Context is null ? null : new RequestContext();
-        if (copiedContext is not null) foreach (var pair in options.Context.Properties) copiedContext.Properties.Add(pair.Key, pair.Value);
-        var copied = new PublishOptions { ExecutionMode = options.ExecutionMode, HandleExceptionsAsResultError = options.HandleExceptionsAsResultError, Progress = options.Progress, Context = copiedContext };
+        var copied = options.Copy();
         using (ExecutionContext.SuppressFlow()) return Task.Run(async () =>
         {
             int count;

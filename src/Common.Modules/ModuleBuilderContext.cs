@@ -85,11 +85,7 @@ public class ModuleBuilderContext
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        var registry = services
-            .Where(descriptor => descriptor.ServiceType == typeof(ModuleRegistry))
-            .Select(descriptor => descriptor.ImplementationInstance)
-            .OfType<ModuleRegistry>()
-            .LastOrDefault();
+        var registry = FindRegistry(services);
 
         if (registry is not null)
         {
@@ -97,7 +93,23 @@ public class ModuleBuilderContext
         }
 
         registry = new ModuleRegistry();
-        services.AddSingleton(registry);
+        // Keep registration state separate from each provider's runtime view.
+        services.AddSingleton(new Registration(registry));
+        services.AddSingleton(provider => registry.CreateHostRegistry(services, provider));
         services.AddSingleton<IModuleRegistry>(provider => provider.GetRequiredService<ModuleRegistry>());
     }
+
+    /// <summary>Finds the registry used during module registration without building a service provider.</summary>
+    /// <param name="services">The service collection to inspect.</param>
+    /// <returns>The last registered registry instance, or <see langword="null"/> if none exists.</returns>
+    /// <example><code>var registry = ModuleBuilderContext.FindRegistry(context.Services);</code></example>
+    public static ModuleRegistry FindRegistry(IServiceCollection services)
+        => services.Select(descriptor => descriptor.ImplementationInstance switch
+        {
+            Registration registration => registration.Registry,
+            ModuleRegistry registry when descriptor.ServiceType == typeof(ModuleRegistry) => registry,
+            _ => null
+        }).LastOrDefault(registry => registry is not null);
+
+    private sealed record Registration(ModuleRegistry Registry);
 }

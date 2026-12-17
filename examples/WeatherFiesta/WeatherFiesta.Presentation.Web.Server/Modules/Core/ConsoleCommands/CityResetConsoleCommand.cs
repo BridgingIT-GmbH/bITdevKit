@@ -15,6 +15,7 @@ using Spectre.Console;
 /// <summary>
 /// Console command to reset weather data for a city (delete existing data and re-ingest).
 /// </summary>
+/// <example><code>var command = new CityResetConsoleCommand { CityName = "Berlin", Ingest = true };</code></example>
 public class CityResetConsoleCommand : AppGroupConsoleCommandBase
 {
     /// <summary>Gets or sets the city name to reset weather data for.</summary>
@@ -29,6 +30,7 @@ public class CityResetConsoleCommand : AppGroupConsoleCommandBase
     public CityResetConsoleCommand() : base("reset", "Reset weather data for a city (delete and optionally re-ingest)") { }
 
     /// <inheritdoc />
+    /// <example><code>await command.ExecuteAsync(console, services, cancellationToken);</code></example>
     public override async Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         // Resolve city name to ID
@@ -55,7 +57,7 @@ public class CityResetConsoleCommand : AppGroupConsoleCommandBase
             console.MarkupLine($"[yellow]Multiple cities match '{Markup.Escape(this.CityName)}'. Please be more specific:[/]");
             foreach (var c in cities)
             {
-                console.MarkupLine($"  - {Markup.Escape(c.Name)}, {Markup.Escape(c.Country)} ({Markup.Escape(c.CountryCode)})");
+                console.MarkupLine($"  - {Markup.Escape(c.Name)}, {Markup.Escape(c.CountryCode.Name)} ({Markup.Escape(c.CountryCode.Value)})");
             }
 
             return;
@@ -96,8 +98,8 @@ public class CityResetConsoleCommand : AppGroupConsoleCommandBase
                     var weatherAgent = services.GetRequiredService<IWeatherAgent>();
                     var ingestResult = await weatherAgent.IngestWeatherAsync(
                         cityIdStr,
-                        (double)city.Location.Latitude,
-                        (double)city.Location.Longitude,
+                        city.Location.Latitude,
+                        city.Location.Longitude,
                         CancellationToken.None);
 
                     if (ingestResult.IsFailure)

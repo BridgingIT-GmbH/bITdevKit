@@ -5,7 +5,7 @@ namespace BridgingIT.DevKit.Common;
 /// </summary>
 /// <example>
 /// <code>
-/// var descriptor = new HostRuntimeAssemblyDescriptor { Name = "WeatherFiesta", Version = "1.0.0.0" };
+/// var descriptor = new HostRuntimeAssemblyDescriptor { Name = "Parcels", Version = "1.0.0.0" };
 /// </code>
 /// </example>
 public sealed class HostRuntimeAssemblyDescriptor

@@ -9,6 +9,7 @@ using BridgingIT.DevKit.Application.Jobs;
 using BridgingIT.DevKit.Application.Caching;
 using BridgingIT.DevKit.Application.Orchestrations;
 using BridgingIT.DevKit.Domain;
+using BridgingIT.DevKit.Examples.WeatherFiesta.Contracts.Modules.Core;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core.Orchestrations;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Application.Modules.Core.Tasks;
@@ -111,7 +112,7 @@ public class CoreModule : WebModuleBase
             .WithDatabaseCreatorService(o => o
                 .Enabled(environment.IsLocalDevelopment())
                 .HaltOnFailure()
-                .DeleteOnStartup(false)) // Preserve durable measurements and existing data across development restarts.
+                .DeleteOnStartup(true))
             .WithOutboxDomainEventService(o => o
                 .AutoArchiveAfter(TimeSpan.FromHours(1))
                 .ProcessingModeImmediate()
@@ -124,12 +125,14 @@ public class CoreModule : WebModuleBase
             .AddPolicy("ManageWeatherSecrets", policy => policy.RequireRole(Role.Administrators));
         services.AddSecrets(configuration, secrets => secrets
             .WithEntityFramework<CoreDbContext>(ef => ef.WithEncryption(true).WithSeeds())
-            .AddConsoleCommands(environment.IsLocalDevelopment() || environment.IsDevelopment())
+            .AddConsoleCommands(environment.IsLocalDevelopment() || environment?.IsDevelopment() == true)
             .WithDashboard(d => d.WithManagementPolicy("ManageWeatherSecrets")));
 
         services.AddEntityFrameworkRepository<UserCity, CoreDbContext>().WithAuditing();
-        services.AddEntityFrameworkRepository<UserSubscription, CoreDbContext>().WithAuditing();
-        services.AddScoped<UserSubscriptionService>();
+        services.AddModuleContracts<UserDeletedNotification, AdminUserDeleteCommand>(this);
+        services.AddScoped<WeatherAccessService>();
+        services.AddScoped<ActiveEntityContext<UserProfile, UserProfileId>>();
+        services.AddScoped<ActiveEntityContext<UserCity, UserCityId>>();
 
         services.AddActiveEntity(c =>
         {
@@ -144,9 +147,6 @@ public class CoreModule : WebModuleBase
 
             c.For<WeatherReport, WeatherReportId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
             c.For<UserProfile, UserProfileId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior();
-
-            c.For<UserSubscription, UserSubscriptionId>().WithAuditing().AddProfilingBehavior().AddMetricsBehavior()
-                .AddDomainEventPublishingBehavior(new ActiveEntityDomainEventPublishingBehaviorOptions { PublishBefore = false });
 
             c.UseEntityFrameworkProvider<CoreDbContext>();
 
@@ -216,7 +216,6 @@ public class CoreModule : WebModuleBase
         services.AddEndpoints<UserEndpoints>();
         services.AddEndpoints<DashboardEndpoints>();
         services.AddEndpoints<AdminEndpoints>();
-        services.AddEndpoints<SubscriptionEndpoints>();
 
         return services;
     }

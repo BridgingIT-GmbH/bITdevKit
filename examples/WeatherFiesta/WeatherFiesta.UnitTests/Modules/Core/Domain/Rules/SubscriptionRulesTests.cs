@@ -21,7 +21,7 @@ public class SubscriptionRulesTests
     public void SubscriptionCityLimitRule_WhenUnderLimit_ReturnsSuccess()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
+        var subscription = new WeatherLimits("Free", 3, 3, false, false);
         var rule = new SubscriptionCityLimitRule(subscription, 2);
 
         // Act
@@ -35,7 +35,7 @@ public class SubscriptionRulesTests
     public void SubscriptionCityLimitRule_WhenAtLimit_ReturnsFailure()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
+        var subscription = new WeatherLimits("Free", 3, 3, false, false);
         var rule = new SubscriptionCityLimitRule(subscription, 3);
 
         // Act
@@ -50,8 +50,7 @@ public class SubscriptionRulesTests
     public void SubscriptionCityLimitRule_WhenUnlimited_ReturnsSuccess()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
-        subscription.ChangePlan(SubscriptionPlan.Enterprise, SubscriptionBillingCycle.Monthly);
+        var subscription = new WeatherLimits("Enterprise", -1, 14, true, true);
         var rule = new SubscriptionCityLimitRule(subscription, 999);
 
         // Act
@@ -69,8 +68,7 @@ public class SubscriptionRulesTests
     public void SubscriptionComparisonAllowedRule_WhenAllowed_ReturnsSuccess()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
-        subscription.ChangePlan(SubscriptionPlan.Basic, SubscriptionBillingCycle.Monthly);
+        var subscription = new WeatherLimits("Basic", 10, 7, true, true);
         var rule = new SubscriptionComparisonAllowedRule(subscription);
 
         // Act
@@ -84,7 +82,7 @@ public class SubscriptionRulesTests
     public void SubscriptionComparisonAllowedRule_WhenNotAllowed_ReturnsFailure()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
+        var subscription = new WeatherLimits("Free", 3, 3, false, false);
         var rule = new SubscriptionComparisonAllowedRule(subscription);
 
         // Act
@@ -103,8 +101,7 @@ public class SubscriptionRulesTests
     public void SubscriptionExportAllowedRule_WhenAllowed_ReturnsSuccess()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
-        subscription.ChangePlan(SubscriptionPlan.Basic, SubscriptionBillingCycle.Monthly);
+        var subscription = new WeatherLimits("Basic", 10, 7, true, true);
         var rule = new SubscriptionExportAllowedRule(subscription);
 
         // Act
@@ -118,7 +115,7 @@ public class SubscriptionRulesTests
     public void SubscriptionExportAllowedRule_WhenNotAllowed_ReturnsFailure()
     {
         // Arrange
-        var subscription = UserSubscription.CreateFree("user1");
+        var subscription = new WeatherLimits("Free", 3, 3, false, false);
         var rule = new SubscriptionExportAllowedRule(subscription);
 
         // Act

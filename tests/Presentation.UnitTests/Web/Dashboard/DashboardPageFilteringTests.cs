@@ -7,6 +7,29 @@ using Microsoft.Extensions.DependencyInjection;
 [UnitTest("Presentation")]
 public sealed class DashboardPageFilteringTests
 {
+    [Theory]
+    [InlineData(true, true, false)]
+    [InlineData(false, false, false)]
+    [InlineData(true, false, true)]
+    public void Modules_RequiresRegistryAndEnabledKey(bool registered, bool disabled, bool visible)
+    {
+        var builder = new DashboardEndpointsOptionsBuilder();
+        if (disabled)
+        {
+            builder.DisablePages("modules");
+        }
+
+        var services = new ServiceCollection();
+        if (registered)
+        {
+            services.AddModules();
+        }
+
+        using var provider = services.BuildServiceProvider();
+        var sut = new BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.DashboardPageProvider(builder.Build());
+        sut.GetPages(new DefaultHttpContext { RequestServices = provider }).Any().ShouldBe(visible);
+    }
+
     [Fact]
     public void GetDashboardPages_WithDisabledPageKey_HidesMatchingPage()
     {

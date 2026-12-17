@@ -217,6 +217,7 @@ Built-in page keys:
 | Page | Key | Guide | Screenshot |
 | --- | --- | --- | --- |
 | Overview | `dashboard.overview` | [Overview](#dashboard-index) | [Overview](assets/dashboard/01-overview-overview.png) |
+| Modules | `modules` | [Modules](#modules) | [Overview](assets/dashboard/modules-overview.png) · [Contracts](assets/dashboard/modules-contracts.png) |
 | System | `dashboard.system` | [System](#system) | [System](assets/dashboard/03-system-system.png) |
 | Health | `health` | [Health](#health) | [Health](assets/dashboard/05-health-health.png) |
 | Integrations | `integrations` | [Integrations](#integrations) | — |
@@ -512,6 +513,25 @@ Select the expand icon on the right to open the chart on its own. Use **Close** 
 Logs, Errors, Change History, Operations and Requests offer a **Quick range** clock icon immediately before the From UTC input. Open its menu to choose a preset. Choose Last minute, Last 5 or 15 minutes, Last hour, Last 6 hours, Last day, Last week or Last 30 days. The control fills **From UTC** with the selected interval before now and clears **To UTC**. An empty end includes new records on refresh. From UTC remains fixed until you edit it or choose a preset again. The pickers show only hours and minutes, with seconds defaulting to `00`; recorded timestamps and timings retain their precision. Select **Apply** to use the range. Day and week mean the previous 24 hours and 7 days, including across daylight-saving changes.
 
 Comparison dialogs have a separate picker for each side; select **Compare** after choosing their ranges. An empty comparison end resolves to one shared current UTC instant when you select Compare. Saved profiling filters retain the fixed start and empty end when you return. To move the start forward, select the preset again.
+
+### Modules
+
+The built-in **Modules** page appears when the host registers `IModuleRegistry`. Its page key is `modules`. The card counts enabled and disabled modules. Both tabs and their `/content` refresh routes use the configured dashboard group path and access policy.
+
+- **Overview** at `{groupPath}/modules` lists modules, including those without contracts. Expand a module to inspect registration, priority, exposed contracts and consumed contracts. Follow a contract to see its consumers.
+- **Contracts** at `{groupPath}/modules/contracts` lists public contracts. Filter by provider, consumer or kind. Follow a module link back to its overview. A disabled subscriber remains listed. A consumer whose module cannot be identified appears under **Unknown module**.
+
+**Pull** shows direct constructor dependencies. The **Push** filter includes **Push · Notification** for registered Notifier handlers, **Push · Message** for Messaging subscriptions and **Push · Queue** for Queueing subscriptions. Both brokers use this host's `WithSubscription` declarations. The page excludes handlers found only by scanning and changes made to subscriptions at runtime.
+
+Use [Queueing Overview](features-queueing.md#dashboard-guide) to inspect the single handler for each queue message type across the host. Where available, it also shows the handler's module, the queue name and pause controls. This view works without module contracts.
+
+Use [Messaging Overview](features-messaging.md#dashboard-guide) to inspect message subscriptions across the host, including messages outside module contracts. It groups handlers by message type and can show subscriptions without a message store or module registration.
+
+The page shows [contract registrations](features-modules.md#inspect-registered-dependencies) for in-process communication between modules in the current host. It does not track runtime calls or infer dependencies hidden behind other services or factories. A contract with no known consumers is still public. Missing module information, an empty registry, no public contracts, unavailable contract data and filters with no matches each have separate messages. General module details remain available if contract inspection fails.
+
+![Modules overview showing providers and consumers](assets/dashboard/modules-overview.png)
+
+![Contracts showing direct dependencies](assets/dashboard/modules-contracts.png)
 
 ### <img class="bdk-doc-icon" src="assets/features/system.svg" width="24" height="24" alt=""> System
 

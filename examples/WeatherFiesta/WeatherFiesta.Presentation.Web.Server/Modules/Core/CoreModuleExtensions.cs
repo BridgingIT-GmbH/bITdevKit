@@ -6,6 +6,7 @@
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.Presentation.Web.Server.Modules.Core;
 
 using System.ClientModel;
+using BridgingIT.DevKit.Presentation.Web.Entities.Dashboard;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Infrastructure.OpenMeteo;
@@ -71,32 +72,16 @@ public static class CoreModuleExtensions
             ? uri.GetLeftPart(UriPartial.Authority) : string.Empty;
     }
 
-    /// <summary>
-    /// Configures the Entities dashboard page for the Core ActiveEntity types. The roles may edit entities;
-    /// every other dashboard user gets a read-only view. Non-public setters are enabled because the
-    /// Core entities use private setters and constructors.
-    /// </summary>
-    /// <param name="services">The service collection.</param>
-    /// <param name="editRoles">The roles that may create, update and delete entities.</param>
-    /// <returns>The service collection for continued configuration.</returns>
-    /// <example><code>services.AddCoreEntitiesDashboard(Role.Administrators);</code></example>
-    public static IServiceCollection AddCoreEntitiesDashboard(this IServiceCollection services, params string[] editRoles)
+    /// <summary>Allows the host's Entities dashboard to edit Core's private-set properties.</summary>
+    /// <example><code>options.ConfigureCoreEntities();</code></example>
+    public static void ConfigureCoreEntities(this EntitiesDashboardOptions options)
     {
-        return services.AddEntitiesDashboard(options =>
-        {
-            foreach (var role in editRoles)
-            {
-                options.EditRoles.Add(role);
-            }
-
-            options.Entity<City>(e => e.AllowNonPublicSetters());
-            options.Entity<UserCity>(e => e.AllowNonPublicSetters());
-            options.Entity<CurrentWeather>(e => e.AllowNonPublicSetters());
-            options.Entity<WeatherForecast>(e => e.AllowNonPublicSetters());
-            options.Entity<WeatherReport>(e => e.AllowNonPublicSetters());
-            options.Entity<UserProfile>(e => e.AllowNonPublicSetters());
-            options.Entity<UserSubscription>(e => e.AllowNonPublicSetters());
-        });
+        options.Entity<City>(e => e.AllowNonPublicSetters());
+        options.Entity<UserCity>(e => e.AllowNonPublicSetters());
+        options.Entity<CurrentWeather>(e => e.AllowNonPublicSetters());
+        options.Entity<WeatherForecast>(e => e.AllowNonPublicSetters());
+        options.Entity<WeatherReport>(e => e.AllowNonPublicSetters());
+        options.Entity<UserProfile>(e => e.AllowNonPublicSetters());
     }
 
     /// <summary>

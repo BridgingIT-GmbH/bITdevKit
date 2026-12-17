@@ -6,6 +6,8 @@
 namespace BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages;
 
 using BridgingIT.DevKit.Application.Messaging;
+using BridgingIT.DevKit.Common;
+using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
 /// View model for the server-rendered Messaging dashboard content.
@@ -75,10 +77,22 @@ public sealed class DashboardMessagingViewModel
     /// </example>
     public IReadOnlyDictionary<Guid, BrokerMessageContentInfo> MessageContentById { get; set; } = new Dictionary<Guid, BrokerMessageContentInfo>();
 
-    /// <summary>
-    /// Gets or sets the subscriptions.
-    /// </summary>
+    /// <summary>Gets or sets the message-to-handler pairs reported by the operational broker service.</summary>
+    /// <example><code>model.Subscriptions = (await service.GetSubscriptionsAsync()).ToArray();</code></example>
     public IReadOnlyList<BrokerMessageSubscriptionInfo> Subscriptions { get; set; } = [];
+
+    /// <summary>Gets or sets whether this broker exposes retained messages and operations.</summary>
+    /// <example><code>if (model.HasMessageStore) ShowStatistics();</code></example>
+    public bool HasMessageStore { get; set; }
+
+    /// <summary>Gets whether the host has registered messaging, including brokers without a message store.</summary>
+    /// <example><code>var enabled = DashboardMessagingViewModel.HasMessaging(services);</code></example>
+    public static bool HasMessaging(IServiceProvider services)
+    {
+        var catalog = services.GetRequiredService<IServiceProviderIsService>();
+        return catalog.IsService(typeof(IMessageBroker)) || catalog.IsService(typeof(MessageSubscriptionRegistration))
+            || catalog.IsService(typeof(MessagingAliveOptions));
+    }
 
     /// <summary>
     /// Gets or sets the waiting messages.

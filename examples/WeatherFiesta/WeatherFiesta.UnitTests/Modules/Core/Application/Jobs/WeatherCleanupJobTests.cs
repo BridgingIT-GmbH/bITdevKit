@@ -5,12 +5,14 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.Jobs;
 
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Application.Jobs;
 using BridgingIT.DevKit.Domain;
 
 /// <summary>
 /// Unit tests for <see cref="WeatherCleanupJob"/>.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~WeatherCleanupJobTests</code></example>
 public class WeatherCleanupJobTests
 {
     [Fact]
@@ -128,7 +130,10 @@ public class WeatherCleanupJobTests
         var weather = CurrentWeather.Create(cityId);
         weather.Id = CurrentWeatherId.Create(Guid.NewGuid());
         weather.RetrievedAt = retrievedAt;
-        weather.Temperature = 20;
+        weather.Temperature = Temperature.FromCelsius(20).ThrowIfFailed().Value;
+        weather.ApparentTemperature = Temperature.FromCelsius(19).ThrowIfFailed().Value;
+        weather.Humidity = Percentage.FromPercent(65).ThrowIfFailed().Value;
+        weather.CloudCover = Percentage.FromPercent(40).ThrowIfFailed().Value;
 
         return weather;
     }
@@ -139,8 +144,10 @@ public class WeatherCleanupJobTests
         forecast.Id = WeatherForecastId.Create(Guid.NewGuid());
         forecast.RetrievedAt = retrievedAt;
         forecast.ForecastDate = DateOnly.FromDateTime(retrievedAt);
-        forecast.TemperatureMax = 20;
-        forecast.TemperatureMin = 10;
+        forecast.TemperatureMax = Temperature.FromCelsius(20).ThrowIfFailed().Value;
+        forecast.TemperatureMin = Temperature.FromCelsius(10).ThrowIfFailed().Value;
+        forecast.ApparentTemperatureMax = Temperature.FromCelsius(19).ThrowIfFailed().Value;
+        forecast.ApparentTemperatureMin = Temperature.FromCelsius(9).ThrowIfFailed().Value;
 
         return forecast;
     }

@@ -518,7 +518,7 @@ Additional examples:
 
 ### Inter-module communication guidance
 
-Call `bdk_guidance_get` with `module_communication` to decide when to look up data through a module contract, publish a change through `INotifier` or combine both approaches.
+The `module_communication` topic covers modular monoliths where modules run in the same host process. Call `bdk_guidance_get` to choose between a lookup, a notification through `INotifier`, a message through `IMessageBroker` and queued work through `IQueueBroker`. Ask `How do I queue work between modules?` for the `queueing`, `modules` and `module_communication` topics. The [queued work example](features-modules.md#scenario-4-queued-work-push) shows one handler and an explicit commit before enqueueing.
 
 ```json
 {
@@ -534,7 +534,11 @@ The same tool accepts a question. This query returns both `modules` and `module_
 }
 ```
 
-The examples show how Orders reads customer data and how Customers announces a committed change to Orders and Billing. For the full implementation, see [Appendix B in Modules](features-modules.md#appendix-b-inter-module-communication-using-contracts). Agents can read it offline with `bdk_docs_get` using `source="docs/features-modules.md"`. Follow the returned `next` calls to reach the appendix.
+Ask about `AddModuleContracts`, reciprocal reads or contract consumers to find the registration and lookup examples. Ask about the Modules page to inspect providers and subscribers. Use `requester_notifier` or ask about `PublishAfterCommitAsync` for scheduling inside an EF Core Requester transaction. The guidance also covers immediate `PublishAsync` after an application-owned commit.
+
+Ask "How do I send messages between modules?" for the contract and [Messaging](features-messaging.md) guidance. The examples show how Customers publishes a committed change and how the host subscribes Orders and Billing with `WithSubscription`.
+
+For the full implementation, see [Appendix B in Modules](features-modules.md#appendix-b-inter-module-communication-using-contracts). Agents can read it offline with `bdk_docs_get` using `source="docs/features-modules.md"`. Follow the returned `next` calls to reach the appendix.
 
 ### Project-owned MCP tools guidance
 
@@ -585,11 +589,7 @@ Each tab has its own route and refreshes independently. The dashboard remembers 
 
 [![MCP dashboard inventory of registered handlers and their exposed features](assets/dashboard/16-mcp-mcp.png)](assets/dashboard/16-mcp-mcp.png)
 
-The operation inventory helps identify the capability to call before inspecting its input schema. Use the braces button to see the arguments accepted by its handler.
-
-[![MCP operation inventory with capability names, categories and argument-schema buttons](assets/dashboard/mcp/operations.png)](assets/dashboard/mcp/operations.png)
-
-These figures predate the separate MCP tabs and common dialog spacing; their fields and workflow remain representative.
+This screenshot predates the separate MCP tabs. To check a capability in the current dashboard, open **Operations**, find its name and check the owner and handler. Select the braces button to inspect the arguments the handler accepts.
 
 The host bridge and MCP server are separate parts of the connection. Registered handlers show what the host can expose. The Connections tab reports heartbeats from running `bdk mcp` processes and their selected runtime. An Offline server with registered handlers means no active server session is publishing a heartbeat; it does not mean the capability registrations are missing. Use the toolbar refresh controls to watch connection changes.
 

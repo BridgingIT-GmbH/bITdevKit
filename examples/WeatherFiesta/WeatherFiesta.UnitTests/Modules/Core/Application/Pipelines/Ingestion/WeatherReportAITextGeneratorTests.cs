@@ -11,6 +11,7 @@ using Microsoft.Extensions.AI;
 /// <summary>
 /// Unit tests for <see cref="WeatherReportAITextGenerator" />.
 /// </summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~WeatherReportAITextGeneratorTests</code></example>
 public sealed class WeatherReportAITextGeneratorTests
 {
     [Fact]
@@ -86,10 +87,10 @@ public sealed class WeatherReportAITextGeneratorTests
                 new WeatherForecastDayInput(
                     new DateOnly(2026, 06, 09),
                     2,
-                    16m,
-                    24m,
-                    15m,
-                    25m,
+                    16,
+                    24,
+                    15,
+                    25,
                     1.2m,
                     20,
                     18m,
@@ -100,6 +101,6 @@ public sealed class WeatherReportAITextGeneratorTests
                     54000,
                     [])
             ],
-            new CurrentWeatherInput(21m, 20m, 55, 2, 14m, 180, 28m, 0.1m, 40, 1015m, DateTime.UtcNow));
+            new CurrentWeatherInput(21, 20, 55, 2, 14m, 180, 28m, 0.1m, 40, 1015m, DateTime.UtcNow));
     }
 }

@@ -1,0 +1,133 @@
+<script>
+(() => {
+    const dashboard = window.bdkDashboard;
+    const users = document.getElementById('wf-users');
+    const filters = document.getElementById('wf-filters');
+    const message = document.getElementById('wf-message');
+    const dialog = document.getElementById('wf-editor');
+    const editor = bootstrap.Modal.getOrCreateInstance(dialog);
+    const form = dialog.querySelector('form');
+    const error = document.getElementById('wf-error');
+    const end = document.getElementById('wf-end');
+    let applied = new URLSearchParams();
+    let selected;
+    let saving = false;
+
+    const refresher = dashboard.createRefresher({
+        contentElement: users,
+        buildUrl: () => users.dataset.content + '?' + applied,
+        statusSelector: '#wf-users-refresh-status',
+        refreshButtonSelector: '#wf-users-refresh-now'
+    });
+    refresher.refresh();
+
+    filters.addEventListener('submit', event => {
+        event.preventDefault();
+        message.hidden = true;
+        applied = new URLSearchParams(new FormData(filters));
+        refresher.refresh();
+    });
+    document.getElementById('wf-reset').addEventListener('click', () => {
+        filters.reset();
+        filters.requestSubmit();
+    });
+
+    function report(text, failed = false) {
+        message.textContent = text;
+        message.className = 'alert py-2 mb-2 ' + (failed ? 'alert-danger' : 'alert-success');
+        message.hidden = false;
+    }
+
+    async function save(action, data, body) {
+        const { token, header } = users.querySelector('[data-token]').dataset;
+        const path = users.dataset.url + '/' + encodeURIComponent(data.id);
+        const deleting = action === 'delete';
+        const response = await fetch(deleting ? path : path + '/' + action, {
+            method: deleting ? 'DELETE' : 'PUT',
+            headers: { [header]: token, 'X-Requested-With': 'fetch', 'Content-Type': 'application/json' },
+            body: deleting ? undefined : JSON.stringify(body),
+            redirect: 'error'
+        });
+        if (response.status !== 204) throw new Error('Save failed');
+        report(deleting ? 'Profile deleted.' : action === 'profile' ? 'Profile saved.' : 'Subscription saved.');
+        refresher.refresh();
+    }
+
+    users.addEventListener('click', async event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button || saving) return;
+        const action = button.dataset.action;
+        const data = button.closest('tr').dataset;
+        const label = data.name ? data.name + ' · ' + data.id : data.id;
+        message.hidden = true;
+
+        if (action === 'delete') {
+            if (!await dashboard.confirmAction({
+                title: 'Delete WeatherFiesta profile?',
+                selection: label,
+                message: 'This removes the profile and city follows and requests subscription removal. The sign-in account remains.',
+                confirmText: 'Delete profile', kind: 'danger', trigger: button
+            })) return;
+
+            saving = true;
+            button.disabled = true;
+            try {
+                await save(action, data);
+            } catch {
+                report('Could not delete the profile. Refresh and try again.', true);
+            } finally {
+                saving = false;
+                button.disabled = false;
+            }
+            return;
+        }
+
+        selected = { action, data, button };
+        const profile = action === 'profile';
+        document.getElementById('wf-title').textContent = profile ? 'Edit profile' : 'Edit subscription';
+        document.getElementById('wf-selected').textContent = label;
+        for (const fields of form.querySelectorAll('fieldset')) {
+            fields.hidden = fields.disabled = fields.id !== 'wf-' + action;
+        }
+        form.elements.namedItem('name').value = data.name || '';
+        form.elements.email.value = data.email || '';
+        form.elements.plan.value = data.plan || '';
+        form.elements.status.value = data.status || '';
+        form.elements.billingCycle.value = data.cycle || '';
+        end.value = data.end || '';
+        end.min = data.start || '';
+        error.hidden = true;
+        editor.show(button);
+    });
+
+    form.elements.status.addEventListener('change', () => {
+        end.value = form.elements.status.value === selected.data.status ? selected.data.end || '' : '';
+    });
+    dialog.addEventListener('shown.bs.modal', () => form.querySelector('fieldset:enabled input, fieldset:enabled select')?.focus());
+    dialog.addEventListener('hide.bs.modal', event => { if (saving) event.preventDefault(); });
+    dialog.addEventListener('hidden.bs.modal', () => {
+        if (selected.button.isConnected) selected.button.focus();
+        else document.getElementById('wf-search').focus();
+    });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (saving) return;
+        const body = Object.fromEntries(new FormData(form));
+        if ('endDate' in body) body.endDate = body.endDate ? body.endDate + 'Z' : null;
+        saving = true;
+        error.hidden = true;
+        const submit = form.querySelector('[type=submit]');
+        submit.disabled = true;
+        try {
+            await save(selected.action, selected.data, body);
+        } catch {
+            error.textContent = 'Could not save changes. Check the values or refresh and try again.';
+            error.hidden = false;
+        } finally {
+            saving = false;
+            submit.disabled = false;
+        }
+        if (error.hidden) editor.hide();
+    });
+})();
+</script>

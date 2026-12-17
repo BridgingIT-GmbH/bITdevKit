@@ -36,10 +36,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\Common.Utilities.Xunit\Common.Utilities.Xunit.csproj" />
-    <ProjectReference Include="..\WeatherFiesta.Application\WeatherFiesta.Application.csproj" />
-    <ProjectReference Include="..\WeatherFiesta.Domain\WeatherFiesta.Domain.csproj" />
-    <ProjectReference Include="..\WeatherFiesta.Infrastructure\WeatherFiesta.Infrastructure.csproj" />
     <ProjectReference Include="..\WeatherFiesta.Presentation.Web.Server\WeatherFiesta.Presentation.Web.Server.csproj" />
+    <ProjectReference Include="..\WeatherFiesta.Core\WeatherFiesta.Core.csproj" />
+    <ProjectReference Include="..\WeatherFiesta.Subscriptions\WeatherFiesta.Subscriptions.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />

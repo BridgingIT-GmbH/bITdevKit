@@ -146,7 +146,7 @@
             : $"{DisplayValue(city.Country)} ({city.CountryCode})";
     }
 
-    private static string FormatCoordinate(decimal value)
+    private static string FormatCoordinate(double value)
     {
         return value.ToString("0.####", CultureInfo.InvariantCulture);
     }

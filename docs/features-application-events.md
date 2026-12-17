@@ -229,6 +229,22 @@ public class RegistrationService(INotifier notifier)
 
 The returned `IResult` aggregates the notifier outcome, which makes failure handling explicit at the call site.
 
+### Publishing an event after commit
+
+A registration handler using the EF Core Requester transaction behavior can schedule an application event without defining a module. After saving the user, check the result before returning.
+
+```csharp
+var scheduled = await notifier.PublishAfterCommitAsync(
+    new UserRegisteredEvent { UserId = userId, Email = email },
+    cancellationToken: cancellationToken);
+
+return scheduled.IsSuccess
+    ? Result.Success()
+    : Result.Failure(scheduled.Messages, scheduled.Errors);
+```
+
+Success means the behavior accepted the event. Rollback discards it. After commit, host shutdown controls cancellation and a publication failure is logged without undoing the registration. Scheduling fails outside a supported transaction. If the application owns the transaction, call `PublishAsync` after its successful commit. See [Publishing after commit](./features-requester-notifier.md#publishing-after-commit).
+
 ## Validation
 
 Simple validation rules can be added directly to event properties:

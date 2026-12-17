@@ -12,7 +12,12 @@ using Microsoft.AspNetCore.Html;
 /// <summary>
 /// Resolves built-in dashboard page keys to the embedded, theme-aware feature SVGs.
 /// </summary>
-/// <example><code>var icon = DashboardFeatureIcons.GetSvg("integrations");</code></example>
+/// <example>
+/// <code>
+/// var modules = DashboardFeatureIcons.GetSvg("modules");
+/// var integrations = DashboardFeatureIcons.GetSvg("integrations");
+/// </code>
+/// </example>
 public static class DashboardFeatureIcons
 {
     private const string ResourcePrefix = "BridgingIT.DevKit.Presentation.Web.Dashboard.Icons.";
@@ -21,6 +26,7 @@ public static class DashboardFeatureIcons
     {
         ["dashboard.overview"] = "dashboard",
         ["dashboard.system"] = "system",
+        ["modules"] = "modules",
         ["metrics"] = "metrics",
         ["profiling"] = "profiling",
         ["profiling.operations"] = "profiling-operations",

@@ -23,6 +23,7 @@ public sealed class DashboardFeatureIconTests
     [Theory]
     [InlineData("dashboard.overview", "dashboard")]
     [InlineData("dashboard.system", "system")]
+    [InlineData("modules", "modules")]
     [InlineData("metrics", "metrics")]
     [InlineData("profiling", "profiling")]
     [InlineData("profiling.operations", "profiling-operations")]

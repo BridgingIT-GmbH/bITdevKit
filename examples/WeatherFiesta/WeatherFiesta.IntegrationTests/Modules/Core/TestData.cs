@@ -5,12 +5,14 @@
 
 namespace BridgingIT.DevKit.Examples.WeatherFiesta.IntegrationTests;
 
+using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Examples.WeatherFiesta.Domain.Modules.Core.Model;
 
 /// <summary>
 /// Static test data and seeding logic for WeatherFiesta integration tests.
 /// All entities have deterministic IDs for reliable assertions.
 /// </summary>
+/// <example><code>await TestData.SeedAsync(core, subscriptions);</code></example>
 public static class TestData
 {
     // ──────────────────────────────────────────────────────────────────────────────
@@ -32,19 +34,22 @@ public static class TestData
     public static readonly Guid BerlinCityGuid = Guid.Parse("00000000-0000-0000-0000-000000000030");
 
     /// <summary>London city entity (seeded).</summary>
+    /// <example><code>var city = TestData.CreateLondon();</code></example>
     public static City CreateLondon() => City.Create(
-        "London", "United Kingdom", "GB", "Europe/London",
-        Location.Create(51.5074m, -0.1278m).Value, 2643743, 11m);
+        "London", CountryCode.Create("GB").ThrowIfFailed().Value, "Europe/London",
+        GeoCoordinate.Create(51.5074, -0.1278).Value, 2643743, 11m);
 
     /// <summary>Paris city entity (seeded).</summary>
+    /// <example><code>var city = TestData.CreateParis();</code></example>
     public static City CreateParis() => City.Create(
-        "Paris", "France", "FR", "Europe/Paris",
-        Location.Create(48.8566m, 2.3522m).Value, 2988507, 35m);
+        "Paris", CountryCode.Create("FR").ThrowIfFailed().Value, "Europe/Paris",
+        GeoCoordinate.Create(48.8566, 2.3522).Value, 2988507, 35m);
 
     /// <summary>Berlin city entity (not seeded — for create tests).</summary>
+    /// <example><code>var city = TestData.CreateBerlin();</code></example>
     public static City CreateBerlin() => City.Create(
-        "Berlin", "Germany", "DE", "Europe/Berlin",
-        Location.Create(52.52m, 13.405m).Value, 2950159, 34m);
+        "Berlin", CountryCode.Create("DE").ThrowIfFailed().Value, "Europe/Berlin",
+        GeoCoordinate.Create(52.52, 13.405).Value, 2950159, 34m);
 
     // ──────────────────────────────────────────────────────────────────────────────
     // UserCity IDs
@@ -60,7 +65,8 @@ public static class TestData
     /// Seeds the InMemory database with deterministic test data.
     /// Idempotent — uses try/catch to handle duplicate key scenarios with InMemory.
     /// </summary>
-    public static async Task SeedAsync(CoreDbContext dbContext)
+    /// <example><code>await TestData.SeedAsync(dbContext, subscriptions);</code></example>
+    public static async Task SeedAsync(CoreDbContext dbContext, SubscriptionsDbContext subscriptions)
     {
         // Check using direct DB query — InMemory store is shared across scopes
         if (dbContext.Cities.IgnoreAutoIncludes().Any(c => c.Id == CityId.Create(LondonCityGuid)))
@@ -84,15 +90,15 @@ public static class TestData
 
         // Current weather for recommendation and dashboard scenarios.
         var londonWeather = CurrentWeather.Create(london.Id);
-        londonWeather.Temperature = 16m;
-        londonWeather.ApparentTemperature = 14m;
-        londonWeather.Humidity = 82;
+        londonWeather.Temperature = Temperature.FromCelsius(16).ThrowIfFailed().Value;
+        londonWeather.ApparentTemperature = Temperature.FromCelsius(14).ThrowIfFailed().Value;
+        londonWeather.Humidity = Percentage.FromPercent(82.25m).ThrowIfFailed().Value;
         londonWeather.WeatherCode = 51;
         londonWeather.WindSpeed = 18m;
         londonWeather.WindDirection = 225;
         londonWeather.WindGusts = 32m;
         londonWeather.Precipitation = 1.2m;
-        londonWeather.CloudCover = 90;
+        londonWeather.CloudCover = Percentage.FromPercent(90.5m).ThrowIfFailed().Value;
         londonWeather.Pressure = 1008m;
         londonWeather.RetrievedAt = DateTime.UtcNow;
         dbContext.CurrentWeathers.Add(londonWeather);
@@ -100,10 +106,10 @@ public static class TestData
         var londonForecast = WeatherForecast.Create(london.Id);
         londonForecast.ForecastDate = DateOnly.FromDateTime(DateTime.UtcNow);
         londonForecast.DayWeatherCode = 51;
-        londonForecast.TemperatureMax = 17m;
-        londonForecast.TemperatureMin = 11m;
-        londonForecast.ApparentTemperatureMax = 15m;
-        londonForecast.ApparentTemperatureMin = 9m;
+        londonForecast.TemperatureMax = Temperature.FromCelsius(17).ThrowIfFailed().Value;
+        londonForecast.TemperatureMin = Temperature.FromCelsius(11).ThrowIfFailed().Value;
+        londonForecast.ApparentTemperatureMax = Temperature.FromCelsius(15).ThrowIfFailed().Value;
+        londonForecast.ApparentTemperatureMin = Temperature.FromCelsius(9).ThrowIfFailed().Value;
         londonForecast.PrecipitationSum = 2.4m;
         londonForecast.PrecipitationProbabilityMax = 70;
         londonForecast.WindSpeedMax = 22m;
@@ -130,12 +136,15 @@ public static class TestData
         dbContext.WeatherReports.Add(nextBusinessDayReport);
 
         // User profile
-        var profile = UserProfile.Create(TestUserId, "test@example.com", "Test User");
+        var email = EmailAddress.Create("test@example.com").ThrowIfFailed().Value;
+        var profile = UserProfile.Create(TestUserId, email, "Test User");
         dbContext.UserProfiles.Add(profile);
 
         // User subscription (Free plan)
         var subscription = UserSubscription.CreateFree(TestUserId);
-        dbContext.UserSubscriptions.Add(subscription);
+        await subscriptions.InitializeSchemaAsync();
+        subscriptions.UserSubscriptions.Add(subscription);
+        await subscriptions.SaveChangesAsync();
 
         await dbContext.SaveChangesAsync();
     }

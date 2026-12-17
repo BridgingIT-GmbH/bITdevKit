@@ -153,6 +153,6 @@ public sealed class CitySuggestionServiceTests
 
     private static GeocodingResponseModel Response(string name, string countryCode) => new()
     {
-        Results = [new() { Name = name, CountryCode = countryCode, Latitude = 52m, Longitude = 4m }]
+        Results = [new() { Name = name, CountryCode = countryCode, Latitude = 52, Longitude = 4 }]
     };
 }

@@ -12,8 +12,9 @@ using Extensions;
 using Microsoft.Extensions.Hosting;
 
 /// <summary>
-/// Represents service collection messaging extensions.
+/// Configures messaging, subscriptions and pipeline behaviors for the application host.
 /// </summary>
+/// <example><code>services.AddMessaging().WithInProcessBroker();</code></example>
 public static class ServiceCollectionMessagingExtensions
 {
     private static readonly object SubscriptionsLock = new();
@@ -205,16 +206,19 @@ public static class ServiceCollectionMessagingExtensions
     }
 
     /// <summary>
-    /// Executes the with subscription operation.
+    /// Subscribes a handler to a message and records the pair for inspection in this host.
     /// </summary>
     /// <typeparam name="TMessage">The message type.</typeparam>
     /// <typeparam name="THandler">The handler type.</typeparam>
-    /// <param name="context">The context for the operation.</param>
-    /// <returns>The result of the operation.</returns>
+    /// <param name="context">The host's messaging builder.</param>
+    /// <returns>The same builder for additional subscriptions or broker configuration.</returns>
+    /// <example><code>messaging.WithSubscription&lt;CustomerChangedMessage, OrdersHandler&gt;();</code></example>
     public static MessagingBuilderContext WithSubscription<TMessage, THandler>(this MessagingBuilderContext context)
         where TMessage : IMessage
         where THandler : IMessageHandler<TMessage>
     {
+        ArgumentNullException.ThrowIfNull(context);
+        context.Services.AddSingleton(new MessageSubscriptionRegistration(typeof(TMessage), typeof(THandler)));
         AddSubscription(typeof(TMessage), typeof(THandler));
 
         return context;

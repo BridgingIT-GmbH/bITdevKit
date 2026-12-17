@@ -19,7 +19,8 @@ var builder = DevKitWebApplication.CreateBuilder(args)
     .AddConfiguration()
     .AddLogging()
     .AddModules(c => c
-        .WithModule<CoreModule>())
+        .WithModule<CoreModule>()
+        .WithModule<SubscriptionsModule>())
     .AddMcp(c => c
         .WithHandler<CoreModuleMcpHandler>());
 
@@ -53,6 +54,7 @@ builder.Services.AddNotifier()
     .WithBehavior(typeof(ProfilingNotificationHandlerBehavior<,>))
     .WithBehavior(typeof(MetricsNotificationBehavior<,>))
     .WithBehavior(typeof(MetricsNotificationHandlerBehavior<,>))
+    .WithBehavior(typeof(ModuleScopeNotificationHandlerBehavior<,>))
     .WithBehavior(typeof(TracingBehavior<,>))
     .WithBehavior(typeof(ModuleScopeBehavior<,>))
     .WithBehavior(typeof(DatabaseTransactionPipelineBehavior<,>))
@@ -223,7 +225,12 @@ builder.Services.AddDashboard(o => o
 // .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.DashboardEndpoints>()
 // .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Orchestrations.Dashboard.DashboardEndpoints>()
 // .WithPluginAssemblyContaining<BridgingIT.DevKit.Presentation.Web.Storage.Files.Dashboard.DashboardEndpoints>());
-builder.Services.AddCoreEntitiesDashboard(Role.Administrators);
+builder.Services.AddEntitiesDashboard(options =>
+{
+    options.EditRoles.Add(Role.Administrators);
+    options.ConfigureCoreEntities();
+    SubscriptionsModule.ConfigureEntities(options);
+});
 
 // ===============================================================================================
 // Register log services and endpoints

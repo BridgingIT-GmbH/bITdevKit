@@ -10,6 +10,7 @@ namespace BridgingIT.DevKit.Examples.WeatherFiesta.UnitTests.Modules.Core.Servic
 public sealed class WeatherCityReviewServiceTests
 {
     /// <summary>Omitted and disabled capture keep the same review result and exactly bounded handler calls.</summary>
+    /// <example><code>await tests.ReviewAsync_OptionalCapture_PreservesResultsAndAggregatesRepetitions(0);</code></example>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
@@ -41,7 +42,7 @@ public sealed class WeatherCityReviewServiceTests
         result.Value.CityCount.ShouldBe(2);
         result.Value.WeatherReadCount.ShouldBe(6);
         result.Value.MissingWeatherCount.ShouldBe(0);
-        result.Value.AverageTemperature.ShouldBe(12m);
+        result.Value.AverageTemperature.ShouldBe(12d);
         await requester
             .Received(6)
             .SendAsync(
@@ -198,7 +199,7 @@ public sealed class WeatherCityReviewServiceTests
                 Arg.Any<AdminCityWeatherQuery>(),
                 cancellationToken: Arg.Any<CancellationToken>()
             )
-            .Returns(Result<CurrentWeatherModel>.Success(new() { Temperature = 12m }));
+            .Returns(Result<CurrentWeatherModel>.Success(new() { Temperature = 12 }));
         return requester;
     }
 }

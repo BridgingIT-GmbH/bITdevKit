@@ -33,12 +33,13 @@ public sealed class ApplicationCachingEndpointsTests(WeatherFiestaApplicationFac
     }
 
     /// <summary>Repeated normalized HTTP searches reuse one retained SQL-backed result and invoke the external source only once.</summary>
+    /// <example><code>await tests.CitySuggestions_RepeatedNormalizedSearch_UsesSharedStoreCollection();</code></example>
     [Fact]
     public async Task CitySuggestions_RepeatedNormalizedSearch_UsesSharedStoreCollection()
     {
         factory.GeocodingClient.SearchCitiesAsync("Haarlem", "NL", Arg.Any<CancellationToken>()).Returns(new GeocodingResponseModel
         {
-            Results = [new() { Name = "Haarlem", CountryCode = "NL", Latitude = 52.38m, Longitude = 4.64m }]
+            Results = [new() { Name = "Haarlem", CountryCode = "NL", Latitude = 52.38, Longitude = 4.64 }]
         });
         await using var host = this.CreateSqlCacheHost();
         using var client = host.CreateClient();
@@ -117,6 +118,7 @@ public sealed class ApplicationCachingEndpointsTests(WeatherFiestaApplicationFac
     }
 
     /// <summary>An external source failure maps to a gateway failure and a later successful source is not hidden by an error entry.</summary>
+    /// <example><code>await tests.CitySuggestions_SourceFailure_ReturnsBadGatewayAndAllowsRecovery();</code></example>
     [Fact]
     public async Task CitySuggestions_SourceFailure_ReturnsBadGatewayAndAllowsRecovery()
     {
@@ -140,7 +142,7 @@ public sealed class ApplicationCachingEndpointsTests(WeatherFiestaApplicationFac
         retained.Value.IsNotFound.ShouldBeFalse();
         factory.GeocodingClient.SearchCitiesAsync("Breda", "NL", Arg.Any<CancellationToken>()).Returns(new GeocodingResponseModel
         {
-            Results = [new() { Name = "Breda", CountryCode = "NL", Latitude = 51.59m, Longitude = 4.77m }]
+            Results = [new() { Name = "Breda", CountryCode = "NL", Latitude = 51.59, Longitude = 4.77 }]
         });
         using var recoveredResponse = await client.GetAsync("/api/core/cities/suggestions?search=Breda&countryCode=NL");
         recoveredResponse.StatusCode.ShouldBe(HttpStatusCode.OK, await recoveredResponse.Content.ReadAsStringAsync());

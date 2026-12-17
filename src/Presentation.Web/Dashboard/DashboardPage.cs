@@ -12,9 +12,9 @@ using Microsoft.AspNetCore.Http;
 /// </summary>
 /// <example>
 /// <code>
-/// var page = new DashboardPage("weatherfiesta.cities", "Cities", "cloud-sun", "/_bdk/dashboard/weatherfiesta/cities")
+/// var page = new DashboardPage("parcels.shipments", "Shipments", "box-seam", "/_bdk/dashboard/parcels/shipments")
 /// {
-///     Group = "WeatherFiesta"
+///     Group = "Parcels"
 /// };
 /// </code>
 /// </example>

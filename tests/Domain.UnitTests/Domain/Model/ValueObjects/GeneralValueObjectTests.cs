@@ -13,6 +13,52 @@ using BridgingIT.DevKit.Domain.Model;
 [UnitTest("Domain")]
 public class GeneralValueObjectTests
 {
+    /// <summary>Equivalent readings in either unit use the same Celsius value for comparison.</summary>
+    /// <example><code>var freezing = Temperature.FromFahrenheit(32).Value;</code></example>
+    [Theory]
+    [InlineData(-273.15, -459.67)]
+    [InlineData(-40, -40)]
+    [InlineData(0, 32)]
+    [InlineData(20, 68)]
+    [InlineData(100, 212)]
+    public void Temperature_EquivalentReadings_ShareCelsiusValue(double celsius, double fahrenheit)
+    {
+        var sut = Temperature.FromCelsius(celsius).Value;
+        var equivalent = Temperature.FromFahrenheit(fahrenheit).Value;
+
+        sut.Value.ShouldBe(celsius);
+        sut.Celsius.ShouldBe(celsius);
+        sut.Fahrenheit.ShouldBe(fahrenheit, 1e-12);
+        equivalent.ShouldBe(sut);
+        equivalent.GetHashCode().ShouldBe(sut.GetHashCode());
+        (sut < Temperature.Create(double.BitIncrement(celsius)).Value).ShouldBeTrue();
+    }
+
+    /// <summary>Rejects non-finite readings and values below absolute zero in either unit.</summary>
+    /// <example><code>Temperature.Create(-274).IsFailure.ShouldBeTrue();</code></example>
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NegativeInfinity)]
+    [InlineData(-500)]
+    public void Temperature_InvalidReading_ReturnsFailure(double input)
+    {
+        Temperature.Create(input).IsFailure.ShouldBeTrue();
+        Temperature.FromCelsius(input).IsFailure.ShouldBeTrue();
+        Temperature.FromFahrenheit(input).IsFailure.ShouldBeTrue();
+    }
+
+    /// <summary>Retains the original precision and normalizes signed zero.</summary>
+    /// <example><code>var text = Temperature.Create(-0.0).Value.ToString();</code></example>
+    [Fact]
+    public void Temperature_Display_UsesInvariantCelsius()
+    {
+        Temperature.Create(-0.0).Value.ToString().ShouldBe("0 °C");
+        Temperature.Create(-12.3456789012345).Value.ToString().ShouldBe("-12.3456789012345 °C");
+        Temperature.Create(double.BitDecrement(-273.15)).IsFailure.ShouldBeTrue();
+        Temperature.FromFahrenheit(double.BitDecrement(-459.67)).IsFailure.ShouldBeTrue();
+    }
+
     /// <summary>Keeps percent and fraction input explicit and supports unbounded decimal percentages.</summary>
     /// <example><code>var saving = Percentage.FromPercent(15m).Value.Of(200m);</code></example>
     [Fact]

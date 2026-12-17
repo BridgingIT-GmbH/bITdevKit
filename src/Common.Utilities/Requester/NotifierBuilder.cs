@@ -34,6 +34,7 @@ public class NotifierBuilder
     private readonly IServiceCollection services;
     private readonly AuditBoundaryRegistrationCatalog auditRegistrations = new("Notifier", "Dispatch", "Handler");
     private readonly List<Type> pipelineBehaviorTypes = [];
+    private bool filterHandlers;
     private readonly List<Type> validatorTypes = [];
     private readonly IHandlerCache handlerCache = HandlerCacheFactory.Create();
     private readonly ConcurrentDictionary<Type, PolicyConfig> policyCache = HandlerCacheFactory.CreatePolicyCache();
@@ -52,15 +53,17 @@ public class NotifierBuilder
         // Register the core services needed for Notifier to function
         this.services.TryAddSingleton(this.handlerCache);
         this.services.TryAddSingleton(this.policyCache);
-        this.services.AddSingleton<INotificationHandlerProvider, NotificationHandlerProvider>();
+        this.services.AddSingleton<INotificationHandlerProvider>(sp => new NotificationHandlerProvider(
+            sp.GetRequiredService<IHandlerCache>(), this.filterHandlers ? this.services : null));
         this.services.AddSingleton<INotificationBehaviorsProvider>(_ => new NotificationBehaviorsProvider(this.pipelineBehaviorTypes));
+        this.services.TryAddScoped<DeferredNotificationContext>();
         this.services.AddScoped<INotifier>(sp => new Notifier(
             sp,
             sp.GetRequiredService<ILogger<Notifier>>(),
             sp.GetRequiredService<INotificationHandlerProvider>(),
             sp.GetRequiredService<INotificationBehaviorsProvider>(),
             sp.GetRequiredService<IHandlerCache>(),
-            this.pipelineBehaviorTypes, notification => this.services.Count(descriptor => descriptor.ServiceType.IsGenericType &&
+            this.pipelineBehaviorTypes, notification => this.services.Count(descriptor => !descriptor.IsKeyedService && descriptor.ServiceType.IsGenericType &&
                 descriptor.ServiceType.GetGenericTypeDefinition() == typeof(INotificationHandler<>) && (descriptor.ServiceType.IsGenericTypeDefinition || descriptor.ServiceType.GenericTypeArguments[0] == notification))));
     }
 
@@ -119,7 +122,7 @@ public class NotifierBuilder
 
                         if (!type.IsAbstract)
                         {
-                            this.services.AddScoped(handlerInterface, type);
+                            this.RegisterHandler(handlerInterface, type);
                         }
 
                         var validatorType = notificationType.GetNestedType("Validator");
@@ -163,7 +166,7 @@ public class NotifierBuilder
         var handlerInterface = typeof(INotificationHandler<TNotification>);
         var handlerType = typeof(THandler);
 
-        this.services.AddScoped(handlerInterface, handlerType);
+        this.RegisterHandler(handlerInterface, handlerType);
         if (!handlerType.IsGenericTypeDefinition)
         {
             this.handlerCache.TryAdd(handlerInterface, handlerType);
@@ -250,7 +253,7 @@ public class NotifierBuilder
             var closedHandlerType = genericHandlerType.MakeGenericType(typeArg);
             var closedHandlerInterface = typeof(INotificationHandler<>).MakeGenericType(closedNotificationType);
 
-            this.services.AddScoped(closedHandlerInterface, closedHandlerType);
+            this.RegisterHandler(closedHandlerInterface, closedHandlerType);
             this.handlerCache.TryAdd(closedHandlerInterface, closedHandlerType);
             this.policyCache.TryAdd(closedHandlerType, new PolicyConfig
             {
@@ -397,7 +400,7 @@ public class NotifierBuilder
                 var closedHandlerType = handlerType.MakeGenericType(typeArg);
                 var closedHandlerInterface = typeof(INotificationHandler<>).MakeGenericType(closedNotificationType);
 
-                this.services.AddScoped(closedHandlerInterface, closedHandlerType);
+                this.RegisterHandler(closedHandlerInterface, closedHandlerType);
                 this.handlerCache.TryAdd(closedHandlerInterface, closedHandlerType);
                 this.policyCache.TryAdd(closedHandlerType, new PolicyConfig
                 {
@@ -479,12 +482,74 @@ public class NotifierBuilder
             throw new ArgumentException($"Behavior type '{behaviorType}' must be an open generic type.", nameof(behaviorType));
         }
 
+        if (!this.filterHandlers && typeof(INotificationHandlerFilter).IsAssignableFrom(behaviorType))
+        {
+            this.filterHandlers = true;
+            var count = this.services.Count;
+            for (var index = 0; index < count; index++)
+            {
+                var descriptor = this.services[index];
+                if (!descriptor.IsKeyedService && descriptor.ServiceType.IsConstructedGenericType &&
+                    descriptor.ServiceType.GetGenericTypeDefinition() == typeof(INotificationHandler<>))
+                {
+                    this.EnableFiltering(index, descriptor);
+                }
+            }
+        }
+
         this.services.AddScoped(typeof(IPipelineBehavior<,>), behaviorType);
         this.pipelineBehaviorTypes.Add(behaviorType);
         if (behaviorType == typeof(AuditingNotificationBehavior<,>)) this.auditRegistrations.Select("Dispatch");
         if (behaviorType == typeof(AuditingNotificationHandlerBehavior<,>)) this.auditRegistrations.Select("Handler");
 
         return this;
+    }
+
+    private void RegisterHandler(Type service, Type implementation)
+    {
+        var descriptor = ServiceDescriptor.Scoped(service, implementation);
+        this.services.Add(descriptor);
+        if (this.filterHandlers)
+        {
+            this.EnableFiltering(this.services.Count - 1, descriptor);
+        }
+    }
+
+    private void EnableFiltering(int index, ServiceDescriptor descriptor)
+    {
+        // Resolving IEnumerable<T> constructs every subscriber. Give each registration its own
+        // key so Notifier can activate just the selected handlers, in registration order.
+        var service = descriptor.ServiceType;
+        var key = new HandlerRegistration(service, descriptor.ImplementationType ?? descriptor.ImplementationInstance?.GetType());
+        this.services.Add(descriptor.ImplementationType is { } implementation
+            ? ServiceDescriptor.DescribeKeyed(service, key, implementation, descriptor.Lifetime)
+            : descriptor.ImplementationInstance is { } instance
+                ? ServiceDescriptor.KeyedSingleton(service, key, instance)
+                : ServiceDescriptor.DescribeKeyed(service, key, (sp, _) => descriptor.ImplementationFactory(sp), descriptor.Lifetime));
+        this.services[index] = ServiceDescriptor.Describe(service, key.Resolve, descriptor.Lifetime);
+    }
+
+    /// <summary>Identifies one keyed handler registration so Notifier can filter subscribers before activation.</summary>
+    /// <param name="service">The notification handler interface registered with the container.</param>
+    /// <param name="implementation">The concrete handler type, or <see langword="null"/> for a factory with an unknown return type.</param>
+    /// <example>
+    /// <code>
+    /// var key = new NotifierBuilder.HandlerRegistration(typeof(INotificationHandler&lt;CustomerChanged&gt;), typeof(CustomerChangedHandler));
+    /// services.AddKeyedScoped&lt;INotificationHandler&lt;CustomerChanged&gt;, CustomerChangedHandler&gt;(key);
+    /// </code>
+    /// </example>
+    public sealed class HandlerRegistration(Type service, Type implementation)
+    {
+        /// <summary>Gets the handler type available to filters before activation, or <see langword="null"/> if unknown.</summary>
+        /// <example><code>var handlerType = key.Implementation;</code></example>
+        public Type Implementation { get; } = implementation;
+
+        /// <summary>Resolves the handler registered with this instance as its service key.</summary>
+        /// <param name="provider">The service provider for the current notification scope.</param>
+        /// <returns>The handler for this registration.</returns>
+        /// <exception cref="InvalidOperationException">The provider has no matching keyed registration.</exception>
+        /// <example><code>var handler = key.Resolve(scope.ServiceProvider);</code></example>
+        public object Resolve(IServiceProvider provider) => provider.GetRequiredKeyedService(service, this);
     }
 
     /// <summary>

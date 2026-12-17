@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HttpChaosBuilder | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HttpChaosBuilder | bITdevKit API Reference ">
+      
+      <meta name="description" content="Builds ordered, per-client simulations. Rules remain inactive until explicitly enabled.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_HttpChaosBuilder" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder" class="text-break">
+    <span dir="auto">Class HttpChaosBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Builds ordered, per-client simulations. Rules remain inactive until explicitly enabled.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HttpChaosBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">HttpChaosBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_HttpChaosBuilder_examples">Examples</h2>
+  <pre><code class="lang-csharp">client.WithChaos(c =&gt; c.Enabled().InjectTimeout(0.1));</code></pre>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_Enabled_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.Enabled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_Enabled_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.Enabled(System.Boolean)">
+    <span dir="auto">Enabled(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enables or suspends all simulations for this client.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder Enabled(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_Enabled_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.Enabled(false);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectAuthenticationFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_System_Double_System_Net_HttpStatusCode_System_String_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectAuthenticationFailure(System.Double,System.Net.HttpStatusCode,System.String)">
+    <span dir="auto">InjectAuthenticationFailure(double, HttpStatusCode, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a rejection with an optional bearer challenge with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectAuthenticationFailure(double probability, HttpStatusCode status, string challenge)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+    <dt><code>challenge</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_System_Double_System_Net_HttpStatusCode_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectAuthenticationFailure(0.1, HttpStatusCode.Forbidden, null);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectAuthenticationFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_System_Net_HttpStatusCode_System_String_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectAuthenticationFailure(System.Net.HttpStatusCode,System.String,System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectAuthenticationFailure(HttpStatusCode, string, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a rejection with an optional bearer challenge on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectAuthenticationFailure(HttpStatusCode status, string challenge, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+    <dt><code>challenge</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectAuthenticationFailure_System_Net_HttpStatusCode_System_String_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectAuthenticationFailure(HttpStatusCode.Forbidden, null, t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_Double_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency(System.Double,System.TimeSpan)">
+    <span dir="auto">InjectLatency(double, TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates fixed latency with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectLatency(double probability, TimeSpan delay)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>delay</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_Double_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectLatency(0.1, TimeSpan.FromSeconds(1));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_Double_System_TimeSpan_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency(System.Double,System.TimeSpan,System.TimeSpan)">
+    <span dir="auto">InjectLatency(double, TimeSpan, TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates random latency in a range with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectLatency(double probability, TimeSpan minimum, TimeSpan maximum)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>minimum</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>maximum</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_Double_System_TimeSpan_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectLatency(0.1, TimeSpan.Zero, TimeSpan.FromSeconds(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_TimeSpan_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency(System.TimeSpan,System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectLatency(TimeSpan, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates fixed latency on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectLatency(TimeSpan delay, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>delay</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_TimeSpan_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectLatency(TimeSpan.FromSeconds(1), t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_TimeSpan_System_TimeSpan_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectLatency(System.TimeSpan,System.TimeSpan,System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectLatency(TimeSpan, TimeSpan, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates random latency in a range on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectLatency(TimeSpan minimum, TimeSpan maximum, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>minimum</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>maximum</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectLatency_System_TimeSpan_System_TimeSpan_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectLatency(TimeSpan.Zero, TimeSpan.FromSeconds(2), t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectNetworkFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectNetworkFailure(System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectNetworkFailure(Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a network exception on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectNetworkFailure(Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectNetworkFailure(t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectNetworkFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_System_Double_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectNetworkFailure(System.Double)">
+    <span dir="auto">InjectNetworkFailure(double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a network exception with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectNetworkFailure(double probability)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectNetworkFailure_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectNetworkFailure(0.1);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectRateLimit*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_System_Double_System_Nullable_System_TimeSpan__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectRateLimit(System.Double,System.Nullable{System.TimeSpan})">
+    <span dir="auto">InjectRateLimit(double, TimeSpan?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a 429 response with optional Retry-After with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectRateLimit(double probability, TimeSpan? retryAfter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>retryAfter</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_System_Double_System_Nullable_System_TimeSpan___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectRateLimit(0.1, TimeSpan.FromSeconds(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectRateLimit*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_System_Nullable_System_TimeSpan__System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectRateLimit(System.Nullable{System.TimeSpan},System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectRateLimit(TimeSpan?, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a 429 response with optional Retry-After on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectRateLimit(TimeSpan? retryAfter, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>retryAfter</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectRateLimit_System_Nullable_System_TimeSpan__System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectRateLimit(TimeSpan.FromSeconds(2), t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectResponse*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_System_Double_System_Net_HttpStatusCode_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_String_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectResponse(System.Double,System.Net.HttpStatusCode,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.String)">
+    <span dir="auto">InjectResponse(double, HttpStatusCode, IReadOnlyDictionary&lt;string, string&gt;, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a custom response with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectResponse(double probability, HttpStatusCode status, IReadOnlyDictionary&lt;string, string&gt; headers, string body)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+    <dt><code>headers</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>body</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_System_Double_System_Net_HttpStatusCode_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectResponse(0.1, HttpStatusCode.OK, headers, body);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectResponse*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_System_Net_HttpStatusCode_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_String_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectResponse(System.Net.HttpStatusCode,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.String,System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectResponse(HttpStatusCode, IReadOnlyDictionary&lt;string, string&gt;, string, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a custom response on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectResponse(HttpStatusCode status, IReadOnlyDictionary&lt;string, string&gt; headers, string body, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+    <dt><code>headers</code> <span class="xref">IReadOnlyDictionary</span>&lt;<span class="xref">string</span>, <span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>body</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectResponse_System_Net_HttpStatusCode_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_String_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectResponse(HttpStatusCode.OK, headers, body, t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectStatusCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_System_Double_System_Net_HttpStatusCode_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectStatusCode(System.Double,System.Net.HttpStatusCode)">
+    <span dir="auto">InjectStatusCode(double, HttpStatusCode)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates an HTTP status with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectStatusCode(double probability, HttpStatusCode status)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_System_Double_System_Net_HttpStatusCode__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectStatusCode(0.1, HttpStatusCode.ServiceUnavailable);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectStatusCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_System_Net_HttpStatusCode_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectStatusCode(System.Net.HttpStatusCode,System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectStatusCode(HttpStatusCode, Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates an HTTP status on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectStatusCode(HttpStatusCode status, Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>status</code> <span class="xref">HttpStatusCode</span></dt>
+    <dd></dd>
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectStatusCode_System_Net_HttpStatusCode_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectStatusCode(HttpStatusCode.ServiceUnavailable, t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectTimeout*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger__" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectTimeout(System.Action{BridgingIT.DevKit.Common.HttpChaosTrigger})">
+    <span dir="auto">InjectTimeout(Action&lt;HttpChaosTrigger&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a timeout that honors cancellation on selected matching attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectTimeout(Action&lt;HttpChaosTrigger&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>trigger</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_System_Action_BridgingIT_DevKit_Common_HttpChaosTrigger___examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectTimeout(t =&gt; t.First(2));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectTimeout*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_System_Double_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.InjectTimeout(System.Double)">
+    <span dir="auto">InjectTimeout(double)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulates a timeout that honors cancellation with a probability per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder InjectTimeout(double probability)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>probability</code> <span class="xref">double</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_InjectTimeout_System_Double__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.InjectTimeout(0.1);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpChaosBuilder_WithSeed_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.WithSeed*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpChaosBuilder_WithSeed_System_Int32_" data-uid="BridgingIT.DevKit.Common.HttpChaosBuilder.WithSeed(System.Int32)">
+    <span dir="auto">WithSeed(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seeds the random sequence shared by this client's rules.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpChaosBuilder WithSeed(int seed)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seed</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpChaosBuilder_WithSeed_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">chaos.WithSeed(123);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -166,6 +166,41 @@
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AccessTokenName_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AccessTokenName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AccessTokenName" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AccessTokenName">
+    <span dir="auto">AccessTokenName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Names the access token used by the built-in SMTP OAuth2 provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AccessTokenName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AccessTokenName_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.AccessTokenName = "mail-delivery";</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AttemptTimeout*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.AttemptTimeout">
@@ -195,6 +230,41 @@
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_AttemptTimeout_examples">Examples</h4>
   <pre><code class="lang-csharp">settings.AttemptTimeout = TimeSpan.FromSeconds(20);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ClientCertificateName_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.ClientCertificateName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ClientCertificateName" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.ClientCertificateName">
+    <span dir="auto">ClientCertificateName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Names the client certificate to present on each TLS connection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ClientCertificateName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_ClientCertificateName_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.ClientCertificateName = "relay-client";</code></pre>
 
 
 
@@ -335,6 +405,41 @@
 
 
 
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_PasswordSecretName_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.PasswordSecretName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_PasswordSecretName" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.PasswordSecretName">
+    <span dir="auto">PasswordSecretName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Names the secret containing the SMTP password for a new session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PasswordSecretName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_PasswordSecretName_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.PasswordSecretName = "relay-password";</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_Port_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.Port*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_Port" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.Port">
@@ -361,6 +466,41 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_RequireAuthentication_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.RequireAuthentication*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_RequireAuthentication" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpSettings.RequireAuthentication">
+    <span dir="auto">RequireAuthentication</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires an authenticated SMTP session over TLS with nonblank credentials.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RequireAuthentication { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpSettings_RequireAuthentication_examples">Examples</h4>
+  <pre><code class="lang-csharp">settings.RequireAuthentication = true;</code></pre>
 
 
 

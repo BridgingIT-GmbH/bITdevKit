@@ -131,7 +131,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport_examples">Examples</h2>
-  <pre><code class="lang-csharp">services.AddBroadcasting().WithHttpTransport();</code></pre>
+  <pre><code class="lang-csharp">services.AddHttpClient(HttpBroadcastTransport.ClientName).Configure(c =&gt; c.WithAccessToken("orders"));</code></pre>
 
 
 
@@ -142,8 +142,8 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.HttpBroadcastTransport.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__ctor_System_Net_Http_IHttpClientFactory_BridgingIT_DevKit_Presentation_Web_IBroadcastHttpAuthentication_" data-uid="BridgingIT.DevKit.Presentation.Web.HttpBroadcastTransport.#ctor(System.Net.Http.IHttpClientFactory,BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication)">
-    <span dir="auto">HttpBroadcastTransport(IHttpClientFactory, IBroadcastHttpAuthentication)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__ctor_System_Net_Http_IHttpClientFactory_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_System_IServiceProvider_System_TimeProvider_BridgingIT_DevKit_Common_HttpClientStatusProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__" data-uid="BridgingIT.DevKit.Presentation.Web.HttpBroadcastTransport.#ctor(System.Net.Http.IHttpClientFactory,BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions,System.IServiceProvider,System.TimeProvider,BridgingIT.DevKit.Common.HttpClientStatusProvider,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.HttpBroadcastTransport})">
+    <span dir="auto">HttpBroadcastTransport(IHttpClientFactory, BroadcastingHttpOptions, IServiceProvider, TimeProvider, HttpClientStatusProvider, ILogger&lt;HttpBroadcastTransport&gt;)</span>
   
   </h3>
 
@@ -152,17 +152,23 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public HttpBroadcastTransport(IHttpClientFactory clientFactory, IBroadcastHttpAuthentication authentication)</code></pre>
+    <pre><code class="lang-csharp hljs">public HttpBroadcastTransport(IHttpClientFactory clientFactory, BroadcastingHttpOptions options, IServiceProvider services, TimeProvider timeProvider, HttpClientStatusProvider clients = null, ILogger&lt;HttpBroadcastTransport&gt; logger = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>clientFactory</code> <span class="xref">IHttpClientFactory</span></dt>
-    <dd><p>The HTTP client factory.</p>
-</dd>
-    <dt><code>authentication</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication.html">IBroadcastHttpAuthentication</a></dt>
-    <dd><p>The dedicated broadcast transport authentication.</p>
-</dd>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.html">BroadcastingHttpOptions</a></dt>
+    <dd></dd>
+    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+    <dt><code>clients</code> <a class="xref" href="BridgingIT.DevKit.Common.HttpClientStatusProvider.html">HttpClientStatusProvider</a></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.HttpBroadcastTransport.html">HttpBroadcastTransport</a>&gt;</dt>
+    <dd></dd>
   </dl>
 
 
@@ -171,8 +177,8 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__ctor_System_Net_Http_IHttpClientFactory_BridgingIT_DevKit_Presentation_Web_IBroadcastHttpAuthentication__examples">Examples</h4>
-  <pre><code class="lang-csharp">services.AddBroadcasting().WithHttpTransport();</code></pre>
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport__ctor_System_Net_Http_IHttpClientFactory_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_System_IServiceProvider_System_TimeProvider_BridgingIT_DevKit_Common_HttpClientStatusProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport___examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddHttpClient(HttpBroadcastTransport.ClientName).Configure(c =&gt; c.WithAccessToken("orders"));</code></pre>
 
 
 
@@ -208,6 +214,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport_ClientName_examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddHttpClient(HttpBroadcastTransport.ClientName);</code></pre>
 
 
 
@@ -253,6 +262,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_HttpBroadcastTransport_SendAsync_BridgingIT_DevKit_Common_BroadcastNodeRegistration_BridgingIT_DevKit_Common_BroadcastEnvelope_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await transport.SendAsync(peer, envelope, cancellationToken);</code></pre>
 
 
 

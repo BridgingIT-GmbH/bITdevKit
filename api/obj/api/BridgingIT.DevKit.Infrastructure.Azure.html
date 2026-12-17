@@ -97,6 +97,11 @@
 Classes
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureAccessTokenSource.html">AzureAccessTokenSource</a></dt>
+      <dd><p>Requests a bearer token for one registration's scopes. Common owns caching and renewal.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureBlobDocumentStoreProvider.html">AzureBlobDocumentStoreProvider</a></dt>
       <dd><p>Persists serialized documents in deterministic, provider-managed Azure Blob containers.</p>
 </dd>
@@ -152,8 +157,18 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureCredentialOptions.html">AzureCredentialOptions</a></dt>
+      <dd><p>Selects one application identity and reuses its credential for the lifetime of the registration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureFilesFileStorageProvider.html">AzureFilesFileStorageProvider</a></dt>
       <dd><p>File storage provider that uses Azure Files via the REST API.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.AzureKeyVaultSecretsProvider.html">AzureKeyVaultSecretsProvider</a></dt>
+      <dd><p>Backs Secrets with one Azure Key Vault. Only trust classification tags when vault tag writers may authorize disclosure.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -252,16 +267,6 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlGenericRepositoryOptionsBuilder-1.html">CosmosSqlGenericRepositoryOptionsBuilder&lt;TEntity&gt;</a></dt>
-      <dd><p>Builds cosmos sql generic repository options configuration.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlGenericRepositoryOptions-1.html">CosmosSqlGenericRepositoryOptions&lt;TEntity&gt;</a></dt>
-      <dd><p>Configures cosmos sql generic repository.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlGenericRepository-1.html">CosmosSqlGenericRepository&lt;TEntity&gt;</a></dt>
       <dd><p>A generic repository for managing entities within Azure Cosmos DB using SQL API.</p>
 </dd>
@@ -272,18 +277,18 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlGenericRepositoryOptions-1.html">CosmosSqlGenericRepositoryOptions&lt;TEntity&gt;</a></dt>
+      <dd><p>Configures cosmos sql generic repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlGenericRepositoryOptionsBuilder-1.html">CosmosSqlGenericRepositoryOptionsBuilder&lt;TEntity&gt;</a></dt>
+      <dd><p>Builds cosmos sql generic repository options configuration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlPage-1.html">CosmosSqlPage&lt;TItem&gt;</a></dt>
       <dd><p>Represents one Cosmos SQL feed page.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlProviderOptionsBuilder-1.html">CosmosSqlProviderOptionsBuilder&lt;T&gt;</a></dt>
-      <dd><p>Builds cosmos sql provider options configuration.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlProviderOptions-1.html">CosmosSqlProviderOptions&lt;T&gt;</a></dt>
-      <dd><p>Configures cosmos sql provider.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -292,13 +297,23 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlRepositoryOptionsBuilder-2.html">CosmosSqlRepositoryOptionsBuilder&lt;TEntity, TDatabaseEntity&gt;</a></dt>
-      <dd><p>Builds cosmos sql repository options configuration.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlProviderOptions-1.html">CosmosSqlProviderOptions&lt;T&gt;</a></dt>
+      <dd><p>Configures cosmos sql provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlProviderOptionsBuilder-1.html">CosmosSqlProviderOptionsBuilder&lt;T&gt;</a></dt>
+      <dd><p>Builds cosmos sql provider options configuration.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlRepositoryOptions-2.html">CosmosSqlRepositoryOptions&lt;TEntity, TDatabaseEntity&gt;</a></dt>
       <dd><p>Configures cosmos sql repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.CosmosSqlRepositoryOptionsBuilder-2.html">CosmosSqlRepositoryOptionsBuilder&lt;TEntity, TDatabaseEntity&gt;</a></dt>
+      <dd><p>Builds cosmos sql repository options configuration.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -330,6 +345,11 @@ CosmosSqlGenericRepository for operations with Cosmos DB using a given provider.
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.FileStorageFactoryExtensions.html">FileStorageFactoryExtensions</a></dt>
       <dd><p>Represents file storage factory extensions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.Azure.KeyVaultCertificateSource.html">KeyVaultCertificateSource</a></dt>
+      <dd><p>Loads one vault certificate version. Explicit public-only mode needs no backing-secret permission.</p>
 </dd>
     </dl>
     <dl class="jumplist">

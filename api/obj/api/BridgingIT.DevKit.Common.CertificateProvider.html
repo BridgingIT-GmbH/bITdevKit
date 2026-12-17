@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CertificateProvider | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CertificateProvider | bITdevKit API Reference ">
+      
+      <meta name="description" content="Arms local change notifications only for names that have started a first check.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.CertificateProvider">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_CertificateProvider" data-uid="BridgingIT.DevKit.Common.CertificateProvider" class="text-break">
+    <span dir="auto">Class CertificateProvider</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Arms local change notifications only for names that have started a first check.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CertificateProvider : ICertificateProvider, ICertificateBindingProvider, ICertificateOperations, ICertificateStatusProvider, ISecretConsumerSource</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">CertificateProvider</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.ICertificateProvider.html">ICertificateProvider</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.ICertificateBindingProvider.html">ICertificateBindingProvider</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.ICertificateOperations.html">ICertificateOperations</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.ICertificateStatusProvider.html">ICertificateStatusProvider</a></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.ISecretConsumerSource.html">ISecretConsumerSource</a></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.CertificateProviderExtensions.html#BridgingIT_DevKit_Common_CertificateProviderExtensions_GetRequiredAsync_BridgingIT_DevKit_Common_ICertificateProvider_System_String_System_Threading_CancellationToken_">CertificateProviderExtensions.GetRequiredAsync(ICertificateProvider, string, CancellationToken)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_CertificateProvider_examples">Examples</h2>
+  <pre><code class="lang-csharp">certificates.Add("partner", b =&gt; b.FromFile(path).ReloadOnChange());</code></pre>
+
+  <pre><code class="lang-csharp">var result = await operations.ReloadAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">using var lease = await certificates.GetRequiredAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">var states = statuses.GetAll().Value;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider__ctor_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider__ctor_System_IServiceProvider_BridgingIT_DevKit_Common_CertificatesBuilder_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_CertificateProvider__Microsoft_Extensions_Hosting_IHostApplicationLifetime_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.#ctor(System.IServiceProvider,BridgingIT.DevKit.Common.CertificatesBuilder,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Common.CertificateProvider},Microsoft.Extensions.Hosting.IHostApplicationLifetime)">
+    <span dir="auto">CertificateProvider(IServiceProvider, CertificatesBuilder, TimeProvider, ILogger&lt;CertificateProvider&gt;, IHostApplicationLifetime)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Freezes the host definitions without contacting any certificate source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateProvider(IServiceProvider services, CertificatesBuilder builder, TimeProvider time, ILogger&lt;CertificateProvider&gt; logger = null, IHostApplicationLifetime lifetime = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
+    <dd></dd>
+    <dt><code>builder</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificatesBuilder.html">CertificatesBuilder</a></dt>
+    <dd></dd>
+    <dt><code>time</code> <span class="xref">TimeProvider</span></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateProvider.html">CertificateProvider</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>lifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider__ctor_System_IServiceProvider_BridgingIT_DevKit_Common_CertificatesBuilder_System_TimeProvider_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_CertificateProvider__Microsoft_Extensions_Hosting_IHostApplicationLifetime__examples">Examples</h4>
+  <pre><code class="lang-csharp">var provider = services.GetRequiredService&lt;ICertificateProvider&gt;();</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_Dispose_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.Dispose*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_Dispose" data-uid="BridgingIT.DevKit.Common.CertificateProvider.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops shared loads and releases the registry's interest in every active generation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_Dispose_examples">Examples</h4>
+  <pre><code class="lang-csharp">provider.Dispose();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_GetAll_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetAll*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_GetAll" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetAll">
+    <span dir="auto">GetAll()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns all registered names including those waiting for their first load.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Result&lt;IReadOnlyList&lt;CertificateStatus&gt;&gt; GetAll()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_GetAll_examples">Examples</h4>
+  <pre><code class="lang-csharp">var statuses = provider.GetAll();</code></pre>
+
+  <pre><code class="lang-csharp">var states = statuses.GetAll().Value;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_GetAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_GetAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">GetAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acquires a validated certificate or returns a typed error without a lease.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateLease&gt;&gt; GetAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateLease.html">CertificateLease</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_GetAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await provider.GetAsync("shipping-client", cancellationToken);</code></pre>
+
+  <pre><code class="lang-csharp">var result = await provider.GetAsync("client");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_GetForDecryptionAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetForDecryptionAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_GetForDecryptionAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetForDecryptionAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">GetForDecryptionAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acquires a certificate declared for decrypting existing keys, including explicitly designated history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateLease&gt;&gt; GetForDecryptionAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateLease.html">CertificateLease</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_GetForDecryptionAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await bindings.GetForDecryptionAsync("archived");</code></pre>
+
+  <pre><code class="lang-csharp">var archived = await bindings.GetForDecryptionAsync("previous");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_GetStatus_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetStatus*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_GetStatus_System_String_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.GetStatus(System.String)">
+    <span dir="auto">GetStatus(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads one registered name, even if its certificate is missing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Result&lt;CertificateStatus&gt; GetStatus(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_GetStatus_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var status = provider.GetStatus("listener");</code></pre>
+
+  <pre><code class="lang-csharp">var status = statuses.GetStatus("shipping");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_LoadAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.LoadAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_LoadAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.LoadAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">LoadAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts an unused on-demand registration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateStatus&gt;&gt; LoadAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_LoadAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var outcome = await actions.LoadAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">await operations.LoadAsync("partner");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAllAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ReloadAllAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAllAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ReloadAllAsync(System.Threading.CancellationToken)">
+    <span dir="auto">ReloadAllAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports each registration's outcome, including skipped and failed checks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;IReadOnlyList&lt;CertificateStatus&gt;&gt;&gt; ReloadAllAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAllAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var outcomes = await actions.ReloadAllAsync();</code></pre>
+
+  <pre><code class="lang-csharp">var outcomes = await operations.ReloadAllAsync();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ReloadAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ReloadAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ReloadAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks a reloadable source, bypassing cached certificate inputs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateStatus&gt;&gt; ReloadAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_ReloadAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var outcome = await actions.ReloadAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">await operations.ReloadAsync("partner");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_RetryAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.RetryAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_RetryAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.RetryAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">RetryAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Bypasses a pending retry delay for a previous failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateStatus&gt;&gt; RetryAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_RetryAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var outcome = await actions.RetryAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">await operations.RetryAsync("partner");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateProvider_ValidateAsync_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ValidateAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_ValidateAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.CertificateProvider.ValidateAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ValidateAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks an active certificate without fetching another candidate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;CertificateStatus&gt;&gt; ValidateAsync(string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_ValidateAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var outcome = await actions.ValidateAsync("partner");</code></pre>
+
+  <pre><code class="lang-csharp">await operations.ValidateAsync("partner");</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateProvider_Changed" data-uid="BridgingIT.DevKit.Common.CertificateProvider.Changed">
+    <span dir="auto">Changed</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Signals the logical name on initial publication and actual replacement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;string&gt; Changed</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Action</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateProvider_Changed_examples">Examples</h4>
+  <pre><code class="lang-csharp">bindings.Changed += RefreshBoundKeys;</code></pre>
+
+  <pre><code class="lang-csharp">bindings.Changed += RefreshBoundKeys;</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

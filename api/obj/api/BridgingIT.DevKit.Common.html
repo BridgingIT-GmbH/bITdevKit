@@ -107,6 +107,51 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessToken.html">AccessToken</a></dt>
+      <dd><p>Holds an application credential. Use only its type and value to authenticate the selected request.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenAttempt.html">AccessTokenAttempt</a></dt>
+      <dd><p>Describes a completed attempt without retaining credential data.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+      <dd><p>Configures a named application credential and its fixed scopes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenProvider.html">AccessTokenProvider</a></dt>
+      <dd><p>Shares one acquisition per host and purpose while allowing callers to cancel their own waits.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenProviderExtensions.html">AccessTokenProviderExtensions</a></dt>
+      <dd><p>Provides explicit exception-based access for callers requiring a token.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenRegistration.html">AccessTokenRegistration</a></dt>
+      <dd><p>Frozen registration data. Runtime credentials are resolved only when acquiring a token.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenStatus.html">AccessTokenStatus</a></dt>
+      <dd><p>Summarizes current usability, referenced credentials and recent source outcomes for a token purpose.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokensBuilder.html">AccessTokensBuilder</a></dt>
+      <dd><p>Collects named credentials from host configuration and modules.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokensHealthCheck.html">AccessTokensHealthCheck</a></dt>
+      <dd><p>Aggregates observed token readiness without performing any external work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ActivityAttributesAttribute.html">ActivityAttributesAttribute</a></dt>
       <dd><p>Adds custom key-value tags to activities created for a class or method.</p>
 </dd>
@@ -343,6 +388,11 @@ This attribute is used to categorize and filter tests during test discovery.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.AuditingSecretProvider.html">AuditingSecretProvider</a></dt>
+      <dd><p>Audits each caller's final value result outside the shared cache and type checks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.BackgroundServiceHealthCheckServiceCollectionExtensions.html">BackgroundServiceHealthCheckServiceCollectionExtensions</a></dt>
       <dd><p>Registers background-service health checks without duplicating entries when feature builders are called more than once.</p>
 </dd>
@@ -410,6 +460,16 @@ This attribute is used to categorize and filter tests during test discovery.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.Base64UrlHelper.html">Base64UrlHelper</a></dt>
       <dd><p>Encodes and decodes canonical unpadded Base64Url values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BearerChallengeHandler.html">BearerChallengeHandler</a></dt>
+      <dd><p>Handles bearer rejection without renewing on unrelated challenges or replaying an unsafe body.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BinarySecretValue.html">BinarySecretValue</a></dt>
+      <dd><p>Exposes binary data only through an explicit copy.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -485,6 +545,11 @@ This attribute is used to categorize and filter tests during test discovery.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.BroadcastOperationalAuthorizationError.html">BroadcastOperationalAuthorizationError</a></dt>
       <dd><p>Reports a denied privileged Broadcasting operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.BroadcastPreparationCanceledException.html">BroadcastPreparationCanceledException</a></dt>
+      <dd><p>Signals cancellation during peer approval or credential lookup, before the transport contacted a peer.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -713,6 +778,96 @@ This attribute is used to categorize and filter tests during test discovery.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateAttempt.html">CertificateAttempt</a></dt>
+      <dd><p>Describes an operation by its safe reason code and completion time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateBuilder.html">CertificateBuilder</a></dt>
+      <dd><p>Defines one certificate source and the union of all consumers' requirements.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateDetails.html">CertificateDetails</a></dt>
+      <dd><p>Lists the public fields of an observed certificate without retaining the certificate or source settings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateEncryptionKeyProvider.html">CertificateEncryptionKeyProvider</a></dt>
+      <dd><p>Resolves the managed store's wrapped key for one operation at a time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateKeyWrapper.html">CertificateKeyWrapper</a></dt>
+      <dd><p>Encodes and verifies the versioned RSA-OAEP master key envelope used by Secrets.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLease.html">CertificateLease</a></dt>
+      <dd><p>Keeps one certificate generation alive. Dispose the lease when all dependent work ends.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadingService.html">CertificateLoadingService</a></dt>
+      <dd><p>Completes one initial attempt per startup name before any hosted web server binds.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateMetrics.html">CertificateMetrics</a></dt>
+      <dd><p>Records bounded aggregate measurements without retaining certificates or request identifiers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateProvider.html">CertificateProvider</a></dt>
+      <dd><p>Arms local change notifications only for names that have started a first check.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateProviderExtensions.html">CertificateProviderExtensions</a></dt>
+      <dd><p>Offers an explicit throwing alternative for hosts that cannot proceed without a certificate.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateReloadWorker.html">CertificateReloadWorker</a></dt>
+      <dd><p>Processes certificate notifications, periodic fallback checks and scheduled retries after application startup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateRequirement.html">CertificateRequirement</a></dt>
+      <dd><p>Declares a host integration's usage independently of registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateSources.html">CertificateSources</a></dt>
+      <dd><p>Loads one candidate from a frozen registration without exposing raw source errors.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+      <dd><p>Reports observed local state. A null health value contributes no severity to readiness.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateTransport.html">CertificateTransport</a></dt>
+      <dd><p>Keeps TLS connection pools isolated by request purpose, client identity and root generations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateValidator.html">CertificateValidator</a></dt>
+      <dd><p>Checks certificate restrictions before admission, selection and continued use.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificatesBuilder.html">CertificatesBuilder</a></dt>
+      <dd><p>Collects host-wide defaults and named registrations prior to host startup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificatesHealthCheck.html">CertificatesHealthCheck</a></dt>
+      <dd><p>Reports aggregate local certificate readiness without issuing leases or loading sources.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ChangeError.html">ChangeError</a></dt>
       <dd><p>Represents a failure to apply or persist a requested change.</p>
 </dd>
@@ -730,6 +885,11 @@ This attribute is used to categorize and filter tests during test discovery.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ChaosExceptionStartupTaskOptions.html">ChaosExceptionStartupTaskOptions</a></dt>
       <dd><p>Configures random exception injection for a startup task.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ChaosHandler.html">ChaosHandler</a></dt>
+      <dd><p>Evaluates matching rules in order and advances every matching counter atomically.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -770,6 +930,11 @@ This attribute is used to categorize and filter tests during test discovery.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ClassDiagramBuilder.html">ClassDiagramBuilder</a></dt>
       <dd><p>Provides a minimal builder for class diagram documents.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ClientCredentialsSource.html">ClientCredentialsSource</a></dt>
+      <dd><p>Acquires a machine credential using exactly one configured authentication method.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1057,6 +1222,21 @@ It allows configuration of DI services, logging and environment settings for the
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.html">DeferredNotificationContext</a></dt>
+      <dd><p>Isolates deferred notifications by DI scope, execution flow, and transaction attempt.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.Attempt.html">DeferredNotificationContext.Attempt</a></dt>
+      <dd><p>Collects notifications for a transaction or a single handler retry until the caller completes or discards it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.Pending.html">DeferredNotificationContext.Pending</a></dt>
+      <dd><p>Holds one deferred publication and the metadata needed to log a delivery failure.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.DelegatePipelineStep.html">DelegatePipelineStep</a></dt>
       <dd><p>Adapts inline delegate-backed step descriptors to the standard <a class="xref" href="BridgingIT.DevKit.Common.IPipelineStep.html">IPipelineStep</a> contract.</p>
 </dd>
@@ -1250,6 +1430,11 @@ the application inventory.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.DevKitFeatureHookContext.html">DevKitFeatureHookContext</a></dt>
       <dd><p>Provides the stable context passed to feature-owned DevKit builder hooks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.DevKitHttpRequestExtensions.html">DevKitHttpRequestExtensions</a></dt>
+      <dd><p>Associates operation context with a single outgoing request.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1484,6 +1669,16 @@ where a value can be one of two distinct types.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.EntityFrameworkSecretsBuilder.html">EntityFrameworkSecretsBuilder</a></dt>
+      <dd><p>Configures independent EF Core storage, development seed and configuration import options.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.EntityFrameworkSecretsProvider-1.html">EntityFrameworkSecretsProvider&lt;TDbContext&gt;</a></dt>
+      <dd><p>Reads eligible current text versions for configuration publication.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.EntityNotFoundError.html">EntityNotFoundError</a></dt>
       <dd><p>Represents a requested entity that could not be found.</p>
 </dd>
@@ -1711,6 +1906,26 @@ where a value can be one of two distinct types.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.Extensions.html">Extensions</a></dt>
       <dd><p>Provides extension methods for merging various collection types.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ExternalApiCheck.html">ExternalApiCheck</a></dt>
+      <dd><p>Runs configured external checks through the client's isolated health transport and records bounded, payload-free observations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ExternalApiCheckWorker.html">ExternalApiCheckWorker</a></dt>
+      <dd><p>Runs only explicitly scheduled checks, sleeping until the earliest due endpoint.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ExternalApiHealthCheck.html">ExternalApiHealthCheck</a></dt>
+      <dd><p>Aggregates the latest participating checks without contacting external APIs or reading credentials.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+      <dd><p>Describes the endpoint observation separately from local credential failures and its contribution to readiness.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2077,6 +2292,86 @@ context type. Allows configuration of transaction isolation level and automatic 
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpAuthenticationOptions.html">HttpAuthenticationOptions</a></dt>
+      <dd><p>Composes independent API key, authorization and client identity assignments.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a></dt>
+      <dd><p>Builds ordered, per-client simulations. Rules remain inactive until explicitly enabled.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpChaosTrigger.html">HttpChaosTrigger</a></dt>
+      <dd><p>Defines one rule's trigger and optional exact method and path filters.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+      <dd><p>Overrides configuration for a single named or typed HTTP client.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientHealthBuilder.html">HttpClientHealthBuilder</a></dt>
+      <dd><p>Overrides individual check options after configuration binding.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientHealthOptions.html">HttpClientHealthOptions</a></dt>
+      <dd><p>Describes a server-configured, bodyless diagnostic call and its readiness policy.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientHealthTransport.html">HttpClientHealthTransport</a></dt>
+      <dd><p>Resolves health destinations exclusively from server-side configuration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientOutcome.html">HttpClientOutcome</a></dt>
+      <dd><p>Describes one completed logical operation, including intermediate injected outcomes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientPipeline.html">HttpClientPipeline</a></dt>
+      <dd><p>Completes factory handler composition after all named and global registrations have run.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientProfile.html">HttpClientProfile</a></dt>
+      <dd><p>Holds the selected policy and shared attempt state for one factory name.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientRegistration.html">HttpClientRegistration</a></dt>
+      <dd><p>Accumulates named module contributions before the host creates its immutable client policies.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientRegistration.Validation.html">HttpClientRegistration.Validation</a></dt>
+      <dd><p>Materializes all client policies at host startup without touching credentials.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientStatus.html">HttpClientStatus</a></dt>
+      <dd><p>Summarizes effective policy, dependency names and bounded traffic without credential material.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientStatusProvider.html">HttpClientStatusProvider</a></dt>
+      <dd><p>Maintains independent, bounded observations for participating HTTP clients.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientStatusProvider.Recorder.html">HttpClientStatusProvider.Recorder</a></dt>
+      <dd><p>Collects attempt and logical request information without retaining transport objects.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientTraffic.html">HttpClientTraffic</a></dt>
+      <dd><p>Aggregates logical requests and distinct attempts over the retained window. Success rate is a fraction.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpContentExtensions.html">HttpContentExtensions</a></dt>
       <dd><p>Provides JSON deserialization helpers for HTTP content.</p>
 </dd>
@@ -2087,8 +2382,18 @@ context type. Allows configuration of transaction isolation level and automatic 
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpCredentialResolver.html">HttpCredentialResolver</a></dt>
+      <dd><p>Captures per-operation credentials and leases the current TLS generations for each attempt.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpError.html">HttpError</a></dt>
       <dd><p>Represents an error that occurs during a HTTP operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpOperation.html">HttpOperation</a></dt>
+      <dd><p>Tracks the independent replay budgets and final measurement for a single request.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2099,6 +2404,16 @@ context type. Allows configuration of transaction isolation level and automatic 
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpRequestProfilingMetadata.html">HttpRequestProfilingMetadata</a></dt>
       <dd><p>Projects HTTP source details without dependencies on the HTTP stack.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpResilience.html">HttpResilience</a></dt>
+      <dd><p>Runs a single Microsoft HTTP retry and breaker pipeline for a named client.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpResilienceBuilder.html">HttpResilienceBuilder</a></dt>
+      <dd><p>Overrides one client's transient retry, breaker, concurrency and timeout settings.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2156,6 +2471,16 @@ machine name and <code>base32</code> encoded <span class="xref">long</span> usin
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemorySecretKeyRepository.html">InMemorySecretKeyRepository</a></dt>
+      <dd><p>Holds the certificate-wrapped key for a single in-memory store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.InMemorySecretsBuilder.html">InMemorySecretsBuilder</a></dt>
+      <dd><p>Configures optional encryption for a disposable in-memory Secrets store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.InRule-1.html">InRule&lt;T&gt;</a></dt>
       <dd><p>Represents a single validation rule that can be applied to input values.</p>
 </dd>
@@ -2178,6 +2503,26 @@ machine name and <code>base32</code> encoded <span class="xref">long</span> usin
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.InsufficientPermissionsError.html">InsufficientPermissionsError</a></dt>
       <dd><p>Represents an error indicating insufficient permissions for an operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IntegrationConfigurationDiagnostics.html">IntegrationConfigurationDiagnostics</a></dt>
+      <dd><p>Shows configuration structure and provider precedence without rendering any configuration values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IntegrationError.html">IntegrationError</a></dt>
+      <dd><p>Reports a bounded integration failure without retaining exceptions, response bodies or credentials.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IntegrationLifetime.html">IntegrationLifetime</a></dt>
+      <dd><p>Provides an already started lifetime for standalone service collections without a generic host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IntegrationSettings.html">IntegrationSettings</a></dt>
+      <dd><p>Composes serializable registration settings without invoking providers or evaluating credential references.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2348,8 +2693,38 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.LocalSecretSources.html">LocalSecretSources</a></dt>
+      <dd><p>Implements host-scoped local sources with no fallback to another source.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.LookupChain.html">LookupChain</a></dt>
+      <dd><p>Tracks references on the current asynchronous call path. Independent callers can still share in-flight work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.LookupContractBase-2.html">LookupContractBase&lt;TId, TInfo&gt;</a></dt>
+      <dd><p>Delegates both reads to provider-owned queries through the configured Requester pipeline.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.LoopbackPortProbe.html">LoopbackPortProbe</a></dt>
       <dd><p>Probes ports by binding loopback listeners and, on Windows, by reading the excluded TCP port ranges.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ManagedSecretStore.html">ManagedSecretStore</a></dt>
+      <dd><p>Implements a common version lifecycle over an atomic managed repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ManagedSecretsBuilder-1.html">ManagedSecretsBuilder&lt;TSelf&gt;</a></dt>
+      <dd><p>Shares managed-store encryption, history and retention options across database adapters.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ManagedSecretsOptions.html">ManagedSecretsOptions</a></dt>
+      <dd><p>Holds the selected adapter's private key source and maintenance policy.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2480,6 +2855,11 @@ with a specified entry point.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.MessagePackSerializerSettings.html">MessagePackSerializerSettings</a></dt>
       <dd><p>Provides the standard MessagePack options used by DevKit serializers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.MessageSubscriptionRegistration.html">MessageSubscriptionRegistration</a></dt>
+      <dd><p>Identifies a message and its subscribed handler in one application host at startup.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -2938,6 +3318,26 @@ with a specified entry point.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleContractConsumerDiscovery.html">ModuleContractConsumerDiscovery</a></dt>
+      <dd><p>Projects service descriptors into a read-only graph without activating application services.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleContractConsumerInfo.html">ModuleContractConsumerInfo</a></dt>
+      <dd><p>Identifies a direct constructor dependency, notification handler, message subscriber or queue handler.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleContractDiscovery.html">ModuleContractDiscovery</a></dt>
+      <dd><p>Identifies public contracts using only the two assemblies selected by a module.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a></dt>
+      <dd><p>Describes a module's public type, its provider, and its directly registered consumers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleControllerFeatureProvider.html">ModuleControllerFeatureProvider</a></dt>
       <dd><p>Discovers MVC controllers while excluding controllers that belong to disabled modules.</p>
 </dd>
@@ -2970,6 +3370,11 @@ with a specified entry point.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleScopeBehavior-2.html">ModuleScopeBehavior&lt;TRequest, TResponse&gt;</a></dt>
       <dd><p>Adds the request module name to the logging scope and rejects requests for disabled modules.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleScopeNotificationHandlerBehavior-2.html">ModuleScopeNotificationHandlerBehavior&lt;TNotification, TResponse&gt;</a></dt>
+      <dd><p>Applies module enablement and the logging scope to each subscriber independently.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3149,7 +3554,7 @@ with a specified entry point.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.NotificationHandlerProvider.html">NotificationHandlerProvider</a></dt>
-      <dd><p>Provides handlers for notifications using a cached dictionary of handler types.</p>
+      <dd><p>Resolves notification handlers within the current dependency injection scope.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3170,6 +3575,11 @@ with a specified entry point.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.NotifierBuilder.html">NotifierBuilder</a></dt>
       <dd><p>Configures and builds the Notifier service for dependency injection registration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.NotifierBuilder.HandlerRegistration.html">NotifierBuilder.HandlerRegistration</a></dt>
+      <dd><p>Identifies one keyed handler registration so Notifier can filter subscribers before activation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3208,6 +3618,11 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.NumericRangeRule-1.html">NumericRangeRule&lt;T&gt;</a></dt>
       <dd><p>Represents a validation rule that checks if a numeric value falls within a specified range.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OAuthDiscovery.html">OAuthDiscovery</a></dt>
+      <dd><p>Caches validated issuer metadata independently from credentials and registration-specific approval.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -3473,6 +3888,21 @@ contained within a specified set of disallowed values.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.OptionsPatch.html">OptionsPatch</a></dt>
       <dd><p>Stores explicit, case-insensitive option paths as independent JSON value snapshots.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OriginPolicy.html">OriginPolicy</a></dt>
+      <dd><p>Approves a resolved destination against a fixed set of HTTP origins.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OutboundRequestException.html">OutboundRequestException</a></dt>
+      <dd><p>Indicates that local policy or credential resolution stopped dispatch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.OutboundRequestHandler.html">OutboundRequestHandler</a></dt>
+      <dd><p>Applies one deadline, authorization snapshot, retry budget and final observation per operation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5198,6 +5628,236 @@ distributed operations without traditional two-phase commit.
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretAudit.html">SecretAudit</a></dt>
+      <dd><p>Observes selected Secrets calls through the host's optional audit context.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretCache.html">SecretCache</a></dt>
+      <dd><p>Shares a single provider read per logical key and bounds retained successes by count, age and size.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretCacheBuilder.html">SecretCacheBuilder</a></dt>
+      <dd><p>Configures absolute expiry and memory bounds for retained successes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretCacheOptions.html">SecretCacheOptions</a></dt>
+      <dd><p>Describes value cache settings for a single host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretCapabilities.html">SecretCapabilities</a></dt>
+      <dd><p>Describes operations supported by the selected backend before applying host permissions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretCertificateSource.html">SecretCertificateSource</a></dt>
+      <dd><p>Reads certificate and password inputs from the selected Secrets provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretChanges.html">SecretChanges</a></dt>
+      <dd><p>Orders local cache eviction, configuration publication and certificate notification.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretColumnConfiguration.html">SecretColumnConfiguration</a></dt>
+      <dd><p>Defines the shared timestamp and indexed string formats for Secrets tables.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretConsumer.html">SecretConsumer</a></dt>
+      <dd><p>Describes a declared credential consumer for local diagnostics.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryption.html">SecretEncryption</a></dt>
+      <dd><p>Authenticates stored content and its immutable metadata using the shared keyed envelope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryption.PinnedKey.html">SecretEncryption.PinnedKey</a></dt>
+      <dd><p>Limits the keyed helper to the verified key for this operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryptionKeyEntity.html">SecretEncryptionKeyEntity</a></dt>
+      <dd><p>Stores the encrypted master key independently of name retention and version pruning.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryptionKeyEntity.Configuration.html">SecretEncryptionKeyEntity.Configuration</a></dt>
+      <dd><p>Configures the single wrapped key and optimistic concurrency when EF Core discovers the entity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryptionService.html">SecretEncryptionService</a></dt>
+      <dd><p>Applies the selected store's readiness and encryption policy to application strings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretEncryptionSummary.html">SecretEncryptionSummary</a></dt>
+      <dd><p>Counts retained versions by storage encryption key, including deleted versions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretFailure.html">SecretFailure</a></dt>
+      <dd><p>Creates typed failures from bounded reason codes, excluding backend messages.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretInfo.html">SecretInfo</a></dt>
+      <dd><p>Describes a version without disclosing its contents. Revision is an opaque edit token.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretKeyEnvelope.html">SecretKeyEnvelope</a></dt>
+      <dd><p>The single wrapped key in a managed store. The revision changes on rewrap while the key ID stays fixed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretKeyStatus.html">SecretKeyStatus</a></dt>
+      <dd><p>Captures metadata about a local key lookup without retaining the value.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretMigrationReport.html">SecretMigrationReport</a></dt>
+      <dd><p>Describes a migration without exposing any stored bytes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretNameEntity.html">SecretNameEntity</a></dt>
+      <dd><p>Holds the current state of a reserved name independently of all version payloads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretNameEntity.Configuration.html">SecretNameEntity.Configuration</a></dt>
+      <dd><p>Configures the current metadata, unique name lookup and expiration indexes when EF Core discovers the entity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretNames.html">SecretNames</a></dt>
+      <dd><p>Validates logical names independently of a store's narrower restrictions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretPage.html">SecretPage</a></dt>
+      <dd><p>One metadata page with a continuation scoped to the current query.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretProvider.html">SecretProvider</a></dt>
+      <dd><p>Provides guarded credential reads without exposing store operations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretQuery.html">SecretQuery</a></dt>
+      <dd><p>Identifies the page of current or deleted metadata to retrieve.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretRecord.html">SecretRecord</a></dt>
+      <dd><p>Holds the exact bytes of a secret version. Text uses UTF-8.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretRuntime.html">SecretRuntime</a></dt>
+      <dd><p>Represents the final host selection. Operations use its guarded backend boundary.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretService.html">SecretService</a></dt>
+      <dd><p>Enforces host write authorization and backend capabilities independently of the presentation layer.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretStatus.html">SecretStatus</a></dt>
+      <dd><p>Describes provider availability independently of individual lookup outcomes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretStatusProvider.html">SecretStatusProvider</a></dt>
+      <dd><p>Reads local metadata without resolving credentials or issuing health probes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretSweep.html">SecretSweep</a></dt>
+      <dd><p>Describes the result of a single retention batch.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretTelemetry.html">SecretTelemetry</a></dt>
+      <dd><p>Records bounded operational metrics and metadata-only local audit events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretValue.html">SecretValue</a></dt>
+      <dd><p>Represents one current text value. Output is redacted by default.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretVersionEntity.html">SecretVersionEntity</a></dt>
+      <dd><p>Persists one retained version. Metadata queries must omit its payload.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretVersionEntity.Configuration.html">SecretVersionEntity.Configuration</a></dt>
+      <dd><p>Configures the version history, ownership and the encryption key index when EF Core discovers the entity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsBuilder.html">SecretsBuilder</a></dt>
+      <dd><p>Contributes the host's provider selection and policy. Multiple modules are merged at resolution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsBuilderExtensions.html">SecretsBuilderExtensions</a></dt>
+      <dd><p>Selects relational Secrets storage in a context registered by the host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsConfigurationBuilder.html">SecretsConfigurationBuilder</a></dt>
+      <dd><p>Limits the optional configuration import and controls remote refreshes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsConfigurationProvider.html">SecretsConfigurationProvider</a></dt>
+      <dd><p>Publishes a case-insensitive, read-only snapshot of current EF text secrets.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsConfigurationRefresh-1.html">SecretsConfigurationRefresh&lt;TDbContext&gt;</a></dt>
+      <dd><p>Coordinates initialization, atomic configuration publication and optional polling for one host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsDatabaseGate-1.html">SecretsDatabaseGate&lt;TDbContext&gt;</a></dt>
+      <dd><p>Checks the host's readiness signal before any Secrets operation can resolve its context.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsHealthCheck.html">SecretsHealthCheck</a></dt>
+      <dd><p>Reports a bounded provider-level availability probe, never checking any individual secret.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsRetentionWorker.html">SecretsRetentionWorker</a></dt>
+      <dd><p>Removes expired soft deletions on the host's managed store, independently of public writes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsSeedBuilder.html">SecretsSeedBuilder</a></dt>
+      <dd><p>Collects development values for a single insert-only startup pass.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretsSeedStartupTask-1.html">SecretsSeedStartupTask&lt;TDbContext&gt;</a></dt>
+      <dd><p>Runs the selected context's insert-only initialization pass after application startup.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.SecurityError.html">SecurityError</a></dt>
       <dd><p>Represents a general authentication or authorization error.</p>
 </dd>
@@ -5330,6 +5990,16 @@ distributed operations without traditional two-phase commit.
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.StorageError.html">StorageError</a></dt>
       <dd><p>Represents a general file system or blob storage error.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.StoredSecret.html">StoredSecret</a></dt>
+      <dd><p>One stored version. Payload is plaintext or the complete keyed envelope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.StoredSecretPage.html">StoredSecretPage</a></dt>
+      <dd><p>One bounded page of versions for maintenance, ordered by immutable identity.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -5549,6 +6219,21 @@ without requiring constructor injection or method parameters.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.TimeoutStartupTaskOptions.html">TimeoutStartupTaskOptions</a></dt>
       <dd><p>Configures the maximum execution duration for a startup task.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.TokenRenewalWorker.html">TokenRenewalWorker</a></dt>
+      <dd><p>Renews used registrations that explicitly opted into background acquisition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.TokenSources.html">TokenSources</a></dt>
+      <dd><p>Runs a single selected source in a fresh dependency injection scope.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.TokenTelemetry.html">TokenTelemetry</a></dt>
+      <dd><p>Reports caller outcomes separately from work shared by several callers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6001,6 +6686,21 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IAccessTokenProvider.html">IAccessTokenProvider</a></dt>
+      <dd><p>Acquires and manages application credentials by registered purpose.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IAccessTokenSource.html">IAccessTokenSource</a></dt>
+      <dd><p>Issues a new application credential using a registration's fixed scopes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IAccessTokenStatusProvider.html">IAccessTokenStatusProvider</a></dt>
+      <dd><p>Exposes immutable per-registration snapshots without touching the source.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IActivityNamingSchema.html">IActivityNamingSchema</a></dt>
       <dd><p>Defines how traced method activities are named.</p>
 </dd>
@@ -6131,6 +6831,31 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ICertificateBindingProvider.html">ICertificateBindingProvider</a></dt>
+      <dd><p>Exposes host-local binding changes and historical Data Protection keys.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ICertificateOperations.html">ICertificateOperations</a></dt>
+      <dd><p>Performs explicit operations on existing certificate registrations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ICertificateProvider.html">ICertificateProvider</a></dt>
+      <dd><p>Provides a named lease that must remain alive through the operation using it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ICertificateSource.html">ICertificateSource</a></dt>
+      <dd><p>Loads one candidate for an application-specific certificate source.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ICertificateStatusProvider.html">ICertificateStatusProvider</a></dt>
+      <dd><p>Inspects local status without invoking certificate or credential sources.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IChaosExceptionStartupTask.html">IChaosExceptionStartupTask</a></dt>
       <dd><p>Identifies a startup task that supplies chaos-exception options.</p>
 </dd>
@@ -6232,6 +6957,11 @@ Implementing classes will provide access to user details such as user ID, user n
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IExternalApiCheck.html">IExternalApiCheck</a></dt>
+      <dd><p>Exposes active requests separately from passive observations of configured external endpoints.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IGitCommandRunner.html">IGitCommandRunner</a></dt>
       <dd><p>Executes read-only Git commands for inconclusive checkout detection.</p>
 </dd>
@@ -6244,6 +6974,16 @@ Implementing classes will provide access to user details such as user ID, user n
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IHolidayProvider.html">IHolidayProvider</a></dt>
       <dd><p>Provides holidays for a calendar year.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IHttpClientHealthTransport.html">IHttpClientHealthTransport</a></dt>
+      <dd><p>Runs only the registered endpoint with the named client's trust and credential policy.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IHttpClientStatusProvider.html">IHttpClientStatusProvider</a></dt>
+      <dd><p>Exposes passive client statistics independently of a dashboard or metric listener.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6274,6 +7014,16 @@ Implementing classes will provide access to user details such as user ID, user n
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IKeyDisplayStrategy.html">IKeyDisplayStrategy</a></dt>
       <dd><p>Formats application keys for diagnostics without changing persisted keys.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ILookupContract-2.html">ILookupContract&lt;TId, TInfo&gt;</a></dt>
+      <dd><p>Reads public snapshots from a module by identifier. The provider defines query semantics.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IManagedSecretRepository.html">IManagedSecretRepository</a></dt>
+      <dd><p>Persistence primitives for managed stores. Compare revisions and mutate in one transaction.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6361,6 +7111,11 @@ Implementing classes will provide access to user details such as user ID, user n
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IModuleContract.html">IModuleContract</a></dt>
+      <dd><p>Marks an interface as a module's public in-process API.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IModuleRegistry.html">IModuleRegistry</a></dt>
       <dd><p>Provides the modules selected for one application host.</p>
 </dd>
@@ -6383,6 +7138,11 @@ Implementing classes will provide access to user details such as user ID, user n
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.INotificationBehaviorsProvider.html">INotificationBehaviorsProvider</a></dt>
       <dd><p>Defines a provider for resolving pipeline behaviors for notifications.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.INotificationHandlerFilter.html">INotificationHandlerFilter</a></dt>
+      <dd><p>Allows a Notifier behavior to exclude a known subscriber before DI constructs it.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -6617,6 +7377,11 @@ This is the base interface for all operation scopes used with ResultOperationSco
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.IQueueSubscriptionSource.html">IQueueSubscriptionSource</a></dt>
+      <dd><p>Exposes queue subscriptions declared by one host without starting the broker or resolving handlers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.IRelativeTimeLanguage.html">IRelativeTimeLanguage</a></dt>
       <dd><p>Provides localized relative-time text.</p>
 </dd>
@@ -6792,6 +7557,56 @@ This is the base interface for all operation scopes used with ResultOperationSco
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretChangeSource.html">ISecretChangeSource</a></dt>
+      <dd><p>Signals when local secret consumers can refresh their credentials.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretConfigurationRefresh.html">ISecretConfigurationRefresh</a></dt>
+      <dd><p>Updates affected configuration paths after committed mutations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretConsumerSource.html">ISecretConsumerSource</a></dt>
+      <dd><p>Supplies consumers registered through deferred options snapshots.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretEncryptionService.html">ISecretEncryptionService</a></dt>
+      <dd><p>Protects application-owned strings with the selected store's keys, without creating named secrets.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretKeyRepository.html">ISecretKeyRepository</a></dt>
+      <dd><p>Optional storage for one revision-checked, certificate-protected master key.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretProvider.html">ISecretProvider</a></dt>
+      <dd><p>Reads credentials from the host's selected provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretService.html">ISecretService</a></dt>
+      <dd><p>Inspects and manages the selected store. Management returns metadata only.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretStore.html">ISecretStore</a></dt>
+      <dd><p>Backend contract implemented by DevKit and custom stores. The facade enforces host policy.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretsConfigurationProvider.html">ISecretsConfigurationProvider</a></dt>
+      <dd><p>Marks configuration imported from Secrets so a wrapping certificate can use independent bootstrap settings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ISecretsContext.html">ISecretsContext</a></dt>
+      <dd><p>Exposes the three Secrets sets that EF Core discovers and maps through the entities' configuration attributes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.ISerializer.html">ISerializer</a></dt>
       <dd><p>Defines methods for serializing and deserializing objects.</p>
 </dd>
@@ -6871,6 +7686,11 @@ Enums
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ApiKeyLocation.html">ApiKeyLocation</a></dt>
+      <dd><p>Specifies where the HTTP client sends an API key.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.AuditCompleteness.html">AuditCompleteness</a></dt>
       <dd><p>Describes captured instrumentation, not application-wide coverage.</p>
 </dd>
@@ -6923,6 +7743,36 @@ Enums
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.BusinessDayRuleResultKind.html">BusinessDayRuleResultKind</a></dt>
       <dd><p>Describes the result kind of a business-day rule.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateFailurePolicy.html">CertificateFailurePolicy</a></dt>
+      <dd><p>Controls readiness when a name has no usable certificate.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadState.html">CertificateLoadState</a></dt>
+      <dd><p>Describes the initial load independently of subsequent replacement attempts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadingMode.html">CertificateLoadingMode</a></dt>
+      <dd><p>Specifies the first opportunity to obtain a registered certificate.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateOwnership.html">CertificateOwnership</a></dt>
+      <dd><p>Determines who releases a certificate after its last use.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificatePurpose.html">CertificatePurpose</a></dt>
+      <dd><p>Names a consuming operation whose checks must be preserved across modules.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateValidity.html">CertificateValidity</a></dt>
+      <dd><p>Tracks the UTC validity window independently of source and replacement errors.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -7117,6 +7967,11 @@ Matches values commonly used by ADO.NET providers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleContractKind.html">ModuleContractKind</a></dt>
+      <dd><p>Identifies how a public contract is consumed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.NdjsonEnvelopeKind.html">NdjsonEnvelopeKind</a></dt>
       <dd><p>A version-one record kind independent of application naming settings.</p>
 </dd>
@@ -7252,6 +8107,11 @@ Matches values commonly used by ADO.NET providers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.RequestPurpose.html">RequestPurpose</a></dt>
+      <dd><p>Identifies the caller within the local request pipeline. No marker is sent on the wire.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.RuntimeProfilingArchiveKind.html">RuntimeProfilingArchiveKind</a></dt>
       <dd><p>Describes the evidence scope contained in an archive.</p>
 </dd>
@@ -7304,6 +8164,11 @@ Matches values commonly used by ADO.NET providers.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Common.SagaCompensationStatus.html">SagaCompensationStatus</a></dt>
       <dd><p>Represents the execution status of a compensation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Common.SecretOperation.html">SecretOperation</a></dt>
+      <dd><p>Supported operations on an existing secret.</p>
 </dd>
     </dl>
     <dl class="jumplist">

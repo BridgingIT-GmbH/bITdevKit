@@ -156,7 +156,7 @@ await handler.HandleAsync(new ChangeHistoryRestoreCommand&lt;Customer&gt;(id, ch
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ChangeHistoryRestoreCommandHandler(TContext context, IGenericRepository&lt;TEntity&gt; repository, ChangeHistoryOptions options, IServiceProvider serviceProvider = null, ISerializer serializer = null, ICurrentUserAccessor currentUserAccessor = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public ChangeHistoryRestoreCommandHandler(TContext context, IGenericRepository&lt;TEntity&gt; repository = null, ChangeHistoryOptions options = null, IServiceProvider serviceProvider = null, ISerializer serializer = null, ICurrentUserAccessor currentUserAccessor = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -165,7 +165,7 @@ await handler.HandleAsync(new ChangeHistoryRestoreCommand&lt;Customer&gt;(id, ch
     <dd><p>The EF Core context containing ChangeHistory rows.</p>
 </dd>
     <dt><code>repository</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IGenericRepository-1.html">IGenericRepository</a>&lt;TEntity&gt;</dt>
-    <dd><p>The entity repository.</p>
+    <dd><p>The repository, if this type uses repository persistence.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Model.ChangeHistoryOptions.html">ChangeHistoryOptions</a></dt>
     <dd><p>The ChangeHistory options.</p>
@@ -186,6 +186,9 @@ await handler.HandleAsync(new ChangeHistoryRestoreCommand&lt;Customer&gt;(id, ch
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ChangeHistoryRestoreCommandHandler_2__ctor__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository__0__BridgingIT_DevKit_Domain_Model_ChangeHistoryOptions_System_IServiceProvider_BridgingIT_DevKit_Common_ISerializer_BridgingIT_DevKit_Common_ICurrentUserAccessor__examples">Examples</h4>
+  <pre><code class="lang-csharp">var handler = services.GetRequiredService&lt;ChangeHistoryRestoreCommandHandler&lt;Customer, Store&gt;&gt;();</code></pre>
 
 
 
@@ -232,6 +235,9 @@ await handler.HandleAsync(new ChangeHistoryRestoreCommand&lt;Customer&gt;(id, ch
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ChangeHistoryRestoreCommandHandler_2_HandleAsync_BridgingIT_DevKit_Application_Entities_ChangeHistoryRestoreCommand__0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await handler.HandleAsync(new(customerId, changeSetId), ct);</code></pre>
 
 
 

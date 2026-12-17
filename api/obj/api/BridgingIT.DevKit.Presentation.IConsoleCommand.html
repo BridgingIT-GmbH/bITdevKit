@@ -258,6 +258,52 @@
 
   <a id="BridgingIT_DevKit_Presentation_IConsoleCommand_ExecuteAsync_" data-uid="BridgingIT.DevKit.Presentation.IConsoleCommand.ExecuteAsync*" data-overload></a>
 
+  <h3 id="BridgingIT_DevKit_Presentation_IConsoleCommand_ExecuteAsync_Spectre_Console_IAnsiConsole_System_IServiceProvider_BridgingIT_DevKit_Presentation_ConsoleCommandExecutionSource_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.IConsoleCommand.ExecuteAsync(Spectre.Console.IAnsiConsole,System.IServiceProvider,BridgingIT.DevKit.Presentation.ConsoleCommandExecutionSource,System.Threading.CancellationToken)">
+    <span dir="auto">ExecuteAsync(IAnsiConsole, IServiceProvider, ConsoleCommandExecutionSource, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs a command with the actual frontend identified by the executor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task ExecuteAsync(IAnsiConsole console, IServiceProvider services, ConsoleCommandExecutionSource source, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>console</code> <span class="xref">IAnsiConsole</span></dt>
+    <dd></dd>
+    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
+    <dd></dd>
+    <dt><code>source</code> <a class="xref" href="BridgingIT.DevKit.Presentation.ConsoleCommandExecutionSource.html">ConsoleCommandExecutionSource</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_IConsoleCommand_ExecuteAsync_Spectre_Console_IAnsiConsole_System_IServiceProvider_BridgingIT_DevKit_Presentation_ConsoleCommandExecutionSource_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await command.ExecuteAsync(console, services, ConsoleCommandExecutionSource.Web, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_IConsoleCommand_ExecuteAsync_" data-uid="BridgingIT.DevKit.Presentation.IConsoleCommand.ExecuteAsync*" data-overload></a>
+
   <h3 id="BridgingIT_DevKit_Presentation_IConsoleCommand_ExecuteAsync_Spectre_Console_IAnsiConsole_System_IServiceProvider_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.IConsoleCommand.ExecuteAsync(Spectre.Console.IAnsiConsole,System.IServiceProvider,System.Threading.CancellationToken)">
     <span dir="auto">ExecuteAsync(IAnsiConsole, IServiceProvider, CancellationToken)</span>
   

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt; | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt; | bITdevKit API Reference ">
+      
+      <meta name="description" content="Stages property history on the EF context that performs an ActiveEntity write.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3">
+
+
+
+  <h1 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3" class="text-break">
+    <span dir="auto">Class ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.html">Infrastructure</a>.<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.html">EntityFramework</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Stages property history on the EF context that performs an ActiveEntity write.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt; : ActiveEntityBehaviorBase&lt;TEntity&gt;, IActiveEntityBehavior&lt;TEntity&gt;, IActiveEntityTransactionalBehavior&lt;TEntity&gt; where TEntity : class, IEntity where TContext : DbContext</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd></dd>
+    <dt><code>TId</code></dt>
+    <dd></dd>
+    <dt><code>TContext</code></dt>
+    <dd></dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html">ActiveEntityBehaviorBase</a>&lt;TEntity&gt;</div>
+      <div><span class="xref">ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBehavior-1.html">IActiveEntityBehavior</a>&lt;TEntity&gt;</div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.html">IActiveEntityTransactionalBehavior</a>&lt;TEntity&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeInsertAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeInsertAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterInsertAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterInsertAsync(TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeUpdateAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpdateAsync(TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpdateSetAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeUpdateSetAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpdateSetAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpdateSetAsync(bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeUpsertAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeUpsertAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterUpsertAsync__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterUpsertAsync(TEntity, RepositoryActionResult, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync__0_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeDeleteAsync(TEntity, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync__0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteAsync(TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteAsync_System_Object_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeDeleteAsync(object, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteAsync_System_Object_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteAsync(object, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeDeleteSetAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeDeleteSetAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterDeleteSetAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterDeleteSetAsync(bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(object, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Object_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(object, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindOneAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0___0_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindOneAsync(FilterModel, IFindOptions&lt;TEntity&gt;, TEntity, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllAsync(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TEntity&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged__0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllPagedAsync(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TEntity&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(ISpecification&lt;TEntity&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllAsync&lt;TProjection&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterProjectAllPagedAsync__1_System_Linq_Expressions_Expression_System_Func__0___0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterProjectAllPagedAsync&lt;TProjection&gt;(Expression&lt;Func&lt;TEntity, TProjection&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TProjection&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Object_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(object, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Object_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(object, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(ISpecification&lt;TEntity&gt;, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeExistsAsync(FilterModel, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterExistsAsync_BridgingIT_DevKit_Common_FilterModel_System_Boolean_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterExistsAsync(FilterModel, bool, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeCountAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_System_Int64_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterCountAsync(long, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeCountAsync(ISpecification&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterCountAsync_BridgingIT_DevKit_Domain_ISpecification__0__System_Int64_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterCountAsync(ISpecification&lt;TEntity&gt;, long, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IEnumerable___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, IEnumerable&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Domain_ISpecification__0__BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(ISpecification&lt;TEntity&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeFindAllIdsPagedAsync_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeFindAllIdsPagedAsync(FilterModel, IFindOptions&lt;TEntity&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterFindAllIdsPagedAsync__1_BridgingIT_DevKit_Common_FilterModel_BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__BridgingIT_DevKit_Common_ResultPaged___0__System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterFindAllIdsPagedAsync&lt;TId&gt;(FilterModel, IFindOptions&lt;TEntity&gt;, ResultPaged&lt;TId&gt;, bool, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_BeforeTransactionAsync_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.BeforeTransactionAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityBehaviorBase-1.html#BridgingIT_DevKit_Domain_ActiveEntityBehaviorBase_1_AfterTransactionAsync_System_Boolean_System_Threading_CancellationToken_">ActiveEntityBehaviorBase&lt;TEntity&gt;.AfterTransactionAsync(bool, CancellationToken)</a>
+    </div>
+  </dd></dl>
+
+
+
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_examples">Examples</h2>
+  <pre><code class="lang-csharp">configuration.For&lt;Order, int&gt;().AddChangeHistoryBehavior&lt;Order, int, Store&gt;();</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3__ctor__2_BridgingIT_DevKit_Domain_Model_ChangeHistoryOptions_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior__0__1__2___BridgingIT_DevKit_Common_ICurrentUserAccessor_BridgingIT_DevKit_Common_ISerializer_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.#ctor(`2,BridgingIT.DevKit.Domain.Model.ChangeHistoryOptions,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior{`0,`1,`2}},BridgingIT.DevKit.Common.ICurrentUserAccessor,BridgingIT.DevKit.Common.ISerializer)">
+    <span dir="auto">ActiveEntityChangeHistoryBehavior(TContext, ChangeHistoryOptions, ILogger&lt;ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;&gt;, ICurrentUserAccessor, ISerializer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the shared history policies, serializer and current user for this scope.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ActiveEntityChangeHistoryBehavior(TContext context, ChangeHistoryOptions options, ILogger&lt;ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;&gt; logger, ICurrentUserAccessor currentUserAccessor = null, ISerializer serializer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <span class="xref">TContext</span></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Model.ChangeHistoryOptions.html">ChangeHistoryOptions</a></dt>
+    <dd></dd>
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior-3.html">ActiveEntityChangeHistoryBehavior</a>&lt;TEntity, TId, TContext&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>currentUserAccessor</code> <a class="xref" href="BridgingIT.DevKit.Common.ICurrentUserAccessor.html">ICurrentUserAccessor</a></dt>
+    <dd></dd>
+    <dt><code>serializer</code> <a class="xref" href="BridgingIT.DevKit.Common.ISerializer.html">ISerializer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3__ctor__2_BridgingIT_DevKit_Domain_Model_ChangeHistoryOptions_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior__0__1__2___BridgingIT_DevKit_Common_ICurrentUserAccessor_BridgingIT_DevKit_Common_ISerializer__examples">Examples</h4>
+  <pre><code class="lang-csharp">var behavior = new ActiveEntityChangeHistoryBehavior&lt;Order, int, Store&gt;(db, options, logger);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_CapturesUpdateSet_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.CapturesUpdateSet*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_CapturesUpdateSet" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.CapturesUpdateSet">
+    <span dir="auto">CapturesUpdateSet</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether this operation should capture set updates.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CapturesUpdateSet { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_CapturesUpdateSet_examples">Examples</h4>
+  <pre><code class="lang-csharp">var enabled = behavior.CapturesUpdateSet;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_RequiresGeneratedKey_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.RequiresGeneratedKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_RequiresGeneratedKey" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.RequiresGeneratedKey">
+    <span dir="auto">RequiresGeneratedKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests a database-generated key before staging insert history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RequiresGeneratedKey { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_RequiresGeneratedKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var needsKey = behavior.RequiresGeneratedKey;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.StageAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageAsync__0_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.StageAsync(`0,System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">StageAsync(TEntity, object, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks context ownership. Deletes have no property history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;Action&gt;&gt; StageAsync(TEntity entity, object persistenceContext, bool before, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
+    <dd></dd>
+    <dt><code>persistenceContext</code> <span class="xref">object</span></dt>
+    <dd></dd>
+    <dt><code>before</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">Action</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageAsync__0_System_Object_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await behavior.StageAsync(order, db, true, ct);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageWriteAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.StageWriteAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageWriteAsync__0__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Object_System_Boolean_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior`3.StageWriteAsync(`0,`0,BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult,System.Object,System.Boolean,System.Threading.CancellationToken)">
+    <span dir="auto">StageWriteAsync(TEntity, TEntity, RepositoryActionResult, object, bool, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the persisted target and acknowledges the caller's fluent changes on commit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;Action&gt;&gt; StageWriteAsync(TEntity entity, TEntity target, RepositoryActionResult action, object persistenceContext, bool hasOriginalValues, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <span class="xref">TEntity</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">TEntity</span></dt>
+    <dd></dd>
+    <dt><code>action</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.RepositoryActionResult.html">RepositoryActionResult</a></dt>
+    <dd></dd>
+    <dt><code>persistenceContext</code> <span class="xref">object</span></dt>
+    <dd></dd>
+    <dt><code>hasOriginalValues</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">Action</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityChangeHistoryBehavior_3_StageWriteAsync__0__0_BridgingIT_DevKit_Domain_Repositories_RepositoryActionResult_System_Object_System_Boolean_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await behavior.StageWriteAsync(input, stored, RepositoryActionResult.Updated, db, true, ct);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class AccessTokenBuilder | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class AccessTokenBuilder | bITdevKit API Reference ">
+      
+      <meta name="description" content="Configures a named application credential and its fixed scopes.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_AccessTokenBuilder" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder" class="text-break">
+    <span dir="auto">Class AccessTokenBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Configures a named application credential and its fixed scopes.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class AccessTokenBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">AccessTokenBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_AccessTokenBuilder_examples">Examples</h2>
+  <pre><code class="lang-csharp">tokens.Add("shipping", token =&gt; token.WithClientId("client").WithClientSecret(secret));</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder__ctor_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder__ctor_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.#ctor(System.String)">
+    <span dir="auto">AccessTokenBuilder(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures a named application credential and its fixed scopes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder__ctor_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">tokens.Add("shipping", token =&gt; token.WithClientId("client").WithClientSecret(secret));</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_Name_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Name*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_Name" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the registration name used for dependency lookups.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_Name_examples">Examples</h4>
+  <pre><code class="lang-csharp">var purpose = token.Name;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_Enabled_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Enabled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_Enabled_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Enabled(System.Boolean)">
+    <span dir="auto">Enabled(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Disables validation, source creation, acquisition and readiness for this registration when false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder Enabled(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_Enabled_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.Enabled(environment.IsProduction());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromConfiguration_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromConfiguration_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromConfiguration(System.String)">
+    <span dir="auto">FromConfiguration(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads an existing credential from a configuration key on acquisition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder FromConfiguration(string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromConfiguration_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.FromConfiguration("Partner:Token").WithExpiresAt(expiration);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromFactory*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_System_Func_System_IServiceProvider_System_Collections_Generic_IReadOnlyList_System_String__System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_AccessToken____System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromFactory(System.Func{System.IServiceProvider,System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{BridgingIT.DevKit.Common.AccessToken}}},System.String)">
+    <span dir="auto">FromFactory(Func&lt;IServiceProvider, IReadOnlyList&lt;string&gt;, CancellationToken, Task&lt;Result&lt;AccessToken&gt;&gt;&gt;, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invokes a factory that consumes the registration's scopes. Adapters may supply a source kind.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder FromFactory(Func&lt;IServiceProvider, IReadOnlyList&lt;string&gt;, CancellationToken, Task&lt;Result&lt;AccessToken&gt;&gt;&gt; factory, string source = &quot;Factory&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>factory</code> <span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.AccessToken.html">AccessToken</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_System_Func_System_IServiceProvider_System_Collections_Generic_IReadOnlyList_System_String__System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_AccessToken____System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.FromFactory((services, scopes, ct) =&gt; issuer.GetAsync(scopes, ct));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromFactory*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_System_Func_System_IServiceProvider_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_AccessToken____" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromFactory(System.Func{System.IServiceProvider,System.Threading.CancellationToken,System.Threading.Tasks.Task{BridgingIT.DevKit.Common.Result{BridgingIT.DevKit.Common.AccessToken}}})">
+    <span dir="auto">FromFactory(Func&lt;IServiceProvider, CancellationToken, Task&lt;Result&lt;AccessToken&gt;&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Invokes a scoped asynchronous factory once for each shared attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder FromFactory(Func&lt;IServiceProvider, CancellationToken, Task&lt;Result&lt;AccessToken&gt;&gt;&gt; factory)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>factory</code> <span class="xref">Func</span>&lt;<span class="xref">IServiceProvider</span>, <span class="xref">CancellationToken</span>, <span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<a class="xref" href="BridgingIT.DevKit.Common.AccessToken.html">AccessToken</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromFactory_System_Func_System_IServiceProvider_System_Threading_CancellationToken_System_Threading_Tasks_Task_BridgingIT_DevKit_Common_Result_BridgingIT_DevKit_Common_AccessToken_____examples">Examples</h4>
+  <pre><code class="lang-csharp">token.FromFactory((services, ct) =&gt; issuer.GetAsync(ct));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromProvider_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromProvider*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromProvider__1" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromProvider``1">
+    <span dir="auto">FromProvider&lt;TProvider&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves an application source in a fresh scope per attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder FromProvider&lt;TProvider&gt;() where TProvider : class, IAccessTokenSource</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TProvider</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromProvider__1_examples">Examples</h4>
+  <pre><code class="lang-csharp">token.FromProvider&lt;ShippingTokenSource&gt;();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromToken_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromToken*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromToken_System_String_System_DateTimeOffset_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.FromToken(System.String,System.DateTimeOffset,System.String)">
+    <span dir="auto">FromToken(string, DateTimeOffset, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the supplied credential until its fixed expiration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder FromToken(string value, DateTimeOffset expiresAt, string type = &quot;Bearer&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>expiresAt</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+    <dt><code>type</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_FromToken_System_String_System_DateTimeOffset_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.FromToken(value, expiration);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_IgnoreServerCertificateValidation_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.IgnoreServerCertificateValidation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_IgnoreServerCertificateValidation_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.IgnoreServerCertificateValidation(System.Boolean)">
+    <span dir="auto">IgnoreServerCertificateValidation(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly bypasses server validation for development issuers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder IgnoreServerCertificateValidation(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_IgnoreServerCertificateValidation_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.IgnoreServerCertificateValidation(environment.IsDevelopment());</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_Optional_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Optional*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_Optional" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Optional">
+    <span dir="auto">Optional()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks an unusable token as degraded instead of unhealthy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder Optional()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_Optional_examples">Examples</h4>
+  <pre><code class="lang-csharp">token.Optional();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_Required_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Required*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_Required_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.Required(System.Boolean)">
+    <span dir="auto">Required(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Controls the severity of failures when readiness is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder Required(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_Required_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.Required();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_RequireHttps_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.RequireHttps*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_RequireHttps_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.RequireHttps(System.Boolean)">
+    <span dir="auto">RequireHttps(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires a validated HTTPS connection to the issuer and any discovered token endpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder RequireHttps(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_RequireHttps_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithAuthority(issuer).RequireHttps();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithAuthority_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithAuthority*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithAuthority_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithAuthority(System.String)">
+    <span dir="auto">WithAuthority(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Discovers a token endpoint for an exact issuer using OIDC by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithAuthority(string issuer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>issuer</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithAuthority_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithAuthority("https://id.example.com/tenant");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithBackgroundRenewal_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithBackgroundRenewal*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithBackgroundRenewal_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithBackgroundRenewal(System.Boolean)">
+    <span dir="auto">WithBackgroundRenewal(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enables proactive renewal after the first successful demand.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithBackgroundRenewal(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithBackgroundRenewal_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithBackgroundRenewal();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithCertificateBinding_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithCertificateBinding*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithCertificateBinding_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithCertificateBinding(System.Boolean)">
+    <span dir="auto">WithCertificateBinding(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires the same mTLS certificate generation for token acquisition and API dispatch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithCertificateBinding(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithCertificateBinding_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientCertificate("shipping-client").WithCertificateBinding();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientAssertionCertificate_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientAssertionCertificate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientAssertionCertificate_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientAssertionCertificate(System.String)">
+    <span dir="auto">WithClientAssertionCertificate(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Signs a private key assertion with a named certificate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientAssertionCertificate(string certificateName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>certificateName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientAssertionCertificate_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientAssertionCertificate("shipping-signer");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientCertificate_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientCertificate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientCertificate_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientCertificate(System.String)">
+    <span dir="auto">WithClientCertificate(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Presents a named client identity on the token request only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientCertificate(string certificateName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>certificateName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientCertificate_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientCertificate("shipping-client");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientId_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientId_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientId(System.String)">
+    <span dir="auto">WithClientId(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies the application client identifier.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientId(string clientId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clientId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientId_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientId("shipping-service");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecret_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecret_System_String_System_Nullable_System_Boolean__" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecret(System.String,System.Nullable{System.Boolean})">
+    <span dir="auto">WithClientSecret(string, bool?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses a literal secret, including an explicit empty development secret.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientSecret(string value, bool? allowEmpty = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>allowEmpty</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecret_System_String_System_Nullable_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientSecret(secret);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromConfiguration_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretFromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromConfiguration_System_String_System_Nullable_System_Boolean__" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretFromConfiguration(System.String,System.Nullable{System.Boolean})">
+    <span dir="auto">WithClientSecretFromConfiguration(string, bool?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rereads a configured secret during acquisition and renewal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientSecretFromConfiguration(string key, bool? allowEmpty = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>allowEmpty</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromConfiguration_System_String_System_Nullable_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientSecretFromConfiguration("Partner:Secret");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromSecrets_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretFromSecrets*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromSecrets_System_String_System_Nullable_System_Boolean__" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretFromSecrets(System.String,System.Nullable{System.Boolean})">
+    <span dir="auto">WithClientSecretFromSecrets(string, bool?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves a text credential through the single Secrets provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientSecretFromSecrets(string key, bool? allowEmpty = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>allowEmpty</code> <span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretFromSecrets_System_String_System_Nullable_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientSecretFromSecrets("shipping-secret", allowEmpty: false);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretPost_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretPost*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretPost_System_Boolean_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithClientSecretPost(System.Boolean)">
+    <span dir="auto">WithClientSecretPost(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses form-based client secret authentication with issuers that require it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithClientSecretPost(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithClientSecretPost_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithClientSecretPost();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithExpiresAt_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithExpiresAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithExpiresAt_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithExpiresAt(System.DateTimeOffset)">
+    <span dir="auto">WithExpiresAt(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies a fixed credential's absolute expiration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithExpiresAt(DateTimeOffset expiresAt)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>expiresAt</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithExpiresAt_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithExpiresAt(expiration);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithIssuedAt_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithIssuedAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithIssuedAt_System_DateTimeOffset_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithIssuedAt(System.DateTimeOffset)">
+    <span dir="auto">WithIssuedAt(DateTimeOffset)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies the original issue time of a configured credential.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithIssuedAt(DateTimeOffset issuedAt)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>issuedAt</code> <span class="xref">DateTimeOffset</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithIssuedAt_System_DateTimeOffset__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithIssuedAt(issuedAt);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithLifetime_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithLifetime*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithLifetime_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithLifetime(System.TimeSpan)">
+    <span dir="auto">WithLifetime(TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies a fallback lifetime for a fresh credential, or a duration relative to a fixed issue date.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithLifetime(TimeSpan lifetime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lifetime</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithLifetime_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithLifetime(TimeSpan.FromMinutes(10));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithOAuthDiscovery_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithOAuthDiscovery*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithOAuthDiscovery" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithOAuthDiscovery">
+    <span dir="auto">WithOAuthDiscovery()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects OAuth authorization server metadata in place of OpenID Connect discovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithOAuthDiscovery()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithOAuthDiscovery_examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithOAuthDiscovery();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithScopes_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithScopes*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithScopes_System_String___" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithScopes(System.String[])">
+    <span dir="auto">WithScopes(params string[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the fixed scopes sent on every acquisition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithScopes(params string[] scopes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scopes</code> <span class="xref">string</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithScopes_System_String____examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithScopes("shipping.read", "shipping.write");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTimeout_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTimeout*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTimeout_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTimeout(System.TimeSpan)">
+    <span dir="auto">WithTimeout(TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the overall time limit for the shared acquisition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithTimeout(TimeSpan timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeout</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTimeout_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithTimeout(TimeSpan.FromSeconds(10));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTokenEndpoint_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTokenEndpoint*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTokenEndpoint_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTokenEndpoint(System.String)">
+    <span dir="auto">WithTokenEndpoint(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Skips discovery and uses an explicitly approved token endpoint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithTokenEndpoint(string endpoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>endpoint</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTokenEndpoint_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithTokenEndpoint("https://id.example.com/token");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedCertificateAuthority_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTrustedCertificateAuthority*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedCertificateAuthority_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTrustedCertificateAuthority(System.String)">
+    <span dir="auto">WithTrustedCertificateAuthority(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Trusts a named private root for OAuth discovery and acquisition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithTrustedCertificateAuthority(string certificateName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>certificateName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedCertificateAuthority_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithTrustedCertificateAuthority("identity-root");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedTokenOrigin_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTrustedTokenOrigin*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedTokenOrigin_System_String_" data-uid="BridgingIT.DevKit.Common.AccessTokenBuilder.WithTrustedTokenOrigin(System.String)">
+    <span dir="auto">WithTrustedTokenOrigin(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Approves one additional origin for discovered token endpoints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AccessTokenBuilder WithTrustedTokenOrigin(string origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.AccessTokenBuilder.html">AccessTokenBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_AccessTokenBuilder_WithTrustedTokenOrigin_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">token.WithTrustedTokenOrigin("https://login.example.com");</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

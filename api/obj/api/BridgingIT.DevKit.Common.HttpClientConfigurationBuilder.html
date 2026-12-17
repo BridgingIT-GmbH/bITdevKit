@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HttpClientConfigurationBuilder | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HttpClientConfigurationBuilder | bITdevKit API Reference ">
+      
+      <meta name="description" content="Overrides configuration for a single named or typed HTTP client.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder" class="text-break">
+    <span dir="auto">Class HttpClientConfigurationBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Overrides configuration for a single named or typed HTTP client.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HttpClientConfigurationBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">HttpClientConfigurationBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddHttpClient("shipping").Configure(c =&gt; c.WithAccessToken("shipping-token"));</code></pre>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_IgnoreServerCertificateValidation_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.IgnoreServerCertificateValidation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_IgnoreServerCertificateValidation_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.IgnoreServerCertificateValidation(System.Boolean)">
+    <span dir="auto">IgnoreServerCertificateValidation(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly bypasses server authentication for this development client.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder IgnoreServerCertificateValidation(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_IgnoreServerCertificateValidation_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.IgnoreServerCertificateValidation(false);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireAuthentication_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.RequireAuthentication*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireAuthentication_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.RequireAuthentication(System.Boolean)">
+    <span dir="auto">RequireAuthentication(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires a configured authentication method, nonblank credentials and enabled token references.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder RequireAuthentication(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireAuthentication_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithAccessToken("shipping").RequireAuthentication();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireHttps_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.RequireHttps*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireHttps_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.RequireHttps(System.Boolean)">
+    <span dir="auto">RequireHttps(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires HTTPS with server validation for the API and any associated OAuth issuer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder RequireHttps(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_RequireHttps_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBaseAddress(url).RequireHttps();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAccessToken_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithAccessToken*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAccessToken_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithAccessToken(System.String)">
+    <span dir="auto">WithAccessToken(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the named bearer token and its renewal policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithAccessToken(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAccessToken_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithAccessToken("shipping-token");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKey(System.String,BridgingIT.DevKit.Common.ApiKeyLocation,System.String)">
+    <span dir="auto">WithApiKey(string, ApiKeyLocation, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies a fixed API key in a header or query parameter with an optional custom name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKey(string value, ApiKeyLocation location, string name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>location</code> <a class="xref" href="BridgingIT.DevKit.Common.ApiKeyLocation.html">ApiKeyLocation</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKey(key, ApiKeyLocation.Query, "access_key");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKey(System.String,System.String)">
+    <span dir="auto">WithApiKey(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Supplies a fixed API key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKey(string value, string headerName = &quot;X-Api-Key&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>headerName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKey_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKey(key);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromConfiguration(Microsoft.Extensions.Configuration.IConfiguration,System.String,BridgingIT.DevKit.Common.ApiKeyLocation,System.String)">
+    <span dir="auto">WithApiKeyFromConfiguration(IConfiguration, string, ApiKeyLocation, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the configured key per operation and sends it in a header or query parameter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKeyFromConfiguration(IConfiguration configuration, string path, ApiKeyLocation location, string name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configuration</code> <span class="xref">IConfiguration</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>location</code> <a class="xref" href="BridgingIT.DevKit.Common.ApiKeyLocation.html">ApiKeyLocation</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKeyFromConfiguration(configuration, "Weather:Key", ApiKeyLocation.Query, "key");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromConfiguration(Microsoft.Extensions.Configuration.IConfiguration,System.String,System.String)">
+    <span dir="auto">WithApiKeyFromConfiguration(IConfiguration, string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the referenced configuration value for each operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKeyFromConfiguration(IConfiguration configuration, string path, string headerName = &quot;X-Api-Key&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configuration</code> <span class="xref">IConfiguration</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>headerName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKeyFromConfiguration(configuration, "Shipping:ApiKey");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromSecret(System.String,BridgingIT.DevKit.Common.ApiKeyLocation,System.String)">
+    <span dir="auto">WithApiKeyFromSecret(string, ApiKeyLocation, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves one named secret per operation and sends it in a header or query parameter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKeyFromSecret(string key, ApiKeyLocation location, string name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>location</code> <a class="xref" href="BridgingIT.DevKit.Common.ApiKeyLocation.html">ApiKeyLocation</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_System_String_BridgingIT_DevKit_Common_ApiKeyLocation_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKeyFromSecret("weather-key", ApiKeyLocation.Query);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithApiKeyFromSecret(System.String,System.String)">
+    <span dir="auto">WithApiKeyFromSecret(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a Secrets key once for each operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithApiKeyFromSecret(string key, string headerName = &quot;X-Api-Key&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>headerName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithApiKeyFromSecret_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithApiKeyFromSecret("shipping-key");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAuthenticationReplay_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithAuthenticationReplay*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAuthenticationReplay_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithAuthenticationReplay(System.Boolean)">
+    <span dir="auto">WithAuthenticationReplay(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Allows an additional authentication attempt for replayable requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithAuthenticationReplay(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithAuthenticationReplay_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithAuthenticationReplay();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBaseAddress_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBaseAddress*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBaseAddress_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBaseAddress(System.String)">
+    <span dir="auto">WithBaseAddress(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the base URL and its approved origin.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithBaseAddress(string address)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBaseAddress_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBaseAddress("https://shipping.example/");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthentication_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthentication*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthentication_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthentication(System.String,System.String)">
+    <span dir="auto">WithBasicAuthentication(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects HTTP Basic authentication with a fixed password.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithBasicAuthentication(string userName, string password)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>userName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>password</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthentication_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBasicAuthentication(user, password);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromConfiguration_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthenticationFromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromConfiguration_System_String_Microsoft_Extensions_Configuration_IConfiguration_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthenticationFromConfiguration(System.String,Microsoft.Extensions.Configuration.IConfiguration,System.String)">
+    <span dir="auto">WithBasicAuthenticationFromConfiguration(string, IConfiguration, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the referenced Basic password for each operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithBasicAuthenticationFromConfiguration(string userName, IConfiguration configuration, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>userName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>configuration</code> <span class="xref">IConfiguration</span></dt>
+    <dd></dd>
+    <dt><code>path</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromConfiguration_System_String_Microsoft_Extensions_Configuration_IConfiguration_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBasicAuthenticationFromConfiguration(user, configuration, "Shipping:Password");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromSecret_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthenticationFromSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromSecret_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBasicAuthenticationFromSecret(System.String,System.String)">
+    <span dir="auto">WithBasicAuthenticationFromSecret(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects Basic authentication with a Secrets password.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithBasicAuthenticationFromSecret(string userName, string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>userName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBasicAuthenticationFromSecret_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBasicAuthenticationFromSecret(user, "shipping-password");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBroadcastSharedSecret_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBroadcastSharedSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBroadcastSharedSecret" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithBroadcastSharedSecret">
+    <span dir="auto">WithBroadcastSharedSecret()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Declares a separately validated Broadcasting credential.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithBroadcastSharedSecret()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithBroadcastSharedSecret_examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithBroadcastSharedSecret();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithChaos_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithChaos*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithChaos_System_Action_BridgingIT_DevKit_Common_HttpChaosBuilder__" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithChaos(System.Action{BridgingIT.DevKit.Common.HttpChaosBuilder})">
+    <span dir="auto">WithChaos(Action&lt;HttpChaosBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures ordered fault simulations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithChaos(Action&lt;HttpChaosBuilder&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpChaosBuilder.html">HttpChaosBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithChaos_System_Action_BridgingIT_DevKit_Common_HttpChaosBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithChaos(chaos =&gt; chaos.Enabled(false));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithClientCertificate_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithClientCertificate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithClientCertificate_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithClientCertificate(System.String)">
+    <span dir="auto">WithClientCertificate(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Presents the current generation of a named certificate for mutual TLS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithClientCertificate(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithClientCertificate_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithClientCertificate("shipping-client");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHeader_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHeader*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHeader_System_String_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHeader(System.String,System.String)">
+    <span dir="auto">WithHeader(string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets a constant, noncredential request header.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithHeader(string name, string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHeader_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithHeader("Accept", "application/json");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHealthCheck*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_System_Action_BridgingIT_DevKit_Common_HttpClientHealthBuilder__" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHealthCheck(System.Action{BridgingIT.DevKit.Common.HttpClientHealthBuilder})">
+    <span dir="auto">WithHealthCheck(Action&lt;HttpClientHealthBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Customizes server-side diagnostic checks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithHealthCheck(Action&lt;HttpClientHealthBuilder&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpClientHealthBuilder.html">HttpClientHealthBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_System_Action_BridgingIT_DevKit_Common_HttpClientHealthBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithHealthCheck(h =&gt; h.Enabled(false));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHealthCheck*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_System_String_System_Action_BridgingIT_DevKit_Common_HttpClientHealthBuilder__" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHealthCheck(System.String,System.Action{BridgingIT.DevKit.Common.HttpClientHealthBuilder})">
+    <span dir="auto">WithHealthCheck(string, Action&lt;HttpClientHealthBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects the diagnostic endpoint and optional overrides.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithHealthCheck(string endpoint, Action&lt;HttpClientHealthBuilder&gt; configure = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>endpoint</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpClientHealthBuilder.html">HttpClientHealthBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHealthCheck_System_String_System_Action_BridgingIT_DevKit_Common_HttpClientHealthBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithHealthCheck("/health");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHistoryLimit_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHistoryLimit*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHistoryLimit_System_Int32_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithHistoryLimit(System.Int32)">
+    <span dir="auto">WithHistoryLimit(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Limits retained logical outcomes separately from the traffic sample.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithHistoryLimit(int limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>limit</code> <span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithHistoryLimit_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithHistoryLimit(100);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithIdempotency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithIdempotency(System.Boolean)">
+    <span dir="auto">WithIdempotency(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enables or disables propagation of write keys.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithIdempotency(bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithIdempotency(false);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithIdempotency*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithIdempotency(System.String)">
+    <span dir="auto">WithIdempotency(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Propagates a stable write key without automatically enabling retries.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithIdempotency(string headerName = &quot;Idempotency-Key&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>headerName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithIdempotency_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithIdempotency();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithMetrics_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithMetrics*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithMetrics_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithMetrics(System.Boolean)">
+    <span dir="auto">WithMetrics(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records bounded measurements on the DevKit meter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithMetrics(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithMetrics_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithMetrics();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithResilience*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_System_Action_BridgingIT_DevKit_Common_HttpResilienceBuilder__" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithResilience(System.Action{BridgingIT.DevKit.Common.HttpResilienceBuilder})">
+    <span dir="auto">WithResilience(Action&lt;HttpResilienceBuilder&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Customizes transient failure handling and time budgets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithResilience(Action&lt;HttpResilienceBuilder&gt; configure)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.HttpResilienceBuilder.html">HttpResilienceBuilder</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_System_Action_BridgingIT_DevKit_Common_HttpResilienceBuilder___examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithResilience(r =&gt; r.WithRetries(1));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithResilience*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithResilience(System.Boolean)">
+    <span dir="auto">WithResilience(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects the transient retry and circuit breaker policies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithResilience(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithResilience_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithResilience();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTimeout_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTimeout*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTimeout_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTimeout(System.TimeSpan)">
+    <span dir="auto">WithTimeout(TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the operation timeout across credentials and attempts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithTimeout(TimeSpan timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeout</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTimeout_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithTimeout(TimeSpan.FromSeconds(15));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrafficWindow_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrafficWindow*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrafficWindow_System_TimeSpan_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrafficWindow(System.TimeSpan)">
+    <span dir="auto">WithTrafficWindow(TimeSpan)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the rolling period used for traffic statistics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithTrafficWindow(TimeSpan window)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>window</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrafficWindow_System_TimeSpan__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithTrafficWindow(TimeSpan.FromMinutes(5));</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedCertificateAuthority_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrustedCertificateAuthority*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedCertificateAuthority_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrustedCertificateAuthority(System.String)">
+    <span dir="auto">WithTrustedCertificateAuthority(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selects a named private root for this client.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithTrustedCertificateAuthority(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedCertificateAuthority_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithTrustedCertificateAuthority("shipping-ca");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedOrigin_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrustedOrigin*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedOrigin_System_String_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithTrustedOrigin(System.String)">
+    <span dir="auto">WithTrustedOrigin(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Approves an additional origin without relaxing the TLS requirement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithTrustedOrigin(string origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithTrustedOrigin_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithTrustedOrigin("https://partner.example");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithWriteRetries_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithWriteRetries*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithWriteRetries_System_Boolean_" data-uid="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.WithWriteRetries(System.Boolean)">
+    <span dir="auto">WithWriteRetries(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opts into replay for writes protected by partner deduplication.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpClientConfigurationBuilder WithWriteRetries(bool enabled = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.HttpClientConfigurationBuilder.html">HttpClientConfigurationBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_HttpClientConfigurationBuilder_WithWriteRetries_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">client.WithWriteRetries();</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

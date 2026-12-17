@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt; : IRuntimeProfilingStore, IRuntimeProfilingCorrelationStore where TContext : DbContext, IProfilingDbContext</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class EntityFrameworkRuntimeProfilingStore&lt;TContext&gt; : IRuntimeProfilingStore, IRuntimeProfilingCorrelationStore where TContext : DbContext, IProfilingContext</code></pre>
   </div>
 
 
@@ -113,7 +113,7 @@
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TContext</code></dt>
-    <dd><p>The application context implementing <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.IProfilingDbContext.html">IProfilingDbContext</a>.</p>
+    <dd><p>The application context implementing <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.IProfilingContext.html">IProfilingContext</a>.</p>
 </dd>
   </dl>
 

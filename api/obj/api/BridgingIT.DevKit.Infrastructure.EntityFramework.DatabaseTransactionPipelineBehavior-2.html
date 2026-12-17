@@ -177,10 +177,7 @@ depending on which attribute you use.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>A pipeline behavior that manages database transactions for handlers and executes
-the whole unit of work via EF Core's execution strategy (no-op if retries are not enabled).
-Supports resolving the DbContext by either a configured context name or a concrete type,
-depending on which attribute you use.</p>
+  <div class="markdown level1 summary"><p>Creates a transaction behavior for hosts without deferred publication.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -195,6 +192,50 @@ depending on which attribute you use.</p>
     <dt><code>contextResolver</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IDbContextResolver.html">IDbContextResolver</a></dt>
     <dd></dd>
     <dt><code>options</code> <span class="xref">IOptions</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseTransactionOptions.html">DatabaseTransactionOptions</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseTransactionPipelineBehavior_2__ctor_Microsoft_Extensions_Logging_ILoggerFactory_BridgingIT_DevKit_Infrastructure_EntityFramework_IDbContextResolver_Microsoft_Extensions_Options_IOptions_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseTransactionOptions___examples">Examples</h4>
+  <pre><code class="lang-csharp">var behavior = new DatabaseTransactionPipelineBehavior&lt;Save, IResult&gt;(factory, resolver);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseTransactionPipelineBehavior_2__ctor_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseTransactionPipelineBehavior`2.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseTransactionPipelineBehavior_2__ctor_Microsoft_Extensions_Logging_ILoggerFactory_BridgingIT_DevKit_Infrastructure_EntityFramework_IDbContextResolver_Microsoft_Extensions_Options_IOptions_BridgingIT_DevKit_Infrastructure_EntityFramework_DatabaseTransactionOptions__BridgingIT_DevKit_Common_DeferredNotificationContext_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseTransactionPipelineBehavior`2.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,BridgingIT.DevKit.Infrastructure.EntityFramework.IDbContextResolver,Microsoft.Extensions.Options.IOptions{BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseTransactionOptions},BridgingIT.DevKit.Common.DeferredNotificationContext)">
+    <span dir="auto">DatabaseTransactionPipelineBehavior(ILoggerFactory, IDbContextResolver, IOptions&lt;DatabaseTransactionOptions&gt;, DeferredNotificationContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A pipeline behavior that manages database transactions for handlers and executes
+the whole unit of work via EF Core's execution strategy (no-op if retries are not enabled).
+Supports resolving the DbContext by either a configured context name or a concrete type,
+depending on which attribute you use.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DatabaseTransactionPipelineBehavior(ILoggerFactory loggerFactory, IDbContextResolver contextResolver, IOptions&lt;DatabaseTransactionOptions&gt; options, DeferredNotificationContext notifications)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>loggerFactory</code> <span class="xref">ILoggerFactory</span></dt>
+    <dd></dd>
+    <dt><code>contextResolver</code> <a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IDbContextResolver.html">IDbContextResolver</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <span class="xref">IOptions</span>&lt;<a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DatabaseTransactionOptions.html">DatabaseTransactionOptions</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>notifications</code> <a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.html">DeferredNotificationContext</a></dt>
     <dd></dd>
   </dl>
 

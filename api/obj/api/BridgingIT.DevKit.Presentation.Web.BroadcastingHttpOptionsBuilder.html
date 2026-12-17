@@ -206,6 +206,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_AdvertisedAddress_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.AdvertisedAddress("https://orders.example");</code></pre>
+
 
 
 
@@ -243,6 +246,173 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_ReceiverRoute_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.ReceiverRoute("/internal/notify");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireAuthentication_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireAuthentication*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireAuthentication_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireAuthentication(System.Boolean)">
+    <span dir="auto">RequireAuthentication(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rejects anonymous peers and blank shared secrets. Requires independently approved destinations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder RequireAuthentication(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireAuthentication_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.SharedSecretFromSecret("peer-key").RequireAuthentication();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireBearerToken_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireBearerToken*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireBearerToken_System_String_System_String_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireBearerToken(System.String,System.String,System.String)">
+    <span dir="auto">RequireBearerToken(string, string, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the named host scheme to authenticate a bearer token, then checks its audience and application identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder RequireBearerToken(string audience, string applicationId, string scheme = &quot;Bearer&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>audience</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>applicationId</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>scheme</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireBearerToken_System_String_System_String_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.RequireBearerToken("orders-broadcast", "orders-service", "PeerTokens");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireClientCertificate_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireClientCertificate*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireClientCertificate_System_Func_System_Security_Cryptography_X509Certificates_X509Certificate2_System_Boolean__" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireClientCertificate(System.Func{System.Security.Cryptography.X509Certificates.X509Certificate2,System.Boolean})">
+    <span dir="auto">RequireClientCertificate(Func&lt;X509Certificate2, bool&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires HTTPS and a client certificate accepted by the supplied validator in addition to any receiver policy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder RequireClientCertificate(Func&lt;X509Certificate2, bool&gt; validate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>validate</code> <span class="xref">Func</span>&lt;<span class="xref">X509Certificate2</span>, <span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireClientCertificate_System_Func_System_Security_Cryptography_X509Certificates_X509Certificate2_System_Boolean___examples">Examples</h4>
+  <pre><code class="lang-csharp">options.RequireClientCertificate(IsTrustedPeer);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireHttps_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireHttps*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireHttps_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.RequireHttps(System.Boolean)">
+    <span dir="auto">RequireHttps(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires HTTPS for inbound requests and validated HTTPS for outbound requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder RequireHttps(bool required = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>required</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_RequireHttps_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.RequireHttps().WithTrustedOrigin("https://orders.example");</code></pre>
+
 
 
 
@@ -255,7 +425,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Selects built-in shared-secret authentication; null, empty, and whitespace values are valid.</p>
+  <div class="markdown level1 summary"><p>Selects a fixed shared secret. A missing value defaults to empty. Whitespace is preserved.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -279,6 +449,131 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecret_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.SharedSecret(developmentKey);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromConfiguration_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.SharedSecretFromConfiguration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.SharedSecretFromConfiguration(Microsoft.Extensions.Configuration.IConfiguration,System.String)">
+    <span dir="auto">SharedSecretFromConfiguration(IConfiguration, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the current setting once per send or receipt. A missing development setting means empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder SharedSecretFromConfiguration(IConfiguration configuration, string key = &quot;Broadcasting:SharedSecret&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configuration</code> <span class="xref">IConfiguration</span></dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromConfiguration_Microsoft_Extensions_Configuration_IConfiguration_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.SharedSecretFromConfiguration(configuration);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromSecret_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.SharedSecretFromSecret*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromSecret_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.SharedSecretFromSecret(System.String)">
+    <span dir="auto">SharedSecretFromSecret(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a named text secret on each send or receipt. An unavailable secret always blocks the operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder SharedSecretFromSecret(string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_SharedSecretFromSecret_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.SharedSecretFromSecret("orders-broadcast");</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_WithTrustedOrigin_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.WithTrustedOrigin*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_WithTrustedOrigin_System_String_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.WithTrustedOrigin(System.String)">
+    <span dir="auto">WithTrustedOrigin(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Approves an exact scheme, host and effective port independently of discovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadcastingHttpOptionsBuilder WithTrustedOrigin(string origin)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptionsBuilder.html">BroadcastingHttpOptionsBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptionsBuilder_WithTrustedOrigin_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">options.WithTrustedOrigin("https://orders.example");</code></pre>
 
 
 

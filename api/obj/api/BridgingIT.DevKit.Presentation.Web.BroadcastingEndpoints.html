@@ -159,8 +159,8 @@
 
   <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingEndpoints.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__ctor_BridgingIT_DevKit_Common_BroadcastingOptions_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BridgingIT_DevKit_Presentation_Web_IBroadcastHttpAuthentication_BridgingIT_DevKit_Common_IBroadcastReceiver_BridgingIT_DevKit_Common_IMetricsService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingEndpoints.#ctor(BridgingIT.DevKit.Common.BroadcastingOptions,BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions,BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication,BridgingIT.DevKit.Common.IBroadcastReceiver,BridgingIT.DevKit.Common.IMetricsService,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.BroadcastingEndpoints})">
-    <span dir="auto">BroadcastingEndpoints(BroadcastingOptions, BroadcastingHttpOptions, IBroadcastHttpAuthentication, IBroadcastReceiver, IMetricsService, ILogger&lt;BroadcastingEndpoints&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__ctor_BridgingIT_DevKit_Common_BroadcastingOptions_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BridgingIT_DevKit_Common_IBroadcastReceiver_BridgingIT_DevKit_Common_IMetricsService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingEndpoints.#ctor(BridgingIT.DevKit.Common.BroadcastingOptions,BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions,BridgingIT.DevKit.Common.IBroadcastReceiver,BridgingIT.DevKit.Common.IMetricsService,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Presentation.Web.BroadcastingEndpoints})">
+    <span dir="auto">BroadcastingEndpoints(BroadcastingOptions, BroadcastingHttpOptions, IBroadcastReceiver, IMetricsService, ILogger&lt;BroadcastingEndpoints&gt;)</span>
   
   </h3>
 
@@ -169,7 +169,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public BroadcastingEndpoints(BroadcastingOptions broadcastingOptions, BroadcastingHttpOptions httpOptions, IBroadcastHttpAuthentication authentication, IBroadcastReceiver receiver, IMetricsService metrics = null, ILogger&lt;BroadcastingEndpoints&gt; logger = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public BroadcastingEndpoints(BroadcastingOptions broadcastingOptions, BroadcastingHttpOptions httpOptions, IBroadcastReceiver receiver, IMetricsService metrics = null, ILogger&lt;BroadcastingEndpoints&gt; logger = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -177,8 +177,6 @@
     <dt><code>broadcastingOptions</code> <a class="xref" href="BridgingIT.DevKit.Common.BroadcastingOptions.html">BroadcastingOptions</a></dt>
     <dd></dd>
     <dt><code>httpOptions</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.html">BroadcastingHttpOptions</a></dt>
-    <dd></dd>
-    <dt><code>authentication</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication.html">IBroadcastHttpAuthentication</a></dt>
     <dd></dd>
     <dt><code>receiver</code> <a class="xref" href="BridgingIT.DevKit.Common.IBroadcastReceiver.html">IBroadcastReceiver</a></dt>
     <dd></dd>
@@ -194,7 +192,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__ctor_BridgingIT_DevKit_Common_BroadcastingOptions_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BridgingIT_DevKit_Presentation_Web_IBroadcastHttpAuthentication_BridgingIT_DevKit_Common_IBroadcastReceiver_BridgingIT_DevKit_Common_IMetricsService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints___examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints__ctor_BridgingIT_DevKit_Common_BroadcastingOptions_BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BridgingIT_DevKit_Common_IBroadcastReceiver_BridgingIT_DevKit_Common_IMetricsService_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints___examples">Examples</h4>
   <pre><code class="lang-csharp">app.MapEndpoints();</code></pre>
 
 
@@ -233,6 +231,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints_Map_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder__examples">Examples</h4>
+  <pre><code class="lang-csharp">endpoints.Map(app);</code></pre>
 
 
   <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingEndpoints_Map_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder__remarks">Remarks</h4>

@@ -538,6 +538,49 @@ reference identity, and serializer-specific converters are outside this contract
 
 
 
+  <a id="BridgingIT_DevKit_Common_OptionsPatch_TryMerge_" data-uid="BridgingIT.DevKit.Common.OptionsPatch.TryMerge*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_OptionsPatch_TryMerge_BridgingIT_DevKit_Common_OptionsPatch_" data-uid="BridgingIT.DevKit.Common.OptionsPatch.TryMerge(BridgingIT.DevKit.Common.OptionsPatch)">
+    <span dir="auto">TryMerge(OptionsPatch)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Merges assignments from a peer module only when identical paths agree and no path replaces an assigned parent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryMerge(OptionsPatch module)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="BridgingIT.DevKit.Common.OptionsPatch.html">OptionsPatch</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OptionsPatch_TryMerge_BridgingIT_DevKit_Common_OptionsPatch__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (!combined.TryMerge(module)) return Result.Failure("Conflicting module settings.");</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_OptionsPatch_TryMerge_BridgingIT_DevKit_Common_OptionsPatch__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A conflicting assignment leaves the original patch unchanged.</p>
+</div>
+
+
+
+
 
 </article>
 

@@ -97,13 +97,23 @@
 Classes
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryBehavior-3.html">ActiveEntityChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;</a></dt>
+      <dd><p>Stages property history on the EF context that performs an ActiveEntity write.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityChangeHistoryStore-3.html">ActiveEntityChangeHistoryStore&lt;TEntity, TId, TContext&gt;</a></dt>
+      <dd><p>Uses the scoped EF provider and behaviors to restore an ActiveEntity without a repository.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityCommitOutcomeUnknownError.html">ActiveEntityCommitOutcomeUnknownError</a></dt>
       <dd><p>Indicates that a commit attempt failed without proving whether the database committed.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.html">ActiveEntityConfiguratorExtensions</a></dt>
-      <dd><p>Represents active entity configurator extensions.</p>
+      <dd><p>Registers EF Core behaviors for Active Entities.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -224,6 +234,11 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ChangeHistoryCaptureScope.html">ChangeHistoryCaptureScope</a></dt>
       <dd><p>Provides an asynchronous-flow-local scope that temporarily suppresses change-history capture.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.ChangeHistoryCapture-2.html">ChangeHistoryCapture&lt;TEntity, TContext&gt;</a></dt>
+      <dd><p>Builds property history from explicit changes, EF originals and persisted snapshots.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -462,7 +477,7 @@ based on their underlying <span class="xref">System.DateOnly.DayNumber</span> fo
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.DateOnlyConverter.html">DateOnlyConverter</a></dt>
-      <dd><p>Provides an Entity Framework Core <span class="xref">Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter`2</span> implementation
+      <dd><p>Provides an Entity Framework Core <span class="xref">Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter&lt;,&gt;</span> implementation
 to persist <span class="xref">System.DateOnly</span> values as <span class="xref">System.DateTime</span> (at midnight) for providers that
 do not natively support <code>DateOnly</code>.</p>
 </dd>
@@ -1143,6 +1158,11 @@ Structs
     <h3 id="interfaces">
 Interfaces
 </h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IActiveEntityChangeHistoryStore-2.html">IActiveEntityChangeHistoryStore&lt;TEntity, TContext&gt;</a></dt>
+      <dd><p>Routes change history restores through the configured ActiveEntity lifecycle.</p>
+</dd>
+    </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.IBlobStoreContext.html">IBlobStoreContext</a></dt>
       <dd><p>Defines the Entity Framework capability contract required by the database-backed blob store provider.</p>

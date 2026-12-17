@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CertificateStatus | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CertificateStatus | bITdevKit API Reference ">
+      
+      <meta name="description" content="Reports observed local state. A null health value contributes no severity to readiness.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.CertificateStatus">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_CertificateStatus" data-uid="BridgingIT.DevKit.Common.CertificateStatus" class="text-break">
+    <span dir="auto">Class CertificateStatus</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Reports observed local state. A null health value contributes no severity to readiness.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record CertificateStatus</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">CertificateStatus</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_CertificateStatus_examples">Examples</h2>
+  <pre><code class="lang-csharp">var expires = provider.GetStatus("listener").Value.ExpiresAt;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus__ctor_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus__ctor_System_String_System_String_BridgingIT_DevKit_Common_CertificateLoadingMode_BridgingIT_DevKit_Common_CertificateFailurePolicy_BridgingIT_DevKit_Common_CertificateLoadState_BridgingIT_DevKit_Common_CertificateValidity_BridgingIT_DevKit_Common_CertificateDetails_System_Int64_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_String_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_CertificateAttempt__System_Int32_System_Int64_System_TimeSpan_System_TimeSpan_System_Boolean_System_Boolean_System_TimeSpan_System_TimeSpan_System_String_System_String_System_Collections_Generic_IReadOnlyList_System_String__" data-uid="BridgingIT.DevKit.Common.CertificateStatus.#ctor(System.String,System.String,BridgingIT.DevKit.Common.CertificateLoadingMode,BridgingIT.DevKit.Common.CertificateFailurePolicy,BridgingIT.DevKit.Common.CertificateLoadState,BridgingIT.DevKit.Common.CertificateValidity,BridgingIT.DevKit.Common.CertificateDetails,System.Int64,System.Boolean,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.CertificateAttempt},System.Int32,System.Int64,System.TimeSpan,System.TimeSpan,System.Boolean,System.Boolean,System.TimeSpan,System.TimeSpan,System.String,System.String,System.Collections.Generic.IReadOnlyList{System.String})">
+    <span dir="auto">CertificateStatus(string, string, CertificateLoadingMode, CertificateFailurePolicy, CertificateLoadState, CertificateValidity, CertificateDetails, long, bool, HealthStatus?, DateTimeOffset?, DateTimeOffset?, DateTimeOffset?, DateTimeOffset?, DateTimeOffset?, DateTimeOffset?, string, string, string, IReadOnlyList&lt;string&gt;, IReadOnlyList&lt;CertificateAttempt&gt;, int, long, TimeSpan, TimeSpan, bool, bool, TimeSpan, TimeSpan, string, string, IReadOnlyList&lt;string&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reports observed local state. A null health value contributes no severity to readiness.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateStatus(string Name, string Source, CertificateLoadingMode LoadingMode, CertificateFailurePolicy FailurePolicy, CertificateLoadState LoadState, CertificateValidity Validity, CertificateDetails Details, long Generation, bool IsAvailable, HealthStatus? Health, DateTimeOffset? LastLoadedAt, DateTimeOffset? LastReplacedAt, DateTimeOffset? LastRecoveredAt, DateTimeOffset? LastAttemptAt, DateTimeOffset? NextCheckAt, DateTimeOffset? LastFailureAt, string LastFailure, string LastOutcome, string ErrorCode, IReadOnlyList&lt;string&gt; ValidationFailures, IReadOnlyList&lt;CertificateAttempt&gt; History, int ActiveLeases, long Acquisitions, TimeSpan WarnBeforeExpiration, TimeSpan CriticalBeforeExpiration, bool AutoReload, bool FailOnReloadError, TimeSpan ReloadInterval, TimeSpan LoadTimeout, string SecretName, string PasswordSecretName, IReadOnlyList&lt;string&gt; Consumers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>LoadingMode</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadingMode.html">CertificateLoadingMode</a></dt>
+    <dd></dd>
+    <dt><code>FailurePolicy</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateFailurePolicy.html">CertificateFailurePolicy</a></dt>
+    <dd></dd>
+    <dt><code>LoadState</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadState.html">CertificateLoadState</a></dt>
+    <dd></dd>
+    <dt><code>Validity</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateValidity.html">CertificateValidity</a></dt>
+    <dd></dd>
+    <dt><code>Details</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateDetails.html">CertificateDetails</a></dt>
+    <dd></dd>
+    <dt><code>Generation</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>IsAvailable</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Health</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+    <dt><code>LastLoadedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastReplacedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastRecoveredAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastAttemptAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>NextCheckAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastFailureAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastFailure</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>LastOutcome</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ErrorCode</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ValidationFailures</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>History</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateAttempt.html">CertificateAttempt</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>ActiveLeases</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>Acquisitions</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>WarnBeforeExpiration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>CriticalBeforeExpiration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>AutoReload</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>FailOnReloadError</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>ReloadInterval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>LoadTimeout</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>SecretName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>PasswordSecretName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Consumers</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateStatus__ctor_System_String_System_String_BridgingIT_DevKit_Common_CertificateLoadingMode_BridgingIT_DevKit_Common_CertificateFailurePolicy_BridgingIT_DevKit_Common_CertificateLoadState_BridgingIT_DevKit_Common_CertificateValidity_BridgingIT_DevKit_Common_CertificateDetails_System_Int64_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_Nullable_System_DateTimeOffset__System_String_System_String_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_CertificateAttempt__System_Int32_System_Int64_System_TimeSpan_System_TimeSpan_System_Boolean_System_Boolean_System_TimeSpan_System_TimeSpan_System_String_System_String_System_Collections_Generic_IReadOnlyList_System_String___examples">Examples</h4>
+  <pre><code class="lang-csharp">var expires = provider.GetStatus("listener").Value.ExpiresAt;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Acquisitions_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Acquisitions*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Acquisitions" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Acquisitions">
+    <span dir="auto">Acquisitions</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Acquisitions { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ActiveLeases_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ActiveLeases*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ActiveLeases" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ActiveLeases">
+    <span dir="auto">ActiveLeases</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ActiveLeases { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_AutoReload_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.AutoReload*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_AutoReload" data-uid="BridgingIT.DevKit.Common.CertificateStatus.AutoReload">
+    <span dir="auto">AutoReload</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AutoReload { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Consumers_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Consumers*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Consumers" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Consumers">
+    <span dir="auto">Consumers</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; Consumers { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_CriticalBeforeExpiration_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.CriticalBeforeExpiration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_CriticalBeforeExpiration" data-uid="BridgingIT.DevKit.Common.CertificateStatus.CriticalBeforeExpiration">
+    <span dir="auto">CriticalBeforeExpiration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan CriticalBeforeExpiration { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Details_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Details*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Details" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Details">
+    <span dir="auto">Details</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateDetails Details { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateDetails.html">CertificateDetails</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ErrorCode_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ErrorCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ErrorCode" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ErrorCode">
+    <span dir="auto">ErrorCode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ErrorCode { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ExpiresAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ExpiresAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ExpiresAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ExpiresAt">
+    <span dir="auto">ExpiresAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the observed UTC expiry, if known.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? ExpiresAt { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateStatus_ExpiresAt_examples">Examples</h4>
+  <pre><code class="lang-csharp">var end = status.ExpiresAt;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_FailOnReloadError_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.FailOnReloadError*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_FailOnReloadError" data-uid="BridgingIT.DevKit.Common.CertificateStatus.FailOnReloadError">
+    <span dir="auto">FailOnReloadError</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FailOnReloadError { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_FailurePolicy_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.FailurePolicy*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_FailurePolicy" data-uid="BridgingIT.DevKit.Common.CertificateStatus.FailurePolicy">
+    <span dir="auto">FailurePolicy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateFailurePolicy FailurePolicy { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateFailurePolicy.html">CertificateFailurePolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Generation_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Generation*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Generation" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Generation">
+    <span dir="auto">Generation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Generation { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">long</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_HasPrivateKey_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.HasPrivateKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_HasPrivateKey" data-uid="BridgingIT.DevKit.Common.CertificateStatus.HasPrivateKey">
+    <span dir="auto">HasPrivateKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether private material was observed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? HasPrivateKey { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateStatus_HasPrivateKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var canSign = status.HasPrivateKey == true;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Health_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Health*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Health" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Health">
+    <span dir="auto">Health</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HealthStatus? Health { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_History_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.History*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_History" data-uid="BridgingIT.DevKit.Common.CertificateStatus.History">
+    <span dir="auto">History</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CertificateAttempt&gt; History { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateAttempt.html">CertificateAttempt</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_IsAvailable_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.IsAvailable*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_IsAvailable" data-uid="BridgingIT.DevKit.Common.CertificateStatus.IsAvailable">
+    <span dir="auto">IsAvailable</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsAvailable { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastAttemptAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastAttemptAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastAttemptAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastAttemptAt">
+    <span dir="auto">LastAttemptAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastAttemptAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastFailure_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastFailure" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastFailure">
+    <span dir="auto">LastFailure</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LastFailure { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastFailureAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastFailureAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastFailureAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastFailureAt">
+    <span dir="auto">LastFailureAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastFailureAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastLoadedAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastLoadedAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastLoadedAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastLoadedAt">
+    <span dir="auto">LastLoadedAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastLoadedAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastOutcome_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastOutcome*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastOutcome" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastOutcome">
+    <span dir="auto">LastOutcome</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LastOutcome { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastRecoveredAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastRecoveredAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastRecoveredAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastRecoveredAt">
+    <span dir="auto">LastRecoveredAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastRecoveredAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LastReplacedAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastReplacedAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LastReplacedAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LastReplacedAt">
+    <span dir="auto">LastReplacedAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? LastReplacedAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LoadingMode_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadingMode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LoadingMode" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadingMode">
+    <span dir="auto">LoadingMode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateLoadingMode LoadingMode { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadingMode.html">CertificateLoadingMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LoadState_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadState*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LoadState" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadState">
+    <span dir="auto">LoadState</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateLoadState LoadState { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadState.html">CertificateLoadState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_LoadTimeout_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadTimeout*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_LoadTimeout" data-uid="BridgingIT.DevKit.Common.CertificateStatus.LoadTimeout">
+    <span dir="auto">LoadTimeout</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan LoadTimeout { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Name_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Name*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Name" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_NextCheckAt_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.NextCheckAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_NextCheckAt" data-uid="BridgingIT.DevKit.Common.CertificateStatus.NextCheckAt">
+    <span dir="auto">NextCheckAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? NextCheckAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_PasswordSecretName_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.PasswordSecretName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_PasswordSecretName" data-uid="BridgingIT.DevKit.Common.CertificateStatus.PasswordSecretName">
+    <span dir="auto">PasswordSecretName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PasswordSecretName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ReloadInterval_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ReloadInterval*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ReloadInterval" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ReloadInterval">
+    <span dir="auto">ReloadInterval</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan ReloadInterval { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_SecretName_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.SecretName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_SecretName" data-uid="BridgingIT.DevKit.Common.CertificateStatus.SecretName">
+    <span dir="auto">SecretName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SecretName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Source_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Source*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Source" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Source">
+    <span dir="auto">Source</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Source { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Thumbprint_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Thumbprint*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Thumbprint" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Thumbprint">
+    <span dir="auto">Thumbprint</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the public fingerprint, if known.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Thumbprint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_CertificateStatus_Thumbprint_examples">Examples</h4>
+  <pre><code class="lang-csharp">var id = status.Thumbprint;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ValidationFailures_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ValidationFailures*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ValidationFailures" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ValidationFailures">
+    <span dir="auto">ValidationFailures</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; ValidationFailures { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Validity_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Validity*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Validity" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Validity">
+    <span dir="auto">Validity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CertificateValidity Validity { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.CertificateValidity.html">CertificateValidity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_WarnBeforeExpiration_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.WarnBeforeExpiration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_WarnBeforeExpiration" data-uid="BridgingIT.DevKit.Common.CertificateStatus.WarnBeforeExpiration">
+    <span dir="auto">WarnBeforeExpiration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan WarnBeforeExpiration { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Deconstruct_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Deconstruct_System_String__System_String__BridgingIT_DevKit_Common_CertificateLoadingMode__BridgingIT_DevKit_Common_CertificateFailurePolicy__BridgingIT_DevKit_Common_CertificateLoadState__BridgingIT_DevKit_Common_CertificateValidity__BridgingIT_DevKit_Common_CertificateDetails__System_Int64__System_Boolean__System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_Nullable_System_DateTimeOffset___System_String__System_String__System_String__System_Collections_Generic_IReadOnlyList_System_String___System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_CertificateAttempt___System_Int32__System_Int64__System_TimeSpan__System_TimeSpan__System_Boolean__System_Boolean__System_TimeSpan__System_TimeSpan__System_String__System_String__System_Collections_Generic_IReadOnlyList_System_String___" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Deconstruct(System.String@,System.String@,BridgingIT.DevKit.Common.CertificateLoadingMode@,BridgingIT.DevKit.Common.CertificateFailurePolicy@,BridgingIT.DevKit.Common.CertificateLoadState@,BridgingIT.DevKit.Common.CertificateValidity@,BridgingIT.DevKit.Common.CertificateDetails@,System.Int64@,System.Boolean@,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.DateTimeOffset}@,System.String@,System.String@,System.String@,System.Collections.Generic.IReadOnlyList{System.String}@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.CertificateAttempt}@,System.Int32@,System.Int64@,System.TimeSpan@,System.TimeSpan@,System.Boolean@,System.Boolean@,System.TimeSpan@,System.TimeSpan@,System.String@,System.String@,System.Collections.Generic.IReadOnlyList{System.String}@)">
+    <span dir="auto">Deconstruct(out string, out string, out CertificateLoadingMode, out CertificateFailurePolicy, out CertificateLoadState, out CertificateValidity, out CertificateDetails, out long, out bool, out HealthStatus?, out DateTimeOffset?, out DateTimeOffset?, out DateTimeOffset?, out DateTimeOffset?, out DateTimeOffset?, out DateTimeOffset?, out string, out string, out string, out IReadOnlyList&lt;string&gt;, out IReadOnlyList&lt;CertificateAttempt&gt;, out int, out long, out TimeSpan, out TimeSpan, out bool, out bool, out TimeSpan, out TimeSpan, out string, out string, out IReadOnlyList&lt;string&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Name, out string Source, out CertificateLoadingMode LoadingMode, out CertificateFailurePolicy FailurePolicy, out CertificateLoadState LoadState, out CertificateValidity Validity, out CertificateDetails Details, out long Generation, out bool IsAvailable, out HealthStatus? Health, out DateTimeOffset? LastLoadedAt, out DateTimeOffset? LastReplacedAt, out DateTimeOffset? LastRecoveredAt, out DateTimeOffset? LastAttemptAt, out DateTimeOffset? NextCheckAt, out DateTimeOffset? LastFailureAt, out string LastFailure, out string LastOutcome, out string ErrorCode, out IReadOnlyList&lt;string&gt; ValidationFailures, out IReadOnlyList&lt;CertificateAttempt&gt; History, out int ActiveLeases, out long Acquisitions, out TimeSpan WarnBeforeExpiration, out TimeSpan CriticalBeforeExpiration, out bool AutoReload, out bool FailOnReloadError, out TimeSpan ReloadInterval, out TimeSpan LoadTimeout, out string SecretName, out string PasswordSecretName, out IReadOnlyList&lt;string&gt; Consumers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Source</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>LoadingMode</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadingMode.html">CertificateLoadingMode</a></dt>
+    <dd></dd>
+    <dt><code>FailurePolicy</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateFailurePolicy.html">CertificateFailurePolicy</a></dt>
+    <dd></dd>
+    <dt><code>LoadState</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateLoadState.html">CertificateLoadState</a></dt>
+    <dd></dd>
+    <dt><code>Validity</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateValidity.html">CertificateValidity</a></dt>
+    <dd></dd>
+    <dt><code>Details</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateDetails.html">CertificateDetails</a></dt>
+    <dd></dd>
+    <dt><code>Generation</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>IsAvailable</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Health</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+    <dt><code>LastLoadedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastReplacedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastRecoveredAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastAttemptAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>NextCheckAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastFailureAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>LastFailure</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>LastOutcome</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ErrorCode</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ValidationFailures</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>History</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.CertificateAttempt.html">CertificateAttempt</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>ActiveLeases</code> <span class="xref">int</span></dt>
+    <dd></dd>
+    <dt><code>Acquisitions</code> <span class="xref">long</span></dt>
+    <dd></dd>
+    <dt><code>WarnBeforeExpiration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>CriticalBeforeExpiration</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>AutoReload</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>FailOnReloadError</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>ReloadInterval</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>LoadTimeout</code> <span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+    <dt><code>SecretName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>PasswordSecretName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Consumers</code> <span class="xref">IReadOnlyList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Equals_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Equals_BridgingIT_DevKit_Common_CertificateStatus_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Equals(BridgingIT.DevKit.Common.CertificateStatus)">
+    <span dir="auto">Equals(CertificateStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(CertificateStatus? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_Equals_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_GetHashCode_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_GetHashCode" data-uid="BridgingIT.DevKit.Common.CertificateStatus.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_ToString_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_ToString" data-uid="BridgingIT.DevKit.Common.CertificateStatus.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_op_Equality_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_op_Equality_BridgingIT_DevKit_Common_CertificateStatus_BridgingIT_DevKit_Common_CertificateStatus_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.op_Equality(BridgingIT.DevKit.Common.CertificateStatus,BridgingIT.DevKit.Common.CertificateStatus)">
+    <span dir="auto">operator ==(CertificateStatus?, CertificateStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(CertificateStatus? left, CertificateStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_CertificateStatus_op_Inequality_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_CertificateStatus_op_Inequality_BridgingIT_DevKit_Common_CertificateStatus_BridgingIT_DevKit_Common_CertificateStatus_" data-uid="BridgingIT.DevKit.Common.CertificateStatus.op_Inequality(BridgingIT.DevKit.Common.CertificateStatus,BridgingIT.DevKit.Common.CertificateStatus)">
+    <span dir="auto">operator !=(CertificateStatus?, CertificateStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(CertificateStatus? left, CertificateStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.CertificateStatus.html">CertificateStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

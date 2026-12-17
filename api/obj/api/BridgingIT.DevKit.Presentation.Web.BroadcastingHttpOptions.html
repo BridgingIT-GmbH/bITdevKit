@@ -125,8 +125,7 @@
 
 
   <h2 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_examples">Examples</h2>
-  <pre><code class="lang-csharp">services.AddBroadcasting()
-    .WithHttpTransport(options =&gt; options.SharedSecret(configuration["Broadcasting:SharedSecret"]));</code></pre>
+  <pre><code class="lang-csharp">services.AddBroadcasting().WithHttpTransport(o =&gt; o.SharedSecretFromConfiguration(configuration));</code></pre>
 
 
 
@@ -192,24 +191,202 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_AdvertisedAddress_examples">Examples</h4>
+  <pre><code class="lang-csharp">var address = options.AdvertisedAddress;</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_AuthenticationType_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.AuthenticationType*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_AuthenticationType" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.AuthenticationType">
-    <span dir="auto">AuthenticationType</span>
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ApplicationId_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ApplicationId*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ApplicationId" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ApplicationId">
+    <span dir="auto">ApplicationId</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the selected HTTP authentication implementation type.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the only application authorized to publish with a bearer token.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Type AuthenticationType { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public string ApplicationId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ApplicationId_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.ApplicationId = "orders-service";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_Audience_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.Audience*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_Audience" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.Audience">
+    <span dir="auto">Audience</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the required bearer audience.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Audience { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_Audience_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.Audience = "orders-broadcast";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BearerScheme_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.BearerScheme*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BearerScheme" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.BearerScheme">
+    <span dir="auto">BearerScheme</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the host's named bearer authentication scheme for this route.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string BearerScheme { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_BearerScheme_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.BearerScheme = "PeerTokens";</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ClientCertificateValidator_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ClientCertificateValidator*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ClientCertificateValidator" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ClientCertificateValidator">
+    <span dir="auto">ClientCertificateValidator</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the independent validator for a required TLS client certificate.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;X509Certificate2, bool&gt; ClientCertificateValidator { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Func</span>&lt;<span class="xref">X509Certificate2</span>, <span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ClientCertificateValidator_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.ClientCertificateValidator = IsTrustedPeer;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_HasPolicyConflict_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.HasPolicyConflict*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_HasPolicyConflict" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.HasPolicyConflict">
+    <span dir="auto">HasPolicyConflict</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether incompatible receiver policies were selected for this transport.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasPolicyConflict { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_HasPolicyConflict_examples">Examples</h4>
+  <pre><code class="lang-csharp">var invalid = options.HasPolicyConflict;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ReceiverPolicyType_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ReceiverPolicyType*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ReceiverPolicyType" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.ReceiverPolicyType">
+    <span dir="auto">ReceiverPolicyType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the dedicated receiver policy, if explicitly selected.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type ReceiverPolicyType { get; }</code></pre>
   </div>
 
 
@@ -223,6 +400,9 @@
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ReceiverPolicyType_examples">Examples</h4>
+  <pre><code class="lang-csharp">var policyType = options.ReceiverPolicyType;</code></pre>
 
 
 
@@ -256,24 +436,132 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_ReceiverRoute_examples">Examples</h4>
+  <pre><code class="lang-csharp">var route = options.ReceiverRoute;</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecret_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecret*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecret" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecret">
-    <span dir="auto">SharedSecret</span>
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireAuthentication_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.RequireAuthentication*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireAuthentication" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.RequireAuthentication">
+    <span dir="auto">RequireAuthentication</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the exact configured shared secret, with null represented as empty.</p>
+  <div class="markdown level1 summary"><p>Gets or sets whether senders and receivers must authenticate.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string SharedSecret { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public bool RequireAuthentication { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireAuthentication_examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = new BroadcastingHttpOptions { RequireAuthentication = true };</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireHttps_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.RequireHttps*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireHttps" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.RequireHttps">
+    <span dir="auto">RequireHttps</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether both directions require HTTPS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RequireHttps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_RequireHttps_examples">Examples</h4>
+  <pre><code class="lang-csharp">var options = new BroadcastingHttpOptions { RequireHttps = true };</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretEnabled_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretEnabled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretEnabled" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretEnabled">
+    <span dir="auto">SharedSecretEnabled</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether both directions use the same shared secret source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SharedSecretEnabled { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretEnabled_examples">Examples</h4>
+  <pre><code class="lang-csharp">var usesSecret = options.SharedSecretEnabled;</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretKey_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretKey*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretKey" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretKey">
+    <span dir="auto">SharedSecretKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the logical Secrets key used by both directions, if configured.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SharedSecretKey { get; }</code></pre>
   </div>
 
 
@@ -288,24 +576,27 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">var key = options.SharedSecretKey;</code></pre>
 
 
 
 
 
-  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretEnabled_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretEnabled*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_SharedSecretEnabled" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.SharedSecretEnabled">
-    <span dir="auto">SharedSecretEnabled</span>
+  <a id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_TrustedOrigins_" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.TrustedOrigins*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_TrustedOrigins" data-uid="BridgingIT.DevKit.Presentation.Web.BroadcastingHttpOptions.TrustedOrigins">
+    <span dir="auto">TrustedOrigins</span>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets whether built-in shared-secret authentication is selected.</p>
+  <div class="markdown level1 summary"><p>Gets the independently trusted peer origins.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool SharedSecretEnabled { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ICollection&lt;string&gt; TrustedOrigins { get; }</code></pre>
   </div>
 
 
@@ -314,11 +605,14 @@
 
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
-    <dt><span class="xref">bool</span></dt>
+    <dt><span class="xref">ICollection</span>&lt;<span class="xref">string</span>&gt;</dt>
     <dd></dd>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_BroadcastingHttpOptions_TrustedOrigins_examples">Examples</h4>
+  <pre><code class="lang-csharp">options.TrustedOrigins.Add("https://orders.example");</code></pre>
 
 
 

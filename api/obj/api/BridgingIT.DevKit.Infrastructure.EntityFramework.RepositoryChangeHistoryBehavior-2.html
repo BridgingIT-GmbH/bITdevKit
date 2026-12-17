@@ -195,6 +195,9 @@
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_RepositoryChangeHistoryBehavior_2__ctor_Microsoft_Extensions_Logging_ILoggerFactory__1_BridgingIT_DevKit_Domain_Repositories_IGenericRepository__0__BridgingIT_DevKit_Domain_Model_ChangeHistoryOptions_BridgingIT_DevKit_Common_ICurrentUserAccessor_BridgingIT_DevKit_Common_ISerializer__examples">Examples</h4>
+  <pre><code class="lang-csharp">var behavior = new RepositoryChangeHistoryBehavior&lt;Customer, Store&gt;(logs, db, repository, options);</code></pre>
+
 
 
 
@@ -998,6 +1001,9 @@ or null if no entity with the given identifier is found.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_RepositoryChangeHistoryBehavior_2_InsertAsync__0_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await repository.InsertAsync(customer, ct);</code></pre>
+
 
 
 
@@ -1039,6 +1045,9 @@ or null if no entity with the given identifier is found.</p>
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_RepositoryChangeHistoryBehavior_2_InsertSetAsync_System_Collections_Generic_IEnumerable__0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await repository.InsertSetAsync(customers, ct);</code></pre>
 
 
 
@@ -1247,6 +1256,9 @@ entities.</p>
 
 
 
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_RepositoryChangeHistoryBehavior_2_UpdateAsync__0_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await repository.UpdateAsync(customer, ct);</code></pre>
+
 
 
 
@@ -1431,6 +1443,9 @@ action result.</p>
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_RepositoryChangeHistoryBehavior_2_UpsertAsync__0_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await repository.UpsertAsync(customer, ct);</code></pre>
 
 
 

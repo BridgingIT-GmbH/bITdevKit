@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ModuleRow | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ModuleRow | bITdevKit API Reference ">
+      
+      <meta name="description" content="Describes a selected module and the two directions of its registered dependencies.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow" class="text-break">
+    <span dir="auto">Class ModuleRow</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<span class="xref">Modules</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.html">Dashboard</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.html">Pages</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes a selected module and the two directions of its registered dependencies.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record ModuleRow</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ModuleRow</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_examples">Examples</h2>
+  <pre><code class="lang-csharp">var consumers = row.Consumed;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow__ctor_BridgingIT_DevKit_Common_IModule_System_String_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo__" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.#ctor(BridgingIT.DevKit.Common.IModule,System.String,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.ModuleContractInfo},System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.ModuleContractInfo})">
+    <span dir="auto">ModuleRow(IModule, string, IReadOnlyList&lt;ModuleContractInfo&gt;, IReadOnlyList&lt;ModuleContractInfo&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Describes a selected module and the two directions of its registered dependencies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModuleRow(IModule Module, string Registration, IReadOnlyList&lt;ModuleContractInfo&gt; Provided, IReadOnlyList&lt;ModuleContractInfo&gt; Consumed)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Module</code> <a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd></dd>
+    <dt><code>Registration</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Provided</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Consumed</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow__ctor_BridgingIT_DevKit_Common_IModule_System_String_System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo___examples">Examples</h4>
+  <pre><code class="lang-csharp">var consumers = row.Consumed;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Consumed_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Consumed*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Consumed" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Consumed">
+    <span dir="auto">Consumed</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ModuleContractInfo&gt; Consumed { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Module_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Module*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Module" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Module">
+    <span dir="auto">Module</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IModule Module { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Provided_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Provided*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Provided" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Provided">
+    <span dir="auto">Provided</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ModuleContractInfo&gt; Provided { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Registration_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Registration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Registration" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Registration">
+    <span dir="auto">Registration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Registration { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Deconstruct_BridgingIT_DevKit_Common_IModule__System_String__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo___System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Common_ModuleContractInfo___" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Deconstruct(BridgingIT.DevKit.Common.IModule@,System.String@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.ModuleContractInfo}@,System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Common.ModuleContractInfo}@)">
+    <span dir="auto">Deconstruct(out IModule, out string, out IReadOnlyList&lt;ModuleContractInfo&gt;, out IReadOnlyList&lt;ModuleContractInfo&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out IModule Module, out string Registration, out IReadOnlyList&lt;ModuleContractInfo&gt; Provided, out IReadOnlyList&lt;ModuleContractInfo&gt; Consumed)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Module</code> <a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd></dd>
+    <dt><code>Registration</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Provided</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>Consumed</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Equals_BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Equals(BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow)">
+    <span dir="auto">Equals(ModuleRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(ModuleRow? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.html">ModuleRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_op_Equality_BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.op_Equality(BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow,BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow)">
+    <span dir="auto">operator ==(ModuleRow?, ModuleRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(ModuleRow? left, ModuleRow? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.html">ModuleRow</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.html">ModuleRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_op_Inequality_BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_BridgingIT_DevKit_Presentation_Web_Modules_Dashboard_Pages_ModuleRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.op_Inequality(BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow,BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow)">
+    <span dir="auto">operator !=(ModuleRow?, ModuleRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(ModuleRow? left, ModuleRow? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.html">ModuleRow</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Modules.Dashboard.Pages.ModuleRow.html">ModuleRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

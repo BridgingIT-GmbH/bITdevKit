@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExternalApiStatus | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExternalApiStatus | bITdevKit API Reference ">
+      
+      <meta name="description" content="Describes the endpoint observation separately from local credential failures and its contribution to readiness.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.ExternalApiStatus">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_ExternalApiStatus" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus" class="text-break">
+    <span dir="auto">Class ExternalApiStatus</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes the endpoint observation separately from local credential failures and its contribution to readiness.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record ExternalApiStatus</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ExternalApiStatus</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_ExternalApiStatus_examples">Examples</h2>
+  <pre><code class="lang-csharp">var time = checks.GetStatus("shipping").Value.TestedAt;</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus__ctor_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus__ctor_System_String_System_String_System_Boolean_System_Boolean_System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_Int32__System_Nullable_System_TimeSpan__System_String_System_Boolean_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__System_String_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.#ctor(System.String,System.String,System.Boolean,System.Boolean,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.Int32},System.Nullable{System.TimeSpan},System.String,System.Boolean,System.Boolean,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus},System.String)">
+    <span dir="auto">ExternalApiStatus(string, string, bool, bool, string, DateTimeOffset?, int?, TimeSpan?, string, bool, bool, HealthStatus?, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Describes the endpoint observation separately from local credential failures and its contribution to readiness.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExternalApiStatus(string Name, string State, bool Enabled, bool Scheduled, string Readiness, DateTimeOffset? TestedAt = null, int? StatusCode = null, TimeSpan? Duration = null, string BlockedReason = null, bool IsStale = false, bool AllowAnonymous = false, HealthStatus? ReadinessContribution = null, string FailureReason = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>State</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Scheduled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Readiness</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>TestedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>StatusCode</code> <span class="xref">int</span>?</dt>
+    <dd></dd>
+    <dt><code>Duration</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+    <dt><code>BlockedReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>IsStale</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>AllowAnonymous</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>ReadinessContribution</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+    <dt><code>FailureReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ExternalApiStatus__ctor_System_String_System_String_System_Boolean_System_Boolean_System_String_System_Nullable_System_DateTimeOffset__System_Nullable_System_Int32__System_Nullable_System_TimeSpan__System_String_System_Boolean_System_Boolean_System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus__System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">var time = checks.GetStatus("shipping").Value.TestedAt;</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_AllowAnonymous_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.AllowAnonymous*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_AllowAnonymous" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.AllowAnonymous">
+    <span dir="auto">AllowAnonymous</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowAnonymous { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_BlockedReason_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.BlockedReason*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_BlockedReason" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.BlockedReason">
+    <span dir="auto">BlockedReason</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string BlockedReason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Duration_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Duration*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Duration" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Duration">
+    <span dir="auto">Duration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan? Duration { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Enabled_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Enabled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Enabled" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Enabled">
+    <span dir="auto">Enabled</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Enabled { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_FailureReason_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.FailureReason*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_FailureReason" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.FailureReason">
+    <span dir="auto">FailureReason</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FailureReason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_IsStale_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.IsStale*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_IsStale" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.IsStale">
+    <span dir="auto">IsStale</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsStale { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Name_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Name*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Name" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Readiness_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Readiness*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Readiness" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Readiness">
+    <span dir="auto">Readiness</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Readiness { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_ReadinessContribution_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.ReadinessContribution*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_ReadinessContribution" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.ReadinessContribution">
+    <span dir="auto">ReadinessContribution</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HealthStatus? ReadinessContribution { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Scheduled_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Scheduled*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Scheduled" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Scheduled">
+    <span dir="auto">Scheduled</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Scheduled { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_State_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.State*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_State" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.State">
+    <span dir="auto">State</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string State { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_StatusCode_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.StatusCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_StatusCode" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.StatusCode">
+    <span dir="auto">StatusCode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? StatusCode { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_TestedAt_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.TestedAt*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_TestedAt" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.TestedAt">
+    <span dir="auto">TestedAt</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTimeOffset? TestedAt { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Deconstruct_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Deconstruct_System_String__System_String__System_Boolean__System_Boolean__System_String__System_Nullable_System_DateTimeOffset___System_Nullable_System_Int32___System_Nullable_System_TimeSpan___System_String__System_Boolean__System_Boolean__System_Nullable_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus___System_String__" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Deconstruct(System.String@,System.String@,System.Boolean@,System.Boolean@,System.String@,System.Nullable{System.DateTimeOffset}@,System.Nullable{System.Int32}@,System.Nullable{System.TimeSpan}@,System.String@,System.Boolean@,System.Boolean@,System.Nullable{Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus}@,System.String@)">
+    <span dir="auto">Deconstruct(out string, out string, out bool, out bool, out string, out DateTimeOffset?, out int?, out TimeSpan?, out string, out bool, out bool, out HealthStatus?, out string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Name, out string State, out bool Enabled, out bool Scheduled, out string Readiness, out DateTimeOffset? TestedAt, out int? StatusCode, out TimeSpan? Duration, out string BlockedReason, out bool IsStale, out bool AllowAnonymous, out HealthStatus? ReadinessContribution, out string FailureReason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>Name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>State</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Enabled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Scheduled</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>Readiness</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>TestedAt</code> <span class="xref">DateTimeOffset</span>?</dt>
+    <dd></dd>
+    <dt><code>StatusCode</code> <span class="xref">int</span>?</dt>
+    <dd></dd>
+    <dt><code>Duration</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd></dd>
+    <dt><code>BlockedReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>IsStale</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>AllowAnonymous</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+    <dt><code>ReadinessContribution</code> <span class="xref">HealthStatus</span>?</dt>
+    <dd></dd>
+    <dt><code>FailureReason</code> <span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Equals_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Equals_BridgingIT_DevKit_Common_ExternalApiStatus_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Equals(BridgingIT.DevKit.Common.ExternalApiStatus)">
+    <span dir="auto">Equals(ExternalApiStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(ExternalApiStatus? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_Equals_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_Equals_System_Object_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_GetHashCode_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_GetHashCode" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_ToString_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_ToString" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_op_Equality_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_op_Equality_BridgingIT_DevKit_Common_ExternalApiStatus_BridgingIT_DevKit_Common_ExternalApiStatus_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.op_Equality(BridgingIT.DevKit.Common.ExternalApiStatus,BridgingIT.DevKit.Common.ExternalApiStatus)">
+    <span dir="auto">operator ==(ExternalApiStatus?, ExternalApiStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(ExternalApiStatus? left, ExternalApiStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ExternalApiStatus_op_Inequality_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ExternalApiStatus_op_Inequality_BridgingIT_DevKit_Common_ExternalApiStatus_BridgingIT_DevKit_Common_ExternalApiStatus_" data-uid="BridgingIT.DevKit.Common.ExternalApiStatus.op_Inequality(BridgingIT.DevKit.Common.ExternalApiStatus,BridgingIT.DevKit.Common.ExternalApiStatus)">
+    <span dir="auto">operator !=(ExternalApiStatus?, ExternalApiStatus?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(ExternalApiStatus? left, ExternalApiStatus? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Common.ExternalApiStatus.html">ExternalApiStatus</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

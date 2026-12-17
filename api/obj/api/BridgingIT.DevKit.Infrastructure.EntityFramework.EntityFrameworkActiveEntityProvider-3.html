@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt; : IActiveEntityEntityProvider&lt;TEntity, TId&gt;, IActiveEntityBulkInsertProvider&lt;TEntity&gt; where TEntity : class, IEntity where TContext : DbContext</code></pre>
+    <pre><code class="lang-csharp hljs">public class EntityFrameworkActiveEntityProvider&lt;TEntity, TId, TContext&gt; : IActiveEntityEntityProvider&lt;TEntity, TId&gt;, IActiveEntityBulkInsertProvider&lt;TEntity&gt;, IActiveEntityTransactionalUpdateSetProvider&lt;TEntity&gt; where TEntity : class, IEntity where TContext : DbContext</code></pre>
   </div>
 
 
@@ -136,6 +136,7 @@
     <dd>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityEntityProvider-2.html">IActiveEntityEntityProvider</a>&lt;TEntity, TId&gt;</div>
       <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityBulkInsertProvider-1.html">IActiveEntityBulkInsertProvider</a>&lt;TEntity&gt;</div>
+      <div><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityTransactionalUpdateSetProvider-1.html">IActiveEntityTransactionalUpdateSetProvider</a>&lt;TEntity&gt;</div>
     </dd>
   </dl>
 
@@ -2343,6 +2344,56 @@ if (result.IsSuccess) { Console.WriteLine("Customer updated"); }</code></pre>
         .Set(u =&gt; u.IsActive, false)
         .Set(u =&gt; u.Status, "Inactive"));
 if (result.IsSuccess) { Console.WriteLine($"Updated {result.Value} users"); }</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Action_BridgingIT_DevKit_Domain_Repositories_IEntityUpdateSet__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Domain_IActiveEntityTransactionalBehavior__0___System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.EntityFrameworkActiveEntityProvider`3.UpdateSetAsync(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Domain.ISpecification{`0}},System.Action{BridgingIT.DevKit.Domain.Repositories.IEntityUpdateSet{`0}},BridgingIT.DevKit.Domain.Repositories.IFindOptions{`0},System.Collections.Generic.IReadOnlyList{BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior{`0}},System.Threading.CancellationToken)">
+    <span dir="auto">UpdateSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt;, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt;, IFindOptions&lt;TEntity&gt;, IReadOnlyList&lt;IActiveEntityTransactionalBehavior&lt;TEntity&gt;&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the filtered update and its behavior writes in one transaction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;long&gt;&gt; UpdateSetAsync(IEnumerable&lt;ISpecification&lt;TEntity&gt;&gt; specifications, Action&lt;IEntityUpdateSet&lt;TEntity&gt;&gt; set, IFindOptions&lt;TEntity&gt; options, IReadOnlyList&lt;IActiveEntityTransactionalBehavior&lt;TEntity&gt;&gt; behaviors, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>specifications</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.ISpecification-1.html">ISpecification</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>set</code> <span class="xref">Action</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IEntityUpdateSet-1.html">IEntityUpdateSet</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Domain.Repositories.IFindOptions-1.html">IFindOptions</a>&lt;TEntity&gt;</dt>
+    <dd></dd>
+    <dt><code>behaviors</code> <span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityTransactionalBehavior-1.html">IActiveEntityTransactionalBehavior</a>&lt;TEntity&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.Result-1.html">Result</a>&lt;<span class="xref">long</span>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_EntityFrameworkActiveEntityProvider_3_UpdateSetAsync_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Domain_ISpecification__0___System_Action_BridgingIT_DevKit_Domain_Repositories_IEntityUpdateSet__0___BridgingIT_DevKit_Domain_Repositories_IFindOptions__0__System_Collections_Generic_IReadOnlyList_BridgingIT_DevKit_Domain_IActiveEntityTransactionalBehavior__0___System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await provider.UpdateSetAsync([filter], set, options, behaviors, ct);</code></pre>
+
+  <pre><code class="lang-csharp">await provider.UpdateSetAsync(specs, set, options, behaviors, ct);</code></pre>
 
 
 

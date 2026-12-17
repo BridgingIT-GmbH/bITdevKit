@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class HistoryClearConsoleCommand | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents history clear console command.">
+      <meta name="description" content="Removes saved commands from the host&#39;s shared history.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -100,7 +100,7 @@
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents history clear console command.</p>
+  <div class="markdown summary"><p>Removes saved commands from the host's shared history.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -154,6 +154,9 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Presentation_HistoryClearConsoleCommand_examples">Examples</h2>
+  <pre><code class="lang-csharp">history clear</code></pre>
+
 
 
 
@@ -182,6 +185,9 @@
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_HistoryClearConsoleCommand__ctor_examples">Examples</h4>
+  <pre><code class="lang-csharp">var command = new HistoryClearConsoleCommand();</code></pre>
 
 
 
@@ -263,12 +269,12 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the keep last.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the number of recent entries to preserve. The default clears all history.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[ConsoleCommandOption(&quot;keep-last&quot;, Alias = &quot;k&quot;, Description = &quot;Keep last N entries&quot;, Default = 10)]
+    <pre><code class="lang-csharp hljs">[ConsoleCommandOption(&quot;keep-last&quot;, Alias = &quot;k&quot;, Description = &quot;Keep last N entries&quot;, Default = 0)]
 public int KeepLast { get; set; }</code></pre>
   </div>
 
@@ -283,6 +289,9 @@ public int KeepLast { get; set; }</code></pre>
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_HistoryClearConsoleCommand_KeepLast_examples">Examples</h4>
+  <pre><code class="lang-csharp">history clear --keep-last 5</code></pre>
 
 
 
@@ -328,6 +337,9 @@ public int KeepLast { get; set; }</code></pre>
 
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_HistoryClearConsoleCommand_ExecuteAsync_Spectre_Console_IAnsiConsole_System_IServiceProvider_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await command.ExecuteAsync(console, services);</code></pre>
 
 
 

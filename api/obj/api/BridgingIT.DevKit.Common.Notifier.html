@@ -202,7 +202,8 @@ through <a class="xref" href="BridgingIT.DevKit.Common.Notifier.html#BridgingIT_
     <dd><p>The list of registered behavior types.</p>
 </dd>
     <dt><code>notificationHandlerCount</code> <span class="xref">Func</span>&lt;<span class="xref">Type</span>, <span class="xref">int</span>&gt;</dt>
-    <dd></dd>
+    <dd><p>Optional handler count by notification type for detached execution with the default handler provider.</p>
+</dd>
   </dl>
 
 
@@ -260,6 +261,56 @@ through <a class="xref" href="BridgingIT.DevKit.Common.Notifier.html#BridgingIT_
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_Notifier_PublishAfterCommitAsync_" data-uid="BridgingIT.DevKit.Common.Notifier.PublishAfterCommitAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_Notifier_PublishAfterCommitAsync__1___0_BridgingIT_DevKit_Common_PublishOptions_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Common.Notifier.PublishAfterCommitAsync``1(``0,BridgingIT.DevKit.Common.PublishOptions,System.Threading.CancellationToken)">
+    <span dir="auto">PublishAfterCommitAsync&lt;TNotification&gt;(TNotification, PublishOptions, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Schedules publication after the current supported Requester transaction commits.
+Success confirms scheduling only. Without a supported transaction the operation fails.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; PublishAfterCommitAsync&lt;TNotification&gt;(TNotification notification, PublishOptions options = null, CancellationToken cancellationToken = default) where TNotification : class, INotification</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>notification</code> <span class="xref">TNotification</span></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.PublishOptions.html">PublishOptions</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IResult.html">IResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TNotification</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Notifier_PublishAfterCommitAsync__1___0_BridgingIT_DevKit_Common_PublishOptions_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var scheduled = await notifier.PublishAfterCommitAsync(changed, cancellationToken: token);</code></pre>
 
 
 

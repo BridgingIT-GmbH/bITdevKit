@@ -192,6 +192,41 @@ services.AddSingleton(registry);</code></pre>
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Common_ModuleRegistry_Contracts_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Contracts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_Contracts" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Contracts">
+    <span dir="auto">Contracts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets public contracts and known direct consumers registered in this host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ModuleContractInfo&gt; Contracts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_Contracts_examples">Examples</h4>
+  <pre><code class="lang-csharp">var providers = registry.Contracts.Select(c =&gt; c.Provider).Distinct();</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_ModuleRegistry_Modules_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Modules*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_Modules" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Modules">
@@ -264,6 +299,51 @@ services.AddSingleton(registry);</code></pre>
 
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ModuleRegistry_CreateHostRegistry_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.CreateHostRegistry*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_CreateHostRegistry_Microsoft_Extensions_DependencyInjection_IServiceCollection_System_IServiceProvider_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.CreateHostRegistry(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.IServiceProvider)">
+    <span dir="auto">CreateHostRegistry(IServiceCollection, IServiceProvider)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the registered modules and contracts for one host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModuleRegistry CreateHostRegistry(IServiceCollection services, IServiceProvider provider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <span class="xref">IServiceCollection</span></dt>
+    <dd><p>The service collection whose registrations identify direct consumers.</p>
+</dd>
+    <dt><code>provider</code> <span class="xref">IServiceProvider</span></dt>
+    <dd><p>The host provider that resolves module accessors when contracts are first read.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.ModuleRegistry.html">ModuleRegistry</a></dt>
+    <dd><p>A separate registry that computes and caches the host's contract consumers on first access.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_CreateHostRegistry_Microsoft_Extensions_DependencyInjection_IServiceCollection_System_IServiceProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var hostRegistry = registry.CreateHostRegistry(services, provider);</code></pre>
 
 
 
@@ -381,6 +461,103 @@ services.AddSingleton(registry);</code></pre>
 
 
 
+  <a id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterContracts_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RegisterContracts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterContracts_Microsoft_Extensions_DependencyInjection_IServiceCollection_BridgingIT_DevKit_Common_IModule_System_Type_System_Type_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RegisterContracts(Microsoft.Extensions.DependencyInjection.IServiceCollection,BridgingIT.DevKit.Common.IModule,System.Type,System.Type)">
+    <span dir="auto">RegisterContracts(IServiceCollection, IModule, Type, Type)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records a module's public contracts and registers its Pull implementations as scoped services.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterContracts(IServiceCollection services, IModule module, Type contractsMarker, Type applicationMarker)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <span class="xref">IServiceCollection</span></dt>
+    <dd><p>The service collection to receive the Pull registrations.</p>
+</dd>
+    <dt><code>module</code> <a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd><p>The selected module instance, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> to use the module currently registering services.</p>
+</dd>
+    <dt><code>contractsMarker</code> <span class="xref">Type</span></dt>
+    <dd><p>A type in the assembly that defines the public contracts.</p>
+</dd>
+    <dt><code>applicationMarker</code> <span class="xref">Type</span></dt>
+    <dd><p>A type in the assembly that implements the Pull interfaces.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterContracts_Microsoft_Extensions_DependencyInjection_IServiceCollection_BridgingIT_DevKit_Common_IModule_System_Type_System_Type__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RegisterContracts(services, customerModule, typeof(ICustomerContract), typeof(CustomerContract));</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterContracts_Microsoft_Extensions_DependencyInjection_IServiceCollection_BridgingIT_DevKit_Common_IModule_System_Type_System_Type__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Repeating the same registration has no effect. Configure Notifier handlers and broker subscriptions separately.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>The owner is missing or unregistered, a Pull interface lacks a unique implementation,
+or an existing contract has a different owner or implementation.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterServices_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RegisterServices*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterServices_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_ModuleBuilderContext_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RegisterServices(BridgingIT.DevKit.Common.IModule,Microsoft.Extensions.DependencyInjection.ModuleBuilderContext)">
+    <span dir="auto">RegisterServices(IModule, ModuleBuilderContext)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs a module's registration callback with that module as the default contract owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterServices(IModule module, ModuleBuilderContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd><p>The selected module whose services should be registered.</p>
+</dd>
+    <dt><code>context</code> <span class="xref">ModuleBuilderContext</span></dt>
+    <dd><p>The service collection, configuration and hosting environment supplied to the callback.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterServices_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_ModuleBuilderContext__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RegisterServices(customerModule, context);</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RegisterServices_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_ModuleBuilderContext__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The previous owner is restored when the callback returns or throws.</p>
+</div>
+
+
+
+
   <a id="BridgingIT_DevKit_Common_ModuleRegistry_Remove_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Remove*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_Remove_BridgingIT_DevKit_Common_IModule_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.Remove(BridgingIT.DevKit.Common.IModule)">
@@ -410,6 +587,48 @@ services.AddSingleton(registry);</code></pre>
 
 
 
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_ModuleRegistry_RemoveContracts_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RemoveContracts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_ModuleRegistry_RemoveContracts_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_IServiceCollection_" data-uid="BridgingIT.DevKit.Common.ModuleRegistry.RemoveContracts(BridgingIT.DevKit.Common.IModule,Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+    <span dir="auto">RemoveContracts(IModule, IServiceCollection)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes the contracts owned by a module and the scoped registrations added for its Pull interfaces.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveContracts(IModule module, IServiceCollection services)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>module</code> <a class="xref" href="BridgingIT.DevKit.Common.IModule.html">IModule</a></dt>
+    <dd><p>The same module instance that provided the contracts.</p>
+</dd>
+    <dt><code>services</code> <span class="xref">IServiceCollection</span></dt>
+    <dd><p>The service collection used for contract registration.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RemoveContracts_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_IServiceCollection__examples">Examples</h4>
+  <pre><code class="lang-csharp">registry.RemoveContracts(customerModule, services);</code></pre>
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_ModuleRegistry_RemoveContracts_BridgingIT_DevKit_Common_IModule_Microsoft_Extensions_DependencyInjection_IServiceCollection__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The module, notification handlers, message subscriptions and queue subscriptions remain registered.</p>
+</div>
 
 
 

@@ -136,8 +136,8 @@
 
   <a id="BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__ctor_BridgingIT_DevKit_Application_Notifications_NotificationTypeRegistry_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.#ctor(BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings})">
-    <span dir="auto">NotificationConfigurationWarnings(NotificationTypeRegistry, ILogger&lt;NotificationConfigurationWarnings&gt;)</span>
+  <h3 id="BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__ctor_BridgingIT_DevKit_Application_Notifications_NotificationTypeRegistry_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__BridgingIT_DevKit_Application_Notifications_SmtpAuthenticationState_" data-uid="BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.#ctor(BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry,Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings},BridgingIT.DevKit.Application.Notifications.SmtpAuthenticationState)">
+    <span dir="auto">NotificationConfigurationWarnings(NotificationTypeRegistry, ILogger&lt;NotificationConfigurationWarnings&gt;, SmtpAuthenticationState)</span>
   
   </h3>
 
@@ -146,7 +146,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public NotificationConfigurationWarnings(NotificationTypeRegistry registry, ILogger&lt;NotificationConfigurationWarnings&gt; logger)</code></pre>
+    <pre><code class="lang-csharp hljs">public NotificationConfigurationWarnings(NotificationTypeRegistry registry, ILogger&lt;NotificationConfigurationWarnings&gt; logger, SmtpAuthenticationState smtp = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -154,6 +154,8 @@
     <dt><code>registry</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationTypeRegistry.html">NotificationTypeRegistry</a></dt>
     <dd></dd>
     <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Notifications.NotificationConfigurationWarnings.html">NotificationConfigurationWarnings</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>smtp</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpAuthenticationState.html">SmtpAuthenticationState</a></dt>
     <dd></dd>
   </dl>
 
@@ -163,7 +165,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__ctor_BridgingIT_DevKit_Application_Notifications_NotificationTypeRegistry_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings___examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__ctor_BridgingIT_DevKit_Application_Notifications_NotificationTypeRegistry_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Application_Notifications_NotificationConfigurationWarnings__BridgingIT_DevKit_Application_Notifications_SmtpAuthenticationState__examples">Examples</h4>
   <pre><code class="lang-csharp">services.AddHostedService&lt;NotificationConfigurationWarnings&gt;();</code></pre>
 
 

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ActiveEntityConfiguratorExtensions | bITdevKit API Reference ">
       
-      <meta name="description" content="Represents active entity configurator extensions.">
+      <meta name="description" content="Registers EF Core behaviors for Active Entities.">
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -100,7 +100,7 @@
   <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Infrastructure.EntityFramework.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents active entity configurator extensions.</p>
+  <div class="markdown summary"><p>Registers EF Core behaviors for Active Entities.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -124,11 +124,108 @@
 
 
 
+  <h2 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_examples">Examples</h2>
+  <pre><code class="lang-csharp">configuration.For&lt;Order, int&gt;().UseEntityFrameworkProvider&lt;Store&gt;().AddChangeHistoryBehavior&lt;Store&gt;();</code></pre>
+
 
 
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.AddChangeHistoryBehavior*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior__1_BridgingIT_DevKit_Domain_IActiveEntityConfigurator_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.AddChangeHistoryBehavior``1(BridgingIT.DevKit.Domain.IActiveEntityConfigurator)">
+    <span dir="auto">AddChangeHistoryBehavior&lt;TContext&gt;(IActiveEntityConfigurator)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures ActiveEntity writes and enables restore through the same provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IActiveEntityConfigurator AddChangeHistoryBehavior&lt;TContext&gt;(this IActiveEntityConfigurator configurator) where TContext : DbContext</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configurator</code> <a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityConfigurator.html">IActiveEntityConfigurator</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.IActiveEntityConfigurator.html">IActiveEntityConfigurator</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TContext</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior__1_BridgingIT_DevKit_Domain_IActiveEntityConfigurator__examples">Examples</h4>
+  <pre><code class="lang-csharp">configuration.For&lt;Order, int&gt;().UseEntityFrameworkProvider&lt;Store&gt;().AddChangeHistoryBehavior&lt;Store&gt;();</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.AddChangeHistoryBehavior*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior__3_BridgingIT_DevKit_Domain_ActiveEntityConfigurator___0___1__" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.AddChangeHistoryBehavior``3(BridgingIT.DevKit.Domain.ActiveEntityConfigurator{``0,``1})">
+    <span dir="auto">AddChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;(ActiveEntityConfigurator&lt;TEntity, TId&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers change history for a typed EF ActiveEntity configuration.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ActiveEntityConfigurator&lt;TEntity, TId&gt; AddChangeHistoryBehavior&lt;TEntity, TId, TContext&gt;(this ActiveEntityConfigurator&lt;TEntity, TId&gt; configurator) where TEntity : ActiveEntity&lt;TEntity, TId&gt; where TContext : DbContext</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configurator</code> <a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.html">ActiveEntityConfigurator</a>&lt;TEntity, TId&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Domain.ActiveEntityConfigurator-2.html">ActiveEntityConfigurator</a>&lt;TEntity, TId&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEntity</code></dt>
+    <dd></dd>
+    <dt><code>TId</code></dt>
+    <dd></dd>
+    <dt><code>TContext</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddChangeHistoryBehavior__3_BridgingIT_DevKit_Domain_ActiveEntityConfigurator___0___1___examples">Examples</h4>
+  <pre><code class="lang-csharp">configuration.For&lt;Order, int&gt;().AddChangeHistoryBehavior&lt;Order, int, Store&gt;();</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Infrastructure_EntityFramework_ActiveEntityConfiguratorExtensions_AddDomainEventOutboxPublishingBehavior_" data-uid="BridgingIT.DevKit.Infrastructure.EntityFramework.ActiveEntityConfiguratorExtensions.AddDomainEventOutboxPublishingBehavior*" data-overload></a>

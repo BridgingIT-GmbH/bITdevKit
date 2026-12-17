@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class QueueingRegistrationStore</code></pre>
+    <pre><code class="lang-csharp hljs">public class QueueingRegistrationStore : IQueueSubscriptionSource</code></pre>
   </div>
 
 
@@ -119,10 +119,19 @@
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="BridgingIT.DevKit.Common.IQueueSubscriptionSource.html">IQueueSubscriptionSource</a></div>
+    </dd>
+  </dl>
 
 
 
 
+
+  <h2 id="BridgingIT_DevKit_Application_Queueing_QueueingRegistrationStore_examples">Examples</h2>
+  <pre><code class="lang-csharp">var subscriptions = services.AddQueueing().RegistrationStore.Subscriptions;</code></pre>
 
 
 

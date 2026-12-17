@@ -314,7 +314,7 @@ Useful for conditional startup logic, diagnostics and environment-specific confi
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.HistoryClearConsoleCommand.html">HistoryClearConsoleCommand</a></dt>
-      <dd><p>Represents history clear console command.</p>
+      <dd><p>Removes saved commands from the host's shared history.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -768,6 +768,100 @@ Useful for conditional startup logic, diagnostics and environment-specific confi
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsConsoleCommand.html">SecretsConsoleCommand</a></dt>
+      <dd><p>Runs a Secrets command and limits failures to safe messages.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsConsoleCommand.CommandFailure.html">SecretsConsoleCommand.CommandFailure</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsDeleteConsoleCommand.html">SecretsDeleteConsoleCommand</a></dt>
+      <dd><p>Deletes a name only after explicit confirmation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsDisableConsoleCommand.html">SecretsDisableConsoleCommand</a></dt>
+      <dd><p>Disables the current version without deleting it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsEnableConsoleCommand.html">SecretsEnableConsoleCommand</a></dt>
+      <dd><p>Enables the current version without extending its expiry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsEncryptionConsoleCommand.html">SecretsEncryptionConsoleCommand</a></dt>
+      <dd><p>Counts retained plaintext and encrypted versions by key identifier.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsGenerateKeyConsoleCommand.html">SecretsGenerateKeyConsoleCommand</a></dt>
+      <dd><p>Creates a new file containing one configuration-ready master key without changing the configured provider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsHealthConsoleCommand.html">SecretsHealthConsoleCommand</a></dt>
+      <dd><p>Checks only the configured provider using the host's Secrets readiness check.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsInfoConsoleCommand.html">SecretsInfoConsoleCommand</a></dt>
+      <dd><p>Reads metadata only.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsInvalidateConsoleCommand.html">SecretsInvalidateConsoleCommand</a></dt>
+      <dd><p>Removes one cached value on the current host.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsListConsoleCommand.html">SecretsListConsoleCommand</a></dt>
+      <dd><p>Lists current or recoverable deleted keys without reading their values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsNamedConsoleCommand.html">SecretsNamedConsoleCommand</a></dt>
+      <dd><p>Executes a single-key action through the host's Secrets service.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsPageConsoleCommand.html">SecretsPageConsoleCommand</a></dt>
+      <dd><p>Shows one metadata page and the continuation for the same query.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsRecoverConsoleCommand.html">SecretsRecoverConsoleCommand</a></dt>
+      <dd><p>Recovers a deleted key within its recovery period.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsRefreshConsoleCommand.html">SecretsRefreshConsoleCommand</a></dt>
+      <dd><p>Refreshes one cached value and displays only its metadata.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsRestoreConsoleCommand.html">SecretsRestoreConsoleCommand</a></dt>
+      <dd><p>Copies a retained version into a new current version.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsSetConsoleCommand.html">SecretsSetConsoleCommand</a></dt>
+      <dd><p>Prompts separately for a sensitive text value and checks for concurrent edits.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsStatusConsoleCommand.html">SecretsStatusConsoleCommand</a></dt>
+      <dd><p>Shows the configured provider and the most recent availability check without accessing the store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SecretsVersionsConsoleCommand.html">SecretsVersionsConsoleCommand</a></dt>
+      <dd><p>Lists retained versions of one secret.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.SerilogDevKitApplicationBuilderExtensions.html">SerilogDevKitApplicationBuilderExtensions</a></dt>
       <dd><p>Provides DevKit logging starter extensions for generic host application builders.</p>
 </dd>
@@ -843,6 +937,11 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.IRequestProfilingSamplingStrategy.html">IRequestProfilingSamplingStrategy</a></dt>
       <dd><p>Provides thread-safe, synchronous, bounded request-entry sampling without I/O.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.ISecretsConsoleClient.html">ISecretsConsoleClient</a></dt>
+      <dd><p>Supplies authorization and private input and download channels for a browser console invocation.</p>
 </dd>
     </dl>
     <h3 id="enums">

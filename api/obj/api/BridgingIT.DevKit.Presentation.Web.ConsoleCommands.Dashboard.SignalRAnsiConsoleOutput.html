@@ -105,7 +105,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SignalRAnsiConsoleOutput : IAnsiConsoleOutput</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SignalRAnsiConsoleOutput : IAnsiConsoleOutput, ISecretsConsoleClient</code></pre>
   </div>
 
 
@@ -123,6 +123,7 @@
     <dt>Implements</dt>
     <dd>
       <div><span class="xref">IAnsiConsoleOutput</span></div>
+      <div><a class="xref" href="BridgingIT.DevKit.Presentation.ISecretsConsoleClient.html">ISecretsConsoleClient</a></div>
     </dd>
   </dl>
 
@@ -182,6 +183,41 @@
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Caller_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Caller*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Caller" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Caller">
+    <span dir="auto">Caller</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the invoking browser's private SignalR channel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ISingleClientProxy Caller { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ISingleClientProxy</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Caller_examples">Examples</h4>
+  <pre><code class="lang-csharp">await output.Caller.SendAsync("console.ready");</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Height_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Height*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Height" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Height">
@@ -238,6 +274,41 @@
   </dl>
 
 
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Request_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Request*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Request" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.Request">
+    <span dir="auto">Request</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the browser request used to check dashboard policies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpContext Request { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">HttpContext</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_Request_examples">Examples</h4>
+  <pre><code class="lang-csharp">var user = output.Request?.User;</code></pre>
 
 
 
@@ -308,6 +379,136 @@
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_AuthorizeAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.AuthorizeAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_AuthorizeAsync_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.AuthorizeAsync(System.Boolean)">
+    <span dir="auto">AuthorizeAsync(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks the current caller's read and, when needed, management policies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;bool&gt; AuthorizeAsync(bool management)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>management</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">bool</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_AuthorizeAsync_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var allowed = await client.AuthorizeAsync(management: true);</code></pre>
+
+  <pre><code class="lang-csharp">var allowed = await output.AuthorizeAsync(management: true);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_DownloadKeyAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.DownloadKeyAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_DownloadKeyAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.DownloadKeyAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">DownloadKeyAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends the new key directly to the caller without console output or session replay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task DownloadKeyAsync(string key, CancellationToken token)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>token</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_DownloadKeyAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">await client.DownloadKeyAsync(key, token);</code></pre>
+
+  <pre><code class="lang-csharp">await output.DownloadKeyAsync(key, token);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_ReadSecretAsync_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.ReadSecretAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_ReadSecretAsync_System_String_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.ReadSecretAsync(System.String,System.Threading.CancellationToken)">
+    <span dir="auto">ReadSecretAsync(string, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Asks only the invoking browser for a text value, returning null on cancel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;string&gt; ReadSecretAsync(string name, CancellationToken token)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>token</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_ReadSecretAsync_System_String_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var text = await client.ReadSecretAsync("shipping-key", token);</code></pre>
+
+  <pre><code class="lang-csharp">var value = await output.ReadSecretAsync("shipping-key", token);</code></pre>
+
+
+
+
 
 
   <a id="BridgingIT_DevKit_Presentation_Web_ConsoleCommands_Dashboard_SignalRAnsiConsoleOutput_SetEncoding_" data-uid="BridgingIT.DevKit.Presentation.Web.ConsoleCommands.Dashboard.SignalRAnsiConsoleOutput.SetEncoding*" data-overload></a>

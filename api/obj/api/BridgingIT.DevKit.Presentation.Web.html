@@ -113,11 +113,6 @@ Returns a 404 Not Found response when a domain aggregate cannot be found.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.AllowAllBroadcastHttpAuthentication.html">AllowAllBroadcastHttpAuthentication</a></dt>
-      <dd><p>Allows requests when no explicit Broadcasting transport authentication is selected.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.ApplicationBuilderExtensions.html">ApplicationBuilderExtensions</a></dt>
       <dd><p>Provides extension methods for configuring application-specific middlewares.</p>
 </dd>
@@ -234,18 +229,13 @@ based on <a class="xref" href="BridgingIT.DevKit.Common.HandlerAuthorizeRolesAtt
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BearerBroadcastHttpReceiverPolicy.html">BearerBroadcastHttpReceiverPolicy</a></dt>
+      <dd><p>Authenticates only through the specified bearer scheme and checks application and audience on the same identity.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BearerSecurityRequirementDocumentTransformer.html">BearerSecurityRequirementDocumentTransformer</a></dt>
       <dd><p>Configures Bearer token security requirements for the OpenAPI document.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastNodeAddressResolverChain.html">BroadcastNodeAddressResolverChain</a></dt>
-      <dd><p>Resolves addresses using explicit, ordered custom, and Kestrel sources.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastNodeAddressResolverRegistration.html">BroadcastNodeAddressResolverRegistration</a></dt>
-      <dd><p>Describes an ordered custom node-address resolver registration.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -276,6 +266,16 @@ based on <a class="xref" href="BridgingIT.DevKit.Common.HandlerAuthorizeRolesAtt
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastingManagementEndpointsOptions.html">BroadcastingManagementEndpointsOptions</a></dt>
       <dd><p>Configures the Broadcasting management search endpoints.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastNodeAddressResolverChain.html">BroadcastNodeAddressResolverChain</a></dt>
+      <dd><p>Resolves addresses using explicit, ordered custom, and Kestrel sources.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.BroadcastNodeAddressResolverRegistration.html">BroadcastNodeAddressResolverRegistration</a></dt>
+      <dd><p>Describes an ordered custom node-address resolver registration.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -329,11 +329,6 @@ based on <a class="xref" href="BridgingIT.DevKit.Common.HandlerAuthorizeRolesAtt
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricSeries.html">DatabaseMetricSeries</a></dt>
-      <dd><p>Contains original observations for one supported field.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsCatalogPage.html">DatabaseMetricsCatalogPage</a></dt>
       <dd><p>Contains one resource selector page and the coverage reported by the provider.</p>
 </dd>
@@ -351,6 +346,11 @@ based on <a class="xref" href="BridgingIT.DevKit.Common.HandlerAuthorizeRolesAtt
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricsDashboardQueryService.html">DatabaseMetricsDashboardQueryService</a></dt>
       <dd><p>Reads the shared database catalog and projects one resource and its related engine from durable observations.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DatabaseMetricSeries.html">DatabaseMetricSeries</a></dt>
+      <dd><p>Contains original observations for one supported field.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -497,16 +497,6 @@ default, so these extensions only change the defaults, turn isolation off or rea
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagPerfConsoleCommand.html">DiagPerfConsoleCommand</a></dt>
-      <dd><p>Represents diag perf console command.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagThreadsConsoleCommand.html">DiagThreadsConsoleCommand</a></dt>
-      <dd><p>Represents diag threads console command.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagnosticDocumentTransformer.html">DiagnosticDocumentTransformer</a></dt>
       <dd><p>An OpenAPI document transformer that logs diagnostic information about the generated OpenAPI document.</p>
 </dd>
@@ -514,6 +504,16 @@ default, so these extensions only change the defaults, turn isolation off or rea
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagnosticSchemaTransformer.html">DiagnosticSchemaTransformer</a></dt>
       <dd><p>An OpenAPI schema transformer that logs diagnostic information about each schema processed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagPerfConsoleCommand.html">DiagPerfConsoleCommand</a></dt>
+      <dd><p>Represents diag perf console command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.DiagThreadsConsoleCommand.html">DiagThreadsConsoleCommand</a></dt>
+      <dd><p>Represents diag threads console command.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -559,11 +559,6 @@ Returns a 400 Bad Request response when a domain rule is violated.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.EndpointStartupDiagnosticsService.html">EndpointStartupDiagnosticsService</a></dt>
-      <dd><p>Writes separate summaries of application and system API endpoint sets during host startup.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.EndpointsBase.html">EndpointsBase</a></dt>
       <dd><p>Provides a base implementation for modular Minimal API endpoint sets.</p>
 </dd>
@@ -576,6 +571,11 @@ Returns a 400 Bad Request response when a domain rule is violated.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.EndpointsOptionsBuilderBase-2.html">EndpointsOptionsBuilderBase&lt;TOptions, TBuilder&gt;</a></dt>
       <dd><p>Provides a fluent base builder for endpoint options that derive from <a class="xref" href="BridgingIT.DevKit.Presentation.Web.EndpointsOptionsBase.html">EndpointsOptionsBase</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.EndpointStartupDiagnosticsService.html">EndpointStartupDiagnosticsService</a></dt>
+      <dd><p>Writes separate summaries of application and system API endpoint sets during host startup.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -778,6 +778,11 @@ Returns a 503 Service Unavailable response when an HTTP request fails.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.JwtCertificateSigner.html">JwtCertificateSigner</a></dt>
+      <dd><p>Signs tokens with an operation-scoped private key and retains only public verification material.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.KestrelBroadcastNodeAddressResolver.html">KestrelBroadcastNodeAddressResolver</a></dt>
       <dd><p>Resolves the first concrete HTTP address exposed by the running Kestrel server.</p>
 </dd>
@@ -883,11 +888,6 @@ before the built-in handlers.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricLatencyModel.html">MetricLatencyModel</a></dt>
       <dd><p>Represents a latency summary for one metric series.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricValueModel.html">MetricValueModel</a></dt>
-      <dd><p>Represents a named numeric metric value.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1008,6 +1008,11 @@ before the built-in handlers.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricsSnapshotService.html">MetricsSnapshotService</a></dt>
       <dd><p>Listens to the shared devkit meter and exposes grouped snapshots for system metrics endpoints.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.MetricValueModel.html">MetricValueModel</a></dt>
+      <dd><p>Represents a named numeric metric value.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1261,8 +1266,8 @@ Returns a 401 Unauthorized response when a security violation occurs.</p>
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.SharedSecretBroadcastHttpAuthentication.html">SharedSecretBroadcastHttpAuthentication</a></dt>
-      <dd><p>Provides the DevKit built-in exact shared-secret HTTP authentication.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.SharedSecretBroadcastHttpReceiverPolicy.html">SharedSecretBroadcastHttpReceiverPolicy</a></dt>
+      <dd><p>Checks the exact UTF-8 bytes of the node's current shared secret.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -1368,8 +1373,13 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastHttpAuthentication.html">IBroadcastHttpAuthentication</a></dt>
-      <dd><p>Applies outbound and validates inbound Broadcasting HTTP transport authentication.</p>
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastHttpReceiverPolicy.html">IBroadcastHttpReceiverPolicy</a></dt>
+      <dd><p>Authorizes inbound broadcasts independently of the application's default or fallback authorization policy.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Presentation.Web.IBroadcastPeerTrustPolicy.html">IBroadcastPeerTrustPolicy</a></dt>
+      <dd><p>Checks each advertised destination against a trusted source independent of the registry.</p>
 </dd>
     </dl>
     <dl class="jumplist">

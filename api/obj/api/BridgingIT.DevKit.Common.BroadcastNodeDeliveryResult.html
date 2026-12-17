@@ -263,6 +263,42 @@
 
 
 
+  <a id="BridgingIT_DevKit_Common_BroadcastNodeDeliveryResult_IsLocalFailure_" data-uid="BridgingIT.DevKit.Common.BroadcastNodeDeliveryResult.IsLocalFailure*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_BroadcastNodeDeliveryResult_IsLocalFailure" data-uid="BridgingIT.DevKit.Common.BroadcastNodeDeliveryResult.IsLocalFailure">
+    <span dir="auto">IsLocalFailure</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates that a local policy or credential failure prevented dispatch. A receiver cannot set this flag.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonIgnore]
+public bool IsLocalFailure { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_BroadcastNodeDeliveryResult_IsLocalFailure_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (delivery.IsLocalFailure) { /* No peer reachability evidence. */ }</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_BroadcastNodeDeliveryResult_NodeIdentity_" data-uid="BridgingIT.DevKit.Common.BroadcastNodeDeliveryResult.NodeIdentity*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_BroadcastNodeDeliveryResult_NodeIdentity" data-uid="BridgingIT.DevKit.Common.BroadcastNodeDeliveryResult.NodeIdentity">

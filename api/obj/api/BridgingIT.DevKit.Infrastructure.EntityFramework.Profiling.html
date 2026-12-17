@@ -107,6 +107,16 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkProfilingQuerySql-1.html">EntityFrameworkProfilingQuerySql&lt;TContext&gt;</a></dt>
+      <dd><p>Builds profiling queries with consistent binary ordering and exact aggregates across EF Core providers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkProfilingRuntimeGate.html">EntityFrameworkProfilingRuntimeGate</a></dt>
+      <dd><p>Serializes runtime profiling maintenance within the current EF Core transaction.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkProfilingStorageProvider-1.html">EntityFrameworkProfilingStorageProvider&lt;TContext&gt;</a></dt>
       <dd><p>Stores independent Runtime and Operation histories in a shared relational provider scope.</p>
 </dd>
@@ -114,6 +124,11 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkProfilingStoreConstants.html">EntityFrameworkProfilingStoreConstants</a></dt>
       <dd><p>Defines durable profiling store coordination constants.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.EntityFrameworkProfilingUnitOfWork-1.html">EntityFrameworkProfilingUnitOfWork&lt;TContext&gt;</a></dt>
+      <dd><p>Runs each profiling operation in a fresh EF Core scope and coordinates transactional writes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -224,7 +239,7 @@ Classes
 Interfaces
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.IProfilingDbContext.html">IProfilingDbContext</a></dt>
+      <dt><a class="xref" href="BridgingIT.DevKit.Infrastructure.EntityFramework.Profiling.IProfilingContext.html">IProfilingContext</a></dt>
       <dd><p>Provides EF sets for the model registered by ConfigureProfiling, without host-owned property boilerplate.</p>
 </dd>
     </dl>

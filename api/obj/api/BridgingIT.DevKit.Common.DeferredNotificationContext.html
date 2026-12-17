@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DeferredNotificationContext | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DeferredNotificationContext | bITdevKit API Reference ">
+      
+      <meta name="description" content="Isolates deferred notifications by DI scope, execution flow, and transaction attempt.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext">
+
+
+
+  <h1 id="BridgingIT_DevKit_Common_DeferredNotificationContext" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext" class="text-break">
+    <span dir="auto">Class DeferredNotificationContext</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Common.html">Common</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Common.Utilities.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Isolates deferred notifications by DI scope, execution flow, and transaction attempt.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class DeferredNotificationContext</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">DeferredNotificationContext</span></div>
+    </dd>
+  </dl>
+
+
+
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.ResultValidationExtensions.html#BridgingIT_DevKit_Common_ResultValidationExtensions_Validate__1___0_FluentValidation_IValidator___0__">ResultValidationExtensions.Validate&lt;T&gt;(T, IValidator&lt;T&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_">UtilitiesExtensions.Clone&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_Clone__1___0_System_Type_">UtilitiesExtensions.Clone&lt;T&gt;(T, Type)</a>
+  </div>
+  <div>
+      <a class="xref" href="BridgingIT.DevKit.Common.UtilitiesExtensions.html#BridgingIT_DevKit_Common_UtilitiesExtensions_AsReflectionDynamic_System_Object_">UtilitiesExtensions.AsReflectionDynamic(object)</a>
+  </div>
+  </dd></dl>
+
+
+  <h2 id="BridgingIT_DevKit_Common_DeferredNotificationContext_examples">Examples</h2>
+  <pre><code class="lang-csharp">services.AddNotifier(); // Registers this scope for transaction-aware publication.</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_DeferredNotificationContext__ctor_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DeferredNotificationContext__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_DeferredNotificationContext__Microsoft_Extensions_Hosting_IHostApplicationLifetime_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.#ctor(Microsoft.Extensions.Logging.ILogger{BridgingIT.DevKit.Common.DeferredNotificationContext},Microsoft.Extensions.Hosting.IHostApplicationLifetime)">
+    <span dir="auto">DeferredNotificationContext(ILogger&lt;DeferredNotificationContext&gt;, IHostApplicationLifetime)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Isolates deferred notifications by DI scope, execution flow, and transaction attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeferredNotificationContext(ILogger&lt;DeferredNotificationContext&gt; logger, IHostApplicationLifetime lifetime = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <span class="xref">ILogger</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.html">DeferredNotificationContext</a>&gt;</dt>
+    <dd><p>Records publication failures after commit.</p>
+</dd>
+    <dt><code>lifetime</code> <span class="xref">IHostApplicationLifetime</span></dt>
+    <dd><p>Supplies the shutdown token for dispatch when a host lifetime is available.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DeferredNotificationContext__ctor_Microsoft_Extensions_Logging_ILogger_BridgingIT_DevKit_Common_DeferredNotificationContext__Microsoft_Extensions_Hosting_IHostApplicationLifetime__examples">Examples</h4>
+  <pre><code class="lang-csharp">services.AddNotifier(); // Registers this scope for transaction-aware publication.</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Common_DeferredNotificationContext_Begin_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.Begin*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DeferredNotificationContext_Begin_System_Object_System_String_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.Begin(System.Object,System.String)">
+    <span dir="auto">Begin(object, string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts collecting notifications for a transaction attempt in the current execution flow.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeferredNotificationContext.Attempt Begin(object owner, string requestId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <span class="xref">object</span></dt>
+    <dd><p>The transaction instance used to recognize nested calls.</p>
+</dd>
+    <dt><code>requestId</code> <span class="xref">string</span></dt>
+    <dd><p>The request identifier to log if publication fails after commit.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.html">DeferredNotificationContext</a>.<a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.Attempt.html">Attempt</a></dt>
+    <dd><p>An attempt to dispose when the transaction ends. Disposal discards any notifications still attached.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DeferredNotificationContext_Begin_System_Object_System_String__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var attempt = context.Begin(transaction, requestId);
+await saveChanges();
+await transaction.CommitAsync(cancellationToken);
+if (attempt.Detach() is { } dispatch)
+{
+    await dispatch();
+}</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DeferredNotificationContext_BeginRetry_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.BeginRetry*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DeferredNotificationContext_BeginRetry" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.BeginRetry">
+    <span dir="auto">BeginRetry()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Isolates notifications scheduled during one handler invocation within an existing transaction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeferredNotificationContext.Attempt BeginRetry()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.html">DeferredNotificationContext</a>.<a class="xref" href="BridgingIT.DevKit.Common.DeferredNotificationContext.Attempt.html">Attempt</a></dt>
+    <dd><p>A child attempt, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when there is no current attempt.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DeferredNotificationContext_BeginRetry_examples">Examples</h4>
+  <pre><code class="lang-csharp">using var retry = context.BeginRetry();
+var result = await next();
+if (result.IsSuccess)
+{
+    retry?.CompleteRetry();
+}</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DeferredNotificationContext_Join_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.Join*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DeferredNotificationContext_Join_System_Object_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.Join(System.Object)">
+    <span dir="auto">Join(object)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shares the current attempt with a nested call only when both use the same transaction instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDisposable Join(object owner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <span class="xref">object</span></dt>
+    <dd><p>The transaction used by the nested call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IDisposable</span></dt>
+    <dd><p>Null for a matching owner. Otherwise, a scope that suspends scheduling until disposal.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DeferredNotificationContext_Join_System_Object__examples">Examples</h4>
+  <pre><code class="lang-csharp">using var scope = context.Join(transaction);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Common_DeferredNotificationContext_TrySchedule_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.TrySchedule*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_DeferredNotificationContext_TrySchedule__1_BridgingIT_DevKit_Common_INotifier___0_BridgingIT_DevKit_Common_PublishOptions_" data-uid="BridgingIT.DevKit.Common.DeferredNotificationContext.TrySchedule``1(BridgingIT.DevKit.Common.INotifier,``0,BridgingIT.DevKit.Common.PublishOptions)">
+    <span dir="auto">TrySchedule&lt;T&gt;(INotifier, T, PublishOptions)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a notification and a copy of its publication options on the current attempt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TrySchedule&lt;T&gt;(INotifier notifier, T notification, PublishOptions options) where T : class, INotification</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>notifier</code> <a class="xref" href="BridgingIT.DevKit.Common.INotifier.html">INotifier</a></dt>
+    <dd><p>The notifier that will publish the notification after commit.</p>
+</dd>
+    <dt><code>notification</code> <span class="xref">T</span></dt>
+    <dd><p>The notification instance to retain until dispatch.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="BridgingIT.DevKit.Common.PublishOptions.html">PublishOptions</a></dt>
+    <dd><p>Publication settings, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> to use Notifier defaults.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd><p>True if the current attempt accepted the notification. A missing or closed attempt returns false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The declared notification type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_DeferredNotificationContext_TrySchedule__1_BridgingIT_DevKit_Common_INotifier___0_BridgingIT_DevKit_Common_PublishOptions__examples">Examples</h4>
+  <pre><code class="lang-csharp">var scheduled = context.TrySchedule(notifier, change, options);</code></pre>
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

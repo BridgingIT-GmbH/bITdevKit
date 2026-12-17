@@ -138,6 +138,43 @@ foreach (var changeSet in pending)
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Domain_Model_EntityChangeHistoryAccessor_AcknowledgeChangeSets_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeHistoryAccessor.AcknowledgeChangeSets*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeHistoryAccessor_AcknowledgeChangeSets_BridgingIT_DevKit_Domain_Model_IEntity_System_Collections_Generic_IReadOnlySet_System_Guid__" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeHistoryAccessor.AcknowledgeChangeSets(BridgingIT.DevKit.Domain.Model.IEntity,System.Collections.Generic.IReadOnlySet{System.Guid})">
+    <span dir="auto">AcknowledgeChangeSets(IEntity, IReadOnlySet&lt;Guid&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes only the changes included in a confirmed write, preserving later edits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AcknowledgeChangeSets(IEntity entity, IReadOnlySet&lt;Guid&gt; savedIds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entity</code> <a class="xref" href="BridgingIT.DevKit.Domain.Model.IEntity.html">IEntity</a></dt>
+    <dd></dd>
+    <dt><code>savedIds</code> <span class="xref">IReadOnlySet</span>&lt;<span class="xref">Guid</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Domain_Model_EntityChangeHistoryAccessor_AcknowledgeChangeSets_BridgingIT_DevKit_Domain_Model_IEntity_System_Collections_Generic_IReadOnlySet_System_Guid___examples">Examples</h4>
+  <pre><code class="lang-csharp">EntityChangeHistoryAccessor.AcknowledgeChangeSets(customer, savedIds);</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Domain_Model_EntityChangeHistoryAccessor_ConsumePendingChangeSets_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeHistoryAccessor.ConsumePendingChangeSets*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Domain_Model_EntityChangeHistoryAccessor_ConsumePendingChangeSets_BridgingIT_DevKit_Domain_Model_IEntity_" data-uid="BridgingIT.DevKit.Domain.Model.EntityChangeHistoryAccessor.ConsumePendingChangeSets(BridgingIT.DevKit.Domain.Model.IEntity)">

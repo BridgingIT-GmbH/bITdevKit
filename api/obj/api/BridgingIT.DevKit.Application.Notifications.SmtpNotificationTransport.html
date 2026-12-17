@@ -142,8 +142,8 @@
 
   <a id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport__ctor_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.#ctor*" data-overload></a>
 
-  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport__ctor_BridgingIT_DevKit_Application_Notifications_SmtpSettings_System_Func_MailKit_Net_Smtp_ISmtpClient__BridgingIT_DevKit_Application_Notifications_INotificationSmtpTokenProvider_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.#ctor(BridgingIT.DevKit.Application.Notifications.SmtpSettings,System.Func{MailKit.Net.Smtp.ISmtpClient},BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider)">
-    <span dir="auto">SmtpNotificationTransport(SmtpSettings, Func&lt;ISmtpClient&gt;, INotificationSmtpTokenProvider)</span>
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport__ctor_BridgingIT_DevKit_Application_Notifications_SmtpSettings_System_Func_MailKit_Net_Smtp_ISmtpClient__BridgingIT_DevKit_Application_Notifications_INotificationSmtpTokenProvider_BridgingIT_DevKit_Common_ICertificateProvider_BridgingIT_DevKit_Common_ISecretProvider_BridgingIT_DevKit_Application_Notifications_SmtpAuthenticationState_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.#ctor(BridgingIT.DevKit.Application.Notifications.SmtpSettings,System.Func{MailKit.Net.Smtp.ISmtpClient},BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider,BridgingIT.DevKit.Common.ICertificateProvider,BridgingIT.DevKit.Common.ISecretProvider,BridgingIT.DevKit.Application.Notifications.SmtpAuthenticationState)">
+    <span dir="auto">SmtpNotificationTransport(SmtpSettings, Func&lt;ISmtpClient&gt;, INotificationSmtpTokenProvider, ICertificateProvider, ISecretProvider, SmtpAuthenticationState)</span>
   
   </h3>
 
@@ -152,7 +152,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SmtpNotificationTransport(SmtpSettings settings, Func&lt;ISmtpClient&gt; createClient, INotificationSmtpTokenProvider tokenProvider = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public SmtpNotificationTransport(SmtpSettings settings, Func&lt;ISmtpClient&gt; createClient, INotificationSmtpTokenProvider tokenProvider = null, ICertificateProvider certificates = null, ISecretProvider secrets = null, SmtpAuthenticationState authentication = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -163,6 +163,12 @@
     <dd></dd>
     <dt><code>tokenProvider</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.INotificationSmtpTokenProvider.html">INotificationSmtpTokenProvider</a></dt>
     <dd></dd>
+    <dt><code>certificates</code> <a class="xref" href="BridgingIT.DevKit.Common.ICertificateProvider.html">ICertificateProvider</a></dt>
+    <dd></dd>
+    <dt><code>secrets</code> <a class="xref" href="BridgingIT.DevKit.Common.ISecretProvider.html">ISecretProvider</a></dt>
+    <dd></dd>
+    <dt><code>authentication</code> <a class="xref" href="BridgingIT.DevKit.Application.Notifications.SmtpAuthenticationState.html">SmtpAuthenticationState</a></dt>
+    <dd></dd>
   </dl>
 
 
@@ -171,7 +177,7 @@
 
 
 
-  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport__ctor_BridgingIT_DevKit_Application_Notifications_SmtpSettings_System_Func_MailKit_Net_Smtp_ISmtpClient__BridgingIT_DevKit_Application_Notifications_INotificationSmtpTokenProvider__examples">Examples</h4>
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport__ctor_BridgingIT_DevKit_Application_Notifications_SmtpSettings_System_Func_MailKit_Net_Smtp_ISmtpClient__BridgingIT_DevKit_Application_Notifications_INotificationSmtpTokenProvider_BridgingIT_DevKit_Common_ICertificateProvider_BridgingIT_DevKit_Common_ISecretProvider_BridgingIT_DevKit_Application_Notifications_SmtpAuthenticationState__examples">Examples</h4>
   <pre><code class="lang-csharp">var result = await transport.SendAsync(email, deliveryContext, cancellationToken);</code></pre>
 
 
@@ -190,7 +196,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Checks SMTP connectivity, TLS, and configured authentication without sending mail.</p>
+  <div class="markdown level1 summary"><p>Reads observed authentication for managed credentials and probes other relays without sending mail.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -347,6 +353,48 @@
 
   <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport_SendAsync_BridgingIT_DevKit_Application_Notifications_EmailMessage_BridgingIT_DevKit_Application_Notifications_NotificationDeliveryContext_System_Threading_CancellationToken__examples">Examples</h4>
   <pre><code class="lang-csharp">await transport.SendAsync(message, context, cancellationToken);</code></pre>
+
+  <pre><code class="lang-csharp">var result = await transport.SendAsync(email, context, cancellationToken);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport_TestAuthenticationAsync_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.TestAuthenticationAsync*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport_TestAuthenticationAsync_System_Threading_CancellationToken_" data-uid="BridgingIT.DevKit.Application.Notifications.SmtpNotificationTransport.TestAuthenticationAsync(System.Threading.CancellationToken)">
+    <span dir="auto">TestAuthenticationAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Explicitly opens a relay session and tests configured credentials without sending mail.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;HealthCheckResult&gt; TestAuthenticationAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <span class="xref">CancellationToken</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Task</span>&lt;<span class="xref">HealthCheckResult</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Application_Notifications_SmtpNotificationTransport_TestAuthenticationAsync_System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var result = await transport.TestAuthenticationAsync(cancellationToken);</code></pre>
 
 
 

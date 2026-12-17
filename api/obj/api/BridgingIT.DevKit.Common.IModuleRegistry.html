@@ -151,6 +151,41 @@ foreach (var module in registry.Modules)
 </h2>
 
 
+  <a id="BridgingIT_DevKit_Common_IModuleRegistry_Contracts_" data-uid="BridgingIT.DevKit.Common.IModuleRegistry.Contracts*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Common_IModuleRegistry_Contracts" data-uid="BridgingIT.DevKit.Common.IModuleRegistry.Contracts">
+    <span dir="auto">Contracts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets public contracts and known direct consumers registered in this host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IReadOnlyList&lt;ModuleContractInfo&gt; Contracts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.ModuleContractInfo.html">ModuleContractInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_IModuleRegistry_Contracts_examples">Examples</h4>
+  <pre><code class="lang-csharp">var providers = registry.Contracts.Select(c =&gt; c.Provider).Distinct();</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Common_IModuleRegistry_Modules_" data-uid="BridgingIT.DevKit.Common.IModuleRegistry.Modules*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Common_IModuleRegistry_Modules" data-uid="BridgingIT.DevKit.Common.IModuleRegistry.Modules">

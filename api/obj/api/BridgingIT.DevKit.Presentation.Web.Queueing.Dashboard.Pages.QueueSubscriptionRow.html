@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class QueueSubscriptionRow | bITdevKit API Reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class QueueSubscriptionRow | bITdevKit API Reference ">
+      
+      <meta name="description" content="Describes a queue handler and the operational state reported for its subscription, if available.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="bITdevKit API Reference">
+            bITdevKit API Reference
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow">
+
+
+
+  <h1 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow" class="text-break">
+    <span dir="auto">Class QueueSubscriptionRow</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BridgingIT</span>.<span class="xref">DevKit</span>.<a class="xref" href="BridgingIT.DevKit.Presentation.html">Presentation</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.html">Web</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.html">Queueing</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.html">Dashboard</a>.<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.html">Pages</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BridgingIT.DevKit.Presentation.Web.Queueing.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes a queue handler and the operational state reported for its subscription, if available.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record QueueSubscriptionRow</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">QueueSubscriptionRow</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_examples">Examples</h2>
+  <pre><code class="lang-csharp">var rows = QueueSubscriptionRow.Build(store.Subscriptions, reports, accessors);</code></pre>
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow__ctor_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.#ctor*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow__ctor_System_String_System_String_System_String_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionInfo_System_Boolean_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.#ctor(System.String,System.String,System.String,BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo,System.Boolean)">
+    <span dir="auto">QueueSubscriptionRow(string, string, string, QueueSubscriptionInfo, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Describes a queue handler and the operational state reported for its subscription, if available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueueSubscriptionRow(string MessageType, string HandlerType, string ModuleName, QueueSubscriptionInfo Report, bool HasConflict)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>MessageType</code> <span class="xref">string</span></dt>
+    <dd><p>Qualified message type when known, otherwise the broker's message key.</p>
+</dd>
+    <dt><code>HandlerType</code> <span class="xref">string</span></dt>
+    <dd><p>Full name of the handler.</p>
+</dd>
+    <dt><code>ModuleName</code> <span class="xref">string</span></dt>
+    <dd><p>The handler's module, if a module accessor recognized its type.</p>
+</dd>
+    <dt><code>Report</code> <a class="xref" href="BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo.html">QueueSubscriptionInfo</a></dt>
+    <dd><p>The broker's original queue name, message key and control state, or null for a declaration only.</p>
+</dd>
+    <dt><code>HasConflict</code> <span class="xref">bool</span></dt>
+    <dd><p>Whether the host declared multiple subscriptions for one broker key.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow__ctor_System_String_System_String_System_String_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionInfo_System_Boolean__examples">Examples</h4>
+  <pre><code class="lang-csharp">var rows = QueueSubscriptionRow.Build(store.Subscriptions, reports, accessors);</code></pre>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_HandlerType_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.HandlerType*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_HandlerType" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.HandlerType">
+    <span dir="auto">HandlerType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Full name of the handler.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HandlerType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_HasConflict_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.HasConflict*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_HasConflict" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.HasConflict">
+    <span dir="auto">HasConflict</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the host declared multiple subscriptions for one broker key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasConflict { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_MessageType_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.MessageType*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_MessageType" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.MessageType">
+    <span dir="auto">MessageType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Qualified message type when known, otherwise the broker's message key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MessageType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_ModuleName_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.ModuleName*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_ModuleName" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.ModuleName">
+    <span dir="auto">ModuleName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The handler's module, if a module accessor recognized its type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ModuleName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Report_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Report*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Report" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Report">
+    <span dir="auto">Report</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The broker's original queue name, message key and control state, or null for a declaration only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public QueueSubscriptionInfo Report { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo.html">QueueSubscriptionInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Build_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Build*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Build_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionRegistration__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionInfo__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IModuleContextAccessor__" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Build(System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Application.Queueing.QueueSubscriptionRegistration},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo},System.Collections.Generic.IEnumerable{BridgingIT.DevKit.Common.IModuleContextAccessor})">
+    <span dir="auto">Build(IEnumerable&lt;QueueSubscriptionRegistration&gt;, IEnumerable&lt;QueueSubscriptionInfo&gt;, IEnumerable&lt;IModuleContextAccessor&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Matches exact message and handler pairs while retaining subscriptions known to only one source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;QueueSubscriptionRow&gt; Build(IEnumerable&lt;QueueSubscriptionRegistration&gt; registrations, IEnumerable&lt;QueueSubscriptionInfo&gt; reports, IEnumerable&lt;IModuleContextAccessor&gt; accessors)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>registrations</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Queueing.QueueSubscriptionRegistration.html">QueueSubscriptionRegistration</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>reports</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo.html">QueueSubscriptionInfo</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>accessors</code> <span class="xref">IEnumerable</span>&lt;<a class="xref" href="BridgingIT.DevKit.Common.IModuleContextAccessor.html">IModuleContextAccessor</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Build_System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionRegistration__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Application_Queueing_QueueSubscriptionInfo__System_Collections_Generic_IEnumerable_BridgingIT_DevKit_Common_IModuleContextAccessor___examples">Examples</h4>
+  <pre><code class="lang-csharp">var declarations = QueueSubscriptionRow.Build(store.Subscriptions, [], []);</code></pre>
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Deconstruct_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Deconstruct*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Deconstruct_System_String__System_String__System_String__BridgingIT_DevKit_Application_Queueing_QueueSubscriptionInfo__System_Boolean__" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Deconstruct(System.String@,System.String@,System.String@,BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo@,System.Boolean@)">
+    <span dir="auto">Deconstruct(out string, out string, out string, out QueueSubscriptionInfo, out bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string MessageType, out string HandlerType, out string ModuleName, out QueueSubscriptionInfo Report, out bool HasConflict)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>MessageType</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>HandlerType</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>ModuleName</code> <span class="xref">string</span></dt>
+    <dd></dd>
+    <dt><code>Report</code> <a class="xref" href="BridgingIT.DevKit.Application.Queueing.QueueSubscriptionInfo.html">QueueSubscriptionInfo</a></dt>
+    <dd></dd>
+    <dt><code>HasConflict</code> <span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Equals_BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Equals(BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow)">
+    <span dir="auto">Equals(QueueSubscriptionRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(QueueSubscriptionRow? other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Equals_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Equals*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_Equals_System_Object_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.Equals(System.Object)">
+    <span dir="auto">Equals(object?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">object</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_GetHashCode_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.GetHashCode*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_GetHashCode" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">int</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_ToString_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.ToString*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_ToString" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.ToString">
+    <span dir="auto">ToString()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_op_Equality_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.op_Equality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_op_Equality_BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.op_Equality(BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow,BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow)">
+    <span dir="auto">operator ==(QueueSubscriptionRow?, QueueSubscriptionRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(QueueSubscriptionRow? left, QueueSubscriptionRow? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_op_Inequality_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.op_Inequality*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_op_Inequality_BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_BridgingIT_DevKit_Presentation_Web_Queueing_Dashboard_Pages_QueueSubscriptionRow_" data-uid="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.op_Inequality(BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow,BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow)">
+    <span dir="auto">operator !=(QueueSubscriptionRow?, QueueSubscriptionRow?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(QueueSubscriptionRow? left, QueueSubscriptionRow? right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>left</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a></dt>
+    <dd></dd>
+    <dt><code>right</code> <a class="xref" href="BridgingIT.DevKit.Presentation.Web.Queueing.Dashboard.Pages.QueueSubscriptionRow.html">QueueSubscriptionRow</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

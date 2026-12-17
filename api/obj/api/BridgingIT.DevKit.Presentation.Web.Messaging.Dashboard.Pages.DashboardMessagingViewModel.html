@@ -324,6 +324,41 @@
 
 
 
+  <a id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessageStore_" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMessageStore*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessageStore" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMessageStore">
+    <span dir="auto">HasMessageStore</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether this broker exposes retained messages and operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasMessageStore { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessageStore_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (model.HasMessageStore) ShowStatistics();</code></pre>
+
+
+
+
+
+
   <a id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMore_" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMore*" data-overload></a>
 
   <h3 id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMore" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMore">
@@ -593,7 +628,7 @@
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets or sets the subscriptions.</p>
+  <div class="markdown level1 summary"><p>Gets or sets the message-to-handler pairs reported by the operational broker service.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -612,6 +647,9 @@
   </dl>
 
 
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_Subscriptions_examples">Examples</h4>
+  <pre><code class="lang-csharp">model.Subscriptions = (await service.GetSubscriptionsAsync()).ToArray();</code></pre>
 
 
 
@@ -676,6 +714,50 @@
   </dl>
 
 
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessaging_" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMessaging*" data-overload></a>
+
+  <h3 id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessaging_System_IServiceProvider_" data-uid="BridgingIT.DevKit.Presentation.Web.Messaging.Dashboard.Pages.DashboardMessagingViewModel.HasMessaging(System.IServiceProvider)">
+    <span dir="auto">HasMessaging(IServiceProvider)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the host has registered messaging, including brokers without a message store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool HasMessaging(IServiceProvider services)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <span class="xref">IServiceProvider</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">bool</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Presentation_Web_Messaging_Dashboard_Pages_DashboardMessagingViewModel_HasMessaging_System_IServiceProvider__examples">Examples</h4>
+  <pre><code class="lang-csharp">var enabled = DashboardMessagingViewModel.HasMessaging(services);</code></pre>
 
 
 

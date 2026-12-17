@@ -784,6 +784,22 @@ services.AddActiveEntity(c =>
 });
 ```
 
+### Change history behavior
+
+Register `AddChangeHistoryBehavior<TContext>()` on the EF Core provider and map `DbSet<ChangeHistoryEntry> ChangeHistory` on that context. The following configuration captures creates, direct edits, fluent changes, and set updates. It allows restore of the customer's first name through its setter.
+
+```csharp
+services.AddChangeHistory(history => history.Track<Customer>()
+	.CaptureChanges()
+	.AllowRestore(customer => customer.FirstName).UseValidatedSetter());
+
+services.AddActiveEntity(config => config.For<Customer, CustomerId>()
+	.UseEntityFrameworkProvider<ActiveEntityDbContext>()
+	.AddChangeHistoryBehavior<ActiveEntityDbContext>());
+```
+
+The provider saves history with the entity and acknowledges pending change sets after commit. Use `IChangeHistoryService<Customer, ActiveEntityDbContext>` for queries and restore. See [Entity Change History](./features-domain-change-history.md#active-entities) for capture strategies, update limits, and native bulk-insert configuration.
+
 ### Profiling behavior
 
 `AddProfilingBehavior()` registers `ActiveEntityProfilingBehavior<TEntity>` around complete operations, including their lifecycle hooks. Enable recording with `AddProfiling(options => options.Enabled()).WithOperationProfiling()`. If Profiling registration is omitted, the behavior executes business work without capture.

@@ -220,10 +220,19 @@ public class ChangeHistoryEntry
     public string ChangedByEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets the UTC timestamp for the change.
+    /// Gets or sets the timestamp and synchronizes the indexed UTC ticks used for filtering and ordering.
     /// </summary>
+    /// <example><code>entry.ChangedDate = DateTimeOffset.UtcNow;</code></example>
     [Required]
-    public DateTimeOffset ChangedDate { get; set; }
+    public DateTimeOffset ChangedDate
+    {
+        get;
+        set
+        {
+            field = value;
+            this.ChangedDateTicks = value.UtcTicks;
+        }
+    }
 
     /// <summary>
     /// Gets or sets the UTC tick value used for provider-friendly ordering.

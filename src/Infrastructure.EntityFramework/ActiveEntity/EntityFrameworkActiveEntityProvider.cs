@@ -28,7 +28,7 @@ using Microsoft.Extensions.Logging;
 /// <typeparam name="TId">The id type.</typeparam>
 /// <typeparam name="TContext">The context type.</typeparam>
 /// <example><code>var provider = new EntityFrameworkActiveEntityProvider&lt;Ticket, TicketId, TicketDbContext&gt;(dbContext);</code></example>
-public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext> : IActiveEntityEntityProvider<TEntity, TId>, IActiveEntityBulkInsertProvider<TEntity>
+public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext> : IActiveEntityEntityProvider<TEntity, TId>, IActiveEntityBulkInsertProvider<TEntity>, IActiveEntityTransactionalUpdateSetProvider<TEntity>
     where TEntity : class, IEntity
     where TContext : DbContext
 {
@@ -190,11 +190,21 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
     /// if (result.IsSuccess) { Console.WriteLine($"Archived {result.Value} users"); }
     /// </code>
     /// </example>
-    public async Task<Result<long>> UpdateSetAsync(
+    public Task<Result<long>> UpdateSetAsync(
         IEnumerable<ISpecification<TEntity>> specifications,
         Action<IEntityUpdateSet<TEntity>> set,
         IFindOptions<TEntity> options = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        this.UpdateSetAsync(specifications, set, options, [], cancellationToken);
+
+    /// <inheritdoc />
+    /// <example><code>await provider.UpdateSetAsync(specs, set, options, behaviors, ct);</code></example>
+    public async Task<Result<long>> UpdateSetAsync(
+        IEnumerable<ISpecification<TEntity>> specifications,
+        Action<IEntityUpdateSet<TEntity>> set,
+        IFindOptions<TEntity> options,
+        IReadOnlyList<IActiveEntityTransactionalBehavior<TEntity>> behaviors,
+        CancellationToken cancellationToken)
     {
         if (EntityFrameworkActiveEntityTransaction.HasLifecycleWrite(this.context))
         {
@@ -239,9 +249,7 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
 
             var query = this.BuildQuery(this.context.Set<TEntity>(), options, specifications);
 
-            // EF Core 10: ExecuteUpdateAsync now accepts Action instead of Expression
-            // The setters parameter is an opaque object that exposes SetProperty methods
-            var affected = await query.ExecuteUpdateAsync(s =>
+            Task<int> ExecuteAsync() => query.ExecuteUpdateAsync(s =>
             {
                 updateBuilder.ApplyTo(s, nextVersion.HasValue ? versionProperty : null);
                 if (nextVersion is { } version)
@@ -250,9 +258,41 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
                 }
             }, cancellationToken);
 
-            return Result<long>.Success(affected);
+            var history = behaviors.OfType<ActiveEntityChangeHistoryBehavior<TEntity, TId, TContext>>().SingleOrDefault();
+            if (history?.CapturesUpdateSet != true)
+            {
+                return Result<long>.Success(await ExecuteAsync());
+            }
+
+            if (this.context.ChangeTracker.HasChanges())
+            {
+                return Result<long>.Failure(new InvalidOperationError(
+                    "Save or discard pending changes before capturing set update history."));
+            }
+
+            using var write = EntityFrameworkActiveEntityTransaction.TryEnterLifecycleWrite(this.context);
+            var restore = this.CaptureWriteState(null);
+            var saved = false;
+            try
+            {
+                var affected = 0;
+                var result = await this.ExecuteAtomicWriteAsync(async () =>
+                {
+                    affected = await history.UpdateSetAsync(this.context, query, updateBuilder, ExecuteAsync, cancellationToken);
+                    return Result.Success();
+                }, cancellationToken);
+                if (result.IsFailure) { return Result<long>.Failure(result); }
+
+                saved = true;
+                this.CompleteWrite(restore, []);
+                return Result<long>.Success(affected);
+            }
+            finally
+            {
+                if (!saved) { restore(); }
+            }
         }
-        catch (Exception ex) when (!ex.IsTransientException())
+        catch (Exception ex) when (ex is not OperationCanceledException && !ex.IsTransientException())
         {
             return Result<long>.Failure(ex.GetFullMessage(), new ExceptionError(ex));
         }
@@ -338,13 +378,14 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
             if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure().WithErrors(result.Errors); }
 
             var stored = Result<TEntity>.Success(entity);
+            var hasOriginalValues = false;
             if (isNew)
             {
                 this.HandleInsert(entity);
             }
             else
             {
-                stored = await this.HandleUpdateAsync(entity, intent, restoring, cancellationToken);
+                (stored, hasOriginalValues) = await this.HandleUpdateAsync(entity, intent, restoring, cancellationToken);
                 if (stored.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(stored); }
             }
 
@@ -362,13 +403,33 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
                 }
             }
 
-            result = await this.StageBehaviorsAsync(callbacks, entity, false, completion, cancellationToken);
-            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure().WithErrors(result.Errors); }
+            var action = isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated;
+            var flushKey = isNew && callbacks?.TransactionalBehaviors?.Any(b => b.RequiresGeneratedKey) == true &&
+                !this.context.Entry(stored.Value).IsKeySet;
 
-            await this.context.SaveChangesAsync(cancellationToken);
+            async Task<Result> SaveAsync()
+            {
+                if (flushKey)
+                {
+                    await this.context.SaveChangesAsync(cancellationToken);
+                }
+
+                var staged = await this.StageBehaviorsAsync(callbacks, entity, false, completion, cancellationToken,
+                    stored.Value, action, hasOriginalValues, transactionValidated: flushKey);
+                if (staged.IsFailure) { return staged; }
+
+                await this.context.SaveChangesAsync(cancellationToken);
+                return Result.Success();
+            }
+
+            result = flushKey
+                ? await this.ExecuteAtomicWriteAsync(SaveAsync, cancellationToken)
+                : await SaveAsync();
+            if (result.IsFailure) { return Result<(TEntity, RepositoryActionResult)>.Failure(result); }
+
             saved = true;
             var completed = this.CompleteWrite(restore, completion);
-            var outcome = stored.Wrap((stored.Value, isNew ? RepositoryActionResult.Inserted : RepositoryActionResult.Updated));
+            var outcome = stored.Wrap((stored.Value, action));
             return Result<(TEntity, RepositoryActionResult)>.Merge(outcome, beforeWrite, completed);
         }
         catch (DbUpdateConcurrencyException ex)
@@ -394,25 +455,86 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
         }
     }
 
+    private bool HasExternalTransaction() =>
+        Transaction.Current is not null || this.context.Database.GetEnlistedTransaction() is not null ||
+        (this.context.Database.CurrentTransaction is { } current &&
+            EntityFrameworkActiveEntityTransaction.Current(this.context)?.Owns(current) != true);
+
+    // A generated key or set update needs two database writes. Preserve earlier work in an owned transaction.
+    private async Task<Result> ExecuteAtomicWriteAsync(Func<Task<Result>> write, CancellationToken cancellationToken)
+    {
+        if (this.HasExternalTransaction())
+        {
+            return Result.Failure(new InvalidOperationError("Transactional ActiveEntity behaviors require an owned ActiveEntity transaction."));
+        }
+
+        var current = this.context.Database.CurrentTransaction;
+        if (current is null)
+        {
+            await using var transaction = await this.context.Database.BeginTransactionAsync(cancellationToken);
+            var result = await write();
+            if (result.IsSuccess) { await transaction.CommitAsync(cancellationToken); }
+
+            return result;
+        }
+
+        if (!current.SupportsSavepoints)
+        {
+            return Result.Failure(new InvalidOperationError("This ActiveEntity write requires transaction savepoints."));
+        }
+
+        var savepoint = Guid.NewGuid().ToString("N");
+        await current.CreateSavepointAsync(savepoint, cancellationToken);
+        var completed = false;
+        try
+        {
+            var result = await write();
+            if (result.IsSuccess)
+            {
+                await current.ReleaseSavepointAsync(savepoint, cancellationToken);
+                completed = true;
+            }
+
+            return result;
+        }
+        finally
+        {
+            if (!completed)
+            {
+                try
+                {
+                    await current.RollbackToSavepointAsync(savepoint, CancellationToken.None);
+                    await current.ReleaseSavepointAsync(savepoint, CancellationToken.None);
+                }
+                catch
+                {
+                    EntityFrameworkActiveEntityTransaction.RequireDisposal(this.context);
+                    throw;
+                }
+            }
+        }
+    }
+
     private async Task<Result> StageBehaviorsAsync(ActiveEntityCallbackOptions<TEntity, TId> callbacks,
-        TEntity entity, bool before, List<Action> completion, CancellationToken cancellationToken)
+        TEntity entity, bool before, List<Action> completion, CancellationToken cancellationToken,
+        TEntity target = null, RepositoryActionResult action = RepositoryActionResult.None,
+        bool hasOriginalValues = false, bool transactionValidated = false)
     {
         if (callbacks?.TransactionalBehaviors is not { Count: > 0 } behaviors)
         {
             return Result.Success();
         }
 
-        if (Transaction.Current is not null ||
-            this.context.Database.GetEnlistedTransaction() is not null ||
-            (this.context.Database.CurrentTransaction is { } current &&
-                EntityFrameworkActiveEntityTransaction.Current(this.context)?.Owns(current) != true))
+        if (!transactionValidated && this.HasExternalTransaction())
         {
             return Result.Failure(new InvalidOperationError("Transactional ActiveEntity behaviors require an owned ActiveEntity transaction."));
         }
 
         foreach (var behavior in behaviors)
         {
-            var staged = await behavior.StageAsync(entity, this.context, before, cancellationToken);
+            var staged = target is null
+                ? await behavior.StageAsync(entity, this.context, before, cancellationToken)
+                : await behavior.StageWriteAsync(entity, target, action, this.context, hasOriginalValues, cancellationToken);
             if (staged.IsFailure) { return Result.Failure().WithErrors(staged.Errors); }
 
             if (staged.Value is not null) { completion.Add(staged.Value); }
@@ -1487,13 +1609,14 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
         }
     }
 
-    private async Task<Result<TEntity>> HandleUpdateAsync(TEntity entity, WriteIntent intent, bool restoring, CancellationToken cancellationToken)
+    private async Task<(Result<TEntity> Stored, bool HasOriginalValues)> HandleUpdateAsync(
+        TEntity entity, WriteIntent intent, bool restoring, CancellationToken cancellationToken)
     {
         var tracked = this.WithoutFullChangeDetection(() => this.context.ChangeTracker.Entries<TEntity>()
             .FirstOrDefault(entry => Equals(entry.Entity.Id, entity.Id)));
         if (tracked is not null && !ReferenceEquals(tracked.Entity, entity) && this.options.MergeStrategy is null)
         {
-            return Result<TEntity>.Failure(new ConflictError("A different instance with the same identity is already tracked."));
+            return (Result<TEntity>.Failure(new ConflictError("A different instance with the same identity is already tracked.")), false);
         }
 
         if (entity is IAuditable source)
@@ -1525,21 +1648,24 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
             : await this.options.MergeStrategy(this.context, entity, cancellationToken);
         if (merged.IsFailure)
         {
-            return merged;
+            return (merged, false);
         }
 
         if (merged.Value is not { } target)
         {
-            return Result<TEntity>.Failure(new InvalidOperationError("The merge strategy succeeded without returning an entity."));
+            return (Result<TEntity>.Failure(new InvalidOperationError("The merge strategy succeeded without returning an entity.")), false);
         }
 
+        // A merge can materialize its own tracked target. Attaching a detached instance fabricates originals.
+        var hasOriginalValues = ReferenceEquals(tracked?.Entity, target) ||
+            (this.options.MergeStrategy is not null && this.WithoutFullChangeDetection(() => this.context.Entry(target).State != EntityState.Detached));
         if (!ReferenceEquals(tracked?.Entity, target))
         {
             this.context.Update(target);
         }
 
         this.ApplyConcurrency(target, entity);
-        return merged;
+        return (merged, hasOriginalValues);
     }
 
     private void ApplyConcurrency(TEntity target, TEntity caller)
@@ -1806,7 +1932,7 @@ public partial class EntityFrameworkActiveEntityProvider<TEntity, TId, TContext>
 
         foreach (var include in (options?.Includes ?? []).Insert(options?.Include))
         {
-            query = query.Include(include.Expression);
+            query = include.Path is null ? query.Include(include.Expression) : query.Include(include.Path);
         }
 
         IOrderedQueryable<TEntity> orderedQuery = null;

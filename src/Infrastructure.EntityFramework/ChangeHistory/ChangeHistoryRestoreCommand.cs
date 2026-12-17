@@ -21,6 +21,7 @@ using BridgingIT.DevKit.Common;
 using BridgingIT.DevKit.Domain.Model;
 using BridgingIT.DevKit.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
 /// Restores scalar ChangeHistory rows using configured domain restore policies.
@@ -40,6 +41,7 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
     private const string RestoredFromChangeSetIdProperty = "RestoredFromChangeSetId";
     private readonly TContext context;
     private readonly IGenericRepository<TEntity> repository;
+    private readonly IActiveEntityChangeHistoryStore<TEntity, TContext> activeEntityStore;
     private readonly ChangeHistoryOptions options;
     private readonly IServiceProvider serviceProvider;
     private readonly ISerializer serializer;
@@ -49,21 +51,25 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
     /// Initializes a new instance of the <see cref="ChangeHistoryRestoreCommandHandler{TEntity,TContext}" /> class.
     /// </summary>
     /// <param name="context">The EF Core context containing ChangeHistory rows.</param>
-    /// <param name="repository">The entity repository.</param>
+    /// <param name="repository">The repository, if this type uses repository persistence.</param>
     /// <param name="options">The ChangeHistory options.</param>
     /// <param name="serviceProvider">The service provider used to resolve typed restore handlers.</param>
     /// <param name="serializer">The value serializer.</param>
     /// <param name="currentUserAccessor">The current user accessor.</param>
+    /// <example><code>var handler = services.GetRequiredService&lt;ChangeHistoryRestoreCommandHandler&lt;Customer, Store&gt;&gt;();</code></example>
     public ChangeHistoryRestoreCommandHandler(
         TContext context,
-        IGenericRepository<TEntity> repository,
-        ChangeHistoryOptions options,
+        IGenericRepository<TEntity> repository = null,
+        ChangeHistoryOptions options = null,
         IServiceProvider serviceProvider = null,
         ISerializer serializer = null,
         ICurrentUserAccessor currentUserAccessor = null)
     {
         EnsureArg.IsNotNull(context, nameof(context));
-        EnsureArg.IsNotNull(repository, nameof(repository));
+        if (repository is null)
+        {
+            this.activeEntityStore = serviceProvider?.GetService<IActiveEntityChangeHistoryStore<TEntity, TContext>>();
+        }
 
         this.context = context;
         this.repository = repository;
@@ -79,6 +85,7 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
     /// <param name="command">The restore command.</param>
     /// <param name="cancellationToken">A token to observe while restoring.</param>
     /// <returns>A restore result with the new restore change set id.</returns>
+    /// <example><code>var result = await handler.HandleAsync(new(customerId, changeSetId), ct);</code></example>
     public async Task<Result<ChangeHistoryRestoreResult>> HandleAsync(
         ChangeHistoryRestoreCommand<TEntity> command,
         CancellationToken cancellationToken = default)
@@ -94,7 +101,23 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
             return Result<ChangeHistoryRestoreResult>.Failure(new ValidationError($"ChangeHistory is not configured for {typeof(TEntity).Name}."));
         }
 
-        var entity = await this.repository.FindOneAsync(command.EntityId, new FindOptions<TEntity> { NoTracking = false }, cancellationToken).AnyContext();
+        TEntity entity;
+        if (this.activeEntityStore is not null)
+        {
+            var found = await this.activeEntityStore.FindAsync(command.EntityId, entityOptions, cancellationToken);
+            if (found.IsFailure) { return Result<ChangeHistoryRestoreResult>.Failure(found); }
+
+            entity = found.Value;
+        }
+        else if (this.repository is not null)
+        {
+            entity = await this.repository.FindOneAsync(command.EntityId, new FindOptions<TEntity> { NoTracking = false }, cancellationToken).AnyContext();
+        }
+        else
+        {
+            return Result<ChangeHistoryRestoreResult>.Failure(new InvalidOperationError($"No restore provider is registered for {typeof(TEntity).Name}."));
+        }
+
         if (entity is null)
         {
             return Result<ChangeHistoryRestoreResult>.Failure(new NotFoundError($"{typeof(TEntity).Name} ({command.EntityId}) was not found."));
@@ -230,13 +253,24 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
                 command.Reason));
         }
 
-        this.context.Set<ChangeHistoryEntry>().AddRange(restoreRows);
         using (ChangeHistoryCaptureScope.Suppress())
         {
-            await this.repository.UpdateAsync(entity, cancellationToken).AnyContext();
+            if (this.activeEntityStore is not null)
+            {
+                var update = await this.activeEntityStore.UpdateAsync(entity, restoreRows, cancellationToken);
+                if (update.IsFailure)
+                {
+                    this.RollbackRestoreSnapshot(entity, restoreSnapshot);
+                    return Result<ChangeHistoryRestoreResult>.Failure(update);
+                }
+            }
+            else
+            {
+                this.context.Set<ChangeHistoryEntry>().AddRange(restoreRows);
+                await this.repository.UpdateAsync(entity, cancellationToken).AnyContext();
+                await this.context.SaveChangesAsync(cancellationToken).AnyContext();
+            }
         }
-
-        await this.context.SaveChangesAsync(cancellationToken).AnyContext();
 
         return Result<ChangeHistoryRestoreResult>.Success(new ChangeHistoryRestoreResult(restoreChangeSetId, restoreRows.Count));
     }
@@ -246,13 +280,13 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
         IReadOnlyList<ChangeHistoryEntry> selectedRows,
         CancellationToken cancellationToken)
     {
-        var changedDate = selectedRows.Min(e => e.ChangedDate);
+        var changedDate = selectedRows.Min(e => e.ChangedDateTicks);
         var rows = await this.context.Set<ChangeHistoryEntry>()
             .AsNoTracking()
             .Where(e => e.EntityType == typeof(TEntity).Name)
             .Where(e => e.EntityId == command.EntityId.ToString())
-            .Where(e => e.ChangeSetId == command.ChangeSetId || e.ChangedDate >= changedDate)
-            .OrderBy(e => e.ChangedDate)
+            .Where(e => e.ChangeSetId == command.ChangeSetId || e.ChangedDateTicks >= changedDate)
+            .OrderBy(e => e.ChangedDateTicks)
             .ThenBy(e => e.ChangeSetSequence)
             .ThenBy(e => e.Id)
             .ToListAsync(cancellationToken).AnyContext();
@@ -268,7 +302,7 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
 
         return nonScalarRows
             .Concat(scalarRows)
-            .OrderBy(e => e.ChangedDate)
+            .OrderBy(e => e.ChangedDateTicks)
             .ThenBy(e => e.ChangeSetSequence)
             .ThenBy(e => e.Id)
             .ToList();
@@ -848,7 +882,6 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
             ChangedByUserName = this.currentUserAccessor.UserName,
             ChangedByEmail = this.currentUserAccessor.Email,
             ChangedDate = changedDate,
-            ChangedDateTicks = changedDate.UtcTicks,
             Reason = reason,
             CorrelationId = Activity.Current?.TraceId.ToString(),
             FlowId = Activity.Current?.RootId,
@@ -899,7 +932,6 @@ public class ChangeHistoryRestoreCommandHandler<TEntity, TContext>
             ChangedByUserName = this.currentUserAccessor.UserName,
             ChangedByEmail = this.currentUserAccessor.Email,
             ChangedDate = changedDate,
-            ChangedDateTicks = changedDate.UtcTicks,
             Reason = reason,
             CorrelationId = Activity.Current?.TraceId.ToString(),
             FlowId = Activity.Current?.RootId,

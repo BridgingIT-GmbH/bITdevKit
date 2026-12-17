@@ -41,6 +41,7 @@ public class ChangeHistoryQueryService<TContext>
     /// <param name="query">The query filters and paging.</param>
     /// <param name="cancellationToken">A token to observe while querying.</param>
     /// <returns>A paged result of safe ChangeHistory records.</returns>
+    /// <example><code>var page = await service.FindAllAsync(new() { EntityId = id.ToString() }, ct);</code></example>
     public async Task<ResultPaged<ChangeHistoryRecord>> FindAllAsync(
         ChangeHistoryFindAllQuery query,
         CancellationToken cancellationToken = default)
@@ -54,8 +55,8 @@ public class ChangeHistoryQueryService<TContext>
 
         var totalCount = await entries.LongCountAsync(cancellationToken).AnyContext();
         entries = query.OrderAscending
-            ? entries.OrderBy(e => e.ChangedDate).ThenBy(e => e.ChangeSetSequence).ThenBy(e => e.Id)
-            : entries.OrderByDescending(e => e.ChangedDate).ThenBy(e => e.ChangeSetSequence).ThenBy(e => e.Id);
+            ? entries.OrderBy(e => e.ChangedDateTicks).ThenBy(e => e.ChangeSetSequence).ThenBy(e => e.Id)
+            : entries.OrderByDescending(e => e.ChangedDateTicks).ThenBy(e => e.ChangeSetSequence).ThenBy(e => e.Id);
 
         var values = await entries
             .Skip((page - 1) * pageSize)
@@ -261,12 +262,12 @@ public class ChangeHistoryQueryService<TContext>
 
         if (query.ChangedDateFrom.HasValue)
         {
-            entries = entries.Where(e => e.ChangedDate >= query.ChangedDateFrom.Value);
+            entries = entries.Where(e => e.ChangedDateTicks >= query.ChangedDateFrom.Value.UtcTicks);
         }
 
         if (query.ChangedDateTo.HasValue)
         {
-            entries = entries.Where(e => e.ChangedDate <= query.ChangedDateTo.Value);
+            entries = entries.Where(e => e.ChangedDateTicks <= query.ChangedDateTo.Value.UtcTicks);
         }
 
         if (!string.IsNullOrWhiteSpace(query.Operation))

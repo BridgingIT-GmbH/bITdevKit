@@ -10,15 +10,15 @@
 
 ChangeHistory fills the space between simple audit metadata and full event sourcing. `AuditState` can tell you that an entity was updated, while ChangeHistory records which persisted values changed, what the old and new serialized values were, who changed them, and which values were changed together.
 
-The feature is designed for regular repository-backed aggregates and entities. It stores one row per changed value in an EF Core managed `__ChangeHistory` table and keeps the Domain and Application layers persistence-ignorant.
+EF Core repositories and [Active Entities](./features-domain-activeentity.md#change-history-behavior) share the same history table, `__ChangeHistory_Entries`. Each row describes one changed value. You can query and restore an Active Entity without registering a repository.
 
 ChangeHistory can capture:
 
 - fluent `EntityChange` updates created through `.Change().Set(...).Apply()`
-- direct property mutations saved through repository `UpdateAsync(...)` or update-style `UpsertAsync(...)`
-- optional create snapshots from repository `InsertAsync(...)` or insert-style `UpsertAsync(...)`
+- direct property mutations saved through `UpdateAsync(...)` or update-style `UpsertAsync(...)`
+- optional create snapshots from `InsertAsync(...)` or insert-style `UpsertAsync(...)`
 - optional summary or detailed capture from explicitly decorated native `IEntityBulkInserter<TEntity>` operations
-- repository `UpdateSetAsync(...)` bulk updates, with safety limits
+- `UpdateSetAsync(...)` bulk updates, with safety limits
 - owned values, identifiable collections, and configured object graphs
 - restore operations as new history rows
 
@@ -30,7 +30,7 @@ transaction boundaries, limit the cost of bulk capture, and restore data through
 
 ## Solution
 
-ChangeHistory decorates repository and native bulk-insert operations. It converts configured changes
+ChangeHistory runs as a behavior on EF Core repositories, Active Entities, and native bulk inserters. It converts configured changes
 into property-level rows, groups those rows into change sets, applies value-protection policies, and
 provides query and opt-in restore services without making domain entities depend on EF Core.
 
@@ -45,34 +45,41 @@ provides query and opt-in restore services without making domain entities depend
 
 ## Architecture
 
-At runtime, ChangeHistory sits beside repository persistence. Domain and Application code stay persistence-ignorant, while the EF repository behavior translates configured entity changes into rows in the `__ChangeHistory` table.
+The repository and ActiveEntity behaviors use the same capture code. The EF Core context saves the entity and its history in the same transaction.
 
 ```mermaid
 flowchart LR
     Domain["Domain entity\nEntityChange or direct mutation"]
     Repository["Repository operation\nInsert, Update, Upsert, UpdateSet"]
+    Active["ActiveEntity operation"]
     Behavior["RepositoryChangeHistoryBehavior"]
+    ActiveBehavior["ActiveEntityChangeHistoryBehavior"]
+    Capture["ChangeHistoryCapture"]
     Options["ChangeHistoryOptions\ntracked entities, policies, paths"]
     DbContext["EF Core DbContext"]
     EntityTable["Entity tables"]
-    HistoryTable["__ChangeHistory\none row per changed value"]
+    HistoryTable["__ChangeHistory_Entries\none row per changed value"]
     QueryService["ChangeHistoryQueryService"]
     Endpoints["Minimal API endpoints\nread and restore"]
 
     Domain --> Repository
     Repository --> Behavior
-    Options --> Behavior
-    Behavior --> DbContext
+    Domain --> Active --> ActiveBehavior
+    Options --> Capture
+    Behavior --> Capture
+    ActiveBehavior --> Capture
+    Capture --> DbContext
     DbContext --> EntityTable
     DbContext --> HistoryTable
     HistoryTable --> QueryService
     QueryService --> Endpoints
     Endpoints --> Behavior
+    Endpoints --> ActiveBehavior
 ```
 
 ### Capture flow
 
-The repository behavior chooses the capture source from the configured operation and strategy. Every captured property row belongs to a `ChangeSetId`; bulk updates also share a `BulkOperationId`.
+The operation and strategy determine the capture source. Every property row belongs to a `ChangeSetId`. Bulk updates also share a `BulkOperationId`.
 
 ```mermaid
 flowchart TD
@@ -194,7 +201,7 @@ Use [Event Sourcing](./features-event-sourcing.md) instead when the event stream
 
 ## Basic Usage
 
-Register capture for the entity, add the repository behavior, and register query services:
+For [Active Entities](#active-entities), register the behavior on the EF provider. For repositories, register capture and the repository behavior together.
 
 ```csharp
 services.AddChangeHistory(options => options
@@ -261,7 +268,7 @@ Name: "Ada" -> "Ada Lovelace"
 
 Each persisted row represents one captured value change. Rows include the entity type and id, property name/path, old value, new value, operation, capture source, status, user/request metadata, and grouping ids.
 
-The default table name is `__ChangeHistory`.
+The default table name is `__ChangeHistory_Entries`.
 
 ### Change sets
 
@@ -277,7 +284,7 @@ ChangeHistory distinguishes where a row came from:
 - `RepositorySnapshot`: comparison between the submitted entity and a persisted baseline
 - `EfChangeTracker`: EF Core original/current value comparison for tracked entities
 - `Create`: an explicit initial-value snapshot during insert
-- `UpdateSet`: repository set-based update capture
+- `UpdateSet`: set-based update capture
 - `Restore`: a restore command writing the undo operation as new history
 
 ### Value policies
@@ -323,9 +330,26 @@ services.AddChangeHistory(options =>
 Only tracked entity types are captured. This keeps the feature explicit and avoids recording history for every repository by accident.
 For entities implementing `IConcurrency`, `ConcurrencyVersion` is excluded automatically; an explicit property policy can override the convention.
 
-### 3. Add the repository behavior
+### 3. Register the write behavior
 
-ChangeHistory is persisted through the repository behavior pipeline:
+#### Active Entities
+
+For an entity derived from `ActiveEntity<TodoItem, TodoItemId>`, register the behavior on its EF Core provider. Use the same context that maps `ChangeHistoryEntry` and the same `AddChangeHistory` configuration from step 2.
+
+```csharp
+services.AddActiveEntity(config => config.For<TodoItem, TodoItemId>()
+	.UseEntityFrameworkProvider<CoreDbContext>()
+	.AddChangeHistoryBehavior<CoreDbContext>());
+```
+
+- `InsertAsync`, `UpdateAsync`, and `UpsertAsync` capture the operation selected by the provider. Insert history uses the assigned key, including keys generated by the database. Updates compare the merged entity with its persisted snapshot or tracked originals.
+- `UpdateAsync(set => …)` and `UpdateSetAsync` use the set capture policy. Use a context without pending changes. Above the configured limit, `Required` rejects the update and `BestEffort` records one summary with the affected count.
+- An owned ActiveEntity transaction acknowledges fluent changes on commit. Rollback keeps pending changes available for retry. Generated keys and set updates require savepoints inside an existing transaction. Delete operations produce no property history.
+- `IChangeHistoryService<TodoItem, CoreDbContext>` supports row queries, grouped queries, and authorized restores. With only ActiveEntity persistence registered, restore runs through the ActiveEntity update lifecycle. If both persistence paths are registered, restore uses the repository.
+
+#### Repositories
+
+Register the behavior inside the transactional repository pipeline.
 
 ```csharp
 services.AddEntityFrameworkRepository<TodoItem, CoreDbContext>()
@@ -339,7 +363,7 @@ Place the behavior inside the same transactional repository pipeline as the enti
 
 ### 4. Add native bulk-insert capture when needed
 
-Native `IEntityBulkInserter<TEntity>` operations are deliberately independent from repository behaviors. `CaptureCreates()` therefore covers repository inserts and insert-style upserts only. To capture native inserts, opt in separately and add the bulk behavior explicitly:
+ActiveEntity `BulkInsertAsync` delegates to the native `IEntityBulkInserter<TEntity>`. Enable native capture separately with `CaptureBulkInserts()` and the bulk behavior below. The per-entity create behavior does not run on this path.
 
 ```csharp
 services.AddChangeHistory(options => options
@@ -392,10 +416,10 @@ Configure global defaults through `services.AddChangeHistory(options => ...)`.
 | Builder method or option | Default | Purpose |
 | --- | --- | --- |
 | `UseCaptureStrategy(strategy)` | global default | Overrides the global capture strategy for this entity. |
-| `CaptureDirectMutations(strategy, mode)` | disabled | Enables direct mutation capture for repository updates and update-style upserts. Also sets the entity capture strategy. |
-| `CaptureCreates()` | disabled | Captures initial values during repository insert and insert-style upsert. It does not capture native `IEntityBulkInserter<TEntity>` operations. Create rows are not restoreable by default. |
+| `CaptureDirectMutations(strategy, mode)` | disabled | Enables direct mutation capture for updates and update-style upserts. Also sets the entity capture strategy. |
+| `CaptureCreates()` | disabled | Captures initial values during insert and insert-style upsert. It does not capture native `IEntityBulkInserter<TEntity>` operations. Create rows are not restoreable by default. |
 | `CaptureBulkInserts(mode, maxDetailedEntities)` | disabled; `Summary` and `1000` after opt-in | Captures explicitly decorated native bulk inserts. Summary mode writes one row per batch; detailed mode writes initial scalar values and enforces the safety limit. |
-| `CaptureUpdateSet(mode, maxAffectedRows)` | disabled | Captures repository `UpdateSetAsync(...)` operations. `maxAffectedRows` overrides the global safety limit for this entity. |
+| `CaptureUpdateSet(mode, maxAffectedRows)` | disabled | Captures `UpdateSetAsync(...)` operations. `maxAffectedRows` overrides the global safety limit for this entity. |
 | `CaptureChanges(directMutationMode, updateSetMode, updateSetMaxAffectedRows)` | required direct mutations, best-effort update sets | Enables create, direct-mutation, and set-based update capture as one explicit preset. |
 | `Exclude(property)` | `ConcurrencyVersion` for `IConcurrency` entities | Does not persist a row for the selected property. |
 | `Redact(property)` | none | Persists a row but stores `***REDACTED***` instead of serialized old/new values and stores value hashes. |
@@ -453,7 +477,7 @@ Value policies determine whether stored rows contain serialized values and wheth
 | `Include` | Keeps the full serialized value. |
 | `Truncate` | Truncates serialized values to the configured maximum length and stores hashes. Truncated rows are not restoreable because the full value is unavailable. |
 | `HashOnly` | Stores only hashes for oversized values. |
-| `Reject` | Rejects capture when a serialized value exceeds the configured maximum. In `Required` capture paths this aborts the repository operation. |
+| `Reject` | Rejects capture when a serialized value exceeds the configured maximum. In `Required` capture paths this aborts the write. |
 
 ### Capture modes
 
@@ -461,8 +485,8 @@ Capture modes describe what happens when a configured source cannot capture safe
 
 | Mode | Behavior |
 | --- | --- |
-| `BestEffort` | Logs/skips failed capture or records a summary row when supported. The repository operation may continue. |
-| `Required` | Fails before the repository operation is saved when capture cannot be completed safely. |
+| `BestEffort` | Logs/skips failed capture or records a summary row when supported. The write may continue. |
+| `Required` | Fails before the write is saved when capture cannot be completed safely. |
 | `Disabled` | Disables that capture source. Builder methods set the corresponding enabled flag to `false`. |
 
 ### Capture paths
@@ -472,7 +496,7 @@ Capture modes describe what happens when a configured source cannot capture safe
 | Option | Meaning |
 | --- | --- |
 | `Path` | Property or graph path used in history metadata, such as `BillingAddress` or `Orders`. |
-| `IncludePath` | EF include path used to load repository baselines. Defaults to `Path`. |
+| `IncludePath` | EF include path used to load persisted baselines. Defaults to `Path`. |
 | `Kind` | `Owned`, `Collection`, or `Graph`. |
 | `CollectionItemType` | CLR type for collection items. |
 | `CollectionItemIdentity` | Optional identity accessor for collection items. |
@@ -589,7 +613,7 @@ Inherited endpoint group options from `EndpointsOptionsBase` also apply:
 
 | Method | Registers |
 | --- | --- |
-| `AddChangeHistory(configure)` | Singleton `ChangeHistoryOptions` for repository behaviors, query services, endpoint registration, and restore services. Calls `Validate()`, registers configured entity-level restore authorizers, and returns `ChangeHistoryBuilderContext`. |
+| `AddChangeHistory(configure)` | Singleton `ChangeHistoryOptions` for repository and ActiveEntity behaviors, query services, endpoint registration, and restore services. Calls `Validate()`, registers configured entity-level restore authorizers, and returns `ChangeHistoryBuilderContext`. |
 | `WithReadAuthorizer<TContext, TAuthorizer>()` | Scoped `IChangeHistoryReadAuthorizer<TContext>` implementation. |
 | `WithRestoreRequestAuthorizer<TEntity, TContext, TAuthorizer>()` | Scoped `IChangeHistoryRestoreRequestAuthorizer<TEntity, TContext>` implementation. |
 | `AddChangeHistoryServices<TContext>()` | `ChangeHistoryQueryService<TContext>` for querying rows and grouped change sets. |
@@ -598,7 +622,8 @@ Inherited endpoint group options from `EndpointsOptionsBase` also apply:
 | `AddChangeHistoryRequesterHandlers<TEntity, TContext>()` | Requester handler for restore commands for one entity/context pair. |
 | `AddChangeHistoryEndpoints<TEntity, TContext>(options, enabled)` | ChangeHistory services and HTTP endpoint registration for one entity/context pair. |
 | `AddChangeHistoryDashboard<TEntity, TContext>(configure, enabled)` | Optional dashboard settings override for one entity/context pair, without management REST endpoints. |
-| `DbSet<ChangeHistoryEntry> ChangeHistory` | Adds the annotated EF Core `ChangeHistoryEntry` mapping to the DbContext model. Defaults to `__ChangeHistory`. |
+| `DbSet<ChangeHistoryEntry> ChangeHistory` | Adds the annotated EF Core `ChangeHistoryEntry` mapping to the DbContext model. Defaults to `__ChangeHistory_Entries`. |
+| `AddChangeHistoryBehavior<TContext>()` | Adds EF Core ActiveEntity capture and registers the ActiveEntity restore path. |
 | `AddEntityFrameworkRepository<TEntity, TContext>().WithBehavior<RepositoryChangeHistoryBehavior<TEntity, TContext>>()` | Repository capture behavior for inserts, updates, upserts, and set-based updates. |
 
 ### Extension points
@@ -775,7 +800,7 @@ services.AddDashboard(options => options
 app.MapEndpoints();
 ```
 
-Configure capture, the EF context and entity repository as described above. `AddChangeHistory` registers the generic read and restore services. Discovery uses DevKit context registrations and standard EF context options, inspecting EF model metadata without querying the database. The Razor slices query the ChangeHistory services directly on the server, and refresh returns an HTML fragment. Restore posts to the dashboard action, which invokes the restore service directly. Management REST endpoints are optional and are registered separately with `AddChangeHistoryEndpoints<TEntity, TContext>(...)` for clients that need them.
+Configure capture, the EF context and the repository or ActiveEntity behavior as described above. `AddChangeHistory` registers the generic read and restore services. Discovery uses DevKit context registrations and standard EF context options, inspecting EF model metadata without querying the database. The Razor slices query the ChangeHistory services directly on the server, and refresh returns an HTML fragment. Restore posts to the dashboard action, which invokes the restore service directly. Management REST endpoints are optional and are registered separately with `AddChangeHistoryEndpoints<TEntity, TContext>(...)` for clients that need them.
 
 Choose a registration and apply entity, property, operation, capture, change-set, user or date filters. Change Sets groups related audit rows. Rows shows individual property changes. Select a change set to inspect its details and the restore controls. Dashboard access follows the dashboard's authorization configuration; ChangeHistory read and restore authorizers run in the services. REST endpoint policies do not configure dashboard authorization. Displayed values depend on `ChangeHistoryDashboardOptions.IncludeValues`, which defaults to `false` independently of the REST endpoint setting.
 
@@ -879,7 +904,8 @@ services.AddChangeHistory(options => options
 ## Relationship to other features
 
 - [Domain](./features-domain.md) owns entity modeling and fluent `EntityChange` patterns.
-- [Domain Repositories](./features-domain-repositories.md) provide the repository operations that ChangeHistory decorates.
+- [Active Entities](./features-domain-activeentity.md#change-history-behavior) use the EF Core provider to capture writes.
+- [Domain Repositories](./features-domain-repositories.md) provide the writes that ChangeHistory decorates.
 - [Entity Permissions](./features-entitypermissions.md) can authorize ChangeHistory read and restore access.
 - [Presentation Endpoints](./features-presentation-endpoints.md) maps registered ChangeHistory endpoints through `app.MapEndpoints()`.
 - [Common Serialization](./common-serialization.md) supplies the JSON conventions used for stored old/new values.

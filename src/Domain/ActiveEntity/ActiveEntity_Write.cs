@@ -605,7 +605,10 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                 }
 
                 // provider action
-                result = Result<long>.Merge(result, await ctx.Provider.UpdateSetAsync(specification, set, options, cancellationToken).AnyContext());
+                var update = ctx.Provider is IActiveEntityTransactionalUpdateSetProvider<TEntity> provider
+                    ? provider.UpdateSetAsync([specification], set, options, TransactionalBehaviors(ctx), cancellationToken)
+                    : ctx.Provider.UpdateSetAsync(specification, set, options, cancellationToken);
+                result = Result<long>.Merge(result, await update.AnyContext());
 
                 foreach (var behavior in ctx.Behaviors)
                 {
@@ -671,7 +674,10 @@ public abstract partial class ActiveEntity<TEntity, TId> : Entity<TId> // Write 
                     if (result.IsFailure) return result;
                 }
 
-                result = Result<long>.Merge(result, await ctx.Provider.UpdateSetAsync(specifications, set, options, cancellationToken).AnyContext());
+                var update = ctx.Provider is IActiveEntityTransactionalUpdateSetProvider<TEntity> provider
+                    ? provider.UpdateSetAsync(specifications, set, options, TransactionalBehaviors(ctx), cancellationToken)
+                    : ctx.Provider.UpdateSetAsync(specifications, set, options, cancellationToken);
+                result = Result<long>.Merge(result, await update.AnyContext());
 
                 foreach (var behavior in ctx.Behaviors)
                 {

@@ -56,6 +56,16 @@ public static class EntityChangeHistoryAccessor
         return result;
     }
 
+    /// <summary>Removes only the changes included in a confirmed write, preserving later edits.</summary>
+    /// <example><code>EntityChangeHistoryAccessor.AcknowledgeChangeSets(customer, savedIds);</code></example>
+    public static void AcknowledgeChangeSets(IEntity entity, IReadOnlySet<Guid> savedIds)
+    {
+        if (entity is not null && PendingChangeSets.TryGetValue(entity, out var buffer))
+        {
+            buffer.Remove(savedIds);
+        }
+    }
+
     internal static void AddPendingChangeSet(IEntity entity, EntityChangeSet changeSet)
     {
         if (entity is null || changeSet is null || changeSet.PropertyChanges.Count == 0)
@@ -73,6 +83,8 @@ public static class EntityChangeHistoryAccessor
         public void Add(EntityChangeSet changeSet) => this.changeSets.Add(changeSet);
 
         public IReadOnlyList<EntityChangeSet> Snapshot() => this.changeSets.ToArray();
+
+        public void Remove(IReadOnlySet<Guid> savedIds) => this.changeSets.RemoveAll(change => savedIds.Contains(change.ChangeSetId));
 
         public void Clear() => this.changeSets.Clear();
     }

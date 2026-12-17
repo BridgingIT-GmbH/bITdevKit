@@ -2,6 +2,20 @@
 
 This changelog includes unreleased changes on `main` and the full tagged release history from the `main` branch.
 
+## [10.0.138] - 2026-12-17
+
+- Added **Secrets:** New `Common.Secrets` package with encrypted managed secret storage, caching, change notifications, auditing, health checks and status reporting
+- Added **Certificates and Access Tokens:** Certificate loading with reload and validation, and OAuth client-credentials access tokens with background renewal, integrated with Secrets, health checks, dashboards and notifications
+- Added **HTTP Clients:** Client profiles with secret, certificate and access token authentication (API keys in header or query parameter), bearer challenge handling, resilience, external API health checks, status reporting and chaos injection
+- Added **Modules:** Contract discovery (`IModuleContract`, `ILookupContract`, `LookupContractBase`) with consumer discovery and a Modules dashboard showing contracts and direct module dependencies
+- Added **Modules:** Message and queue subscription discovery, shown in the Messaging and Queueing dashboards
+- Added **Requester/Notifier:** Deferred notification publishing after EF Core transaction commit
+- Added **ActiveEntity:** Change history capture on writes, including restore and transactional update-set history, sharing the repository change history capture
+- Added **MCP:** Inter-module communication (Pull and Push) guidance for the CLI MCP server
+- Changed **EF Core (BREAKING):** Feature context interfaces now use the `Context` suffix. Replace `IAuditingDbContext`, `IMetricsDbContext`, `IProfilingDbContext` and `ISecretsDbContext` with `IAuditingContext`, `IMetricsContext`, `IProfilingContext` and `ISecretsContext`. No compatibility aliases are provided
+- Improved **Logging:** Idle background workers log periodic activity at Trace and useful work at Debug, with summaries for metrics, profiling and database collection
+- Improved **Metrics:** Standardized metric log key; routine collection and storage summaries moved to Trace
+
 ## [10.0.137] - 2026-12-16
 
 - Added **Caching:** Enhanced CacheManagementHandler to support optional dependencies with validation and test coverage

@@ -4,11 +4,38 @@
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities.MetricsStorage;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 /// <summary>Verifies runtime storage controls at the provider boundary.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~MetricsRuntimeStorageTests</code></example>
 public sealed class MetricsRuntimeStorageTests
 {
+    /// <summary>A flush logs the total accepted across batches, then stays quiet when the queue is empty.</summary>
+    /// <example><code>dotnet test --filter FlushAsync_MultipleBatchesThenEmpty_LogsOneSummary</code></example>
+    [Fact]
+    public async Task FlushAsync_MultipleBatchesThenEmpty_LogsOneSummary()
+    {
+        var logger = Substitute.For<ILogger<MetricsStorageCoordinator>>();
+        logger.IsEnabled(LogLevel.Debug).Returns(true);
+        var services = new ServiceCollection().AddSingleton(logger);
+        services.AddMetricsStorage(configure: options => options.BatchSize(1));
+        await using var host = services.BuildServiceProvider();
+        host.GetRequiredService<MetricsStorageSourceRegistry>().Register(new MetricsStorageSource("runtime_probe", now =>
+        [
+            MetricsStorageObservation.Create("runtime_probe", "first", "test", now, 1, MetricsStorageRecordKind.Checkpoint),
+            MetricsStorageObservation.Create("runtime_probe", "second", "test", now, 2, MetricsStorageRecordKind.Checkpoint)
+        ], _ => { }, () => { }));
+        var sut = host.GetRequiredService<MetricsStorageCoordinator>();
+
+        await sut.CaptureAsync();
+        await sut.FlushAsync();
+        await sut.FlushAsync();
+
+        var entry = logger.ReceivedCalls().Single(call => call.GetMethodInfo().Name == nameof(ILogger.Log)).GetArguments();
+        entry[0].ShouldBe(LogLevel.Debug);
+        entry[2].ToString().ShouldContain("count=2");
+    }
+
     /// <summary>A storage pause keeps pending data and resumes persistence from the current local aggregate.</summary>
     /// <example><code>await tests.Disable_Storage_PreservesQueueAndPersistsLocalChangesOnResume();</code></example>
     [Fact]

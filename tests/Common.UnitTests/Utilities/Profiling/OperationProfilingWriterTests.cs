@@ -5,9 +5,12 @@
 
 namespace BridgingIT.DevKit.Common.UnitTests.Utilities.Profiling;
 
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Time.Testing;
 
 /// <summary>Verifies bounded queue ownership, scheduling and uncertain write settlement.</summary>
+/// <example><code>dotnet test --filter FullyQualifiedName~OperationProfilingWriterTests</code></example>
 public sealed class OperationProfilingWriterTests
 {
     /// <summary>Checks that only an active original lease can publish completions.</summary>
@@ -388,6 +391,33 @@ public sealed class OperationProfilingWriterTests
         {
             await sut.StopAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5));
         }
+    }
+
+    /// <summary>Logs one Debug summary when maintenance removes data and stays quiet on the next empty pass.</summary>
+    /// <example><code>dotnet test --filter Maintenance_RemovalsThenIdle_LogsOnlyRemovalsAtDebug</code></example>
+    [Fact]
+    public async Task Maintenance_RemovalsThenIdle_LogsOnlyRemovalsAtDebug()
+    {
+        var h = Create();
+        var logger = Substitute.For<ILogger<ProfilingMaintenanceService>>();
+        logger.IsEnabled(LogLevel.Debug).Returns(true);
+        var provider = Substitute.For<IProfilingStorageProvider>();
+        provider.Capabilities.Returns(h.Real.Capabilities);
+        provider.ResumeMaintenanceAsync(Arg.Any<ProfilingMaintenanceRequest>(), Arg.Any<CancellationToken>()).Returns(
+            Result<ProfilingMaintenanceResult>.Success(new() { RemovedOperations = 2 }),
+            Result<ProfilingMaintenanceResult>.Success(new()));
+        using var sut = new ProfilingMaintenanceService(provider, Substitute.For<IHostApplicationLifetime>(),
+            h.Options, h.Health, logger, h.Profiler, h.Clock);
+
+        await sut.StartAsync(default);
+        await WaitUntil(() => sut.GetWorkSnapshot().Recent.Count == 1);
+        h.Clock.Advance(h.Options.Storage.MaintenanceInterval);
+        await WaitUntil(() => sut.GetWorkSnapshot().Recent.Count == 2);
+        await sut.StopAsync(default);
+
+        var entry = logger.ReceivedCalls().Single(call => call.GetMethodInfo().Name == nameof(ILogger.Log)).GetArguments();
+        entry[0].ShouldBe(LogLevel.Debug);
+        entry[2].ToString().ShouldContain("operations=2");
     }
 
     /// <summary>Records provider failures and runs the next scheduled pass in a fresh correlation scope.</summary>

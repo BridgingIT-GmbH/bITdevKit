@@ -7,12 +7,33 @@ using System.Diagnostics.Metrics;
 using System.Text.Json;
 using BridgingIT.DevKit.Infrastructure.EntityFramework;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Time.Testing;
 
 /// <summary>Exercises the database worker with a controlled clock, real ownership and a recording reader.</summary>
 /// <example><code>dotnet test --filter FullyQualifiedName~DatabaseMetricsCollectionTests</code></example>
 public sealed class DatabaseMetricsCollectionTests
 {
+    /// <summary>Only a due read produces a Debug entry when the worker polls twice at the same time.</summary>
+    /// <example><code>dotnet test --filter CollectAsync_SecondPollBeforeDeadline_LogsOnlyPublishedSnapshot</code></example>
+    [Fact]
+    public async Task CollectAsync_SecondPollBeforeDeadline_LogsOnlyPublishedSnapshot()
+    {
+        var logger = Substitute.For<ILogger<DatabaseMetricsCollectionCoordinator>>();
+        logger.IsEnabled(LogLevel.Debug).Returns(true);
+        await using var host = CreateHost(new Reader(), new FakeTimeProvider(), logger: logger);
+        var sut = host.GetRequiredService<DatabaseMetricsCollectionCoordinator>();
+        var resource = sut.GetResources().Single();
+        await host.GetRequiredService<MetricsResourceCoordinator>().RenewAsync();
+
+        await sut.CollectAsync(resource);
+        await sut.CollectAsync(resource);
+
+        var entry = logger.ReceivedCalls().Single(call => call.GetMethodInfo().Name == nameof(ILogger.Log)).GetArguments();
+        entry[0].ShouldBe(LogLevel.Debug);
+        entry[2].ToString().ShouldContain(resource);
+    }
+
     /// <summary>Keeps independent cadence and captures sparse history once.</summary>
     /// <example><code>await tests.Collect_SchedulesRateAndSizeIndependently();</code></example>
     [Fact]
@@ -354,11 +375,13 @@ public sealed class DatabaseMetricsCollectionTests
         sut.Capture(clock.GetUtcNow()).ShouldBeEmpty();
     }
 
-    private static ServiceProvider CreateHost(Reader reader, TimeProvider clock, bool enabled = true, Reader instance = null)
+    private static ServiceProvider CreateHost(Reader reader, TimeProvider clock, bool enabled = true, Reader instance = null,
+        ILogger<DatabaseMetricsCollectionCoordinator> logger = null)
     {
         var services = new ServiceCollection();
         services.AddSingleton(clock);
         services.AddMetrics(m => m.Enabled(enabled));
+        if (logger is not null) services.AddSingleton(logger);
         DatabaseMetricsRegistration.Register(services, "postgres", "database", new(), () => ("server", Guid.NewGuid().ToString("N")), () => reader);
         if (instance is not null) DatabaseMetricsRegistration.Register(services, "postgres", "instance", new(), () => ("server", null), () => instance);
         return services.BuildServiceProvider();

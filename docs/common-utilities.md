@@ -2635,7 +2635,9 @@ Each worker operation has a correlation ID. On-demand submissions capture a vali
 
 Pass the host logger to the worker constructor to publish lifecycle logs and include the correlation ID in logs written by the handler.
 
-The worker publishes Debug-level lifecycle logs and completion metrics asynchronously. Each worker buffers up to 256 events and drops the oldest buffered event when the buffer fills.
+To see every periodic start and successful finish, enable `Trace` (`Verbose` in Serilog). At `Debug`, you see startup and on-demand requests, partial results, failures, cancellations, expirations, and timeouts. Periodic handlers can log the work they perform at `Debug` or `Information`. For example, a cleanup handler can log the number of records it deleted when the count is positive.
+
+The worker publishes lifecycle logs and completion metrics asynchronously. Log filtering leaves work history and metrics intact. Each worker buffers up to 256 events and drops the oldest buffered event when the buffer fills.
 
 ## <img class="bdk-doc-icon" src="assets/features/broadcasting.svg" width="24" height="24" alt=""> Broadcasting
 

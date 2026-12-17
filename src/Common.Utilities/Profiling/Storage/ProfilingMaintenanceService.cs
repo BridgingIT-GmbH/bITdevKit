@@ -15,6 +15,7 @@ public sealed class ProfilingMaintenanceService : BackgroundWorkerService
     private readonly IProfilingStorageProvider provider;
     private readonly IOperationProfiler profiler;
     private readonly OperationProfilingHealthState health;
+    private readonly ILogger<ProfilingMaintenanceService> logger;
     private readonly ProfilingMaintenanceRequest request;
     private readonly TimeProvider clock;
     private readonly TimeSpan interval;
@@ -39,6 +40,7 @@ public sealed class ProfilingMaintenanceService : BackgroundWorkerService
         this.provider = provider;
         this.profiler = profiler;
         this.health = health;
+        this.logger = logger;
         this.clock = clock ?? TimeProvider.System;
         this.interval = options.Storage.MaintenanceInterval;
         this.timeout = options.Operations.AttemptTimeout;
@@ -102,8 +104,22 @@ public sealed class ProfilingMaintenanceService : BackgroundWorkerService
             var result = await this.provider.ResumeMaintenanceAsync(this.request, linked.Token).ConfigureAwait(false);
             if (result.IsSuccess)
             {
-                Interlocked.Add(ref this.health.RetentionRemovals, result.Value.RetentionRemovedOperations + result.Value.CapacityEvictedOperations);
-                Interlocked.Exchange(ref this.health.ApplyingClears, result.Value.RemainingClears);
+                var progress = result.Value;
+                Interlocked.Add(ref this.health.RetentionRemovals, progress.RetentionRemovedOperations + progress.CapacityEvictedOperations);
+                Interlocked.Exchange(ref this.health.ApplyingClears, progress.RemainingClears);
+                if (progress.RemovedOperations > 0 || progress.RemovedRuntimeSessions > 0 || progress.CapacityEvictedOperations > 0)
+                {
+                    try
+                    {
+                        this.logger?.LogDebug("[Profiling] storage removals (operations={RemovedOperations}, sessions={RemovedRuntimeSessions}, evictions={CapacityEvictedOperations})",
+                            progress.RemovedOperations, progress.RemovedRuntimeSessions, progress.CapacityEvictedOperations);
+                    }
+                    catch (Exception)
+                    {
+                        // A logging failure must not count as a storage failure.
+                    }
+                }
+
                 return;
             }
 

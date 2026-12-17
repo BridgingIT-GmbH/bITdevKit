@@ -142,6 +142,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
     {
         if (!this.control.IsStorageEnabled || !force && this.clock.GetUtcNow() < this.nextRetry) return;
         var initialLosses = queue.GetStatus().Dropped;
+        var written = 0L;
         while (!cancellationToken.IsCancellationRequested)
         {
             using var admission = this.control.TryBeginOperation(MetricsActivity.Storage);
@@ -159,7 +160,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
                 {
                     var remaining = queue.GetStatus();
                     if (remaining.Count == 0 && remaining.Dropped == initialLosses) this.settledLosses = remaining.Dropped;
-                    return;
+                    break;
                 }
 
                 this.UpdateStatus();
@@ -174,6 +175,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
                 }
 
                 queue.ReportExpired(result.Value.Expired); queue.ReportRejected(result.Value.Rejected); queue.CompleteBatch();
+                written += result.Value.Accepted;
                 this.lastFlush = this.clock.GetUtcNow();
                 this.ProjectCommitted(records, result.Value, timeout.Token);
                 this.Recovered(Operation.Flush);
@@ -183,6 +185,12 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
             finally { this.UpdateStatus(); this.commands.Release(); }
 
             await Task.Yield();
+        }
+
+        if (written > 0)
+        {
+            try { logger.LogDebug("[{LogKey}] stored metrics observations (count={Count})", "MetricsStorage", written); }
+            catch (Exception) { /* A logging failure must not stop the writer after a successful flush. */ }
         }
     }
 

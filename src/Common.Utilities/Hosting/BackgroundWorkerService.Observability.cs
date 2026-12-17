@@ -96,21 +96,34 @@ public abstract partial class BackgroundWorkerService
                 var status = diagnostic.Status;
                 using var correlation = CorrelationId.BeginScope(status.CorrelationId);
                 using var logScope = this.BeginWorkLogScope(status);
+                if (diagnostic.Exception is { } exception)
+                {
+                    this.LogWorkerError(exception, "operation failed");
+                }
+
                 if (status.State == BackgroundWorkState.Completed)
                 {
-                    if (diagnostic.Exception is { } exception)
-                    {
-                        this.LogWorkerError(exception, "operation failed");
-                    }
-
                     this.metrics.RecordCompletion(status, diagnostic.Duration);
-                    this.logger.LogDebug(
+                }
+
+                // A successful poll can be empty. Workers log the work they actually performed.
+                var level = status.Trigger == BackgroundWorkTrigger.Periodic && status.Outcome is null or BackgroundWorkOutcome.Succeeded
+                    ? LogLevel.Trace
+                    : LogLevel.Debug;
+                if (!this.logger.IsEnabled(level))
+                {
+                    continue;
+                }
+
+                if (status.State == BackgroundWorkState.Completed)
+                {
+                    this.logger.Log(level,
                         "Background work finished (requestId={RequestId}, operation={Operation}, trigger={Trigger}, outcome={Outcome})",
                         status.RequestId, status.OperationName, status.Trigger, status.Outcome);
                 }
                 else
                 {
-                    this.logger.LogDebug(
+                    this.logger.Log(level,
                         "Background work started (requestId={RequestId}, operation={Operation}, trigger={Trigger})",
                         status.RequestId, status.OperationName, status.Trigger);
                 }

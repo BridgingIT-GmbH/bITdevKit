@@ -130,6 +130,16 @@ public sealed class DatabaseMetricsCollectionCoordinator
             if (manual && this.resources.GetAuthority(resourceId)?.CollectionRequestId == authority.CollectionRequestId)
                 Interlocked.Exchange(ref slot.Pending, 0);
 
+            try
+            {
+                this.logger.LogDebug("[{LogKey}] published database metrics (resourceId={ResourceId}, rates={Rates}, sizes={Sizes})",
+                    Constants.LogKey, resourceId, rates, sizes);
+            }
+            catch (Exception)
+            {
+                // A logging failure must not turn a published snapshot into a failed read.
+            }
+
             bool Current()
             {
                 var current = this.resources.GetAuthority(resourceId);

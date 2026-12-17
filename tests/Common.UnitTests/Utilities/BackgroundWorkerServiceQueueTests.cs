@@ -21,6 +21,35 @@ public class BackgroundWorkerServiceQueueTests
     private static readonly TimeSpan TestTimeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
 
+    /// <summary>Keeps routine ticks at Trace and surfaces incomplete work at Debug.</summary>
+    /// <example><code>dotnet test --filter ExecuteIterationAsync_Periodic_LogsByOutcome</code></example>
+    [Theory]
+    [InlineData(BackgroundWorkOutcome.Succeeded, LogLevel.Trace)]
+    [InlineData(BackgroundWorkOutcome.Partial, LogLevel.Debug)]
+    [InlineData(BackgroundWorkOutcome.Failed, LogLevel.Debug)]
+    public async Task ExecuteIterationAsync_Periodic_LogsByOutcome(BackgroundWorkOutcome outcome, LogLevel completionLevel)
+    {
+        using var services = CreateServices();
+        using var lifetime = new TestLifetime();
+        var logger = new CorrelationLogger();
+        using var sut = new ProbeWorker(BackgroundWorkerServiceOptions.Periodic(Interval), lifetime, services,
+            new ObservedClock(), (_, _) => Task.FromResult(outcome switch
+            {
+                BackgroundWorkOutcome.Failed => Result<int>.Failure(new Error("Sweep failed.")),
+                BackgroundWorkOutcome.Partial => Result<int>.Success(-1),
+                _ => Result<int>.Success(0),
+            }), logger: logger);
+
+        await StartAsync(sut, lifetime);
+        await WaitUntilAsync(() => logger.Entries.Count == 2);
+        await sut.StopAsync(default);
+
+        var work = sut.GetWorkSnapshot().Recent.ShouldHaveSingleItem();
+        work.Outcome.ShouldBe(outcome);
+        logger.Entries.Select(entry => entry.Level).ShouldBe([LogLevel.Trace, completionLevel]);
+        logger.Entries.ShouldAllBe(entry => entry.Id == work.CorrelationId && entry.Ambient == work.CorrelationId);
+    }
+
     /// <summary>A periodic timer factory failure faults the worker and leaves finalization safe.</summary>
     /// <example><code>dotnet test --filter Periodic_ClockRejectsTimer_FaultsOnlyWorker</code></example>
     [Fact]

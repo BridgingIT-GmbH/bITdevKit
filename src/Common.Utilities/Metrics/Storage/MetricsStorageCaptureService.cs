@@ -34,7 +34,7 @@ public sealed class MetricsStorageCaptureService(MetricsStorageCoordinator coord
                 catch (OperationCanceledException) { }
                 catch (Exception exception) when (exception is not OutOfMemoryException and not StackOverflowException)
                 {
-                    logger?.LogWarning(exception, "[MetricsStorage] resource release unavailable; leases expire automatically");
+                    logger?.LogWarning(exception, "[{LogKey}] resource release unavailable; leases expire automatically", Metrics.LogKey);
                 }
             }
         }

@@ -4,6 +4,7 @@
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework;
 
 using Microsoft.Extensions.Hosting;
+using DevKitMetrics = BridgingIT.DevKit.Common.Metrics;
 
 /// <summary>Dispatches independent monitoring reads on the Metrics scheduler cadence.</summary>
 /// <example><code>services.AddSqlServerDbContext&lt;CatalogDbContext&gt;(connectionString).WithDatabaseMetrics();</code></example>
@@ -73,7 +74,7 @@ public sealed class DatabaseMetricsCollectionService : BackgroundWorkerService
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
         catch (Exception exception) when (exception is not (OutOfMemoryException or StackOverflowException))
         {
-            this.logger.LogWarning("[{LogKey}] database metrics iteration failed for {ResourceId}", Constants.LogKey, id);
+            this.logger.LogWarning("[{LogKey}] database metrics iteration failed for {ResourceId}", DevKitMetrics.LogKey, id);
         }
     }
 }

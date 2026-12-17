@@ -3,6 +3,8 @@
 
 namespace BridgingIT.DevKit.Infrastructure.EntityFramework;
 
+using DevKitMetrics = BridgingIT.DevKit.Common.Metrics;
+
 /// <summary>Schedules independently due groups under the resource lease captured before a read.</summary>
 /// <example><code>await coordinator.CollectAsync(resourceId, token);</code></example>
 public sealed class DatabaseMetricsCollectionCoordinator
@@ -42,7 +44,7 @@ public sealed class DatabaseMetricsCollectionCoordinator
             }
             catch (InvalidOperationException)
             {
-                logger.LogWarning("[{LogKey}] database metrics registration unavailable for {ResourceId}", Constants.LogKey, id);
+                logger.LogWarning("[{LogKey}] database metrics registration unavailable for {ResourceId}", DevKitMetrics.LogKey, id);
             }
         }
 
@@ -132,8 +134,8 @@ public sealed class DatabaseMetricsCollectionCoordinator
 
             try
             {
-                this.logger.LogDebug("[{LogKey}] published database metrics (resourceId={ResourceId}, rates={Rates}, sizes={Sizes})",
-                    Constants.LogKey, resourceId, rates, sizes);
+                this.logger.LogTrace("[{LogKey}] published database metrics (resourceId={ResourceId}, rates={Rates}, sizes={Sizes})",
+                    DevKitMetrics.LogKey, resourceId, rates, sizes);
             }
             catch (Exception)
             {
@@ -163,7 +165,7 @@ public sealed class DatabaseMetricsCollectionCoordinator
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
         catch (Exception exception) when (exception is not (OutOfMemoryException or StackOverflowException))
         {
-            this.logger.LogWarning("[{LogKey}] database metrics read unavailable for {ResourceId}", Constants.LogKey, request.Descriptor.ResourceId);
+            this.logger.LogWarning("[{LogKey}] database metrics read unavailable for {ResourceId}", DevKitMetrics.LogKey, request.Descriptor.ResourceId);
             return DatabaseMetricsReadResult.Failed(request, exception is OperationCanceledException ? "timeout" : "read-failed");
         }
     }

@@ -14,13 +14,13 @@ using Microsoft.Extensions.Time.Testing;
 /// <example><code>dotnet test --filter FullyQualifiedName~DatabaseMetricsCollectionTests</code></example>
 public sealed class DatabaseMetricsCollectionTests
 {
-    /// <summary>Only a due read produces a Debug entry when the worker polls twice at the same time.</summary>
+    /// <summary>Only a due read produces a Trace entry when the worker polls twice at the same time.</summary>
     /// <example><code>dotnet test --filter CollectAsync_SecondPollBeforeDeadline_LogsOnlyPublishedSnapshot</code></example>
     [Fact]
     public async Task CollectAsync_SecondPollBeforeDeadline_LogsOnlyPublishedSnapshot()
     {
         var logger = Substitute.For<ILogger<DatabaseMetricsCollectionCoordinator>>();
-        logger.IsEnabled(LogLevel.Debug).Returns(true);
+        logger.IsEnabled(LogLevel.Trace).Returns(true);
         await using var host = CreateHost(new Reader(), new FakeTimeProvider(), logger: logger);
         var sut = host.GetRequiredService<DatabaseMetricsCollectionCoordinator>();
         var resource = sut.GetResources().Single();
@@ -30,7 +30,9 @@ public sealed class DatabaseMetricsCollectionTests
         await sut.CollectAsync(resource);
 
         var entry = logger.ReceivedCalls().Single(call => call.GetMethodInfo().Name == nameof(ILogger.Log)).GetArguments();
-        entry[0].ShouldBe(LogLevel.Debug);
+        entry[0].ShouldBe(LogLevel.Trace);
+        var properties = (IReadOnlyList<KeyValuePair<string, object>>)entry[2];
+        properties.ShouldContain(property => property.Key == "LogKey" && Equals(property.Value, "MTR"));
         entry[2].ToString().ShouldContain(resource);
     }
 

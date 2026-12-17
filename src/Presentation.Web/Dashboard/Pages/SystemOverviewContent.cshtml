@@ -2,6 +2,7 @@
 @using BridgingIT.DevKit.Presentation.Web.Dashboard.Pages
 @using Microsoft.Extensions.DependencyInjection
 @using Microsoft.Extensions.Logging
+@using DevKitMetrics = BridgingIT.DevKit.Common.Metrics
 @inherits RazorSlice
 
 @{
@@ -154,7 +155,7 @@
             }
             catch (Exception ex)
             {
-                logger?.LogError(ex, "Failed to retrieve dashboard system .NET metrics snapshot.");
+                logger?.LogError(ex, "[{LogKey}] Failed to retrieve dashboard system .NET metrics snapshot.", DevKitMetrics.LogKey);
                 result.Errors.Add(".NET runtime metrics could not be loaded.");
             }
         }
@@ -172,7 +173,7 @@
             }
             catch (Exception ex)
             {
-                logger?.LogError(ex, "Failed to retrieve dashboard system ASP.NET metrics snapshot.");
+                logger?.LogError(ex, "[{LogKey}] Failed to retrieve dashboard system ASP.NET metrics snapshot.", DevKitMetrics.LogKey);
                 result.Errors.Add("ASP.NET request metrics could not be loaded.");
             }
         }

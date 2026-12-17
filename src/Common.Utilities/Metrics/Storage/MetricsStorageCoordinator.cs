@@ -189,7 +189,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
 
         if (written > 0)
         {
-            try { logger.LogDebug("[{LogKey}] stored metrics observations (count={Count})", "MetricsStorage", written); }
+            try { logger.LogTrace("[{LogKey}] stored metrics observations (count={Count})", Metrics.LogKey, written); }
             catch (Exception) { /* A logging failure must not stop the writer after a successful flush. */ }
         }
     }
@@ -321,7 +321,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
     public void ReportShutdownLoss()
     {
         var remaining = queue.GetStatus();
-        if (remaining.Count > 0) logger.LogWarning("[{LogKey}] metrics storage shutdown left unflushed observations (records={Records}, bytes={Bytes})", "MetricsStorage", remaining.Count, remaining.Bytes);
+        if (remaining.Count > 0) logger.LogWarning("[{LogKey}] metrics storage shutdown left unflushed observations (records={Records}, bytes={Bytes})", Metrics.LogKey, remaining.Count, remaining.Bytes);
     }
 
     private async Task<bool> InitializeAsync(CancellationToken token, CancellationToken cancellationToken, bool force = false)
@@ -501,7 +501,7 @@ public sealed class MetricsStorageCoordinator(IMetricsStorageProvider provider, 
             this.nextRetry = now.AddTicks((long)Math.Min(this.policies.RetryMaximumDelay.Ticks, ticks));
         }
 
-        logger.LogWarning("[{LogKey}] metrics storage operation failed (reason={Reason}, exceptionType={ExceptionType})", "MetricsStorage", reason, exception?.GetType().Name);
+        logger.LogWarning("[{LogKey}] metrics storage operation failed (reason={Reason}, exceptionType={ExceptionType})", Metrics.LogKey, reason, exception?.GetType().Name);
     }
 
     private void Recovered(Operation operation)

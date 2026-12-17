@@ -2,6 +2,7 @@
 @using System.Text.Json
 @using BridgingIT.DevKit.Application.Orchestrations
 @using Microsoft.Extensions.Logging
+@using DevKitMetrics = BridgingIT.DevKit.Common.Metrics
 @using OrchestrationsDashboardEndpoints = BridgingIT.DevKit.Presentation.Web.Orchestrations.Dashboard.DashboardEndpoints
 @inherits RazorSlice
 
@@ -288,7 +289,7 @@ else
         }
         catch (Exception ex)
         {
-            logger?.LogWarning(ex, "Orchestrations dashboard: metrics query failed.");
+            logger?.LogWarning(ex, "[{LogKey}] Orchestrations dashboard: metrics query failed.", DevKitMetrics.LogKey);
             model.Errors.Add("Orchestration metrics could not be loaded.");
         }
 

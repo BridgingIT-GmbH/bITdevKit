@@ -22,6 +22,10 @@ using System.Text;
 /// </example>
 public static class Metrics
 {
+    /// <summary>Gets the structured log key for DevKit metrics.</summary>
+    /// <example><code>logger.LogTrace("[{LogKey}] metrics collected", Metrics.LogKey);</code></example>
+    public const string LogKey = "MTR";
+
     /// <summary>Gets the meter name used for DevKit metrics.</summary>
     public const string MeterName = "bdk";
 

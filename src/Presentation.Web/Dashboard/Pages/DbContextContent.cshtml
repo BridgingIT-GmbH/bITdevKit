@@ -4,6 +4,7 @@
 @using Microsoft.EntityFrameworkCore
 @using Microsoft.Extensions.DependencyInjection
 @using Microsoft.Extensions.Logging
+@using DevKitMetrics = BridgingIT.DevKit.Common.Metrics
 @inherits RazorSlice
 
 @{
@@ -137,7 +138,7 @@
         }
         catch (Exception ex)
         {
-            logger?.LogWarning(ex, "Failed to retrieve dashboard database metrics for {DbContextType}.", registration.ContextType.FullName);
+            logger?.LogWarning(ex, "[{LogKey}] Failed to retrieve dashboard database metrics for {DbContextType}.", DevKitMetrics.LogKey, registration.ContextType.FullName);
             result.Error = ex.Message;
         }
 

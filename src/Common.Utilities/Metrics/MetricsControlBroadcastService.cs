@@ -104,7 +104,7 @@ public sealed class MetricsControlBroadcastService(
         {
             logger?.LogWarning(
                 "[{LogKey}] metrics Broadcast target preparation failed (exceptionType={ExceptionType})",
-                "UTL",
+                Metrics.LogKey,
                 exception.GetType().Name
             );
             return Failure<MetricsControlBroadcastTargetSnapshot>(

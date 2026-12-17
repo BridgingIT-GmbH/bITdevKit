@@ -5,6 +5,7 @@ namespace BridgingIT.DevKit.Presentation.Web.Dashboard;
 
 using Microsoft.Extensions.Logging;
 using BridgingIT.DevKit.Common;
+using DevKitMetrics = BridgingIT.DevKit.Common.Metrics;
 
 /// <summary>Samples existing runtime and HTTP snapshots into bounded process-local chart history.</summary>
 /// <example><code>using var history = new DashboardSystemHistory(runtimeSnapshots, requestSnapshots);</code></example>
@@ -210,7 +211,7 @@ public sealed partial class DashboardSystemHistory : IDisposable, IMetricsStorag
         try { return read(); }
         catch (Exception exception)
         {
-            this.logger?.LogDebug(exception, "System diagnostic metric source failed ({Source})", typeof(T).Name);
+            this.logger?.LogDebug(exception, "[{LogKey}] System diagnostic metric source failed ({Source})", DevKitMetrics.LogKey, typeof(T).Name);
             return null;
         }
     }

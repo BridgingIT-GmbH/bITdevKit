@@ -269282,6 +269282,12 @@ references:
   commentId: Overload:BridgingIT.DevKit.Common.Metrics.FailureSeries
   fullName: BridgingIT.DevKit.Common.Metrics.FailureSeries
   nameWithType: Metrics.FailureSeries
+- uid: BridgingIT.DevKit.Common.Metrics.LogKey
+  name: LogKey
+  href: obj/api/BridgingIT.DevKit.Common.Metrics.html#BridgingIT_DevKit_Common_Metrics_LogKey
+  commentId: F:BridgingIT.DevKit.Common.Metrics.LogKey
+  fullName: BridgingIT.DevKit.Common.Metrics.LogKey
+  nameWithType: Metrics.LogKey
 - uid: BridgingIT.DevKit.Common.Metrics.MeterName
   name: MeterName
   href: obj/api/BridgingIT.DevKit.Common.Metrics.html#BridgingIT_DevKit_Common_Metrics_MeterName

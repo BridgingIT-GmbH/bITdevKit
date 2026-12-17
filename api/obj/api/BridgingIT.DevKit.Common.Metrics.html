@@ -139,6 +139,40 @@ metricsService.RecordHistogramDuration(Metrics.DurationSeries(series), started);
 
 
 
+  <h3 id="BridgingIT_DevKit_Common_Metrics_LogKey" data-uid="BridgingIT.DevKit.Common.Metrics.LogKey">
+    <span dir="auto">LogKey</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the structured log key for DevKit metrics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string LogKey = &quot;MTR&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="BridgingIT_DevKit_Common_Metrics_LogKey_examples">Examples</h4>
+  <pre><code class="lang-csharp">logger.LogTrace("[{LogKey}] metrics collected", Metrics.LogKey);</code></pre>
+
+
+
+
+
+
+
   <h3 id="BridgingIT_DevKit_Common_Metrics_MeterName" data-uid="BridgingIT.DevKit.Common.Metrics.MeterName">
     <span dir="auto">MeterName</span>
   

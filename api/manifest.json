@@ -81371,11 +81371,11 @@
       "type": "Toc",
       "source_relative_path": "obj/api/toc.yml",
       "output": {
-        ".html": {
-          "relative_path": "obj/api/toc.html"
-        },
         ".json": {
           "relative_path": "obj/api/toc.json"
+        },
+        ".html": {
+          "relative_path": "obj/api/toc.html"
         }
       },
       "version": ""
@@ -81384,11 +81384,11 @@
       "type": "Toc",
       "source_relative_path": "toc.yml",
       "output": {
-        ".html": {
-          "relative_path": "toc.html"
-        },
         ".json": {
           "relative_path": "toc.json"
+        },
+        ".html": {
+          "relative_path": "toc.html"
         }
       },
       "version": ""
